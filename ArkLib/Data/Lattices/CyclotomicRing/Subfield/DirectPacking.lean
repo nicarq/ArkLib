@@ -16,7 +16,8 @@ Plane $a$ collects the coefficients at indices $a + 2^κ j$. A challenge embedde
 $Y ↦ X^{2^κ}$ multiplies each plane separately. Weighted sums of the planes therefore
 commute with folding, even after a ring homomorphism transports them to another carrier.
 This gives the direct sum and contraction identities of [DBKVBGLZT26], §§4.4 and 5.3,
-(39), (56)–(57), (61)–(63).
+(39), (56)–(57), (61)–(63). The real coefficient lifts have the same Euclidean
+multiplication bounds in both rings, as in Lemma 4.2(3).
 
 ## References
 
@@ -142,7 +143,7 @@ theorem coeffNormSq_planes (α κ : ℕ) (x : Rq (powTwoCyclotomic (R := ℝ) (�
   rfl
 
 /-- Multiplication in the large ring and multiplication on a single plane have exactly
-the same Euclidean bounds, as in [DBKVBGLZT26, Lemma 4.2(3)]. -/
+the same Euclidean bounds. -/
 theorem mul_bound_iff (α κ : ℕ) (c : Rq (powTwoCyclotomic (R := ℝ) α)) (B : ℝ) :
     (∀ x, coeffNormSq (α + κ) (embed α κ c * x) ≤ B ^ 2 * coeffNormSq (α + κ) x) ↔
     ∀ y, coeffNormSq α (c * y) ≤ B ^ 2 * coeffNormSq α y := by
