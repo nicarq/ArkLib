@@ -96,9 +96,11 @@ layer is milestone M0 ([#1472](https://github.com/Verified-zkEVM/ArkLib/issues/1
   proves the support bound in Theorem H.2. The proof uses a common list of moments
   for the representative frequencies and the two polynomial inequalities of (293).
   It permits signed coefficients and does not require independence between frequencies.
-  The Table 12 tests assume the family size, table accuracy, rounding radius and a
-  per-frequency tail bound. Generating the moments, checking polynomial positivity
-  and proving the sampler law remain separate obligations.
+  `norm_spectrum_sq_le_sum_abs_sq` gives a support bound on the unit circle.
+  `le_sum_of_bernstein` verifies either inequality on a closed interval given
+  nonnegative weights and a polynomial identity. The Table 12 tests use the
+  family size, table accuracy, a radius upper bound and a per-frequency tail
+  estimate. The concrete moments, polynomial identities and sampler law remain open.
 - [`ArkLib/OracleReduction/Security/CoordinateWiseSpecialSoundness/BlockComposition.lean`](../../../ArkLib/OracleReduction/Security/CoordinateWiseSpecialSoundness/BlockComposition.lean)
   appends structures with layouts along protocol append (`BlockCWSSStructure.append`), with the
   shape of the append the append of the shapes (`BlockCWSSStructure.toShape_append`). It is ArkLib
