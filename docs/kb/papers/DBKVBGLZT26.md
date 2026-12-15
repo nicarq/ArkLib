@@ -9,6 +9,7 @@ source_metadata: ../sources/DBKVBGLZT26/metadata.yml
 status: seeded
 related_modules:
   - ArkLib/Data/Lattices/ResponseTail.lean
+  - ArkLib/Data/Lattices/ResponseTail/Admission.lean
   - ArkLib/Data/Lattices/ResponseTail/Filtered.lean
   - ArkLib/Data/Lattices/ResponseTail/Ring.lean
   - ArkLib/OracleReduction/Security/CoordinateWiseSpecialSoundness/Layout.lean
@@ -46,6 +47,13 @@ layer is milestone M0 ([#1472](https://github.com/Verified-zkEVM/ArkLib/issues/1
   bounds the centered coefficients for a uniform draw from accepted support and sign pairs.
   The bound divides by a positive lower bound on their joint acceptance fraction. It permits
   correlated signs after filtering. The later-fold premise in equation (340) remains open.
+- **Corollary K.10 (response admission).** For one fixed honest prefix,
+  [`pr_response_failure_le`](../../../ArkLib/Data/Lattices/ResponseTail/Admission.lean)
+  combines marginal encoding bounds with a Markov bound for the Euclidean responses.
+  Every check uses the same conditional draw. If the total failure budget leaves mass
+  `p`, the response failure probability `q` is at most `1 − p`. For construction success
+  probability `a`, this gives `1 − a(1 − q) ≤ 1 − ap` in (315). The caller supplies the
+  conditional law and the bounds at each reachable prefix. The retry process is separate.
 - **Corollary 10.11 (heterogeneous-coordinate CWSS accounting).** A round samples a tuple over
   sets `X_{i,u}` and needs `k_{i,u}` distinct values at coordinate `u`. ArkLib renders the star
   condition as `CoordinateWise.IsBlockSpecialSoundFamily`, one star with an alphabet and a
