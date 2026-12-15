@@ -10,6 +10,7 @@ status: seeded
 related_modules:
   - ArkLib/OracleReduction/Security/CoordinateWiseSpecialSoundness/Layout.lean
   - ArkLib/OracleReduction/Security/CoordinateWiseSpecialSoundness/BlockStructure.lean
+  - ArkLib/Data/Probability/RejectionSampling.lean
   - ArkLib/OracleReduction/Security/CoordinateWiseSpecialSoundness/LayoutVecTree.lean
   - ArkLib/OracleReduction/Security/CoordinateWiseSpecialSoundness/LayoutBlockFinder.lean
   - ArkLib/OracleReduction/Security/CoordinateWiseSpecialSoundness/BlockComposition.lean
@@ -35,6 +36,17 @@ layer is milestone M0 ([#1472](https://github.com/Verified-zkEVM/ArkLib/issues/1
   condition as `CoordinateWise.IsBlockSpecialSoundFamily`, one star with an alphabet and a
   threshold per coordinate as `CoordinateWise.Block`, and the two quantities of the corollary as
   `Block.arity` (`1 + ∑ u, (k u - 1)`) and `Block.error` (`∑ u, (k u - 1) / |X u|`).
+- **Lemmas 10.1 and 10.2 (decoded draws).**
+  [Rejection sampling](../../../ArkLib/Data/Probability/RejectionSampling.lean)
+  separates a successful tape into its answer and the tape with a prescribed
+  first accepted draw. This gives the exact conditional law, including the
+  rejected prefix and unused suffix. The product law allows different filters
+  and limits at each coordinate. The unconditional mass of each accepted value is at
+  most the reciprocal of the accepted alphabet size. A single programming attempt takes
+  a uniform decoded tape and preserves failure. For independent retries the series
+  gives the full conditional tape law and a charge of `L / (1 - f)` decoded draws
+  for failure probability `f < 1`. Conditional bit encodings, an executable retry
+  loop and the coordinate oracle remain open.
 - **Definition 10.12 and Lemma 10.14 (nested and mixed stages).** A round has a
   `CoordinateWise.Layout`, a sequence of blocks: a flat round is one block, a nested round is one
   coordinate per block (`Layout.nested`), and plain `k`-special soundness is one block with one
