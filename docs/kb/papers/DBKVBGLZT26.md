@@ -9,6 +9,8 @@ source_metadata: ../sources/DBKVBGLZT26/metadata.yml
 status: seeded
 related_modules:
   - ArkLib/Data/Lattices/ResponseTail.lean
+  - ArkLib/Data/Lattices/ResponseTail/Filtered.lean
+  - ArkLib/Data/Lattices/ResponseTail/Ring.lean
   - ArkLib/OracleReduction/Security/CoordinateWiseSpecialSoundness/Layout.lean
   - ArkLib/OracleReduction/Security/CoordinateWiseSpecialSoundness/BlockStructure.lean
   - ArkLib/OracleReduction/Security/CoordinateWiseSpecialSoundness/LayoutVecTree.lean
@@ -37,8 +39,13 @@ layer is milestone M0 ([#1472](https://github.com/Verified-zkEVM/ArkLib/issues/1
   `2N exp(−t²/(2V))` for a common positive variance bound `V`.
   [`prob_exists_abs_negacyclic_gt_le`](../../../ArkLib/Data/Lattices/ResponseTail.lean)
   uses the negacyclic shift and the block bound of equation (303). Outputs can share signs.
-  The scalar result treats zero variance separately. The argument starts from the sign law.
-  An operator filter can change that law. The later-fold premise in equation (340) remains open.
+  The scalar result treats zero variance separately.
+  [`coeff_signedResponse`](../../../ArkLib/Data/Lattices/ResponseTail/Ring.lean)
+  identifies the integer sum modulo the prime with the coefficient of the ring response.
+  [`pr_exists_abs_signedResponse_gt_le_of_accepted`](../../../ArkLib/Data/Lattices/ResponseTail/Filtered.lean)
+  bounds the centered coefficients for a uniform draw from accepted support and sign pairs.
+  The bound divides by a positive lower bound on their joint acceptance fraction. It permits
+  correlated signs after filtering. The later-fold premise in equation (340) remains open.
 - **Corollary 10.11 (heterogeneous-coordinate CWSS accounting).** A round samples a tuple over
   sets `X_{i,u}` and needs `k_{i,u}` distinct values at coordinate `u`. ArkLib renders the star
   condition as `CoordinateWise.IsBlockSpecialSoundFamily`, one star with an alphabet and a
