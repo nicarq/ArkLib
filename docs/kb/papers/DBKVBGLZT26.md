@@ -15,6 +15,8 @@ related_modules:
   - ArkLib/OracleReduction/Security/CoordinateWiseSpecialSoundness/BlockComposition.lean
   - ArkLib/OracleReduction/Security/CoordinateWiseSpecialSoundness/LayoutTreeFinder.lean
   - ArkLib/Data/MvPolynomial/NestedEvaluationTree.lean
+  - ArkLib/Data/Lattices/CyclotomicRing/Subfield/Stride.lean
+  - ArkLib/Data/Lattices/CyclotomicRing/Subfield/DirectPacking.lean
   - ArkLib/Data/MvPolynomial/VecTreeInterpolation.lean
 ---
 
@@ -78,6 +80,14 @@ layer is milestone M0 ([#1472](https://github.com/Verified-zkEVM/ArkLib/issues/1
   (`Layout.isTree_of_mem_support_runFinder_treeFinder`). The finder is computable given computable
   samplers of the points: VCVio takes the order of the coordinates and of every alphabet from their
   `FinEnum` instances.
+- [`Stride.embed`](../../../ArkLib/Data/Lattices/CyclotomicRing/Subfield/Stride.lean)
+  inserts coefficients at multiples of a power of two, as in (38). It preserves unit
+  differences and centered coefficient norms.
+  [`Stride.planes_mul`](../../../ArkLib/Data/Lattices/CyclotomicRing/Subfield/DirectPacking.lean)
+  splits multiplication into copies of the smaller action. This proves Lemma 4.2(3)
+  as equality of all Euclidean bounds on the real lifts. Equations (61) and (63) use
+  arbitrary contraction weights and a supplied ring map into the target. Constructing the
+  extension carrier and the multilinear weights of (57) remains separate.
 - [`ArkLib/Data/MvPolynomial/NestedEvaluationTree.lean`](../../../ArkLib/Data/MvPolynomial/NestedEvaluationTree.lean)
   and
   [`ArkLib/Data/MvPolynomial/VecTreeInterpolation.lean`](../../../ArkLib/Data/MvPolynomial/VecTreeInterpolation.lean)
