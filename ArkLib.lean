@@ -719,6 +719,10 @@ public import ArkLib.Data.Lattices.CyclotomicRing.Subfield.Packing
 public import ArkLib.Data.Lattices.CyclotomicRing.Subfield.TraceInnerProduct
 public import ArkLib.Data.Lattices.CyclotomicRing.Subfield.TraceVanishing
 public import ArkLib.Data.Lattices.ModuleSIS
+public import ArkLib.Data.Lattices.ResponseTail
+public import ArkLib.Data.Lattices.ResponseTail.Admission
+public import ArkLib.Data.Lattices.ResponseTail.Filtered
+public import ArkLib.Data.Lattices.ResponseTail.Ring
 public import ArkLib.Data.Lattices.Vectors
 public import ArkLib.Data.List.NetMult
 public import ArkLib.Data.Matrix.Basic
