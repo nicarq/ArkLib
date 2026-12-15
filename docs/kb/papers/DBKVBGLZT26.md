@@ -8,6 +8,7 @@ canonical_url: https://eprint.iacr.org/2026/1983
 source_metadata: ../sources/DBKVBGLZT26/metadata.yml
 status: seeded
 related_modules:
+  - ArkLib/Data/Lattices/ResponseTail.lean
   - ArkLib/OracleReduction/Security/CoordinateWiseSpecialSoundness/Layout.lean
   - ArkLib/OracleReduction/Security/CoordinateWiseSpecialSoundness/BlockStructure.lean
   - ArkLib/OracleReduction/Security/CoordinateWiseSpecialSoundness/LayoutVecTree.lean
@@ -30,6 +31,14 @@ layer is milestone M0 ([#1472](https://github.com/Verified-zkEVM/ArkLib/issues/1
 
 ## What ArkLib Uses From This Paper
 
+- **Lemmas K.2 and K.3 (honest response tails).** At a fixed transcript prefix, fix the
+  support and magnitudes of each challenge. With independent uniform signs, the probability
+  that some coefficient exceeds the threshold in absolute value is at most
+  `2N exp(−t²/(2V))` for a common positive variance bound `V`.
+  [`prob_exists_abs_negacyclic_gt_le`](../../../ArkLib/Data/Lattices/ResponseTail.lean)
+  uses the negacyclic shift and the block bound of equation (303). Outputs can share signs.
+  The scalar result treats zero variance separately. The argument starts from the sign law.
+  An operator filter can change that law. The later-fold premise in equation (340) remains open.
 - **Corollary 10.11 (heterogeneous-coordinate CWSS accounting).** A round samples a tuple over
   sets `X_{i,u}` and needs `k_{i,u}` distinct values at coordinate `u`. ArkLib renders the star
   condition as `CoordinateWise.IsBlockSpecialSoundFamily`, one star with an alphabet and a
