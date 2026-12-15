@@ -16,6 +16,7 @@ related_modules:
   - ArkLib/OracleReduction/Security/CoordinateWiseSpecialSoundness/LayoutTreeFinder.lean
   - ArkLib/Data/Lattices/CyclotomicRing/NormBounds/OperatorFilter.lean
   - ArkLib/Data/Lattices/CyclotomicRing/NormBounds/NegacyclicSpectrum.lean
+  - ArkLib/Data/Lattices/CyclotomicRing/NormBounds/FilterAcceptance.lean
   - ArkLib/Data/MvPolynomial/NestedEvaluationTree.lean
   - ArkLib/Data/MvPolynomial/VecTreeInterpolation.lean
 ---
@@ -91,6 +92,13 @@ layer is milestone M0 ([#1472](https://github.com/Verified-zkEVM/ArkLib/issues/1
   uses Parseval's identity at odd powers of a primitive root to derive the product inequality
   behind (287). This covers integer representatives modulo `X^d + 1`. It leaves table
   construction, the exact maximum formula and the accepted family size to separate arguments.
+- [`card_accepts_ge_of_moments`](../../../ArkLib/Data/Lattices/CyclotomicRing/NormBounds/FilterAcceptance.lean)
+  proves the support bound in Theorem H.2. The proof uses a common list of moments
+  for the representative frequencies and the two polynomial inequalities of (293).
+  It permits signed coefficients and does not require independence between frequencies.
+  The Table 12 tests assume the family size, table accuracy, rounding radius and a
+  per-frequency tail bound. Generating the moments, checking polynomial positivity
+  and proving the sampler law remain separate obligations.
 - [`ArkLib/OracleReduction/Security/CoordinateWiseSpecialSoundness/BlockComposition.lean`](../../../ArkLib/OracleReduction/Security/CoordinateWiseSpecialSoundness/BlockComposition.lean)
   appends structures with layouts along protocol append (`BlockCWSSStructure.append`), with the
   shape of the append the append of the shapes (`BlockCWSSStructure.toShape_append`). It is ArkLib
