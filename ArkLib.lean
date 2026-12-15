@@ -712,10 +712,12 @@ public import ArkLib.Data.Lattices.CyclotomicRing.Subfield
 public import ArkLib.Data.Lattices.CyclotomicRing.Subfield.Basis
 public import ArkLib.Data.Lattices.CyclotomicRing.Subfield.Bijectivity
 public import ArkLib.Data.Lattices.CyclotomicRing.Subfield.Cardinality
+public import ArkLib.Data.Lattices.CyclotomicRing.Subfield.DirectPacking
 public import ArkLib.Data.Lattices.CyclotomicRing.Subfield.Factorization
 public import ArkLib.Data.Lattices.CyclotomicRing.Subfield.Field
 public import ArkLib.Data.Lattices.CyclotomicRing.Subfield.NormBound
 public import ArkLib.Data.Lattices.CyclotomicRing.Subfield.Packing
+public import ArkLib.Data.Lattices.CyclotomicRing.Subfield.Stride
 public import ArkLib.Data.Lattices.CyclotomicRing.Subfield.TraceInnerProduct
 public import ArkLib.Data.Lattices.CyclotomicRing.Subfield.TraceVanishing
 public import ArkLib.Data.Lattices.ModuleSIS
