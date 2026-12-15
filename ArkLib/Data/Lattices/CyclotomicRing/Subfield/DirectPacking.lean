@@ -17,7 +17,8 @@ $Y ↦ X^{2^κ}$ multiplies each plane separately. Weighted sums of the planes t
 commute with folding, even after a ring homomorphism transports them to another carrier.
 This gives the direct sum and contraction identities of [DBKVBGLZT26], §§4.4 and 5.3,
 (39), (56)–(57), (61)–(63). The real coefficient lifts have the same Euclidean
-multiplication bounds in both rings, as in Lemma 4.2(3).
+multiplication bounds in both rings, as in Lemma 4.2(3). The same plane decomposition
+also preserves bounds on centered coefficients after modular multiplication.
 
 ## References
 
@@ -161,6 +162,34 @@ theorem mul_bound_iff (α κ : ℕ) (c : Rq (powTwoCyclotomic (R := ℝ) α)) (B
     exact hb _
 
 variable {q : ℕ} [Fact (Nat.Prime q)]
+
+section
+
+variable [BEq (ZMod q)] [LawfulBEq (ZMod q)]
+
+/-- The squared norm of the centered coefficients is the sum of the squared plane norms. -/
+theorem l2NormSq_planes (α κ : ℕ) (x : Rq (powTwoCyclotomic (R := ZMod q) (α + κ))) :
+    Rq.l2NormSq _ x = ∑ a, Rq.l2NormSq _ (planes α κ x a) := by
+  simp only [Rq.l2NormSq, powTwoCyclotomic_natDegree, ← Fin.sum_univ_eq_sum_range]
+  rw [← (planeIndex α κ).sum_comp, Fintype.sum_prod_type]
+  simp only [coeff_planes]
+  rfl
+
+/-- After modular reduction, an embedded multiplier has exactly the same centered
+Euclidean bounds on all large-ring inputs as the original multiplier has on one plane. -/
+theorem l2NormSq_mul_bound_iff (α κ : ℕ) (c : Rq (powTwoCyclotomic (R := ZMod q) α)) (B : ℝ) :
+    (∀ x, (Rq.l2NormSq _ (embed α κ c * x) : ℝ) ≤ B ^ 2 * (Rq.l2NormSq _ x : ℝ)) ↔
+    ∀ y, (Rq.l2NormSq _ (c * y) : ℝ) ≤ B ^ 2 * (Rq.l2NormSq _ y : ℝ) := by
+  constructor
+  · intro hb y
+    simpa only [← map_mul, l2NormSq_embed] using hb (embed α κ y)
+  · intro hb x
+    rw [l2NormSq_planes α κ, l2NormSq_planes α κ x, Nat.cast_sum, Nat.cast_sum, Finset.mul_sum]
+    refine Finset.sum_le_sum fun a _ ↦ ?_
+    rw [planes_mul]
+    exact hb _
+
+end
 
 /-- Lift each residue to its centered integer representative in the real coefficient ring. -/
 noncomputable def centeredLift (α : ℕ) (c : Rq (powTwoCyclotomic (R := ZMod q) α)) :

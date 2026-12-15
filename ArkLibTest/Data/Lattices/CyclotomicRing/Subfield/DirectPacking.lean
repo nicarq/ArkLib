@@ -49,6 +49,19 @@ example : (planes 1 1 (embed 1 1 challenge * source) 1).1.coeff 0 = 1 := by
   rw [plane_coeff]
   decide
 
+example : ∀ x, (Rq.l2NormSq _ (embed 1 1 challenge * x) : ℝ) ≤
+    (1 : ℝ) ^ 2 * (Rq.l2NormSq _ x : ℝ) := by
+  apply (l2NormSq_mul_bound_iff 1 1 challenge 1).mpr
+  intro y
+  rw [one_pow, one_mul, mul_comm, challenge]
+  apply le_of_eq
+  congr 1
+  simp only [Rq.l2NormSq, powTwoCyclotomic_natDegree, pow_one, Finset.sum_range_succ,
+    Finset.sum_range_zero, zero_add]
+  rw [Xpow_mul_coeff 1 1 (by decide) y (p := 0) (by decide),
+    Xpow_mul_coeff 1 1 (by decide) y (p := 1) (by decide)]
+  simp [ZMod.natAbs_valMinAbs_neg, add_comm]
+
 private def weights (i a : Fin 2) : Rq (powTwoCyclotomic (R := ZMod 5) 1) :=
   if i = a then 1 else challenge
 

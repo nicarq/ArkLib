@@ -85,7 +85,10 @@ layer is milestone M0 ([#1472](https://github.com/Verified-zkEVM/ArkLib/issues/1
   differences and centered coefficient norms.
   [`Stride.planes_mul`](../../../ArkLib/Data/Lattices/CyclotomicRing/Subfield/DirectPacking.lean)
   splits multiplication into copies of the smaller action. This proves Lemma 4.2(3)
-  as equality of all Euclidean bounds on the real lifts. Equations (61) and (63) use
+  as equality of all Euclidean bounds on the real lifts. The plane decomposition
+  also preserves bounds on the centered squared norm after multiplication over a
+  prime field. This lets a caller transfer an accepted multiplier's bound without
+  assuming that centering commutes with multiplication. Equations (61) and (63) use
   arbitrary contraction weights and a supplied ring map into the target. Constructing the
   extension carrier and the multilinear weights of (57) remains separate.
 - [`ArkLib/Data/MvPolynomial/NestedEvaluationTree.lean`](../../../ArkLib/Data/MvPolynomial/NestedEvaluationTree.lean)

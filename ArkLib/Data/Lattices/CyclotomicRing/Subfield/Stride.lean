@@ -2,7 +2,6 @@
 Copyright (c) 2026 ArkLib Contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Nico Arqueros
-Parts of this file were produced with OpenAI Codex.
 -/
 module
 
@@ -23,6 +22,8 @@ See [DBKVBGLZT26], §4.4, equation (38) and Lemma 4.2(1–2).
 * [Dao, Q., Bodaghi, O., Khajehpour, A., Vitto, G., Badakhshan, M., Georghiades, M.,
   Liu, F., Zhang, J., and Thaler, J., *Akita: A High-Performance Lattice-Based
   Polynomial Commitment Scheme*][DBKVBGLZT26]
+
+Parts of this file were produced with OpenAI Codex.
 -/
 
 @[expose] public section
