@@ -7,9 +7,9 @@ Authors: Nico Arqueros
 import ArkLib.Data.Probability.RejectionSampling
 
 /-!
-# Two draws from a three-symbol alphabet
+# Rejection sampling on a three-symbol alphabet
 
-Only zero is rejected. Eight of the nine tapes succeed, four for each accepted answer.
+Only zero is rejected. Eight of the nine two-draw tapes succeed, four for each accepted answer.
 
 Parts of this file were produced with OpenAI Codex.
 -/
@@ -42,10 +42,49 @@ example : (replace late one).val 0 = 0 := by decide
 example : (replace late one).val 1 = 1 := by decide
 example : ((splitEquiv one 2).symm (two, (splitEquiv one 2 late).2)).val 1 = 2 := by decide
 
-example : Pr{let t ← $ᵗ (Fin 2 → Fin 3)}[draw accept t = none] = (1 : ENNReal) / 9 := by
+example : program one (![0, 0] : Fin 2 → Fin 3) = none := by decide
+
+/-- info: some [0, 2, 1] -/
+#guard_msgs in
+#eval (program two (![0, 1, 1] : Fin 3 → Fin 3)).map List.ofFn
+
+private theorem failure :
+    Pr{let t ← $ᵗ (Fin 2 → Fin 3)}[draw accept t = none] = (1 : ENNReal) / 9 := by
   rw [prEvent_draw_eq_none, show Fintype.card {x // ¬ accept x} = 1 by decide,
     Fintype.card_fin, div_eq_mul_inv, mul_pow, ← ENNReal.inv_pow]
   norm_num
+
+example (P : (Fin 2 → Fin 3) → Prop) :
+    Pr{let t ← $ᵗ (Fin 2 → Fin 3)}[∃ u, program one t = some u ∧ P u] =
+      Pr{let t ← $ᵗ (Fin 2 → Fin 3)}[∃ i, accept (t i)] *
+      Pr{let t ← $ᵗ (Fiber one 2)}[P t.val.val] :=
+  prEvent_program one P
+
+example (P : (Fin 2 → Fin 3) → Prop) :
+    (∑' j : ℕ, ((1 : ENNReal) / 9) ^ j *
+      Pr{let t ← $ᵗ (Fin 2 → Fin 3)}[∃ u, program one t = some u ∧ P u]) =
+      Pr{let t ← $ᵗ (Fiber one 2)}[P t.val.val] := by
+  rw [← failure]
+  exact tsum_prEvent_program one P
+
+private theorem success :
+    1 - Pr{let t ← $ᵗ (Fin 2 → Fin 3)}[draw accept t = none] = (8 : ENNReal) / 9 := by
+  rw [failure]
+  apply ENNReal.sub_eq_of_eq_add (by finiteness)
+  rw [← ENNReal.add_div, show (8 : ENNReal) + 1 = 9 by norm_num,
+    ENNReal.div_self (by norm_num) (by norm_num)]
+
+example : (∑' j : ℕ, Pr{let t ← $ᵗ (Fin 2 → Fin 3)}[draw accept t = none] ^ j) =
+    (9 : ENNReal) / 8 := by
+  rw [tsum_prEvent_draw_eq_none_pow, success, one_div, ENNReal.inv_div (by norm_num)
+    (by norm_num)]
+
+example : (∑' j : ℕ, (2 : ENNReal) *
+    Pr{let t ← $ᵗ (Fin 2 → Fin 3)}[draw accept t = none] ^ j) = (9 : ENNReal) / 4 := by
+  rw [← Nat.cast_ofNat (R := ENNReal) (n := 2), tsum_draws_per_attempt, success,
+    div_eq_mul_inv, ENNReal.inv_div (by norm_num) (by norm_num), Nat.cast_ofNat,
+    show (8 : ENNReal) = 2 * 4 by norm_num, ← mul_div_assoc,
+    ENNReal.mul_div_mul_left _ _ (by norm_num) (by norm_num)]
 
 example (c : Subtype accept) : Fintype.card (Fiber c 2) = 4 := by
   have h := Fintype.card_congr (splitEquiv c 2)

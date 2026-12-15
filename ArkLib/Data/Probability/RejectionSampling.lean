@@ -6,6 +6,7 @@ Authors: Nico Arqueros
 module
 
 public import ArkLib.Data.Probability.Uniform
+public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Data.Fin.Tuple.Basic
 
 /-!
@@ -18,8 +19,10 @@ answer and the entire modified tape, including its unused suffix.
 
 This covers the decoded draws of [DBKVBGLZT26, Lemmas 10.1 and 10.2].
 The joint law allows a separate alphabet, filter and draw budget per coordinate.
-It assumes uniform sampling of successful tapes. Encoding one draw as a bit stream
-and the cost of sampling remain separate questions.
+For one coordinate, `program` takes a tape and a target answer. The uniform fiber sampler
+serves only as a comparison law in `prEvent_program`. On independent uniform input tapes,
+the retry series give the output law and the expected number of complete draws.
+Bit encodings and their running time remain separate questions.
 
 ## References
 
@@ -143,6 +146,8 @@ instance instNonemptyFiber [NeZero L] : Nonempty (Fiber c L) := by
   let t : Successful accept L := ⟨fun _ ↦ c.val, 0, c.property⟩
   exact ⟨t, Subtype.ext rfl⟩
 
+section Conditional
+
 variable [SampleableType (Successful accept L)]
 
 /-- Conditioned on success, the first answer is uniform on accepted values. -/
@@ -164,6 +169,77 @@ theorem prEvent_replace [Finite α] [SampleableType (Fiber c L)]
   exact (prEvent_uniformSample_equiv ((splitEquiv c L).trans (Equiv.prodComm _ _))
     (fun p ↦ P p.1.val.val)).trans
     (prEvent_uniformSample_fst (β := Subtype accept) (fun t : Fiber c L ↦ P t.val.val))
+
+end Conditional
+
+/-- One programming attempt returns the modified tape or fails if every draw is rejected. -/
+def program (t : Fin L → α) : Option (Fin L → α) :=
+  if h : ∃ i, accept (t i) then some (replace ⟨t, h⟩ c).val else none
+
+/-- On a successful input, programming replaces just the first accepted draw. -/
+theorem program_successful (t : Successful accept L) :
+    program c t.val = some (replace t c).val := by
+  rw [program, dite_eq_left t.property]
+
+/-- Programming fails exactly when the original draw fails. -/
+theorem program_eq_none_iff (t : Fin L → α) :
+    program c t = none ↔ draw accept t = none := by
+  simp [program, draw]
+
+section Retry
+
+variable [SampleableType (Fin L → α)]
+
+/-- On a uniform input tape, the mass of each programmed event is its conditional
+probability in the target fiber times the probability of finding an accepted draw. -/
+theorem prEvent_program [Finite α] [SampleableType (Fiber c L)] (P : (Fin L → α) → Prop) :
+    Pr{let t ← $ᵗ (Fin L → α)}[∃ u, program c t = some u ∧ P u] =
+      Pr{let t ← $ᵗ (Fin L → α)}[∃ i, accept (t i)] *
+      Pr{let t ← $ᵗ (Fiber c L)}[P t.val.val] := by
+  classical
+  let := Fintype.ofFinite α
+  let : Nonempty (Successful accept L) :=
+    Nonempty.map Subtype.val (SampleableType.nonempty (Fiber c L))
+  let := SampleableType.ofFintype (Successful accept L)
+  have he : {t : Successful accept L // P (replace t c).val} ≃
+      {t : Fin L → α // ∃ u, program c t = some u ∧ P u} :=
+    (Equiv.subtypeSubtypeEquivSubtypeExists _ _).trans <| Equiv.subtypeEquivRight fun t ↦ by
+      by_cases h : ∃ i, accept (t i) <;> simp [program, h]
+  rw [← prEvent_replace c P]
+  simp only [prEvent_uniformSample, ← Fintype.card_subtype]
+  rw [← Fintype.card_congr he, div_eq_mul_inv, div_eq_mul_inv, mul_right_comm,
+    ENNReal.mul_div_cancel (by exact_mod_cast Fintype.card_ne_zero) (ENNReal.natCast_ne_top _)]
+
+/-- For independent attempts, term `j` counts `j` failures followed by a programmed
+output satisfying `P`. Summing recovers the uniform law on the entire target fiber. -/
+theorem tsum_prEvent_program [Finite α] [SampleableType (Fiber c L)] (P : (Fin L → α) → Prop) :
+    (∑' j : ℕ, Pr{let t ← $ᵗ (Fin L → α)}[draw accept t = none] ^ j *
+      Pr{let t ← $ᵗ (Fin L → α)}[∃ u, program c t = some u ∧ P u]) =
+      Pr{let t ← $ᵗ (Fiber c L)}[P t.val.val] := by
+  have hs : Pr{let t ← $ᵗ (Fin L → α)}[∃ i, accept (t i)] =
+      1 - Pr{let t ← $ᵗ (Fin L → α)}[draw accept t = none] := by
+    rw [← OracleComp.prEvent_not_eq_one_sub]
+    simp [draw_eq_none_iff]
+  obtain ⟨t⟩ := SampleableType.nonempty (Fiber c L)
+  have hpos := (prEvent_uniformSample_pos_iff
+    (fun u : Fin L → α ↦ ∃ i, accept (u i))).mpr ⟨t.val.val, t.val.property⟩
+  rw [ENNReal.tsum_mul_right, ENNReal.tsum_geometric, prEvent_program, ← hs,
+    ENNReal.inv_mul_cancel_left hpos.ne' (prEvent_ne_top _)]
+
+/-- The probability of needing attempt `j + 1` is the probability of `j` independent
+failures. Summing these tails gives the expected number of attempts. -/
+theorem tsum_prEvent_draw_eq_none_pow (accept : α → Prop) [DecidablePred accept] :
+    (∑' j : ℕ, Pr{let t ← $ᵗ (Fin L → α)}[draw accept t = none] ^ j) =
+      1 / (1 - Pr{let t ← $ᵗ (Fin L → α)}[draw accept t = none]) := by
+  rw [ENNReal.tsum_geometric, one_div]
+
+/-- Charging `L` complete draws for each independent attempt gives this tail sum. -/
+theorem tsum_draws_per_attempt (accept : α → Prop) [DecidablePred accept] :
+    (∑' j : ℕ, (L : ENNReal) * Pr{let t ← $ᵗ (Fin L → α)}[draw accept t = none] ^ j) =
+      L / (1 - Pr{let t ← $ᵗ (Fin L → α)}[draw accept t = none]) := by
+  rw [ENNReal.tsum_mul_left, tsum_prEvent_draw_eq_none_pow, one_div, div_eq_mul_inv]
+
+end Retry
 
 section Mass
 

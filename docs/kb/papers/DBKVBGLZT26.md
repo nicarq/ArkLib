@@ -42,8 +42,11 @@ layer is milestone M0 ([#1472](https://github.com/Verified-zkEVM/ArkLib/issues/1
   first accepted draw. This gives the exact conditional law, including the
   rejected prefix and unused suffix. The product law allows different filters
   and limits at each coordinate. The unconditional mass of each accepted value is at
-  most the reciprocal of the accepted alphabet size. The proofs assume uniform
-  tapes and leave bit encoding and expected sampling cost open.
+  most the reciprocal of the accepted alphabet size. A single programming attempt takes
+  a uniform decoded tape and preserves failure. For independent retries the series
+  gives the full conditional tape law and a charge of `L / (1 - f)` decoded draws
+  for failure probability `f < 1`. Conditional bit encodings, an executable retry
+  loop and the coordinate oracle remain open.
 - **Definition 10.12 and Lemma 10.14 (nested and mixed stages).** A round has a
   `CoordinateWise.Layout`, a sequence of blocks: a flat round is one block, a nested round is one
   coordinate per block (`Layout.nested`), and plain `k`-special soundness is one block with one
