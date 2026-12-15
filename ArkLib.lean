@@ -706,6 +706,7 @@ public import ArkLib.Data.Lattices.CyclotomicRing.NormBounds.LyubashevskySeiler
 public import ArkLib.Data.Lattices.CyclotomicRing.NormBounds.MicciancioYoung
 public import ArkLib.Data.Lattices.CyclotomicRing.NormBounds.NegacyclicSpectrum
 public import ArkLib.Data.Lattices.CyclotomicRing.NormBounds.OperatorFilter
+public import ArkLib.Data.Lattices.CyclotomicRing.NormBounds.OperatorFilterRq
 public import ArkLib.Data.Lattices.CyclotomicRing.Norms
 public import ArkLib.Data.Lattices.CyclotomicRing.PowTwo
 public import ArkLib.Data.Lattices.CyclotomicRing.QuotientLift

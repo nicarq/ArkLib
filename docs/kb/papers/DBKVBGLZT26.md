@@ -15,6 +15,7 @@ related_modules:
   - ArkLib/OracleReduction/Security/CoordinateWiseSpecialSoundness/BlockComposition.lean
   - ArkLib/OracleReduction/Security/CoordinateWiseSpecialSoundness/LayoutTreeFinder.lean
   - ArkLib/Data/Lattices/CyclotomicRing/NormBounds/OperatorFilter.lean
+  - ArkLib/Data/Lattices/CyclotomicRing/NormBounds/OperatorFilterRq.lean
   - ArkLib/Data/Lattices/CyclotomicRing/NormBounds/NegacyclicSpectrum.lean
   - ArkLib/Data/MvPolynomial/NestedEvaluationTree.lean
   - ArkLib/Data/MvPolynomial/VecTreeInterpolation.lean
@@ -86,7 +87,13 @@ layer is milestone M0 ([#1472](https://github.com/Verified-zkEVM/ArkLib/issues/1
   hold the interpolation lemma and its bridge to the finders.
 - [`OperatorFilter`](../../../ArkLib/Data/Lattices/CyclotomicRing/NormBounds/OperatorFilter.lean)
   proves the two inclusions of Theorem H.1. The verifier uses integer arithmetic at one
-  frequency per conjugate pair. The proof assumes bounds on the error of each table entry.
+  frequency per conjugate pair. The rounded reference table is accurate at every positive
+  scale. A concrete table can certify its error by comparison with that reference.
+  Counts of coefficients of magnitude one and two determine the rounding radius when
+  every coefficient has magnitude at most two.
+  [The product bound in Rq](../../../ArkLib/Data/Lattices/CyclotomicRing/NormBounds/OperatorFilterRq.lean)
+  applies to any accepted integer lift of a ring multiplier over a prime field. Reducing
+  the negacyclic product modulo the prime and centering cannot increase its squared norm.
   [`NegacyclicSpectrum`](../../../ArkLib/Data/Lattices/CyclotomicRing/NormBounds/NegacyclicSpectrum.lean)
   uses Parseval's identity at odd powers of a primitive root to derive the product inequality
   behind (287). This covers integer representatives modulo `X^d + 1`. It leaves table

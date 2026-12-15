@@ -57,12 +57,28 @@ example : accepts inexactTable ![0, -1] 5 4 = true := by
   intro k _
   norm_num [inexactTable, NegacyclicSpectrum.spectrum, Fin.sum_univ_two, norm_pow]
 
+example : accepts (Table.rounded 2 Complex.I 16 (by decide)) ![0, -1] 5 4 = true := by
+  apply accepts_of_norm_spectrum_lt (Table.accurate_rounded _ _ _ _) period (by decide) (s := 3)
+  · norm_num [radius, Table.rounded, Fin.sum_univ_two]
+  intro k _
+  norm_num [Table.rounded, NegacyclicSpectrum.spectrum, Fin.sum_univ_two, norm_pow]
+
+example : ({ inexactTable with error := 2 } : Table 2).Accurate Complex.I := by
+  apply Table.accurate_of_sub_rounded_le _ _ (δ := 1) (by decide)
+  intro t
+  fin_cases t <;> norm_num [inexactTable, Table.rounded, pow_succ, Complex.I_mul_I,
+    round_eq_iff, Set.mem_Ico]
+
 private def roundedTable : Table 4 where
   scale := 16
   scale_pos := by decide
   error := 1
   cosine := ![16, 11, 0, -11, -16, -11, 0, 11]
   sine := ![0, 11, 16, 11, 0, -11, -16, -11]
+
+example : radius roundedTable ![0, -2, 1, -1] = 4 := by
+  rw [radius_eq_of_counts (u := 2) (v := 1) _ _ (by decide) (by decide) (by decide)]
+  decide
 
 private def check (p q : ℕ) := accepts roundedTable ![1, -1, 0, 0] p q
 

@@ -6,6 +6,7 @@ Authors: Nico Arqueros
 module
 
 public import ArkLib.Data.Lattices.CyclotomicRing.NormBounds.NegacyclicSpectrum
+public import Mathlib.Algebra.Order.Round
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
@@ -16,7 +17,8 @@ public import Mathlib.Tactic.Ring
 `accepts` checks an integer upper bound at one frequency from each conjugate pair.
 For a table satisfying `Table.Accurate`, the check bounds every spectral magnitude.
 Conversely, a spectrum strictly below the threshold by the stated margin passes the check.
-The spectrum uses noncomputable complex arithmetic. The filter itself uses only integers.
+The spectrum and the reference table `Table.rounded` use noncomputable complex powers
+and real coordinates. The filter itself uses only integers.
 
 ## References
 
@@ -32,6 +34,7 @@ Parts of this file were produced with OpenAI Codex.
 namespace ArkLib.Lattices.CyclotomicModulus.OperatorFilter
 
 open ComplexConjugate
+open scoped Finset
 open ArkLib.Lattices.CyclotomicModulus.NegacyclicSpectrum
 
 variable {d : ℕ}
@@ -55,6 +58,38 @@ def Table.Accurate (a : Table d) (ζ : ℂ) : Prop :=
     |(a.cosine t : ℝ) - a.scale * (ζ ^ t.val).re| ≤ a.error ∧
     |(a.sine t : ℝ) - a.scale * (ζ ^ t.val).im| ≤ a.error
 
+/-- Round each scaled coordinate of each power of `ζ` to the nearest integer.
+The table reserves one integer unit for the half-unit rounding error. -/
+noncomputable def Table.rounded (d : ℕ) (ζ : ℂ) (scale : ℕ) (hs : 0 < scale) : Table d where
+  scale := scale
+  scale_pos := hs
+  error := 1
+  cosine t := round (scale * (ζ ^ t.val).re)
+  sine t := round (scale * (ζ ^ t.val).im)
+
+/-- A concrete table is accurate if its error covers the entrywise deviation from the
+rounded table at the same scale plus one unit for rounding. -/
+theorem Table.accurate_of_sub_rounded_le (a : Table d) (ζ : ℂ) {δ : ℕ}
+    (he : δ + 1 ≤ a.error)
+    (h : ∀ t, |a.cosine t - (rounded d ζ a.scale a.scale_pos).cosine t| ≤ (δ : ℤ) ∧
+      |a.sine t - (rounded d ζ a.scale a.scale_pos).sine t| ≤ (δ : ℤ)) :
+    a.Accurate ζ := by
+  have bound (z : ℤ) (x : ℝ) (hz : |z - round x| ≤ (δ : ℤ)) : |(z : ℝ) - x| ≤ a.error := by
+    have hz' : |(z : ℝ) - round x| ≤ δ := by exact_mod_cast hz
+    refine (abs_sub_le _ (round x : ℝ) _).trans ?_
+    rw [abs_sub_comm (round x : ℝ)]
+    have he' : (δ : ℝ) + 1 ≤ a.error := by exact_mod_cast he
+    exact (add_le_add hz' ((abs_sub_round x).trans (by norm_num : (1 : ℝ) / 2 ≤ 1))).trans he'
+  intro t
+  exact ⟨bound _ _ (h t).1, bound _ _ (h t).2⟩
+
+/-- The rounded table is accurate at every positive scale, even without a root hypothesis. -/
+theorem Table.accurate_rounded (d : ℕ) (ζ : ℂ) (scale : ℕ) (hs : 0 < scale) :
+    (rounded d ζ scale hs).Accurate ζ := by
+  apply accurate_of_sub_rounded_le _ _ (δ := 0) le_rfl
+  intro t
+  simp [rounded]
+
 /-- Exponent reduced modulo the period of the table. -/
 def index (k : ℕ) (j : Fin d) : Fin (2 * d) :=
   ⟨(2 * k + 1) * j.val % (2 * d), Nat.mod_lt _ (by have := j.isLt; omega)⟩
@@ -66,6 +101,20 @@ def accumulate (f : Fin (2 * d) → ℤ) (c : Fin d → ℤ) (k : ℕ) : ℤ :=
 /-- Worst-case error of either coordinate of the scaled evaluation. -/
 def radius (a : Table d) (c : Fin d → ℤ) : ℤ :=
   a.error * ∑ j, |c j|
+
+/-- For coefficients of magnitude at most two, the counts of ones and twos in absolute
+value determine the coordinate error radius. -/
+theorem radius_eq_of_counts (a : Table d) (c : Fin d → ℤ) {u v : ℕ}
+    (hb : ∀ i, (c i).natAbs ≤ 2)
+    (hu : #{i | (c i).natAbs = 1} = u) (hv : #{i | (c i).natAbs = 2} = v) :
+    radius a c = (a.error : ℤ) * (u + 2 * v : ℤ) := by
+  have entry (i : Fin d) : |c i| = (if (c i).natAbs = 1 then 1 else 0) +
+      2 * (if (c i).natAbs = 2 then 1 else 0) := by
+    have := hb i
+    rw [← Int.natCast_natAbs]
+    split_ifs <;> omega
+  simp_rw [radius, entry, Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.sum_filter]
+  simp [hu, hv]
 
 /-- Squared distance to the farthest corner of the coordinate enclosure. -/
 def upperSq (a : Table d) (c : Fin d → ℤ) (k : ℕ) : ℤ :=
