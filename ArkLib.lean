@@ -701,6 +701,7 @@ public import ArkLib.Data.Lattices.CyclotomicRing.Galois.Trace
 public import ArkLib.Data.Lattices.CyclotomicRing.Inverse
 public import ArkLib.Data.Lattices.CyclotomicRing.NormBounds
 public import ArkLib.Data.Lattices.CyclotomicRing.NormBounds.Basic
+public import ArkLib.Data.Lattices.CyclotomicRing.NormBounds.FilterAcceptance
 public import ArkLib.Data.Lattices.CyclotomicRing.NormBounds.LsCore
 public import ArkLib.Data.Lattices.CyclotomicRing.NormBounds.LyubashevskySeiler
 public import ArkLib.Data.Lattices.CyclotomicRing.NormBounds.MicciancioYoung
