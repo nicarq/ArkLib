@@ -8,6 +8,7 @@ canonical_url: https://eprint.iacr.org/2026/1983
 source_metadata: ../sources/DBKVBGLZT26/metadata.yml
 status: seeded
 related_modules:
+  - ArkLib/Commitments/Functional/Akita/PartialBinding.lean
   - ArkLib/OracleReduction/Security/CoordinateWiseSpecialSoundness/Layout.lean
   - ArkLib/Data/Lattices/CyclotomicRing/SetupView.lean
   - ArkLib/Data/Lattices/CyclotomicRing/SharedSetup.lean
@@ -35,6 +36,14 @@ layer is milestone M0 ([#1472](https://github.com/Verified-zkEVM/ArkLib/issues/1
 
 ## What ArkLib Uses From This Paper
 
+- **Equation (70) and Table 3 (uncompressed partial evaluations).**
+  [`successTag_of_partial_collision`](../../../ArkLib/Commitments/Functional/Akita/PartialBinding.lean)
+  takes two distinct digit vectors for the same payload and matrix view. For each opening,
+  a fixed quotient passes the row checks at twice the common degree bound in distinct
+  points. A range sum vanishes on a tree with distinct siblings. These checks imply
+  that the difference is a nonzero kernel vector of coefficient norm at most `b − 1`.
+  This gives the success event of Lemma 10.20 for the selected tag. The caller supplies
+  the openings, the coefficient locations and a common balanced alphabet of size `b`.
 - **Corollary 10.11 (heterogeneous-coordinate CWSS accounting).** A round samples a tuple over
   sets `X_{i,u}` and needs `k_{i,u}` distinct values at coordinate `u`. ArkLib renders the star
   condition as `CoordinateWise.IsBlockSpecialSoundFamily`, one star with an alphabet and a
