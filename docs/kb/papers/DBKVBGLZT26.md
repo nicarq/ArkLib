@@ -12,6 +12,7 @@ related_modules:
   - ArkLib/OracleReduction/Security/CoordinateWiseSpecialSoundness/BlockStructure.lean
   - ArkLib/OracleReduction/Security/CoordinateWiseSpecialSoundness/LayoutVecTree.lean
   - ArkLib/ProofSystem/VanishingCheck/DigitRange.lean
+  - ArkLib/ProofSystem/VanishingCheck/DigitRangeStage.lean
   - ArkLib/OracleReduction/Security/CoordinateWiseSpecialSoundness/LayoutBlockFinder.lean
   - ArkLib/OracleReduction/Security/CoordinateWiseSpecialSoundness/BlockComposition.lean
   - ArkLib/OracleReduction/Security/CoordinateWiseSpecialSoundness/LayoutTreeFinder.lean
@@ -70,8 +71,17 @@ layer is milestone M0 ([#1472](https://github.com/Verified-zkEVM/ArkLib/issues/1
   Boolean evaluations are the weighted residuals, membership in `Sumcheck.sumcheckLang`
   is equivalent to the claimed value of the range sum.
   Under the same hypotheses over a prime field, each selected centered
-  digit has absolute value at most half the alphabet size. The individual sum-check stages
-  and their extraction costs remain open.
+  digit has absolute value at most half the alphabet size.
+- [Digit range stage](../../../ArkLib/ProofSystem/VanishingCheck/DigitRangeStage.lean)
+  uses the equality-factored rounds of §3.5 for one product level of §6.1 without
+  norm fusion. The input interpolates the pointwise products at a common point.
+  The output multiplies the child interpolants at the round challenges. At the
+  leaves, all of these values depend on one evaluation of the interpolant of
+  `w(x)(w(x) + 1)`. The prover sends the `d` nonconstant coefficients of each
+  degree-at-most-`d` message. The verifier recovers its constant from the target.
+  Even if every round check passes, the output claim can be false.
+  At any common point, `mem_next_stage_language` identifies the following input
+  with a weighted sum of the child evaluations, ordered by parent and then by child.
 - [`ArkLib/OracleReduction/Security/CoordinateWiseSpecialSoundness/LayoutBlockFinder.lean`](../../../ArkLib/OracleReduction/Security/CoordinateWiseSpecialSoundness/LayoutBlockFinder.lean)
   relates a block to VCVio's block finder: a family of `1 + ∑ u, (k u - 1)` points is a star
   exactly when its image is a block star (`isBlockSpecialSoundFamily_iff_isBlockSpecialSound`),
@@ -118,6 +128,15 @@ layer is milestone M0 ([#1472](https://github.com/Verified-zkEVM/ArkLib/issues/1
 
 ## Known Divergences From ArkLib
 
+- `DigitRange.stage` permits any arity, offsets and fixed weights at a common point.
+  The root uses the binary or quaternary product for each of the five bases in §6.1.
+  For fixed child oracles derived from the witness, `pr_stage_valid_le` gives ordinary
+  soundness error at most `k d / |F|` from a false aggregate in `k` variables.
+  `pr_root_valid_le` starts from a bad digit and adds `k / |F|` for drawing the point.
+  The decoded round polynomial has degree at most `d`, giving ordinary soundness
+  error at most `d / |F|` per round for acceptance with a true output.
+  Equation (187) charges `(d + 1) / |F|` per coordinate for interactive knowledge
+  error and includes a separate term for fresh batching across levels.
 - `BlockCWSSStructure` is a temporary name. It coexists with `CWSSStructure` while the consumers
   of the latter move over. Then it takes the name `CWSSStructure`, and today's structure becomes
   `HomogeneousCWSSStructure`. The star family carries the temporary name
@@ -133,6 +152,9 @@ layer is milestone M0 ([#1472](https://github.com/Verified-zkEVM/ArkLib/issues/1
 
 ## Open Formalization Gaps
 
+- For the digit tree, the verifier still needs to receive the intermediate claims
+  and sample fresh weights after fixing them. Binding the final evaluation to the
+  witness, norm fusion and the extraction costs in Lemma 10.37 remain open.
 - The knowledge error and expected tree size of Corollary 10.11 and Lemma 10.14 (i) as statements
   about an extractor. The tree finder of a layout exists (`Layout.isTreeFinder_treeFinder`, with
   error `Layout.error` and cost `Layout.arity`). Three pieces remain: a finder over every block of
