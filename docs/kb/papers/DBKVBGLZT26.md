@@ -8,6 +8,8 @@ canonical_url: https://eprint.iacr.org/2026/1983
 source_metadata: ../sources/DBKVBGLZT26/metadata.yml
 status: seeded
 related_modules:
+  - ArkLib/Commitments/Functional/Akita/Slicing.lean
+  - ArkLib/Commitments/Functional/Akita/SourceBinding.lean
   - ArkLib/OracleReduction/Security/CoordinateWiseSpecialSoundness/Layout.lean
   - ArkLib/Data/Lattices/CyclotomicRing/SetupView.lean
   - ArkLib/Data/Lattices/CyclotomicRing/SharedSetup.lean
@@ -35,6 +37,17 @@ layer is milestone M0 ([#1472](https://github.com/Verified-zkEVM/ArkLib/issues/1
 
 ## What ArkLib Uses From This Paper
 
+- **Sliced source commitment (§4.5, Definition 10.21 and Corollary 10.25).**
+  [The layout](../../../ArkLib/Commitments/Functional/Akita/Slicing.lean) implements
+  (43) and (44), including padding within each polynomial and the change of ring degree.
+  Every input coefficient is zero or reads one fixed inner coefficient. The full family
+  of inputs determines all the digits.
+  [Source binding](../../../ArkLib/Commitments/Functional/Akita/SourceBinding.lean)
+  compares two certified openings of the same stack (45). If the source projections
+  differ, `SourceShape.accepts_collision` verifies a nonzero kernel vector for one of
+  the two matrices. The outer radius is the certified alphabet diameter. The inner
+  radius uses both coefficient profiles as in (174). Different decoded tables suffice
+  for any fixed decoder of the recomposed blocks.
 - **Corollary 10.11 (heterogeneous-coordinate CWSS accounting).** A round samples a tuple over
   sets `X_{i,u}` and needs `k_{i,u}` distinct values at coordinate `u`. ArkLib renders the star
   condition as `CoordinateWise.IsBlockSpecialSoundFamily`, one star with an alphabet and a
@@ -142,6 +155,12 @@ layer is milestone M0 ([#1472](https://github.com/Verified-zkEVM/ArkLib/issues/1
 
 ## Known Divergences From ArkLib
 
+- Source binding takes the two matrices as inputs and uses the uncompressed rows.
+  It permits any positive slice count, including empty slices. It derives the message
+  on stored blocks and leaves unpacking and grid extension to the fixed decoder.
+  It compares two coefficient certificates on a common layout and alphabet from the
+  range check. It does not compare arbitrary schedules, use Euclidean certificates
+  or extract these certificates from transcripts.
 - `BlockCWSSStructure` is a temporary name. It coexists with `CWSSStructure` while the consumers
   of the latter move over. Then it takes the name `CWSSStructure`, and today's structure becomes
   `HomogeneousCWSSStructure`. The star family carries the temporary name
