@@ -10,6 +10,7 @@ status: seeded
 related_modules:
   - ArkLib/Commitments/Functional/Akita/Slicing.lean
   - ArkLib/Commitments/Functional/Akita/SourceBinding.lean
+  - ArkLib/Commitments/Functional/Akita/WeakBinding.lean
   - ArkLib/OracleReduction/Security/CoordinateWiseSpecialSoundness/Layout.lean
   - ArkLib/Data/Lattices/CyclotomicRing/SetupView.lean
   - ArkLib/Data/Lattices/CyclotomicRing/SharedSetup.lean
@@ -48,6 +49,18 @@ layer is milestone M0 ([#1472](https://github.com/Verified-zkEVM/ArkLib/issues/1
   the two matrices. The outer radius is the certified alphabet diameter. The inner
   radius uses both coefficient profiles as in (174). Different decoded tables suffice
   for any fixed decoder of the recomposed blocks.
+- **One-group weak binding (Definition 10.22 and Lemma 10.23).**
+  [WeakBinding](../../../ArkLib/Commitments/Functional/Akita/WeakBinding.lean) adds
+  the unsliced partial commitment (70) to the sliced source commitment. The trace
+  route reconstructs each partial across native subcolumns, checks its contraction
+  against the source (66) and checks the batched scalar target (101).
+  `FoldShape.accepts_collision` needs just the certified source and partial rows.
+  It verifies a solution for D if partial digits differ. Otherwise, a difference in
+  the source projection gives a solution for A or B. `FoldShape.successTag_of_weak`
+  connects this reduction to the success test of Lemma 10.20 on any common setup
+  with the specified views. For A, the test uses the upper bound κ′β + κβ′ from
+  the profiles in (174). For B and D, it uses the certified alphabet diameter.
+  A change of certificate factors alone does not count.
 - **Corollary 10.11 (heterogeneous-coordinate CWSS accounting).** A round samples a tuple over
   sets `X_{i,u}` and needs `k_{i,u}` distinct values at coordinate `u`. ArkLib renders the star
   condition as `CoordinateWise.IsBlockSpecialSoundFamily`, one star with an alphabet and a
@@ -155,6 +168,12 @@ layer is milestone M0 ([#1472](https://github.com/Verified-zkEVM/ArkLib/issues/1
 
 ## Known Divergences From ArkLib
 
+- Weak binding covers a single uncompressed group with coefficient bounds. It permits
+  arbitrary position weights and scalar observations. The claim weights incorporate
+  the tensor factor θ in (101). The caller supplies these maps, the two weak openings
+  and their factors in the inner ring. The result does not derive the maps from an
+  opening point, construct a transcript tree, or bound the probability of finding
+  a collision.
 - Source binding takes the two matrices as inputs and uses the uncompressed rows.
   It permits any positive slice count, including empty slices. It derives the message
   on stored blocks and leaves unpacking and grid extension to the fixed decoder.
