@@ -11,6 +11,7 @@ related_modules:
   - ArkLib/Commitments/Functional/Akita/Slicing.lean
   - ArkLib/Commitments/Functional/Akita/SourceBinding.lean
   - ArkLib/Commitments/Functional/Akita/WeakBinding.lean
+  - ArkLib/Commitments/Functional/Akita/TraceEvaluation.lean
   - ArkLib/OracleReduction/Security/CoordinateWiseSpecialSoundness/Layout.lean
   - ArkLib/Data/Lattices/CyclotomicRing/SetupView.lean
   - ArkLib/Data/Lattices/CyclotomicRing/SharedSetup.lean
@@ -61,6 +62,19 @@ layer is milestone M0 ([#1472](https://github.com/Verified-zkEVM/ArkLib/issues/1
   with the specified views. For A, the test uses the upper bound κ′β + κβ′ from
   the profiles in (174). For B and D, it uses the certified alphabet diameter.
   A change of certificate factors alone does not count.
+- **Evaluation trace for one opening group (65)–(66) and (95)–(98).**
+  [TraceEvaluation](../../../ArkLib/Commitments/Functional/Akita/TraceEvaluation.lean)
+  derives the weights and observation from the packed opening point. CompPoly puts
+  the low bits first, so the vector lists packing, position and block coordinates.
+  Each block has exactly 2^posBits positions. Only the block axis admits padding.
+  `TracePoint.traceDot_eq` identifies the normalized trace with a dot product
+  against the inverse of ψ. Pairing against unit vectors decodes each stored
+  coordinate. Absent blocks contribute zeros. `TracePoint.trace_eq_iff` clears
+  the invertible denominator d_A/k in (97). `TracePoint.row_eq_eval` identifies
+  the left side of (98), computed on full-ring partials, with the multilinear
+  evaluation of the decoded table.
+  `Opening.weak_iff_trace` identifies the weak opening with authentication, correct
+  partials and a single weighted evaluation of the decoded messages.
 - **Corollary 10.11 (heterogeneous-coordinate CWSS accounting).** A round samples a tuple over
   sets `X_{i,u}` and needs `k_{i,u}` distinct values at coordinate `u`. ArkLib renders the star
   condition as `CoordinateWise.IsBlockSpecialSoundFamily`, one star with an alphabet and a
@@ -168,12 +182,17 @@ layer is milestone M0 ([#1472](https://github.com/Verified-zkEVM/ArkLib/issues/1
 
 ## Known Divergences From ArkLib
 
-- Weak binding covers a single uncompressed group with coefficient bounds. It permits
-  arbitrary position weights and scalar observations. The claim weights incorporate
-  the tensor factor θ in (101). The caller supplies these maps, the two weak openings
-  and their factors in the inner ring. The result does not derive the maps from an
-  opening point, construct a transcript tree, or bound the probability of finding
-  a collision.
+- Weak binding covers a single uncompressed group with coefficient bounds. The
+  collision theorem allows arbitrary position weights and scalar observations.
+  It takes two weak openings and their factors in the inner ring. Constructing a
+  transcript tree and bounding the probability of a collision remain open.
+- The trace specialization starts at a common packed point after tensor reduction.
+  It uses the fixed subring for an odd prime q and 2k dividing d_A, without needing
+  a field structure on this subring. For (101), the caller supplies weights ϑθ
+  and target ∑ ϑ · ṽ, where ṽ already includes the tensor factor θ. For arbitrary
+  weights the resulting equation alone cannot determine each claim's value.
+  This leaves the tensor protocol and its nonzero check, the digit weights (99)
+  and the probability bound for public batching outside the result.
 - Source binding takes the two matrices as inputs and uses the uncompressed rows.
   It permits any positive slice count, including empty slices. It derives the message
   on stored blocks and leaves unpacking and grid extension to the fixed decoder.
