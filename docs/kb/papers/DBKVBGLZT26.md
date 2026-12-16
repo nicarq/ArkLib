@@ -13,6 +13,7 @@ related_modules:
   - ArkLib/OracleReduction/Security/CoordinateWiseSpecialSoundness/LayoutVecTree.lean
   - ArkLib/ProofSystem/VanishingCheck/DigitRange.lean
   - ArkLib/ProofSystem/VanishingCheck/DigitRangeStage.lean
+  - ArkLib/ProofSystem/VanishingCheck/DigitRangeFrontier.lean
   - ArkLib/OracleReduction/Security/CoordinateWiseSpecialSoundness/LayoutBlockFinder.lean
   - ArkLib/OracleReduction/Security/CoordinateWiseSpecialSoundness/BlockComposition.lean
   - ArkLib/OracleReduction/Security/CoordinateWiseSpecialSoundness/LayoutTreeFinder.lean
@@ -82,6 +83,15 @@ layer is milestone M0 ([#1472](https://github.com/Verified-zkEVM/ArkLib/issues/1
   Even if every round check passes, the output claim can be false.
   At any common point, `mem_next_stage_language` identifies the following input
   with a weighted sum of the child evaluations, ordered by parent and then by child.
+- [Digit range frontier](../../../ArkLib/ProofSystem/VanishingCheck/DigitRangeFrontier.lean)
+  joins two successive product levels of §6.1. The verifier receives all `n` child
+  claims and checks that their weighted products give the preceding target. It then
+  draws a seed `ρ` and uses successive powers starting at `1` to batch the claims
+  at the preceding challenge point. The next quaternary level uses §3.5.
+  `validAcceptance_stage_iff_mem` relates the first decoded transcript to this input.
+  `validAcceptance_transition_iff` gives the equations for the new transcript.
+  If another product level follows, `validAcceptance_transition_iff_mem` identifies
+  its input using the weights determined by the previous seed.
 - [`ArkLib/OracleReduction/Security/CoordinateWiseSpecialSoundness/LayoutBlockFinder.lean`](../../../ArkLib/OracleReduction/Security/CoordinateWiseSpecialSoundness/LayoutBlockFinder.lean)
   relates a block to VCVio's block finder: a family of `1 + ∑ u, (k u - 1)` points is a star
   exactly when its image is a block star (`isBlockSpecialSoundFamily_iff_isBlockSpecialSound`),
@@ -137,6 +147,12 @@ layer is milestone M0 ([#1472](https://github.com/Verified-zkEVM/ArkLib/issues/1
   error at most `d / |F|` per round for acceptance with a true output.
   Equation (187) charges `(d + 1) / |F|` per coordinate for interactive knowledge
   error and includes a separate term for fresh batching across levels.
+- `Frontier.transition` allows any preceding arity and weights and any fixed
+  multilinear input oracles. For a false input, `pr_transition_valid_le` bounds the
+  probability of acceptance with a true output by `(n - 1 + 4k) / |F|`. The first
+  term matches the frontier term in (187). The second covers the next unfused
+  rounds. The round-by-round knowledge theorem uses a `Unit` witness for the oracle
+  claims. It supplies no extractor for the underlying digit table.
 - `BlockCWSSStructure` is a temporary name. It coexists with `CWSSStructure` while the consumers
   of the latter move over. Then it takes the name `CWSSStructure`, and today's structure becomes
   `HomogeneousCWSSStructure`. The star family carries the temporary name
@@ -152,9 +168,9 @@ layer is milestone M0 ([#1472](https://github.com/Verified-zkEVM/ArkLib/issues/1
 
 ## Open Formalization Gaps
 
-- For the digit tree, the verifier still needs to receive the intermediate claims
-  and sample fresh weights after fixing them. Binding the final evaluation to the
-  witness, norm fusion and the extraction costs in Lemma 10.37 remain open.
+- The digit tree still needs one protocol that threads the challenge point and
+  weights through all levels and binds the final evaluation to the witness.
+  Norm fusion and the full interactive knowledge bound of Lemma 10.37 remain open.
 - The knowledge error and expected tree size of Corollary 10.11 and Lemma 10.14 (i) as statements
   about an extractor. The tree finder of a layout exists (`Layout.isTreeFinder_treeFinder`, with
   error `Layout.error` and cost `Layout.arity`). Three pieces remain: a finder over every block of
