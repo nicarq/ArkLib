@@ -1,0 +1,14 @@
+case	images	pairs	residual_slots	residual_words	max_images_one_row
+signed	142	986	20	2560	17
+dense	154	1265	18	2304	19
+single	111	583	20	2560	13
+left	119	747	18	2304	15
+right	116	658	20	2560	14
+zero	125	734	20	2560	14
+scatter6	215	2589	18	2304	27
+scatter56	206	2935	14	1792	30
+constant	180	2610	12	1536	30
+alternating	180	2610	12	1536	30
+field	180	2610	12	1536	30
+scatterRankOne	135	985	18	2304	17
+scatterEdge	122	720	20	2560	14

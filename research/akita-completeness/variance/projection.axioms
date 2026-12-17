@@ -1,0 +1,4 @@
+'ImageVariance.directionSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ImageVariance.contractedRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ImageVariance.kernelSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ImageVariance.compressible' depends on axioms: [propext, Classical.choice, Quot.sound]

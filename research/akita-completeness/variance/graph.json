@@ -1,0 +1,46 @@
+[
+  {
+    "id": "2026/269",
+    "title": "Exact Error Analysis for Blind Rotation in Fully Homomorphic Encryption",
+    "source_url": "https://eprint.iacr.org/2026/269",
+    "pdf_sha256": "7ba1c6f3af31e03142c4d97125b3b5986c0cd0d505c973a0e629eb08ae33194f",
+    "route": "matched_claim",
+    "query": "How do proofs bound the variance of norms with dependent rows through conditioning on a common random matrix, pairwise independence or the second moment method?",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "8c30f57840d872cff265f50e9cc3453ba49422045fb6b57a2ef3621795778159",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/269/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=56"
+  },
+  {
+    "id": "2026/2357",
+    "title": "Rare-Event Decorrelation for Linear Tests of Low-Complexity Pseudorandom Functions",
+    "source_url": "https://eprint.iacr.org/2026/2357",
+    "pdf_sha256": "e8a7e188275a9673dc3d4c26a28179dfbb3c864a83f399b80e429ec78e45322a",
+    "route": "matched_claim",
+    "query": "How do proofs bound the variance of norms with dependent rows through conditioning on a common random matrix, pairwise independence or the second moment method?",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "592821deec457f833c8f91355a337255a5b9da027ab7d7a278bdd012b541b7a7",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2357/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=18"
+  },
+  {
+    "id": "2025/1562",
+    "title": "Formally Verified Correctness Bounds for Lattice-Based Cryptography",
+    "source_url": "https://eprint.iacr.org/2025/1562",
+    "pdf_sha256": "33b9e0eeeb278f50ebfaae5f3b18eb4d156317a2c55c3253abd3b6297da53e6d",
+    "route": "matched_claim",
+    "query": "Efron Stein inequality martingale variance method of bounded differences for correlated lattice rounding coefficients common random input",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "96409b3b81f461fde3199516e59beb99821ae8420d3303199bbf296125834082",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2025/1562/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=10"
+  },
+  {
+    "id": "2025/2035",
+    "title": "Multivariate Commitments and Signatures with Efficient Protocols",
+    "source_url": "https://eprint.iacr.org/2025/2035",
+    "pdf_sha256": "6fe3531109ca6c9363da53f65f53253f5a619ecbfabb0a7284c829f2beae2eea",
+    "route": "matched_claim",
+    "query": "random linear map two inputs rank deficient pairwise independence leftover hash lemma conditional side information lattice proof modular inner products",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "95e2419557caca2a14433847eb82aa3b5cfde71bb2ed9cfb004193c22fff2035",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2025/2035/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=39"
+  }
+]

@@ -2,6 +2,10 @@
 
 Private research record, updated 17 December 2026. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## How much shared setup must remain random
+
+The [conditional variance calculation](variance/README.md) averages over 111 to 215 of the 300 T2 images in each of 13 saved observations. The largest conditional upper bound for reaching L3 and exhausting its coefficient attempts is 0.9106%. The [two-direction argument](variance/projection.md) preserves the required pair laws with at most two hidden ring elements per active setup row. The [remaining bounds](variance/argument.md#what-remains-over-earlier-prefixes) concern the variation of earlier honest histories for an arbitrary fixed root. The schedule stays at 73,231 bytes.
+
 ## Middle-digit moments and the earlier average
 
 The [harmonic calculation](harmonics/README.md) lowers the largest conditional upper bound for reaching L3 and exhausting its coefficient attempts from 2.6439% to 0.8925% on the same 13 earlier inputs. The [two-column criterion](harmonics/pairs.md) gives explicit sufficient mean and variance bounds for a 1% L3 estimate. Those moments over honest earlier histories remain open. A [separate polynomial bound](harmonics/averaging.md) reduces averaging over earlier histories to products of at most six column costs while keeping repeated indices and shared setup. Its largest value on the same inputs is 0.9747%. The honest earlier moments, later folds and other stops still need bounds. The proof size remains 73,231 bytes.

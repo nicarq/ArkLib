@@ -1,0 +1,55 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Schedule fixed. Response radices and depths [(8, 6), (16, 3), (16, 3), (32, 2)]
+signed active 17
+dense active 19
+single active 13
+left active 15
+right active 14
+zero active 14
+constant projected rank 30
+constant projected rank 30
+constant active 30
+constant-shift active 30
+alternating projected rank 30
+alternating projected rank 30
+alternating active 30
+alternating-shift active 30
+field projected rank 30
+field projected rank 30
+field active 30
+field-shift active 30
+scatter6 active 27
+scatter56 active 30
+scatterRankOne active 17
+scatterEdge active 14
+Checked the 30 support layers, vertices, phase and moment constants, and even edge patterns.
+Checked both planes of scatter6.
+Checked both planes of dense.
+Checked both planes of scatter56.
+Checked both planes of field.
+Checked both planes of constant.
+Checked both planes of alternating.
+Checked the harmonic tables of scatter6.
+Checked the harmonic tables of dense.
+Checked the harmonic tables of field.
+Checked the harmonic tables of scatter56.
+Checked the harmonic tables of constant.
+Checked the harmonic tables of alternating.
+case	images	minors	failed	shared	unproved	upper_ppm
+signed	142	986	0	1680	0	2714
+dense	154	1265	0	1764	0	6347
+single	111	583	0	1456	0	1402
+left	119	747	0	1652	0	2100
+right	116	658	0	1484	0	1682
+zero	125	734	0	1736	0	1547
+scatter6	215	2589	0	1792	0	8842
+scatter56	206	2935	0	1792	0	8222
+constant	180	2610	0	1792	0	8987
+alternating	180	2610	0	1792	0	8909
+field	180	2610	0	1792	0	9106
+scatterRankOne	135	985	0	1764	0	7213
+scatterEdge	122	720	0	1680	0	1781
+Matched the variance axiom lists.
+Rechecked 20032 projected pairs with polynomial products.
+Verified 91358 distinct prices with rational tangents.
+Matched all 13 exterior certificates.
