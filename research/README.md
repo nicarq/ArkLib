@@ -2,7 +2,9 @@
 
 The [research log](akita-completeness/README.md) records attempts to justify honest witness bounds at the original proof size. The full completeness claim is open. This private working archive includes source snapshots, research correspondence with a model, machine-local paths, experimental data, failure cases, proofs and reproduction logs. Keep it local. Any future public contribution needs separate preparation and attribution.
 
-Start with the [dependent-image result and weighted assessment](akita-completeness/defect/README.md). One independent later image can suffice when it occurs with suitable coefficients. The [carry argument](akita-completeness/defect/elimination.md) includes signed ratios and doubling, and the [output estimates](akita-completeness/defect/head.md) cover the first strip under an explicit support condition.
+Start with the [opposite-sign and identical-row results](akita-completeness/strips/README.md). The [sign estimate](akita-completeness/strips/sign.md) limits how many coordinates remain after eliminating fixed openings. [Interpolation across outputs](akita-completeness/strips/within.md) covers further cases, including inputs with five nonzero early images.
+
+See the [dependent-image result and weighted assessment](akita-completeness/defect/README.md). One independent later image can suffice when it occurs with suitable coefficients. The [carry argument](akita-completeness/defect/elimination.md) includes signed ratios and doubling, and the [output estimates](akita-completeness/defect/head.md) cover the first strip under an explicit support condition.
 
 See the [six-position result and weighted assessment](akita-completeness/planes/README.md). The [digit estimates](akita-completeness/planes/counting.md) permit two low digits to determine the response. [Matching addresses](akita-completeness/planes/paired.md) and [independent later images](akita-completeness/planes/later.md) also cover examples at full local rank. The three new classes retain the original proof size and require explicit root conditions.
 
@@ -49,6 +51,7 @@ bash fifteen/replay.sh
 bash coincident/replay.sh
 bash planes/replay.sh
 bash defect/replay.sh
+bash strips/replay.sh
 ~~~
 
 The pivots replay downloads eight hash-checked Lean modules into a temporary directory. For an offline run, set AKITA_SOURCE_CACHE as described in the [reproduction guide](akita-completeness/reach/README.md#source-review-and-replay) and omit --fetch. The reference replay checks the L3 results and eleven physical inputs. The digits replay checks the joint estimates and cyclic ranks. The columns replay checks the signed tails and the squared excess of each history. The excess replay checks the shared-point bound, exact digit moments, and which partial-opening coordinates can vary. The retained replay checks the local rank criteria, the change of setup law and both block choices against the same eleven inputs. The shifts replay adds a rank-one input and an exact setup reuse case, checks the predicted active rows and verifies the opening charges. The recheck regenerates all seven earlier cases with the schedule’s base-8 root response.

@@ -1,0 +1,101 @@
+[
+  {
+    "id": "2026/553",
+    "title": "Graph-based Asynchrony with Quasilinear Complexity for Any Linear Verifiable Secret Sharing Scheme",
+    "source_url": "https://eprint.iacr.org/2026/553",
+    "pdf_sha256": "8ffed06905aed3016b2ecc2df9f71614b6e12280e7e3d4f713706d3c9a91f460",
+    "route": "matched_claim",
+    "query": "Which works use recovery sets of linear codes to reconstruct coordinates as linear combinations via a dual code?",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "0156bedeb5d9ccd544f8183f30fa08688bbc6808851b410eea7b45be9635a7d0",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/553/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=5"
+  },
+  {
+    "id": "2025/2065",
+    "title": "TensorSwitch: Nearly Optimal Polynomial Commitments from Tensor Codes",
+    "source_url": "https://eprint.iacr.org/2025/2065",
+    "pdf_sha256": "5ab87ee5c9a25cb8f6321d0b406813fc50a697c001609027adc78b639f223a29",
+    "route": "matched_claim",
+    "query": "erasure recovery low rank matrix codes tensor products interpolation decoding linear combinations probes",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "ec8dcebaa3c3bf65719f253bc6a87b33c63f4c530249df98ec4355fad0029d75",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2025/2065/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=32"
+  },
+  {
+    "id": "2026/2147",
+    "title": "ReedWeave: Faster Reed-Solomon Polynomial Commitments from Interleaving and Folding",
+    "source_url": "https://eprint.iacr.org/2026/2147",
+    "pdf_sha256": "aa4ad54e4b0fd39373fd594f863a7270d52493c51c2a4df3ee1b2b1cf52d064c",
+    "route": "matched_claim",
+    "query": "cross-interleaved code folding correlated agreement Reed Solomon simultaneous interpolation shift disjoint blocks",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "0e43840148f6ba2c9dc9ad1c148b6f023c28671cff8fa9c76ec95e7e2e6d2997",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2147/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=3"
+  },
+  {
+    "id": "2026/891",
+    "title": "Interleaving Stability for Mutual Correlated Agreement and Curve Decodability",
+    "source_url": "https://eprint.iacr.org/2026/891",
+    "pdf_sha256": "377a34016b7e813e64961a94a04b01571664c63ec1ccbd9802455f3c7822645a",
+    "route": "matched_claim",
+    "query": "cross-interleaved code folding correlated agreement Reed Solomon simultaneous interpolation shift disjoint blocks",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "eaecc39556159b34aec68aa5bdcfb96876f9105622b9ab006cd5e9115762be2b",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/891/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=9"
+  },
+  {
+    "id": "2026/359",
+    "title": "Cyclo: Lightweight Lattice-based Folding via Partial Range Checks",
+    "source_url": "https://eprint.iacr.org/2026/359",
+    "pdf_sha256": "4e82fee95fa683f9e245a5773c83415d2ee64eed40680f401948a01e6b2880e3",
+    "route": "matched_claim",
+    "query": "folding witness growth completeness error small lattice challenge norm recursive norm bounding without heuristic",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "992e1692c6aba175771535ff5504e5edda217181cea0e1f7f4ca7ec2f9b69f69",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/359/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=10"
+  },
+  {
+    "id": "2026/1809",
+    "title": "PikkuFold: Efficient Folding in a Few Kilobytes",
+    "source_url": "https://eprint.iacr.org/2026/1809",
+    "pdf_sha256": "8cbfa85c60cca0955a9339983fff6f1109368de8fc2422c3e15a381940131350",
+    "route": "matched_claim",
+    "query": "folding witness growth completeness error small lattice challenge norm recursive norm bounding without heuristic",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "8120ac4d5169be6878c54d5fa7b6ecb25f0c354f6e10031bbd11a9ef5b1806ce",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/1809/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=13"
+  },
+  {
+    "id": "2026/721",
+    "title": "Improving LatticeFold+ with ℓ2-norm Checks",
+    "source_url": "https://eprint.iacr.org/2026/721",
+    "pdf_sha256": "0e7603af730f88783f98087dea09ebbd52850f6877530004842d0ca45193844b",
+    "route": "matched_claim",
+    "query": "folding witness growth completeness error small lattice challenge norm recursive norm bounding without heuristic",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "e81de41ad1b0e969b8f16424898b87d42450b0f603d68f66892f28ebf58b29aa",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/721/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=8"
+  },
+  {
+    "id": "2023/1220",
+    "title": "Advances in Reed-Solomon Code-Based Masking and Application to ML-KEM",
+    "source_url": "https://eprint.iacr.org/2023/1220",
+    "pdf_sha256": "5c2b9950aaa93eec983f555d898f63671afb23ae11a0f657274e056eedf26e8b",
+    "route": "matched_claim",
+    "query": "univariate polynomial multiplication subspaces degree dimensions product code growth of Schur powers with Reed Solomon consecutive shifts",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "eb53f4a5b7cfdf8349614d56799c68fed1df5d0761acd8a02a42712986eefeac",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2023/1220/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=12"
+  },
+  {
+    "id": "2020/1022",
+    "title": "Polynomial IOPs for Linear Algebra Relations",
+    "source_url": "https://eprint.iacr.org/2020/1022",
+    "pdf_sha256": "59df418288c819be24a867b148d0b531f4c8aca0b356346ed54aa8cdc310f3df",
+    "route": "matched_claim",
+    "query": "convolutional codes simultaneous polynomial relations low degree syzygies matrices approximant bases shifted linear combinations",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "73f94edb92ed6060924ff47fce3bc6919e94d9463c96fffa2fac35486d841fde",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2020/1022/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=3"
+  }
+]

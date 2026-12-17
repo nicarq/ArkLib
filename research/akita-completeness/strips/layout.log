@@ -1,0 +1,20 @@
+opposite rank 7 earlier span 7 previously open 10 recovered 10 target groups 33
+constant rank 7 earlier span 1 previously open 10 recovered 10 target groups 33
+live rank 8 earlier span 1 previously open 10 recovered 10 target groups 33
+all six damaged schedules rejected
+perturbed early bands, interpolation misses 10 sign test covers ten
+row 1 unresolved helpers [4, 5] chunks 5
+row 2 unresolved helpers [3, 4] chunks 5
+row 3 unresolved helpers [4] chunks 4
+row 4 unresolved helpers [] chunks 3
+row 5 unresolved helpers [] chunks 3
+row 6 unresolved helpers [] chunks 3
+row 7 unresolved helpers [] chunks 3
+row 8 unresolved helpers [] chunks 3
+row 9 unresolved helpers [] chunks 3
+row 0 unresolved helpers [] chunks 6
+rejected moving row zero ahead of its helpers
+grouped 8 matrix directions, ten rows, 43 targets
+grouped 9 matrix directions, ten rows, 43 targets
+grouped 10 matrix directions, ten rows, 43 targets
+rejected a group member with four chunks

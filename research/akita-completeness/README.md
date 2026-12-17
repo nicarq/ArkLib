@@ -2,6 +2,10 @@
 
 Private research record, updated 17 December 2026. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## Opposite signs and identical later rows
+
+The [new tests and weighted assessment](strips/README.md) cover the two previous controls at the original proof size. [Using opposite signs](strips/sign.md) bounds the number of field coordinates that survive after removing the openings. [Combining positions across rows](strips/within.md) covers inputs with identical later rows, including an example with eleven independent earlier matrix patterns. The [group search](strips/groups.log) also identifies a twelve-dimensional example it cannot cover. The universal count remains 126 images.
+
 ## When the later root images are dependent
 
 The [block 15 result and weighted assessment](defect/README.md) show how one independent later image can suffice for ten additional T2 outputs. The [carry calculation](defect/elimination.md#getting-another-direction-from-carries) handles doubling and unequal signed ratios with arbitrary fixed openings. The [output tests](defect/head.md) include a separate estimate for the first strip. The universal count is still 126 images. The new tests reach 136 for additional roots at the same proof size.
