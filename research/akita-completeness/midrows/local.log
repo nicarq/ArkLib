@@ -1,0 +1,12 @@
+.............
+----------------------------------------------------------------------
+Ran 13 tests in 2.312s
+
+OK
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'AkitaThree.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaThree.tripleMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaThree.recoverTap' depends on axioms: [propext, Quot.sound]
+'AkitaThree.kernelCoordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaThree.budget' depends on axioms: [propext, Quot.sound]
+PASS. Slice observations, projected rank counts, digit carries and nine-row energy arithmetic.

@@ -1,0 +1,9 @@
+Tensor factor (3276961054, 2745775019, 2772760058, 357318470)
+Root evaluation (3979860539, 2057648084, 3768202154, 173637670)
+All three partials, D0/D1, both F/H layers, q1, S2, T2 and S3 matched.
+Ring image targets 25 kernel columns [9, 10, 11, 12] ordinary B0 rank 511
+Joint dimension 3711
+Tensor factor (3276961054, 2745775019, 2772760058, 357318470)
+Root evaluation (3979860539, 2057648084, 3768202154, 173637670)
+All three partials, D0/D1, both F/H layers, q1, S2, T2 and S3 matched.
+Matched earlier observations, changed exactly T2[0,5] by the ring unit.

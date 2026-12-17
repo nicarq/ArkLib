@@ -1,0 +1,15 @@
+test_admission (__main__.Joint.test_admission) ... ok
+test_bounds (__main__.Joint.test_bounds) ... ok
+test_exact_boundaries (__main__.Joint.test_exact_boundaries) ... ok
+test_graph (__main__.Joint.test_graph) ... ok
+test_packing (__main__.Joint.test_packing) ... ok
+test_pair_dp (__main__.Joint.test_pair_dp) ... ok
+test_pair_identity (__main__.Joint.test_pair_identity) ... ok
+test_scalar_cells (__main__.Joint.test_scalar_cells) ... ok
+test_selection (__main__.Joint.test_selection) ... ok
+test_spectral_envelope (__main__.Joint.test_spectral_envelope) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.887s
+
+OK

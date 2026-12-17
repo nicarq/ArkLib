@@ -1,0 +1,2620 @@
+{
+  "query": "Akita subring coefficient packing partial opening evaluation trace direct sum check point shared tensor reduction",
+  "page": 1,
+  "limit": 6,
+  "total_results": 25,
+  "next_page": 2,
+  "next_page_url": "http://192.168.1.112:8765/v1/graph/search?q=Akita+subring+coefficient+packing+partial+opening+evaluation+trace+direct+sum+check+point+shared+tensor+reduction&limit=6&page=2&snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+  "snapshot": "f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+  "coverage": {
+    "cohort": "superneo-plus-recent-iacr-9000-v1",
+    "papers": 9001,
+    "claims": 261563,
+    "status": "research preview"
+  },
+  "ranking": {
+    "method": "bm25+denseon+graph",
+    "rrf_k": 60,
+    "candidates_per_method": 100,
+    "starting_claims": 50,
+    "reserved_graph_papers": 0
+  },
+  "results": [
+    {
+      "rank": 1,
+      "id": "2026/1983",
+      "title": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+      "pdf_sha256": "f35c9a3ae56b515789ab8ce90267d34f60785454ef0c75bfcf1470712278d5b5",
+      "source_url": "https://eprint.iacr.org/2026/1983",
+      "download_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+      "route": "matched_claim",
+      "score_type": "claim_rrf",
+      "score": 0.03252247488101534,
+      "path": [],
+      "claims": [
+        {
+          "claim_id": "9c40eda8c01485e922a936a16c84de0a31d9c4b481fbe60f59b2dafaa80f0a33",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "uses technique",
+          "object": "evaluation-trace opening",
+          "attribution": "this paper",
+          "qualifiers": "Applies tensor reduction first when extension degree k > 1; direct packing and evaluation trace both produce an ordinary recursive opening. The terminal uses evaluation trace, with identity tensor reduction when k = 1.",
+          "evidence": [
+            {
+              "chunk_id": "2c1f1c461144d106535d18d7b0c090410b85c8253814d96a21803312e49b7248",
+              "page": 29,
+              "quote": "The evaluationtrace method first applies, for k > 1, the tensor reduction of Section 3.7 and then the evaluation-trace relation. Both methods produce the same ordinary recursive opening. Section 9.3 assigns methods to nonterminal folds; the terminal uses evaluation trace, whose tensor reduction is the identity when k = 1.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=29",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=29"
+            }
+          ]
+        },
+        {
+          "claim_id": "9b200c1f5f0de64077d92cf9f60e311a395932bc69364ef08e9706608fbdbf3b",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "uses technique",
+          "object": "direct coefficient packing with subring challenges",
+          "attribution": "this paper",
+          "qualifiers": "For large early witnesses, direct coefficient packing and subring-restricted folding challenges reduce the coordinates occupied by each block’s partial evaluation.",
+          "evidence": [
+            {
+              "chunk_id": "b5e50142569a547aeb85830b386c5c298ebb6c12de79964b5a552afba5fd7fe4",
+              "page": 8,
+              "quote": "to embed evaluation claims for the large early witnesses, we pack coefficients directly into the commitment ring and restrict folding challenges to a subring, allowing each block’s partial evaluation to occupy fewer coordinates.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=8",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=8"
+            }
+          ]
+        },
+        {
+          "claim_id": "b6892b5e7eb0a8deb8e101cb9716b6ed6ca2a691ff95f411d803221dd2731959",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "uses technique",
+          "object": "shared tensor reduction",
+          "attribution": "this paper",
+          "qualifiers": "At an evaluation-trace receiver of an offloaded edge, the recursive-witness and setup-prefix instances are reduced together without identifying their potentially distinct opening points.",
+          "evidence": [
+            {
+              "chunk_id": "182ce6b465cd9ccfaf556edf7ec2268f9afb592230df4322497b1849f814788a",
+              "page": 93,
+              "quote": "At level h + 1, the witness and setup prefix are two instances, each at its own point. At an evaluationtrace receiver, Lemma 10.28 first reduces them in one shared tensor reduction, which does not identify distinct incoming opening points.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=93",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=93"
+            }
+          ]
+        },
+        {
+          "claim_id": "888e82cb79816b89a95eb799d47beafec3b68b90fc031772b442ba932f9c8632",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "uses technique",
+          "object": "shared tensor reduction",
+          "attribution": "this paper",
+          "qualifiers": "One sum-check handles evaluation-trace groups with different points and tail arities using cylindrical extensions. Groups share an extension basis and split parameter κ; the extensions change the sum-check expression, not committed vectors.",
+          "evidence": [
+            {
+              "chunk_id": "ac7b83677b2b419e86eff7e1ca96cf58340af3722ec99d17362fade6f90d05bb",
+              "page": 40,
+              "quote": "All groups use the same extension basis and split parameter κ, but their points and tail arities may differ.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=40",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=40"
+            },
+            {
+              "chunk_id": "ac7b83677b2b419e86eff7e1ca96cf58340af3722ec99d17362fade6f90d05bb",
+              "page": 40,
+              "quote": "The extension changes only the sum-check expression; it does not pad the group’s committed vector.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=40",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=40"
+            }
+          ]
+        },
+        {
+          "claim_id": "05a29801936223ee18fef97ee6839130678ded440b9c770a6c152dbef3200d41",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "characterizes",
+          "object": "direct-packing partial evaluation",
+          "attribution": "this paper",
+          "qualifiers": "Each partial has k·d_car = d_A/h_car base-field coordinates, h_car times fewer than an A-ring element. Requires k·d_car to divide d_A and sufficiently many admissible subring challenges; extra nonzero challenge coefficients can enlarge the response bound and Module-SIS collision radius.",
+          "evidence": [
+            {
+              "chunk_id": "f1dd6d0fa25cc79050e949ed0bd3be35eb2ccd880da17e4cd1735191021df814",
+              "page": 17,
+              "quote": "It has kdcar = dA/hcar base-field coordinates, a factor hcar fewer than an A-ring element.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=17",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=17"
+            },
+            {
+              "chunk_id": "f1dd6d0fa25cc79050e949ed0bd3be35eb2ccd880da17e4cd1735191021df814",
+              "page": 17,
+              "quote": "In exchange, dA must be divisible by kdcar and the smaller challenge ring must still contain enough admissible challenges. If this needs more nonzero challenge coefficients, the response bound and the Module- SIS collision radius grow, offsetting part of the saving.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=17",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=17"
+            }
+          ]
+        },
+        {
+          "claim_id": "53e9bdbd1aeb5dff5a23d3686270ec65a4ef4dc238598d8e5c893a9090f99d80",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "specifies",
+          "object": "setup-opening receiver",
+          "attribution": "this paper",
+          "qualifiers": "At an evaluation-trace receiver, setup and recursive-witness groups share a tensor reduction while retaining their own shapes and points. Fresh claim coefficients are sampled after the shared opening payload is fixed, with the first coefficient one. At most one setup opening is pending.",
+          "evidence": [
+            {
+              "chunk_id": "1109daa9cda55aa66da0d516e0de17b75bcdca854338efd6293f34b4bb2e576c",
+              "page": 63,
+              "quote": "The receiving fold checks Sh before producing any new setup claim for its successor, so at most one setup opening is pending at any time.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=63",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=63"
+            },
+            {
+              "chunk_id": "07911f0d4eb93475f8660c0be0bef2551210ce8366e34137a5273fc751b9c441",
+              "page": 64,
+              "quote": "At an evaluation-trace receiver, the setup and recursive-witness groups enter one shared tensor reduction under their own shapes and points, and the receiver samples fresh claim coefficients only after the shared opening payload is fixed, with the first coefficient equal to one.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=64",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=64"
+            }
+          ]
+        },
+        {
+          "claim_id": "c6247d9cdfac63a9f4747d56dbc15096e8b1f656e2225274a93109f8a16a8af3",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "uses technique",
+          "object": "Diamond–Posen tensor reduction with Hachi trace packing",
+          "attribution": "this paper",
+          "qualifiers": "In later evaluation-trace folds, connects the original base-field evaluation to the packed claim; the paper identifies missing binding in Hachi’s base-field shortcut. Akita’s overall knowledge soundness assumes the scheduled Module-SIS instances are hard and is proved for classical adversaries in the classical random-oracle model.",
+          "evidence": [
+            {
+              "chunk_id": "b5e50142569a547aeb85830b386c5c298ebb6c12de79964b5a552afba5fd7fe4",
+              "page": 8,
+              "quote": "In later folds, Hachi’s trace-based packing permits smaller commitment rings and shorter opening material, at the cost of using Diamond and Posen’s tensor reduction [39] to connect the original base-field evaluation to the packed claim. This reduction supplies the binding missing from Hachi’s base-field shortcut",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=8",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=8"
+            }
+          ]
+        },
+        {
+          "claim_id": "945be57e4efc6370849be10382c1ff31d6cff805c74a532a0a9c28e5314aba39",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "uses technique",
+          "object": "Diamond–Posen tensor reduction",
+          "attribution": "this paper",
+          "qualifiers": "Reduces a base-field multilinear evaluation claim at an extension-field point to one packed extension-field evaluation claim with κ fewer variables, for extension degree 2^κ.",
+          "evidence": [
+            {
+              "chunk_id": "58892b83d3a0f54c4ae2034c4d0ebfba785e4cb323510edc20a7bd94d1771246",
+              "page": 27,
+              "quote": "Diamond and Posen [39, Theorem 3.5] reduce an evaluation claim on a base-field multilinear polynomial at an extension-field point to a single evaluation claim on a packed extension-field polynomial with κ fewer variables, where 2κ is the extension degree.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=27",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=27"
+            }
+          ]
+        },
+        {
+          "claim_id": "1fc1a152de25d8a411de85866221f4bc3b2ca36bcd21390209abaeebad661673",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "specifies",
+          "object": "opening-representation schedule",
+          "attribution": "this paper",
+          "qualifiers": "Either representation can be used when its compatibility conditions hold. The analyzed schedules use direct packing at nonterminal levels 0 and 1, if present, and evaluation trace afterwards.",
+          "evidence": [
+            {
+              "chunk_id": "f1dd6d0fa25cc79050e949ed0bd3be35eb2ccd880da17e4cd1735191021df814",
+              "page": 17,
+              "quote": "Either representation is available whenever its compatibility conditions hold; the schedules analyzed in this paper fix the choice by level (127), with direct packing at nonterminal levels 0 and 1 and evaluation trace afterwards.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=17",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=17"
+            }
+          ]
+        },
+        {
+          "claim_id": "09072d10e7c775ce2f5be0dbd309e2d3f9ca7a070cde28abafddb6886ed9418f",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "requires",
+          "object": "direct-packing group compatibility",
+          "attribution": "this paper",
+          "qualifiers": "Requires k·d_car,g | d_A,g, an audited challenge family at d_car,g, and a coordinate permutation placing the position and low-coefficient axes among coordinates shared by every local projection. Otherwise claims need separate opening instances.",
+          "evidence": [
+            {
+              "chunk_id": "c29413cd8269a59da9a3aee5d1ccb94fd87a381cca75601ee2e4056cfbff3e91",
+              "page": 39,
+              "quote": "The descriptor is admissible only when kdcar,g | dA,g, an audited challenge family exists at dcar,g, and its scheduled coordinate permutation places the position and lowcoefficient axes among coordinates shared by every local projection. All claims of the group then use the same contraction Lg of Section 5.3; if no such common layout exists, the claims must be placed in separate opening instances.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=39",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=39"
+            }
+          ]
+        },
+        {
+          "claim_id": "d36c97f3becde064fa3430ab4ef33c761b3b085c9d8ccd1294d11101b132ed14",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "proposes",
+          "object": "evaluation-trace field relation",
+          "attribution": "this paper",
+          "qualifiers": "Proves the trace relation on committed opening digits rather than transmitting Hachi’s separately checked ring element, removing that element and its ring-switch quotient witness. The removed element is 4096 bytes at Hachi’s parameters.",
+          "evidence": [
+            {
+              "chunk_id": "84e1afd8eb2479f746dfd86f2b273dc303b77730b4f9d409b7256a05966472b3",
+              "page": 16,
+              "quote": "Hachi transmits the ring element vR of (2) and checks its trace separately. We instead prove (11) on the committed opening digits, removing that element (4096 bytes at Hachi’s parameters [80, §5.2]) and its ring-switch quotient witness.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=16",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=16"
+            }
+          ]
+        },
+        {
+          "claim_id": "adcfff0718084b52eb57874b1167a8f0a5d659a1858d53b16e184b5d8af42eb4",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "uses technique",
+          "object": "setup-product sum-check and quotient-free schedule restrictions",
+          "attribution": "this paper",
+          "qualifiers": "With quotient lifting, offloading may replace the A/B/D scan. Admissible schedules require quotient-free folds to scan directly and use quotient-free checking only after switching to evaluation trace, never at coefficient packing; these are schedule restrictions.",
+          "evidence": [
+            {
+              "chunk_id": "03c0ce7e3afecb31bd6ef4de877480c214133835e8bd7ecd1cc961c95d4cbf30",
+              "page": 140,
+              "quote": "With quotient lifting, verifier offloading (Section 9) may replace the A/B/D scan by the setup-product sum-check. The admissibility rules require quotient-free folds to use the direct scan; this is a restriction of the schedules, not of Lemma 7.3.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=140",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=140"
+            },
+            {
+              "chunk_id": "d8faf6c85b2919863009e568439fb4f57e94f9da2de19f5dcc0ab2c4ddaebf4d",
+              "page": 138,
+              "quote": "Admissible schedules use this route only after the switch to evaluation trace, never at a coefficient-packing fold (Definition 9.2).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=138",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=138"
+            }
+          ]
+        },
+        {
+          "claim_id": "e6de069bb0fb7a0a723341f259fb7939d084c8085851a0e4373b00ed4a8de92b",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "uses technique",
+          "object": "equality-factored sum-check coefficient omission",
+          "attribution": "this paper",
+          "qualifiers": "Sends ℓ−1 coefficients per degree-ℓ round, one fewer than the standard format. The entire round message must share one verifier-known equality factor; this applies to a standalone sum-check or a batch sharing the same equality polynomial. Otherwise only the prover-side storage saving remains.",
+          "evidence": [
+            {
+              "chunk_id": "9860d08bba24bed22a3d66e255dca63099b3f598fee90ab76a41680b2c210647",
+              "page": 26,
+              "quote": "Each round sends ℓ−1 coefficients, one fewer than the standard degree-ℓ format.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=26",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=26"
+            },
+            {
+              "chunk_id": "9860d08bba24bed22a3d66e255dca63099b3f598fee90ab76a41680b2c210647",
+              "page": 26,
+              "quote": "The coefficient omission requires the entire round message to carry one common, verifier-known equality factor. It therefore applies only when a sum-check runs alone or is batched with instances that share the same eqe (τ, ·); otherwise only the prover-side storage saving remains.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=26",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=26"
+            }
+          ]
+        },
+        {
+          "claim_id": "6e7aead3ba13cb407c4f5929486bd18bea05a8e97215345079fbf3a463d41681",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "specifies",
+          "object": "fold challenge sampling",
+          "attribution": "this paper",
+          "qualifiers": "Packing folds sample from an audited d_car-dimensional subring family meeting the schedule’s Fiat–Shamir entropy target and having unit nonzero pairwise differences; trace folds use the full A ring. Each claim–block pair receives an independent draw.",
+          "evidence": [
+            {
+              "chunk_id": "9b13df1cc1649050894b90a3f497e87184bef1cadedec373868a1bff80c62f91",
+              "page": 33,
+              "quote": "At such a packing fold, the protocol samples each challenge from an audited family in the challenge subring of dimension dcar and embeds it into the A ring. The family must meet the schedule’s Fiat–Shamir entropy target, and every nonzero pairwise difference must be a unit in S",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=33",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=33"
+            },
+            {
+              "chunk_id": "9b13df1cc1649050894b90a3f497e87184bef1cadedec373868a1bff80c62f91",
+              "page": 33,
+              "quote": "An evaluation-trace fold instead samples its challenge in the full ring Rq,dA and has no challengesubring dimension. For either opening method, each claim–block pair receives an independent draw from the challenge family fixed for its level.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=33",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=33"
+            }
+          ]
+        },
+        {
+          "claim_id": "7a373cdc94cecf27df26e732bfa62d8cbac9dec695630523c1e8646341f3fedd",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "uses technique",
+          "object": "challenge subrings and relation-specific ring dimensions",
+          "attribution": "this paper",
+          "qualifiers": "At a packing fold the selected dimensions satisfy kdcar | dA. A smaller challenge subring can shorten partial evaluations; heavier challenges can enlarge responses and SIS collision bounds, while a larger A ring can reduce the required rank.",
+          "evidence": [
+            {
+              "chunk_id": "bd416ac3dd93ce47b31c9dabdbb9adf8f3aeaafa69010b47044bd4c3b1713039",
+              "page": 114,
+              "quote": "At a packing fold, a candidate first selects dcar and an audited challenge family at that dimension, then an A-ring dimension with kdcar | dA (Section 4.4).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=114",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=114"
+            },
+            {
+              "chunk_id": "bd416ac3dd93ce47b31c9dabdbb9adf8f3aeaafa69010b47044bd4c3b1713039",
+              "page": 114,
+              "quote": "A larger A ring can reduce the required A rank without changing the challenge family. A smaller challenge subring can shorten the partial evaluations, but a heavier challenge can enlarge the response and the SIS collision bound.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=114",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=114"
+            }
+          ]
+        },
+        {
+          "claim_id": "6aab8f9ceaf86cb3bf3147c4f89360b648d70d6648ef3c79f3b33f8b6207e253",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "uses technique",
+          "object": "ring reduction and fused relation sum-check",
+          "attribution": "this paper",
+          "qualifiers": "For a nonterminal fold, dmax is the largest native ring dimension among active ring-valued rows. Quotient-lift residuals have degree below 2dmax; quotient-free residuals have degree below dmax. The fused relation sum-check has µ′ degree-3 rounds, where µ′ is the extended-witness variable count.",
+          "evidence": [
+            {
+              "chunk_id": "ee7c51e9c8df9c1443b41348f8efd92073aa9480481d84255c93bbb8ebb17efd",
+              "page": 91,
+              "quote": "The lifted residuals have degree below 2dmax by Lemma 7.1; the reduced residuals have degree below dmax by Theorem 7.4.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=91",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=91"
+            },
+            {
+              "chunk_id": "ee7c51e9c8df9c1443b41348f8efd92073aa9480481d84255c93bbb8ebb17efd",
+              "page": 91,
+              "quote": "The fused relation sum-check has µ ′ rounds of degree-3 messages.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=91",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=91"
+            }
+          ]
+        },
+        {
+          "claim_id": "d93094f117734f5110fd3cd231f669aebd9724a7473c61fec42ebf51b9d43839",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "limits",
+          "object": "Binius64 and Flock benchmark scope",
+          "attribution": "this paper",
+          "qualifiers": "Native packed-field measurements exclude prover time, verifier time, communication and working memory for converting arbitrary original bit or binary-subfield evaluation claims through tensor-algebra reduction. Native opening equality-weight work remains included.",
+          "evidence": [
+            {
+              "chunk_id": "a20790542e9f1ba891e190c9f79f399b18631b1bdc358140978054473547dc6e",
+              "page": 176,
+              "quote": "Neither adapter measures the tensor-algebra reduction needed to convert an arbitrary evaluation claim about an original bit or binary-subfield polynomial into the packed-field claims.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=176",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=176"
+            },
+            {
+              "chunk_id": "a20790542e9f1ba891e190c9f79f399b18631b1bdc358140978054473547dc6e",
+              "page": 176,
+              "quote": "Its prover and verifier time, additional communication, and working memory are excluded from the reported Binius64 and Flock results. The equality-weight work required by their native packed-field openings remains included in the adapters’ opening measurements.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=176",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=176"
+            }
+          ]
+        },
+        {
+          "claim_id": "af9bce28f3f7970685aaf38ac5c2e5a29b7e35c49da34182f9f1de12d3c4f046",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "describes cited construction",
+          "object": "Hachi trace packing and Huang–Mao–Zhang ring switching",
+          "attribution": "this paper",
+          "qualifiers": "The cited Hachi construction uses a trace identity generalizing LNP22 and the Huang–Mao–Zhang quotient-based ring switch to move fold verification to field arithmetic.",
+          "evidence": [
+            {
+              "chunk_id": "46ada4a2228b8b2116f4b6023fb530cba751610dc3bde60c8e7f1ebf5ed7b10c",
+              "page": 9,
+              "quote": "Hachi moves the verification of a fold from ring arithmetic to field arithmetic using two ingredients [80]. Its trace identity for embedding extension-field inner products into a cyclotomic ring generalizes the trace technique of LNP22 [76]; its reduction of ring relations to field sum-check is the quotientbased ring-switching method of Huang, Mao, and Zhang [54].",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=9",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=9"
+            }
+          ]
+        },
+        {
+          "claim_id": "dbd178cd35619712b3596a96abc8a37803eb738f55bb4485662936c9c74f1a11",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "proposes",
+          "object": "shared batch folding",
+          "attribution": "this paper",
+          "qualifiers": "Each opening group retains its own response and inner and sliced outer commitment path; all partial evaluations share one unsliced D/H path and one relation and digit-range argument. All groups in a fold use its prescribed opening method.",
+          "evidence": [
+            {
+              "chunk_id": "3f3bfb69dd501bd21e767a9e4ffb8068117f35fbe4c208f66c559e90d9a5acd0",
+              "page": 38,
+              "quote": "As in Greyhound [82, §3.2], each opening group keeps its own response and its own inner and sliced outer commitment path. All partial opening evaluations share one unsliced D/H path, and the responses and auxiliary values are checked in one relation and one digit-range argument.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=38",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=38"
+            }
+          ]
+        },
+        {
+          "claim_id": "9cbd3ce94ffffd085c35a8fdbe1e9c46bddce91c46a586d164ed8a316c5655f2",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "proves",
+          "object": "shared tensor-reduction soundness components",
+          "attribution": "this paper",
+          "qualifiers": "With the stated fresh random field challenges, a false tensor row contributes at most κ/|E|, a nonzero claim-discrepancy vector with Ntensor>1 at most 1/|E|, and the mmax-round degree-2 sum-check at most 2mmax/|E|. These local algebraic bounds need no computational hardness assumption; complete Fiat–Shamir security requires scheduled Module-SIS hardness in the classical random-oracle model.",
+          "evidence": [
+            {
+              "chunk_id": "03c0ce7e3afecb31bd6ef4de877480c214133835e8bd7ecd1cc961c95d4cbf30",
+              "page": 140,
+              "quote": "If one of the tensor-row identities is false, its discrepancy is a nonzero multilinear polynomial in η, so it vanishes with probability at most κ/|E|. If the resulting claim-discrepancy vector is nonzero and Ntensor > 1, its inner product with the normalized coefficient vector ζ tensor vanishes with probability at most 1/|E|. The mmax-round degree-2 sum-check contributes at most 2mmax/|E|.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=140",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=140"
+            }
+          ]
+        },
+        {
+          "claim_id": "532cf7878b9dbd47d726ed70b6295c10d9d6afe95cba99eeec5d19553d66c697",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "analyzes",
+          "object": "evaluation-trace opening-weight cost",
+          "attribution": "this paper",
+          "qualifiers": "For an aligned interval, B a power of two and digit axis zero-padded to Δ=2^⌈log2 δopen⌉<2δopen, the weight costs O(µ′+δopen+dA) operations given the φν values computed within one ring; that ring work does not depend on B. This is a component cost.",
+          "evidence": [
+            {
+              "chunk_id": "595b3a4dbad814fdc78a71747886b3cbf91216f29a2b859d038d1a409a6a804d",
+              "page": 137,
+              "quote": "First suppose the opening interval is aligned, B is a power of two, and the digit axis of each block is padded from δopen to ∆ = 2⌈log2 δopen⌉ with zero weights.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=137",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=137"
+            },
+            {
+              "chunk_id": "595b3a4dbad814fdc78a71747886b3cbf91216f29a2b859d038d1a409a6a804d",
+              "page": 137,
+              "quote": "For this layout the weight therefore costs O(µ ′ + δopen + dA) operations, and the work within one ring does not depend on B.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=137",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=137"
+            }
+          ]
+        },
+        {
+          "claim_id": "ad658325b03bf879c4d913666d4660c717ad7320a93e9c380127a72000ba0e53",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "proposes",
+          "object": "constant-root example instantiation",
+          "attribution": "this paper",
+          "qualifiers": "The example uses one root opening, common ring degree d, rank one, one B slice, E=Fq, the entire ring as challenge subring at the first two levels, later evaluation trace and balanced bases b=b1=4. It omits Euclidean certificates, operator filtering and response-dependent grinding.",
+          "evidence": [
+            {
+              "chunk_id": "874dadf236d8ea329158be9f70ca40b98227b335e1d20c72910e5155e4534efe",
+              "page": 147,
+              "quote": "one root opening, a common ring degree d for all maps, module rank one, and one B slice;",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=147",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=147"
+            },
+            {
+              "chunk_id": "874dadf236d8ea329158be9f70ca40b98227b335e1d20c72910e5155e4534efe",
+              "page": 147,
+              "quote": "E = Fq (extension degree one), the entire ring as the challenge subring at the first two levels, and the corresponding evaluation-trace encoding later;",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=147",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=147"
+            },
+            {
+              "chunk_id": "874dadf236d8ea329158be9f70ca40b98227b335e1d20c72910e5155e4534efe",
+              "page": 147,
+              "quote": "the balanced digit base b = b1 = 4, without Euclidean norm certificates, operator filtering, or responsedependent grinding;",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=147",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=147"
+            }
+          ]
+        },
+        {
+          "claim_id": "297614f1cedfaa048365a967a63f3186c293e0e0f3bbdd7a0fbd06c3cd06e28f",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "uses technique",
+          "object": "offloaded setup-weight evaluation",
+          "attribution": "this paper",
+          "qualifiers": "The verifier evaluates the combined weight without reading setup coefficients; a setup opening passed to the next level authenticates the setup value. The technique does not assume a small tensor description of pseudorandom setup.",
+          "evidence": [
+            {
+              "chunk_id": "03c0ce7e3afecb31bd6ef4de877480c214133835e8bd7ecd1cc961c95d4cbf30",
+              "page": 140,
+              "quote": "Summing the families gives the setup weight without reading any setup coefficient. The setup value itself is authenticated by the setup opening passed to the next level, so no evaluator here assumes that the pseudorandom setup has a small tensor description.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=140",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=140"
+            }
+          ]
+        },
+        {
+          "claim_id": "f5845fb521b4e59838e62c364a28cdd083827b929a09f223e648abc6abd962d1",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "defines",
+          "object": "Akita algebraic decommitment",
+          "attribution": "this paper",
+          "qualifiers": "The commitment-side relation permits noncanonical gadget decompositions and decoded vectors outside the honest padding image; it excludes partial evaluations, the D/H path, opening point and claimed value.",
+          "evidence": [
+            {
+              "chunk_id": "7e4f18dbf00169b0973931eba62b30b5ad61983d25522c5efda4d4d0859c9800",
+              "page": 82,
+              "quote": "The relation contains the honest commitment state but requires neither the canonical gadget decomposition of sg,c,i nor a decoded vector in the image of an honest padding map. It excludes partial opening evaluations, the D/H path, the opening point, and the claimed value",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=82",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=82"
+            }
+          ]
+        },
+        {
+          "claim_id": "14130fdb28a50e01be5c267cda09ced8f2a62608b7d06ba97a4e8c333da55d54",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "proposes",
+          "object": "quotient-free ring-equation check",
+          "attribution": "this paper",
+          "qualifiers": "Moves ring reduction into public field weights and avoids private quotient witness material. Its weights are concretely more expensive to process but asymptotically the same; early folds retain Hachi’s quotient-lift sum-check.",
+          "evidence": [
+            {
+              "chunk_id": "b5e50142569a547aeb85830b386c5c298ebb6c12de79964b5a552afba5fd7fe4",
+              "page": 8,
+              "quote": "we introduce a quotient-free method for checking the ring equations over a field, using sum-check over the field itself.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=8",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=8"
+            },
+            {
+              "chunk_id": "b5e50142569a547aeb85830b386c5c298ebb6c12de79964b5a552afba5fd7fe4",
+              "page": 8,
+              "quote": "These weights are concretely more expensive to process (though asymptotically the same), but eliminating the quotient material benefits the tail end, where witness savings are important. We otherwise adopt the ring quotient-lift sum-check unchanged from Hachi at the early folds",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=8",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=8"
+            }
+          ]
+        },
+        {
+          "claim_id": "5bc5179a97efb764adecf9e25daa9c4379b4a127c61cdc64e72d81141bb156fd",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "proposes",
+          "object": "transpose-convolution check",
+          "attribution": "this paper",
+          "qualifiers": "Reduces public products before evaluation and incorporates multiplication and reduction into weights on private coefficients; all d weights for a fixed public multiplier are computable in O(d) time. The paper identifies concurrent use of the underlying approach in Grand Danois.",
+          "evidence": [
+            {
+              "chunk_id": "9c6a4c97f950a9a17fb403b37c2712fadea2670d26c22d3f118c355932ac3c49",
+              "page": 18,
+              "quote": "The reduction signs are already in the weights, so no private quotient is needed. We call this the transposeconvolution check, since it moves the public multiplication and evaluation onto the weights of the private coefficients.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=18",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=18"
+            },
+            {
+              "chunk_id": "9c6a4c97f950a9a17fb403b37c2712fadea2670d26c22d3f118c355932ac3c49",
+              "page": 18,
+              "quote": "All d weights for a fixed A can be computed in linear time",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=18",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=18"
+            }
+          ]
+        },
+        {
+          "claim_id": "02774887e8522873d617ea381a68f1f4fc5f81599a14365bf903e6beaf742c4f",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "uses technique",
+          "object": "embedded subring challenge",
+          "attribution": "this paper",
+          "qualifiers": "The same challenge acts in the carrier and A-ring relations; no independent A-ring challenge is sampled. A unit challenge difference in the subring remains a unit after embedding.",
+          "evidence": [
+            {
+              "chunk_id": "91787be61df6a65b497a5d4a167704811edafce9a2ab9f84f270c853fca97799",
+              "page": 42,
+              "quote": "No independent A-ring challenge is sampled. If c−c ′ is a unit in S, then ι(c−c ′ ) is a unit in R (Lemma 4.2), so the special-soundness argument may use the same fork in both relations.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=42",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=42"
+            }
+          ]
+        },
+        {
+          "claim_id": "b63b6cc62fd4034574e4a358a0410370647521a9ed11fe15549eb4bf6eee10b2",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "uses technique",
+          "object": "fused relation and compression-digit sum-check",
+          "attribution": "this paper",
+          "qualifiers": "One sum-check combines the batched relation, binding of the uncommitted range values and the {−1,0} compression-digit restriction; binariness needs no separate sum-check or higher individual degree.",
+          "evidence": [
+            {
+              "chunk_id": "102fdf4f51f373ca0c5b285a9cbce48957c019b5d78dad66236e0966c1aeecc1",
+              "page": 49,
+              "quote": "Every compression digit is restricted to {−1, 0} (Section 4.5) and therefore requires an additional binariness proof on these positions. Its vanishing polynomial w(w + 1) is the same quadratic used for the derived values s(x) = w(x)(w(x) + 1), so the proof needs neither a separate sum-check nor a higher individual degree.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=49",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=49"
+            },
+            {
+              "chunk_id": "fcfb29e85d9056aabc3a71b84d7f8a82a4f5581366a85e7d27a6a5d979620125",
+              "page": 58,
+              "quote": "One sum-check over the committed witness now checks the batched relation, binds the range-check output sclaim = es(rvirt) for the uncommitted values s(x) = w(x)(w(x)+1) (Section 6.1), and restricts the compression digits to {−1, 0} (Figure 6).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=58",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=58"
+            }
+          ]
+        },
+        {
+          "claim_id": "15cd1b69cce849fd3dafdd4148689d5bf864a8213b02d4871a08e412064b66ec",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "proposes",
+          "object": "Boolean-domain authentication of transformed digits",
+          "attribution": "this paper",
+          "qualifiers": "Pairs j and −(j + 1) for 0 ≤ j < b/2. The relation sum-check binds the uncommitted multilinear extension of Boolean values w(x)(w(x)+1); its evaluation need not equal the product of the witness extension at a non-Boolean point.",
+          "evidence": [
+            {
+              "chunk_id": "57308fe48eeefca8c2af224f602c13226f403d67d64fb452940123df96a91f88",
+              "page": 15,
+              "quote": "Pair each digit j with −(j + 1), for 0 ≤ j < b/2. Since (w − j)(w + j + 1) = w(w + 1) − j(j + 1), both digits give the same value of w(w + 1)",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=15",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=15"
+            },
+            {
+              "chunk_id": "57308fe48eeefca8c2af224f602c13226f403d67d64fb452940123df96a91f88",
+              "page": 15,
+              "quote": "We do not commit to es. The subsequent relation sum-check proves",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=15",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=15"
+            },
+            {
+              "chunk_id": "57308fe48eeefca8c2af224f602c13226f403d67d64fb452940123df96a91f88",
+              "page": 15,
+              "quote": "The restriction to Boolean inputs matters: at a general point r, es(r) need not equal we (r)(we (r) + 1)",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=15",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=15"
+            }
+          ]
+        },
+        {
+          "claim_id": "a6a9bf1246ca953c903062696ab81d6a7d838e04678d70c15225918e2c3d927c",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "uses technique",
+          "object": "distributed sum-check",
+          "attribution": "this paper",
+          "qualifiers": "For ℓ rounds, at most J nonempty consecutive ownership intervals per round, t multilinear factors and round degree at most D, communication is O(J(t+D)ℓ) field elements, excluding initial redistribution and final factor openings. Round polynomials and final factor evaluations match a single prover on the chunked witness.",
+          "evidence": [
+            {
+              "chunk_id": "8103d9451b2ba56e61b4c7409819b6df472d194c8e46b3d67a119be6e5ac0566",
+              "page": 110,
+              "quote": "If at most J nonempty ownership intervals remain in a round, at most J−1 pairs cross interval boundaries, and exchanging their factor values costs at most t(J − 1) field elements. Workers also send at most J(D + 1) round coefficients, and the coordinator broadcasts the challenge. Over ℓ rounds, communication is therefore O(J(t + D)ℓ) field elements, in addition to the initial redistribution and the final factor openings.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=110",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=110"
+            },
+            {
+              "chunk_id": "8103d9451b2ba56e61b4c7409819b6df472d194c8e46b3d67a119be6e5ac0566",
+              "page": 110,
+              "quote": "Every suffix contributes to exactly one local sum, so the round polynomials and final factor evaluations agree with those of a single prover on the chunked witness.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=110",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=110"
+            }
+          ]
+        },
+        {
+          "claim_id": "3bab187dbc488526b14f3f3d5a97a110217528b1f2c93c5ac41f5d268099804a",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "uses technique",
+          "object": "norm and range sum-check fusion",
+          "attribution": "this paper",
+          "qualifiers": "Adds no sum-check rounds. Because the norm term lacks the equality factor, the fused stage uses standard compressed messages of d_i+1 field elements per round, one more than the equality-factored range message, for d_i ∈ {2,4}.",
+          "evidence": [
+            {
+              "chunk_id": "ffd38d5437c8ce3f833cb3a9ba4c6fe180aa14b8f1432c4a7da0d4140a342efc",
+              "page": 51,
+              "quote": "Fusion adds no sum-check rounds. The direct norm term has degree two and each digit-pair term degree three, at most the degree di + 1 of the last range summand with its equality factor (di ∈ {2, 4}). Since the norm term does not carry that equality factor, the fused stage uses the standard compressed format, which sends di + 1 field elements per round, one more than the equality-factored range message (Table 4).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=51",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=51"
+            }
+          ]
+        },
+        {
+          "claim_id": "c4904c1024503019c02673dae431823a4b3058c4da91a2e5abdaba9959729369",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "improves on",
+          "object": "measured hash-based PCS opening-proof sizes",
+          "attribution": "this paper",
+          "qualifiers": "At 2^35 nominal committed bits, Akita opening proofs are 61.0–67.9 KB versus 401.6–666.7 KB for the measured hash baselines. The five hash configurations at that size verify faster than all six Akita configurations. Interfaces, fields, packing and security profiles differ; Plonky3 FRI/STIR open 128 univariate polynomials, not Akita’s single multilinear polynomial.",
+          "evidence": [
+            {
+              "chunk_id": "d766eae97314282443fd0a9548fd118aae1de65713a1f2f73d643fe39e75790b",
+              "page": 118,
+              "quote": "At 235 bits, Akita’s proofs occupy 61.0–67.9 KB, while the hash-based proofs measured at this size range from 401.6 to 666.7 KB.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=118",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=118"
+            },
+            {
+              "chunk_id": "d766eae97314282443fd0a9548fd118aae1de65713a1f2f73d643fe39e75790b",
+              "page": 118,
+              "quote": "Plonky3 FRI/STIR measure batched univariate openings, with 128 polynomials at 235 bits, rather than the single multilinear opening measured by Akita (Appendix M).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=118",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=118"
+            },
+            {
+              "chunk_id": "327515119dd2a126e6b6c4dd9821c989c465f3de69a8e4cca638b556ee495615",
+              "page": 120,
+              "quote": "All five also verify faster than all six Akita configurations (Figure 10 and Table 6).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=120",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=120"
+            }
+          ]
+        },
+        {
+          "claim_id": "5cfd02991ccdc2184f13bea9e25d37ac5e87b174ee6cb4f00cd68a224091c830",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "proposes",
+          "object": "optimized digit range check",
+          "attribution": "this paper",
+          "qualifiers": "For L digits in a balanced b-element alphabet, prover work is O(bL); with equality-factored sum-checks, range sum-check round communication is 2(log₂b − 1)⌈log₂L⌉ + O(1) challenge-field elements. The mapping w ↦ w(w + 1) pairs k with −(k + 1).",
+          "evidence": [
+            {
+              "chunk_id": "9ab9b510b987681108add50aa5292e13ae3f27350fce3ddbcfbcc0e762f7d681",
+              "page": 7,
+              "quote": "The optimizations we provide reduce the prover time to O(bL), and, with equality-factored sum-checks [50], the range sum-check round communication to 2(log2 b − 1)⌈log2 L⌉ + O(1) challenge-field elements",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=7",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=7"
+            },
+            {
+              "chunk_id": "9ab9b510b987681108add50aa5292e13ae3f27350fce3ddbcfbcc0e762f7d681",
+              "page": 7,
+              "quote": "Our first optimization exploits the symmetry of the balanced alphabet: since the digits k and −(k + 1) give the same value under w 7→ w(w + 1), we only need to check half as many transformed values.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=7",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=7"
+            }
+          ]
+        },
+        {
+          "claim_id": "a2d9f33401f4ae717ac83803b6c8854566b233170692ff1b7aa75c5e6c657303",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "proposes",
+          "object": "shared-challenge response-chunking protocol",
+          "attribution": "this paper",
+          "qualifiers": "Nchunk is 1 or a power of two at most 64 and counts ordered segments, not machines. All segments share one challenge vector and nonce; every response must pass. Admitted schedules use more than one chunk only in leading coefficient-packing folds on the coefficient-ℓ∞ route; later evaluation-trace folds may use selective Euclidean checks.",
+          "evidence": [
+            {
+              "chunk_id": "f74bcf220baab5ab434546a3802c9f3dc76f8ed61ceaca60885afc84876f2fd3",
+              "page": 107,
+              "quote": "The protocol fixes a number Nchunk of response chunks, equal to 1 or a power of two at most 64.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=107",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=107"
+            },
+            {
+              "chunk_id": "f74bcf220baab5ab434546a3802c9f3dc76f8ed61ceaca60885afc84876f2fd3",
+              "page": 107,
+              "quote": "All chunks use one fold-challenge vector and one grinding nonce, and the nonce is accepted only if every chunk’s response satisfies the scheduled bound.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=107",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=107"
+            },
+            {
+              "chunk_id": "f74bcf220baab5ab434546a3802c9f3dc76f8ed61ceaca60885afc84876f2fd3",
+              "page": 107,
+              "quote": "Our admitted schedules use Nchunk > 1 only in the leading coefficient-packing folds, where the source witness is largest, with the coefficient-ℓ∞ response route.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=107",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=107"
+            }
+          ]
+        },
+        {
+          "claim_id": "d130103e32100dba2363d0954391c46d33e8ce609bac3b469a0129c7ea3e7379",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "uses technique",
+          "object": "relation-specific ring dimensions",
+          "attribution": "this paper",
+          "qualifiers": "Uses d_A for the inner commitment and folded response, d_B for the outer commitment, and d_D for the opening commitment; ring equations are reduced to field identities before batching.",
+          "evidence": [
+            {
+              "chunk_id": "d27da4d0c74fd23dfa6dd463356b53cd97cef547f676bf44aefd58b2724d896c",
+              "page": 13,
+              "quote": "Akita chooses separate ring dimensions dA, dB, dD for the inner commitment (and hence the folded response), the outer commitment, and the opening commitment, and reduces each ring equation to a field identity before batching",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=13",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=13"
+            }
+          ]
+        },
+        {
+          "claim_id": "f9d89f20d1febf98ff127be9ac49f119d9c71df384b5a26b9e8ec5cd1a5372fb",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "uses technique",
+          "object": "shared setup views",
+          "attribution": "this paper",
+          "qualifiers": "Active A/B/D instances can overlap and use different ring dimensions. Instance I reads its first nI mI dI coefficients; combining weights lets the verifier scan only Nactive=maxI nI mI dI coefficients.",
+          "evidence": [
+            {
+              "chunk_id": "bdf382d7a00dc51df63213376b49861036513afd18bf13c27fbc64abf1698de2",
+              "page": 139,
+              "quote": "Instance I ∈ Msetup has shape (nI , mI , dI ) and reads the first nImIdI setup coefficients, and the longest of these prefixes has length Nactive := maxI∈Msetup nImIdI . One setup coefficient can belong to several instances.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=139",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=139"
+            },
+            {
+              "chunk_id": "bdf382d7a00dc51df63213376b49861036513afd18bf13c27fbc64abf1698de2",
+              "page": 139,
+              "quote": "Since overlapping views are combined in ¯ω, the verifier scans only the longest prefix.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=139",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=139"
+            }
+          ]
+        }
+      ],
+      "supporting_claims": [
+        {
+          "claim_id": "6e9f222791be2811864cfdec6d96578c9e1c7feb487ddb1c5c6a94caeb69f2d4",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "uses technique",
+          "object": "Diamond–Posen tensor-algebra ring switching",
+          "attribution": "this paper",
+          "qualifiers": "Authenticates extension-valued partial evaluations by expanding them into base-field coordinates, changing from column to row view and batching row identities with a fresh verifier challenge. End-to-end computational soundness additionally requires the relevant scheduled Module-SIS hardness and the classical random-oracle model for Fiat–Shamir.",
+          "evidence": [
+            {
+              "chunk_id": "77ac80acdb20d4e9243a0b23729b4e7ac409a09cfe73ec669086f97d1d4aa707",
+              "page": 159,
+              "quote": "We use the tensor-algebra ring-switching reduction of Diamond and Posen [39, Theorem 3.5] to authenticate these partials. The reduction expands the claimed extension-valued columns into their base-field coordinates, changes from the column view to the row view in the tensor algebra, and batches the resulting row identities with a fresh verifier challenge.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=159",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=159"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:9c40eda8c01485e922a936a16c84de0a31d9c4b481fbe60f59b2dafaa80f0a33",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme uses technique evaluation-trace opening"
+            },
+            {
+              "id": "concept:b2e5aae5d4b4fd20fb9ffeab56c2ff8adfbc71cbb982cf880efb2edc4a0de3a6",
+              "kind": "paper_concept",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme"
+            },
+            {
+              "id": "assertion:6e9f222791be2811864cfdec6d96578c9e1c7feb487ddb1c5c6a94caeb69f2d4",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme uses technique Diamond–Posen tensor-algebra ring switching"
+            }
+          ]
+        },
+        {
+          "claim_id": "a177d7131aece21435dfde90aabc7506146a975cfc76c098286a0e81c523e989",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "uses technique",
+          "object": "prefix-shared public setup",
+          "attribution": "this paper",
+          "qualifiers": "Matrix views use prefixes of one coefficient stream expanded by a domain-separated extendable-output function from a public 256-bit seed; setup accommodates the largest matrix.",
+          "evidence": [
+            {
+              "chunk_id": "bb39d29507ea54fd827892f0c80be11c7f4a5ba7f61eb8b102ec87e6ed3f040d",
+              "page": 32,
+              "quote": "Each matrix uses a prefix of this vector, so the setup need only accommodate the largest matrix.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=32",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=32"
+            },
+            {
+              "chunk_id": "bb39d29507ea54fd827892f0c80be11c7f4a5ba7f61eb8b102ec87e6ed3f040d",
+              "page": 32,
+              "quote": "The vector S is expanded from a public 256-bit seed by a domain-separated extendableoutput function as one coefficient-indexed flat stream:",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=32",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=32"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:9c40eda8c01485e922a936a16c84de0a31d9c4b481fbe60f59b2dafaa80f0a33",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme uses technique evaluation-trace opening"
+            },
+            {
+              "id": "concept:b2e5aae5d4b4fd20fb9ffeab56c2ff8adfbc71cbb982cf880efb2edc4a0de3a6",
+              "kind": "paper_concept",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme"
+            },
+            {
+              "id": "assertion:a177d7131aece21435dfde90aabc7506146a975cfc76c098286a0e81c523e989",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme uses technique prefix-shared public setup"
+            }
+          ]
+        },
+        {
+          "claim_id": "387fa422e23b805efefb360964229c9611c3db5e9582dc298876261c6639246c",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "analyzes",
+          "object": "setup-scan and compression-matrix verifier costs",
+          "attribution": "this paper",
+          "qualifiers": "The direct scan costs Nactive base-field-by-extension-field multiply-adds plus weight and B-slice transitions. Each distinct F/H matrix costs O(nI mI dI) field operations plus sparse relation weights, including at offloaded levels. These are component costs, not total verification cost.",
+          "evidence": [
+            {
+              "chunk_id": "03c0ce7e3afecb31bd6ef4de877480c214133835e8bd7ecd1cc961c95d4cbf30",
+              "page": 140,
+              "quote": "The setup scan performs Nactive base-field-by-extension-field multiply-adds, plus the transitions needed for the matrix weights and the B-slice sum.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=140",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=140"
+            },
+            {
+              "chunk_id": "03c0ce7e3afecb31bd6ef4de877480c214133835e8bd7ecd1cc961c95d4cbf30",
+              "page": 140,
+              "quote": "The compression matrices add direct work: evaluating each distinct F/H matrix of shape (nI , mI , dI ) costs O(nImIdI ) field operations, plus its sparse relation weights, and this work stays with the verifier even at an offloaded level.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=140",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=140"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:9c40eda8c01485e922a936a16c84de0a31d9c4b481fbe60f59b2dafaa80f0a33",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme uses technique evaluation-trace opening"
+            },
+            {
+              "id": "concept:b2e5aae5d4b4fd20fb9ffeab56c2ff8adfbc71cbb982cf880efb2edc4a0de3a6",
+              "kind": "paper_concept",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme"
+            },
+            {
+              "id": "assertion:387fa422e23b805efefb360964229c9611c3db5e9582dc298876261c6639246c",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme analyzes setup-scan and compression-matrix verifier costs"
+            }
+          ]
+        },
+        {
+          "claim_id": "2ac8abae1af0bf841f73e0be93ff55f5756c461888a1c9134589d15e3f829d92",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "uses technique",
+          "object": "GKR-style product-tree reduction",
+          "attribution": "this paper",
+          "qualifiers": "Applied to the transformed degree-b/2 range predicate, with branching factors two or four selected for proof size.",
+          "evidence": [
+            {
+              "chunk_id": "9ab9b510b987681108add50aa5292e13ae3f27350fce3ddbcfbcc0e762f7d681",
+              "page": 7,
+              "quote": "We then apply a GKR-style product-tree reduction [47] to this smaller (b/2)-degree predicate, checking layers with branching factors of two or four to give the smallest proof size.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=7",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=7"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:9c40eda8c01485e922a936a16c84de0a31d9c4b481fbe60f59b2dafaa80f0a33",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme uses technique evaluation-trace opening"
+            },
+            {
+              "id": "concept:b2e5aae5d4b4fd20fb9ffeab56c2ff8adfbc71cbb982cf880efb2edc4a0de3a6",
+              "kind": "paper_concept",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme"
+            },
+            {
+              "id": "assertion:2ac8abae1af0bf841f73e0be93ff55f5756c461888a1c9134589d15e3f829d92",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme uses technique GKR-style product-tree reduction"
+            }
+          ]
+        },
+        {
+          "claim_id": "5afec0925e3b58111d4c9fd486ec5ce1410f9c566d534bf331331e2d86e798ee",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "proposes",
+          "object": "structured-factor evaluation of verifier weights",
+          "attribution": "this paper",
+          "qualifiers": "Applied to Akita opening, range, norm and setup weights, including layouts with offsets, non-power-of-two strides and interleaved coordinates.",
+          "evidence": [
+            {
+              "chunk_id": "26979999b42201680bd85488baefb49a01012af10b07a0cd16351d3a278ec48d",
+              "page": 128,
+              "quote": "This appendix gives a general method that evaluates these weights from their structure. Appendix C applies it to Akita’s opening, range, norm, and setup weights, and also derives the residue kernels of quotient-free ring checking.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=128",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=128"
+            },
+            {
+              "chunk_id": "26979999b42201680bd85488baefb49a01012af10b07a0cd16351d3a278ec48d",
+              "page": 128,
+              "quote": "Offsets, strides that are not powers of two, and interleaved coordinates need not respect the bit boundaries of the factors, so the usual factorization of the equality polynomial does not apply directly.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=128",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=128"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:9c40eda8c01485e922a936a16c84de0a31d9c4b481fbe60f59b2dafaa80f0a33",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme uses technique evaluation-trace opening"
+            },
+            {
+              "id": "concept:b2e5aae5d4b4fd20fb9ffeab56c2ff8adfbc71cbb982cf880efb2edc4a0de3a6",
+              "kind": "paper_concept",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme"
+            },
+            {
+              "id": "assertion:5afec0925e3b58111d4c9fd486ec5ce1410f9c566d534bf331331e2d86e798ee",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme proposes structured-factor evaluation of verifier weights"
+            }
+          ]
+        },
+        {
+          "claim_id": "6397e8aa420522290786ed67b4b5909c4bfe3e70978294116d52d0e7a502210e",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "proves",
+          "object": "scheduled Akita completeness",
+          "attribution": "this paper",
+          "qualifiers": "In the random-oracle model, for an admissible schedule fixed independently of expanded setup and before challenges, assuming the specified response-exhaustion bounds for every publicly admitted honest request, honest abort is bounded by the sum of response-exhaustion bounds, G_h(κ_h+m_max,h)/|E_h| for each nondegenerate evaluation-trace receiver, and (1−2^{-g_i})^{M_i} for each active proof-of-work site. Identity tensor reductions add no factor-rejection event.",
+          "evidence": [
+            {
+              "chunk_id": "611c9c9d86282ec69a1a59559f267d47d49b874f0f279c36c70ff069c88259c9",
+              "page": 73,
+              "quote": "Theorem 10.9 (Completeness of scheduled Akita). Fix an admissible schedule sch; by Section 9.3, it is fixed independently of the expanded setup and before the protocol challenges.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=73",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=73"
+            },
+            {
+              "chunk_id": "611c9c9d86282ec69a1a59559f267d47d49b874f0f279c36c70ff069c88259c9",
+              "page": 73,
+              "quote": "The honest-abort part of Theorem 5.1 therefore bounds its rejection probability by Gh(κh+mmax,h)/|Eh|. An identity tensor reduction has no such rejection event. At each active proof-of-work site, independent predicate outputs give exhaustion probability (1 − 2 −gi )Mi . A union bound over these sites, response stages, and nondegenerate receivers gives (155).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=73",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=73"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:9c40eda8c01485e922a936a16c84de0a31d9c4b481fbe60f59b2dafaa80f0a33",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme uses technique evaluation-trace opening"
+            },
+            {
+              "id": "concept:b2e5aae5d4b4fd20fb9ffeab56c2ff8adfbc71cbb982cf880efb2edc4a0de3a6",
+              "kind": "paper_concept",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme"
+            },
+            {
+              "id": "assertion:6397e8aa420522290786ed67b4b5909c4bfe3e70978294116d52d0e7a502210e",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme proves scheduled Akita completeness"
+            }
+          ]
+        },
+        {
+          "claim_id": "4c65d2fd3a9d76de37c0e4114ecad2fb95755eeee755140b4dbc906a98740602",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "limits",
+          "object": "response-chunking overhead",
+          "attribution": "this paper",
+          "qualifiers": "Assuming each chunk uses the unchunked response’s scheduled digit depth and excluding shared compression and ring-check witnesses, chunking adds (Nchunk−1)|ẑ| coordinates before the shared tail. It does not accelerate an isolated proof and can add sum-check rounds or another fold.",
+          "evidence": [
+            {
+              "chunk_id": "f74bcf220baab5ab434546a3802c9f3dc76f8ed61ceaca60885afc84876f2fd3",
+              "page": 107,
+              "quote": "so chunking adds (Nchunk − 1)|zˆ| coordinates before the shared tail.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=107",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=107"
+            },
+            {
+              "chunk_id": "8103d9451b2ba56e61b4c7409819b6df472d194c8e46b3d67a119be6e5ac0566",
+              "page": 110,
+              "quote": "Response chunking does not speed up an isolated Akita proof. The prover forms and decomposes Nchunk fullwidth responses, commits to the larger witness of (225), and runs the remaining recursion over that witness, which may add sum-check rounds or another fold.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=110",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=110"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:9c40eda8c01485e922a936a16c84de0a31d9c4b481fbe60f59b2dafaa80f0a33",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme uses technique evaluation-trace opening"
+            },
+            {
+              "id": "concept:b2e5aae5d4b4fd20fb9ffeab56c2ff8adfbc71cbb982cf880efb2edc4a0de3a6",
+              "kind": "paper_concept",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme"
+            },
+            {
+              "id": "assertion:4c65d2fd3a9d76de37c0e4114ecad2fb95755eeee755140b4dbc906a98740602",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme limits response-chunking overhead"
+            }
+          ]
+        },
+        {
+          "claim_id": "cff3a8a8d73a7df30a1e2194c0c7cebbeb5d599bd349d61b50162188f3a300cc",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "uses technique",
+          "object": "quotient-free ring checking",
+          "attribution": "this paper",
+          "qualifiers": "A public residue kernel accounts for reduction modulo X^d+1 without a prover-supplied quotient and supports row families with different native dimensions and noncontiguous witness address maps.",
+          "evidence": [
+            {
+              "chunk_id": "4bfd6d1e784a257cab6df1825189c44be0eeaaf7384c0a9149fd49ee2f927c1e",
+              "page": 135,
+              "quote": "The kernel includes these weights, so the check accounts for the reduction without a quotient from the prover.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=135",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=135"
+            },
+            {
+              "chunk_id": "4bfd6d1e784a257cab6df1825189c44be0eeaaf7384c0a9149fd49ee2f927c1e",
+              "page": 135,
+              "quote": "The residue-kernel form fits the common row normal form, in which row families may have different native dimensions and noncontiguous witness address maps.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=135",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=135"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:9c40eda8c01485e922a936a16c84de0a31d9c4b481fbe60f59b2dafaa80f0a33",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme uses technique evaluation-trace opening"
+            },
+            {
+              "id": "concept:b2e5aae5d4b4fd20fb9ffeab56c2ff8adfbc71cbb982cf880efb2edc4a0de3a6",
+              "kind": "paper_concept",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme"
+            },
+            {
+              "id": "assertion:cff3a8a8d73a7df30a1e2194c0c7cebbeb5d599bd349d61b50162188f3a300cc",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme uses technique quotient-free ring checking"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "id": "2026/2770",
+      "title": "Sumcheck bit packing",
+      "pdf_sha256": "41ebedea3ded7c2b923c594248017172f335baad57b6d328210f0e3df6d87e23",
+      "source_url": "https://eprint.iacr.org/2026/2770",
+      "download_url": "http://192.168.1.112:8765/v1/papers/2026/2770/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+      "route": "matched_claim",
+      "score_type": "claim_rrf",
+      "score": 0.027443609022556388,
+      "path": [],
+      "claims": [
+        {
+          "claim_id": "566d5036bc02a201718cdce0041568b5af93f203d112d57043cde0d77c5eb53d",
+          "paper_id": "2026/2770",
+          "subject": "Sumcheck bit packing :: Trace-Based Packing Protocol",
+          "relation": "reduces field-multiplication cost using",
+          "object": "tensor-structured coefficient processing",
+          "attribution": "this paper",
+          "qualifiers": "For arbitrary Ri,j each party uses Mm field multiplications and O(Mm²) bit-XORs, with Mm²/8 reported using byte lookup tables. If Ri,j = CiDj, O(Mm) per-witness work uses XORs rather than field multiplications; m²-scale field multiplications for precomputation and remaining aggregation still apply.",
+          "evidence": [
+            {
+              "chunk_id": "87529a722b90d1911e0e58cd41bfef9c54530c4964d51a03b33cd0010032a4a3",
+              "page": 8,
+              "quote": "For arbitrary Ri,j , both parties perform M · m field multiplications plus O(Mm2 ) bit-XORs (Mm2/8 with byte lookup tables)",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2770/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=8",
+              "source_page_url": "https://eprint.iacr.org/2026/2770.pdf#page=8"
+            },
+            {
+              "chunk_id": "87529a722b90d1911e0e58cd41bfef9c54530c4964d51a03b33cd0010032a4a3",
+              "page": 8,
+              "quote": "The Verifier precomputes {µk,ℓ} (m2 field multiplications βℓDj plus bit-XORs) and g ′ ℓ = ∑ k=0 m−1 γkµk,ℓ (m2 multiplications), so each coefficient r i = ∑ ′ ℓ=0 m−1 g ′ ℓ dℓ(Ci) is a pure GF(2) sum of {g ′ ℓ }: the O(Mm) per-witness work involves no field multiplications (only Mm/8 XORs via 8-bit lookup tables).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2770/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=8",
+              "source_page_url": "https://eprint.iacr.org/2026/2770.pdf#page=8"
+            },
+            {
+              "chunk_id": "87529a722b90d1911e0e58cd41bfef9c54530c4964d51a03b33cd0010032a4a3",
+              "page": 8,
+              "quote": "Likewise, the Prover first computes the bit-transposed sums Wℓ = ∑ i=0 M−1 dℓ(Ci)Xi (or via Yj = ∑i xi,jCi followed by an m × m bit transpose) using Mm XORs, and then ∑i Qi,kXi = ∑ ℓ=0 m−1 µk,ℓWℓ in m2 field multiplications.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2770/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=8",
+              "source_page_url": "https://eprint.iacr.org/2026/2770.pdf#page=8"
+            }
+          ]
+        },
+        {
+          "claim_id": "d331438714d17248314b7eb55cb4eafc38a7bfb5892135c10d5b362b5282c5c3",
+          "paper_id": "2026/2770",
+          "subject": "Sumcheck bit packing :: Trace-Based Packing Protocol",
+          "relation": "uses technique",
+          "object": "dual-basis trace bit extraction",
+          "attribution": "this paper",
+          "qualifiers": "For F = GF(2^m), a basis β and its trace-dual α, dk(X) = Tr(αkX). The reduction handles arbitrary bit-linear coefficients without an inner sumcheck, tensor structure, or a Frobenius automorphism; its random batching error is 2^−m for a false fixed claim against a prover sending trace messages before the uniform challenge, assuming correct commitment-relation checks.",
+          "evidence": [
+            {
+              "chunk_id": "1966fbcabe8eca3eb72d64343355ecaf0e951353e90b93a38007eebd78c29aab",
+              "page": 6,
+              "quote": "Lemma 3.2 (Bit-plucker). For every X ∈ F and k ∈ [0, m − 1], dk(X) = Tr(αk · X).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2770/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=6",
+              "source_page_url": "https://eprint.iacr.org/2026/2770.pdf#page=6"
+            },
+            {
+              "chunk_id": "bd4780f3d7883d8c7ba374937d3b07a905e00244b7b2e9b09184bf2ccff2d4b5",
+              "page": 3,
+              "quote": "We then batch these claims with soundness error 2−m. Our approach does not require an inner sumcheck, tensor structure on the coefficients, or a Frobenius automorphism.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2770/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=3",
+              "source_page_url": "https://eprint.iacr.org/2026/2770.pdf#page=3"
+            }
+          ]
+        }
+      ],
+      "supporting_claims": [
+        {
+          "claim_id": "378d14a576a97d782956f680db8eeca096f0bb79bea6e1738848bbfe5122371c",
+          "paper_id": "2026/2770",
+          "subject": "Sumcheck bit packing :: Trace-Based Packing Protocol",
+          "relation": "uses technique",
+          "object": "coordinate decomposition and trace-zero reduction",
+          "attribution": "this paper",
+          "qualifiers": "For bit target c and bit weights ai,j, set Qi = Σj ai,jαj and choose ρ with Tr(ρ) = 1; c = Σi,j ai,jdj(Xi) exactly when Tr(Σi QiXi + ρc) = 0. L field claims decompose into N = Lm bit claims.",
+          "evidence": [
+            {
+              "chunk_id": "1966fbcabe8eca3eb72d64343355ecaf0e951353e90b93a38007eebd78c29aab",
+              "page": 6,
+              "quote": "For any target bit c ∈ GF(2) and bit weights ai,j ∈ GF(2) (i ∈ [0, M − 1], j ∈ [0, m − 1]), let Qi = ∑ j=0 m−1 ai,jαj ∈ F.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2770/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=6",
+              "source_page_url": "https://eprint.iacr.org/2026/2770.pdf#page=6"
+            },
+            {
+              "chunk_id": "1966fbcabe8eca3eb72d64343355ecaf0e951353e90b93a38007eebd78c29aab",
+              "page": 6,
+              "quote": "To verify a field evaluation claim Y = ∑i,j Ri,jdj(Xi)—or more generally L ≥ 1 field evaluation claims simultaneously—Lemma 2.2 decomposes each field claim into m coordinate bit-claims, producing N = Lm bit-claims {ck = ∑i,j ai,j,kdj(Xi)} k=0 N−1 (for L = 1, N = m with ck = dk(Y) and ai,j,k = dk(Ri,j)).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2770/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=6",
+              "source_page_url": "https://eprint.iacr.org/2026/2770.pdf#page=6"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:566d5036bc02a201718cdce0041568b5af93f203d112d57043cde0d77c5eb53d",
+              "kind": "assertion",
+              "label": "Sumcheck bit packing :: Trace-Based Packing Protocol reduces field-multiplication cost using tensor-structured coefficient processing"
+            },
+            {
+              "id": "concept:150a6262146a05bcb61b0310c7d72e808de73726115ae2b1c57b97bf2ad095b4",
+              "kind": "paper_concept",
+              "label": "Sumcheck bit packing :: Trace-Based Packing Protocol"
+            },
+            {
+              "id": "assertion:378d14a576a97d782956f680db8eeca096f0bb79bea6e1738848bbfe5122371c",
+              "kind": "assertion",
+              "label": "Sumcheck bit packing :: Trace-Based Packing Protocol uses technique coordinate decomposition and trace-zero reduction"
+            }
+          ]
+        },
+        {
+          "claim_id": "6fc1e20137f2bf92a8d0a9c5a451aca61c14c12333ecf56d20b287fb221e3239",
+          "paper_id": "2026/2770",
+          "subject": "Sumcheck bit packing :: Trace-Based Packing Protocol",
+          "relation": "improves on",
+          "object": "Diamond–Posen ring-switching batching",
+          "attribution": "this paper",
+          "qualifiers": "The paper contrasts a log2 m-round inner sumcheck or tensor contraction with error (log2 m)·2^−m followed by a log2 M-round closing sumcheck, against its linear batching error 2^−m. The latter is the conditional statistical reduction error for fixed false claims and pre-challenge messages under uniform challenges and correct linear commitment checks, not an overall proof-system security bound.",
+          "evidence": [
+            {
+              "chunk_id": "ade45514ed9204fb1019ad95377614c7d46b3d72565a8695cca5743de23019bf",
+              "page": 13,
+              "quote": "Ring-switching runs either a log2 m-round inner sumcheck [DP25] or a multilinear tensor contraction over F log2 m (losing a log2 m factor in soundness: (log2 m) · 2 −m) followed by a log2 M-round closing sumcheck over the packed witness blocks [DP26, Construction 3.1]. Viewing F directly over GF(2) replaces both steps over a linear commitment scheme with a single linear batching challenge (Lemma 2.3) having exact soundness error 1/|F| = 2 −m.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2770/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=13",
+              "source_page_url": "https://eprint.iacr.org/2026/2770.pdf#page=13"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:566d5036bc02a201718cdce0041568b5af93f203d112d57043cde0d77c5eb53d",
+              "kind": "assertion",
+              "label": "Sumcheck bit packing :: Trace-Based Packing Protocol reduces field-multiplication cost using tensor-structured coefficient processing"
+            },
+            {
+              "id": "concept:150a6262146a05bcb61b0310c7d72e808de73726115ae2b1c57b97bf2ad095b4",
+              "kind": "paper_concept",
+              "label": "Sumcheck bit packing :: Trace-Based Packing Protocol"
+            },
+            {
+              "id": "assertion:6fc1e20137f2bf92a8d0a9c5a451aca61c14c12333ecf56d20b287fb221e3239",
+              "kind": "assertion",
+              "label": "Sumcheck bit packing :: Trace-Based Packing Protocol improves on Diamond–Posen ring-switching batching"
+            }
+          ]
+        },
+        {
+          "claim_id": "7634f8ef696a01054891cbf661b9201abbc59b9fb913c6c6ab4a78f6e868f29f",
+          "paper_id": "2026/2770",
+          "subject": "Sumcheck bit packing :: Trace-Based Packing Protocol",
+          "relation": "achieves",
+          "object": "compressed trace-message communication",
+          "attribution": "this paper",
+          "qualifiers": "For one field claim, the m trace-zero messages compress to m(m − 1) bits, equivalent to m − 1 field elements; uncompressed they occupy m field elements.",
+          "evidence": [
+            {
+              "chunk_id": "46ad41bbac2ef3651e956a525cd8ff48f982471fc8a1bd202902c1f779da0b1a",
+              "page": 7,
+              "quote": "since each Zk has trace 0, the Prover’s message {Zk} k=0 m−1 compresses to m(m − 1) bits (m − 1 field elements, or m elements uncompressed as in ring-switching).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2770/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=7",
+              "source_page_url": "https://eprint.iacr.org/2026/2770.pdf#page=7"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:566d5036bc02a201718cdce0041568b5af93f203d112d57043cde0d77c5eb53d",
+              "kind": "assertion",
+              "label": "Sumcheck bit packing :: Trace-Based Packing Protocol reduces field-multiplication cost using tensor-structured coefficient processing"
+            },
+            {
+              "id": "concept:150a6262146a05bcb61b0310c7d72e808de73726115ae2b1c57b97bf2ad095b4",
+              "kind": "paper_concept",
+              "label": "Sumcheck bit packing :: Trace-Based Packing Protocol"
+            },
+            {
+              "id": "assertion:7634f8ef696a01054891cbf661b9201abbc59b9fb913c6c6ab4a78f6e868f29f",
+              "kind": "assertion",
+              "label": "Sumcheck bit packing :: Trace-Based Packing Protocol achieves compressed trace-message communication"
+            }
+          ]
+        },
+        {
+          "claim_id": "892e68a516e8c4cbe8518dcb7445f132cb4e6871f7701eb31515dcb3770048f7",
+          "paper_id": "2026/2770",
+          "subject": "Sumcheck bit packing :: Trace-Based Packing Protocol",
+          "relation": "proves",
+          "object": "completeness and statistical soundness",
+          "attribution": "this paper",
+          "qualifiers": "For F = GF(2^m), fixed committed Xi, arbitrary Ri,j, and false Y possibly chosen after the coefficients but before the trace messages and uniform challenge γ, rejection is at least 1 − 2^−m; the same bound holds for N = Lm claims across L outputs. This is the reduction bound assuming correct commitment-relation verification, not a claim about an instantiated commitment's computational binding.",
+          "evidence": [
+            {
+              "chunk_id": "46ad41bbac2ef3651e956a525cd8ff48f982471fc8a1bd202902c1f779da0b1a",
+              "page": 7,
+              "quote": "Theorem 3.4. The protocol in Figure 1 is complete and sound. Specifically, for any committed Xi , any coefficients Ri,j , and any Y (possibly chosen after Ri,j are fixed), if Y ̸= ∑i,j Ri,jdj(Xi), then the Verifier rejects with probability at least 1 − 2 −m over ⃗γ ← F m. (The identical bound holds when batching N = Lm bit-claims across L field outputs.)",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2770/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=7",
+              "source_page_url": "https://eprint.iacr.org/2026/2770.pdf#page=7"
+            },
+            {
+              "chunk_id": "46ad41bbac2ef3651e956a525cd8ff48f982471fc8a1bd202902c1f779da0b1a",
+              "page": 7,
+              "quote": "The Prover sends {Zk} k=0 N−1 , the Verifier checks Tr(Zk) = 0 for each k, and both parties batch the N linear equations Zk + ρck = ∑i Qi,kXi into a single commitment check using ⃗γ ← F N.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2770/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=7",
+              "source_page_url": "https://eprint.iacr.org/2026/2770.pdf#page=7"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:566d5036bc02a201718cdce0041568b5af93f203d112d57043cde0d77c5eb53d",
+              "kind": "assertion",
+              "label": "Sumcheck bit packing :: Trace-Based Packing Protocol reduces field-multiplication cost using tensor-structured coefficient processing"
+            },
+            {
+              "id": "concept:150a6262146a05bcb61b0310c7d72e808de73726115ae2b1c57b97bf2ad095b4",
+              "kind": "paper_concept",
+              "label": "Sumcheck bit packing :: Trace-Based Packing Protocol"
+            },
+            {
+              "id": "assertion:892e68a516e8c4cbe8518dcb7445f132cb4e6871f7701eb31515dcb3770048f7",
+              "kind": "assertion",
+              "label": "Sumcheck bit packing :: Trace-Based Packing Protocol proves completeness and statistical soundness"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "id": "2026/2501",
+      "title": "Aerie: Efficient Aggregation of Falcon Signatures",
+      "pdf_sha256": "efc7038f38102e3c854f0288d4ecfad0f1560da8d2a9e8be7a4b2e530d5c9d5b",
+      "source_url": "https://eprint.iacr.org/2026/2501",
+      "download_url": "http://192.168.1.112:8765/v1/papers/2026/2501/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+      "route": "matched_claim",
+      "score_type": "claim_rrf",
+      "score": 0.024092970521541947,
+      "path": [],
+      "claims": [
+        {
+          "claim_id": "103f80c2a3632749c9ec1d845059a3be228eecc0b9630a866e4281473f7eede5",
+          "paper_id": "2026/2501",
+          "subject": "Aerie: Efficient Aggregation of Falcon Signatures",
+          "relation": "uses technique",
+          "object": "three-stage sum-check and batched Akita opening",
+          "attribution": "this paper",
+          "qualifiers": "Batches the checks into three sum-check stages and proves nine committed-polynomial evaluations in one Akita opening across four commitment groups.",
+          "evidence": [
+            {
+              "chunk_id": "03719eab8eecbb61aed5b7112c8ac96f8cb98281b28f84b092dd67da15bd0617",
+              "page": 6,
+              "quote": "The proof therefore has three sum-check stages, and every other check is batched into one of them. At the end, every claim is about a committed polynomial, and one batched Akita opening proves the nine resulting evaluations",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2501/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=6",
+              "source_page_url": "https://eprint.iacr.org/2026/2501.pdf#page=6"
+            }
+          ]
+        },
+        {
+          "claim_id": "b94633e21ae1340eb7bc3d386721f080331701fba32fbb7252efdfd951e74e3b",
+          "paper_id": "2026/2501",
+          "subject": "Aerie: Efficient Aggregation of Falcon Signatures",
+          "relation": "uses technique",
+          "object": "four-group Akita opening",
+          "attribution": "this paper",
+          "qualifiers": "The groups contain (1,1,4,3) polynomials with signed source widths (14,14,4,4); each retains its own packing map, basis, commitment matrix, point and evaluation functional, so groups need not share parameters.",
+          "evidence": [
+            {
+              "chunk_id": "67bb9a9b230fe21539809cdb426294567a85ef1aeb727790757b37faa9a5f7ea",
+              "page": 44,
+              "quote": "The root row has one term for each group and polynomial, and every group keeps its own packing map, decomposition basis, commitment matrix, point, and evaluation functional. The four groups, with polynomial counts (1, 1, 4, 3) and signed source widths (14, 14, 4, 4), therefore need not share parameters.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2501/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=44",
+              "source_page_url": "https://eprint.iacr.org/2026/2501.pdf#page=44"
+            }
+          ]
+        }
+      ],
+      "supporting_claims": [
+        {
+          "claim_id": "4972823b08545c9049627a6d5e32c450418d3b4c0d19a70eb4b2de4bfba31cc6",
+          "paper_id": "2026/2501",
+          "subject": "Aerie: Efficient Aggregation of Falcon Signatures",
+          "relation": "uses technique",
+          "object": "Akita balanced-digit range construction",
+          "attribution": "this paper",
+          "qualifiers": "Splits the degree-eight base-16 test into two degree-four factors, keeping the first sum-check stage at degree three.",
+          "evidence": [
+            {
+              "chunk_id": "5f69fb7b810282e21d5bad0fd9c130926afae6a5db6f334e4f87a8bca29cb942",
+              "page": 13,
+              "quote": "We use the balanced-digit range construction of Akita [DBK+26, Section 6.1].",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2501/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=13",
+              "source_page_url": "https://eprint.iacr.org/2026/2501.pdf#page=13"
+            },
+            {
+              "chunk_id": "5f69fb7b810282e21d5bad0fd9c130926afae6a5db6f334e4f87a8bca29cb942",
+              "page": 13,
+              "quote": "Splitting the degree-eight base-16 test into two degree-four factors keeps stage one at degree three.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2501/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=13",
+              "source_page_url": "https://eprint.iacr.org/2026/2501.pdf#page=13"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:103f80c2a3632749c9ec1d845059a3be228eecc0b9630a866e4281473f7eede5",
+              "kind": "assertion",
+              "label": "Aerie: Efficient Aggregation of Falcon Signatures uses technique three-stage sum-check and batched Akita opening"
+            },
+            {
+              "id": "concept:7249b30f05c5e4d3b4b3f42b7120b68bee9746848fccd2b19c87dcbb9694fa20",
+              "kind": "paper_concept",
+              "label": "Aerie: Efficient Aggregation of Falcon Signatures"
+            },
+            {
+              "id": "assertion:4972823b08545c9049627a6d5e32c450418d3b4c0d19a70eb4b2de4bfba31cc6",
+              "kind": "assertion",
+              "label": "Aerie: Efficient Aggregation of Falcon Signatures uses technique Akita balanced-digit range construction"
+            }
+          ]
+        },
+        {
+          "claim_id": "0faea5b3bf5188ed8aef9ccc07a4035fdd2a520453f18c96a32572ceb87c4941",
+          "paper_id": "2026/2501",
+          "subject": "Aerie: Efficient Aggregation of Falcon Signatures",
+          "relation": "improves on",
+          "object": "Geng and Plançon tensor-train norm projection",
+          "attribution": "this paper",
+          "qualifiers": "For 32K Falcon-512 or 16K Falcon-1024, with 2²⁵ input coordinates including padding and matched modulus, valid-input bound, oversized cutoff and normalized threshold, Aerie outputs 156 field elements versus 526 for the authors' TTRP instantiation. Both meet oversized-acceptance probability at most 2⁻¹³⁶ and valid-rejection probability at most 2⁻¹²⁹. This compares projection outputs, not full proof size or runtime.",
+          "evidence": [
+            {
+              "chunk_id": "e8a6758762b957511df192cf60324541d9b4520274cbeec8a597f7932d440d3c",
+              "page": 37,
+              "quote": "Table 7 compares the norm projections at 32K Falcon-512 signatures and 16K Falcon-1024 signatures. Each input vector has 2 25 coordinates, including zero padding. We use the same modulus 𝑝, squared-norm bound for valid inputs, and squared-norm cutoff 𝐸★ for oversized inputs.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2501/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=37",
+              "source_page_url": "https://eprint.iacr.org/2026/2501.pdf#page=37"
+            },
+            {
+              "chunk_id": "e8a6758762b957511df192cf60324541d9b4520274cbeec8a597f7932d440d3c",
+              "page": 37,
+              "quote": "Aerie meets both error bounds with 156 projected field elements, one per row of its final matrix. The TTRP construction in Table 7 meets them with 526 values, one per independently sampled pair of matrices.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2501/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=37",
+              "source_page_url": "https://eprint.iacr.org/2026/2501.pdf#page=37"
+            },
+            {
+              "chunk_id": "e8a6758762b957511df192cf60324541d9b4520274cbeec8a597f7932d440d3c",
+              "page": 37,
+              "quote": "We require probabilities at most 2 −136 for accepting an oversized input and 2 −129 for rejecting a valid input.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2501/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=37",
+              "source_page_url": "https://eprint.iacr.org/2026/2501.pdf#page=37"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:103f80c2a3632749c9ec1d845059a3be228eecc0b9630a866e4281473f7eede5",
+              "kind": "assertion",
+              "label": "Aerie: Efficient Aggregation of Falcon Signatures uses technique three-stage sum-check and batched Akita opening"
+            },
+            {
+              "id": "concept:7249b30f05c5e4d3b4b3f42b7120b68bee9746848fccd2b19c87dcbb9694fa20",
+              "kind": "paper_concept",
+              "label": "Aerie: Efficient Aggregation of Falcon Signatures"
+            },
+            {
+              "id": "assertion:0faea5b3bf5188ed8aef9ccc07a4035fdd2a520453f18c96a32572ceb87c4941",
+              "kind": "assertion",
+              "label": "Aerie: Efficient Aggregation of Falcon Signatures improves on Geng and Plançon tensor-train norm projection"
+            }
+          ]
+        },
+        {
+          "claim_id": "b4245111ba8e23ba2d0abc334f666b8ea4a30eee50ca70659cbbcb20101ef5f9",
+          "paper_id": "2026/2501",
+          "subject": "Aerie: Efficient Aggregation of Falcon Signatures",
+          "relation": "uses technique",
+          "object": "Akita polynomial commitment scheme",
+          "attribution": "this paper",
+          "qualifiers": "Combines Akita with protocols tailored to Falcon's algebraic and norm checks and proves Falcon's byte-format requirements.",
+          "evidence": [
+            {
+              "chunk_id": "61565a23f592e85959d921a762fa97c542f0079284a7074f5ea3906cd07067d6",
+              "page": 1,
+              "quote": "Aerie combines protocols tailored to these checks with the Akita polynomial commitment scheme. Unlike prior Falcon aggregation schemes, it also proves that the signatures satisfy Falcon’s byte-format requirements.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2501/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=1",
+              "source_page_url": "https://eprint.iacr.org/2026/2501.pdf#page=1"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:103f80c2a3632749c9ec1d845059a3be228eecc0b9630a866e4281473f7eede5",
+              "kind": "assertion",
+              "label": "Aerie: Efficient Aggregation of Falcon Signatures uses technique three-stage sum-check and batched Akita opening"
+            },
+            {
+              "id": "concept:7249b30f05c5e4d3b4b3f42b7120b68bee9746848fccd2b19c87dcbb9694fa20",
+              "kind": "paper_concept",
+              "label": "Aerie: Efficient Aggregation of Falcon Signatures"
+            },
+            {
+              "id": "assertion:b4245111ba8e23ba2d0abc334f666b8ea4a30eee50ca70659cbbcb20101ef5f9",
+              "kind": "assertion",
+              "label": "Aerie: Efficient Aggregation of Falcon Signatures uses technique Akita polynomial commitment scheme"
+            }
+          ]
+        },
+        {
+          "claim_id": "09d5fcc8a84b94dbdc215d40b85e2ee8558c05c552bbec2e87035bd0a577bb08",
+          "paper_id": "2026/2501",
+          "subject": "Aerie: Efficient Aggregation of Falcon Signatures",
+          "relation": "improves on",
+          "object": "tensor-train projection sampled-entry count",
+          "attribution": "this paper",
+          "qualifiers": "At 32,768 Falcon-512 signatures, the compared Aerie projection samples 1,113,184 matrix entries versus 120,651,776 for TTRP. Aerie's listed dimensions are 43×4096, three 43×688 and 156×344; TTRP's are 14×8192 and 1×114688. These are projection entry counts, not measured runtimes.",
+          "evidence": [
+            {
+              "chunk_id": "e8a6758762b957511df192cf60324541d9b4520274cbeec8a597f7932d440d3c",
+              "page": 37,
+              "quote": "<tr><td>Aerie</td><td>43 × 4096, then three 43 × 688; finally 156 × 344</td><td>156</td><td>1,113,184</td></tr>\n<tr><td>TTRP [GP26]</td><td>14 × 8192, then 1 × 114688</td><td>526</td><td>120,651,776</td></tr>",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2501/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=37",
+              "source_page_url": "https://eprint.iacr.org/2026/2501.pdf#page=37"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:103f80c2a3632749c9ec1d845059a3be228eecc0b9630a866e4281473f7eede5",
+              "kind": "assertion",
+              "label": "Aerie: Efficient Aggregation of Falcon Signatures uses technique three-stage sum-check and batched Akita opening"
+            },
+            {
+              "id": "concept:7249b30f05c5e4d3b4b3f42b7120b68bee9746848fccd2b19c87dcbb9694fa20",
+              "kind": "paper_concept",
+              "label": "Aerie: Efficient Aggregation of Falcon Signatures"
+            },
+            {
+              "id": "assertion:09d5fcc8a84b94dbdc215d40b85e2ee8558c05c552bbec2e87035bd0a577bb08",
+              "kind": "assertion",
+              "label": "Aerie: Efficient Aggregation of Falcon Signatures improves on tensor-train projection sampled-entry count"
+            }
+          ]
+        },
+        {
+          "claim_id": "abda254e309bf0d3ae8898fab206ae9217ea7bbb691b3369aa29bc065cdea5a1",
+          "paper_id": "2026/2501",
+          "subject": "Aerie: Efficient Aggregation of Falcon Signatures",
+          "relation": "analyzes",
+          "object": "PIOP communication and witness-table costs",
+          "attribution": "this paper",
+          "qualifiers": "Nine witness tables contain (5n+7)N* base-field elements; there are 3d sum-check rounds and one query per polynomial. Excluding tables, the prover sends 187 Fp elements and 10d+22 K elements for Falcon-512 or 10d+24 K elements for Falcon-1024. Counts exclude Akita commitments and openings.",
+          "evidence": [
+            {
+              "chunk_id": "5f417f97a51fdb3366b362b35d00ae4e46ed41d782657dd514d1d843738a3f35",
+              "page": 17,
+              "quote": "The tables defining the nine witness polynomials contain (5𝑛+7)𝑁 ∗ base-field elements. The protocol has 3𝑑 sum-check rounds, followed by one query to each polynomial. Excluding these tables, the prover sends 187 elements of F𝑝 and 10𝑑 + 22 elements of 𝐾 for Falcon-512, or 10𝑑 + 24 elements of 𝐾 for Falcon-1024.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2501/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=17",
+              "source_page_url": "https://eprint.iacr.org/2026/2501.pdf#page=17"
+            },
+            {
+              "chunk_id": "5f417f97a51fdb3366b362b35d00ae4e46ed41d782657dd514d1d843738a3f35",
+              "page": 17,
+              "quote": "These counts exclude Akita commitments and openings.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2501/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=17",
+              "source_page_url": "https://eprint.iacr.org/2026/2501.pdf#page=17"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:103f80c2a3632749c9ec1d845059a3be228eecc0b9630a866e4281473f7eede5",
+              "kind": "assertion",
+              "label": "Aerie: Efficient Aggregation of Falcon Signatures uses technique three-stage sum-check and batched Akita opening"
+            },
+            {
+              "id": "concept:7249b30f05c5e4d3b4b3f42b7120b68bee9746848fccd2b19c87dcbb9694fa20",
+              "kind": "paper_concept",
+              "label": "Aerie: Efficient Aggregation of Falcon Signatures"
+            },
+            {
+              "id": "assertion:abda254e309bf0d3ae8898fab206ae9217ea7bbb691b3369aa29bc065cdea5a1",
+              "kind": "assertion",
+              "label": "Aerie: Efficient Aggregation of Falcon Signatures analyzes PIOP communication and witness-table costs"
+            }
+          ]
+        },
+        {
+          "claim_id": "a8bd0167a24d53abd3048dc506ad3b71dc2dda692d9492eafbb8689a647b5a95",
+          "paper_id": "2026/2501",
+          "subject": "Aerie: Efficient Aggregation of Falcon Signatures",
+          "relation": "limits",
+          "object": "Akita parameter lattice-cost estimates",
+          "attribution": "this paper",
+          "qualifiers": "For classical-ROM knowledge soundness under the scheduled Module-SIS hardness and independent oracle model, the estimates model particular attacks and exclude the extractor factor (Qwrap+2)K; they do not by themselves bound the reduction's Module-SIS advantages or establish concrete security.",
+          "evidence": [
+            {
+              "chunk_id": "66b04f3260e9f62ca681f7c2f19aedffd5d7ff25d2dd1341c364c13164b6ead2",
+              "page": 20,
+              "quote": "Concrete security also depends on the remaining error terms and the Module-SIS advantages at costs 𝑇𝐼 . The factor 𝑄wrap + 2 is the expected run count of the Fiat–Shamir extractor [AFK21], and 𝐾bounds the number of transcripts that the Akita extractor combines. The lattice estimates used to choose Akita’s parameters exclude this factor (𝑄wrap + 2)𝐾.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2501/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=20",
+              "source_page_url": "https://eprint.iacr.org/2026/2501.pdf#page=20"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:103f80c2a3632749c9ec1d845059a3be228eecc0b9630a866e4281473f7eede5",
+              "kind": "assertion",
+              "label": "Aerie: Efficient Aggregation of Falcon Signatures uses technique three-stage sum-check and batched Akita opening"
+            },
+            {
+              "id": "concept:7249b30f05c5e4d3b4b3f42b7120b68bee9746848fccd2b19c87dcbb9694fa20",
+              "kind": "paper_concept",
+              "label": "Aerie: Efficient Aggregation of Falcon Signatures"
+            },
+            {
+              "id": "assertion:a8bd0167a24d53abd3048dc506ad3b71dc2dda692d9492eafbb8689a647b5a95",
+              "kind": "assertion",
+              "label": "Aerie: Efficient Aggregation of Falcon Signatures limits Akita parameter lattice-cost estimates"
+            }
+          ]
+        },
+        {
+          "claim_id": "b1431637129bbd553072d9bbf58a8e5d00a3972031eec42090ea445d292dfb11",
+          "paper_id": "2026/2501",
+          "subject": "Aerie: Efficient Aggregation of Falcon Signatures",
+          "relation": "uses technique",
+          "object": "setup rejection sampling",
+          "attribution": "this paper",
+          "qualifiers": "Each page produces 4096 coefficients by rejecting independent 64-bit words at least p=2⁶⁴−59. Accepted coefficients are independent and uniform in [0,p), δsetup=0, and expected words per coefficient are 2⁶⁴/p<2; matrix views use consistent prefixes.",
+          "evidence": [
+            {
+              "chunk_id": "1a31ce962751232ef0b4431e5823c7cc98893cd9d74537e66dfca69cc9324c77",
+              "page": 39,
+              "quote": "Each page produces 4096 coefficients by reading independent 64-bit words and rejecting words at least 𝑝. Concatenating the pages gives one consistent coefficient stream for every matrix view. For 𝑝 = 2 64 − 59, each accepted word is exactly uniform in [0, 𝑝), independently of the other accepted words, so\n\n𝛿setup = 0, E[words per coefficient] = 2 64/𝑝 < 2.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2501/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=39",
+              "source_page_url": "https://eprint.iacr.org/2026/2501.pdf#page=39"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:103f80c2a3632749c9ec1d845059a3be228eecc0b9630a866e4281473f7eede5",
+              "kind": "assertion",
+              "label": "Aerie: Efficient Aggregation of Falcon Signatures uses technique three-stage sum-check and batched Akita opening"
+            },
+            {
+              "id": "concept:7249b30f05c5e4d3b4b3f42b7120b68bee9746848fccd2b19c87dcbb9694fa20",
+              "kind": "paper_concept",
+              "label": "Aerie: Efficient Aggregation of Falcon Signatures"
+            },
+            {
+              "id": "assertion:b1431637129bbd553072d9bbf58a8e5d00a3972031eec42090ea445d292dfb11",
+              "kind": "assertion",
+              "label": "Aerie: Efficient Aggregation of Falcon Signatures uses technique setup rejection sampling"
+            }
+          ]
+        },
+        {
+          "claim_id": "9cb437c8671072266510b89fcf62e62984d8b10f2e0bc2c14cad16bbe8c46007",
+          "paper_id": "2026/2501",
+          "subject": "Aerie: Efficient Aggregation of Falcon Signatures",
+          "relation": "uses technique",
+          "object": "shared magnitude digits",
+          "attribution": "this paper",
+          "qualifiers": "Reuses Falcon encoding magnitude digits in arithmetic and encoding checks; their ranges give 0≤M≤2047 and a2+8 unary zero-bits.",
+          "evidence": [
+            {
+              "chunk_id": "14556afcbe874147d0696c206c4aa3840921c3ee314bd0576c392a336a542c20",
+              "page": 5,
+              "quote": "Since 0 ≤ 𝑀 ≤ 2047 and 𝑎2 + 8 is the number of unary zero-bits, the digit ranges bound both the coefficients and their encoded lengths.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2501/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=5",
+              "source_page_url": "https://eprint.iacr.org/2026/2501.pdf#page=5"
+            },
+            {
+              "chunk_id": "6cbbd8a4c9cb3100a95ea893dda2f995bbd0ac58e73973c0a9988a6fa80119bd",
+              "page": 25,
+              "quote": "Its tailored PIOP reuses magnitude digits for arithmetic and encoding checks, avoids quotient commitments, and ends in one batched Akita opening.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2501/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=25",
+              "source_page_url": "https://eprint.iacr.org/2026/2501.pdf#page=25"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:103f80c2a3632749c9ec1d845059a3be228eecc0b9630a866e4281473f7eede5",
+              "kind": "assertion",
+              "label": "Aerie: Efficient Aggregation of Falcon Signatures uses technique three-stage sum-check and batched Akita opening"
+            },
+            {
+              "id": "concept:7249b30f05c5e4d3b4b3f42b7120b68bee9746848fccd2b19c87dcbb9694fa20",
+              "kind": "paper_concept",
+              "label": "Aerie: Efficient Aggregation of Falcon Signatures"
+            },
+            {
+              "id": "assertion:9cb437c8671072266510b89fcf62e62984d8b10f2e0bc2c14cad16bbe8c46007",
+              "kind": "assertion",
+              "label": "Aerie: Efficient Aggregation of Falcon Signatures uses technique shared magnitude digits"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "id": "2025/169",
+      "title": "Efficient Pseudorandom Correlation Generators for Any Finite Field",
+      "pdf_sha256": "6572f6185e440dd0be4fa86cc8734b4709b73a42d1340f64f2762ca9a0860e05",
+      "source_url": "https://eprint.iacr.org/2025/169",
+      "download_url": "http://192.168.1.112:8765/v1/papers/2025/169/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+      "route": "matched_claim",
+      "score_type": "claim_rrf",
+      "score": 0.020820255283532117,
+      "path": [],
+      "claims": [
+        {
+          "claim_id": "c15a3a415279c7ed2a9a9d05354fda01e9bdd58a8deffc37a38b2c5721d88ef9",
+          "paper_id": "2025/169",
+          "subject": "ConsF2 sOLE",
+          "relation": "uses technique",
+          "object": "restriction to an embedded subring before trace",
+          "attribution": "this paper",
+          "qualifiers": "Restricts x0 to R2⊂Rk, reducing the number of shared cross-terms from 4k to a constant.",
+          "evidence": [
+            {
+              "chunk_id": "00457d2bc350793e81bb8f929c45dfe7d5493efeeca31786bb87e3f05722a893",
+              "page": 34,
+              "quote": "the idea is to restrict a QA-SD sample x0 := a · s0 + e0 to be in R2 ⊂ Rk, so that applying trace on x0 would only lead to a constant number of cross-terms to be shared rather than 4k terms as in Eq.(12).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/169/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=34",
+              "source_page_url": "https://eprint.iacr.org/2025/169.pdf#page=34"
+            }
+          ]
+        }
+      ],
+      "supporting_claims": [
+        {
+          "claim_id": "5267bc52b853322bae4de52df0ffee60e9bd78fc6210b3dad0c18fdfa2f2dec4",
+          "paper_id": "2025/169",
+          "subject": "ConsF2 sOLE",
+          "relation": "reports",
+          "object": "subfield-OLE seed and expansion costs",
+          "attribution": "this paper",
+          "qualifiers": "For N=3^n correlations and BGI16 PRG-based SPFSS, each seed has approximately 8t²((log N−log t+1)(λ+2)+λ+k)+2t(log N+k) bits; expansion uses at most (2+⌈k/λ⌉)4Nt PRG operations and O(N log N) F2^k operations. The associated construction uses even k.",
+          "evidence": [
+            {
+              "chunk_id": "c293691628d8df234b5964d7ffbeecef343649901886a996a6a776546e8aad75",
+              "page": 35,
+              "quote": "for generating N = 3n subfield OLE correlations, we have that:\n\n– Each party’s seed has maximum size around: 8t 2 \u0000 (log N − log t + 1)(λ + 2) + λ + k \u0001 + 2t(log N + k) bits.\n– The computation of Expand can be done with at most (2 + ⌈k/λ⌉)4N t PRG operations and O(N log N) operations in F2 k .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/169/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=35",
+              "source_page_url": "https://eprint.iacr.org/2025/169.pdf#page=35"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:c15a3a415279c7ed2a9a9d05354fda01e9bdd58a8deffc37a38b2c5721d88ef9",
+              "kind": "assertion",
+              "label": "ConsF2 sOLE uses technique restriction to an embedded subring before trace"
+            },
+            {
+              "id": "concept:b0db0ebdb65dfe6f3a8912572c27be047ab33e5d2a42054a76321814db1bc094",
+              "kind": "paper_concept",
+              "label": "ConsF2 sOLE"
+            },
+            {
+              "id": "assertion:5267bc52b853322bae4de52df0ffee60e9bd78fc6210b3dad0c18fdfa2f2dec4",
+              "kind": "assertion",
+              "label": "ConsF2 sOLE reports subfield-OLE seed and expansion costs"
+            }
+          ]
+        },
+        {
+          "claim_id": "c4ca0c613a987e528888a540b1f2c25422c5f10c7b031e9d30b568f49b7664c9",
+          "paper_id": "2025/169",
+          "subject": "ConsF2 sOLE",
+          "relation": "proposes",
+          "object": "binary subfield-OLE PCG",
+          "attribution": "this paper",
+          "qualifiers": "The exhibited construction embeds R2 in Rk and uses even k. PCG security against exposure of a party's seed and the other party's output assumes secure SPFSS and hardness of both QA-SD(R2,t) and QA-SD(Rk,t).",
+          "evidence": [
+            {
+              "chunk_id": "00457d2bc350793e81bb8f929c45dfe7d5493efeeca31786bb87e3f05722a893",
+              "page": 34,
+              "quote": "By Lemma 4.4, if k is even, there exists ζ ∈ F2 k s.t. F2 k = F4(ζ)",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/169/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=34",
+              "source_page_url": "https://eprint.iacr.org/2025/169.pdf#page=34"
+            },
+            {
+              "chunk_id": "c293691628d8df234b5964d7ffbeecef343649901886a996a6a776546e8aad75",
+              "page": 35,
+              "quote": "Theorem 7.4. Assume a secure FSS scheme SPFSS for sums of point functions and both QA-SD(R2, t), QA-SD(Rk, t) are hard. Then there exists a PCG construction that generates subfield OLE correlations for F2 k over F2.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/169/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=35",
+              "source_page_url": "https://eprint.iacr.org/2025/169.pdf#page=35"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:c15a3a415279c7ed2a9a9d05354fda01e9bdd58a8deffc37a38b2c5721d88ef9",
+              "kind": "assertion",
+              "label": "ConsF2 sOLE uses technique restriction to an embedded subring before trace"
+            },
+            {
+              "id": "concept:b0db0ebdb65dfe6f3a8912572c27be047ab33e5d2a42054a76321814db1bc094",
+              "kind": "paper_concept",
+              "label": "ConsF2 sOLE"
+            },
+            {
+              "id": "assertion:c4ca0c613a987e528888a540b1f2c25422c5f10c7b031e9d30b568f49b7664c9",
+              "kind": "assertion",
+              "label": "ConsF2 sOLE proposes binary subfield-OLE PCG"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "id": "2025/1354",
+      "title": "Shred-to-Shine Metamorphosis of (Distributed) Polynomial Commitments",
+      "pdf_sha256": "5eee17327f8a802b531e2bad8d9f681db4396dd2d3119719d8e0e531ed70e75f",
+      "source_url": "https://eprint.iacr.org/2025/1354",
+      "download_url": "http://192.168.1.112:8765/v1/papers/2025/1354/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+      "route": "matched_claim",
+      "score_type": "claim_rrf",
+      "score": 0.020098482564566374,
+      "path": [],
+      "claims": [
+        {
+          "claim_id": "b36e05c0f60632f9375964acb567e5c64b988b33c25c957dd66025db32e0afdd",
+          "paper_id": "2025/1354",
+          "subject": "PIP",
+          "relation": "uses technique",
+          "object": "tensor-product reduction and batch opening",
+          "attribution": "this paper",
+          "qualifiers": "For N = mℓ, with m and ℓ powers of two, PIP reduces a multilinear evaluation to ℓ size-m sub-polynomial evaluations sharing one point and proves them using a batch PCS.",
+          "evidence": [
+            {
+              "chunk_id": "578439f2270f3eb52e7cf1a32abaf6098c27012488b6ba984cee18943d5f2f1b",
+              "page": 6,
+              "quote": "We reduce one evaluation claim for a size-N multilinear polynomial f , where N = mℓ, to ℓ independent claims for size-m sub-polynomials.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1354/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=6",
+              "source_page_url": "https://eprint.iacr.org/2025/1354.pdf#page=6"
+            },
+            {
+              "chunk_id": "1cb47ddff42056c7ff4b4a7462f6d7423bd33acf6237eea3add1cafd33330c06",
+              "page": 7,
+              "quote": "PIP combines these two tools by reducing one size-N claim to ℓ evaluations at a common point and then proving them via a batch PCS.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1354/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=7",
+              "source_page_url": "https://eprint.iacr.org/2025/1354.pdf#page=7"
+            }
+          ]
+        }
+      ],
+      "supporting_claims": [
+        {
+          "claim_id": "ef21540bdb030f542dae7fabda10943acfbc93fcec8c69b094622e8626f3f077",
+          "paper_id": "2025/1354",
+          "subject": "Shred-to-Shine Metamorphosis of (Distributed) Polynomial Commitments",
+          "relation": "proposes",
+          "object": "PIP",
+          "attribution": "this paper",
+          "qualifiers": "A prover-efficiency upgrade framework for multilinear polynomial commitments; its shred-to-shine technique partitions a polynomial into fragments, uses batch commitments, and combines fragment evaluations.",
+          "evidence": [
+            {
+              "chunk_id": "ef2e971c3d211b5537dbc6b540bc10383b31c82b7e045c2cbf63568e56704412",
+              "page": 2,
+              "quote": "We propose PIP, a simple and general framework that upgrades an MLPCS to reduce prover time with at most small increases in proof size and verifier time.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1354/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=2",
+              "source_page_url": "https://eprint.iacr.org/2025/1354.pdf#page=2"
+            },
+            {
+              "chunk_id": "fe328cdd04ea419ae7f76c95748e49827b14d9818570804f49050d58be2d62a2",
+              "page": 16,
+              "quote": "The core idea is to shred a large multilinear polynomial into sub-polynomials, make batch-MLPCS commitments to them, and combine their evaluations to answer the target query.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1354/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=16",
+              "source_page_url": "https://eprint.iacr.org/2025/1354.pdf#page=16"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:b36e05c0f60632f9375964acb567e5c64b988b33c25c957dd66025db32e0afdd",
+              "kind": "assertion",
+              "label": "PIP uses technique tensor-product reduction and batch opening"
+            },
+            {
+              "id": "concept:c47e311bb07a4c4280eae657d6f1b52734ca3ce9365f621b71f29085cfd940da",
+              "kind": "paper_concept",
+              "label": "PIP"
+            },
+            {
+              "id": "assertion:ef21540bdb030f542dae7fabda10943acfbc93fcec8c69b094622e8626f3f077",
+              "kind": "assertion",
+              "label": "Shred-to-Shine Metamorphosis of (Distributed) Polynomial Commitments proposes PIP"
+            }
+          ]
+        },
+        {
+          "claim_id": "6b22612be0caec4c488b0e4d263d01368f110d6f9ba3500bf2fd164fec3919a0",
+          "paper_id": "2025/1354",
+          "subject": "PIP",
+          "relation": "achieves",
+          "object": "linear prover opening",
+          "attribution": "this paper",
+          "qualifiers": "Theorem 3.1 assumes N = mℓ and a batch PCS with the stated batch-cost behavior. Generally opening costs O(N)+tP(m), verification O(ℓ)+tV(m), and proof size O(ℓ)+π(m). If tP(N)=O(N log N), choosing m=O(N/log N), ℓ=O(log N) gives O(N) opening.",
+          "evidence": [
+            {
+              "chunk_id": "1cb47ddff42056c7ff4b4a7462f6d7423bd33acf6237eea3add1cafd33330c06",
+              "page": 7,
+              "quote": "The prover opening time is O(N) +tP (m). The verifier time is O(ℓ) +tV (m). The proof size is O(ℓ) +π(m).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1354/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=7",
+              "source_page_url": "https://eprint.iacr.org/2025/1354.pdf#page=7"
+            },
+            {
+              "chunk_id": "1cb47ddff42056c7ff4b4a7462f6d7423bd33acf6237eea3add1cafd33330c06",
+              "page": 7,
+              "quote": "If the base opening time satisfiestP (N) = O(N logN), then setting m = O(N/logN) and ℓ = O(logN) yields prover opening time O(N).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1354/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=7",
+              "source_page_url": "https://eprint.iacr.org/2025/1354.pdf#page=7"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:b36e05c0f60632f9375964acb567e5c64b988b33c25c957dd66025db32e0afdd",
+              "kind": "assertion",
+              "label": "PIP uses technique tensor-product reduction and batch opening"
+            },
+            {
+              "id": "concept:c47e311bb07a4c4280eae657d6f1b52734ca3ce9365f621b71f29085cfd940da",
+              "kind": "paper_concept",
+              "label": "PIP"
+            },
+            {
+              "id": "assertion:6b22612be0caec4c488b0e4d263d01368f110d6f9ba3500bf2fd164fec3919a0",
+              "kind": "assertion",
+              "label": "PIP achieves linear prover opening"
+            }
+          ]
+        },
+        {
+          "claim_id": "aedc42d881f83f7de3774db3dfb8f6b9ffecc4c650bf6d14451d9ab76747332b",
+          "paper_id": "2025/1354",
+          "subject": "PIP",
+          "relation": "uses technique",
+          "object": "PCS-level recursion",
+          "attribution": "this paper",
+          "qualifiers": "In the paper's comparison with Orion, an FRI-based PIP instantiation avoids the double-dimension codewords associated with Orion's recursive SNARK.",
+          "evidence": [
+            {
+              "chunk_id": "87134708fe1b791d6392d9b9f6f5651d20b23585bbaf5671149acba92c42cec8",
+              "page": 8,
+              "quote": "Rather than a recursive SNARK, PIP uses PCS-level recursion (recursive PCSs); with an FRI-based instantiation it avoids double-dimension codewords.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1354/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=8",
+              "source_page_url": "https://eprint.iacr.org/2025/1354.pdf#page=8"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:b36e05c0f60632f9375964acb567e5c64b988b33c25c957dd66025db32e0afdd",
+              "kind": "assertion",
+              "label": "PIP uses technique tensor-product reduction and batch opening"
+            },
+            {
+              "id": "concept:c47e311bb07a4c4280eae657d6f1b52734ca3ce9365f621b71f29085cfd940da",
+              "kind": "paper_concept",
+              "label": "PIP"
+            },
+            {
+              "id": "assertion:aedc42d881f83f7de3774db3dfb8f6b9ffecc4c650bf6d14451d9ab76747332b",
+              "kind": "assertion",
+              "label": "PIP uses technique PCS-level recursion"
+            }
+          ]
+        },
+        {
+          "claim_id": "feb72b8fe2bd282de400845f4f3da5693f2cf2ec861cf9305d1c0294bc800571",
+          "paper_id": "2025/1354",
+          "subject": "PIP",
+          "relation": "achieves",
+          "object": "polylogarithmic verification and reduced SRS",
+          "attribution": "this paper",
+          "qualifiers": "For N=mℓ, if base verification and proof size are O(log^c N), c≥1, choosing m=O(N/log^c N), ℓ=O(log^c N) preserves those asymptotic bounds. A base size-O(N) SRS becomes size O(m), using the same base parameters for the fragments.",
+          "evidence": [
+            {
+              "chunk_id": "1cb47ddff42056c7ff4b4a7462f6d7423bd33acf6237eea3add1cafd33330c06",
+              "page": 7,
+              "quote": "If the base verifier time and proof size satisfy tV (N) = O(logcN) and π(N) = O(logcN) for a constant c ≥ 1, then setting m = O(N/logcN) and ℓ = O(logcN) keeps the ver-",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1354/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=7",
+              "source_page_url": "https://eprint.iacr.org/2025/1354.pdf#page=7"
+            },
+            {
+              "chunk_id": "1cb47ddff42056c7ff4b4a7462f6d7423bd33acf6237eea3add1cafd33330c06",
+              "page": 7,
+              "quote": "ifier time and proof size asymptotically unchanged.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1354/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=7",
+              "source_page_url": "https://eprint.iacr.org/2025/1354.pdf#page=7"
+            },
+            {
+              "chunk_id": "1cb47ddff42056c7ff4b4a7462f6d7423bd33acf6237eea3add1cafd33330c06",
+              "page": 7,
+              "quote": "If the base PCS uses a size-O(N) SRS, then PIP uses a size-O(m) SRS.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1354/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=7",
+              "source_page_url": "https://eprint.iacr.org/2025/1354.pdf#page=7"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:b36e05c0f60632f9375964acb567e5c64b988b33c25c957dd66025db32e0afdd",
+              "kind": "assertion",
+              "label": "PIP uses technique tensor-product reduction and batch opening"
+            },
+            {
+              "id": "concept:c47e311bb07a4c4280eae657d6f1b52734ca3ce9365f621b71f29085cfd940da",
+              "kind": "paper_concept",
+              "label": "PIP"
+            },
+            {
+              "id": "assertion:feb72b8fe2bd282de400845f4f3da5693f2cf2ec861cf9305d1c0294bc800571",
+              "kind": "assertion",
+              "label": "PIP achieves polylogarithmic verification and reduced SRS"
+            }
+          ]
+        },
+        {
+          "claim_id": "50d7594970cef46596bff7f50b084ccc9ff3bc68863808717eee7c0b2129d2ae",
+          "paper_id": "2025/1354",
+          "subject": "PIP",
+          "relation": "generalizes",
+          "object": "Hyrax",
+          "attribution": "this paper",
+          "qualifiers": "The authors identify Hyrax as a special case obtained using an inner-product-argument-based PCS; the general PIP framework does not require commitment homomorphism.",
+          "evidence": [
+            {
+              "chunk_id": "87134708fe1b791d6392d9b9f6f5651d20b23585bbaf5671149acba92c42cec8",
+              "page": 8,
+              "quote": "Instantiating PIP with an IPA-based PCS [11] recovers Hyrax, so Hyrax is a special case of PIP.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1354/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=8",
+              "source_page_url": "https://eprint.iacr.org/2025/1354.pdf#page=8"
+            },
+            {
+              "chunk_id": "1cb47ddff42056c7ff4b4a7462f6d7423bd33acf6237eea3add1cafd33330c06",
+              "page": 7,
+              "quote": "This avoids assuming commitment homomorphism and thereby extends",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1354/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=7",
+              "source_page_url": "https://eprint.iacr.org/2025/1354.pdf#page=7"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:b36e05c0f60632f9375964acb567e5c64b988b33c25c957dd66025db32e0afdd",
+              "kind": "assertion",
+              "label": "PIP uses technique tensor-product reduction and batch opening"
+            },
+            {
+              "id": "concept:c47e311bb07a4c4280eae657d6f1b52734ca3ce9365f621b71f29085cfd940da",
+              "kind": "paper_concept",
+              "label": "PIP"
+            },
+            {
+              "id": "assertion:50d7594970cef46596bff7f50b084ccc9ff3bc68863808717eee7c0b2129d2ae",
+              "kind": "assertion",
+              "label": "PIP generalizes Hyrax"
+            }
+          ]
+        },
+        {
+          "claim_id": "e132333a4a4ba9339464a7b9d8807f16c2f8a9d36d49427cbe767ff930a2c177",
+          "paper_id": "2025/1354",
+          "subject": "PIP",
+          "relation": "proposes technique",
+          "object": "univariate masking",
+          "attribution": "this paper",
+          "qualifiers": "The proposed masking addresses the fragment-evaluation leakage of Protocol 2 for univariate polynomials, increasing each masked fragment's degree bound by 1. General zero knowledge for all MLPCSs is left open; no complete security theorem or adversarial model for this generic masking is established in the cited passage.",
+          "evidence": [
+            {
+              "chunk_id": "541ebeb8cbb2248eaa2c874b491a12db0c28b9d7852237960e2fb71e8b296306",
+              "page": 19,
+              "quote": "Protocol 2 is not zero-knowledge because u in Step 2 of Eval leaks information about f . We present a generic masking method for univariate polynomials",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1354/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=19",
+              "source_page_url": "https://eprint.iacr.org/2025/1354.pdf#page=19"
+            },
+            {
+              "chunk_id": "541ebeb8cbb2248eaa2c874b491a12db0c28b9d7852237960e2fb71e8b296306",
+              "page": 19,
+              "quote": "Each ˆf i ′ increases the degree bound by 1, and this can be proven directly by LDTs [4] or PCS-based LDTs [15] with minimal overhead. Generalizing zero knowledge to all MLPCSs is left for future work.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1354/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=19",
+              "source_page_url": "https://eprint.iacr.org/2025/1354.pdf#page=19"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:b36e05c0f60632f9375964acb567e5c64b988b33c25c957dd66025db32e0afdd",
+              "kind": "assertion",
+              "label": "PIP uses technique tensor-product reduction and batch opening"
+            },
+            {
+              "id": "concept:c47e311bb07a4c4280eae657d6f1b52734ca3ce9365f621b71f29085cfd940da",
+              "kind": "paper_concept",
+              "label": "PIP"
+            },
+            {
+              "id": "assertion:e132333a4a4ba9339464a7b9d8807f16c2f8a9d36d49427cbe767ff930a2c177",
+              "kind": "assertion",
+              "label": "PIP proposes technique univariate masking"
+            }
+          ]
+        },
+        {
+          "claim_id": "3c7cab405615c2cc7e42a737df3ba9e96705e2bcf5427ac3767c01e58c59d1ba",
+          "paper_id": "2025/1354",
+          "subject": "PIP",
+          "relation": "achieves",
+          "object": "parallel fragment commitments",
+          "attribution": "this paper",
+          "qualifiers": "For N = mℓ, the ℓ size-m commitments are independent and parallelizable; if the base commitment cost is O(N log N), total PIP commitment cost is O(N log m).",
+          "evidence": [
+            {
+              "chunk_id": "1cb47ddff42056c7ff4b4a7462f6d7423bd33acf6237eea3add1cafd33330c06",
+              "page": 7,
+              "quote": "The committing phase decomposes into ℓ independent commitments to size-m polynomials, and these commitments can be computed in parallel.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1354/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=7",
+              "source_page_url": "https://eprint.iacr.org/2025/1354.pdf#page=7"
+            },
+            {
+              "chunk_id": "1cb47ddff42056c7ff4b4a7462f6d7423bd33acf6237eea3add1cafd33330c06",
+              "page": 7,
+              "quote": "If the base committing time satisfies tC(N) = O(N logN), then the committing time of PIP is O(N logm).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1354/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=7",
+              "source_page_url": "https://eprint.iacr.org/2025/1354.pdf#page=7"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:b36e05c0f60632f9375964acb567e5c64b988b33c25c957dd66025db32e0afdd",
+              "kind": "assertion",
+              "label": "PIP uses technique tensor-product reduction and batch opening"
+            },
+            {
+              "id": "concept:c47e311bb07a4c4280eae657d6f1b52734ca3ce9365f621b71f29085cfd940da",
+              "kind": "paper_concept",
+              "label": "PIP"
+            },
+            {
+              "id": "assertion:3c7cab405615c2cc7e42a737df3ba9e96705e2bcf5427ac3767c01e58c59d1ba",
+              "kind": "assertion",
+              "label": "PIP achieves parallel fragment commitments"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "id": "2026/1604",
+      "title": "Algebraic Analysis of Homomorphic Trace Evaluation and Its Applications",
+      "pdf_sha256": "f6bfd77992c9c4a9bec500e243f16dfb0358e7ca6428c7388a4f80b7f2f8016b",
+      "source_url": "https://eprint.iacr.org/2026/1604",
+      "download_url": "http://192.168.1.112:8765/v1/papers/2026/1604/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+      "route": "matched_claim",
+      "score_type": "claim_rrf",
+      "score": 0.018850913859519713,
+      "path": [],
+      "claims": [
+        {
+          "claim_id": "39114e8ad04345e8c70d180417a9bff46b80c7e83c073c96af99ff7cda2c3d48",
+          "paper_id": "2026/1604",
+          "subject": "Non-recursive CDKS–Lee–Yoon packing",
+          "relation": "uses technique",
+          "object": "trace evaluation",
+          "attribution": "this paper",
+          "qualifiers": "Eliminates unwanted coefficients in both CDKS packing and this paper's packing procedure.",
+          "evidence": [
+            {
+              "chunk_id": "1fd9188b1007c07dcf275efa394193be319cf1030ed8b084b0117237b941c6ad",
+              "page": 40,
+              "quote": "In the packing algorithm of [CDKS21] and in this work, the packing process is fundamentally based on trace evaluation, which serves to eliminate the unwanted coefficients and enables efficient packing of multiple LWE ciphertexts into a single RLWE ciphertext.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1604/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=40",
+              "source_page_url": "https://eprint.iacr.org/2026/1604.pdf#page=40"
+            }
+          ]
+        },
+        {
+          "claim_id": "d23c693305a3e65789a96e4e9e181cc1834a8a5fed407cbb6d8826726a679e2c",
+          "paper_id": "2026/1604",
+          "subject": "Algebraic Analysis of Homomorphic Trace Evaluation and Its Applications",
+          "relation": "experimentally evaluates",
+          "object": "trace-evaluation and coefficient-extraction noise predictions",
+          "attribution": "this paper",
+          "qualifiers": "Experimental observations support the coefficient-wise patterns and improvements; this passage does not claim experimental validation of packing.",
+          "evidence": [
+            {
+              "chunk_id": "e8c1550fc4a765766d19b9cf97f92b93e8dc68ba2088f7ad44183a62d5ac72a3",
+              "page": 4,
+              "quote": "Finally, we provide experimental validation for trace evaluation and coefficient extraction, where the analytical improvements are pronounced. The observed noise variances are consistent with our theoretical predictions, supporting both the improvements over prior work and the specific coefficient-wise noise patterns captured by our analysis.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1604/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=4",
+              "source_page_url": "https://eprint.iacr.org/2026/1604.pdf#page=4"
+            }
+          ]
+        }
+      ],
+      "supporting_claims": [
+        {
+          "claim_id": "e1ea684b373b064887c9cd2aae94f74496babe3109e6492b0e01665d4c895b9f",
+          "paper_id": "2026/1604",
+          "subject": "Algebraic Analysis of Homomorphic Trace Evaluation and Its Applications",
+          "relation": "extends",
+          "object": "coefficient-wise algebraic noise tracking",
+          "attribution": "this paper",
+          "qualifiers": "The tracking also applies to worst-case bounds and relative traces targeting any intermediate cyclotomic subfield, beyond the full K-to-Q packing and extraction analyses.",
+          "evidence": [
+            {
+              "chunk_id": "2724f207caab97a954e6abe113455301ee794be89f1fa01dac9ac6225b6c3264",
+              "page": 28,
+              "quote": "The same coefficient-wise algebraic tracking remains applicable when worst-case noise bounds are used throughout in place of the average-case variance analysis.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1604/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=28",
+              "source_page_url": "https://eprint.iacr.org/2026/1604.pdf#page=28"
+            },
+            {
+              "chunk_id": "2724f207caab97a954e6abe113455301ee794be89f1fa01dac9ac6225b6c3264",
+              "page": 28,
+              "quote": "More generally, the same coefficient-wise insights apply when the relative trace targets any intermediate cyclotomic subfield of K.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1604/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=28",
+              "source_page_url": "https://eprint.iacr.org/2026/1604.pdf#page=28"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:d23c693305a3e65789a96e4e9e181cc1834a8a5fed407cbb6d8826726a679e2c",
+              "kind": "assertion",
+              "label": "Algebraic Analysis of Homomorphic Trace Evaluation and Its Applications experimentally evaluates trace-evaluation and coefficient-extraction noise predictions"
+            },
+            {
+              "id": "concept:fb1c5e8434643a4536df536eebfa768a5c27bfc6043fb575d6a35bfaa6ddf276",
+              "kind": "paper_concept",
+              "label": "Algebraic Analysis of Homomorphic Trace Evaluation and Its Applications"
+            },
+            {
+              "id": "assertion:e1ea684b373b064887c9cd2aae94f74496babe3109e6492b0e01665d4c895b9f",
+              "kind": "assertion",
+              "label": "Algebraic Analysis of Homomorphic Trace Evaluation and Its Applications extends coefficient-wise algebraic noise tracking"
+            }
+          ]
+        },
+        {
+          "claim_id": "2e6e8b43df4215c2f5ab24ac9487dc013ec13992eb0e55fb4321bc7769213355",
+          "paper_id": "2026/1604",
+          "subject": "Algebraic Analysis of Homomorphic Trace Evaluation and Its Applications",
+          "relation": "derives",
+          "object": "packing output noise variance",
+          "attribution": "this paper",
+          "qualifiers": "With common coefficient variances Vms and Vauto and heuristic mutual independence of each relevant input constant-noise term and distinct operation-noise contributions, Varᵢ(Err(ct′)) = Var₀(Err(ctᵢ)) + log n·Vauto + 4ω(i)·Vms. Here ω(i) counts zero bits in the log n-bit representation of i.",
+          "evidence": [
+            {
+              "chunk_id": "5367855de4171c055b18118256ee36c0d9fccb5cc32381f892ddebc709c4486e",
+              "page": 19,
+              "quote": "For each i ∈ [n], assume heuristically that the constant term of Err(cti) and the noise contributions from all distinct ModSwitch and EvalAuto calls are mutually independent. Then, the algorithm is correct, and its output ciphertext ct′ satisfies the following equality for every i ∈ [n]:",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1604/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=19",
+              "source_page_url": "https://eprint.iacr.org/2026/1604.pdf#page=19"
+            },
+            {
+              "chunk_id": "5367855de4171c055b18118256ee36c0d9fccb5cc32381f892ddebc709c4486e",
+              "page": 19,
+              "quote": "Vari(Err(ct′ )) = Var0 (Err(cti)) + log n · Vauto + 4ω(i) · Vms\n\nwhere ω(i) is the number of zero bits in the binary representation of i with bit-length log n.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1604/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=19",
+              "source_page_url": "https://eprint.iacr.org/2026/1604.pdf#page=19"
+            },
+            {
+              "chunk_id": "3498dea68be2488b63bc20cac033a7c09260feef3ae2379a449e8f186fb834db",
+              "page": 15,
+              "quote": "Suppose that the noise introduced by each ModSwitch has common coefficient variance Vms and that the noise introduced by each EvalAuto has common coefficient variance Vauto.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1604/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=15",
+              "source_page_url": "https://eprint.iacr.org/2026/1604.pdf#page=15"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:d23c693305a3e65789a96e4e9e181cc1834a8a5fed407cbb6d8826726a679e2c",
+              "kind": "assertion",
+              "label": "Algebraic Analysis of Homomorphic Trace Evaluation and Its Applications experimentally evaluates trace-evaluation and coefficient-extraction noise predictions"
+            },
+            {
+              "id": "concept:fb1c5e8434643a4536df536eebfa768a5c27bfc6043fb575d6a35bfaa6ddf276",
+              "kind": "paper_concept",
+              "label": "Algebraic Analysis of Homomorphic Trace Evaluation and Its Applications"
+            },
+            {
+              "id": "assertion:2e6e8b43df4215c2f5ab24ac9487dc013ec13992eb0e55fb4321bc7769213355",
+              "kind": "assertion",
+              "label": "Algebraic Analysis of Homomorphic Trace Evaluation and Its Applications derives packing output noise variance"
+            }
+          ]
+        },
+        {
+          "claim_id": "7e5f2934ff7a24ed5d0fc04fa546867670ba6e746f020b9d69a7e08c57159eba",
+          "paper_id": "2026/1604",
+          "subject": "Algebraic Analysis of Homomorphic Trace Evaluation and Its Applications",
+          "relation": "supports",
+          "object": "full packing of compatible LWE ciphertexts",
+          "attribution": "this paper",
+          "qualifiers": "Packs n integer messages encrypted under the same LWE key into one RLWE ciphertext. LWE dimension n and modulus q match the RLWE ring degree and modulus, and the LWE secret matches the RLWE coefficient vector up to signed permutation; alignment of differing parameters costs additional computation and noise.",
+          "evidence": [
+            {
+              "chunk_id": "e461c24109e123ceed9847beaed41974e2df6d3ca1623419d236f83833cb281b",
+              "page": 17,
+              "quote": "The input includes n LWE ciphertexts encrypting m0, . . . , mn−1 ∈ Z under the same secret key; the output is a single RLWE ciphertext",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1604/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=17",
+              "source_page_url": "https://eprint.iacr.org/2026/1604.pdf#page=17"
+            },
+            {
+              "chunk_id": "e461c24109e123ceed9847beaed41974e2df6d3ca1623419d236f83833cb281b",
+              "page": 17,
+              "quote": "with modulus q and dimension n matching the modulus and ring degree of the RLWE scheme. The underlying secret key s ∈ Z q n is assumed to coincide, up to some signed permutation, with the coefficient vector of the RLWE secret key. These compatibility requirements are generally manageable: when parameters differ, standard key and modulus switching can align the ciphertexts, at the cost of additional computation and noise growth.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1604/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=17",
+              "source_page_url": "https://eprint.iacr.org/2026/1604.pdf#page=17"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:d23c693305a3e65789a96e4e9e181cc1834a8a5fed407cbb6d8826726a679e2c",
+              "kind": "assertion",
+              "label": "Algebraic Analysis of Homomorphic Trace Evaluation and Its Applications experimentally evaluates trace-evaluation and coefficient-extraction noise predictions"
+            },
+            {
+              "id": "concept:fb1c5e8434643a4536df536eebfa768a5c27bfc6043fb575d6a35bfaa6ddf276",
+              "kind": "paper_concept",
+              "label": "Algebraic Analysis of Homomorphic Trace Evaluation and Its Applications"
+            },
+            {
+              "id": "assertion:7e5f2934ff7a24ed5d0fc04fa546867670ba6e746f020b9d69a7e08c57159eba",
+              "kind": "assertion",
+              "label": "Algebraic Analysis of Homomorphic Trace Evaluation and Its Applications supports full packing of compatible LWE ciphertexts"
+            }
+          ]
+        },
+        {
+          "claim_id": "b2bcc1edf560cdc46597f0c0819fc5b8fc2a53e9f3b14f8d354dbc4d7ec2c9e1",
+          "paper_id": "2026/1604",
+          "subject": "Algebraic Analysis of Homomorphic Trace Evaluation and Its Applications",
+          "relation": "analyzes",
+          "object": "tree-based full coefficient extraction",
+          "attribution": "this paper",
+          "qualifiers": "From one RLWE ciphertext encrypting a ring element with integer coefficients, produces n RLWE ciphertexts encrypting individual coefficients; uses n−1 automorphism evaluations, as also cited to KLD+23 and BMW24. This differs from plain-LWE sample extraction.",
+          "evidence": [
+            {
+              "chunk_id": "4217b8bbc47682724c767d9072d4fb7dc53eb4c852b34ca27e16a43c436fac87",
+              "page": 20,
+              "quote": "In the full extraction setting, given a ciphertext ct ∈ RLWEsk(m) with m = P i∈[n] mi · ζ 2n i for mi ∈ Z, the coefficient extraction algorithm outputs ciphertexts cti ∈ RLWEsk(mi) for i ∈ [n]. Note that this task is distinct from the sample extraction technique used in FHEW/TFHE bootstrapping [DM15, CGGI20], where the output collapses to a plain-LWE form rather than the RLWE form required here.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1604/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=20",
+              "source_page_url": "https://eprint.iacr.org/2026/1604.pdf#page=20"
+            },
+            {
+              "chunk_id": "a1b095057287f819b24afb7442673fc4ca29bcf79688ea38fa83b9b07daa132c",
+              "page": 21,
+              "quote": "By applying the same idea to subsequent levels, the entire coefficient extraction procedure can be performed with only $\\sum _ { \\ell \\in [ \\mathrm { l o g } \\, n ] } \\, 2 ^ { \\ell } \\, = \\, n \\, - \\, 1$ automorphism evaluations [KLD+23, BMW24].",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1604/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=21",
+              "source_page_url": "https://eprint.iacr.org/2026/1604.pdf#page=21"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:d23c693305a3e65789a96e4e9e181cc1834a8a5fed407cbb6d8826726a679e2c",
+              "kind": "assertion",
+              "label": "Algebraic Analysis of Homomorphic Trace Evaluation and Its Applications experimentally evaluates trace-evaluation and coefficient-extraction noise predictions"
+            },
+            {
+              "id": "concept:fb1c5e8434643a4536df536eebfa768a5c27bfc6043fb575d6a35bfaa6ddf276",
+              "kind": "paper_concept",
+              "label": "Algebraic Analysis of Homomorphic Trace Evaluation and Its Applications"
+            },
+            {
+              "id": "assertion:b2bcc1edf560cdc46597f0c0819fc5b8fc2a53e9f3b14f8d354dbc4d7ec2c9e1",
+              "kind": "assertion",
+              "label": "Algebraic Analysis of Homomorphic Trace Evaluation and Its Applications analyzes tree-based full coefficient extraction"
+            }
+          ]
+        },
+        {
+          "claim_id": "ab49d50c17797aa827056de9b40f132679cf9ffa236f1eaac19921cb1cb1715b",
+          "paper_id": "2026/1604",
+          "subject": "Algebraic Analysis of Homomorphic Trace Evaluation and Its Applications",
+          "relation": "proposes",
+          "object": "iterative butterfly-style full packing",
+          "attribution": "this paper",
+          "qualifiers": "Uses n−1 automorphism evaluations, matching original CDKS full packing, and incorporates Lee–Yoon optimizations. Related iterative butterfly realizations previously appeared in the literature.",
+          "evidence": [
+            {
+              "chunk_id": "f91860a607dbf590df7028a09dfc1c24f7fbdc54b0f99d1721ff3520bf2136c5",
+              "page": 18,
+              "quote": "Applying the same idea to subsequent levels allows the entire packing procedure to be performed with only $\\sum _ { k = 1 } ^ { \\log n } n / 2 ^ { k } = n - 1$ automorphism evaluations, matching the complexity of the original CDKS packing [CDKS21] but with an iterative structure. We extend this idea with the optimizations from [LY26] to obtain a non-recursive variant",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1604/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=18",
+              "source_page_url": "https://eprint.iacr.org/2026/1604.pdf#page=18"
+            },
+            {
+              "chunk_id": "f91860a607dbf590df7028a09dfc1c24f7fbdc54b0f99d1721ff3520bf2136c5",
+              "page": 18,
+              "quote": "closely related iterative (non-recursive) butterfly realizations and structured specializations of the original CDKS packing approach have appeared in the literature in a variety of contexts and under varying terminology",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1604/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=18",
+              "source_page_url": "https://eprint.iacr.org/2026/1604.pdf#page=18"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:d23c693305a3e65789a96e4e9e181cc1834a8a5fed407cbb6d8826726a679e2c",
+              "kind": "assertion",
+              "label": "Algebraic Analysis of Homomorphic Trace Evaluation and Its Applications experimentally evaluates trace-evaluation and coefficient-extraction noise predictions"
+            },
+            {
+              "id": "concept:fb1c5e8434643a4536df536eebfa768a5c27bfc6043fb575d6a35bfaa6ddf276",
+              "kind": "paper_concept",
+              "label": "Algebraic Analysis of Homomorphic Trace Evaluation and Its Applications"
+            },
+            {
+              "id": "assertion:ab49d50c17797aa827056de9b40f132679cf9ffa236f1eaac19921cb1cb1715b",
+              "kind": "assertion",
+              "label": "Algebraic Analysis of Homomorphic Trace Evaluation and Its Applications proposes iterative butterfly-style full packing"
+            }
+          ]
+        },
+        {
+          "claim_id": "477abc9ce1d97648f2510b517e38d157a3bd31b1ad09400e17bc224e6ec581e3",
+          "paper_id": "2026/1604",
+          "subject": "Algebraic Analysis of Homomorphic Trace Evaluation and Its Applications",
+          "relation": "improves on",
+          "object": "Lee and Yoon uniform scaled-trace noise estimates",
+          "attribution": "this paper",
+          "qualifiers": "For ring degree n, non-constant coefficient variances depend on the 2-adic valuations of their indices. The O(log n) operation-noise comparison assumes Vms = O(Vauto), common operation-noise coefficient variances and heuristic mutual independence of the input constant noise and distinct operation-noise contributions. Post-multiplication additionally assumes pairwise independence of output noise coefficients.",
+          "evidence": [
+            {
+              "chunk_id": "9843a9002bebae05c94646195e40ad2cfe867784952e6207fd6f89fb3f0d591e",
+              "page": 3,
+              "quote": "We show that the noise variances of all non-constant coefficients depend on the 2-adic valuations of their indices, yielding an improvement over prior uniform estimates [LY26] by a factor of O(log n) both for the non-constant output noise coefficients and after a subsequent plaintext-ciphertext multiplication.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1604/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=3",
+              "source_page_url": "https://eprint.iacr.org/2026/1604.pdf#page=3"
+            },
+            {
+              "chunk_id": "e5b543bd9c9b0ee78fec05c8224e495eda52faa573a767164696036b67ee980f",
+              "page": 16,
+              "quote": "Under Vms = O(Vauto), the ratio of the uniform operation noise estimate in [LY26] to our ν2(i)-dependent bounds is O(log n) for non-constant coefficients.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1604/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=16",
+              "source_page_url": "https://eprint.iacr.org/2026/1604.pdf#page=16"
+            },
+            {
+              "chunk_id": "3498dea68be2488b63bc20cac033a7c09260feef3ae2379a449e8f186fb834db",
+              "page": 15,
+              "quote": "Suppose that the noise introduced by each ModSwitch has common coefficient variance Vms and that the noise introduced by each EvalAuto has common coefficient variance Vauto. Assume heuristically that the constant term of Err(ct) and the noise contributions arising from all distinct ModSwitch and EvalAuto calls are mutually independent.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1604/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=15",
+              "source_page_url": "https://eprint.iacr.org/2026/1604.pdf#page=15"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:d23c693305a3e65789a96e4e9e181cc1834a8a5fed407cbb6d8826726a679e2c",
+              "kind": "assertion",
+              "label": "Algebraic Analysis of Homomorphic Trace Evaluation and Its Applications experimentally evaluates trace-evaluation and coefficient-extraction noise predictions"
+            },
+            {
+              "id": "concept:fb1c5e8434643a4536df536eebfa768a5c27bfc6043fb575d6a35bfaa6ddf276",
+              "kind": "paper_concept",
+              "label": "Algebraic Analysis of Homomorphic Trace Evaluation and Its Applications"
+            },
+            {
+              "id": "assertion:477abc9ce1d97648f2510b517e38d157a3bd31b1ad09400e17bc224e6ec581e3",
+              "kind": "assertion",
+              "label": "Algebraic Analysis of Homomorphic Trace Evaluation and Its Applications improves on Lee and Yoon uniform scaled-trace noise estimates"
+            }
+          ]
+        },
+        {
+          "claim_id": "80c7216f867a506171418c3f5192d82f65ad3c3559f2c641873222dd445bd94e",
+          "paper_id": "2026/1604",
+          "subject": "Algebraic Analysis of Homomorphic Trace Evaluation and Its Applications",
+          "relation": "specifies",
+          "object": "FFT and NTT implementation scope",
+          "attribution": "this paper",
+          "qualifiers": "Packing and extraction are analyzed for power-of-two q. For NTT implementations with gcd(n,q)=1, replace per-level switching and raising by multiplication by 2⁻¹ mod q, and one-shot preprocessing by n⁻¹ mod q; these operations are exact and the analyses use Vms=0.",
+          "evidence": [
+            {
+              "chunk_id": "e461c24109e123ceed9847beaed41974e2df6d3ca1623419d236f83833cb281b",
+              "page": 17,
+              "quote": "We provide refined algebraic analyses and tighter noise estimates for both applications when the ciphertext modulus q is a power of two, as in FFT-based implementations. Note that the analysis also applies to NTT-based implementations with gcd(n, q) = 1, where the modulus switching/raising steps can be replaced by exact multiplications by the appropriate inverses modulo q.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1604/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=17",
+              "source_page_url": "https://eprint.iacr.org/2026/1604.pdf#page=17"
+            },
+            {
+              "chunk_id": "2724f207caab97a954e6abe113455301ee794be89f1fa01dac9ac6225b6c3264",
+              "page": 28,
+              "quote": "For NTT-based implementations with gcd(n, q) = 1, each modulusswitching step followed by modulus raising can be replaced by multiplication by the appropriate inverse modulo q. Specifically, the per-level steps use 2 −1 ∈ Z q ∗ , whereas the one-shot preprocessing step uses n −1 ∈ Z q ∗ . These operations are exact and introduce no modulus-switching noise; hence, the same analyses apply with Vms = 0.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1604/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=28",
+              "source_page_url": "https://eprint.iacr.org/2026/1604.pdf#page=28"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:d23c693305a3e65789a96e4e9e181cc1834a8a5fed407cbb6d8826726a679e2c",
+              "kind": "assertion",
+              "label": "Algebraic Analysis of Homomorphic Trace Evaluation and Its Applications experimentally evaluates trace-evaluation and coefficient-extraction noise predictions"
+            },
+            {
+              "id": "concept:fb1c5e8434643a4536df536eebfa768a5c27bfc6043fb575d6a35bfaa6ddf276",
+              "kind": "paper_concept",
+              "label": "Algebraic Analysis of Homomorphic Trace Evaluation and Its Applications"
+            },
+            {
+              "id": "assertion:80c7216f867a506171418c3f5192d82f65ad3c3559f2c641873222dd445bd94e",
+              "kind": "assertion",
+              "label": "Algebraic Analysis of Homomorphic Trace Evaluation and Its Applications specifies FFT and NTT implementation scope"
+            }
+          ]
+        },
+        {
+          "claim_id": "e671e9581dfd47b9132eca2e2f91c5e3c6c5d4bd1e9346c5211ff14a73523eca",
+          "paper_id": "2026/1604",
+          "subject": "Algebraic Analysis of Homomorphic Trace Evaluation and Its Applications",
+          "relation": "reports",
+          "object": "trace experiment comparison and limitation",
+          "attribution": "this paper",
+          "qualifiers": "For indices of 2-adic valuation 0 or 1, comprising 75% of positions, the previous uniform bound was 4–6 bits above empirical variance. Initial-noise-dominated post-multiplication cases were not tested; in that regime the common input contribution dominates and the improvement vanishes.",
+          "evidence": [
+            {
+              "chunk_id": "8766e081f4bd25ecee79141ae5945326f28ae0e1ca81b9466067edba8fa10948",
+              "page": 26,
+              "quote": "In contrast, the previous uniform bound exceeds the empirical values by 4−6 bits for coefficients whose indices have 2-adic valuation 0 or 1, which together account for 75% of all coefficient positions.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1604/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=26",
+              "source_page_url": "https://eprint.iacr.org/2026/1604.pdf#page=26"
+            },
+            {
+              "chunk_id": "8766e081f4bd25ecee79141ae5945326f28ae0e1ca81b9466067edba8fa10948",
+              "page": 26,
+              "quote": "our experiments do not cover cases where initial noise dominates the post-multiplication variance; the same contribution will then dominate both bounds, and the improvement will vanish.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1604/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=26",
+              "source_page_url": "https://eprint.iacr.org/2026/1604.pdf#page=26"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:d23c693305a3e65789a96e4e9e181cc1834a8a5fed407cbb6d8826726a679e2c",
+              "kind": "assertion",
+              "label": "Algebraic Analysis of Homomorphic Trace Evaluation and Its Applications experimentally evaluates trace-evaluation and coefficient-extraction noise predictions"
+            },
+            {
+              "id": "concept:fb1c5e8434643a4536df536eebfa768a5c27bfc6043fb575d6a35bfaa6ddf276",
+              "kind": "paper_concept",
+              "label": "Algebraic Analysis of Homomorphic Trace Evaluation and Its Applications"
+            },
+            {
+              "id": "assertion:e671e9581dfd47b9132eca2e2f91c5e3c6c5d4bd1e9346c5211ff14a73523eca",
+              "kind": "assertion",
+              "label": "Algebraic Analysis of Homomorphic Trace Evaluation and Its Applications reports trace experiment comparison and limitation"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

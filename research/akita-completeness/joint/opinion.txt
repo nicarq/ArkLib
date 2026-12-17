@@ -1,0 +1,23 @@
+**1. Collapse the four inputs to one.** Condition on $x_2,x_3,x_4$ (and $a$). Then $z=a'+C_1Px_1$ with $a'$ arbitrary, so
+
+$$\Pr[S\ge T]\le e^{-\lambda T}\prod_{\text{pos}}\ \sup_{a'}\ \mathbb E\,e^{\lambda f(a'+C_1Px_1)},\qquad f(z)=\textstyle\sum_j w_j\,\mathrm{bal}(z_j)^2 .$$
+
+This needs only: positions independent, and $x_1$ independent of $(x_2,x_3,x_4)$. The other three may be dependent, biased, or adversarial. Cost: you lose their Fourier decay (factor 4 in the exponent below). Keep all four only if you can certify their independence.
+
+**2. Exact MGF identity.** Expand $h_\lambda(k)=e^{\lambda w\,\mathrm{bal}(k)^2}$ in characters of $\mathbb Z_{32}$:
+
+$$\mathbb E\,e^{\lambda f(z)}=\sum_{t\in\mathbb Z_{32}^{128}}\Big(\prod_j \hat h_\lambda(t_j)\Big)\,\omega^{\langle t,a'\rangle}\prod_{m}\varphi\big((P^{\!\top}C_1^{\!\top}t)_m\big),$$
+
+$\varphi$ = digit character: $0$ at nonzero even, $\le0.638$ at odd, $1$ at $0$. The $t=0$ term is **exactly** the i.i.d.-uniform-mod-32 MGF. Numbers: per coordinate $\mathbb E\,\mathrm{bal}^2=85.5$ (matches your 9.806M), $\mathrm{Var}=5882$; per position $\sigma^2\approx2.45\cdot10^6$, deviation $1941\approx1.24\sigma$; Gaussian rate $\approx 0.77$ nats/position $\times512\approx390$ nats vs the 149 needed. So the main term has ~0.47 nats/position slack; error terms may inflate each position's MGF by at most $e^{0.47}$. This is the whole proof skeleton; no 4th-moment Taylor is needed (and cannot suffice: Bernstein with range $5.7\cdot10^4$ gives only $\approx2^{-51}$).
+
+**3. What the error terms require — and why the test cannot vanish analytically.** At the Chernoff point $\lambda\approx8\cdot10^{-4}$: $|\hat h_\lambda(t)|\approx\lambda w|\hat g(t)|\approx 0.08/t^2$, $\sum_{t\ne0}|\hat h_\lambda(t)|\approx0.27$, $|\hat h_\lambda(16)|\approx8\cdot10^{-4}$. Admissible $t$ (no nonzero-even output) must satisfy
+
+$$\sum_{t\ne0\ \text{admissible}}\ \prod_j|\hat h_\lambda(t_j)|\cdot0.638^{N_{\rm odd}(t)}\le0.47 .$$
+
+Two obstructions:
+
+(a) $\ker P^{\!\top}\bmod32=\{0,16\}^{48}$ on the Hadamard pairs is **nontrivial** ($u=v=16$). So $2^{48}$ nonzero $t=C_1^{-\top}k$ have $|\mathbb E\,\omega^{\langle t,z\rangle}|=1$, no decay at all. Their entries lie in $\{0,16\}$, so each contributes $(8\cdot10^{-4})^{|{\rm supp}\,t|}$; you need the 48-dim $\mathbb F_2$-code spanned by the pair-sums of columns of $C_1^{-1}\bmod 2$ to have minimum distance $\gtrsim5$. Cheap to check, impossible to derive from “wt 31, odd”.
+
+(b) For the rest, the zero-mod-32 constraints on $128-N_{\rm odd}$ outputs are 5 bits each against $5s$ bits of freedom ($s=|{\rm supp}\,t|$), so heuristically $N_{\rm odd}\ge128-s$, giving $0.638^{101}\approx e^{-45}$ at the critical $s\approx27$ (where $\binom{128}{s}0.27^s$ peaks at $e^{30}$). But this is a rank statement about $P^{\!\top}C_1^{\!\top}$ restricted to coordinate sets, not provable generically: a structured $C$ can have low-rank restrictions. What is rigorous: for $s\ge60$, $\binom{128}{s}0.08^s$ already kills the sum regardless of $N_{\rm odd}$, so the certificate is: for all admissible $t$ with $s\le 60$, $N_{\rm odd}(t)\ge 128-s-c$ (small $c$). That is a short-vector search, i.e. still a challenge test, but a single clean one — not the $\mathbb F_2$ subset condition over $D$.
+
+**4. Entropy arguments fail.** $z$ has $\le512$ bits of entropy in a 640-bit space; any smoothing/leftover-hash bound gives statistical distance $\sim1$, and entropy controls bulk, never $2^{-215}$ tails. Hölder across the four $C_i$ is unnecessary after step 1; splitting $x_1$ into halves only weakens (a)–(b).

@@ -1,0 +1,134 @@
+{
+  "blocks": [
+    {
+      "block": 23,
+      "root_window": [
+        0,
+        82
+      ],
+      "fixed_early": [
+        60,
+        61,
+        62,
+        63,
+        64
+      ],
+      "mixed": [
+        65,
+        66,
+        67,
+        68
+      ],
+      "available_pivots": 126,
+      "frozen_A2_rows": [
+        0
+      ],
+      "min_fresh_columns": 448,
+      "rank_margin": 24576
+    },
+    {
+      "block": 24,
+      "root_window": [
+        58,
+        268
+      ],
+      "fixed_early": [],
+      "mixed": [
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76
+      ],
+      "available_pivots": 56,
+      "frozen_A2_rows": [
+        1,
+        2,
+        3
+      ],
+      "min_fresh_columns": 832,
+      "rank_margin": 221184
+    },
+    {
+      "block": 25,
+      "root_window": [
+        244,
+        454
+      ],
+      "fixed_early": [],
+      "mixed": [
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84
+      ],
+      "available_pivots": 242,
+      "frozen_A2_rows": [
+        4,
+        5,
+        6
+      ],
+      "min_fresh_columns": 832,
+      "rank_margin": 221184
+    },
+    {
+      "block": 26,
+      "root_window": [
+        430,
+        640
+      ],
+      "fixed_early": [],
+      "mixed": [
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92
+      ],
+      "available_pivots": 252,
+      "frozen_A2_rows": [
+        7,
+        8,
+        9
+      ],
+      "min_fresh_columns": 736,
+      "rank_margin": 172032
+    },
+    {
+      "block": 27,
+      "root_window": [
+        616,
+        640
+      ],
+      "fixed_early": [],
+      "mixed": [
+        92
+      ],
+      "available_pivots": 252,
+      "frozen_A2_rows": [],
+      "min_fresh_columns": 64,
+      "rank_margin": 8192
+    },
+    {
+      "block": 28,
+      "zero": true
+    }
+  ],
+  "uniform_joint_bits": 211,
+  "ideal_joint_bits": 184,
+  "T2_thirteen": 5388000,
+  "zero_block": 28
+}

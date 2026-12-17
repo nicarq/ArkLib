@@ -1,0 +1,122 @@
+[
+ {
+  "rows": 1,
+  "positive_hinge": 488,
+  "negative_hinge": 496,
+  "position_ppb": 1,
+  "L3_positions": 512,
+  "L4_positions": 183,
+  "both": 183,
+  "energy_at_joint_limit": 24141696
+ },
+ {
+  "rows": 2,
+  "positive_hinge": 480,
+  "negative_hinge": 520,
+  "position_ppb": 168,
+  "L3_positions": 512,
+  "L4_positions": 156,
+  "both": 156,
+  "energy_at_joint_limit": 24149760
+ },
+ {
+  "rows": 3,
+  "positive_hinge": 480,
+  "negative_hinge": 512,
+  "position_ppb": 209698,
+  "L3_positions": 512,
+  "L4_positions": 129,
+  "both": 129,
+  "energy_at_joint_limit": 24157824
+ },
+ {
+  "rows": 4,
+  "positive_hinge": 472,
+  "negative_hinge": 504,
+  "position_ppb": 5853121,
+  "L3_positions": 164,
+  "L4_positions": 102,
+  "both": 102,
+  "energy_at_joint_limit": 24165888
+ },
+ {
+  "rows": 5,
+  "positive_hinge": 464,
+  "negative_hinge": 496,
+  "position_ppb": 41987494,
+  "L3_positions": 22,
+  "L4_positions": 75,
+  "both": 22,
+  "energy_at_joint_limit": 18095488
+ },
+ {
+  "rows": 6,
+  "positive_hinge": 456,
+  "negative_hinge": 488,
+  "position_ppb": 156264100,
+  "L3_positions": 6,
+  "L4_positions": 48,
+  "both": 6,
+  "energy_at_joint_limit": 19365120
+ },
+ {
+  "rows": 7,
+  "positive_hinge": 448,
+  "negative_hinge": 488,
+  "position_ppb": 400716920,
+  "L3_positions": 2,
+  "L4_positions": 21,
+  "both": 2,
+  "energy_at_joint_limit": 22011008
+ },
+ {
+  "rows": 8,
+  "positive_hinge": 440,
+  "negative_hinge": 480,
+  "position_ppb": 816190053,
+  "L3_positions": 1,
+  "L4_positions": 0,
+  "both": 0,
+  "energy_at_joint_limit": null
+ },
+ {
+  "rows": 9,
+  "positive_hinge": 440,
+  "negative_hinge": 472,
+  "position_ppb": 1422840363,
+  "L3_positions": 0,
+  "L4_positions": 0,
+  "both": 0,
+  "energy_at_joint_limit": null
+ },
+ {
+  "rows": 10,
+  "positive_hinge": 432,
+  "negative_hinge": 472,
+  "position_ppb": 2228568665,
+  "L3_positions": 0,
+  "L4_positions": 0,
+  "both": 0,
+  "energy_at_joint_limit": null
+ },
+ {
+  "rows": 11,
+  "positive_hinge": 424,
+  "negative_hinge": 464,
+  "position_ppb": 3224346844,
+  "L3_positions": 0,
+  "L4_positions": 0,
+  "both": 0,
+  "energy_at_joint_limit": null
+ },
+ {
+  "rows": 12,
+  "positive_hinge": 416,
+  "negative_hinge": 456,
+  "position_ppb": 4400019515,
+  "L3_positions": 0,
+  "L4_positions": 0,
+  "both": 0,
+  "energy_at_joint_limit": null
+ }
+]

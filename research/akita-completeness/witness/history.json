@@ -1,0 +1,66 @@
+{
+  "L4": {
+    "digit_envelope": {
+      "response_count": 32768,
+      "cap": 776026197,
+      "theta": "5/16384",
+      "intercept": "16403/16",
+      "unpacked_upper_floor": 33830168,
+      "unpacked_lower": 33830164,
+      "mixture": [
+        [
+          3836,
+          96
+        ],
+        [
+          28932,
+          160
+        ]
+      ],
+      "packed_constant_32": 58777600,
+      "next_energy_only_markov_threshold": 45792241,
+      "packed_digit_upper": 67660336
+    },
+    "fixture": {
+      "source_energy": 22850170,
+      "planner_source": 23696384,
+      "energy_variance_upper": "1434284261240527197651987963/40640000000000",
+      "energy_failure_upper": "1434284261240527197651987963/184010624998145559318448221563",
+      "range_failure_upper": "1/1000000000000000",
+      "probability_lower": "182576340736904848110171235454440681551778437/184010624998145559318448221563000000000000000",
+      "exponential_base": "27/26"
+    }
+  },
+  "L5": {
+    "digit_envelope": {
+      "response_count": 16384,
+      "cap": 1457283367,
+      "theta": "11/40960",
+      "intercept": "41069/40",
+      "unpacked_upper_floor": 17213222,
+      "unpacked_lower": 17213216,
+      "mixture": [
+        [
+          13984,
+          288
+        ],
+        [
+          2400,
+          352
+        ]
+      ],
+      "packed_constant_32": 29388800,
+      "next_energy_only_markov_threshold": 35676135,
+      "packed_digit_upper": 34426445
+    },
+    "fixture": {
+      "source_energy": 42939141,
+      "planner_source": 44498944,
+      "energy_variance_upper": "9975316618400927589003897513/40640000000000",
+      "energy_failure_upper": "906846965309175235363990683/58595963961124203387503779387",
+      "range_failure_upper": "11122792991/125000000000000",
+      "probability_lower": "7210487873699630838131554602505648266123483/7324495495140525423437972423375000000000000",
+      "exponential_base": "46/45"
+    }
+  }
+}

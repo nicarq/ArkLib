@@ -1,0 +1,2351 @@
+{
+  "query": "tail bound Rademacher quadratic forms lattice random negacyclic convolution concentration witness norm",
+  "page": 1,
+  "limit": 6,
+  "total_results": 35,
+  "next_page": 2,
+  "next_page_url": "http://192.168.1.112:8765/v1/graph/search?q=tail+bound+Rademacher+quadratic+forms+lattice+random+negacyclic+convolution+concentration+witness+norm&limit=6&page=2&snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+  "snapshot": "f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+  "coverage": {
+    "cohort": "superneo-plus-recent-iacr-9000-v1",
+    "papers": 9001,
+    "claims": 261563,
+    "status": "research preview"
+  },
+  "ranking": {
+    "method": "bm25+denseon+graph",
+    "rrf_k": 60,
+    "candidates_per_method": 100,
+    "starting_claims": 50,
+    "reserved_graph_papers": 0
+  },
+  "results": [
+    {
+      "rank": 1,
+      "id": "2026/2964",
+      "title": "LatPRE: Compact Lattice-Based Proxy Re-Encryption with Security against Honest Re-Encryption Attacks",
+      "pdf_sha256": "791785bf1af52aef3a6f84213a3542f398a9bf7e19c5874b81ec7d26e7d45c65",
+      "source_url": "https://eprint.iacr.org/2026/2964",
+      "download_url": "http://192.168.1.112:8765/v1/papers/2026/2964/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+      "route": "matched_claim",
+      "score_type": "claim_rrf",
+      "score": 0.026875901875901876,
+      "path": [],
+      "claims": [
+        {
+          "claim_id": "d776b728438d2970dd15df263e7f961d863dedded6d8b1512bde458f73278982",
+          "paper_id": "2026/2964",
+          "subject": "LatPRE: Compact Lattice-Based Proxy Re-Encryption with Security against Honest Re-Encryption Attacks",
+          "relation": "proves",
+          "object": "negacyclic Fourier spectral decomposition",
+          "attribution": "this paper",
+          "qualifiers": "For ζj = exp((2j + 1)πi/d), the operator norm of Γ(L) equals the maximum norm of L(ζj) for 0 ≤ j < d; real coefficients make the d/2 conjugate frequency pairs equal in norm.",
+          "evidence": [
+            {
+              "chunk_id": "5d7561e914931900e3048df166a0a1a718d570e2166848cb1d295392647c044f",
+              "page": 9,
+              "quote": "For ζj = exp((2j + 1)πi/d),\n\n## ∥Γ(L)∥op = max 0≤j<d ∥L(ζj )∥op.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2964/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=9",
+              "source_page_url": "https://eprint.iacr.org/2026/2964.pdf#page=9"
+            },
+            {
+              "chunk_id": "5d7561e914931900e3048df166a0a1a718d570e2166848cb1d295392647c044f",
+              "page": 9,
+              "quote": "Since the coefficients are real, conjugate frequency blocks have equal operator norms, so it suffices to consider one frequency from each of the d/2 conjugate pairs.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2964/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=9",
+              "source_page_url": "https://eprint.iacr.org/2026/2964.pdf#page=9"
+            }
+          ]
+        },
+        {
+          "claim_id": "cdc600d3d0e044ed41f0062bef2178816da1b96035dcd1616211415a5abe3ffd",
+          "paper_id": "2026/2964",
+          "subject": "LatPRE: Compact Lattice-Based Proxy Re-Encryption with Security against Honest Re-Encryption Attacks",
+          "relation": "derives",
+          "object": "asymptotic spherical-averaging spectral bound",
+          "attribution": "this paper",
+          "qualifiers": "For independent centered coefficients satisfying the subgaussian MGF condition and fixed p, d, τ and failure probability δspec, the optimized squared-norm bound is dτ²Q(1 + o(1)) as Q tends to infinity.",
+          "evidence": [
+            {
+              "chunk_id": "dc4107b134b3b78ea9a6288d9a3d6b942b66b2008a574e024ec668750fe52767",
+              "page": 10,
+              "quote": "For fixed p, d, τ and δspec, AQ = O(ln Q) gives Bexp = c[Q + O( √ Q ln Q)]. Also, Φp(t) ≤ e t and − ln(1 − r) > r imply B sph,∗ Q ≥ cQ. Together with B sph,∗ Q ≤ Bexp, this yields\n\n## B sph,∗ Q = dτ 2Q(1 + o(1)) (Q → ∞).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2964/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=10",
+              "source_page_url": "https://eprint.iacr.org/2026/2964.pdf#page=10"
+            }
+          ]
+        }
+      ],
+      "supporting_claims": [
+        {
+          "claim_id": "d061409327913431d4b1887c495a70baa0d8fe03573c4bd9857bc17d2e846134",
+          "paper_id": "2026/2964",
+          "subject": "LatPRE: Compact Lattice-Based Proxy Re-Encryption with Security against Honest Re-Encryption Attacks",
+          "relation": "derives",
+          "object": "real-matrix spherical-averaging spectral tail bound",
+          "attribution": "this paper",
+          "qualifiers": "For n,m ≥ 1, real matrices have mutually independent centered entries satisfying E[exp(tξ)] ≤ exp(τ²t²/2) for every real t, with τ > 0. Averaging is over the real unit sphere; transposition allows the smaller dimension to index the sphere.",
+          "evidence": [
+            {
+              "chunk_id": "dc4107b134b3b78ea9a6288d9a3d6b942b66b2008a574e024ec668750fe52767",
+              "page": 10,
+              "quote": "We also extend the argument to real matrices by averaging over the real unit sphere",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2964/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=10",
+              "source_page_url": "https://eprint.iacr.org/2026/2964.pdf#page=10"
+            },
+            {
+              "chunk_id": "dc4107b134b3b78ea9a6288d9a3d6b942b66b2008a574e024ec668750fe52767",
+              "page": 10,
+              "quote": "Let X ∈ R n×m n, m ≥ 1, have mutually independent, centered entries satisfying the MGF bound (4) with τ > 0.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2964/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=10",
+              "source_page_url": "https://eprint.iacr.org/2026/2964.pdf#page=10"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:d776b728438d2970dd15df263e7f961d863dedded6d8b1512bde458f73278982",
+              "kind": "assertion",
+              "label": "LatPRE: Compact Lattice-Based Proxy Re-Encryption with Security against Honest Re-Encryption Attacks proves negacyclic Fourier spectral decomposition"
+            },
+            {
+              "id": "concept:a865a618aea2707c519411e0f7dfddbb404cbc6caf4fefe14c3c72563fd9f894",
+              "kind": "paper_concept",
+              "label": "LatPRE: Compact Lattice-Based Proxy Re-Encryption with Security against Honest Re-Encryption Attacks"
+            },
+            {
+              "id": "assertion:d061409327913431d4b1887c495a70baa0d8fe03573c4bd9857bc17d2e846134",
+              "kind": "assertion",
+              "label": "LatPRE: Compact Lattice-Based Proxy Re-Encryption with Security against Honest Re-Encryption Attacks derives real-matrix spherical-averaging spectral tail bound"
+            }
+          ]
+        },
+        {
+          "claim_id": "31de8741ce238fe848b2289de5bb1995a531f88d0f6f25b5d6231e8994096dd8",
+          "paper_id": "2026/2964",
+          "subject": "LatPRE: Compact Lattice-Based Proxy Re-Encryption with Security against Honest Re-Encryption Attacks",
+          "relation": "improves on",
+          "object": "prior worst-case Matrix Hint-MLWE spectral bound",
+          "attribution": "this paper",
+          "qualifiers": "For the same honestly sampled independent centered matrices with coefficient bound β and subgaussian proxy τ², the asymptotic reduction in squared bound B is pdβ²/τ². For CBDη, β = η and τ² = η/2, yielding factors 2pdη in B and √(2pdη) in sufficient mask width with remaining Gaussian parameters fixed. For LatPRE’s three sets, √B decreases approximately 67–82× relative to directly applying the prior bound.",
+          "evidence": [
+            {
+              "chunk_id": "dc4107b134b3b78ea9a6288d9a3d6b942b66b2008a574e024ec668750fe52767",
+              "page": 10,
+              "quote": "Compared with applying the worst-case bound (3) from [21] to the same honestly sampled matrices with coefficients bounded by β, our bound yields an asymptotic reduction factor of pdβ2/τ 2 in B. Specifically, for CBDη coefficients, β = η and τ 2 = η/2, giving asymptotic reduction factors of 2pdη in the squared-norm bound and √ 2pdη in the sufficient Gaussian masking width, with the remaining Gaussian parameters fixed.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2964/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=10",
+              "source_page_url": "https://eprint.iacr.org/2026/2964.pdf#page=10"
+            },
+            {
+              "chunk_id": "3bc22e573d774f2eb86e12efd1c29dbdc7b00b62a716d9e5efe350fc2ea19a67",
+              "page": 3,
+              "quote": "for LatPRE, our results reduce √ B by approximately 67–82× relative to directly applying the bound of [21].",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2964/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=3",
+              "source_page_url": "https://eprint.iacr.org/2026/2964.pdf#page=3"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:d776b728438d2970dd15df263e7f961d863dedded6d8b1512bde458f73278982",
+              "kind": "assertion",
+              "label": "LatPRE: Compact Lattice-Based Proxy Re-Encryption with Security against Honest Re-Encryption Attacks proves negacyclic Fourier spectral decomposition"
+            },
+            {
+              "id": "concept:a865a618aea2707c519411e0f7dfddbb404cbc6caf4fefe14c3c72563fd9f894",
+              "kind": "paper_concept",
+              "label": "LatPRE: Compact Lattice-Based Proxy Re-Encryption with Security against Honest Re-Encryption Attacks"
+            },
+            {
+              "id": "assertion:31de8741ce238fe848b2289de5bb1995a531f88d0f6f25b5d6231e8994096dd8",
+              "kind": "assertion",
+              "label": "LatPRE: Compact Lattice-Based Proxy Re-Encryption with Security against Honest Re-Encryption Attacks improves on prior worst-case Matrix Hint-MLWE spectral bound"
+            }
+          ]
+        },
+        {
+          "claim_id": "ff4b1728a355bc9e9bfa40882330616a618efd252f4b6c8274d335b9860afa1f",
+          "paper_id": "2026/2964",
+          "subject": "LatPRE: Compact Lattice-Based Proxy Re-Encryption with Security against Honest Re-Encryption Attacks",
+          "relation": "uses techniques",
+          "object": "negacyclic Fourier decomposition and spherical averaging",
+          "attribution": "this paper",
+          "qualifiers": "Derives high-probability spectral bounds for honestly sampled structured ring leakage matrices with mutually independent centered coefficients satisfying E[exp(tξ)] ≤ exp(τ²t²/2) for all real t and τ > 0. Covers CBDη, bounded uniform, centered bounded, and discrete Gaussian coefficients.",
+          "evidence": [
+            {
+              "chunk_id": "3bc22e573d774f2eb86e12efd1c29dbdc7b00b62a716d9e5efe350fc2ea19a67",
+              "page": 3,
+              "quote": "Exploiting the algebraic structure and independent coefficient randomness of honestly sampled leakage matrices, we combine negacyclic Fourier decomposition with spherical averaging to derive tighter bounds on their spectral norms. Our analysis covers common coefficient distributions, including centered binomial distributions CBDη, bounded uniform distributions, and discrete Gaussian distributions.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2964/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=3",
+              "source_page_url": "https://eprint.iacr.org/2026/2964.pdf#page=3"
+            },
+            {
+              "chunk_id": "5d7561e914931900e3048df166a0a1a718d570e2166848cb1d295392647c044f",
+              "page": 9,
+              "quote": "We use a common subgaussian variance proxy τ 2 > 0 satisfying E[e tξ] ≤ e τ 2 t 2/2 for every t ∈ R.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2964/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=9",
+              "source_page_url": "https://eprint.iacr.org/2026/2964.pdf#page=9"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:d776b728438d2970dd15df263e7f961d863dedded6d8b1512bde458f73278982",
+              "kind": "assertion",
+              "label": "LatPRE: Compact Lattice-Based Proxy Re-Encryption with Security against Honest Re-Encryption Attacks proves negacyclic Fourier spectral decomposition"
+            },
+            {
+              "id": "concept:a865a618aea2707c519411e0f7dfddbb404cbc6caf4fefe14c3c72563fd9f894",
+              "kind": "paper_concept",
+              "label": "LatPRE: Compact Lattice-Based Proxy Re-Encryption with Security against Honest Re-Encryption Attacks"
+            },
+            {
+              "id": "assertion:ff4b1728a355bc9e9bfa40882330616a618efd252f4b6c8274d335b9860afa1f",
+              "kind": "assertion",
+              "label": "LatPRE: Compact Lattice-Based Proxy Re-Encryption with Security against Honest Re-Encryption Attacks uses techniques negacyclic Fourier decomposition and spherical averaging"
+            }
+          ]
+        },
+        {
+          "claim_id": "4acdfff599035ed1a47e13dda5d0c69200317af1369e8d57bca823c84973975d",
+          "paper_id": "2026/2964",
+          "subject": "LatPRE: Compact Lattice-Based Proxy Re-Encryption with Security against Honest Re-Encryption Attacks",
+          "relation": "proposes",
+          "object": "probabilistic-spectral Matrix Hint-MLWE hardness reduction",
+          "attribution": "this paper",
+          "qualifiers": "For independent leakage matrix L with squared coefficient-matrix spectral norm exceeding B with probability at most δspec, the distinguishing advantage is bounded by that against the specified Gaussian-secret standard MLWE instance plus 2εg + δspec, subject to the Gaussian sampleability and convolution inequalities in Theorem 4.2. The masked linear-hint distinguisher receives the public leakage matrix. Formula for those inequalities needs verification in the source transcription; no unconditional hardness is asserted.",
+          "evidence": [
+            {
+              "chunk_id": "3bc22e573d774f2eb86e12efd1c29dbdc7b00b62a716d9e5efe350fc2ea19a67",
+              "page": 3,
+              "quote": "Matrix Hint-MLWE [20], [21] captures the hardness of MLWE in the presence of masked linear hints about its secret and error, specified by a public leakage matrix. Its reduction from standard MLWE requires Gaussian masks whose width scales with √ B, where √ B bounds the spectral norm of the leakage matrix.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2964/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=3",
+              "source_page_url": "https://eprint.iacr.org/2026/2964.pdf#page=3"
+            },
+            {
+              "chunk_id": "274e3fea5cb8c76e4abe58c2e51e44ae6cd59e4ca00a6ddba82b9e2511a921f8",
+              "page": 5,
+              "quote": "we first refine the Matrix Hint-MLWE reduction to allow ∥Γ(L)∥ 2 op ≤ BQ to fail with probability at most δspec, adding at most δspec to the reduction loss.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2964/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=5",
+              "source_page_url": "https://eprint.iacr.org/2026/2964.pdf#page=5"
+            },
+            {
+              "chunk_id": "3b29aee100e96b04ea07028e5a94f16fb0aab331607deadf4d0dfe9ffbc09612",
+              "page": 8,
+              "quote": "AdvMH par0 ,A ≤ AdvMLWE par1 ,B + 2ϵg + δspec.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2964/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=8",
+              "source_page_url": "https://eprint.iacr.org/2026/2964.pdf#page=8"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:d776b728438d2970dd15df263e7f961d863dedded6d8b1512bde458f73278982",
+              "kind": "assertion",
+              "label": "LatPRE: Compact Lattice-Based Proxy Re-Encryption with Security against Honest Re-Encryption Attacks proves negacyclic Fourier spectral decomposition"
+            },
+            {
+              "id": "concept:a865a618aea2707c519411e0f7dfddbb404cbc6caf4fefe14c3c72563fd9f894",
+              "kind": "paper_concept",
+              "label": "LatPRE: Compact Lattice-Based Proxy Re-Encryption with Security against Honest Re-Encryption Attacks"
+            },
+            {
+              "id": "assertion:4acdfff599035ed1a47e13dda5d0c69200317af1369e8d57bca823c84973975d",
+              "kind": "assertion",
+              "label": "LatPRE: Compact Lattice-Based Proxy Re-Encryption with Security against Honest Re-Encryption Attacks proposes probabilistic-spectral Matrix Hint-MLWE hardness reduction"
+            }
+          ]
+        },
+        {
+          "claim_id": "1d1d1ae6dcc5d4842dde859babe86b38c3d9746838514907f5da4daa208ad5f3",
+          "paper_id": "2026/2964",
+          "subject": "LatPRE: Compact Lattice-Based Proxy Re-Encryption with Security against Honest Re-Encryption Attacks",
+          "relation": "constructs",
+          "object": "stacked Matrix Hint-MLWE leakage matrix",
+          "attribution": "this paper",
+          "qualifiers": "For each source key, the base Q × p matrix uses the Q source encryptions’ randomness and independent centered CBD1 coefficients; the full QM × p leakage matrix stacks M identical copies, rather than independently resampling a matrix per rekey. Its squared coefficient-matrix spectral norm is M times that of the base matrix.",
+          "evidence": [
+            {
+              "chunk_id": "a13b897d6cbac27cb16e52fd1c9f918734eeb8419c56d09d2f7965d6429c7c39",
+              "page": 4,
+              "quote": "At most Q source encryptions and M distinct outgoing rekeys per source key yield at most QM linear hints.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2964/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=4",
+              "source_page_url": "https://eprint.iacr.org/2026/2964.pdf#page=4"
+            },
+            {
+              "chunk_id": "dc4107b134b3b78ea9a6288d9a3d6b942b66b2008a574e024ec668750fe52767",
+              "page": 10,
+              "quote": "The final leakage matrix Lstacks M identical copies e of L, so ∥Γ(L)∥ 2 op = M∥Γ(L)∥ 2 op.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2964/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=10",
+              "source_page_url": "https://eprint.iacr.org/2026/2964.pdf#page=10"
+            },
+            {
+              "chunk_id": "274e3fea5cb8c76e4abe58c2e51e44ae6cd59e4ca00a6ddba82b9e2511a921f8",
+              "page": 5,
+              "quote": "In our construction, L has honestly sampled, independent, centered CBD1 coefficients, allowing substantially tighter bounds that hold with high probability.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2964/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=5",
+              "source_page_url": "https://eprint.iacr.org/2026/2964.pdf#page=5"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:d776b728438d2970dd15df263e7f961d863dedded6d8b1512bde458f73278982",
+              "kind": "assertion",
+              "label": "LatPRE: Compact Lattice-Based Proxy Re-Encryption with Security against Honest Re-Encryption Attacks proves negacyclic Fourier spectral decomposition"
+            },
+            {
+              "id": "concept:a865a618aea2707c519411e0f7dfddbb404cbc6caf4fefe14c3c72563fd9f894",
+              "kind": "paper_concept",
+              "label": "LatPRE: Compact Lattice-Based Proxy Re-Encryption with Security against Honest Re-Encryption Attacks"
+            },
+            {
+              "id": "assertion:1d1d1ae6dcc5d4842dde859babe86b38c3d9746838514907f5da4daa208ad5f3",
+              "kind": "assertion",
+              "label": "LatPRE: Compact Lattice-Based Proxy Re-Encryption with Security against Honest Re-Encryption Attacks constructs stacked Matrix Hint-MLWE leakage matrix"
+            }
+          ]
+        },
+        {
+          "claim_id": "20ae296e72b63049d7aeb774b53809d46e0ecb5621ca9cfa01408c1166aed3d9",
+          "paper_id": "2026/2964",
+          "subject": "LatPRE: Compact Lattice-Based Proxy Re-Encryption with Security against Honest Re-Encryption Attacks",
+          "relation": "proves security",
+          "object": "LatPRE (Q, M)-hint CPA security",
+          "attribution": "this paper",
+          "qualifiers": "For N users, p = k + ℓ, assumes secure PRFs, hardness of MLWE(R,k,ℓ,q,χT^p), MLWE(R,ℓ,k+1,q,χ^(p+1)), and Matrix Hint-MLWE with QM hints, Gaussian source and mask distributions and leakage distribution SQ,M; cumulative Gaussian-sampling error and source-ciphertext collision probability must be negligible. Honest keys and precommitted corruptions are used; hints are available for nonchallenge encryption-oracle outputs from honest sources to corrupted recipients, not for the challenge. Formula unverified (OCR), see page 18, for the hybrid proof notation.",
+          "evidence": [
+            {
+              "chunk_id": "a939c5efc0a28198379ed54989c39cb9f6305957acc0d9bad38fb6611a28194b",
+              "page": 11,
+              "quote": "Our LatPRE is (Q, M)-hint CPA secure under PRF security and the hardness of MLWER,k,ℓ,q,χp T , MLWER,ℓ,k+1,q,χp+1 , and MatrixHint-MLWE Q, RkℓD σy p ,Q,M , provided the statistical errors below are negligible.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2964/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=11",
+              "source_page_url": "https://eprint.iacr.org/2026/2964.pdf#page=11"
+            },
+            {
+              "chunk_id": "4e4c48d60ec3d538c8081523d0a6f3bb7d088be4c3ca25a48a7b39bccefd141a",
+              "page": 12,
+              "quote": "Here SQ,M is the distribution of L defined in Equation (8), and ϵGS, ϵcoll bound the cumulative Gaussian-sampling error and source-ciphertext collision probability, respectively.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2964/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=12",
+              "source_page_url": "https://eprint.iacr.org/2026/2964.pdf#page=12"
+            },
+            {
+              "chunk_id": "3643465f9beb78e6414af9cc05790fbc04d956e418d44a2f630201f7b393cc08",
+              "page": 18,
+              "quote": "No hint is generated for the challenge ciphertext, and its permitted re-encryptions follow (11).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2964/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=18",
+              "source_page_url": "https://eprint.iacr.org/2026/2964.pdf#page=18"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:d776b728438d2970dd15df263e7f961d863dedded6d8b1512bde458f73278982",
+              "kind": "assertion",
+              "label": "LatPRE: Compact Lattice-Based Proxy Re-Encryption with Security against Honest Re-Encryption Attacks proves negacyclic Fourier spectral decomposition"
+            },
+            {
+              "id": "concept:a865a618aea2707c519411e0f7dfddbb404cbc6caf4fefe14c3c72563fd9f894",
+              "kind": "paper_concept",
+              "label": "LatPRE: Compact Lattice-Based Proxy Re-Encryption with Security against Honest Re-Encryption Attacks"
+            },
+            {
+              "id": "assertion:20ae296e72b63049d7aeb774b53809d46e0ecb5621ca9cfa01408c1166aed3d9",
+              "kind": "assertion",
+              "label": "LatPRE: Compact Lattice-Based Proxy Re-Encryption with Security against Honest Re-Encryption Attacks proves security LatPRE (Q, M)-hint CPA security"
+            }
+          ]
+        },
+        {
+          "claim_id": "98682d0f28d7434be796b0895e2f9e4ae9048187a39cf053833a0b54882dc79a",
+          "paper_id": "2026/2964",
+          "subject": "LatPRE: Compact Lattice-Based Proxy Re-Encryption with Security against Honest Re-Encryption Attacks",
+          "relation": "uses technique",
+          "object": "LatPRE parameter-selection procedure",
+          "attribution": "this paper",
+          "qualifiers": "Uses δspec = 2^-160, εg = 2^-150, δ = 0.9 and prime q ≡ 1 mod 2d to support the degree-d negacyclic NTT; parameter selection also checks the specified hardness estimates and decryption failure target.",
+          "evidence": [
+            {
+              "chunk_id": "4e4c48d60ec3d538c8081523d0a6f3bb7d088be4c3ca25a48a7b39bccefd141a",
+              "page": 12,
+              "quote": "Second, for the Matrix Hint-MLWE parameters, we fix δspec = 2−160 , ϵg = 2−150, and δ = 0.9.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2964/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=12",
+              "source_page_url": "https://eprint.iacr.org/2026/2964.pdf#page=12"
+            },
+            {
+              "chunk_id": "4e4c48d60ec3d538c8081523d0a6f3bb7d088be4c3ca25a48a7b39bccefd141a",
+              "page": 12,
+              "quote": "We restrict q to primes satisfying q ≡ 1 (mod 2d), enabling a degree-d negacyclic NTT.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2964/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=12",
+              "source_page_url": "https://eprint.iacr.org/2026/2964.pdf#page=12"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:d776b728438d2970dd15df263e7f961d863dedded6d8b1512bde458f73278982",
+              "kind": "assertion",
+              "label": "LatPRE: Compact Lattice-Based Proxy Re-Encryption with Security against Honest Re-Encryption Attacks proves negacyclic Fourier spectral decomposition"
+            },
+            {
+              "id": "concept:a865a618aea2707c519411e0f7dfddbb404cbc6caf4fefe14c3c72563fd9f894",
+              "kind": "paper_concept",
+              "label": "LatPRE: Compact Lattice-Based Proxy Re-Encryption with Security against Honest Re-Encryption Attacks"
+            },
+            {
+              "id": "assertion:98682d0f28d7434be796b0895e2f9e4ae9048187a39cf053833a0b54882dc79a",
+              "kind": "assertion",
+              "label": "LatPRE: Compact Lattice-Based Proxy Re-Encryption with Security against Honest Re-Encryption Attacks uses technique LatPRE parameter-selection procedure"
+            }
+          ]
+        },
+        {
+          "claim_id": "234cc42edec972bc12eb8ba6f226ebe27536c08eadca72ed334c82140cd19da6",
+          "paper_id": "2026/2964",
+          "subject": "LatPRE: Compact Lattice-Based Proxy Re-Encryption with Security against Honest Re-Encryption Attacks",
+          "relation": "proves",
+          "object": "one-hop correctness criterion",
+          "attribution": "this paper",
+          "qualifiers": "For every message, Construction 5.1 is δdec-correct if the probability that max(‖νS‖∞, ‖νT‖∞) reaches ⌊q/4⌉ is at most δdec; the selected parameters target δdec < 2^-128.",
+          "evidence": [
+            {
+              "chunk_id": "a939c5efc0a28198379ed54989c39cb9f6305957acc0d9bad38fb6611a28194b",
+              "page": 11,
+              "quote": "Pr[max{∥νS∥∞, ∥νT∥∞} ≥ ⌊q/4⌉] ≤ δdec. (9) Simulatability.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2964/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=11",
+              "source_page_url": "https://eprint.iacr.org/2026/2964.pdf#page=11"
+            },
+            {
+              "chunk_id": "dc4107b134b3b78ea9a6288d9a3d6b942b66b2008a574e024ec668750fe52767",
+              "page": 10,
+              "quote": "We select parameters in Section 5.1 to achieve δdec-correctness with δdec < 2 −128.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2964/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=10",
+              "source_page_url": "https://eprint.iacr.org/2026/2964.pdf#page=10"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:d776b728438d2970dd15df263e7f961d863dedded6d8b1512bde458f73278982",
+              "kind": "assertion",
+              "label": "LatPRE: Compact Lattice-Based Proxy Re-Encryption with Security against Honest Re-Encryption Attacks proves negacyclic Fourier spectral decomposition"
+            },
+            {
+              "id": "concept:a865a618aea2707c519411e0f7dfddbb404cbc6caf4fefe14c3c72563fd9f894",
+              "kind": "paper_concept",
+              "label": "LatPRE: Compact Lattice-Based Proxy Re-Encryption with Security against Honest Re-Encryption Attacks"
+            },
+            {
+              "id": "assertion:234cc42edec972bc12eb8ba6f226ebe27536c08eadca72ed334c82140cd19da6",
+              "kind": "assertion",
+              "label": "LatPRE: Compact Lattice-Based Proxy Re-Encryption with Security against Honest Re-Encryption Attacks proves one-hop correctness criterion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "id": "2023/1602",
+      "title": "A one-query lower bound for unitary synthesis and breaking quantum cryptography",
+      "pdf_sha256": "289afab9d32aef0178894764f0a9d7d02dd5ce8f001bd040c069213101aa2470",
+      "source_url": "https://eprint.iacr.org/2023/1602",
+      "download_url": "http://192.168.1.112:8765/v1/papers/2023/1602/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+      "route": "matched_claim",
+      "score_type": "claim_rrf",
+      "score": 0.026597524255603883,
+      "path": [],
+      "claims": [
+        {
+          "claim_id": "9e41648d8af11e63a4bdecf499d6768dab984d3b9d7c095b97972cdad31208b5",
+          "paper_id": "2023/1602",
+          "subject": "A one-query lower bound for unitary synthesis and breaking quantum cryptography",
+          "relation": "uses technique",
+          "object": "decoupling and matrix Rademacher concentration",
+          "attribution": "this paper",
+          "qualifiers": "Uses independent random function families to turn quadratic dependence into bilinear dependence, bounds expected spectral advantage, and then uses concentration to obtain a high-probability result with optimal dependence on K.",
+          "evidence": [
+            {
+              "chunk_id": "ff539a3ce7f5ec6569e9a88faf19c2f7b0bbcf4d9588cf51405507dd7648d8c4",
+              "page": 20,
+              "quote": "To bound the expected distinguishing advantage, we use a different technique called “decoupling”",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/1602/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=20",
+              "source_page_url": "https://eprint.iacr.org/2023/1602.pdf#page=20"
+            },
+            {
+              "chunk_id": "ff539a3ce7f5ec6569e9a88faf19c2f7b0bbcf4d9588cf51405507dd7648d8c4",
+              "page": 20,
+              "quote": "The second proof, which achieves the optimal dependence on K, is presented in Section 4.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/1602/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=20",
+              "source_page_url": "https://eprint.iacr.org/2023/1602.pdf#page=20"
+            }
+          ]
+        },
+        {
+          "claim_id": "387f904958534b51c15b84fee7869ef759cc099282670c954f95e7cf75fe46ff",
+          "paper_id": "2023/1602",
+          "subject": "A one-query lower bound for unitary synthesis and breaking quantum cryptography",
+          "relation": "uses technique",
+          "object": "matrix Rademacher-series concentration",
+          "attribution": "this paper",
+          "qualifiers": "For fixed R and uniformly random R′, the expected decoupled spectral relaxation is at most √(2 ln(2M)·width(R)/K).",
+          "evidence": [
+            {
+              "chunk_id": "e20c10dbad133e6be4e3d8accab82d2eb44b7aed8af20863143d018a46d75064",
+              "page": 47,
+              "quote": "Keeping R fixed, we can consider a uniformly random R′ : [K] × [N] → {±1}, and doing so makes this a random matrix whose entries are linear combinations of random {±1} variables.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/1602/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=47",
+              "source_page_url": "https://eprint.iacr.org/2023/1602.pdf#page=47"
+            },
+            {
+              "chunk_id": "e20c10dbad133e6be4e3d8accab82d2eb44b7aed8af20863143d018a46d75064",
+              "page": 47,
+              "quote": "R′ E [∆Spectral Decup (R, R′ )] ≤ r 2 ln(2M) · width(R) K .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/1602/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=47",
+              "source_page_url": "https://eprint.iacr.org/2023/1602.pdf#page=47"
+            }
+          ]
+        },
+        {
+          "claim_id": "7ed640d1e011628d60dfb64a450cd47a8ee85cf7210a891db8faad788e3147a2",
+          "paper_id": "2023/1602",
+          "subject": "A one-query lower bound for unitary synthesis and breaking quantum cryptography",
+          "relation": "proves upper-tail bound for",
+          "object": "maximum distinguishing advantage concentration",
+          "attribution": "this paper",
+          "qualifiers": "For any fixed t-query adversary A and uniformly random R : [K] × [N] → {±1}, Pr[Δ_A(R) ≥ E_R Δ_A(R) + ε] ≤ 4 exp(−cε²KN) for every ε ≥ 0 and some constant c > 0. The maximum allows an R-dependent Boolean oracle; the bound concerns deviation from the mean, not the mean itself.",
+          "evidence": [
+            {
+              "chunk_id": "d5bd86a21e960f0ccc643e72802a450e57429afae97ddfadfc4e701a8f21c224",
+              "page": 29,
+              "quote": "Lemma 3.18 (Upper tail for ∆A(R)). There exists a constant c > 0 such that the following is true. Let R : [K] × [N] → {±1} be a uniformly random function family. Then for all ε ≥ 0,\n\nPr R [∆A(R) ≥ ∆ avg A + ε] ≤ 4 · exp\u0000 −c · ε 2KN\u0001 .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/1602/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=29",
+              "source_page_url": "https://eprint.iacr.org/2023/1602.pdf#page=29"
+            }
+          ]
+        }
+      ],
+      "supporting_claims": [
+        {
+          "claim_id": "df2aa0e6790122d0b4ce2b6818458dc05dec82ebc2e453c77bc47be58b28278d",
+          "paper_id": "2023/1602",
+          "subject": "A one-query lower bound for unitary synthesis and breaking quantum cryptography",
+          "relation": "uses technique",
+          "object": "Talagrand concentration inequality",
+          "attribution": "this paper",
+          "qualifiers": "Applied to convex modified maximum distinguishing advantages with Lipschitz constant 2/√(KN), treating uniformly random R as KN independent signs.",
+          "evidence": [
+            {
+              "chunk_id": "03f3658fb213e83de9d91d3b508afefb2d2c6da0f9c640809e4bde5164e42032",
+              "page": 34,
+              "quote": "By Lemma 3.26, ∆Ab(·) is convex and has Lipschitz constant (2/ √ KN). Let R : [k] × [N] → {±1} be a uniformly random function family. Viewing R as a collection of KN independent {±1} random variables, we can apply Talagrand’s concentration inequality",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/1602/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=34",
+              "source_page_url": "https://eprint.iacr.org/2023/1602.pdf#page=34"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:9e41648d8af11e63a4bdecf499d6768dab984d3b9d7c095b97972cdad31208b5",
+              "kind": "assertion",
+              "label": "A one-query lower bound for unitary synthesis and breaking quantum cryptography uses technique decoupling and matrix Rademacher concentration"
+            },
+            {
+              "id": "concept:52995e4a66619ad60b8ceb75b05e7ad8fd647b5759add619d6627f239849f125",
+              "kind": "paper_concept",
+              "label": "A one-query lower bound for unitary synthesis and breaking quantum cryptography"
+            },
+            {
+              "id": "assertion:df2aa0e6790122d0b4ce2b6818458dc05dec82ebc2e453c77bc47be58b28278d",
+              "kind": "assertion",
+              "label": "A one-query lower bound for unitary synthesis and breaking quantum cryptography uses technique Talagrand concentration inequality"
+            }
+          ]
+        },
+        {
+          "claim_id": "34a1d1c22de36db696cbd85c0a7cbeed2a0fcf9a2fcd3cde229549fa09b5adc8",
+          "paper_id": "2023/1602",
+          "subject": "A one-query lower bound for unitary synthesis and breaking quantum cryptography",
+          "relation": "uses technique",
+          "object": "Bernstein inequality for sub-exponential averages",
+          "attribution": "this paper",
+          "qualifiers": "Used to bound the tail of the width of a uniformly random function family; the precise tail formula is unverified (OCR), see page 51.",
+          "evidence": [
+            {
+              "chunk_id": "995ca8265f230a0974b8612bc3bfcca25296ce4429925dce5210a05d8ded3139",
+              "page": 51,
+              "quote": "This can be shown using Bernstein’s inequality for averages of independent sub-exponential random variables, which is stated in [Ver18, Corollary 2.8.3].",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/1602/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=51",
+              "source_page_url": "https://eprint.iacr.org/2023/1602.pdf#page=51"
+            },
+            {
+              "chunk_id": "995ca8265f230a0974b8612bc3bfcca25296ce4429925dce5210a05d8ded3139",
+              "page": 51,
+              "quote": "Now we combine these ingredients to show the following tail bound on the width.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/1602/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=51",
+              "source_page_url": "https://eprint.iacr.org/2023/1602.pdf#page=51"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:9e41648d8af11e63a4bdecf499d6768dab984d3b9d7c095b97972cdad31208b5",
+              "kind": "assertion",
+              "label": "A one-query lower bound for unitary synthesis and breaking quantum cryptography uses technique decoupling and matrix Rademacher concentration"
+            },
+            {
+              "id": "concept:52995e4a66619ad60b8ceb75b05e7ad8fd647b5759add619d6627f239849f125",
+              "kind": "paper_concept",
+              "label": "A one-query lower bound for unitary synthesis and breaking quantum cryptography"
+            },
+            {
+              "id": "assertion:34a1d1c22de36db696cbd85c0a7cbeed2a0fcf9a2fcd3cde229549fa09b5adc8",
+              "kind": "assertion",
+              "label": "A one-query lower bound for unitary synthesis and breaking quantum cryptography uses technique Bernstein inequality for sub-exponential averages"
+            }
+          ]
+        },
+        {
+          "claim_id": "ec4d2d1c883c091f5c6e419baac475136559bcbf8d4be51482a8455ad4a968ab",
+          "paper_id": "2023/1602",
+          "subject": "A one-query lower bound for unitary synthesis and breaking quantum cryptography",
+          "relation": "bounds",
+          "object": "expected width of random function families",
+          "attribution": "this paper",
+          "qualifiers": "For uniformly random R : [K] × [N] → {±1}, expected width is O(1) when M ≤ e^K; the authors also state a 1 + o(1) bound is available for a wide range of M and K without specifying that range here.",
+          "evidence": [
+            {
+              "chunk_id": "3ac89005f31c28fda2ea373dd594db3f047f6dd435de3fc61d135ffae8f8c5e4",
+              "page": 52,
+              "quote": "Finally, we use our tail bound to derive an expectation bound on the width. Our proof will allow us to prove a bound of $1 + o ( 1 )$ for a wide range of parameters $M$ and $K ,$ as our initial intuition suggested. However, to get a bound which applies to the widest relevant range of parameters, we will prove a slightly weaker $O ( 1 )$ bound",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/1602/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=52",
+              "source_page_url": "https://eprint.iacr.org/2023/1602.pdf#page=52"
+            },
+            {
+              "chunk_id": "3ac89005f31c28fda2ea373dd594db3f047f6dd435de3fc61d135ffae8f8c5e4",
+              "page": 52,
+              "quote": "$M \\leq e ^ { K } . \\ T h e n$",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/1602/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=52",
+              "source_page_url": "https://eprint.iacr.org/2023/1602.pdf#page=52"
+            },
+            {
+              "chunk_id": "7faef3f19c99414c70d27c150eef1fb2bf61a6932cfe78ac25e72084c1387a94",
+              "page": 53,
+              "quote": "When M ≤ e K, this is at most\n\n1 + max{1, c−1 } + 2 ,\n\nwhich is a constant.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/1602/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=53",
+              "source_page_url": "https://eprint.iacr.org/2023/1602.pdf#page=53"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:9e41648d8af11e63a4bdecf499d6768dab984d3b9d7c095b97972cdad31208b5",
+              "kind": "assertion",
+              "label": "A one-query lower bound for unitary synthesis and breaking quantum cryptography uses technique decoupling and matrix Rademacher concentration"
+            },
+            {
+              "id": "concept:52995e4a66619ad60b8ceb75b05e7ad8fd647b5759add619d6627f239849f125",
+              "kind": "paper_concept",
+              "label": "A one-query lower bound for unitary synthesis and breaking quantum cryptography"
+            },
+            {
+              "id": "assertion:ec4d2d1c883c091f5c6e419baac475136559bcbf8d4be51482a8455ad4a968ab",
+              "kind": "assertion",
+              "label": "A one-query lower bound for unitary synthesis and breaking quantum cryptography bounds expected width of random function families"
+            }
+          ]
+        },
+        {
+          "claim_id": "00d545ad319d6fb31c18d99c588038555271aec92a9192ed63be6f3fd5696336",
+          "paper_id": "2023/1602",
+          "subject": "A one-query lower bound for unitary synthesis and breaking quantum cryptography",
+          "relation": "defines and bounds",
+          "object": "B-bounded function families",
+          "attribution": "this paper",
+          "qualifiers": "h is B-bounded if every |D_{V,h,i}| ≤ B, and R is B-bounded if every R_k is; for uniformly random R, Pr[R is not B-bounded] ≤ 4KM exp(−B²/4).",
+          "evidence": [
+            {
+              "chunk_id": "426bd92a5eb90fa49cdd75ab66018dd629a217311fb53ea711d73525ff6ae52a",
+              "page": 64,
+              "quote": "A function h : [N] → {±1} is B-bounded if |DV,h,i| ≤ B for all 1 ≤ i ≤ M. In addition, a function family R : [K] × [N] → {±1} is B-bounded if Rk is B-bounded for all 1 ≤ k ≤ K.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/1602/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=64",
+              "source_page_url": "https://eprint.iacr.org/2023/1602.pdf#page=64"
+            },
+            {
+              "chunk_id": "426bd92a5eb90fa49cdd75ab66018dd629a217311fb53ea711d73525ff6ae52a",
+              "page": 64,
+              "quote": "Pr [R is not B-bounded] ≤ 4KM · e −B2/4 .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/1602/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=64",
+              "source_page_url": "https://eprint.iacr.org/2023/1602.pdf#page=64"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:9e41648d8af11e63a4bdecf499d6768dab984d3b9d7c095b97972cdad31208b5",
+              "kind": "assertion",
+              "label": "A one-query lower bound for unitary synthesis and breaking quantum cryptography uses technique decoupling and matrix Rademacher concentration"
+            },
+            {
+              "id": "concept:52995e4a66619ad60b8ceb75b05e7ad8fd647b5759add619d6627f239849f125",
+              "kind": "paper_concept",
+              "label": "A one-query lower bound for unitary synthesis and breaking quantum cryptography"
+            },
+            {
+              "id": "assertion:00d545ad319d6fb31c18d99c588038555271aec92a9192ed63be6f3fd5696336",
+              "kind": "assertion",
+              "label": "A one-query lower bound for unitary synthesis and breaking quantum cryptography defines and bounds B-bounded function families"
+            }
+          ]
+        },
+        {
+          "claim_id": "a62a96e5bcbd98180832d8b9b8963466dabd28fee1c7e8f7e3345adf0e638a65",
+          "paper_id": "2023/1602",
+          "subject": "A one-query lower bound for unitary synthesis and breaking quantum cryptography",
+          "relation": "bounds",
+          "object": "weight-vector diagonal factor",
+          "attribution": "this paper",
+          "qualifiers": "For uniformly random Boolean h, Pr[‖D_{V,h}‖op > t] ≤ 2M exp(−t²/2). A fixed unit vector and uniformly bounded diagonal factors are not guaranteed for every h and general isometry V.",
+          "evidence": [
+            {
+              "chunk_id": "65aaa4845a7d95a677f58c8acc6a2928f8aba5ff36ab12acfa7bc32bc18d9b40",
+              "page": 19,
+              "quote": "Union bounding over all M coordinates, we conclude that ∥DV,h∥op > t with probability at most 2M · exp\u0000 −t 2/2 \u0001",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/1602/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=19",
+              "source_page_url": "https://eprint.iacr.org/2023/1602.pdf#page=19"
+            },
+            {
+              "chunk_id": "09c02cae66569f6e7569677b75f82efae924258980baa076f9e00cdee50f618a",
+              "page": 17,
+              "quote": "for a general isometry V , a diagonal decomposition satisfying the above requirements does not exist",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/1602/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=17",
+              "source_page_url": "https://eprint.iacr.org/2023/1602.pdf#page=17"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:9e41648d8af11e63a4bdecf499d6768dab984d3b9d7c095b97972cdad31208b5",
+              "kind": "assertion",
+              "label": "A one-query lower bound for unitary synthesis and breaking quantum cryptography uses technique decoupling and matrix Rademacher concentration"
+            },
+            {
+              "id": "concept:52995e4a66619ad60b8ceb75b05e7ad8fd647b5759add619d6627f239849f125",
+              "kind": "paper_concept",
+              "label": "A one-query lower bound for unitary synthesis and breaking quantum cryptography"
+            },
+            {
+              "id": "assertion:a62a96e5bcbd98180832d8b9b8963466dabd28fee1c7e8f7e3345adf0e638a65",
+              "kind": "assertion",
+              "label": "A one-query lower bound for unitary synthesis and breaking quantum cryptography bounds weight-vector diagonal factor"
+            }
+          ]
+        },
+        {
+          "claim_id": "3a2a887b50e185ad439f577f72196fa29c5f7aa99149666b3e02629b63a2764d",
+          "paper_id": "2023/1602",
+          "subject": "A one-query lower bound for unitary synthesis and breaking quantum cryptography",
+          "relation": "uses technique",
+          "object": "diagonal truncation and matrix Hoeffding",
+          "attribution": "this paper",
+          "qualifiers": "The alternative proof truncates entries above B and obtains O(K^{−1/4}) distinguishing advantage for, for example, M ≤ exp(K^{1/8}/4), with high probability over random R. It is weaker than the optimal-K-dependence main proof.",
+          "evidence": [
+            {
+              "chunk_id": "ff539a3ce7f5ec6569e9a88faf19c2f7b0bbcf4d9588cf51405507dd7648d8c4",
+              "page": 20,
+              "quote": "Our first approach is to truncate the diagonal matrices DV,Rk so that any entries whose magnitude exceeds some number B are scaled down so that their magnitude is equal to B.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/1602/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=20",
+              "source_page_url": "https://eprint.iacr.org/2023/1602.pdf#page=20"
+            },
+            {
+              "chunk_id": "ff539a3ce7f5ec6569e9a88faf19c2f7b0bbcf4d9588cf51405507dd7648d8c4",
+              "page": 20,
+              "quote": "Ultimately, this results in a bound of O(1/K1/4 ) on the adversary’s distinguishing advantage for reasonably small values of M (say, M ≤ exp\u0000 K1/8/4 \u0001 ), which is more than enough to prove the one-query lower bound for the Unitary Synthesis Problem.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/1602/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=20",
+              "source_page_url": "https://eprint.iacr.org/2023/1602.pdf#page=20"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:9e41648d8af11e63a4bdecf499d6768dab984d3b9d7c095b97972cdad31208b5",
+              "kind": "assertion",
+              "label": "A one-query lower bound for unitary synthesis and breaking quantum cryptography uses technique decoupling and matrix Rademacher concentration"
+            },
+            {
+              "id": "concept:52995e4a66619ad60b8ceb75b05e7ad8fd647b5759add619d6627f239849f125",
+              "kind": "paper_concept",
+              "label": "A one-query lower bound for unitary synthesis and breaking quantum cryptography"
+            },
+            {
+              "id": "assertion:3a2a887b50e185ad439f577f72196fa29c5f7aa99149666b3e02629b63a2764d",
+              "kind": "assertion",
+              "label": "A one-query lower bound for unitary synthesis and breaking quantum cryptography uses technique diagonal truncation and matrix Hoeffding"
+            }
+          ]
+        },
+        {
+          "claim_id": "27179bbe3d9b341f46fe1e78c5626457587f1086087e9b2a25485568a56e3ff7",
+          "paper_id": "2023/1602",
+          "subject": "A one-query lower bound for unitary synthesis and breaking quantum cryptography",
+          "relation": "uses technique",
+          "object": "Naimark dilation",
+          "attribution": "this paper",
+          "qualifiers": "Reproduces the original adversary's first-qubit outcome distribution after space reduction; a t-query game adversary may be taken to use m ≤ n + tℓ + 1 qubits.",
+          "evidence": [
+            {
+              "chunk_id": "87e1e742dabc9bb7d656cff38dbcd5dd9d46d3107b48e39284d5980796db68bc",
+              "page": 40,
+              "quote": "Fortunately, we can resolve this issue with standard techniques from quantum information (namely Naimark dilation; see, e.g., page 94 of [NC10]).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/1602/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=40",
+              "source_page_url": "https://eprint.iacr.org/2023/1602.pdf#page=40"
+            },
+            {
+              "chunk_id": "87e1e742dabc9bb7d656cff38dbcd5dd9d46d3107b48e39284d5980796db68bc",
+              "page": 40,
+              "quote": "Without loss of generality, any t-query adversary in the Oracle State Distinguishing Game uses an oracle circuit (n, m, ℓ, U1, . . . , Ut , Ut+1) that requires m ≤ n + t · ℓ + 1 qubits of space.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/1602/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=40",
+              "source_page_url": "https://eprint.iacr.org/2023/1602.pdf#page=40"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:9e41648d8af11e63a4bdecf499d6768dab984d3b9d7c095b97972cdad31208b5",
+              "kind": "assertion",
+              "label": "A one-query lower bound for unitary synthesis and breaking quantum cryptography uses technique decoupling and matrix Rademacher concentration"
+            },
+            {
+              "id": "concept:52995e4a66619ad60b8ceb75b05e7ad8fd647b5759add619d6627f239849f125",
+              "kind": "paper_concept",
+              "label": "A one-query lower bound for unitary synthesis and breaking quantum cryptography"
+            },
+            {
+              "id": "assertion:27179bbe3d9b341f46fe1e78c5626457587f1086087e9b2a25485568a56e3ff7",
+              "kind": "assertion",
+              "label": "A one-query lower bound for unitary synthesis and breaking quantum cryptography uses technique Naimark dilation"
+            }
+          ]
+        },
+        {
+          "claim_id": "aee6ac796ac8944b16f51e6b7755daa45bff91e9e067c72083a7f25d72cbf006",
+          "paper_id": "2023/1602",
+          "subject": "A one-query lower bound for unitary synthesis and breaking quantum cryptography",
+          "relation": "proves security of",
+          "object": "random-oracle binary-phase single-copy pseudorandom state family",
+          "attribution": "this paper",
+          "qualifiers": "For every efficiently computable polynomial n(λ) ≥ λ + 1, with probability 1 over random R, the n(λ)-qubit family is secure against polynomial-time quantum adversaries with polynomial-size nonuniform classical advice and one query to any Boolean f, possibly R-dependent. No separate hardness assumption is stated; this is not plain-model or many-copy security.",
+          "evidence": [
+            {
+              "chunk_id": "b2813c0aa040a72c3c0ff66b7fb09c18d149e0d18d7f53f7ce305289fcf467d5",
+              "page": 57,
+              "quote": "Let n(λ) be any efficiently computable polynomial function in λ such that n(λ) ≥ λ + 1 for all λ. Then with probability 1 over the choice of a random oracle R : {0, 1} ∗ × {0, 1} ∗ → {±1}, the following is true relative to R. There exists a PRS family consisting of n(λ)-qubit quantum states that is secure against all polynomial-time quantum algorithms Af that have polynomial-size non-uniform classical advice and make one query to an arbitrary Boolean function f : {0, 1} ∗ → {±1}.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/1602/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=57",
+              "source_page_url": "https://eprint.iacr.org/2023/1602.pdf#page=57"
+            },
+            {
+              "chunk_id": "b2813c0aa040a72c3c0ff66b7fb09c18d149e0d18d7f53f7ce305289fcf467d5",
+              "page": 57,
+              "quote": "On input the state |ψ⟩, the adversary executes the oracle circuit AfR (|ψ⟩) for a function fR : {0, 1} ∗ → {±1} that may depend on R.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/1602/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=57",
+              "source_page_url": "https://eprint.iacr.org/2023/1602.pdf#page=57"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:9e41648d8af11e63a4bdecf499d6768dab984d3b9d7c095b97972cdad31208b5",
+              "kind": "assertion",
+              "label": "A one-query lower bound for unitary synthesis and breaking quantum cryptography uses technique decoupling and matrix Rademacher concentration"
+            },
+            {
+              "id": "concept:52995e4a66619ad60b8ceb75b05e7ad8fd647b5759add619d6627f239849f125",
+              "kind": "paper_concept",
+              "label": "A one-query lower bound for unitary synthesis and breaking quantum cryptography"
+            },
+            {
+              "id": "assertion:aee6ac796ac8944b16f51e6b7755daa45bff91e9e067c72083a7f25d72cbf006",
+              "kind": "assertion",
+              "label": "A one-query lower bound for unitary synthesis and breaking quantum cryptography proves security of random-oracle binary-phase single-copy pseudorandom state family"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "id": "2026/2146",
+      "title": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections",
+      "pdf_sha256": "7ab7fb91cc76514cd78692dc2b271e86033dbb10a3dbdee40c8e3c880fc52b93",
+      "source_url": "https://eprint.iacr.org/2026/2146",
+      "download_url": "http://192.168.1.112:8765/v1/papers/2026/2146/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+      "route": "matched_claim",
+      "score_type": "claim_rrf",
+      "score": 0.024313186813186814,
+      "path": [],
+      "claims": [
+        {
+          "claim_id": "9ad7b69bbfab7674f946451b9704cf8c288c958dc56d64a855bffb0c4654f786",
+          "paper_id": "2026/2146",
+          "subject": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections",
+          "relation": "derives",
+          "object": "TTRP concentration bounds without a Gaussian heuristic",
+          "attribution": "this paper",
+          "qualifiers": "The analysis covers distributions that are linear combinations of Rademacher variables, including Dghl; the claim concerns statistical bounds, not computational security.",
+          "evidence": [
+            {
+              "chunk_id": "42940a01136b154c2e402ae2c752e201665c2e8d4854cfa5107d031565393aa6",
+              "page": 4,
+              "quote": "Notably, we provide assumption-free bounds for TTRP with entries following the distribution D. Schemes that rely on JL projections with entries following D adopt the heuristic assumption that D is a Gaussian distribution, in which case the JL bounds are standard chi-square tail bounds. In contrast, our analysis is generic to any distribution that is a linear combination of Rademacher variables (i.e uniform over ´1, 1) and thus does not rely on any heuristic.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2146/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=4",
+              "source_page_url": "https://eprint.iacr.org/2026/2146.pdf#page=4"
+            }
+          ]
+        },
+        {
+          "claim_id": "e5e94dbe52322f44b61ff911aeb50ac5b12d75596733871ca31651cac83fa29a",
+          "paper_id": "2026/2146",
+          "subject": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections",
+          "relation": "derives",
+          "object": "variance-based ℓ2 TTRP concentration",
+          "attribution": "this paper",
+          "qualifiers": "The analysis gives tighter ℓ2 slack than the ℓ∞-to-ℓ2 norm-equivalence bound, with k = O(λ), internal rank c = O(log m), and O(λ log³m) matrix representation, soft-O(λ) for m = poly(λ). The modular theorem has an explicit upper bound on the input-norm threshold to control overflow.",
+          "evidence": [
+            {
+              "chunk_id": "174517c5d1746d6a5011638512ec10cd1df6d3aa9b5a2441d560725a0a053d2e",
+              "page": 12,
+              "quote": "To achieve a tighter ℓ2 slack, we introduce a variance-based analysis in Lemma 5 and Theorem 3. Compared to Theorem 2, our ℓ2 slack factor is tighter, while the internal rank increases to c “ Oplog mq.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2146/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=12",
+              "source_page_url": "https://eprint.iacr.org/2026/2146.pdf#page=12"
+            },
+            {
+              "chunk_id": "6a340dc52376fd4c8fd6add9856c8b23340b5e1b48e40afd1188d8364a635698",
+              "page": 6,
+              "quote": "Concretely, we obtain approximate-isometry concentration bounds in ℓ2-norm for k “ Opλq and c “ Oplog mq. The representation of this TTRP projection matrix is asymptotically Opλ log3 mq P Opλq.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2146/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=6",
+              "source_page_url": "https://eprint.iacr.org/2026/2146.pdf#page=6"
+            }
+          ]
+        }
+      ],
+      "supporting_claims": [
+        {
+          "claim_id": "1ca0563cae50cae8d89c3ec89c68497f5b471634307cbb509f014e04a5812062",
+          "paper_id": "2026/2146",
+          "subject": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections",
+          "relation": "proves",
+          "object": "ℓ2 bound derived from modular ℓ∞ concentration",
+          "attribution": "this paper",
+          "qualifiers": "For fixed x ∈ [−q/2,q/2]^m with ||x||₂ ≥ B and B < q√m/4, the probability that ||TTRP(x) mod q||₂ < B/(√m·2^µ) is at most (1/2+(µ−1)/2^(c+1))^k.",
+          "evidence": [
+            {
+              "chunk_id": "07195771dbae667aa966bb1de6eefc5b0581af10e5a8904aafbdce5edbc37f2b",
+              "page": 11,
+              "quote": "Furthermore, if }x}2 ě B for some B ă q ? m{4, the projection satisfies\n\nPr „ }y}2 ă ? m2 B µ ȷ ď ˆ 2 1 ` µ ´ 1 2 c`1 ˙k .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2146/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=11",
+              "source_page_url": "https://eprint.iacr.org/2026/2146.pdf#page=11"
+            },
+            {
+              "chunk_id": "174517c5d1746d6a5011638512ec10cd1df6d3aa9b5a2441d560725a0a053d2e",
+              "page": 12,
+              "quote": "The bound for the ℓ2 norm follows from algebraic relations. The hypothesis }x}2 ě B implies }x}8 ě B{ ? m.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2146/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=12",
+              "source_page_url": "https://eprint.iacr.org/2026/2146.pdf#page=12"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:9ad7b69bbfab7674f946451b9704cf8c288c958dc56d64a855bffb0c4654f786",
+              "kind": "assertion",
+              "label": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections derives TTRP concentration bounds without a Gaussian heuristic"
+            },
+            {
+              "id": "concept:aeada3b637a170f983aa2130f448c3bfe15b1d612f035a91db0a81b8ac6fb8a0",
+              "kind": "paper_concept",
+              "label": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections"
+            },
+            {
+              "id": "assertion:1ca0563cae50cae8d89c3ec89c68497f5b471634307cbb509f014e04a5812062",
+              "kind": "assertion",
+              "label": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections proves ℓ2 bound derived from modular ℓ∞ concentration"
+            }
+          ]
+        },
+        {
+          "claim_id": "df50ae75add40e9ef5772a70cff09dca3b922a77e63b4b96c5f54daf2a084eba",
+          "paper_id": "2026/2146",
+          "subject": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections",
+          "relation": "uses technique",
+          "object": "indicator contraction method for TTRP",
+          "attribution": "this paper",
+          "qualifiers": "Adapts the cited Rademacher-based method to Dghl cores by replacing Rademacher moments with Dghl moments, to bound TTRP variance.",
+          "evidence": [
+            {
+              "chunk_id": "d9714fb13270e1a8c0ea20d249fb78cd86f9b4b7e4db35faa3413cc3c674ac81",
+              "page": 27,
+              "quote": "We can establish the variance bound of the TTRP over the Dghl distribution by adapting the indicator contraction method from [RR21]. By replacing Rademacher moments with Dghl moments.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2146/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=27",
+              "source_page_url": "https://eprint.iacr.org/2026/2146.pdf#page=27"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:9ad7b69bbfab7674f946451b9704cf8c288c958dc56d64a855bffb0c4654f786",
+              "kind": "assertion",
+              "label": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections derives TTRP concentration bounds without a Gaussian heuristic"
+            },
+            {
+              "id": "concept:aeada3b637a170f983aa2130f448c3bfe15b1d612f035a91db0a81b8ac6fb8a0",
+              "kind": "paper_concept",
+              "label": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections"
+            },
+            {
+              "id": "assertion:df50ae75add40e9ef5772a70cff09dca3b922a77e63b4b96c5f54daf2a084eba",
+              "kind": "assertion",
+              "label": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections uses technique indicator contraction method for TTRP"
+            }
+          ]
+        },
+        {
+          "claim_id": "fe035e87c2caa04956e4e5ba1969a78af4ac95a30d19de61b0f6a23e01f04a86",
+          "paper_id": "2026/2146",
+          "subject": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections",
+          "relation": "proves",
+          "object": "Π0 extraction and knowledge error",
+          "attribution": "this paper",
+          "qualifiers": "In the interactive rewinding reduction, a changed extracted W yields a nonzero SIS solution of norm at most 2B′ϱ; for unchanged W, independent TTRP challenges and the modular concentration bound control failure. The original-relation witness has norm bound B̃ = √(k(c/2)^(µ−1)/θ)·B and the knowledge error is at most p + q^−k′. Computational knowledge soundness requires hardness of SIS at that bound; no random-oracle model is asserted.",
+          "evidence": [
+            {
+              "chunk_id": "90052b5ef94ab21cc487db4e2ef8a555d4ee49a72184461275dfdf369fe6d3ac",
+              "page": 26,
+              "quote": "If W ‰ W1 mod q, then WSS1 ´ W1S 1S ‰ 0 mod q. This yields ApWSS1 ´ W1S 1Sq “ 0 and }WSS1´W1S 1S mod q}2 ď 2B1ϱ.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2146/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=26",
+              "source_page_url": "https://eprint.iacr.org/2026/2146.pdf#page=26"
+            },
+            {
+              "chunk_id": "90052b5ef94ab21cc487db4e2ef8a555d4ee49a72184461275dfdf369fe6d3ac",
+              "page": 26,
+              "quote": "A successful extraction outputs pW, Sq satisfying the starting relation or breaks SIS. The total knowledge error is at most δ0 “ p ` q ´k",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2146/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=26",
+              "source_page_url": "https://eprint.iacr.org/2026/2146.pdf#page=26"
+            },
+            {
+              "chunk_id": "3994117e85323d9e69e7ba5395fe23a6814ec3108c2a5ec5fdb87716d5db47f8",
+              "page": 13,
+              "quote": "– Π0 is knowledge sound with a knowledge error of δ0 “ p ` q ´k 1 for the reduction\n\nΞ poly B˜ Y Ξ 2B1ϱ Ð Ξ sis sum-rel B1 ,ϱ .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2146/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=13",
+              "source_page_url": "https://eprint.iacr.org/2026/2146.pdf#page=13"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:9ad7b69bbfab7674f946451b9704cf8c288c958dc56d64a855bffb0c4654f786",
+              "kind": "assertion",
+              "label": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections derives TTRP concentration bounds without a Gaussian heuristic"
+            },
+            {
+              "id": "concept:aeada3b637a170f983aa2130f448c3bfe15b1d612f035a91db0a81b8ac6fb8a0",
+              "kind": "paper_concept",
+              "label": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections"
+            },
+            {
+              "id": "assertion:fe035e87c2caa04956e4e5ba1969a78af4ac95a30d19de61b0f6a23e01f04a86",
+              "kind": "assertion",
+              "label": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections proves Π0 extraction and knowledge error"
+            }
+          ]
+        },
+        {
+          "claim_id": "6f3317c7f226c4b49c973cdda0a47600696b865bf3b7b6830270011f2eaae29a",
+          "paper_id": "2026/2146",
+          "subject": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections",
+          "relation": "proves",
+          "object": "ℓ∞-based modular TTRP concentration",
+          "attribution": "this paper",
+          "qualifiers": "For fixed x ∈ [−q/2,q/2]^m with ||x||∞ ≥ B∞ and B∞ < q/4, the chance that ||TTRP(x) mod q||∞ < B∞/2^µ is at most (1/2+(µ−1)/2^(c+1))^k. For constant integer δ ≥ 1, c ≥ ceil(log₂(µ−1))+δ and k ≥ λ/[−log₂(1/2+2^(−δ−1))] give error at most 2^−λ. With constant d, c = O(log µ) and k = O(λ), representation is O(λ log m (log log m)²), soft-O(λ) for m = poly(λ). This is a fixed-input statistical bound, not an adaptive-oracle or computational soundness theorem.",
+          "evidence": [
+            {
+              "chunk_id": "07195771dbae667aa966bb1de6eefc5b0581af10e5a8904aafbdce5edbc37f2b",
+              "page": 11,
+              "quote": "For any constant integer δ ě 1, setting the internal rank c ě rlog2 pµ ´ 1qs ` δ and the row count k ě ´ log2 p1{2`2´δ´1q λ P Opλq bounds this probability by 2 ´λ .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2146/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=11",
+              "source_page_url": "https://eprint.iacr.org/2026/2146.pdf#page=11"
+            },
+            {
+              "chunk_id": "174517c5d1746d6a5011638512ec10cd1df6d3aa9b5a2441d560725a0a053d2e",
+              "page": 12,
+              "quote": "Instantiating the TTRP with d P Op1q and c P Oplog µq achieves λ bits of soundness for a projection dimension k P Opλq, yielding the asymptotic representation size of Opλ log mplog log mq 2 q P Opλq.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2146/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=12",
+              "source_page_url": "https://eprint.iacr.org/2026/2146.pdf#page=12"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:9ad7b69bbfab7674f946451b9704cf8c288c958dc56d64a855bffb0c4654f786",
+              "kind": "assertion",
+              "label": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections derives TTRP concentration bounds without a Gaussian heuristic"
+            },
+            {
+              "id": "concept:aeada3b637a170f983aa2130f448c3bfe15b1d612f035a91db0a81b8ac6fb8a0",
+              "kind": "paper_concept",
+              "label": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections"
+            },
+            {
+              "id": "assertion:6f3317c7f226c4b49c973cdda0a47600696b865bf3b7b6830270011f2eaae29a",
+              "kind": "assertion",
+              "label": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections proves ℓ∞-based modular TTRP concentration"
+            }
+          ]
+        },
+        {
+          "claim_id": "93a1ba614149c2a5a4250ef7ecce49a64e87acdbde723f163d8274a580d1a13c",
+          "paper_id": "2026/2146",
+          "subject": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections",
+          "relation": "proves",
+          "object": "single-row TTRP moment and variance bounds",
+          "attribution": "this paper",
+          "qualifiers": "For fixed x in the integer input domain of Lemma 9 and independent Dghl cores, E[y²] = c^(µ−1)||x||₂²/2^µ, E[y⁴] ≤ (3/4)(c(c+2)/4)^(µ−1)||x||₂⁴, and Var(y²) ≤ E[y²]²(3(1+2/c)^(µ−1)−1).",
+          "evidence": [
+            {
+              "chunk_id": "cc8e1a90e3de2531ab999c33463ef9d9a7f2c7a1450ac36ef35075042679f5cc",
+              "page": 29,
+              "quote": "Lemma 9 (Variance). Let y “ fTTpµ,cq pxq be the single-row output of the TTRP as defined in Definition 4. For any input x P Z mφ, we have\n\nEry 4 s ď 3 4 ˆ cpc ` 2q 4 ˙µ´1 }x} 4 2 ,\n\nVarpy 2 q ď ` Ery 2 s ˘2 « 3 ˆ 1 ` 2 c ˙µ´1 ´ 1 ff\n\nwhere Ery 2 s “ c µ´1 2 µ }x} 2 2 .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2146/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=29",
+              "source_page_url": "https://eprint.iacr.org/2026/2146.pdf#page=29"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:9ad7b69bbfab7674f946451b9704cf8c288c958dc56d64a855bffb0c4654f786",
+              "kind": "assertion",
+              "label": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections derives TTRP concentration bounds without a Gaussian heuristic"
+            },
+            {
+              "id": "concept:aeada3b637a170f983aa2130f448c3bfe15b1d612f035a91db0a81b8ac6fb8a0",
+              "kind": "paper_concept",
+              "label": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections"
+            },
+            {
+              "id": "assertion:93a1ba614149c2a5a4250ef7ecce49a64e87acdbde723f163d8274a580d1a13c",
+              "kind": "assertion",
+              "label": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections proves single-row TTRP moment and variance bounds"
+            }
+          ]
+        },
+        {
+          "claim_id": "0c3811f7456d82751fac48b7f92aef43caa5502df58aba4e2c6eec313cf6fbf1",
+          "paper_id": "2026/2146",
+          "subject": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections",
+          "relation": "analyzes",
+          "object": "variance-based completeness bound",
+          "attribution": "this paper",
+          "qualifiers": "Cantelli's inequality can parameterize completeness error and tighten verification-check constants, but does not asymptotically reduce extraction slack; the second- versus fourth-moment divergence scales exponentially with tensor order µ.",
+          "evidence": [
+            {
+              "chunk_id": "9fca8a40d547320122314384eea9ded2b91b68e8f153ccf0edd5c108c8672378",
+              "page": 14,
+              "quote": "One can derive a variance-based upper bound using Cantelli’s inequality on the sum of independent projection rows to parameterize the completeness error. While this approach tightens the constant factors of the verification check, it provides no asymptotic reduction to the extraction slack factor B{B. The slack is dominated by the divergence between the second and fourth moments of the TTRP distribution, which scales exponentially with the tensor order µ.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2146/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=14",
+              "source_page_url": "https://eprint.iacr.org/2026/2146.pdf#page=14"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:9ad7b69bbfab7674f946451b9704cf8c288c958dc56d64a855bffb0c4654f786",
+              "kind": "assertion",
+              "label": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections derives TTRP concentration bounds without a Gaussian heuristic"
+            },
+            {
+              "id": "concept:aeada3b637a170f983aa2130f448c3bfe15b1d612f035a91db0a81b8ac6fb8a0",
+              "kind": "paper_concept",
+              "label": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections"
+            },
+            {
+              "id": "assertion:0c3811f7456d82751fac48b7f92aef43caa5502df58aba4e2c6eec313cf6fbf1",
+              "kind": "assertion",
+              "label": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections analyzes variance-based completeness bound"
+            }
+          ]
+        },
+        {
+          "claim_id": "2ee58aa65823d9369d3d64f4792d5e48af5b7a379f7bdaaa72f1b789679d64e3",
+          "paper_id": "2026/2146",
+          "subject": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections",
+          "relation": "introduces",
+          "object": "Tensor Train Random Projection (TTRP) for lattice-based cryptography",
+          "attribution": "this paper",
+          "qualifiers": "Introduces TTRP to lattice-based proof systems, not to dimensionality reduction generally. For witness dimension m = poly(λ), its matrix representation is soft-O(λ) and projection length is O(λ).",
+          "evidence": [
+            {
+              "chunk_id": "556915ba9ef8962ad2e4b66ca110e0af0d614bab04bfc8eafce6fdcbd79238a5",
+              "page": 1,
+              "quote": "In this paper, we introduce Tensor Train Random Projection (TTRP) to lattice-based cryptography, offering a “best of both world” structured JL variant. The Tensor Train (TT) matrix representation drops to Opλq, while maintaining the projection vector at Opλq.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2146/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=1",
+              "source_page_url": "https://eprint.iacr.org/2026/2146.pdf#page=1"
+            },
+            {
+              "chunk_id": "42940a01136b154c2e402ae2c752e201665c2e8d4854cfa5107d031565393aa6",
+              "page": 4,
+              "quote": "6 For asymptotics, we assume that m “ polypλq",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2146/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=4",
+              "source_page_url": "https://eprint.iacr.org/2026/2146.pdf#page=4"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:9ad7b69bbfab7674f946451b9704cf8c288c958dc56d64a855bffb0c4654f786",
+              "kind": "assertion",
+              "label": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections derives TTRP concentration bounds without a Gaussian heuristic"
+            },
+            {
+              "id": "concept:aeada3b637a170f983aa2130f448c3bfe15b1d612f035a91db0a81b8ac6fb8a0",
+              "kind": "paper_concept",
+              "label": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections"
+            },
+            {
+              "id": "assertion:2ee58aa65823d9369d3d64f4792d5e48af5b7a379f7bdaaa72f1b789679d64e3",
+              "kind": "assertion",
+              "label": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections introduces Tensor Train Random Projection (TTRP) for lattice-based cryptography"
+            }
+          ]
+        },
+        {
+          "claim_id": "c48184be63fe7ba4112e69aefde270983ddfb0a7e6471cb0dcb4e60d9d813e34",
+          "paper_id": "2026/2146",
+          "subject": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections",
+          "relation": "establishes limitation of",
+          "object": "modular TTRP approximate-isometry guarantees",
+          "attribution": "this paper",
+          "qualifiers": "Over the prime field Zq, the guarantees apply only over a bounded range of input norms; statistical control of the projection collapses beyond a maximum witness norm.",
+          "evidence": [
+            {
+              "chunk_id": "42940a01136b154c2e402ae2c752e201665c2e8d4854cfa5107d031565393aa6",
+              "page": 4,
+              "quote": "First, we extend the study of TTRP to prime fields Zq to fit the native arithmetic of lattice-based cryptography. We show that–much like standard JL projections–when working modulo some prime q, the approximate-isometry guarantees of TTRP only hold for a bounded range of input norms.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2146/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=4",
+              "source_page_url": "https://eprint.iacr.org/2026/2146.pdf#page=4"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:9ad7b69bbfab7674f946451b9704cf8c288c958dc56d64a855bffb0c4654f786",
+              "kind": "assertion",
+              "label": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections derives TTRP concentration bounds without a Gaussian heuristic"
+            },
+            {
+              "id": "concept:aeada3b637a170f983aa2130f448c3bfe15b1d612f035a91db0a81b8ac6fb8a0",
+              "kind": "paper_concept",
+              "label": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections"
+            },
+            {
+              "id": "assertion:c48184be63fe7ba4112e69aefde270983ddfb0a7e6471cb0dcb4e60d9d813e34",
+              "kind": "assertion",
+              "label": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections establishes limitation of modular TTRP approximate-isometry guarantees"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "id": "2015/953",
+      "title": "Gaussian Sampling Precision in Lattice Cryptography",
+      "pdf_sha256": "1aa38dca9814bd3635236328d665bf9ba1dc68b27d3fcb0e338e45878322d293",
+      "source_url": "https://eprint.iacr.org/2015/953",
+      "download_url": "http://192.168.1.112:8765/v1/papers/2015/953/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+      "route": "matched_claim",
+      "score_type": "claim_rrf",
+      "score": 0.023561507936507936,
+      "path": [],
+      "claims": [
+        {
+          "claim_id": "274901e166b3e9afd59cc34834100edbf84ec88528a5630b39bd7c3c5e75942e",
+          "paper_id": "2015/953",
+          "subject": "Gaussian Sampling Precision in Lattice Cryptography",
+          "relation": "states",
+          "object": "Gaussian tail-cutting bound",
+          "attribution": "this paper",
+          "qualifiers": "For σ≥1, the stated bound at β=13.2 is 1−Sσ(13.2σ)/Sσ(∞)<2^{-128}. This is a distributional tail-mass bound, not by itself a cryptosystem-security proof.",
+          "evidence": [
+            {
+              "chunk_id": "1068ab53ba2c30fa65ca3ddaf7d21fbc0db2b2a62d60f25674d399c0d353b9a2",
+              "page": 3,
+              "quote": "A typical tail cutting bound for cryptographic applications is β = 13.2 as it is easy to show that for any σ ≥ 1 we have a negligible tail mass:\n\n<table>\n<tr><td>1 − Sσ(13.2σ) Sσ(∞) &lt; 2 −128 .</td><td>(5)</td></tr>\n</table>",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2015/953/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=3",
+              "source_page_url": "https://eprint.iacr.org/2015/953.pdf#page=3"
+            }
+          ]
+        }
+      ],
+      "supporting_claims": [
+        {
+          "claim_id": "10c50bbb8145ae4e6bf34f81f74e2e9bdc2f3158b97cd61770565bb51ddb2df9",
+          "paper_id": "2015/953",
+          "subject": "Gaussian Sampling Precision in Lattice Cryptography",
+          "relation": "uses technique",
+          "object": "Valiant–Valiant statistical identity testing bounds",
+          "attribution": "this paper",
+          "qualifiers": "For a known ideal distribution P and unknown Q on the same domain, the cited theorem distinguishes P=Q from ||P−Q||₁≥ε with success probability 2/3; its exact sample-bound formula is unverified (OCR), see page 5. The paper applies the bounds to private-key oracle samples in lattice encryption or signatures and argues that O(ε^{-2}) probes are necessary, for quantum or non-quantum algorithms, suggesting λ=s/2 for target effort 2^s. This is the authors' application, not a general lower bound covering known alternatives or tail observations. Any resulting cryptosystem-security claim also depends on the original scheme's security, with no specific hardness assumption stated, and on the conjectured negligible effect of the omitted tail.",
+          "evidence": [
+            {
+              "chunk_id": "cfe9fb784ca3f417f4584652781d23fcc9e4e41e5b0edafc5a79b2f9e7f4566c",
+              "page": 6,
+              "quote": "In a lattice public key algorithm (such as Ring-LWE based encryption or signature algorithm), the bounds of Theorem 1 directly indicate (up to a constant factor) the number of times the private key oracle must be invoked before any algorithm, quantum or non-quantum, can determine whether the samples it uses were drawn from perfectly sampled distribution or from one with total variation distance ϵ to it. Since O(ϵ −2 ) probes are necessarily required, one can generally set the sampling precision to λ = s/2 where 2 s is the target security level.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2015/953/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=6",
+              "source_page_url": "https://eprint.iacr.org/2015/953.pdf#page=6"
+            },
+            {
+              "chunk_id": "cfe9fb784ca3f417f4584652781d23fcc9e4e41e5b0edafc5a79b2f9e7f4566c",
+              "page": 6,
+              "quote": "Indeed, with tail cut at ϵ level (tail mass of ϵ) one could simply test if any of the values of tail appear; such a “tail detector” test would have complexity O(1/ϵ). This problem is sidestepped by Theorem 1 and we and also ignore this special case in current work.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2015/953/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=6",
+              "source_page_url": "https://eprint.iacr.org/2015/953.pdf#page=6"
+            },
+            {
+              "chunk_id": "30f6752874b50421112db3d9797e0be87f82f946377574966b556a8f51d9ac98",
+              "page": 5,
+              "quote": "Theorem $\\mathbf { 1 }$ (Theorem $\\mathbf { 1 }$ of I21, 22l). $\\, T h e r e \\, e x i s t \\, c o n s t a n t s \\, c _ { 1 } , c _ { 2 } \\, s u c h \\, t h a t f o r \\, a n y \\, \\epsilon >$ 0 and any known distribution P, for any unknown distribution Q on the same domain, $o u r \\, t e s t e r w i l l \\, d i s t i n g u i s h \\, P = Q f r o m \\, | | P { - } Q | | _ { 1 } \\geq \\epsilon \\, w i t h \\, p r o b a b i l i t y \\, 2 / 3 \\, w h e n \\, r u n \\, o n$ a set of at least c1 02 samples and no tester can do this task with probability at least 2/3 with a set of fewer than 21 22 samples.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2015/953/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=5",
+              "source_page_url": "https://eprint.iacr.org/2015/953.pdf#page=5"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:274901e166b3e9afd59cc34834100edbf84ec88528a5630b39bd7c3c5e75942e",
+              "kind": "assertion",
+              "label": "Gaussian Sampling Precision in Lattice Cryptography states Gaussian tail-cutting bound"
+            },
+            {
+              "id": "concept:cb417b6aebb3b18e15be3d5fdcca6d28cb92f76c04e09ac2741d4b20c89984ad",
+              "kind": "paper_concept",
+              "label": "Gaussian Sampling Precision in Lattice Cryptography"
+            },
+            {
+              "id": "assertion:10c50bbb8145ae4e6bf34f81f74e2e9bdc2f3158b97cd61770565bb51ddb2df9",
+              "kind": "assertion",
+              "label": "Gaussian Sampling Precision in Lattice Cryptography uses technique Valiant–Valiant statistical identity testing bounds"
+            }
+          ]
+        },
+        {
+          "claim_id": "f8ae2e55cd6edc8aae1d286a0574a99d46e29107c6bf5cde3abd8f151f540612",
+          "paper_id": "2015/953",
+          "subject": "Gaussian Sampling Precision in Lattice Cryptography",
+          "relation": "proposes",
+          "object": "recursive inverse-CDT tail sampling",
+          "attribution": "this paper",
+          "qualifiers": "The example takes P′=P\\P_{−ε/16} and ε′=ε²/16; for uniform λ-bit j≥2^λ−r, with relatively small r, it draws a fresh j′ and searches a separate tail table, otherwise using the main table. The authors say λ-bit overall precision remains sufficient and the two-step method removes the tail-distinguisher problem, but complicates constant-time implementation. This distribution-testing argument uses the cited known-P, unknown-Q model; it does not establish security of a particular cryptosystem or specify a computational hardness assumption.",
+          "evidence": [
+            {
+              "chunk_id": "cfe9fb784ca3f417f4584652781d23fcc9e4e41e5b0edafc5a79b2f9e7f4566c",
+              "page": 6,
+              "quote": "One can apply Theorem 1 recursively on the tail by defining P ′ as the tail portion of the main distribution, and adjusting ϵ ′ accordingly.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2015/953/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=6",
+              "source_page_url": "https://eprint.iacr.org/2015/953.pdf#page=6"
+            },
+            {
+              "chunk_id": "cfe9fb784ca3f417f4584652781d23fcc9e4e41e5b0edafc5a79b2f9e7f4566c",
+              "page": 6,
+              "quote": "Example 1. Here P ′ = P \\ P−ϵ/16 would be a natural choice. Corresponding adjusted precision would be ϵ ′ = ϵ 2/16. First step of such a sampling algorithm is to test if uniformly random j satisfies j ≥ 2 λ − r where r is relatively small. If this is a case, we randomise an another j ′ and utilise a search algorithm on a table of tail values. Otherwise we proceed normally with the main table. Overall required precision will still be λ bits but the two-step approach removes the problem of tail distinguishers. Naturally the condition makes constant-time implementation more difficult.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2015/953/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=6",
+              "source_page_url": "https://eprint.iacr.org/2015/953.pdf#page=6"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:274901e166b3e9afd59cc34834100edbf84ec88528a5630b39bd7c3c5e75942e",
+              "kind": "assertion",
+              "label": "Gaussian Sampling Precision in Lattice Cryptography states Gaussian tail-cutting bound"
+            },
+            {
+              "id": "concept:cb417b6aebb3b18e15be3d5fdcca6d28cb92f76c04e09ac2741d4b20c89984ad",
+              "kind": "paper_concept",
+              "label": "Gaussian Sampling Precision in Lattice Cryptography"
+            },
+            {
+              "id": "assertion:f8ae2e55cd6edc8aae1d286a0574a99d46e29107c6bf5cde3abd8f151f540612",
+              "kind": "assertion",
+              "label": "Gaussian Sampling Precision in Lattice Cryptography proposes recursive inverse-CDT tail sampling"
+            }
+          ]
+        },
+        {
+          "claim_id": "4ec4d6ceb0b5feaa84431a7070a46160bb6850720935bd3928963f70164525a9",
+          "paper_id": "2015/953",
+          "subject": "Gaussian Sampling Precision in Lattice Cryptography",
+          "relation": "uses technique",
+          "object": "randomised rounding of cumulative distribution tables",
+          "attribution": "this paper",
+          "qualifiers": "A known static approximation gives binary hypothesis testing rather than the unknown-Q setting. For a RAM-held table the paper suggests adding 1 to each entry at initialization with probability 1/2, giving an unknown static distribution with ε<2^{-λ}βσ. Alternatively, when 2^{-λ}j≤Sσ(i)/Sσ(∞)≤2^{-λ}(j+1) and j matches all bits of T[i], an additional random bit chooses i or i+1.",
+          "evidence": [
+            {
+              "chunk_id": "30f6752874b50421112db3d9797e0be87f82f946377574966b556a8f51d9ac98",
+              "page": 5,
+              "quote": "Theorem 1 requires distribution $Q$ to be unknown but at most $\\epsilon$ - distant from true distribution $P .$ A static table at exactly $\\epsilon$ will not be unknown to a distinguisher and will",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2015/953/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=5",
+              "source_page_url": "https://eprint.iacr.org/2015/953.pdf#page=5"
+            },
+            {
+              "chunk_id": "cfe9fb784ca3f417f4584652781d23fcc9e4e41e5b0edafc5a79b2f9e7f4566c",
+              "page": 6,
+              "quote": "essentially yield a case of binary hypothesis testing. If the table is held in RAM, it is possible to randomise it by adding +1 to each entry during initialisation with probability 2 1 ; here one comes up with the precise case of an unknown static distribution that has maximum total variation distance ϵ < 2 −λβσ.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2015/953/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=6",
+              "source_page_url": "https://eprint.iacr.org/2015/953.pdf#page=6"
+            },
+            {
+              "chunk_id": "cfe9fb784ca3f417f4584652781d23fcc9e4e41e5b0edafc5a79b2f9e7f4566c",
+              "page": 6,
+              "quote": "If the condition of Equation 8 holds and the given random integer j matches all bits of T[i], a randomised rounding sampler will output either i or i + 1, depending on an additional random bit.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2015/953/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=6",
+              "source_page_url": "https://eprint.iacr.org/2015/953.pdf#page=6"
+            },
+            {
+              "chunk_id": "8cafe3ed16db491794576249df578501d1e65359dbd6bc9960e0b7f3b40369d5",
+              "page": 4,
+              "quote": "<tr><td>2 −λ j ≤ Sσ(∞) Sσ(i) ≤ 2 −λ (j + 1).</td><td>(8)</td></tr>",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2015/953/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=4",
+              "source_page_url": "https://eprint.iacr.org/2015/953.pdf#page=4"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:274901e166b3e9afd59cc34834100edbf84ec88528a5630b39bd7c3c5e75942e",
+              "kind": "assertion",
+              "label": "Gaussian Sampling Precision in Lattice Cryptography states Gaussian tail-cutting bound"
+            },
+            {
+              "id": "concept:cb417b6aebb3b18e15be3d5fdcca6d28cb92f76c04e09ac2741d4b20c89984ad",
+              "kind": "paper_concept",
+              "label": "Gaussian Sampling Precision in Lattice Cryptography"
+            },
+            {
+              "id": "assertion:4ec4d6ceb0b5feaa84431a7070a46160bb6850720935bd3928963f70164525a9",
+              "kind": "assertion",
+              "label": "Gaussian Sampling Precision in Lattice Cryptography uses technique randomised rounding of cumulative distribution tables"
+            }
+          ]
+        },
+        {
+          "claim_id": "49374d1da31cf0060cc412b3b14ec99b5d6ead8f3b3b681a2628af1065436a2b",
+          "paper_id": "2015/953",
+          "subject": "Gaussian Sampling Precision in Lattice Cryptography",
+          "relation": "proposes",
+          "object": "approximately half-security-parameter Gaussian sampling precision",
+          "attribution": "this paper",
+          "qualifiers": "The paper proposes precision 2^{-s/2} for a target of s bits, instead of the commonly expected statistical distances below 2^{-90} or 2^{-128} at 90- or 128-bit security. The claimed security implications depend on the original scheme's security, whose computational hardness assumption is not specified here; the authors' offline-attack claim assumes at most 2^λ private-key oracle queries per key and relatively small ring-polynomial degree. The argument excludes the tail, whose negligible security effect is conjectured. The near-halving of hardware and software implementation size is a general reported consequence, not a specific measured benchmark.",
+          "evidence": [
+            {
+              "chunk_id": "823a1d13d484fe9935ff5bc3042a4541b6898c12be97db12850b9dd85d70a01f",
+              "page": 1,
+              "quote": "We examine the stated requirements of precision for Gaussian samplers, where statistical distance to the theoretical distribution is typically expected to be below 2 −90 or 2 −128 for 90 or 128 “bit” security level. We argue that such precision is excessive and give precise theoretical arguments why half of the precision of the security parameter is almost always sufficient. This leads to faster and more compact implementations; almost halving implementation size in both hardware and software.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2015/953/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=1",
+              "source_page_url": "https://eprint.iacr.org/2015/953.pdf#page=1"
+            },
+            {
+              "chunk_id": "a9fa99d1b8835e34481d5cb25a2c63206681a0545c6cf84a0d3830ca8972acb9",
+              "page": 7,
+              "quote": "Here we conservatively claim that the new parameters maintain the original security against all offline attacks if no more than 2 λ private key oracle queries are allowed for any given private key. This is a reasonable assumption as private key queries cannot be parallelised or performed without the consent of the holder of the private key. We further assume that ring polynomials are of relatively small degree n.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2015/953/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=7",
+              "source_page_url": "https://eprint.iacr.org/2015/953.pdf#page=7"
+            },
+            {
+              "chunk_id": "a9fa99d1b8835e34481d5cb25a2c63206681a0545c6cf84a0d3830ca8972acb9",
+              "page": 7,
+              "quote": "We conjecture that the ϵ tail has negligible effect on the entropy of secret quantities and the security of Lattice-based cryptosystems of interest, especially signature algorithms.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2015/953/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=7",
+              "source_page_url": "https://eprint.iacr.org/2015/953.pdf#page=7"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:274901e166b3e9afd59cc34834100edbf84ec88528a5630b39bd7c3c5e75942e",
+              "kind": "assertion",
+              "label": "Gaussian Sampling Precision in Lattice Cryptography states Gaussian tail-cutting bound"
+            },
+            {
+              "id": "concept:cb417b6aebb3b18e15be3d5fdcca6d28cb92f76c04e09ac2741d4b20c89984ad",
+              "kind": "paper_concept",
+              "label": "Gaussian Sampling Precision in Lattice Cryptography"
+            },
+            {
+              "id": "assertion:49374d1da31cf0060cc412b3b14ec99b5d6ead8f3b3b681a2628af1065436a2b",
+              "kind": "assertion",
+              "label": "Gaussian Sampling Precision in Lattice Cryptography proposes approximately half-security-parameter Gaussian sampling precision"
+            }
+          ]
+        },
+        {
+          "claim_id": "c3bd9967e75a4caa80c67893a6a85feb288bc6f89a2f3ba5c2ee60a6ef298bff",
+          "paper_id": "2015/953",
+          "subject": "Gaussian Sampling Precision in Lattice Cryptography",
+          "relation": "proposes",
+          "object": "experimental Gaussian sampler parameter sets",
+          "attribution": "this paper",
+          "qualifiers": "Target security 2^100: λ=50, |x|<8.1σ, IEEE 754 double; 2^128: λ=64, |x|<9.2σ, 64-bit fixed point uint64_t; 2^192: λ=96, |x|<11.4σ, IEEE 754 quadruple precision; 2^256: λ=128, |x|<13.2σ, 128-bit unsigned integer. Claimed offline-security preservation depends on the original scheme's security, at most 2^λ private-key oracle queries per key, relatively small ring-polynomial degree, and the conjectured negligible tail effect; no specific computational hardness assumption is supplied.",
+          "evidence": [
+            {
+              "chunk_id": "a9fa99d1b8835e34481d5cb25a2c63206681a0545c6cf84a0d3830ca8972acb9",
+              "page": 7,
+              "quote": "Based on our findings, we propose the following implementation parameters that allow standard, significantly more efficient data types to be used.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2015/953/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=7",
+              "source_page_url": "https://eprint.iacr.org/2015/953.pdf#page=7"
+            },
+            {
+              "chunk_id": "a9fa99d1b8835e34481d5cb25a2c63206681a0545c6cf84a0d3830ca8972acb9",
+              "page": 7,
+              "quote": "<tr><td>2 100</td><td>λ = 50</td><td>|x| &lt; 8.1σ</td><td>IEEE 754 floating point (double)</td></tr>\n<tr><td>2 128</td><td>λ = 64</td><td>|x| &lt; 9.2σ</td><td>64-bit fixed point (uint64_t)</td></tr>\n<tr><td>2 192</td><td>λ = 96</td><td>|x| &lt; 11.4σ</td><td>IEEE 754 quadruple-precision</td></tr>\n<tr><td>2 256</td><td>λ = 128</td><td>|x| &lt; 13.2σ</td><td>128-bit unsigned integer type</td></tr>",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2015/953/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=7",
+              "source_page_url": "https://eprint.iacr.org/2015/953.pdf#page=7"
+            },
+            {
+              "chunk_id": "a9fa99d1b8835e34481d5cb25a2c63206681a0545c6cf84a0d3830ca8972acb9",
+              "page": 7,
+              "quote": "Here we conservatively claim that the new parameters maintain the original security against all offline attacks if no more than 2 λ private key oracle queries are allowed for any given private key. This is a reasonable assumption as private key queries cannot be parallelised or performed without the consent of the holder of the private key. We further assume that ring polynomials are of relatively small degree n.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2015/953/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=7",
+              "source_page_url": "https://eprint.iacr.org/2015/953.pdf#page=7"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:274901e166b3e9afd59cc34834100edbf84ec88528a5630b39bd7c3c5e75942e",
+              "kind": "assertion",
+              "label": "Gaussian Sampling Precision in Lattice Cryptography states Gaussian tail-cutting bound"
+            },
+            {
+              "id": "concept:cb417b6aebb3b18e15be3d5fdcca6d28cb92f76c04e09ac2741d4b20c89984ad",
+              "kind": "paper_concept",
+              "label": "Gaussian Sampling Precision in Lattice Cryptography"
+            },
+            {
+              "id": "assertion:c3bd9967e75a4caa80c67893a6a85feb288bc6f89a2f3ba5c2ee60a6ef298bff",
+              "kind": "assertion",
+              "label": "Gaussian Sampling Precision in Lattice Cryptography proposes experimental Gaussian sampler parameter sets"
+            }
+          ]
+        },
+        {
+          "claim_id": "eca9b3c2be8839d657c5106244328b962b1dce8a2afc2dfbbd06ac585ca6f91a",
+          "paper_id": "2015/953",
+          "subject": "Gaussian Sampling Precision in Lattice Cryptography",
+          "relation": "describes",
+          "object": "binary search in cumulative distribution tables",
+          "attribution": "this paper",
+          "qualifiers": "The paper describes at most ⌈log₂ n⌉<λ search steps for a table of n entries corresponding to integers above the tail-cutting probability; it identifies this as a previously used implementation approach.",
+          "evidence": [
+            {
+              "chunk_id": "8cafe3ed16db491794576249df578501d1e65359dbd6bc9960e0b7f3b40369d5",
+              "page": 4,
+              "quote": "Binary Search in Cumulative Distribution Table. Since each half of the distribution function is monotonically decreasing (or increasing), we may perform a binary search on it in with at most ⌈log2 n⌉ < λ steps, where n is the number of entries in the table (integers with greater than “tail cutting” probability). This approach is widely used in real-life implementations [7, 10].",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2015/953/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=4",
+              "source_page_url": "https://eprint.iacr.org/2015/953.pdf#page=4"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:274901e166b3e9afd59cc34834100edbf84ec88528a5630b39bd7c3c5e75942e",
+              "kind": "assertion",
+              "label": "Gaussian Sampling Precision in Lattice Cryptography states Gaussian tail-cutting bound"
+            },
+            {
+              "id": "concept:cb417b6aebb3b18e15be3d5fdcca6d28cb92f76c04e09ac2741d4b20c89984ad",
+              "kind": "paper_concept",
+              "label": "Gaussian Sampling Precision in Lattice Cryptography"
+            },
+            {
+              "id": "assertion:eca9b3c2be8839d657c5106244328b962b1dce8a2afc2dfbbd06ac585ca6f91a",
+              "kind": "assertion",
+              "label": "Gaussian Sampling Precision in Lattice Cryptography describes binary search in cumulative distribution tables"
+            }
+          ]
+        },
+        {
+          "claim_id": "c1942d3ea7d5ada4037a7d2ec8d3c43ce6426970dafe6204da33b5da5a2f83e3",
+          "paper_id": "2015/953",
+          "subject": "Gaussian Sampling Precision in Lattice Cryptography",
+          "relation": "proposes",
+          "object": "BLISS-I cumulative distribution table sampler example",
+          "attribution": "this paper",
+          "qualifiers": "For BLISS-I with σ=215.75 and claimed 128-bit security, the example uses λ=64 and 2,048 CDT entries covering 9.5σ, giving a 16 kB CDT and 12 simple comparisons per sample. The constant-time characterization ignores memory-cache variation; these are example costs, not measurements of the full implementation. Claimed equivalent security against offline attacks depends on the original scheme's security, at most 2^64 private-key oracle queries per key, relatively small ring degree, and the conjectured negligible tail effect; no specific computational hardness assumption is stated.",
+          "evidence": [
+            {
+              "chunk_id": "a9fa99d1b8835e34481d5cb25a2c63206681a0545c6cf84a0d3830ca8972acb9",
+              "page": 7,
+              "quote": "BLISS-I [2, 10] with σ = 215.75 and claimed 128-bit security can equivalently use λ = 64 and a CDT table of size n = 2048 entries (9.5σ) in constant-time binary search. The total size of the CDT table is therefore 16kB in this case and 12 simple comparisons are required to produce each sample in constant time (if we ignore memory cache variation).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2015/953/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=7",
+              "source_page_url": "https://eprint.iacr.org/2015/953.pdf#page=7"
+            },
+            {
+              "chunk_id": "a9fa99d1b8835e34481d5cb25a2c63206681a0545c6cf84a0d3830ca8972acb9",
+              "page": 7,
+              "quote": "Here we conservatively claim that the new parameters maintain the original security against all offline attacks if no more than 2 λ private key oracle queries are allowed for any given private key. This is a reasonable assumption as private key queries cannot be parallelised or performed without the consent of the holder of the private key. We further assume that ring polynomials are of relatively small degree n.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2015/953/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=7",
+              "source_page_url": "https://eprint.iacr.org/2015/953.pdf#page=7"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:274901e166b3e9afd59cc34834100edbf84ec88528a5630b39bd7c3c5e75942e",
+              "kind": "assertion",
+              "label": "Gaussian Sampling Precision in Lattice Cryptography states Gaussian tail-cutting bound"
+            },
+            {
+              "id": "concept:cb417b6aebb3b18e15be3d5fdcca6d28cb92f76c04e09ac2741d4b20c89984ad",
+              "kind": "paper_concept",
+              "label": "Gaussian Sampling Precision in Lattice Cryptography"
+            },
+            {
+              "id": "assertion:c1942d3ea7d5ada4037a7d2ec8d3c43ce6426970dafe6204da33b5da5a2f83e3",
+              "kind": "assertion",
+              "label": "Gaussian Sampling Precision in Lattice Cryptography proposes BLISS-I cumulative distribution table sampler example"
+            }
+          ]
+        },
+        {
+          "claim_id": "5562a7bf0a272a636107fc29d1670f9dc055e7ed14ca3671b7a5e0a76b6c701d",
+          "paper_id": "2015/953",
+          "subject": "Gaussian Sampling Precision in Lattice Cryptography",
+          "relation": "argues security",
+          "object": "preservation of original security against offline attacks with proposed sampler parameters",
+          "attribution": "this paper",
+          "qualifiers": "The authors' claim assumes at most 2^λ private-key oracle queries per private key and relatively small ring-polynomial degree n. It depends on the original scheme's security and the conjectured negligible security effect of the ε tail; no specific computational hardness assumption is identified. The paper's claim should not be read as a general proof independent of these assumptions.",
+          "evidence": [
+            {
+              "chunk_id": "a9fa99d1b8835e34481d5cb25a2c63206681a0545c6cf84a0d3830ca8972acb9",
+              "page": 7,
+              "quote": "Here we conservatively claim that the new parameters maintain the original security against all offline attacks if no more than 2 λ private key oracle queries are allowed for any given private key. This is a reasonable assumption as private key queries cannot be parallelised or performed without the consent of the holder of the private key. We further assume that ring polynomials are of relatively small degree n.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2015/953/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=7",
+              "source_page_url": "https://eprint.iacr.org/2015/953.pdf#page=7"
+            },
+            {
+              "chunk_id": "a9fa99d1b8835e34481d5cb25a2c63206681a0545c6cf84a0d3830ca8972acb9",
+              "page": 7,
+              "quote": "We conjecture that the ϵ tail has negligible effect on the entropy of secret quantities and the security of Lattice-based cryptosystems of interest, especially signature algorithms.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2015/953/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=7",
+              "source_page_url": "https://eprint.iacr.org/2015/953.pdf#page=7"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:274901e166b3e9afd59cc34834100edbf84ec88528a5630b39bd7c3c5e75942e",
+              "kind": "assertion",
+              "label": "Gaussian Sampling Precision in Lattice Cryptography states Gaussian tail-cutting bound"
+            },
+            {
+              "id": "concept:cb417b6aebb3b18e15be3d5fdcca6d28cb92f76c04e09ac2741d4b20c89984ad",
+              "kind": "paper_concept",
+              "label": "Gaussian Sampling Precision in Lattice Cryptography"
+            },
+            {
+              "id": "assertion:5562a7bf0a272a636107fc29d1670f9dc055e7ed14ca3671b7a5e0a76b6c701d",
+              "kind": "assertion",
+              "label": "Gaussian Sampling Precision in Lattice Cryptography argues security preservation of original security against offline attacks with proposed sampler parameters"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "id": "2026/847",
+      "title": "Lattice Group Signatures, Revisited",
+      "pdf_sha256": "0fcadb52068ceaa581816e2c1b2bf51f79ef422513a47316996cf0a3ee79e13b",
+      "source_url": "https://eprint.iacr.org/2026/847",
+      "download_url": "http://192.168.1.112:8765/v1/papers/2026/847/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+      "route": "matched_claim",
+      "score_type": "claim_rrf",
+      "score": 0.022886949116457313,
+      "path": [],
+      "claims": [
+        {
+          "claim_id": "8fcd94cc66ef8a60fde24e91c121c0838249b859afc6fe645cb8dc69ad8805fb",
+          "paper_id": "2026/847",
+          "subject": "Lattice Group Signatures, Revisited",
+          "relation": "uses",
+          "object": "structured-matrix concentration estimate",
+          "attribution": "this paper",
+          "qualifiers": "For binomial R formed by stacking R1,R2 and conditioned on their spectral norms being bounded by BR, c ≈ 1.061 is empirically observed to give probability at least 1/2 for the bound ∥Rv2∥2 ≤ c√(nd)∥v2∥2. This is an empirical structured-matrix estimate, not a proved bound.",
+          "evidence": [
+            {
+              "chunk_id": "90ce74fe6b951d9848b483d78173568ad0909613dba02ac16b6052b6a07d30f5",
+              "page": 39,
+              "quote": "we observe that c ≈ 1.061 yields a concentration probability of at least 1/2, for the matrix R = [RT 1 |RT 2 ] T drawn from a binomial and conditioned on the spectral norm of R1, R2 being bounded by BR.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/847/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=39",
+              "source_page_url": "https://eprint.iacr.org/2026/847.pdf#page=39"
+            },
+            {
+              "chunk_id": "90ce74fe6b951d9848b483d78173568ad0909613dba02ac16b6052b6a07d30f5",
+              "page": 39,
+              "quote": "although bounds can be proven for unstructured matrices, works using structured ones instead rely on empirically verified bounds.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/847/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=39",
+              "source_page_url": "https://eprint.iacr.org/2026/847.pdf#page=39"
+            }
+          ]
+        }
+      ],
+      "supporting_claims": [
+        {
+          "claim_id": "76e5ee05c561729d62952108baea7e2a682e6c0138ceadf9e521bf17fd964153",
+          "paper_id": "2026/847",
+          "subject": "Lattice Group Signatures, Revisited",
+          "relation": "uses technique",
+          "object": "elliptic Gaussian witness masking",
+          "attribution": "this paper",
+          "qualifiers": "Uses two differently sized masks for heterogeneous witness subvectors; e1,e2 are much larger than (t,s,e). For the illustrative bounds B1 ≪ B2 the text gives σ1,1 = ηB1 and σ1,2 = ηB2. Rejection rates may multiply across segments, and the common bimodal sign requires joint rejection sampling.",
+          "evidence": [
+            {
+              "chunk_id": "5d7e63d28dca68a9e4db0abbe68753844311efd9f8a7fa8222886bee58612272",
+              "page": 51,
+              "quote": "one could choose σ1,1 = ηB1 and σ1,2 = ηB2, thus leading to a more compact opening z1,1. In our case, due to our reduction from M-LWE to MH-M-LWE, it holds that e1 and e2 are much larger than the rest of the witness (t, s, e)",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/847/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=51",
+              "source_page_url": "https://eprint.iacr.org/2026/847.pdf#page=51"
+            },
+            {
+              "chunk_id": "5d7e63d28dca68a9e4db0abbe68753844311efd9f8a7fa8222886bee58612272",
+              "page": 51,
+              "quote": "Because we use the same bimodal sign b for all the subvectors, we have to perform the bimodal rejection sampling on the joint distribution directly",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/847/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=51",
+              "source_page_url": "https://eprint.iacr.org/2026/847.pdf#page=51"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:8fcd94cc66ef8a60fde24e91c121c0838249b859afc6fe645cb8dc69ad8805fb",
+              "kind": "assertion",
+              "label": "Lattice Group Signatures, Revisited uses structured-matrix concentration estimate"
+            },
+            {
+              "id": "concept:80570aa3f88732c179009dae979a1498071d57ca152644f2084b158adcdfc5a9",
+              "kind": "paper_concept",
+              "label": "Lattice Group Signatures, Revisited"
+            },
+            {
+              "id": "assertion:76e5ee05c561729d62952108baea7e2a682e6c0138ceadf9e521bf17fd964153",
+              "kind": "assertion",
+              "label": "Lattice Group Signatures, Revisited uses technique elliptic Gaussian witness masking"
+            }
+          ]
+        },
+        {
+          "claim_id": "61ac8ad54788482d7472a43baca67b03a29275069a511ec6dfa492f3cd2c4462",
+          "paper_id": "2026/847",
+          "subject": "Lattice Group Signatures, Revisited",
+          "relation": "uses technique",
+          "object": "proof-modulus lifting",
+          "attribution": "this paper",
+          "qualifiers": "For Cx = u mod pR with smooth p and ∥x∥2 ≤ B, prove Cx−u−pj = 0 modulo a sufficiently large prime qπ and bound its infinity norm below qπ to rule out wraparound; the lifting term is handled by an approximate range proof.",
+          "evidence": [
+            {
+              "chunk_id": "7d63d97b77e4d7422eec2bcf853f6cfa9277d567a18fe211fb82c55e02df930b",
+              "page": 49,
+              "quote": "The idea is then to prove Cx−u−pj = 0 mod qπR, and that ∥Cx − u − pj∥∞ < qπ to incur no wrap-around modulo qπ so that the equation indeed holds over R.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/847/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=49",
+              "source_page_url": "https://eprint.iacr.org/2026/847.pdf#page=49"
+            },
+            {
+              "chunk_id": "f678176c0f98f64829ff2e9df6fb15a23cf8ccc2487fb221506bce3c20dbafae",
+              "page": 50,
+              "quote": "if qπ exceeds the quantity on the right-hand side, the equation holds over R. Taking modulo p then shows the desired relation.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/847/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=50",
+              "source_page_url": "https://eprint.iacr.org/2026/847.pdf#page=50"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:8fcd94cc66ef8a60fde24e91c121c0838249b859afc6fe645cb8dc69ad8805fb",
+              "kind": "assertion",
+              "label": "Lattice Group Signatures, Revisited uses structured-matrix concentration estimate"
+            },
+            {
+              "id": "concept:80570aa3f88732c179009dae979a1498071d57ca152644f2084b158adcdfc5a9",
+              "kind": "paper_concept",
+              "label": "Lattice Group Signatures, Revisited"
+            },
+            {
+              "id": "assertion:61ac8ad54788482d7472a43baca67b03a29275069a511ec6dfa492f3cd2c4462",
+              "kind": "assertion",
+              "label": "Lattice Group Signatures, Revisited uses technique proof-modulus lifting"
+            }
+          ]
+        },
+        {
+          "claim_id": "590bf20122cdfd561ab9439416bc3da15cbfabbab352ae5eb8f19414c0d39d46",
+          "paper_id": "2026/847",
+          "subject": "Lattice Group Signatures, Revisited",
+          "relation": "proves security",
+          "object": "CCA-anonymity of the Section 4 group signature",
+          "attribution": "this paper",
+          "qualifiers": "For polynomial N and PPT adversaries given all member signing keys and opening-oracle access except on the challenge message–signature pair, assuming the specified M-LWE and single-secret single-hint MH-M-LWE hardness and NIZK zero knowledge and simulation soundness. The stated advantage bound is εsnd + εzk + 3εM-LWE(op) + 2εMH-M-LWE + εM-LWE(ct) + δv/2.",
+          "evidence": [
+            {
+              "chunk_id": "738a6103581d7276d53bf3a34a532252d69330badcf0fac7248cfcbbe23b91b6",
+              "page": 23,
+              "quote": "Theorem 5.1. The group signature of Section 4 is CCA-anonymous based on the zero-knowledge and simulation soundness properties of (Prove, Verify), and the MH-M-LWE1 and M-LWE assumptions.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/847/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=23",
+              "source_page_url": "https://eprint.iacr.org/2026/847.pdf#page=23"
+            },
+            {
+              "chunk_id": "5293923662db2540a706c81db2cbe6362285177dc37351957c336b9f2da1ce10",
+              "page": 14,
+              "quote": "3 (st, i0, i1, M) ← AOOpen (choose, pp, gpk, gsk) 4 b ←- U({0, 1}) 5 gsig⋆ ← GS.Sign(gsk[ib], M, gpk, pp) 6 b ′ ← AOOpen (guess,st, pp, gpk, gsk, gsig⋆ ) 7 if Ji0 = i1K or (M, gsig⋆ ) was queried to OOpen, return 0",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/847/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=14",
+              "source_page_url": "https://eprint.iacr.org/2026/847.pdf#page=14"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:8fcd94cc66ef8a60fde24e91c121c0838249b859afc6fe645cb8dc69ad8805fb",
+              "kind": "assertion",
+              "label": "Lattice Group Signatures, Revisited uses structured-matrix concentration estimate"
+            },
+            {
+              "id": "concept:80570aa3f88732c179009dae979a1498071d57ca152644f2084b158adcdfc5a9",
+              "kind": "paper_concept",
+              "label": "Lattice Group Signatures, Revisited"
+            },
+            {
+              "id": "assertion:590bf20122cdfd561ab9439416bc3da15cbfabbab352ae5eb8f19414c0d39d46",
+              "kind": "assertion",
+              "label": "Lattice Group Signatures, Revisited proves security CCA-anonymity of the Section 4 group signature"
+            }
+          ]
+        },
+        {
+          "claim_id": "27c36b7552a435404f5fd90a99849cbce3b4cf2b313df192ff907acf859c325c",
+          "paper_id": "2026/847",
+          "subject": "Lattice Group Signatures, Revisited",
+          "relation": "improves on",
+          "object": "CCA signature-size overhead of prior lattice constructions",
+          "attribution": "this paper",
+          "qualifiers": "The paper reports 1.38 KB for its own scheme versus 6.47 KB in the comparison table for the Lyubashevsky–Nguyen–Plançon construction and its improved-sampler version; it describes the CCA extension as nontrivial for the Lyubashevsky–Nguyen–Plançon–Seiler and Lyubashevsky–Nguyen constructions.",
+          "evidence": [
+            {
+              "chunk_id": "4d4abc023d24c8a77f9e8f7e88f1c42c5e9beae7827e921d4bd459ab373195bb",
+              "page": 41,
+              "quote": "said technique only entails a very small overhead of less than 1.5 KB going from CPA to CCA-anonymity. This is not the case in prior constructions where the CCA version is either non-trivial to obtain as in [LNPS21,LN22], or incurs a larger overhead (e.g., 6.5 KB in [LNP22,JS25b]).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/847/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=41",
+              "source_page_url": "https://eprint.iacr.org/2026/847.pdf#page=41"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:8fcd94cc66ef8a60fde24e91c121c0838249b859afc6fe645cb8dc69ad8805fb",
+              "kind": "assertion",
+              "label": "Lattice Group Signatures, Revisited uses structured-matrix concentration estimate"
+            },
+            {
+              "id": "concept:80570aa3f88732c179009dae979a1498071d57ca152644f2084b158adcdfc5a9",
+              "kind": "paper_concept",
+              "label": "Lattice Group Signatures, Revisited"
+            },
+            {
+              "id": "assertion:27c36b7552a435404f5fd90a99849cbce3b4cf2b313df192ff907acf859c325c",
+              "kind": "assertion",
+              "label": "Lattice Group Signatures, Revisited improves on CCA signature-size overhead of prior lattice constructions"
+            }
+          ]
+        },
+        {
+          "claim_id": "ad989453811cabb89071f8d238aab2f7ba05690d2073aa55f4551eafb1601d2a",
+          "paper_id": "2026/847",
+          "subject": "Lattice Group Signatures, Revisited",
+          "relation": "reports",
+          "object": "concrete classical security estimates",
+          "attribution": "this paper",
+          "qualifiers": "Estimated anonymity/traceability bits are 146/126 for CPA and 127/126 for CCA. Estimates use lattice-estimator hardness models for M-LWE and M-SIS and the NIZK properties; CPA forbids opening queries, CCA permits them except on the challenge pair, and traceability permits manager-key access and corruption/signing queries. The traceability estimate omits the N-fold target-guessing loss and keeps N polynomial; structured-matrix bounds include empirical estimates.",
+          "evidence": [
+            {
+              "chunk_id": "4d4abc023d24c8a77f9e8f7e88f1c42c5e9beae7827e921d4bd459ab373195bb",
+              "page": 41,
+              "quote": "<tr><td>CPA</td><td>26.59 KB</td><td>0.44 KB</td><td>0.50 KB</td><td></td><td>24.96 KB</td><td>52.49 KB</td><td>146</td><td>126</td></tr>",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/847/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=41",
+              "source_page_url": "https://eprint.iacr.org/2026/847.pdf#page=41"
+            },
+            {
+              "chunk_id": "4d4abc023d24c8a77f9e8f7e88f1c42c5e9beae7827e921d4bd459ab373195bb",
+              "page": 41,
+              "quote": "<tr><td>CCA</td><td>26.59 KB</td><td>0.44 KB</td><td>0.50 KB</td><td>0.50 KB</td><td>25.84 KB</td><td>53.87 KB</td><td>127</td><td>126</td></tr>",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/847/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=41",
+              "source_page_url": "https://eprint.iacr.org/2026/847.pdf#page=41"
+            },
+            {
+              "chunk_id": "229dd24f597f7d5fccf7f72a746868e590faea134b9f4b78863e860d26be0722",
+              "page": 40,
+              "quote": "We opt for the common practice of not accounting for the guessing loss N in the traceability proof, but we still keep N to be polynomially bounded.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/847/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=40",
+              "source_page_url": "https://eprint.iacr.org/2026/847.pdf#page=40"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:8fcd94cc66ef8a60fde24e91c121c0838249b859afc6fe645cb8dc69ad8805fb",
+              "kind": "assertion",
+              "label": "Lattice Group Signatures, Revisited uses structured-matrix concentration estimate"
+            },
+            {
+              "id": "concept:80570aa3f88732c179009dae979a1498071d57ca152644f2084b158adcdfc5a9",
+              "kind": "paper_concept",
+              "label": "Lattice Group Signatures, Revisited"
+            },
+            {
+              "id": "assertion:ad989453811cabb89071f8d238aab2f7ba05690d2073aa55f4551eafb1601d2a",
+              "kind": "assertion",
+              "label": "Lattice Group Signatures, Revisited reports concrete classical security estimates"
+            }
+          ]
+        },
+        {
+          "claim_id": "e8919ecc7bb2f341b3044c1cf4ea66a0dadfb23a7165ab89ed13975ef4d805a5",
+          "paper_id": "2026/847",
+          "subject": "Lattice Group Signatures, Revisited",
+          "relation": "reports performance",
+          "object": "group signature size and computational complexity independent of N",
+          "attribution": "this paper",
+          "qualifiers": "The claimed independence concerns the signature performance and its N-independent NIZK relation, compared with the cited delegated-trapdoor OR-proof construction and the Lyubashevsky–Nguyen OR-proof construction; group size still affects security-proof tightness and the reduction requires polynomial N.",
+          "evidence": [
+            {
+              "chunk_id": "4d4abc023d24c8a77f9e8f7e88f1c42c5e9beae7827e921d4bd459ab373195bb",
+              "page": 41,
+              "quote": "compared to [GKV10] and [LN22], our group signature performance is independent of N in both size and computational complexity. This is mainly due to the fact that the NIZK relation from Section 4.3 does not depend on N",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/847/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=41",
+              "source_page_url": "https://eprint.iacr.org/2026/847.pdf#page=41"
+            },
+            {
+              "chunk_id": "d7ad40b189998d086a99275db5916fd79638c73ab736e0ce049da9a9d2430c71",
+              "page": 6,
+              "quote": "The group size only affects the tightness of our security proof, but in a very mild way.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/847/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=6",
+              "source_page_url": "https://eprint.iacr.org/2026/847.pdf#page=6"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:8fcd94cc66ef8a60fde24e91c121c0838249b859afc6fe645cb8dc69ad8805fb",
+              "kind": "assertion",
+              "label": "Lattice Group Signatures, Revisited uses structured-matrix concentration estimate"
+            },
+            {
+              "id": "concept:80570aa3f88732c179009dae979a1498071d57ca152644f2084b158adcdfc5a9",
+              "kind": "paper_concept",
+              "label": "Lattice Group Signatures, Revisited"
+            },
+            {
+              "id": "assertion:e8919ecc7bb2f341b3044c1cf4ea66a0dadfb23a7165ab89ed13975ef4d805a5",
+              "kind": "assertion",
+              "label": "Lattice Group Signatures, Revisited reports performance group signature size and computational complexity independent of N"
+            }
+          ]
+        },
+        {
+          "claim_id": "e75bbe8f51264cd756efe48f34b2906d0709b5d905404e82dfc7a45e08dc19d1",
+          "paper_id": "2026/847",
+          "subject": "Lattice Group Signatures, Revisited",
+          "relation": "uses technique",
+          "object": "Fiat–Shamir transform",
+          "attribution": "this paper",
+          "qualifiers": "Applied to the Lyubashevsky–Nguyen–Plançon interactive proof system; signed message M is auxiliary input to the random oracles deriving the challenges.",
+          "evidence": [
+            {
+              "chunk_id": "738a6103581d7276d53bf3a34a532252d69330badcf0fac7248cfcbbe23b91b6",
+              "page": 23,
+              "quote": "We specify that the NIZK is obtained by applying the Fiat-Shamir transform to the interactive proof system of [LNP22], and the signed message M is included as an auxiliary input to the random oracles when deriving the different challenges, as in prior works.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/847/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=23",
+              "source_page_url": "https://eprint.iacr.org/2026/847.pdf#page=23"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:8fcd94cc66ef8a60fde24e91c121c0838249b859afc6fe645cb8dc69ad8805fb",
+              "kind": "assertion",
+              "label": "Lattice Group Signatures, Revisited uses structured-matrix concentration estimate"
+            },
+            {
+              "id": "concept:80570aa3f88732c179009dae979a1498071d57ca152644f2084b158adcdfc5a9",
+              "kind": "paper_concept",
+              "label": "Lattice Group Signatures, Revisited"
+            },
+            {
+              "id": "assertion:e75bbe8f51264cd756efe48f34b2906d0709b5d905404e82dfc7a45e08dc19d1",
+              "kind": "assertion",
+              "label": "Lattice Group Signatures, Revisited uses technique Fiat–Shamir transform"
+            }
+          ]
+        },
+        {
+          "claim_id": "983653049c91e997600d378ddafb2773816b23b1e723e558a270da0b6cf78422",
+          "paper_id": "2026/847",
+          "subject": "Lattice Group Signatures, Revisited",
+          "relation": "uses technique",
+          "object": "Naor–Yung encryption with shared randomness",
+          "attribution": "this paper",
+          "qualifiers": "The CCA variant shares s,e and ct0 between its two ciphertexts, but adds a second ciphertext element ct2 and its error e2 to the NIZK witness; it does not add a second full copy of s,e.",
+          "evidence": [
+            {
+              "chunk_id": "dcf1d96a9128b5cd5610accbb4920f97b3398bcd43929f4e63aa82b531a214c4",
+              "page": 20,
+              "quote": "we aim to recycle the randomness s and e (and thus the whole ct0 = As + e mod qLq ′R vector) for the two ciphertexts resulting from this approach",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/847/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=20",
+              "source_page_url": "https://eprint.iacr.org/2026/847.pdf#page=20"
+            },
+            {
+              "chunk_id": "dcf1d96a9128b5cd5610accbb4920f97b3398bcd43929f4e63aa82b531a214c4",
+              "page": 20,
+              "quote": "group signatures now include an extra ciphertext element ct2 = b op2 T s+e2+⌊qLq ′/2⌉ti mod qLq ′R, where bop,2 is a second encryption key, and the noise e2 is also included in the witness of the NIZK.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/847/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=20",
+              "source_page_url": "https://eprint.iacr.org/2026/847.pdf#page=20"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:8fcd94cc66ef8a60fde24e91c121c0838249b859afc6fe645cb8dc69ad8805fb",
+              "kind": "assertion",
+              "label": "Lattice Group Signatures, Revisited uses structured-matrix concentration estimate"
+            },
+            {
+              "id": "concept:80570aa3f88732c179009dae979a1498071d57ca152644f2084b158adcdfc5a9",
+              "kind": "paper_concept",
+              "label": "Lattice Group Signatures, Revisited"
+            },
+            {
+              "id": "assertion:983653049c91e997600d378ddafb2773816b23b1e723e558a270da0b6cf78422",
+              "kind": "assertion",
+              "label": "Lattice Group Signatures, Revisited uses technique Naor–Yung encryption with shared randomness"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "id": "2026/398",
+      "title": "Orthus: Practical Sublinear Batch-Verification of Lattice Relations from Standard Assumptions",
+      "pdf_sha256": "64b1b3779121b8f56c456f19ee602d6f4ad5da88ea1335ae5db7274c9beb28a2",
+      "source_url": "https://eprint.iacr.org/2026/398",
+      "download_url": "http://192.168.1.112:8765/v1/papers/2026/398/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+      "route": "matched_claim",
+      "score_type": "claim_rrf",
+      "score": 0.02222467934542238,
+      "path": [],
+      "claims": [
+        {
+          "claim_id": "68e59ce3b8ab7a1196bb03204f111960e83b42a8ccc87b9e3bd7007d3a103c1c",
+          "paper_id": "2026/398",
+          "subject": "Orthus: Practical Sublinear Batch-Verification of Lattice Relations from Standard Assumptions",
+          "relation": "proves",
+          "object": "Bin1 anti-concentration bound",
+          "attribution": "this paper",
+          "qualifiers": "For nonzero w∈R^n and independent entries r_i equal to 0 with probability 1/2 and ±1 each with probability 1/4, Pr[|⟨r,w⟩|<0.49∥w∥]≤0.70<1/√2; for unit vectors the combined case bound is 0.69985.",
+          "evidence": [
+            {
+              "chunk_id": "b5b0bef15e92dad01ceb32335822c423a18edf765c01f4e5080874a5031e0f2d",
+              "page": 47,
+              "quote": "Claim. Prr←Bin1 [|⟨r, w⟩| < 0.49∥w∥] ≤ 0.70 < √ 1 2 = 0.70710678 . . ., for any nonzero vector w ∈ R n.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/398/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=47",
+              "source_page_url": "https://eprint.iacr.org/2026/398.pdf#page=47"
+            },
+            {
+              "chunk_id": "a34e159b13ad1bf8ec33feaf02989d968008c2917e4547e0d0e5efcce4e7520e",
+              "page": 55,
+              "quote": "Putting Equation (84) together with the bound of Case 1, for every unit vector w ∈ R n, Pr[|⟨r, w⟩| < 0.49] ≤ max (0.69783, 0.69985) = 0.69985 ≤ 0.70",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/398/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=55",
+              "source_page_url": "https://eprint.iacr.org/2026/398.pdf#page=55"
+            }
+          ]
+        }
+      ],
+      "supporting_claims": [
+        {
+          "claim_id": "67a047dd32e2118af5e6facb784e085139efd9b591a983f07a463abb2f4c3032",
+          "paper_id": "2026/398",
+          "subject": "Orthus: Practical Sublinear Batch-Verification of Lattice Relations from Standard Assumptions",
+          "relation": "proposes",
+          "object": "infinity-projection approximate norm check",
+          "attribution": "this paper",
+          "qualifiers": "A 256-row independent Bin1 projection with checked infinity norm at most 9.75β gives the stated high-probability norm bound (9.75/0.49)β, slack ≈19.89, subject to the modular theorem's b≤q/61 hypothesis and a correct projection. This statistical projection statement alone is not a computational proof-system security theorem.",
+          "evidence": [
+            {
+              "chunk_id": "108fd31ac1acbfde826f046fb10019b54010b3d6280dfaae3ed08cd4135a9291",
+              "page": 32,
+              "quote": "If the verifier checks that ∥Πw∥∞ ≤ 9.75β, for β upper bounding ∥w∥ then he is convinced that ∥w∥ ≤ 9.75β/0.49 with high probability. Therefore, we can give an approximate norm proof with a slack factor of 9.75/0.49 ≈ 19.89.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/398/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=32",
+              "source_page_url": "https://eprint.iacr.org/2026/398.pdf#page=32"
+            },
+            {
+              "chunk_id": "108fd31ac1acbfde826f046fb10019b54010b3d6280dfaae3ed08cd4135a9291",
+              "page": 32,
+              "quote": "Theorem 6. For every vector w ∈ [±q/2]d with ∥w∥ ≥ b, for some bound b ≤ q/61, we have\n\nΠ←Bin256×d Pr [∥Πw mod q∥∞ < 0.49b] < 2 −128 .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/398/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=32",
+              "source_page_url": "https://eprint.iacr.org/2026/398.pdf#page=32"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:68e59ce3b8ab7a1196bb03204f111960e83b42a8ccc87b9e3bd7007d3a103c1c",
+              "kind": "assertion",
+              "label": "Orthus: Practical Sublinear Batch-Verification of Lattice Relations from Standard Assumptions proves Bin1 anti-concentration bound"
+            },
+            {
+              "id": "concept:7523842feda03c02e335ae590fc524453dc549b2559cc8e2245529dec0a51be4",
+              "kind": "paper_concept",
+              "label": "Orthus: Practical Sublinear Batch-Verification of Lattice Relations from Standard Assumptions"
+            },
+            {
+              "id": "assertion:67a047dd32e2118af5e6facb784e085139efd9b591a983f07a463abb2f4c3032",
+              "kind": "assertion",
+              "label": "Orthus: Practical Sublinear Batch-Verification of Lattice Relations from Standard Assumptions proposes infinity-projection approximate norm check"
+            }
+          ]
+        },
+        {
+          "claim_id": "fba32234620175a8e1b6a002a87cb9aededdc1da7aa1a4236af9856f94e1528b",
+          "paper_id": "2026/398",
+          "subject": "Orthus: Practical Sublinear Batch-Verification of Lattice Relations from Standard Assumptions",
+          "relation": "states theorem",
+          "object": "infinity-norm modular Johnson–Lindenstrauss variant",
+          "attribution": "this paper",
+          "qualifiers": "For w ∈ [±q/2]^d with ∥w∥≥b and b≤q/61, independent 256-row Bin1 projection Π satisfies Pr[∥Πw mod q∥∞<0.49b]<2^−128; entries −1, 0, 1 have probabilities 1/4, 1/2, 1/4.",
+          "evidence": [
+            {
+              "chunk_id": "108fd31ac1acbfde826f046fb10019b54010b3d6280dfaae3ed08cd4135a9291",
+              "page": 32,
+              "quote": "Theorem 6. For every vector w ∈ [±q/2]d with ∥w∥ ≥ b, for some bound b ≤ q/61, we have\n\nΠ←Bin256×d Pr [∥Πw mod q∥∞ < 0.49b] < 2 −128 .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/398/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=32",
+              "source_page_url": "https://eprint.iacr.org/2026/398.pdf#page=32"
+            },
+            {
+              "chunk_id": "1575bebea015e6d8064e3283d19215104a00cfecae963317995f63984fa9f888",
+              "page": 31,
+              "quote": "the verifier samples a random linear map Π : Z d → Z 256 with independent entries sampled from Bin1 distribution, i.e. these entries take values equal to -1, 0, or 1 with probabilities 1/4, 1/2 and 1/4 respectively.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/398/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=31",
+              "source_page_url": "https://eprint.iacr.org/2026/398.pdf#page=31"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:68e59ce3b8ab7a1196bb03204f111960e83b42a8ccc87b9e3bd7007d3a103c1c",
+              "kind": "assertion",
+              "label": "Orthus: Practical Sublinear Batch-Verification of Lattice Relations from Standard Assumptions proves Bin1 anti-concentration bound"
+            },
+            {
+              "id": "concept:7523842feda03c02e335ae590fc524453dc549b2559cc8e2245529dec0a51be4",
+              "kind": "paper_concept",
+              "label": "Orthus: Practical Sublinear Batch-Verification of Lattice Relations from Standard Assumptions"
+            },
+            {
+              "id": "assertion:fba32234620175a8e1b6a002a87cb9aededdc1da7aa1a4236af9856f94e1528b",
+              "kind": "assertion",
+              "label": "Orthus: Practical Sublinear Batch-Verification of Lattice Relations from Standard Assumptions states theorem infinity-norm modular Johnson–Lindenstrauss variant"
+            }
+          ]
+        },
+        {
+          "claim_id": "a0174193b8a4ae479c67ddfc3ae558e8695b6217e3c616518c03f5517f736610",
+          "paper_id": "2026/398",
+          "subject": "Orthus: Practical Sublinear Batch-Verification of Lattice Relations from Standard Assumptions",
+          "relation": "proposes",
+          "object": "outer-commitment adaptation of LaBRADOR",
+          "attribution": "this paper",
+          "qualifiers": "Binary-decomposes projections and sends them in the outer commitment layer; the paper states an approximate norm slack of 9.75/0.49, subject to Theorem 6's projection hypotheses.",
+          "evidence": [
+            {
+              "chunk_id": "e033703c6380f9dafdfadc570fa6364581cf5306f5412b25c81a8991943864c1",
+              "page": 42,
+              "quote": "We notice that the additional outer commitment layer described in Section 5 can be also applied for the LaBRADOR proof system. This involves, in particular, decomposing the projections in binary and sending them in the outer commitment layer. As in Section 5, this version of LaBRADOR can provide approximate norm proof up to the slack factor of 9.75/0.49, (Theorem 6)",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/398/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=42",
+              "source_page_url": "https://eprint.iacr.org/2026/398.pdf#page=42"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:68e59ce3b8ab7a1196bb03204f111960e83b42a8ccc87b9e3bd7007d3a103c1c",
+              "kind": "assertion",
+              "label": "Orthus: Practical Sublinear Batch-Verification of Lattice Relations from Standard Assumptions proves Bin1 anti-concentration bound"
+            },
+            {
+              "id": "concept:7523842feda03c02e335ae590fc524453dc549b2559cc8e2245529dec0a51be4",
+              "kind": "paper_concept",
+              "label": "Orthus: Practical Sublinear Batch-Verification of Lattice Relations from Standard Assumptions"
+            },
+            {
+              "id": "assertion:a0174193b8a4ae479c67ddfc3ae558e8695b6217e3c616518c03f5517f736610",
+              "kind": "assertion",
+              "label": "Orthus: Practical Sublinear Batch-Verification of Lattice Relations from Standard Assumptions proposes outer-commitment adaptation of LaBRADOR"
+            }
+          ]
+        },
+        {
+          "claim_id": "c2d475a40a5726656aea92322f2d6b37883aa485d08e39406348ca091c04f746",
+          "paper_id": "2026/398",
+          "subject": "Orthus: Practical Sublinear Batch-Verification of Lattice Relations from Standard Assumptions",
+          "relation": "introduces technique",
+          "object": "Left-Right proof",
+          "attribution": "this paper",
+          "qualifiers": "Core witness-shrinking technique; given Ajtai commitments to columns of S ∈ R^{r×m}, it handles n quadratic row relations with O(n+m+r) communication and verifier runtime. Square-root behavior depends on the matrix dimensions and relation count.",
+          "evidence": [
+            {
+              "chunk_id": "80d5f50b883a46dbe052ad16f7e7a326ff146a2d628d836cc0b9c272c40b8299",
+              "page": 4,
+              "quote": "At the heart of the protocol is a simple technique, which we call the Left-Right proof, which asymptotically reduces the input by a factor of square root in the witness size, and whose verifier also runs in square root time.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/398/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=4",
+              "source_page_url": "https://eprint.iacr.org/2026/398.pdf#page=4"
+            },
+            {
+              "chunk_id": "f412da347ec033284100b1c01f91a3e7373eacbe0ecea6f496b54b4cc829993b",
+              "page": 9,
+              "quote": "Given Ajtai commitments to the columns s1, . . . , sm of a witness matrix S ∈ Rr×m, the Left-Right protocol proves n quadratic relations between the rows s˜1, . . . , s˜r of S. The communication complexity and verification runtime of the Left-Right Protocol are O(n + m + r), which is sublinear in the size of S.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/398/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=9",
+              "source_page_url": "https://eprint.iacr.org/2026/398.pdf#page=9"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:68e59ce3b8ab7a1196bb03204f111960e83b42a8ccc87b9e3bd7007d3a103c1c",
+              "kind": "assertion",
+              "label": "Orthus: Practical Sublinear Batch-Verification of Lattice Relations from Standard Assumptions proves Bin1 anti-concentration bound"
+            },
+            {
+              "id": "concept:7523842feda03c02e335ae590fc524453dc549b2559cc8e2245529dec0a51be4",
+              "kind": "paper_concept",
+              "label": "Orthus: Practical Sublinear Batch-Verification of Lattice Relations from Standard Assumptions"
+            },
+            {
+              "id": "assertion:c2d475a40a5726656aea92322f2d6b37883aa485d08e39406348ca091c04f746",
+              "kind": "assertion",
+              "label": "Orthus: Practical Sublinear Batch-Verification of Lattice Relations from Standard Assumptions introduces technique Left-Right proof"
+            }
+          ]
+        },
+        {
+          "claim_id": "dbf32a090ed9a2f64f703cc5413e5631760c01e19d1e427fc1a26c45e04c482f",
+          "paper_id": "2026/398",
+          "subject": "Orthus: Practical Sublinear Batch-Verification of Lattice Relations from Standard Assumptions",
+          "relation": "reports asymptotic costs",
+          "object": "linear prover time and sublinear verifier time",
+          "attribution": "this paper",
+          "qualifiers": "For total witness size N, prover time is O(N) and verifier time is roughly O(K²√N); the paper describes square-root verification in typical settings with a small constant number of polynomial equations per statement block.",
+          "evidence": [
+            {
+              "chunk_id": "80d5f50b883a46dbe052ad16f7e7a326ff146a2d628d836cc0b9c272c40b8299",
+              "page": 4,
+              "quote": "If the total witness size is N, then the asymptotic running time of the prover is O(N) and the verification time is roughly O(K2 √ N). Thus in the typical scenarios where the number of polynomial equations in each statement block is a small constant, the verification run-time is square root in the witness length.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/398/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=4",
+              "source_page_url": "https://eprint.iacr.org/2026/398.pdf#page=4"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:68e59ce3b8ab7a1196bb03204f111960e83b42a8ccc87b9e3bd7007d3a103c1c",
+              "kind": "assertion",
+              "label": "Orthus: Practical Sublinear Batch-Verification of Lattice Relations from Standard Assumptions proves Bin1 anti-concentration bound"
+            },
+            {
+              "id": "concept:7523842feda03c02e335ae590fc524453dc549b2559cc8e2245529dec0a51be4",
+              "kind": "paper_concept",
+              "label": "Orthus: Practical Sublinear Batch-Verification of Lattice Relations from Standard Assumptions"
+            },
+            {
+              "id": "assertion:dbf32a090ed9a2f64f703cc5413e5631760c01e19d1e427fc1a26c45e04c482f",
+              "kind": "assertion",
+              "label": "Orthus: Practical Sublinear Batch-Verification of Lattice Relations from Standard Assumptions reports asymptotic costs linear prover time and sublinear verifier time"
+            }
+          ]
+        },
+        {
+          "claim_id": "88db683f25e2a21f30c255e6f7cde3f69cc89cd0cdfedb3aa9be1bad7a1ea8c2",
+          "paper_id": "2026/398",
+          "subject": "Orthus: Practical Sublinear Batch-Verification of Lattice Relations from Standard Assumptions",
+          "relation": "withdraws",
+          "object": "earlier 9× verification speedup for 2^17 Falcon signatures",
+          "attribution": "this paper",
+          "qualifiers": "Withdrawn as invalid under the revised Johnson–Lindenstrauss analysis: the implementation's 38-bit modulus is insufficient. The separately supplied abstract's 9× assertion is superseded by the source paper.",
+          "evidence": [
+            {
+              "chunk_id": "9519c9bf3481479b4bc14fafb59896f08b04ffd6f6d8efa447581ac2a1c8861a",
+              "page": 7,
+              "quote": "An earlier version of this paper also reported results for 217 signatures, achieving a 9X speedup in verification time compared with LaBRADOR alone. These results are no longer valid due to the increased slack derived by the revised Johnson-Lindenstrauss lemma. In particular, the 38-bit modulus used in our implementation is insufficient to support the 217-signature setting under the revised analysis.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/398/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=7",
+              "source_page_url": "https://eprint.iacr.org/2026/398.pdf#page=7"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:68e59ce3b8ab7a1196bb03204f111960e83b42a8ccc87b9e3bd7007d3a103c1c",
+              "kind": "assertion",
+              "label": "Orthus: Practical Sublinear Batch-Verification of Lattice Relations from Standard Assumptions proves Bin1 anti-concentration bound"
+            },
+            {
+              "id": "concept:7523842feda03c02e335ae590fc524453dc549b2559cc8e2245529dec0a51be4",
+              "kind": "paper_concept",
+              "label": "Orthus: Practical Sublinear Batch-Verification of Lattice Relations from Standard Assumptions"
+            },
+            {
+              "id": "assertion:88db683f25e2a21f30c255e6f7cde3f69cc89cd0cdfedb3aa9be1bad7a1ea8c2",
+              "kind": "assertion",
+              "label": "Orthus: Practical Sublinear Batch-Verification of Lattice Relations from Standard Assumptions withdraws earlier 9× verification speedup for 2^17 Falcon signatures"
+            }
+          ]
+        },
+        {
+          "claim_id": "fde18384172a64c48cdb830a26111b960ce838304fa36335721a734b454d2ed5",
+          "paper_id": "2026/398",
+          "subject": "Orthus: Practical Sublinear Batch-Verification of Lattice Relations from Standard Assumptions",
+          "relation": "implements",
+          "object": "configurable Orthus statement interface",
+          "attribution": "this paper",
+          "qualifiers": "Supports repeated block dot-product constraints, per-vector binary, exact-norm or approximate-norm requirements, and optionally preprocessed vectors whose commitments are supplied to both parties.",
+          "evidence": [
+            {
+              "chunk_id": "7bb3dbe79b3dd758eb516730ccb4fffec7b6b55b7db3cb70bf2ba7f8d5dde095",
+              "page": 27,
+              "quote": "The user can introduce the LaBRADOR-like dot-products constraints that should hold for a block of vectors. Additionally, the user can indicate for each vector whether it requires a binary proof, an exact ℓ2 norm proof or whether it suffices to prove an approximate ℓ2 norm with the slack coming from the projections.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/398/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=27",
+              "source_page_url": "https://eprint.iacr.org/2026/398.pdf#page=27"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:68e59ce3b8ab7a1196bb03204f111960e83b42a8ccc87b9e3bd7007d3a103c1c",
+              "kind": "assertion",
+              "label": "Orthus: Practical Sublinear Batch-Verification of Lattice Relations from Standard Assumptions proves Bin1 anti-concentration bound"
+            },
+            {
+              "id": "concept:7523842feda03c02e335ae590fc524453dc549b2559cc8e2245529dec0a51be4",
+              "kind": "paper_concept",
+              "label": "Orthus: Practical Sublinear Batch-Verification of Lattice Relations from Standard Assumptions"
+            },
+            {
+              "id": "assertion:fde18384172a64c48cdb830a26111b960ce838304fa36335721a734b454d2ed5",
+              "kind": "assertion",
+              "label": "Orthus: Practical Sublinear Batch-Verification of Lattice Relations from Standard Assumptions implements configurable Orthus statement interface"
+            }
+          ]
+        },
+        {
+          "claim_id": "944227f08b23159b1e04c543a7ea2f9dc0f715fcf2196f311186b36a6f71a90b",
+          "paper_id": "2026/398",
+          "subject": "Orthus: Practical Sublinear Batch-Verification of Lattice Relations from Standard Assumptions",
+          "relation": "reports costs and sharing conditions",
+          "object": "one-constraint row-block protocol",
+          "attribution": "this paper",
+          "qualifiers": "Communication O(nK²+m), verifier time O(nK²+mK); public D is symmetric, aij and φi are shared across blocks, and b^(ℓ) may vary by block.",
+          "evidence": [
+            {
+              "chunk_id": "7a899584ef4ac4d812716392162958d27a3bc8d0cc87fac59acdff09c5bbe9d8",
+              "page": 15,
+              "quote": "The symmetry of this matrix is required in the soundness proof (see Theorem 2). Note that the constant terms b (ℓ) are parametrized by ℓ, whereas the coefficients aij and the vectors φi are independent of ℓ.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/398/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=15",
+              "source_page_url": "https://eprint.iacr.org/2026/398.pdf#page=15"
+            },
+            {
+              "chunk_id": "9c273a02e41b3171280f050713d335160c872c03a28f7ea700a9a6b8996081fc",
+              "page": 16,
+              "quote": "The communication complexity is O(nK2 + m) and the verifier runtime is O(nK2 + mK).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/398/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=16",
+              "source_page_url": "https://eprint.iacr.org/2026/398.pdf#page=16"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:68e59ce3b8ab7a1196bb03204f111960e83b42a8ccc87b9e3bd7007d3a103c1c",
+              "kind": "assertion",
+              "label": "Orthus: Practical Sublinear Batch-Verification of Lattice Relations from Standard Assumptions proves Bin1 anti-concentration bound"
+            },
+            {
+              "id": "concept:7523842feda03c02e335ae590fc524453dc549b2559cc8e2245529dec0a51be4",
+              "kind": "paper_concept",
+              "label": "Orthus: Practical Sublinear Batch-Verification of Lattice Relations from Standard Assumptions"
+            },
+            {
+              "id": "assertion:944227f08b23159b1e04c543a7ea2f9dc0f715fcf2196f311186b36a6f71a90b",
+              "kind": "assertion",
+              "label": "Orthus: Practical Sublinear Batch-Verification of Lattice Relations from Standard Assumptions reports costs and sharing conditions one-constraint row-block protocol"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

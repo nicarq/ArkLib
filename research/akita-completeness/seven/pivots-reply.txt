@@ -1,0 +1,15 @@
+**Short answer:** the main argument holds. With 8 intact segments and at most 6 touched by pivots, at least 2 segments are forced, so the bad-rank mass is 2^-258 per CRT field, about 2^-257 for both fields. Fixing the pivot challenges is conditioning, not a union bound, so it costs nothing. The overlapping B0 observations are not a problem, and their coefficients don't matter.
+
+**Hidden issues to state as conditions:**
+
+1. **What must not depend on the challenges.** The removed slots, the choice of intact segments, the blocks 4..9 and the B0 coefficients must all be fixed independently of c₁..c₁₁ and of the free taps. If any challenge comes from a Fiat–Shamir hash of something that depends on the setup row A, this independence fails and must be modelled.
+2. **One challenge per coordinate.** Every remaining coordinate of block 3 must depend on at most one c_r. Otherwise a pivot outside the segments pulls in challenges you didn't fix. The "previous challenge" must also not be one of the 11 c_r.
+3. **Injectivity needs a stated bound.** The difference of two digit vectors must stay below the invertibility bound for short elements in the two-field split (Lyubashevsky–Seiler type). This is easy at b = 2 but should be written down.
+4. **Both fields at once.** A uniform ring image needs both CRT components jointly uniform. The two fields come from a bijection, so they are independent; take the union bound over the two fields.
+5. **Hölder step.** The bad event depends only on the challenges and blocks 4..9, not on A. So the conditional rank bound holds for every value of the other rows, and the moment step goes through.
+
+**Overlapping B0 observations:** yes, they can be handled. Let K be the kernel of the 8 constraints. Conditioned on them, the row is uniform on a coset of K, and every functional orthogonal to K is supported on the taps those constraints touch. Let π drop exactly those taps. If π(s₃) is not in the span of π(s₄..s₉) over the CRT field, then s₃ is not in that span plus the constraint functionals.
+
+The constraints are only F_q-linear (512 scalar outputs, formal products). That is still enough: a nonzero F_q-combination of trace functionals, with the constraints vanishing on the kept taps, would give λπ(s₃) as a combination of the π(s_j), which is a contradiction. So only the supports matter, not the coefficients.
+
+The unit you remove is the whole tap, since each tap coefficient feeds both CRT components. A segment meeting a dropped tap stops being intact. The condition becomes: at least 8 segments avoid the slots removed earlier and the B0 supports. A pivot argument on the constraint span directly would need about 38 or more pivots, which 11 segments can't cover, so dropping by support is the route to use.

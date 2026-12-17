@@ -1,0 +1,3 @@
+# New setups and roots
+
+After the projected correction, low order and energy tests have been fixed, generate one independent 32-byte seed per bucket using the operating system. Use its decimal big-endian encoding with the existing domain-separated generators. Replace only the six labels by 29+128t through 34+128t, where t is that bucket. Use the newly sampled positions within blocks, signs, setup, masks and points. Run the first proposal for every case. Retain failures including encoding errors and failed sufficient conditions. No redrawing. Check the high rank first, then the full low rank, affine tests and numerical budget for each case. An individual result is a check of one early history. No population guarantee will be inferred.

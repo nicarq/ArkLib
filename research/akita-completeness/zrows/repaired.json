@@ -1,0 +1,66 @@
+[
+ {
+  "limit": 17480000,
+  "attempts": 4096,
+  "groups": 0,
+  "loss": 0,
+  "bits": 174,
+  "millionths": 39546
+ },
+ {
+  "limit": 17430000,
+  "attempts": 26,
+  "groups": 0,
+  "loss": 0,
+  "bits": 173,
+  "millionths": 77269
+ },
+ {
+  "limit": 23600848,
+  "attempts": 26,
+  "groups": 1,
+  "loss": 0,
+  "bits": 150,
+  "millionths": 930523887625
+ },
+ {
+  "limit": 23700848,
+  "attempts": 26,
+  "groups": 1,
+  "loss": 0,
+  "bits": 171,
+  "millionths": 396783
+ },
+ {
+  "limit": 23700848,
+  "attempts": 26,
+  "groups": 1,
+  "loss": 1,
+  "bits": 170,
+  "millionths": 686653
+ },
+ {
+  "limit": 23800848,
+  "attempts": 26,
+  "groups": 2,
+  "loss": 0,
+  "bits": 173,
+  "millionths": 70978
+ },
+ {
+  "limit": 23800848,
+  "attempts": 26,
+  "groups": 2,
+  "loss": 6,
+  "bits": 172,
+  "millionths": 151134
+ },
+ {
+  "limit": 23800848,
+  "attempts": 4096,
+  "groups": 2,
+  "loss": 0,
+  "bits": 171,
+  "millionths": 356292
+ }
+]

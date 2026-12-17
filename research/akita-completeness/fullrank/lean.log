@@ -1,0 +1,13 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'AkitaEnvelope.firstAcceptance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaEnvelope.contradictionKernel' depends on axioms: [propext, Quot.sound]
+'AkitaEnvelope.combinedCollision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaEnvelope.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaEnvelope.cancelQuotient' depends on axioms: [propext, Quot.sound]
+'AkitaEnvelope.chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaEnvelope.suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaEnvelope.affineTrial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaEnvelope.integrateRetries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaEnvelope.corrected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaEnvelope.fullBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaEnvelope.energyShift' depends on axioms: [propext, Classical.choice, Quot.sound]

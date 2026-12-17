@@ -1,0 +1,12 @@
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.028s
+
+OK
+Verified the setup occupancy and the four-row activation bounds.
+Verified nonzero early openings and the shared setup perturbation.
+matched 12 group 0 size 511
+matched 6 group 2 size 510
+matched 16 group 5 size 2048
+matched 7 group 5 size 4095
+Lean checked all 14 finite lemmas with warnings treated as errors.

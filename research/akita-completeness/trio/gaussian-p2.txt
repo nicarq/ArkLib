@@ -1,0 +1,59 @@
+    In [AGHS13], Agrawal, Gentry, Halevi, and Sahai prove an LHL-type state-
+ment that holds over lattices rather than in finite groups. For X ∈ Zr×m with
+columns sampled independently from DZr ,ς – a discrete Gaussian over Zr – and v
+sampled from DZm ,ς ′ , they upper bound the statistical distance between (X, X · v)
+and (X, DZr ,ς ′ ·√XXT ) for any m ≥ r ln(rς) (constant factors are omitted for this
+introduction). In follow-up works, Aggarwal and Regev [AR16] improve this
+result with an alternative proof. In 2020, Kirshanova, Nguyen, Stehlé and Wal-
+let [KNSW20] further improve the result with a better lower bound m ≥ r log(ς).
+Hereafter, we refer to statements of this type as Gaussian LHLs.
+    As stated the output distribution of X · v depends on the matrix X and
+might be far from a spherical Gaussian. In order to have a spherical output,
+the solution is usually to sample X and then to sample v from the Gaussian
+distribution with parameter ς ′ · X  e where Xe is a pseudo-inverse of X. However,
+in some applications this choice of the distribution of v is not available. The
+‘sphericity’ of the distribution DOr ,√XXT is controlled by the singular values of
+                                      K
+X. In [AGHS13, Lemma 8], the authors argue that with high probability for a
+                                         r×m
+wide enough Gaussian matrix     √X∈Z         of parameter ς, its singular values are
+within a constant factor of mς. Together, this establishes when X · v follows
+a distribution close to independent from both of its inputs, enabling various
+applications discussed below.
+    A limitation of existing Gaussian LHLs is that they do not take advantage of
+the algebraic structure of the lattice, while most practical primitives based on
+lattices currently use module lattices: if M is a rank-r module over the ring of
+integers OK of a degree-d number field K, it is a rank-d · r lattice when considered
+through, e.g. the canonical embedding of K. In [KNSW20], the authors give a
+bound of m ≥ dr ln(dr) independent vectors required for the Gaussian LHL result
+                  r
+to work over OK     . However, a better bound for the number of independent vectors
+                                                    r
+is to be expected, since any single vector v ∈ OK     gives d − 1 other vectors (over
+                         i
+Z) ‘for free’ (think X · v in the cyclotomic case). We would then expect a lower
+bound on m that grows linearly in r (the rank of the module) and sub-linear in
+d (the degree of the number field).
+
+
+Contributions. In this work, we use the structure of OK to prove that only
+m ≥ r·(log(drς))1+o(1) vectors are necessary to get a Gaussian LHL in the context
+of module lattices. In §5, we prove that if m ≥ r · (log(drς))1+o(1) , X√∈ OKr×m
+                                                                                  is a
+                              m
+Gaussian matrix and v ∈ OK is a Gaussian vector with parameter Σ then the
+distributions (X, X · v) and (X, DOr ,√X·Σ·XT ) have negligible statistical distance.
+                                     K
+In particular, in §3 we establish when X generates OK   r
+                                                          and in §4 we upper bound
+     ⊥
+ηε (Λ (X)). The composition of these two results establishes the claim, but these
+results may be of independent interest.
+    Moreover, in §6 we establish a bound when we may expect X · v to be close
+                                                                  r×m
+to spherical for any ring of integers of a number field: if X ∈ OK      is a Gaussian
+                       3
+matrix with m ≥ (rd) with parameter ς, then the Rényi divergence √       between the
+distribution DOr ,√XXT and a spherical Gaussian of parameter ≈ ς m is O(1).
+                 K
+

@@ -1,0 +1,14 @@
+high 5 root 983270775 cols 512 rank 13/17
+high 5 root 3311696422 cols 512 rank 13/17
+high 6 root 983270775 cols 480 rank 13/17
+high 6 root 3311696422 cols 480 rank 13/17
+high 7 root 983270775 cols 1024 rank 17/17
+high 7 root 3311696422 cols 1024 rank 17/17
+high 8 root 983270775 cols 1024 rank 17/17
+high 8 root 3311696422 cols 1024 rank 17/17
+high 9 root 983270775 cols 1024 rank 17/17
+high 9 root 3311696422 cols 1024 rank 17/17
+excluded 35 65 96 105 126 146 275 286
+fresh 77
+active 0 1 2 3 6 7 8 9 10 11 12 14 15 23 27 28 29
+left 255 3

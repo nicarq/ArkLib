@@ -1,0 +1,20 @@
+## Verdict on the algebra
+
+The unit lemma is correct and provable exactly as stated. Since $q\equiv 157 \pmod{256}$ has order 64, $X^{128}+1=(X^{64}-i)(X^{64}+i)$ with both factors irreducible, so $R\cong \mathbb F_{q^{64}}^2$. Writing $f=a+X^{64}b$ with $\deg a,b<64$, $f$ is a non-unit iff $a_j=\pm i\,b_j$ for **all** $j$ (one fixed sign), which forces $a_j^2+b_j^2\equiv 0$. So the test is per-coefficient-pair, not per-polynomial — and the honest slack is $2\max^2<q$, i.e. $|c|\le 46340$, not 16. That slack is the main unused resource below.
+
+## Two gaps to fix first
+
+1. **Alphabet count.** "$16^{128}$ logical possibilities" undercounts if digits are *signed* base-16: $\{-15..15\}$ gives $\approx 5.04\cdot128\approx 646$ bits, so the sparse union is $2^{(646+9)k}=2^{655k}$, not $2^{521k}$. This factor dominates, so get it right.
+2. **Independence of $A$.** The "1024 iid scalars" step needs $A$'s randomness drawn independently of (or after) the observation tree. If $A$ is derived from the same setup transcript, the step is circular. Say so explicitly; it is the one load-bearing assumption.
+
+## Avoiding $q^h$ for bounded digit energy — yes
+
+You need not pay $q^h$ multiplicatively when $T=\sum_{j=1}^{1024} g(c_j)$ with $0\le g\le B$ per coefficient. Conditioned on a leaf, $As$ is uniform on a coset of a subspace $V$ of dimension $1024-h$. Because the 1024 coordinate functionals span the full dual, matroid exchange gives a coordinate set $S$, $|S|=1024-h$, with $\pi_S:V\to\mathbb F_q^S$ bijective. Then $(c_j)_{j\in S}$ is iid uniform and the other $h$ coordinates are determined. Hence
+$$\Pr[T\ge t]\le \Pr\Big[\sum_{j\in S} g(c_j)\ \ge\ t-hB\Big],$$
+Hoeffding/Bernstein on $1024-h$ iid bounded terms. Rank deficiency becomes an **additive threshold shift $hB$ plus loss of $h$ degrees of freedom**, not a factor $q^h\approx 2^{32h}$. Choosing $S$ after conditioning is purely analytic; no protocol change. (Works for lower tails too, with $+hB$.) Also worth recording: $\sum_{\text{rows}} h_{\text{row}} \le m$, the number of exact linear observations, so the 12-row union pays $\max$, not product.
+
+## $Z_3=\sum_i c_i s_i$ — use the difference trick, not unit-ness of the sum
+
+Don't try to make the sum a unit; convolution growth ($\le 128\cdot16\cdot C$) blows past 46340 for $C\gtrsim 22$. Instead: fix all planes but one fresh plane $c_i$, so $Z_3 = c_i s_i + \text{(offset)}$. If $s_i\ne 0$ it is a unit, and multiplication by a unit is injective on the digit box because differences have coefficients $\le 32 \le 46340$, hence are units, hence nonzero. So $Z_3$ hits any prescribed value for at most one digit assignment: probability $\le 33^{-128}\approx 2^{-646}$ per node, union over the tree. This handles arbitrary fixed past with no rank assumption and no unit-ness claim about sums — strictly stronger than what you sketched.
+
+Remaining hole: the all-zero row ($s=0$) breaks the unit lemma and must be excluded or discharged separately.

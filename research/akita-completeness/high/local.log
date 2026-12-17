@@ -1,0 +1,28 @@
+test_dictionary (__main__.Controls.test_dictionary) ... ok
+test_lower_bounds (__main__.Controls.test_lower_bounds) ... ok
+test_reference_packing (__main__.Controls.test_reference_packing) ... ok
+test_second_replay (__main__.Controls.test_second_replay) ... ok
+test_sign_counts (__main__.Controls.test_sign_counts) ... ok
+test_walk (__main__.Controls.test_walk) ... ok
+test_degree_grouping (__main__.Rounded.test_degree_grouping) ... ok
+test_frequencies (__main__.Rounded.test_frequencies) ... ok
+test_hadamard_cost (__main__.Rounded.test_hadamard_cost) ... ok
+test_moments_and_ceilings (__main__.Rounded.test_moments_and_ceilings) ... ok
+test_reverse (__main__.Rounded.test_reverse) ... ok
+test_source (__main__.Rounded.test_source) ... ok
+test_union (__main__.Rounded.test_union) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 1.567s
+
+OK
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'AkitaHigh.splitEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaHigh.centeredPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaHigh.localPenalty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaHigh.penaltyDerivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaHigh.signExcess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaHigh.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaHigh.reverseCutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaHigh.twoRows' depends on axioms: [propext, Quot.sound]
+PASS. Rounding, sign counts, shared-tape prefix, synthetic control, dictionary and finite lemmas.

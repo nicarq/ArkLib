@@ -1,0 +1,27 @@
+{
+  "L4": {
+    "rank_lower": 8,
+    "selected_single_response_bits": 1028,
+    "mod_two_rank": 8,
+    "selected_single_low_plane_bits": 1028,
+    "forced_odd_ring_sums": 122,
+    "constant_low_plane_excluded": true
+  },
+  "L5": {
+    "rank_lower": 7,
+    "selected_single_response_bits": 899,
+    "mod_two_rank": 7,
+    "selected_single_low_plane_bits": 899,
+    "forced_odd_ring_sums": 63,
+    "constant_low_plane_excluded": true
+  },
+  "constructed_L4": {
+    "rank_lower": 1,
+    "selected_single_response_bits": 128,
+    "mod_two_rank": 0,
+    "selected_single_low_plane_bits": 0,
+    "forced_odd_ring_sums": 0,
+    "constant_low_plane_excluded": false
+  },
+  "constructed_L5_rank_only": 4
+}

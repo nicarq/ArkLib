@@ -1,0 +1,740 @@
+{
+ "gap_counts": [
+  2,
+  6,
+  10,
+  16,
+  18,
+  24,
+  26,
+  40,
+  42,
+  44,
+  46,
+  48,
+  50,
+  54,
+  58,
+  254
+ ],
+ "frequency_mass": "2048/10571",
+ "proxy_upper": "963561695818155903638717/154742504910672534362390528",
+ "variance_upper": [
+  "1504589960249128280258639/309485009821345068724781056",
+  "5058507111401704909483845/1237940039285380274899124224",
+  "3886400228006137568496501/1237940039285380274899124224",
+  "3091235104264695380588415/1237940039285380274899124224",
+  "80417737376861150946645/38685626227668133590597632",
+  "1168111688149236431108861/618970019642690137449562112",
+  "1103759600290282655974803/618970019642690137449562112",
+  "1075382624768951010491997/618970019642690137449562112",
+  "1057612351501097290024453/618970019642690137449562112"
+ ],
+ "cases": [
+  {
+   "u": 11000000,
+   "groups": 0,
+   "ideal_bits_4096": 207,
+   "ideal_bits_26": 214,
+   "bands": [
+    {
+     "method": "fourth",
+     "band": 16,
+     "theta": 229,
+     "uniform": 313,
+     "ideal_before_selection": 280
+    },
+    {
+     "method": "fourth",
+     "band": 32,
+     "theta": 220,
+     "uniform": 301,
+     "ideal_before_selection": 285
+    },
+    {
+     "method": "fourth",
+     "band": 40,
+     "theta": 202,
+     "uniform": 274,
+     "ideal_before_selection": 277
+    },
+    {
+     "method": "fourth",
+     "band": 44,
+     "theta": 187,
+     "uniform": 251,
+     "ideal_before_selection": 264
+    },
+    {
+     "method": "fourth",
+     "band": 46,
+     "theta": 178,
+     "uniform": 239,
+     "ideal_before_selection": 257
+    },
+    {
+     "method": "fourth",
+     "band": 48,
+     "theta": 166,
+     "uniform": 223,
+     "ideal_before_selection": 245
+    },
+    {
+     "method": "fourth",
+     "band": 49,
+     "theta": 163,
+     "uniform": 216,
+     "ideal_before_selection": 240
+    },
+    {
+     "method": "fourth",
+     "band": 50,
+     "theta": 157,
+     "uniform": 206,
+     "ideal_before_selection": 232
+    },
+    {
+     "method": "fourth",
+     "band": 51,
+     "theta": 151,
+     "uniform": 200,
+     "ideal_before_selection": 228
+    },
+    {
+     "method": "fourth",
+     "band": 52,
+     "theta": 148,
+     "uniform": 194,
+     "ideal_before_selection": 224
+    },
+    {
+     "method": "variance",
+     "gap": 1,
+     "theta": 109,
+     "uniform": 122,
+     "ideal_before_selection": 222
+    },
+    {
+     "method": "variance",
+     "gap": 2,
+     "theta": 118,
+     "uniform": 133,
+     "ideal_before_selection": 220
+    },
+    {
+     "method": "variance",
+     "gap": 3,
+     "theta": 133,
+     "uniform": 151,
+     "ideal_before_selection": 225
+    },
+    {
+     "method": "variance",
+     "gap": 4,
+     "theta": 142,
+     "uniform": 168,
+     "ideal_before_selection": 231
+    },
+    {
+     "method": "variance",
+     "gap": 5,
+     "theta": 151,
+     "uniform": 181,
+     "ideal_before_selection": 235
+    },
+    {
+     "method": "variance",
+     "gap": 6,
+     "theta": 157,
+     "uniform": 189,
+     "ideal_before_selection": 234
+    },
+    {
+     "method": "variance",
+     "gap": 7,
+     "theta": 160,
+     "uniform": 193,
+     "ideal_before_selection": 231
+    },
+    {
+     "method": "variance",
+     "gap": 8,
+     "theta": 163,
+     "uniform": 195,
+     "ideal_before_selection": 225
+    },
+    {
+     "method": "variance",
+     "gap": 9,
+     "theta": 163,
+     "uniform": 196,
+     "ideal_before_selection": 226
+    }
+   ]
+  },
+  {
+   "u": 22050000,
+   "groups": 1,
+   "ideal_bits_4096": 177,
+   "ideal_bits_26": 185,
+   "bands": [
+    {
+     "method": "fourth",
+     "band": 16,
+     "theta": 217,
+     "uniform": 240,
+     "ideal_before_selection": 214
+    },
+    {
+     "method": "fourth",
+     "band": 32,
+     "theta": 208,
+     "uniform": 233,
+     "ideal_before_selection": 224
+    },
+    {
+     "method": "fourth",
+     "band": 40,
+     "theta": 190,
+     "uniform": 216,
+     "ideal_before_selection": 224
+    },
+    {
+     "method": "fourth",
+     "band": 44,
+     "theta": 175,
+     "uniform": 200,
+     "ideal_before_selection": 218
+    },
+    {
+     "method": "fourth",
+     "band": 46,
+     "theta": 169,
+     "uniform": 192,
+     "ideal_before_selection": 215
+    },
+    {
+     "method": "fourth",
+     "band": 48,
+     "theta": 157,
+     "uniform": 180,
+     "ideal_before_selection": 206
+    },
+    {
+     "method": "fourth",
+     "band": 49,
+     "theta": 154,
+     "uniform": 175,
+     "ideal_before_selection": 203
+    },
+    {
+     "method": "fourth",
+     "band": 50,
+     "theta": 148,
+     "uniform": 168,
+     "ideal_before_selection": 198
+    },
+    {
+     "method": "fourth",
+     "band": 51,
+     "theta": 142,
+     "uniform": 163,
+     "ideal_before_selection": 195
+    },
+    {
+     "method": "fourth",
+     "band": 52,
+     "theta": 139,
+     "uniform": 159,
+     "ideal_before_selection": 192
+    },
+    {
+     "method": "variance",
+     "gap": 1,
+     "theta": 100,
+     "uniform": 100,
+     "ideal_before_selection": 202
+    },
+    {
+     "method": "variance",
+     "gap": 2,
+     "theta": 109,
+     "uniform": 109,
+     "ideal_before_selection": 198
+    },
+    {
+     "method": "variance",
+     "gap": 3,
+     "theta": 121,
+     "uniform": 123,
+     "ideal_before_selection": 200
+    },
+    {
+     "method": "variance",
+     "gap": 4,
+     "theta": 130,
+     "uniform": 135,
+     "ideal_before_selection": 201
+    },
+    {
+     "method": "variance",
+     "gap": 5,
+     "theta": 139,
+     "uniform": 145,
+     "ideal_before_selection": 202
+    },
+    {
+     "method": "variance",
+     "gap": 6,
+     "theta": 142,
+     "uniform": 151,
+     "ideal_before_selection": 200
+    },
+    {
+     "method": "variance",
+     "gap": 7,
+     "theta": 145,
+     "uniform": 154,
+     "ideal_before_selection": 196
+    },
+    {
+     "method": "variance",
+     "gap": 8,
+     "theta": 148,
+     "uniform": 156,
+     "ideal_before_selection": 190
+    },
+    {
+     "method": "variance",
+     "gap": 9,
+     "theta": 148,
+     "uniform": 156,
+     "ideal_before_selection": 190
+    }
+   ]
+  },
+  {
+   "u": 22150000,
+   "groups": 2,
+   "ideal_bits_4096": 177,
+   "ideal_bits_26": 184,
+   "bands": [
+    {
+     "method": "fourth",
+     "band": 16,
+     "theta": 205,
+     "uniform": 224,
+     "ideal_before_selection": 200
+    },
+    {
+     "method": "fourth",
+     "band": 32,
+     "theta": 199,
+     "uniform": 219,
+     "ideal_before_selection": 211
+    },
+    {
+     "method": "fourth",
+     "band": 40,
+     "theta": 184,
+     "uniform": 206,
+     "ideal_before_selection": 215
+    },
+    {
+     "method": "fourth",
+     "band": 44,
+     "theta": 169,
+     "uniform": 194,
+     "ideal_before_selection": 213
+    },
+    {
+     "method": "fourth",
+     "band": 46,
+     "theta": 163,
+     "uniform": 187,
+     "ideal_before_selection": 210
+    },
+    {
+     "method": "fourth",
+     "band": 48,
+     "theta": 154,
+     "uniform": 178,
+     "ideal_before_selection": 204
+    },
+    {
+     "method": "fourth",
+     "band": 49,
+     "theta": 148,
+     "uniform": 174,
+     "ideal_before_selection": 203
+    },
+    {
+     "method": "fourth",
+     "band": 50,
+     "theta": 142,
+     "uniform": 167,
+     "ideal_before_selection": 197
+    },
+    {
+     "method": "fourth",
+     "band": 51,
+     "theta": 139,
+     "uniform": 163,
+     "ideal_before_selection": 195
+    },
+    {
+     "method": "fourth",
+     "band": 52,
+     "theta": 136,
+     "uniform": 160,
+     "ideal_before_selection": 193
+    },
+    {
+     "method": "variance",
+     "gap": 1,
+     "theta": 97,
+     "uniform": 104,
+     "ideal_before_selection": 206
+    },
+    {
+     "method": "variance",
+     "gap": 2,
+     "theta": 106,
+     "uniform": 113,
+     "ideal_before_selection": 202
+    },
+    {
+     "method": "variance",
+     "gap": 3,
+     "theta": 115,
+     "uniform": 125,
+     "ideal_before_selection": 201
+    },
+    {
+     "method": "variance",
+     "gap": 4,
+     "theta": 127,
+     "uniform": 137,
+     "ideal_before_selection": 203
+    },
+    {
+     "method": "variance",
+     "gap": 5,
+     "theta": 133,
+     "uniform": 146,
+     "ideal_before_selection": 203
+    },
+    {
+     "method": "variance",
+     "gap": 6,
+     "theta": 136,
+     "uniform": 151,
+     "ideal_before_selection": 200
+    },
+    {
+     "method": "variance",
+     "gap": 7,
+     "theta": 139,
+     "uniform": 154,
+     "ideal_before_selection": 196
+    },
+    {
+     "method": "variance",
+     "gap": 8,
+     "theta": 142,
+     "uniform": 155,
+     "ideal_before_selection": 189
+    },
+    {
+     "method": "variance",
+     "gap": 9,
+     "theta": 142,
+     "uniform": 156,
+     "ideal_before_selection": 190
+    }
+   ]
+  },
+  {
+   "u": 22200000,
+   "groups": 2,
+   "ideal_bits_4096": 186,
+   "ideal_bits_26": 193,
+   "bands": [
+    {
+     "method": "fourth",
+     "band": 16,
+     "theta": 208,
+     "uniform": 239,
+     "ideal_before_selection": 213
+    },
+    {
+     "method": "fourth",
+     "band": 32,
+     "theta": 202,
+     "uniform": 234,
+     "ideal_before_selection": 225
+    },
+    {
+     "method": "fourth",
+     "band": 40,
+     "theta": 184,
+     "uniform": 220,
+     "ideal_before_selection": 228
+    },
+    {
+     "method": "fourth",
+     "band": 44,
+     "theta": 172,
+     "uniform": 207,
+     "ideal_before_selection": 224
+    },
+    {
+     "method": "fourth",
+     "band": 46,
+     "theta": 163,
+     "uniform": 199,
+     "ideal_before_selection": 221
+    },
+    {
+     "method": "fourth",
+     "band": 48,
+     "theta": 154,
+     "uniform": 189,
+     "ideal_before_selection": 214
+    },
+    {
+     "method": "fourth",
+     "band": 49,
+     "theta": 151,
+     "uniform": 184,
+     "ideal_before_selection": 212
+    },
+    {
+     "method": "fourth",
+     "band": 50,
+     "theta": 145,
+     "uniform": 178,
+     "ideal_before_selection": 207
+    },
+    {
+     "method": "fourth",
+     "band": 51,
+     "theta": 142,
+     "uniform": 173,
+     "ideal_before_selection": 204
+    },
+    {
+     "method": "fourth",
+     "band": 52,
+     "theta": 139,
+     "uniform": 169,
+     "ideal_before_selection": 201
+    },
+    {
+     "method": "variance",
+     "gap": 1,
+     "theta": 100,
+     "uniform": 111,
+     "ideal_before_selection": 212
+    },
+    {
+     "method": "variance",
+     "gap": 2,
+     "theta": 109,
+     "uniform": 120,
+     "ideal_before_selection": 208
+    },
+    {
+     "method": "variance",
+     "gap": 3,
+     "theta": 118,
+     "uniform": 134,
+     "ideal_before_selection": 210
+    },
+    {
+     "method": "variance",
+     "gap": 4,
+     "theta": 127,
+     "uniform": 146,
+     "ideal_before_selection": 211
+    },
+    {
+     "method": "variance",
+     "gap": 5,
+     "theta": 136,
+     "uniform": 156,
+     "ideal_before_selection": 212
+    },
+    {
+     "method": "variance",
+     "gap": 6,
+     "theta": 139,
+     "uniform": 161,
+     "ideal_before_selection": 209
+    },
+    {
+     "method": "variance",
+     "gap": 7,
+     "theta": 142,
+     "uniform": 164,
+     "ideal_before_selection": 205
+    },
+    {
+     "method": "variance",
+     "gap": 8,
+     "theta": 142,
+     "uniform": 165,
+     "ideal_before_selection": 198
+    },
+    {
+     "method": "variance",
+     "gap": 9,
+     "theta": 145,
+     "uniform": 166,
+     "ideal_before_selection": 199
+    }
+   ]
+  },
+  {
+   "u": 22250000,
+   "groups": 3,
+   "ideal_bits_4096": 176,
+   "ideal_bits_26": 183,
+   "bands": [
+    {
+     "method": "fourth",
+     "band": 16,
+     "theta": 193,
+     "uniform": 211,
+     "ideal_before_selection": 188
+    },
+    {
+     "method": "fourth",
+     "band": 32,
+     "theta": 190,
+     "uniform": 208,
+     "ideal_before_selection": 201
+    },
+    {
+     "method": "fourth",
+     "band": 40,
+     "theta": 175,
+     "uniform": 199,
+     "ideal_before_selection": 209
+    },
+    {
+     "method": "fourth",
+     "band": 44,
+     "theta": 163,
+     "uniform": 189,
+     "ideal_before_selection": 208
+    },
+    {
+     "method": "fourth",
+     "band": 46,
+     "theta": 157,
+     "uniform": 184,
+     "ideal_before_selection": 208
+    },
+    {
+     "method": "fourth",
+     "band": 48,
+     "theta": 148,
+     "uniform": 176,
+     "ideal_before_selection": 202
+    },
+    {
+     "method": "fourth",
+     "band": 49,
+     "theta": 145,
+     "uniform": 172,
+     "ideal_before_selection": 201
+    },
+    {
+     "method": "fourth",
+     "band": 50,
+     "theta": 139,
+     "uniform": 167,
+     "ideal_before_selection": 197
+    },
+    {
+     "method": "fourth",
+     "band": 51,
+     "theta": 136,
+     "uniform": 163,
+     "ideal_before_selection": 195
+    },
+    {
+     "method": "fourth",
+     "band": 52,
+     "theta": 133,
+     "uniform": 160,
+     "ideal_before_selection": 193
+    },
+    {
+     "method": "variance",
+     "gap": 1,
+     "theta": 97,
+     "uniform": 108,
+     "ideal_before_selection": 209
+    },
+    {
+     "method": "variance",
+     "gap": 2,
+     "theta": 103,
+     "uniform": 116,
+     "ideal_before_selection": 204
+    },
+    {
+     "method": "variance",
+     "gap": 3,
+     "theta": 112,
+     "uniform": 128,
+     "ideal_before_selection": 204
+    },
+    {
+     "method": "variance",
+     "gap": 4,
+     "theta": 121,
+     "uniform": 139,
+     "ideal_before_selection": 205
+    },
+    {
+     "method": "variance",
+     "gap": 5,
+     "theta": 127,
+     "uniform": 147,
+     "ideal_before_selection": 204
+    },
+    {
+     "method": "variance",
+     "gap": 6,
+     "theta": 133,
+     "uniform": 151,
+     "ideal_before_selection": 200
+    },
+    {
+     "method": "variance",
+     "gap": 7,
+     "theta": 133,
+     "uniform": 154,
+     "ideal_before_selection": 196
+    },
+    {
+     "method": "variance",
+     "gap": 8,
+     "theta": 136,
+     "uniform": 155,
+     "ideal_before_selection": 189
+    },
+    {
+     "method": "variance",
+     "gap": 9,
+     "theta": 136,
+     "uniform": 156,
+     "ideal_before_selection": 190
+    }
+   ]
+  }
+ ]
+}

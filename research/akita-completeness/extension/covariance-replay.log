@@ -1,0 +1,43 @@
+refs/akita.pdf: OK
+refs/akita.txt: OK
+refs/cert_d128_w31_gamma13.json: OK
+refs/cert_d64_a31_b11_gamma18.json: OK
+refs/graph.json: OK
+refs/op_norm.rs: OK
+refs/paths.txt: OK
+refs/response_model.rs: OK
+refs/revision.txt: OK
+refs/schedule-catalog.tsv: OK
+refs/selective-l2-fold-security-sizing.md: OK
+refs/static_base.rs: OK
+refs/stream.rs: OK
+Python 3.15.2
+Comparing tables.py with results/tables.json
+Comparing moments.py with results/moments.json
+128 110 487523932866731766328239100800
+64 62 343932184466275568730577920
+Comparing verify_moments.py with results/second-moments.txt
+Comparing fourier.py with results/fourier.json
+128 660477 1.2087350734043116e-05
+64 2956812 4.277130655989546e-05
+Comparing certificate.py with results/bounds.json
+Comparing crosscheck.py with results/crosscheck.json
+128 low 0.00024781699934725674 high 9.641513966324483e-07 excess 0.0008227051261457519
+128 1654345 [0.00024781699934725674, 9.641513966324483e-07, 0.0008227051261457519]
+64 low 0.00033739529330861 high 2.8648003118284755e-05 excess 0.0017136225741643492
+64 5939253 [0.00033739529330861, 2.8648003118284755e-05, 0.0017136225741643492]
+test_distinct_sign_reversal (__main__.Verification.test_distinct_sign_reversal) ... ok
+test_each_strip_covers_right_edge (__main__.Verification.test_each_strip_covers_right_edge) ... ok
+test_known_bad_dual (__main__.Verification.test_known_bad_dual) ... ok
+test_no_alias_guard (__main__.Verification.test_no_alias_guard) ... ok
+test_production_fail_closed (__main__.Verification.test_production_fail_closed) ... ok
+test_small_exact_moments (__main__.Verification.test_small_exact_moments) ... ok
+test_table_perturbation (__main__.Verification.test_table_perturbation) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.932s
+
+OK
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'FilterEstimate.covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. All covariance computations and Lean statement replayed.

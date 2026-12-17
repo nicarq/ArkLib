@@ -1,0 +1,77 @@
+4.3. Uniform Modular Projection Bounds                           retained element has squared coefficient norm at most 104
+                                                                 and operator norm below 30. For prime q > 32 with q ≡ 5
+    The deterministic decomposition bound does not replace       (mod 8), differences of distinct challenges are invertible in
+LaBRADOR’s probabilistic shortness check. To support ex-         Rq [23].
+traction, the random projection must reject oversized wit-
+nesses except with sufficiently small probability. The coun-          The cardinality follows from an exact recurrence count-
+terexample in Section 3.3 shows that the original numerical      ing coefficient vectors by energy. An exponential-moment
+estimates do not provide the required uniform bound.             argument bounds the fraction removed by the operator-norm
+    We establish a replacement for the actual discrete dis-      filter. All decisive comparisons use integer or rational arith-
+tribution. Let χ take values 0, 1, −1 with probabilities         metic. The same counts support uniform sampling without
+1/2, 1/4, 1/4, respectively.                                     enumerating the challenge set.
+                                                                      Filtering changes the coefficient distribution. In particu-
+Theorem 4.2 (Uniform Modular Projection). The 1,024-row          lar, the energy restriction creates dependencies even before
+ternary projection satisfies a uniform lower-tail bound for      the operator-norm test. We therefore derive the folding
+arbitrary centered witnesses. Every w ∈ ZD with ∥w∥2 ≥           bound using conditional moments rather than assuming
+u > 0 and 250u ≤ q satisfies                                     independent coefficients.
+                    ∥Πw mod q∥22 ≤ 120u2 < 2−164 .
+                                         
+           Pr                                                    Proposition 4.4 (Folding Concentration). Independent chal-
+      Π←χ1024×D
+                                                                 lenges sampled uniformly from C64,104,30
+                                                                                                       Psatisfy the follow-
+The bound includes the closed acceptance event used by the       ing bound for any witness blocks with i ∥si ∥22 ≤ β 2 :
+verifier.                                                                                            
+                                                                                     r       2
+        Proof sketch. We distinguish three cases. For small-                        X                       1
+norm vectors, exponential moments control the lower tail                     Pr        ci si > 9dβ 2  <     .
+                                                                                    i=1
+                                                                                                           16
+and modular wraparound. If one coordinate is large, condi-                                     2
+tioning on the remaining coordinates gives a modular small-      The bound holds for integer polynomial products and re-
+ball bound. Otherwise, we isolate a subvector with suffi-        mains valid after centered reduction modulo q .
+ciently spread-out norm and apply Berry–Esseen, retaining
+its approximation error [22]. The complete inequalities and              Proof sketch. Symmetries of the filtered distribution
+numerical certificates appear in Appendix B.3.                   give zero mean and scalar covariance, despite coefficient
+    Honest completeness requires an upper-tail bound as          dependencies. Exact fourth moments control the conditional
+well. For a witness of norm at most β , the squared projection   variance of the folded norm. The paired eigenvalue structure
+norm has expectation at most 512β 2 and variance at most         of negacyclic multiplication bounds the cross terms between
+512β 4 . Cantelli’s inequality bounds rejection at threshold     independent challenges. Cantelli’s inequality then gives the
+640β 2 by 1/33.                                                  stated result. The moment calculations and certificates are
+p The same threshold        gives extraction slack βext =        given in Appendices B.5 and D.1.
+                        2
+   16/3 β , since 120βext   = 640β 2 . Under 250βext ≤ q ,           At d = 64, Proposition 4.4 permits the fold cap
+Theorem 4.2 bounds the probability that an oversized fixed       Γ = 24β . Substituting this value into Proposition 4.1 gives
+witness passes the projection check by 2−164 . Thus, the hon-    a complete next-layer norm budget with folding rejection
+est rejection probability and extracted norm are calibrated      probability below 1/16.
+together.                                                            The revised distribution uses operator threshold 30,
+                                                                 rather than LaBRADOR’s original threshold 15. The larger
+4.4. Certified Challenges and Folding Bounds                     operator-norm allowance must therefore be reflected in the
+                                                                 commitment-binding parameters.
+    The final requirement is to control the folded wit-
+                                                                 Corollary 4.5 (Honest Completeness). Under the corrected
+ness while retaining enough challenges for extraction. A
+                                                                 relations and certified parameter conditions, each honest
+larger challenge set reduces challenge-related error terms,
+                                                                 ordinary reduction succeeds with probability greater than
+but larger challenge norms increase the requirements on
+                                                                 479/528. A compatible seven-layer configuration conse-
+commitment binding. Both properties must therefore be
+                                                                 quently achieves honest acceptance probability greater than
+considered when selecting the distribution.
+                                                                 1/2, without local challenge retries.
+    We construct a bounded-energy family Cd,E,T consisting
+of coefficient vectors over {−2, −1, 0, 1, 2}d with squared
+                                                                 Proof. The projection and folding checks reject an honest
+norm at most E and multiplication operator norm strictly
+                                                                 witness with probabilities at most 1/33 and less than 1/16,
+below T . Sampling uniformly from the bounded-energy set
+                                                                 respectively. When both pass, Proposition 4.1 ensures that
+and applying the operator-norm filter gives the intended
+                                                                 the complete target witness meets its norm bound, while
+challenge distribution.
+                                                                 the corrected relations hold by construction. A union bound
+Proposition 4.3 (Certified Challenge Family). The family         gives per-layer acceptance greater than 1 − 1/33 − 1/16 =
+C64,104,30 retains more than two thirds of its bounded-energy    479/528. Since this guarantee holds uniformly for valid
+candidates and contains more than 2143 challenges. Every         incoming witnesses, it applies at each successive layer. The
+

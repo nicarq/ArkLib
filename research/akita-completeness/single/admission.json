@@ -1,0 +1,82 @@
+{
+ "diagonal": "3875/16256",
+ "cross": "9627498158041/81920000000000",
+ "tests": [
+  {
+   "energy": 24900000,
+   "off_diagonal_squared": 1369000000000000,
+   "energy_fail_upper_ppm": 965325,
+   "encoding_upper_1e8": 265109,
+   "pass_lower_ppm": 32024,
+   "passes": true
+  },
+  {
+   "energy": 24920000,
+   "off_diagonal_squared": 900000000000000,
+   "energy_fail_upper_ppm": 964667,
+   "encoding_upper_1e8": 265322,
+   "pass_lower_ppm": 32680,
+   "passes": true
+  },
+  {
+   "energy": 24940000,
+   "off_diagonal_squared": 576000000000000,
+   "energy_fail_upper_ppm": 966468,
+   "encoding_upper_1e8": 265535,
+   "pass_lower_ppm": 30877,
+   "passes": true
+  },
+  {
+   "energy": 24950000,
+   "off_diagonal_squared": 420250000000000,
+   "energy_fail_upper_ppm": 966188,
+   "encoding_upper_1e8": 265641,
+   "pass_lower_ppm": 31155,
+   "passes": true
+  }
+ ],
+ "budgets": [
+  {
+   "groups": 0,
+   "tail_threshold": 11000000,
+   "tail_bits": 207,
+   "old_remaining": 11850848,
+   "remaining": 12600848,
+   "remaining_without_high_test": 13900848
+  },
+  {
+   "groups": 1,
+   "tail_threshold": 22050000,
+   "tail_bits": 177,
+   "old_remaining": 800848,
+   "remaining": 1550848,
+   "remaining_without_high_test": 2850848
+  },
+  {
+   "groups": 2,
+   "tail_threshold": 22150000,
+   "tail_bits": 177,
+   "old_remaining": 700848,
+   "remaining": 1450848,
+   "remaining_without_high_test": 2750848
+  },
+  {
+   "groups": 2,
+   "tail_threshold": 22200000,
+   "tail_bits": 186,
+   "old_remaining": 650848,
+   "remaining": 1400848,
+   "remaining_without_high_test": 2700848
+  },
+  {
+   "groups": 3,
+   "tail_threshold": 22250000,
+   "tail_bits": 176,
+   "old_remaining": 600848,
+   "remaining": 1350848,
+   "remaining_without_high_test": 2650848
+  }
+ ],
+ "combined_bits": 173,
+ "upper_millionths_of_limit": 659756
+}

@@ -1,0 +1,29 @@
+**Checks that hold**
+
+- Odd entry c of P^T C_i^T k: |E e(cx/32)| = 1/(16 sin(πc/32)) ≤ 0.638 (c = ±1). Even nonzero c → exact zero. Both-odd pair → outputs ≡ 0 and 2 mod 4, one nonzero → exact zero. Correct.
+- Valuation: C_i(1) odd ⇒ C_i is a unit in F₂[X]/(X^n+1) = (X+1)^n, so v(D·C_i) = v(D) = m exactly; G₃ only ≥ m. Correct.
+- Σ_{j≠0} csc²(πj/32) = (32²−1)/3 = 341, so alpha(j) is correctly normalized.
+
+**Free improvement**
+
+An odd u paired with an even v produces *two* odd outputs u±v. Since no pair is both-odd, the odd output count is 2W, so |char| ≤ 0.638^{2W}, not 0.638^W. Also pairs (16,16) are the only even-even survivors; they contribute factor 1 and must be allowed in the count.
+
+**Gap 1 (serious): the all-even class decays by zero, not 0.638**
+
+For k = 16e the component 16·(odd) = 16 kills the character outright, so a surviving e satisfies P^T C_i^T e ≡ 0 mod 2 for all i, i.e. C_i^T e lies in the pair-equal subspace S (dim n/2). Surviving e have |char| = 1 exactly: z mod 2 is confined to a + Σ_i C_i S, a deterministic parity relation. Its contribution is Σ_{e∈K, e≠0} |T̂(16e)|, K = ∩_i (C_i^T)^{-1}S = (Σ_i C_i S)^⊥. This is not a concentration term; it is zero iff C₁S + C₂S + G₃S = F₂^n. Two n/2-dimensional images of unit maps need not span (random subspaces fail ≈ 71% of the time; negacyclic structure may be better or worse), and G₃ may be even-weight if B is. You need either a per-challenge rank check (cheap: 3n/2 columns over F₂) or a structural proof that the defect r = dim K is 0 with overwhelming probability. "Weight ≥ 2" alone does not help.
+
+**Gap 2: preimage count**
+
+Multiplication by a unit C is a bijection on F₂[X]/(X^n+1), so the preimage of D·C is unique; the 2^m count only arises from the 128→64 folding kernel, and that kernel has size 2^64 regardless of m. Restate E_m(w) as counting pairs (D, C) directly rather than via a multiplicity factor.
+
+**Gap 3: B dependence**
+
+If B is correlated with C₃ (e.g. via the conditioning), G₃ ≡ 0 mod 2 is possible; the bound must drop the third W term entirely, which you implicitly do but should state.
+
+**Recommended bound for all-even k**
+
+The centered moment statistics of order r ≤ 4 are multilinear in at most r sites, so T̂(16e) = 0 unless wt(e) ≤ r. With per-site amplitude at frequency 16 equal to alpha(16) = 1/341 and iid site mass p ≤ 1/112:
+
+contribution to the r-th normalized centered moment ≤ Σ_{w=2}^{r} K_w · C(r,w) · (p/341)^w,
+
+K_w = number of weight-w vectors in K. If r = 0 (full rank), every K_w = 0 and the term vanishes; if r ≥ 1, K_w ≤ C(n,w) ∧ 2^r − 1 and the bound is sharp up to the binomial factor. Full rank is therefore the decisive condition, not the 0.638 decay.

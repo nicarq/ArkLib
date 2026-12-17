@@ -1,0 +1,55 @@
+{
+  "geometry": {
+    "fresh_row_indices": [
+      7,
+      8,
+      9,
+      10
+    ],
+    "T2_interval": [
+      3312,
+      5712
+    ],
+    "T2_scalar_count": 32768
+  },
+  "squared_uniform_mean": 85.5,
+  "centered_moment_ceilings": [
+    1,
+    1,
+    2452016,
+    427457289,
+    25212149912641
+  ],
+  "uniform_low_mean": 9805824,
+  "scalar_relative_error_bits": 76,
+  "any_challenge_tuple": {
+    "threshold": 17000000,
+    "uniform_bits_after_nonce": 211,
+    "ideal_bits_if_no_exposure_loss": 184
+  },
+  "low_only": {
+    "theta_million": 215,
+    "threshold": 10800000,
+    "single_position_mgf_upper_ppb": 1099441172,
+    "uniform_bits_after_nonce": 226,
+    "ideal_bits_if_no_exposure_loss": 197,
+    "spare_density_bits": 25
+  },
+  "low_and_T": {
+    "theta_million": 205,
+    "threshold": 22000000,
+    "single_position_mgf_upper_ppb": 1080530861,
+    "uniform_bits_after_nonce": 206,
+    "ideal_bits_if_no_exposure_loss": 180,
+    "spare_density_bits": 5
+  },
+  "looser_joint": {
+    "theta_million": 215,
+    "threshold": 22200000,
+    "single_position_mgf_upper_ppb": 1099441172,
+    "uniform_bits_after_nonce": 266,
+    "ideal_bits_if_no_exposure_loss": 232,
+    "spare_density_bits": 65
+  },
+  "upper_residual": 2200000
+}

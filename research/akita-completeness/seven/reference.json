@@ -1,0 +1,16 @@
+{
+ "mean_grid": 6223392,
+ "variance_grid": 792883728,
+ "independent_reference": [
+  {
+   "kind": "selected",
+   "cutoff": 6120848,
+   "lower_per_million": 929724
+  },
+  {
+   "kind": "histogram",
+   "cutoff": 6170848,
+   "lower_per_million": 776729
+  }
+ ]
+}

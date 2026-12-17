@@ -1,0 +1,35 @@
+{
+  "density_ppm": 1000100,
+  "stats": [
+    {
+      "blocks": 6,
+      "low_ppm": 500001,
+      "middle_ppm": 3463450,
+      "second_low": 421,
+      "second_middle": 479,
+      "harmonic_ppm": [
+        130935,
+        482,
+        1,
+        1,
+        130935,
+        1000000
+      ]
+    },
+    {
+      "blocks": 7,
+      "low_ppm": 500001,
+      "middle_ppm": 2466614,
+      "second_low": 421,
+      "second_middle": 450,
+      "harmonic_ppm": [
+        93304,
+        135,
+        1,
+        1,
+        93304,
+        1000000
+      ]
+    }
+  ]
+}

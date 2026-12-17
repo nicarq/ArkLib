@@ -1,0 +1,13 @@
+**Verdict: no fatal bug, but three steps are under-justified and two modelling assumptions must hold.**
+
+Checked and sound:
+- Convexity in a² of E f(X+aε) for the hinge cubic: holds because f''' = 6·1_{x>h} is nondecreasing, so the chord to a²=256 is valid for every fixed X. Term-by-term replacement is fine.
+- H(m) convex/increasing: second difference in m equals E[Δ⁴f]/4 ≥ 0; increase from convexity of f. Correct.
+- Mean formula: I tested it against the true concave piecewise-linear worst case min(f,T)+(k/n)·min(n,(T−f)₊) at several (f,k,n,T); the line passes through (f,f) with slope 31/126, the (126k−31n)₊ term lifts it when k/n > 31/126. Valid, tight at saturation.
+
+Gaps to close:
+1. **Flattening order matters.** Pair-averaging between a *forced* and an *optional* position is not symmetric (forced is always present), so "same argument" fails there. Correct route: flatten optional positions first (symmetry makes the exactly-one-present case linear in p); with equal p the count is exactly Bin(k,p̄) regardless of S; then apply Hoeffding 1956 to the 31 now-independent terms, then across 12 polys to 372. State it this way.
+2. **"Forced signs."** If those 31−k signs are literally deterministic, step 1 has no ε to average and the Bernoulli replacement is invalid. It must mean forced *positions* with random signs.
+3. **12 independent challenges.** If one challenge is shared across the 12 polys, each term is c_j·Σ_p ±v^{(p)} with magnitude up to 192; the 16-step/372-trial model collapses. Confirm the protocol.
+
+Minor: two-sided admission needs a factor 2; the Markov step at δ³ is fine because the binomial tail supplies the exponential decay. Also sanity-check which cylinders carry weight: the first 2^98 colex ranks force max element ≲ 119, so low-k, high-saturation cylinders exist; the integrated bound is correct, but don't quote a per-cylinder worst case as the admission probability.

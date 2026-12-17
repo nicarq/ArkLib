@@ -1,0 +1,11 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'AkitaLaw.linearZeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaLaw.countStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaLaw.rankBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaLaw.packedPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaLaw.firstHit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaLaw.cantelliPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaLaw.pairMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaLaw.highBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaLaw.totalBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaLaw.joint' depends on axioms: [propext, Classical.choice, Quot.sound]

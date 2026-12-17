@@ -1,0 +1,2379 @@
+{
+  "query": "How to rigorously bound failure probability for distributions on ring lattice polynomials using convolution, independence and moments?",
+  "page": 1,
+  "limit": 6,
+  "total_results": 37,
+  "next_page": 2,
+  "next_page_url": "http://192.168.1.112:8765/v1/graph/search?q=How+to+rigorously+bound+failure+probability+for+distributions+on+ring+lattice+polynomials+using+convolution%2C+independence+and+moments%3F&limit=6&page=2&snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5",
+  "snapshot": "f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5",
+  "coverage": {
+    "cohort": "superneo-plus-recent-iacr-8500-v1",
+    "papers": 8501,
+    "claims": 247840,
+    "status": "research preview"
+  },
+  "ranking": {
+    "method": "bm25+denseon+graph",
+    "rrf_k": 60,
+    "candidates_per_method": 100,
+    "starting_claims": 50,
+    "reserved_graph_papers": 0
+  },
+  "results": [
+    {
+      "rank": 1,
+      "id": "2023/947",
+      "title": "Concrete Security from Worst-Case to Average-Case Lattice Reductions",
+      "pdf_sha256": "a0380f422b3b4729493b2b05a7a407f08835a9c93132ef706e307fbbfbd39070",
+      "source_url": "https://eprint.iacr.org/2023/947",
+      "download_url": "http://192.168.1.112:8765/v1/papers/2023/947/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5",
+      "route": "matched_claim",
+      "score_type": "claim_rrf",
+      "score": 0.02964426877470356,
+      "path": [],
+      "claims": [
+        {
+          "claim_id": "d847c8574dc84fb7de6e196ef908ff8a895c43c961ad9b73e3a269a063dc8580",
+          "paper_id": "2023/947",
+          "subject": "Concrete Security from Worst-Case to Average-Case Lattice Reductions",
+          "relation": "proves",
+          "object": "discrete-Gaussian linear-independence failure bound",
+          "attribution": "this paper, variant of Regev's Corollary 3.16",
+          "qualifiers": "For N > n independent samples from D(L,r), the stated failure bound is n(9/10)^(N/n). The extracted conditions on r and ε are ambiguous and require verification against page 76; the claim does not apply to arbitrary r.",
+          "evidence": [
+            {
+              "chunk_id": "fd04f1cbeedd7be31f459211ba9dfdabb63b9c6b6ab30a617ab7bf95d8892e4a",
+              "page": 76,
+              "quote": "Then, the probability that 1 a set of N > n vectors chosen independently at random from DL,r contains no subset of n linearly independent vectors is at most n(9/10)N/n.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/947/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=76",
+              "source_page_url": "https://eprint.iacr.org/2023/947.pdf#page=76"
+            }
+          ]
+        }
+      ],
+      "supporting_claims": [
+        {
+          "claim_id": "cb0d547ff6b8b7f3fee928642c734f197d928e9790721e9b3eb5a0d9f4bafb0e",
+          "paper_id": "2023/947",
+          "subject": "Concrete Security from Worst-Case to Average-Case Lattice Reductions",
+          "relation": "uses technique",
+          "object": "noticeable reduction failure probability",
+          "attribution": "this paper",
+          "qualifiers": "The actual parametrization accounts for failure, targets approximately 1/10, and permits τ < n and k < n, improving efficiency and the SIVP approximation factor relative to negligible failure. OW-CPA or IND-CCA security remains conditional on quantum approximate-SIVP hardness; the KEM uses the QROM.",
+          "evidence": [
+            {
+              "chunk_id": "bd5b81e34ea64a897387fb10a60232fb91830f57c9bebcf5266abbd3ffe95944",
+              "page": 7,
+              "quote": "For our actual parametrization, we allow the reduction to have a small, but noticeable, failure probability. This failure probability is accounted for in the parametrization, but allows a more efficient reduction with τ < n and k < n in Theorems 5.1 and 5.2. Furthermore, allowing the reduction to fail with a noticeable probability allows us to argue that it can be used to solve approximate SIVP with a smaller approximation factor than if it had to have a negligible failure probability.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/947/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=7",
+              "source_page_url": "https://eprint.iacr.org/2023/947.pdf#page=7"
+            },
+            {
+              "chunk_id": "8a392903cd68570c67846da92753a832b922a995bd77107708f10db5f3ac3141",
+              "page": 47,
+              "quote": "For simplicity we target a total reduction failure probability of approximately 1/10.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/947/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=47",
+              "source_page_url": "https://eprint.iacr.org/2023/947.pdf#page=47"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:d847c8574dc84fb7de6e196ef908ff8a895c43c961ad9b73e3a269a063dc8580",
+              "kind": "assertion",
+              "label": "Concrete Security from Worst-Case to Average-Case Lattice Reductions proves discrete-Gaussian linear-independence failure bound"
+            },
+            {
+              "id": "concept:5d772da66a7663a8da335cbec2005d289ce39fcb7d19b41a68df0b7513464a4e",
+              "kind": "paper_concept",
+              "label": "Concrete Security from Worst-Case to Average-Case Lattice Reductions"
+            },
+            {
+              "id": "assertion:cb0d547ff6b8b7f3fee928642c734f197d928e9790721e9b3eb5a0d9f4bafb0e",
+              "kind": "assertion",
+              "label": "Concrete Security from Worst-Case to Average-Case Lattice Reductions uses technique noticeable reduction failure probability"
+            }
+          ]
+        },
+        {
+          "claim_id": "b45ba37233086bc675e29ebba8019cadb3a4f42709982f31876c99411aca740f",
+          "paper_id": "2023/947",
+          "subject": "Concrete Security from Worst-Case to Average-Case Lattice Reductions",
+          "relation": "proves",
+          "object": "LWE-oracle iterative discrete-Gaussian sampling step",
+          "attribution": "this paper, variant of Regev's Lemma 3.3",
+          "qualifiers": "For α ∈ (0,1), integer q ≥ 2, r > √2qηε(L), M samples from D(L,r), and an LWE(Ψβ,M) oracle failing with probability at most ε for arbitrary β ∈ [α/√2,α], n oracle calls yield a sample within √(18Mnε) + 3n2^−n/2 of D(L,r√n/(αq)).",
+          "evidence": [
+            {
+              "chunk_id": "bdee1c77fb1faeb8b3122f45d0c9010f8f75986ac0b8c60b482a172354530fe1",
+              "page": 75,
+              "quote": "Assume that we have access to an oracle W that solves LWE(Ψβ, M) except for with probability at most ε for arbitrary β ∈ [α/√ 2, α]. Then there exists an efficient quantum algorithm that, given any n-dimensional lattice L, a number r > √ 2qηε(L), and M samples from DL,r, produces a sample of statistical distance at most √ 18Mnε + 3n · 2 −n/2",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/947/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=75",
+              "source_page_url": "https://eprint.iacr.org/2023/947.pdf#page=75"
+            },
+            {
+              "chunk_id": "bdee1c77fb1faeb8b3122f45d0c9010f8f75986ac0b8c60b482a172354530fe1",
+              "page": 75,
+              "quote": "from DL,r√ n/(αq) while requiring n calls to W.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/947/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=75",
+              "source_page_url": "https://eprint.iacr.org/2023/947.pdf#page=75"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:d847c8574dc84fb7de6e196ef908ff8a895c43c961ad9b73e3a269a063dc8580",
+              "kind": "assertion",
+              "label": "Concrete Security from Worst-Case to Average-Case Lattice Reductions proves discrete-Gaussian linear-independence failure bound"
+            },
+            {
+              "id": "concept:5d772da66a7663a8da335cbec2005d289ce39fcb7d19b41a68df0b7513464a4e",
+              "kind": "paper_concept",
+              "label": "Concrete Security from Worst-Case to Average-Case Lattice Reductions"
+            },
+            {
+              "id": "assertion:b45ba37233086bc675e29ebba8019cadb3a4f42709982f31876c99411aca740f",
+              "kind": "assertion",
+              "label": "Concrete Security from Worst-Case to Average-Case Lattice Reductions proves LWE-oracle iterative discrete-Gaussian sampling step"
+            }
+          ]
+        },
+        {
+          "claim_id": "637f3668ae125a0babcd5238a313bbd7339a8473141f3dc96ae56695cabf3cbf",
+          "paper_id": "2023/947",
+          "subject": "Concrete Security from Worst-Case to Average-Case Lattice Reductions",
+          "relation": "proposes",
+          "object": "concrete PKE message and correctness parameters",
+          "attribution": "this paper",
+          "qualifiers": "B = 4 encodes four bits per C2 element; n̄ = 8 gives |M| = 2^256 and per-symbol failure target 2^−64. The 128-bit OW-CPA security target assumes Conjecture 1's quantum approximate-SIVP hardness.",
+          "evidence": [
+            {
+              "chunk_id": "3153422f8a287066b4d21083dbfe9609bfc50aab046a2cc0e028a40b8ce04c8d",
+              "page": 51,
+              "quote": "All our parametrizations use B = 4, encrypting 4 bits in each element of C2. The parametrizations of our PKE scheme that target OW-CPA security use n = 8 and therefore have a message space of size 2` = 2256.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/947/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=51",
+              "source_page_url": "https://eprint.iacr.org/2023/947.pdf#page=51"
+            },
+            {
+              "chunk_id": "3153422f8a287066b4d21083dbfe9609bfc50aab046a2cc0e028a40b8ce04c8d",
+              "page": 51,
+              "quote": "Our parametrizations target a per symbol decryption failure probability of 2 −64 for the OW-CPA secure PKEs",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/947/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=51",
+              "source_page_url": "https://eprint.iacr.org/2023/947.pdf#page=51"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:d847c8574dc84fb7de6e196ef908ff8a895c43c961ad9b73e3a269a063dc8580",
+              "kind": "assertion",
+              "label": "Concrete Security from Worst-Case to Average-Case Lattice Reductions proves discrete-Gaussian linear-independence failure bound"
+            },
+            {
+              "id": "concept:5d772da66a7663a8da335cbec2005d289ce39fcb7d19b41a68df0b7513464a4e",
+              "kind": "paper_concept",
+              "label": "Concrete Security from Worst-Case to Average-Case Lattice Reductions"
+            },
+            {
+              "id": "assertion:637f3668ae125a0babcd5238a313bbd7339a8473141f3dc96ae56695cabf3cbf",
+              "kind": "assertion",
+              "label": "Concrete Security from Worst-Case to Average-Case Lattice Reductions proposes concrete PKE message and correctness parameters"
+            }
+          ]
+        },
+        {
+          "claim_id": "9b718b173f536a2ff06cf7fbb762224da0504920f73deb120237388e229a65d9",
+          "paper_id": "2023/947",
+          "subject": "Concrete Security from Worst-Case to Average-Case Lattice Reductions",
+          "relation": "proves",
+          "object": "quantum function-approximation trace-distance bound",
+          "attribution": "this paper",
+          "qualifiers": "When g(x;r) differs from f(x) with probability at most ε over internal randomness for each input, the specified quantum states have trace distance at most √(2ε), for arbitrary amplitudes αx and register values yx.",
+          "evidence": [
+            {
+              "chunk_id": "83276b62d9f3e80bb52f180489967315b351123501c29815af1c4293ecfe5e6e",
+              "page": 22,
+              "quote": "Let f(x) be a function and g(x; r) be a probabilistic function such that g(x; r) = f(x) except for with probability at most ε with probability taken over the internal randomness r.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/947/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=22",
+              "source_page_url": "https://eprint.iacr.org/2023/947.pdf#page=22"
+            },
+            {
+              "chunk_id": "83276b62d9f3e80bb52f180489967315b351123501c29815af1c4293ecfe5e6e",
+              "page": 22,
+              "quote": "is no more than √ 2ε for arbitrary αx and yx.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/947/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=22",
+              "source_page_url": "https://eprint.iacr.org/2023/947.pdf#page=22"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:d847c8574dc84fb7de6e196ef908ff8a895c43c961ad9b73e3a269a063dc8580",
+              "kind": "assertion",
+              "label": "Concrete Security from Worst-Case to Average-Case Lattice Reductions proves discrete-Gaussian linear-independence failure bound"
+            },
+            {
+              "id": "concept:5d772da66a7663a8da335cbec2005d289ce39fcb7d19b41a68df0b7513464a4e",
+              "kind": "paper_concept",
+              "label": "Concrete Security from Worst-Case to Average-Case Lattice Reductions"
+            },
+            {
+              "id": "assertion:9b718b173f536a2ff06cf7fbb762224da0504920f73deb120237388e229a65d9",
+              "kind": "assertion",
+              "label": "Concrete Security from Worst-Case to Average-Case Lattice Reductions proves quantum function-approximation trace-distance bound"
+            }
+          ]
+        },
+        {
+          "claim_id": "65177dcc576fb3d2e5cd1313895d2e8862e31c31a589d4a43966fa242f58ccc5",
+          "paper_id": "2023/947",
+          "subject": "Concrete Security from Worst-Case to Average-Case Lattice Reductions",
+          "relation": "proves",
+          "object": "quantum discrete-Gaussian sampling from a BDD oracle",
+          "attribution": "this paper, variant of Regev's Lemma 3.14",
+          "qualifiers": "For n ≥ 3, d < λ1(L*)/2 and ε > 0, one call to a BDD(L*,d) oracle failing with probability at most ε gives a sample within statistical distance √(2ε) + 3n2^−n/2 of D(L,√n/(√2d)).",
+          "evidence": [
+            {
+              "chunk_id": "9f73bc157bcb531257fb207f26eb20d7124375bfb7472862742fb1c24cb88399",
+              "page": 72,
+              "quote": "Let L be a n-dimensional lattice and let d < λ1(L ∗ )/2, ε > 0 be some numbers. Furthermore, let W be an oracle that solves BDDL∗,d with failure probability at most ε. Then, there exists a quantum algorithm that, by using W once, outputs a sample from a distribution with statistical distance less than √ 2ε + 3n · 2 −n/2 from DL√ n/( √ 2d) .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/947/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=72",
+              "source_page_url": "https://eprint.iacr.org/2023/947.pdf#page=72"
+            },
+            {
+              "chunk_id": "2cd867101c05fa6169f65c1ad357d457e0e21ace02a6fb6eb54dea9a1a4264f5",
+              "page": 74,
+              "quote": "with inequality holding given that n ≥ 3.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/947/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=74",
+              "source_page_url": "https://eprint.iacr.org/2023/947.pdf#page=74"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:d847c8574dc84fb7de6e196ef908ff8a895c43c961ad9b73e3a269a063dc8580",
+              "kind": "assertion",
+              "label": "Concrete Security from Worst-Case to Average-Case Lattice Reductions proves discrete-Gaussian linear-independence failure bound"
+            },
+            {
+              "id": "concept:5d772da66a7663a8da335cbec2005d289ce39fcb7d19b41a68df0b7513464a4e",
+              "kind": "paper_concept",
+              "label": "Concrete Security from Worst-Case to Average-Case Lattice Reductions"
+            },
+            {
+              "id": "assertion:65177dcc576fb3d2e5cd1313895d2e8862e31c31a589d4a43966fa242f58ccc5",
+              "kind": "assertion",
+              "label": "Concrete Security from Worst-Case to Average-Case Lattice Reductions proves quantum discrete-Gaussian sampling from a BDD oracle"
+            }
+          ]
+        },
+        {
+          "claim_id": "c2bab8e0f00c9791df36699e611283baabd1c03263a645f6ab8567d220a3b9e5",
+          "paper_id": "2023/947",
+          "subject": "Concrete Security from Worst-Case to Average-Case Lattice Reductions",
+          "relation": "proves",
+          "object": "quantum worst-case GIVP reduction",
+          "attribution": "this paper",
+          "qualifiers": "For arbitrary lattice L, positive integers n, q, M, 0 < α < 1, αq > 2√n and ε > 0, an oracle solving LWE(Ψβ,M) for every β ∈ [α/√2,α] with failure at most ε yields GIVP with vector-length bound q√(2n)ηε(L), using at most 3n²M oracle calls and failure at most 3nM√(18Mnε) + 10Mn²2^−n/2.",
+          "evidence": [
+            {
+              "chunk_id": "238f913a37f65d849e4be8334e67555329193b27bd3201577e5a74d7d35ae89b",
+              "page": 41,
+              "quote": "Furthermore, let W be an oracle that solves LWE(Ψβ, M) for arbitrary β ∈ [α/√ 2, α], except for with probability at most ε. Then there is a quantum algorithm that, by using W at most 3n 2M times, solves GIVPq √ 2n·ηε(L) except for with probability\n\n3nM · √ 18Mnε + 10Mn2 · 2 −n/2 .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/947/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=41",
+              "source_page_url": "https://eprint.iacr.org/2023/947.pdf#page=41"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:d847c8574dc84fb7de6e196ef908ff8a895c43c961ad9b73e3a269a063dc8580",
+              "kind": "assertion",
+              "label": "Concrete Security from Worst-Case to Average-Case Lattice Reductions proves discrete-Gaussian linear-independence failure bound"
+            },
+            {
+              "id": "concept:5d772da66a7663a8da335cbec2005d289ce39fcb7d19b41a68df0b7513464a4e",
+              "kind": "paper_concept",
+              "label": "Concrete Security from Worst-Case to Average-Case Lattice Reductions"
+            },
+            {
+              "id": "assertion:c2bab8e0f00c9791df36699e611283baabd1c03263a645f6ab8567d220a3b9e5",
+              "kind": "assertion",
+              "label": "Concrete Security from Worst-Case to Average-Case Lattice Reductions proves quantum worst-case GIVP reduction"
+            }
+          ]
+        },
+        {
+          "claim_id": "dbbb8b14ea10b7ffbd9e2a285cc98fa9896ad3e488fcf8733dee832725699878",
+          "paper_id": "2023/947",
+          "subject": "Concrete Security from Worst-Case to Average-Case Lattice Reductions",
+          "relation": "proposes",
+          "object": "concrete QROM KEM parameters",
+          "attribution": "this paper",
+          "qualifiers": "For 128-bit IND-CCA and at most 2^128 QROM queries, the PKE targets 516-bit OW-CPA, whole-message δ ≤ 2^−518, and |M| ≥ 2^516. B = 4 and n̄ = 12 give |M| = 2^576 and target per-symbol failure 2^−526. Security assumes Conjecture 1's quantum approximate-SIVP hardness.",
+          "evidence": [
+            {
+              "chunk_id": "9a377d37bbf70bed643e1b027067b8dc08dbd086d5be0af68d0ea6dc717d608c",
+              "page": 50,
+              "quote": "For the concrete parametrizations presented in this paper, we target 128 bits of IND-CCA security and limit the adversary to 2128 QROM queries. Therefore, we instantiate our underlying PKE to target 516 bits of OW-CPA security. We also require that the underlying PKE scheme should have a decryption failure probability of δ ≤ 2 −518 with a message space M that at least has size 2516 .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/947/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=50",
+              "source_page_url": "https://eprint.iacr.org/2023/947.pdf#page=50"
+            },
+            {
+              "chunk_id": "9a377d37bbf70bed643e1b027067b8dc08dbd086d5be0af68d0ea6dc717d608c",
+              "page": 50,
+              "quote": "We therefore parametrize the PKE schemes with B = 4 and n = 12, giving 2` = |M| = 2576. With n = 12 < 2 4 we target a per-symbol decryption error probability of 2−526 by using Lemma 3.1.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/947/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=50",
+              "source_page_url": "https://eprint.iacr.org/2023/947.pdf#page=50"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:d847c8574dc84fb7de6e196ef908ff8a895c43c961ad9b73e3a269a063dc8580",
+              "kind": "assertion",
+              "label": "Concrete Security from Worst-Case to Average-Case Lattice Reductions proves discrete-Gaussian linear-independence failure bound"
+            },
+            {
+              "id": "concept:5d772da66a7663a8da335cbec2005d289ce39fcb7d19b41a68df0b7513464a4e",
+              "kind": "paper_concept",
+              "label": "Concrete Security from Worst-Case to Average-Case Lattice Reductions"
+            },
+            {
+              "id": "assertion:dbbb8b14ea10b7ffbd9e2a285cc98fa9896ad3e488fcf8733dee832725699878",
+              "kind": "assertion",
+              "label": "Concrete Security from Worst-Case to Average-Case Lattice Reductions proposes concrete QROM KEM parameters"
+            }
+          ]
+        },
+        {
+          "claim_id": "25611434f984e78eae2b39611fea791f18fc8e92c4ac625980ccc0c52a42dcc2",
+          "paper_id": "2023/947",
+          "subject": "Concrete Security from Worst-Case to Average-Case Lattice Reductions",
+          "relation": "proves",
+          "object": "lattice Gaussian quantum state truncation bound",
+          "attribution": "this paper",
+          "qualifiers": "For any n-dimensional lattice L and r > 0, truncating the specified Gaussian-amplitude state to vectors of norm less than r√n gives trace distance at most 2^−n.",
+          "evidence": [
+            {
+              "chunk_id": "cb15e9949efaa77f06ef5c46867a066f5be42e868cef1b3302a5ea71296922a0",
+              "page": 21,
+              "quote": "Lemma 2.10. For any n-dimensional lattice L and any r > 0, the trace distance between the quantum states proportional to",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/947/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=21",
+              "source_page_url": "https://eprint.iacr.org/2023/947.pdf#page=21"
+            },
+            {
+              "chunk_id": "cb15e9949efaa77f06ef5c46867a066f5be42e868cef1b3302a5ea71296922a0",
+              "page": 21,
+              "quote": "This gives that the trace distance between the |ψi and |φi is at most 2−n.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/947/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=21",
+              "source_page_url": "https://eprint.iacr.org/2023/947.pdf#page=21"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:d847c8574dc84fb7de6e196ef908ff8a895c43c961ad9b73e3a269a063dc8580",
+              "kind": "assertion",
+              "label": "Concrete Security from Worst-Case to Average-Case Lattice Reductions proves discrete-Gaussian linear-independence failure bound"
+            },
+            {
+              "id": "concept:5d772da66a7663a8da335cbec2005d289ce39fcb7d19b41a68df0b7513464a4e",
+              "kind": "paper_concept",
+              "label": "Concrete Security from Worst-Case to Average-Case Lattice Reductions"
+            },
+            {
+              "id": "assertion:25611434f984e78eae2b39611fea791f18fc8e92c4ac625980ccc0c52a42dcc2",
+              "kind": "assertion",
+              "label": "Concrete Security from Worst-Case to Average-Case Lattice Reductions proves lattice Gaussian quantum state truncation bound"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "id": "2026/2751",
+      "title": "An efficient Failure Probability Estimator for LWE-based encryption, and application to IBE",
+      "pdf_sha256": "5fd70a4ec2fa9aa98d24a023cd92db3370f61f89c42e9d0384889ebdbbe5ec50",
+      "source_url": "https://eprint.iacr.org/2026/2751",
+      "download_url": "http://192.168.1.112:8765/v1/papers/2026/2751/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5",
+      "route": "matched_claim",
+      "score_type": "claim_rrf",
+      "score": 0.026494565217391304,
+      "path": [],
+      "claims": [
+        {
+          "claim_id": "ba63ceea25c0f2f453a210f8ce5594d926effce93eb90933166ac7c85bcd155a",
+          "paper_id": "2026/2751",
+          "subject": "An efficient Failure Probability Estimator for LWE-based encryption, and application to IBE",
+          "relation": "enables",
+          "object": "Ring-LWE and Module-LWE failure-probability estimation",
+          "attribution": "this paper",
+          "qualifiers": "The paper claims applicability to many Ring-LWE and most Module-LWE schemes, subject to all distributions sampled in the scheme being symmetric; a full-scheme result may be an upper bound when error coefficients are dependent.",
+          "evidence": [
+            {
+              "chunk_id": "0ba5b8b6cd71bf97e4afac4fc384b0b7a011e3e102edf3d2dfa4d8fbd198138d",
+              "page": 18,
+              "quote": "However, our tool is designed to be as generic as possible, and is able to compute the failure probability in most MLWE-based schemes. The only restriction is that all distributions sampled in the scheme must be symmetric",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2751/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=18",
+              "source_page_url": "https://eprint.iacr.org/2026/2751.pdf#page=18"
+            },
+            {
+              "chunk_id": "0ba5b8b6cd71bf97e4afac4fc384b0b7a011e3e102edf3d2dfa4d8fbd198138d",
+              "page": 18,
+              "quote": "In this paper, we designed an optimized Failure Probability Estimator, which enables to concretely compute the failure probability of many schemes based on Ring-LWE or Module-LWE.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2751/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=18",
+              "source_page_url": "https://eprint.iacr.org/2026/2751.pdf#page=18"
+            }
+          ]
+        },
+        {
+          "claim_id": "7480fde4542cdb3e04a8c129f4e953cea3409022cc4f6a40076064dcd206f44a",
+          "paper_id": "2026/2751",
+          "subject": "Kyber authors’ failure probability estimator",
+          "relation": "uses technique",
+          "object": "coefficient error distributions and union bound",
+          "attribution": "this paper",
+          "qualifiers": "The Python estimator computes the common Kyber error-coefficient distribution and P = P(|E₀| > ⌊q/4⌋); the paper gives P(Failure) = P(∥E∥∞ > ⌊q/4⌋) ≤ nP. Because coefficients share basic terms and are not pairwise independent, the complete-scheme result is an upper bound.",
+          "evidence": [
+            {
+              "chunk_id": "72ff4b821457950099232dee53ac84e2f59fac4ec1c5ca125dbf083618dd014c",
+              "page": 5,
+              "quote": "The authors of Kyber implemented a Python program to perform the previously defined operations on probability distributions over Zq",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2751/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=5",
+              "source_page_url": "https://eprint.iacr.org/2026/2751.pdf#page=5"
+            },
+            {
+              "chunk_id": "86e83207fedd2c320db78780563e4b153ee5cd3b47d295bb481c4063c2d88a90",
+              "page": 6,
+              "quote": "Finally, since they share the same basic terms, the coefficients of E are not pairwise independent, so they could only upper-bound the final failure probability of the complete scheme.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2751/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=6",
+              "source_page_url": "https://eprint.iacr.org/2026/2751.pdf#page=6"
+            },
+            {
+              "chunk_id": "86e83207fedd2c320db78780563e4b153ee5cd3b47d295bb481c4063c2d88a90",
+              "page": 6,
+              "quote": "P(Failure) = P(∥E∥∞ > ⌊q/4⌋) ⩽ n × P",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2751/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=6",
+              "source_page_url": "https://eprint.iacr.org/2026/2751.pdf#page=6"
+            }
+          ]
+        }
+      ],
+      "supporting_claims": [
+        {
+          "claim_id": "715a2b2818648fb07821ac8db4591a4ff51acda30cd0b2b5ae95dff20885eeca",
+          "paper_id": "2026/2751",
+          "subject": "An efficient Failure Probability Estimator for LWE-based encryption, and application to IBE",
+          "relation": "uses technique",
+          "object": "distribution support bounds",
+          "attribution": "this paper",
+          "qualifiers": "Stores a bound with each distribution to skip zero-probability computations; the benefit depends on small support. The Kyber authors instead used dictionaries of nonzero probabilities.",
+          "evidence": [
+            {
+              "chunk_id": "1c55d7fffefb5f2ff62379319cb8fe74988316ce53b585b62dfcd844c4c82bcf",
+              "page": 7,
+              "quote": "we leveraged their small support to skip unnecessary computations",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2751/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=7",
+              "source_page_url": "https://eprint.iacr.org/2026/2751.pdf#page=7"
+            },
+            {
+              "chunk_id": "ab711a519ecf60600e14e028074a66c98af1e4fdabadaa5344aa280438125285",
+              "page": 11,
+              "quote": "we rather store a bound β with each distribution D",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2751/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=11",
+              "source_page_url": "https://eprint.iacr.org/2026/2751.pdf#page=11"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:ba63ceea25c0f2f453a210f8ce5594d926effce93eb90933166ac7c85bcd155a",
+              "kind": "assertion",
+              "label": "An efficient Failure Probability Estimator for LWE-based encryption, and application to IBE enables Ring-LWE and Module-LWE failure-probability estimation"
+            },
+            {
+              "id": "concept:a6d430e73b53dbca7ec3d9afb9204dbd79a1f2856fd9e8d87b3d99c647eb6f6f",
+              "kind": "paper_concept",
+              "label": "An efficient Failure Probability Estimator for LWE-based encryption, and application to IBE"
+            },
+            {
+              "id": "assertion:715a2b2818648fb07821ac8db4591a4ff51acda30cd0b2b5ae95dff20885eeca",
+              "kind": "assertion",
+              "label": "An efficient Failure Probability Estimator for LWE-based encryption, and application to IBE uses technique distribution support bounds"
+            }
+          ]
+        },
+        {
+          "claim_id": "93a1f6d96a4e40676633a8dadbf1aa6ea8d3207bb6d908c5139518ed3817cd5f",
+          "paper_id": "2026/2751",
+          "subject": "An efficient Failure Probability Estimator for LWE-based encryption, and application to IBE",
+          "relation": "uses technique",
+          "object": "distribution symmetry",
+          "attribution": "this paper",
+          "qualifiers": "For symmetric input distributions, sums and products remain symmetric; the estimator stores only half the probabilities and divides the number of pairs considered by 4. The detailed addition formulas are garbled; formula unverified (OCR), see page 9.",
+          "evidence": [
+            {
+              "chunk_id": "21542ae14be1d388a0c79ce7ff04486d5f07fea85c4b59845a1a616bfbe56e72",
+              "page": 9,
+              "quote": "both the sum and the product of two symmetric distributions are also symmetric, so that our program will only manipulate symmetric distributions. So, we can store only half of the probabilities, and divide by 4 the number of pairs.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2751/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=9",
+              "source_page_url": "https://eprint.iacr.org/2026/2751.pdf#page=9"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:ba63ceea25c0f2f453a210f8ce5594d926effce93eb90933166ac7c85bcd155a",
+              "kind": "assertion",
+              "label": "An efficient Failure Probability Estimator for LWE-based encryption, and application to IBE enables Ring-LWE and Module-LWE failure-probability estimation"
+            },
+            {
+              "id": "concept:a6d430e73b53dbca7ec3d9afb9204dbd79a1f2856fd9e8d87b3d99c647eb6f6f",
+              "kind": "paper_concept",
+              "label": "An efficient Failure Probability Estimator for LWE-based encryption, and application to IBE"
+            },
+            {
+              "id": "assertion:93a1f6d96a4e40676633a8dadbf1aa6ea8d3207bb6d908c5139518ed3817cd5f",
+              "kind": "assertion",
+              "label": "An efficient Failure Probability Estimator for LWE-based encryption, and application to IBE uses technique distribution symmetry"
+            }
+          ]
+        },
+        {
+          "claim_id": "e0e125c39a5b7389e92940e2c22056e09bad8f445db05578c7bb23762fff77c1",
+          "paper_id": "2026/2751",
+          "subject": "An efficient Failure Probability Estimator for LWE-based encryption, and application to IBE",
+          "relation": "uses technique",
+          "object": "symmetric and bounded distribution optimization",
+          "attribution": "this paper",
+          "qualifiers": "Exploits distribution shape to improve the theoretical complexity of the estimator algorithms.",
+          "evidence": [
+            {
+              "chunk_id": "0ba5b8b6cd71bf97e4afac4fc384b0b7a011e3e102edf3d2dfa4d8fbd198138d",
+              "page": 18,
+              "quote": "we leveraged the shape of the distributions (symmetric and bounded) to improve the theoretical complexity of the algorithms.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2751/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=18",
+              "source_page_url": "https://eprint.iacr.org/2026/2751.pdf#page=18"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:ba63ceea25c0f2f453a210f8ce5594d926effce93eb90933166ac7c85bcd155a",
+              "kind": "assertion",
+              "label": "An efficient Failure Probability Estimator for LWE-based encryption, and application to IBE enables Ring-LWE and Module-LWE failure-probability estimation"
+            },
+            {
+              "id": "concept:a6d430e73b53dbca7ec3d9afb9204dbd79a1f2856fd9e8d87b3d99c647eb6f6f",
+              "kind": "paper_concept",
+              "label": "An efficient Failure Probability Estimator for LWE-based encryption, and application to IBE"
+            },
+            {
+              "id": "assertion:e0e125c39a5b7389e92940e2c22056e09bad8f445db05578c7bb23762fff77c1",
+              "kind": "assertion",
+              "label": "An efficient Failure Probability Estimator for LWE-based encryption, and application to IBE uses technique symmetric and bounded distribution optimization"
+            }
+          ]
+        },
+        {
+          "claim_id": "ae93368da0aaf5e2753a391c30a3ef9013818ba6556dd0b5776ec5ff0ebd9288",
+          "paper_id": "2026/2751",
+          "subject": "An efficient Failure Probability Estimator for LWE-based encryption, and application to IBE",
+          "relation": "identifies limitation of",
+          "object": "support-bound optimization for the discrete Gaussian distribution",
+          "attribution": "this paper",
+          "qualifiers": "The discrete Gaussian example arising in Ducas–Lyubashevsky–Prest IBE is symmetric but does not have small support, so the support-bound optimization does not help for that distribution.",
+          "evidence": [
+            {
+              "chunk_id": "08f9aa007b9e9c5be11e0c3c17e26a054e547117edf85cde4efff009e1404bdf",
+              "page": 14,
+              "quote": "this new distribution is symmetric, so it is compatible with our improved Failure Probability Estimator. However, we also see that it does not have small support",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2751/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=14",
+              "source_page_url": "https://eprint.iacr.org/2026/2751.pdf#page=14"
+            },
+            {
+              "chunk_id": "08f9aa007b9e9c5be11e0c3c17e26a054e547117edf85cde4efff009e1404bdf",
+              "page": 14,
+              "quote": "the optimization based on bounding the distributions (described in Section 2.3, and also used by the authors of Kyber) will not help with this distribution.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2751/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=14",
+              "source_page_url": "https://eprint.iacr.org/2026/2751.pdf#page=14"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:ba63ceea25c0f2f453a210f8ce5594d926effce93eb90933166ac7c85bcd155a",
+              "kind": "assertion",
+              "label": "An efficient Failure Probability Estimator for LWE-based encryption, and application to IBE enables Ring-LWE and Module-LWE failure-probability estimation"
+            },
+            {
+              "id": "concept:a6d430e73b53dbca7ec3d9afb9204dbd79a1f2856fd9e8d87b3d99c647eb6f6f",
+              "kind": "paper_concept",
+              "label": "An efficient Failure Probability Estimator for LWE-based encryption, and application to IBE"
+            },
+            {
+              "id": "assertion:ae93368da0aaf5e2753a391c30a3ef9013818ba6556dd0b5776ec5ff0ebd9288",
+              "kind": "assertion",
+              "label": "An efficient Failure Probability Estimator for LWE-based encryption, and application to IBE identifies limitation of support-bound optimization for the discrete Gaussian distribution"
+            }
+          ]
+        },
+        {
+          "claim_id": "1cc6b8edf7323da95aa1306c27f892ede33afddcc2e6b8a47c6845966ee3c601",
+          "paper_id": "2026/2751",
+          "subject": "An efficient Failure Probability Estimator for LWE-based encryption, and application to IBE",
+          "relation": "evaluates",
+          "object": "original compression parameters of the ML-KEM-based IBE [Cam25]",
+          "attribution": "this paper",
+          "qualifiers": "The estimator confirms negligible failure probability for the original compression parameters, whose choice had previously been supported by heuristics. This is a correctness/failure-probability finding, not an overall security proof.",
+          "evidence": [
+            {
+              "chunk_id": "0fcdea34bf93d36dc9d84323af85b4065161ab37a157396200f7b95d91ea97a0",
+              "page": 16,
+              "quote": "With our approach, we confirm that the original compression parameters from [Cam25] achieve negligible failure probability, even though the choice was only backed up with heuristics based on previous schemes.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2751/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=16",
+              "source_page_url": "https://eprint.iacr.org/2026/2751.pdf#page=16"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:ba63ceea25c0f2f453a210f8ce5594d926effce93eb90933166ac7c85bcd155a",
+              "kind": "assertion",
+              "label": "An efficient Failure Probability Estimator for LWE-based encryption, and application to IBE enables Ring-LWE and Module-LWE failure-probability estimation"
+            },
+            {
+              "id": "concept:a6d430e73b53dbca7ec3d9afb9204dbd79a1f2856fd9e8d87b3d99c647eb6f6f",
+              "kind": "paper_concept",
+              "label": "An efficient Failure Probability Estimator for LWE-based encryption, and application to IBE"
+            },
+            {
+              "id": "assertion:1cc6b8edf7323da95aa1306c27f892ede33afddcc2e6b8a47c6845966ee3c601",
+              "kind": "assertion",
+              "label": "An efficient Failure Probability Estimator for LWE-based encryption, and application to IBE evaluates original compression parameters of the ML-KEM-based IBE [Cam25]"
+            }
+          ]
+        },
+        {
+          "claim_id": "b55dfe2f4c0aaddab255ecc15101d66a2b12a6770d16e62f79c179717c9f8d95",
+          "paper_id": "2026/2751",
+          "subject": "An efficient Failure Probability Estimator for LWE-based encryption, and application to IBE",
+          "relation": "suggests",
+          "object": "fully homomorphic encryption estimation and Gaussian-approximation assessment",
+          "attribution": "this paper",
+          "qualifiers": "Proposed future applications, not demonstrated results; the paper suggests increasing parameters, especially the modulus, to test the Gaussian approximation and bound tightness.",
+          "evidence": [
+            {
+              "chunk_id": "0ba5b8b6cd71bf97e4afac4fc384b0b7a011e3e102edf3d2dfa4d8fbd198138d",
+              "page": 18,
+              "quote": "We think our estimator could help in the context of Fully Homomorphic Encryption, to give concrete estimations of the failure probability.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2751/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=18",
+              "source_page_url": "https://eprint.iacr.org/2026/2751.pdf#page=18"
+            },
+            {
+              "chunk_id": "0ba5b8b6cd71bf97e4afac4fc384b0b7a011e3e102edf3d2dfa4d8fbd198138d",
+              "page": 18,
+              "quote": "With our estimator, we could progressively increase the parameters (especially the modulus) to study if the Gaussian approximation really holds, and see how tight is the final bound.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2751/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=18",
+              "source_page_url": "https://eprint.iacr.org/2026/2751.pdf#page=18"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:ba63ceea25c0f2f453a210f8ce5594d926effce93eb90933166ac7c85bcd155a",
+              "kind": "assertion",
+              "label": "An efficient Failure Probability Estimator for LWE-based encryption, and application to IBE enables Ring-LWE and Module-LWE failure-probability estimation"
+            },
+            {
+              "id": "concept:a6d430e73b53dbca7ec3d9afb9204dbd79a1f2856fd9e8d87b3d99c647eb6f6f",
+              "kind": "paper_concept",
+              "label": "An efficient Failure Probability Estimator for LWE-based encryption, and application to IBE"
+            },
+            {
+              "id": "assertion:b55dfe2f4c0aaddab255ecc15101d66a2b12a6770d16e62f79c179717c9f8d95",
+              "kind": "assertion",
+              "label": "An efficient Failure Probability Estimator for LWE-based encryption, and application to IBE suggests fully homomorphic encryption estimation and Gaussian-approximation assessment"
+            }
+          ]
+        },
+        {
+          "claim_id": "e63ce357a3e2605ec3312909bb0b7591f8bf738c814bab6a51a96d4c83d1151c",
+          "paper_id": "2026/2751",
+          "subject": "An efficient Failure Probability Estimator for LWE-based encryption, and application to IBE",
+          "relation": "uses technique",
+          "object": "parallel computation of distribution sums",
+          "attribution": "this paper",
+          "qualifiers": "Computes probabilities for different output values z concurrently, avoiding the conflicting writes that can arise when the original pair-based addition algorithm is parallelized.",
+          "evidence": [
+            {
+              "chunk_id": "4ebe3ffc91711d236f533d726fcd4f6ebaf12f5f76ea4322a579f6d6e7b78b1e",
+              "page": 8,
+              "quote": "Therefore, a program computing D3 from D1 and D2 could use parallelism to compute P3(z) for multiple z ∈ Zq at the same time.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2751/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=8",
+              "source_page_url": "https://eprint.iacr.org/2026/2751.pdf#page=8"
+            },
+            {
+              "chunk_id": "4ebe3ffc91711d236f533d726fcd4f6ebaf12f5f76ea4322a579f6d6e7b78b1e",
+              "page": 8,
+              "quote": "several threads could try to write to a single location (D3[z]) at the same time, resulting in an unwanted behavior. That is why we rather use Algorithm 3.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2751/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=8",
+              "source_page_url": "https://eprint.iacr.org/2026/2751.pdf#page=8"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:ba63ceea25c0f2f453a210f8ce5594d926effce93eb90933166ac7c85bcd155a",
+              "kind": "assertion",
+              "label": "An efficient Failure Probability Estimator for LWE-based encryption, and application to IBE enables Ring-LWE and Module-LWE failure-probability estimation"
+            },
+            {
+              "id": "concept:a6d430e73b53dbca7ec3d9afb9204dbd79a1f2856fd9e8d87b3d99c647eb6f6f",
+              "kind": "paper_concept",
+              "label": "An efficient Failure Probability Estimator for LWE-based encryption, and application to IBE"
+            },
+            {
+              "id": "assertion:e63ce357a3e2605ec3312909bb0b7591f8bf738c814bab6a51a96d4c83d1151c",
+              "kind": "assertion",
+              "label": "An efficient Failure Probability Estimator for LWE-based encryption, and application to IBE uses technique parallel computation of distribution sums"
+            }
+          ]
+        },
+        {
+          "claim_id": "6963f0577d0c2efdce426115aea28e07da2f0f24c554b095470ddb38f25f22b9",
+          "paper_id": "2026/2751",
+          "subject": "An efficient Failure Probability Estimator for LWE-based encryption, and application to IBE",
+          "relation": "provides",
+          "object": "open-source estimator implementation",
+          "attribution": "this paper",
+          "qualifiers": "Organized into a distribution-operations module, a module for each supported scheme, and a main program computing the chosen scheme’s resulting failure probability.",
+          "evidence": [
+            {
+              "chunk_id": "ab711a519ecf60600e14e028074a66c98af1e4fdabadaa5344aa280438125285",
+              "page": 11,
+              "quote": "We provide this tool in an open source project organized in one module that implements our optimizations to quickly compute on distributions, one module for each supported scheme that uses it to compute the final error distribution, and a main program that computes the resulting failure probability of the chosen scheme [Cam26].",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2751/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=11",
+              "source_page_url": "https://eprint.iacr.org/2026/2751.pdf#page=11"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:ba63ceea25c0f2f453a210f8ce5594d926effce93eb90933166ac7c85bcd155a",
+              "kind": "assertion",
+              "label": "An efficient Failure Probability Estimator for LWE-based encryption, and application to IBE enables Ring-LWE and Module-LWE failure-probability estimation"
+            },
+            {
+              "id": "concept:a6d430e73b53dbca7ec3d9afb9204dbd79a1f2856fd9e8d87b3d99c647eb6f6f",
+              "kind": "paper_concept",
+              "label": "An efficient Failure Probability Estimator for LWE-based encryption, and application to IBE"
+            },
+            {
+              "id": "assertion:6963f0577d0c2efdce426115aea28e07da2f0f24c554b095470ddb38f25f22b9",
+              "kind": "assertion",
+              "label": "An efficient Failure Probability Estimator for LWE-based encryption, and application to IBE provides open-source estimator implementation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "id": "2025/1472",
+      "title": "Hardness of M-LWE with General Distributions and Applications to Leaky Variants",
+      "pdf_sha256": "63d6367243af89b4f495ed9a720c64f424a54221cbb71e6f82d627c8a4a417cb",
+      "source_url": "https://eprint.iacr.org/2025/1472",
+      "download_url": "http://192.168.1.112:8765/v1/papers/2025/1472/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5",
+      "route": "matched_claim",
+      "score_type": "claim_rrf",
+      "score": 0.026144907723855092,
+      "path": [],
+      "claims": [
+        {
+          "claim_id": "1e89d77d91ffd04c5a4daf15df8dea30552dcda1ca119cec8a213eda6458f78f",
+          "paper_id": "2025/1472",
+          "subject": "Hardness of M-LWE with General Distributions and Applications to Leaky Variants",
+          "relation": "identifies limitation",
+          "object": "Ring spectral-norm analysis",
+          "attribution": "this paper",
+          "qualifiers": "Entry independence required by the cited random-matrix theorem fails in the ring setting. Bounding each field embedding and applying a union bound yields a proven but loose spectral-norm bound; concrete schemes instead use heuristic bounds.",
+          "evidence": [
+            {
+              "chunk_id": "ec54506797a9a51a226574bd3958cf79a59972aca434313dadae67b01ce71044",
+              "page": 34,
+              "quote": "The ring setting however invalidates the entries independence condition necessary for [Ver12, Thm. 4.4.5]. One can instead bound the norm of Y in each field embedding σk (which then depends on the distortion between the coefficient and canonical embeddings) and apply the union bound. The latter gives a proven bound on ∥Mτ (Y)∥2 using [BJRW23, Lem. 2.3], but is unfortunately very loose. Concrete schemes instead rely on heuristically derived bounds.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1472/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=34",
+              "source_page_url": "https://eprint.iacr.org/2025/1472.pdf#page=34"
+            }
+          ]
+        }
+      ],
+      "supporting_claims": [
+        {
+          "claim_id": "901c379daba060859e60508a10af52f4acf29eb186b938bafbeab72279d5759e",
+          "paper_id": "2025/1472",
+          "subject": "Hardness of M-LWE with General Distributions and Applications to Leaky Variants",
+          "relation": "proves entropy bound",
+          "object": "Discrete-Gaussian linear noise-lossiness bound",
+          "attribution": "this paper",
+          "qualifiers": "For M∈Z^(n×k), ||Mx||2 ≤ B always, f∼D_{Z^n,σ}, σ ≥ ηε(Z^n) and ε > 0, the proof gives average conditional min-entropy at least H∞(x) − √(2πn)(B/σ)log2(e) − log2(1+ε).",
+          "evidence": [
+            {
+              "chunk_id": "a8a42330dc87fe1c4e853991f6835707a9086d8e50f61d80b7120b530e0873fe",
+              "page": 13,
+              "quote": "Let k, n ∈ N × and M ∈ Z n×k be a matrix. Let σ ≥ ηε(Z n) for some ε > 0. Let x be a random variable over Z k such that ∥Mx∥2 ≤ B is always verified. Let f follow DZn,σ.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1472/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=13",
+              "source_page_url": "https://eprint.iacr.org/2025/1472.pdf#page=13"
+            },
+            {
+              "chunk_id": "a8a42330dc87fe1c4e853991f6835707a9086d8e50f61d80b7120b530e0873fe",
+              "page": 13,
+              "quote": "Minimizing the expression over η by choosing η = p 2π/nB/σ then gives the bound of (1 + ε)e √ 2πnB/σ as claimed.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1472/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=13",
+              "source_page_url": "https://eprint.iacr.org/2025/1472.pdf#page=13"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:1e89d77d91ffd04c5a4daf15df8dea30552dcda1ca119cec8a213eda6458f78f",
+              "kind": "assertion",
+              "label": "Hardness of M-LWE with General Distributions and Applications to Leaky Variants identifies limitation Ring spectral-norm analysis"
+            },
+            {
+              "id": "concept:eedd1ceb336c31656644af462f55481880a6c49357802984517eb1831260dcdc",
+              "kind": "paper_concept",
+              "label": "Hardness of M-LWE with General Distributions and Applications to Leaky Variants"
+            },
+            {
+              "id": "assertion:901c379daba060859e60508a10af52f4acf29eb186b938bafbeab72279d5759e",
+              "kind": "assertion",
+              "label": "Hardness of M-LWE with General Distributions and Applications to Leaky Variants proves entropy bound Discrete-Gaussian linear noise-lossiness bound"
+            }
+          ]
+        },
+        {
+          "claim_id": "867db6a1a77a8d2ba66e31af6355c99e4d266f2d539591c2f7d938e940e54be3",
+          "paper_id": "2025/1472",
+          "subject": "Hardness of M-LWE with General Distributions and Applications to Leaky Variants",
+          "relation": "establishes statistical bound",
+          "object": "Statistical M-Knap second-preimage resistance",
+          "attribution": "this paper",
+          "qualifiers": "Against unbounded adversaries given the function and sampled input, for prime q and support S, εspr = (|S|−1)N^h/q^(nh), where N is the maximum ideal norm N(⟨x1−x'1,…,xm−x'm,q⟩) over distinct x,x' in S. This alternative requires no M-SIS hardness assumption.",
+          "evidence": [
+            {
+              "chunk_id": "3ce73ac8ded2a5349079ec1a540dc37d341c9076b271aa6bb725ee45cb8d0fa2",
+              "page": 16,
+              "quote": "Then (M-Knap(n, h, m, q, X), X ) is εspr-second preimage resistant with respect to unbounded adversaries",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1472/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=16",
+              "source_page_url": "https://eprint.iacr.org/2025/1472.pdf#page=16"
+            },
+            {
+              "chunk_id": "20b363d18fe606b39907a4e574fe808cacb9bdb2ef12daa0613df49af679e01e",
+              "page": 17,
+              "quote": "= (|X| − 1)N h q nh = εspr,",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1472/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=17",
+              "source_page_url": "https://eprint.iacr.org/2025/1472.pdf#page=17"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:1e89d77d91ffd04c5a4daf15df8dea30552dcda1ca119cec8a213eda6458f78f",
+              "kind": "assertion",
+              "label": "Hardness of M-LWE with General Distributions and Applications to Leaky Variants identifies limitation Ring spectral-norm analysis"
+            },
+            {
+              "id": "concept:eedd1ceb336c31656644af462f55481880a6c49357802984517eb1831260dcdc",
+              "kind": "paper_concept",
+              "label": "Hardness of M-LWE with General Distributions and Applications to Leaky Variants"
+            },
+            {
+              "id": "assertion:867db6a1a77a8d2ba66e31af6355c99e4d266f2d539591c2f7d938e940e54be3",
+              "kind": "assertion",
+              "label": "Hardness of M-LWE with General Distributions and Applications to Leaky Variants establishes statistical bound Statistical M-Knap second-preimage resistance"
+            }
+          ]
+        },
+        {
+          "claim_id": "e72ea54e86581c79c1539ca70a127e128ce883bf220b50a6c5478b8af2645fe5",
+          "paper_id": "2025/1472",
+          "subject": "Hardness of M-LWE with General Distributions and Applications to Leaky Variants",
+          "relation": "reports conditional example",
+          "object": "Known-Covariance parameter example",
+          "attribution": "this paper",
+          "qualifiers": "The impractical module example has d=222 and targets λ=128; its reported final estimated hardness bound is approximately 2^−123.3, not 128 proved bits. The estimate depends on starting decision M-LWE and M-SIS hardness estimates and the search reduction for an adversary given covariance leakage. Exact starting-instance formula unverified (OCR), see page 31.",
+          "evidence": [
+            {
+              "chunk_id": "503a4227880c672c765ab54b8dd274936635048a8579fe3d397d5436f27b7bc1",
+              "page": 31,
+              "quote": "We aimed for a reasonably small asymptotic constant when setting s, which then leads to a high rank of $d \\, =$ 222.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1472/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=31",
+              "source_page_url": "https://eprint.iacr.org/2025/1472.pdf#page=31"
+            },
+            {
+              "chunk_id": "ffa0225fb8b2054afaf16e9814fc412aed78b91172e957036ae81a5d0cc745d1",
+              "page": 32,
+              "quote": "<tr><td>2 −6448</td><td>2 −158</td><td>2 −6454</td><td>2 −26</td><td>2 −131.0</td><td>2 −14131.8</td><td>2 −216.7</td><td>2 −123.3</td></tr>",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1472/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=32",
+              "source_page_url": "https://eprint.iacr.org/2025/1472.pdf#page=32"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:1e89d77d91ffd04c5a4daf15df8dea30552dcda1ca119cec8a213eda6458f78f",
+              "kind": "assertion",
+              "label": "Hardness of M-LWE with General Distributions and Applications to Leaky Variants identifies limitation Ring spectral-norm analysis"
+            },
+            {
+              "id": "concept:eedd1ceb336c31656644af462f55481880a6c49357802984517eb1831260dcdc",
+              "kind": "paper_concept",
+              "label": "Hardness of M-LWE with General Distributions and Applications to Leaky Variants"
+            },
+            {
+              "id": "assertion:e72ea54e86581c79c1539ca70a127e128ce883bf220b50a6c5478b8af2645fe5",
+              "kind": "assertion",
+              "label": "Hardness of M-LWE with General Distributions and Applications to Leaky Variants reports conditional example Known-Covariance parameter example"
+            }
+          ]
+        },
+        {
+          "claim_id": "f36cd4fe0dfd7e0575b29dc624651160e213aa53b40902c9b8871f71f8d72129",
+          "paper_id": "2025/1472",
+          "subject": "Hardness of M-LWE with General Distributions and Applications to Leaky Variants",
+          "relation": "allows",
+          "object": "Starting decision M-LWE error distribution",
+          "attribution": "this paper",
+          "qualifiers": "The reduction permits non-Gaussian D, including bounded uniform noise, subject to the required induced-norm tail bound. Resulting search hardness against PPT adversaries also requires the appropriate M-SIS assumption or statistical second-preimage bound, and the theorem's entropy and parameter hypotheses.",
+          "evidence": [
+            {
+              "chunk_id": "276fa9d42a6d92262539316e33c10f2ce98a7f5aac7f2b2bcbd80b43ad3a8d09",
+              "page": 14,
+              "quote": "To give more modularity to our result, we do not fix D to be a Gaussian so that one can choose the starting M-LWE assumption they deem reasonable.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1472/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=14",
+              "source_page_url": "https://eprint.iacr.org/2025/1472.pdf#page=14"
+            },
+            {
+              "chunk_id": "276fa9d42a6d92262539316e33c10f2ce98a7f5aac7f2b2bcbd80b43ad3a8d09",
+              "page": 14,
+              "quote": "The final result would then show that M-LWE with general noise distributions is at least as hard as M-LWE with a bounded uniform noise.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1472/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=14",
+              "source_page_url": "https://eprint.iacr.org/2025/1472.pdf#page=14"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:1e89d77d91ffd04c5a4daf15df8dea30552dcda1ca119cec8a213eda6458f78f",
+              "kind": "assertion",
+              "label": "Hardness of M-LWE with General Distributions and Applications to Leaky Variants identifies limitation Ring spectral-norm analysis"
+            },
+            {
+              "id": "concept:eedd1ceb336c31656644af462f55481880a6c49357802984517eb1831260dcdc",
+              "kind": "paper_concept",
+              "label": "Hardness of M-LWE with General Distributions and Applications to Leaky Variants"
+            },
+            {
+              "id": "assertion:f36cd4fe0dfd7e0575b29dc624651160e213aa53b40902c9b8871f71f8d72129",
+              "kind": "assertion",
+              "label": "Hardness of M-LWE with General Distributions and Applications to Leaky Variants allows Starting decision M-LWE error distribution"
+            }
+          ]
+        },
+        {
+          "claim_id": "0980440fc9e905954c0b9292ebdb8aa4f22ed37cf34776913d8709e79a5ff249",
+          "paper_id": "2025/1472",
+          "subject": "Hardness of M-LWE with General Distributions and Applications to Leaky Variants",
+          "relation": "proves reduction",
+          "object": "Regular-HNF-M-LWE reduction",
+          "attribution": "this paper",
+          "qualifiers": "For search and decision against PPT adversaries, assuming source M-LWE εM-LWE-hardness; m > d ≥ 1, R is the degree-n number-field integer ring, q is prime and unramified, Ds is over R^d and X is supported on R^m. The target has m−d samples and εHNF ≤ εM-LWE/(1−δ(d,d)); the reduction aborts if the first d rows are not Rq-linearly independent.",
+          "evidence": [
+            {
+              "chunk_id": "0c3c3bf4bcc7b091b0eee6705eb8ea282ce43bfa84e795b586e6ddbf0661f211",
+              "page": 19,
+              "quote": "Similarly, there is a PPT reduction from M-LWEn,d,m,q,Ds,X to the regular HNF-M-LWEn,d,m−d,q,X such that εHNF-M-LWE ≤ (1 − δ(d, d))−1 εM-LWE.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1472/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=19",
+              "source_page_url": "https://eprint.iacr.org/2025/1472.pdf#page=19"
+            },
+            {
+              "chunk_id": "f7dbcfb75fa0c74291f8287a977fde886307809345ddbdedf02e4a50e87cd871",
+              "page": 21,
+              "quote": "The reduction instead simply checks whether the first d rows of A are Rq-linearly independent, and aborts otherwise.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1472/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=21",
+              "source_page_url": "https://eprint.iacr.org/2025/1472.pdf#page=21"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:1e89d77d91ffd04c5a4daf15df8dea30552dcda1ca119cec8a213eda6458f78f",
+              "kind": "assertion",
+              "label": "Hardness of M-LWE with General Distributions and Applications to Leaky Variants identifies limitation Ring spectral-norm analysis"
+            },
+            {
+              "id": "concept:eedd1ceb336c31656644af462f55481880a6c49357802984517eb1831260dcdc",
+              "kind": "paper_concept",
+              "label": "Hardness of M-LWE with General Distributions and Applications to Leaky Variants"
+            },
+            {
+              "id": "assertion:0980440fc9e905954c0b9292ebdb8aa4f22ed37cf34776913d8709e79a5ff249",
+              "kind": "assertion",
+              "label": "Hardness of M-LWE with General Distributions and Applications to Leaky Variants proves reduction Regular-HNF-M-LWE reduction"
+            }
+          ]
+        },
+        {
+          "claim_id": "17f11d614bef3dc3a8127ad5415ba00d62497bf25a8354fc05bd8aa8eecb43ba",
+          "paper_id": "2025/1472",
+          "subject": "Hardness of M-LWE with General Distributions and Applications to Leaky Variants",
+          "relation": "identifies limitation",
+          "object": "HNF sample and parameter costs",
+          "attribution": "this paper",
+          "qualifiers": "The transform consumes d samples; the authors say meaningful applications require starting with m ≥ 2d. Fine-grained analysis can reach m = 2d, but other parameters, including the error bound, can grow exponentially with m−d.",
+          "evidence": [
+            {
+              "chunk_id": "f7dbcfb75fa0c74291f8287a977fde886307809345ddbdedf02e4a50e87cd871",
+              "page": 21,
+              "quote": "As the HNF reduction consumes d samples, meaningful applications of this reduction would require starting with m ≥ 2d, meaning one would need to instantiate Theorem 4.1 to reach sufficiently many samples.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1472/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=21",
+              "source_page_url": "https://eprint.iacr.org/2025/1472.pdf#page=21"
+            },
+            {
+              "chunk_id": "ffa0225fb8b2054afaf16e9814fc412aed78b91172e957036ae81a5d0cc745d1",
+              "page": 32,
+              "quote": "one can still reach m = 2d but at the expense of other parameters (like the error bound) which grow exponentially with m − d.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1472/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=32",
+              "source_page_url": "https://eprint.iacr.org/2025/1472.pdf#page=32"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:1e89d77d91ffd04c5a4daf15df8dea30552dcda1ca119cec8a213eda6458f78f",
+              "kind": "assertion",
+              "label": "Hardness of M-LWE with General Distributions and Applications to Leaky Variants identifies limitation Ring spectral-norm analysis"
+            },
+            {
+              "id": "concept:eedd1ceb336c31656644af462f55481880a6c49357802984517eb1831260dcdc",
+              "kind": "paper_concept",
+              "label": "Hardness of M-LWE with General Distributions and Applications to Leaky Variants"
+            },
+            {
+              "id": "assertion:17f11d614bef3dc3a8127ad5415ba00d62497bf25a8354fc05bd8aa8eecb43ba",
+              "kind": "assertion",
+              "label": "Hardness of M-LWE with General Distributions and Applications to Leaky Variants identifies limitation HNF sample and parameter costs"
+            }
+          ]
+        },
+        {
+          "claim_id": "e38231bc6bfae9f3b67a3389ae862ac2bcbe354f92e7875e6a0eb7341efd9de5",
+          "paper_id": "2025/1472",
+          "subject": "Hardness of M-LWE with General Distributions and Applications to Leaky Variants",
+          "relation": "establishes conditional hardness",
+          "object": "Theorem 4.1 general-error reduction",
+          "attribution": "this paper",
+          "qualifiers": "Against PPT adversaries, m > d ≥ k ≥ 1 and ℓ = m−d+k. R is the integer ring of a degree-n number field; q is prime and unramified, with min_i N(p_i)^(min(m−d,k)+1) ≥ λ^ω(1) for its prime-ideal factors. X is efficiently sampleable with bounded support S ⊆ R^m; βp = max_{x,x'∈S} ||x−x'||p. Assume εM-LWE-hard decision M-LWE with rank k, ℓ samples, uniform secret and error D, and εM-SIS-hard M-SIS^p_{n,m−d,m,q,βp}. D must satisfy the stated induced-norm tail bound for [Iℓ|Y]. The approximate search-hardness bound is (d−k)εM-LWE + εM-SIS + 2^(−H∞(X)) (|Bβ,nℓ(Bα,β Bα) ∩ Z^(nℓ)| + |S|pα,β), with negligible rank-failure terms suppressed. Exact advantage formula unverified (OCR), see page 18.",
+          "evidence": [
+            {
+              "chunk_id": "b0e51f5db5e3d81c8131b63a3788a2cfc5ccc92e560967d7263c97389219ee1d",
+              "page": 18,
+              "quote": "Then, if decision M-LWEn,k,ℓ,q,U(Rk q ),D is εM-LWE-hard and M-SISp n,m−d,m,q,βp is εM-SIS-hard, it holds that search M-LWEn,d,m,q,U(Rd q ),X is ε-hard",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1472/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=18",
+              "source_page_url": "https://eprint.iacr.org/2025/1472.pdf#page=18"
+            },
+            {
+              "chunk_id": "b0e51f5db5e3d81c8131b63a3788a2cfc5ccc92e560967d7263c97389219ee1d",
+              "page": 18,
+              "quote": "Then, let X ⊆ Rm a bounded set, and X an efficiently sampleable distribution with support X.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1472/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=18",
+              "source_page_url": "https://eprint.iacr.org/2025/1472.pdf#page=18"
+            },
+            {
+              "chunk_id": "20b363d18fe606b39907a4e574fe808cacb9bdb2ef12daa0613df49af679e01e",
+              "page": 17,
+              "quote": "Let λ be a security parameter, and n, d, m, k, q be in N × such that m > d ≥ k ≥ 1 and let ℓ = m − d + k.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1472/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=17",
+              "source_page_url": "https://eprint.iacr.org/2025/1472.pdf#page=17"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:1e89d77d91ffd04c5a4daf15df8dea30552dcda1ca119cec8a213eda6458f78f",
+              "kind": "assertion",
+              "label": "Hardness of M-LWE with General Distributions and Applications to Leaky Variants identifies limitation Ring spectral-norm analysis"
+            },
+            {
+              "id": "concept:eedd1ceb336c31656644af462f55481880a6c49357802984517eb1831260dcdc",
+              "kind": "paper_concept",
+              "label": "Hardness of M-LWE with General Distributions and Applications to Leaky Variants"
+            },
+            {
+              "id": "assertion:e38231bc6bfae9f3b67a3389ae862ac2bcbe354f92e7875e6a0eb7341efd9de5",
+              "kind": "assertion",
+              "label": "Hardness of M-LWE with General Distributions and Applications to Leaky Variants establishes conditional hardness Theorem 4.1 general-error reduction"
+            }
+          ]
+        },
+        {
+          "claim_id": "eaaf279533b9458243b98c6ac336641ab07059dfd2a9085a1d690033563b49c2",
+          "paper_id": "2025/1472",
+          "subject": "Hardness of M-LWE with General Distributions and Applications to Leaky Variants",
+          "relation": "proves reduction",
+          "object": "Permuted-HNF-M-LWE reduction",
+          "attribution": "this paper",
+          "qualifiers": "For search and decision against PPT adversaries, source M-LWE has rank d, m samples, arbitrary secret distribution Ds over R^d and error X supported on R^m; target pHNF has rank d and m−d samples. Source εM-LWE-hardness implies εpHNF ≤ εM-LWE/(1−δ'(m,d)), where δ' is the probability that no d sampled rows are Rq-linearly independent. The target asks to find x from A and [A|I]Px, with random permutation P and x∼X.",
+          "evidence": [
+            {
+              "chunk_id": "0c3c3bf4bcc7b091b0eee6705eb8ea282ce43bfa84e795b586e6ddbf0661f211",
+              "page": 19,
+              "quote": "There is a PPT reduction from M-LWEn,d,m,q,Ds,X to pHNF-M-LWEn,d,m−d,q,X . More concretely, if εM-LWE and εpHNF-M-LWE denote the corresponding hardness bounds, it holds that εpHNF-M-LWE ≤ (1−δ ′ (m, d))−1 εM-LWE. The reduction holds for both the search and decision variants.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1472/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=19",
+              "source_page_url": "https://eprint.iacr.org/2025/1472.pdf#page=19"
+            },
+            {
+              "chunk_id": "0c3c3bf4bcc7b091b0eee6705eb8ea282ce43bfa84e795b586e6ddbf0661f211",
+              "page": 19,
+              "quote": "Let n, d, m, q be in N ×, such that m > d ≥ 1. Let R be the ring of integers of a number field of degree n, and assume that q is prime and unramified in R.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1472/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=19",
+              "source_page_url": "https://eprint.iacr.org/2025/1472.pdf#page=19"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:1e89d77d91ffd04c5a4daf15df8dea30552dcda1ca119cec8a213eda6458f78f",
+              "kind": "assertion",
+              "label": "Hardness of M-LWE with General Distributions and Applications to Leaky Variants identifies limitation Ring spectral-norm analysis"
+            },
+            {
+              "id": "concept:eedd1ceb336c31656644af462f55481880a6c49357802984517eb1831260dcdc",
+              "kind": "paper_concept",
+              "label": "Hardness of M-LWE with General Distributions and Applications to Leaky Variants"
+            },
+            {
+              "id": "assertion:eaaf279533b9458243b98c6ac336641ab07059dfd2a9085a1d690033563b49c2",
+              "kind": "assertion",
+              "label": "Hardness of M-LWE with General Distributions and Applications to Leaky Variants proves reduction Permuted-HNF-M-LWE reduction"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "id": "2026/1983",
+      "title": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+      "pdf_sha256": "f35c9a3ae56b515789ab8ce90267d34f60785454ef0c75bfcf1470712278d5b5",
+      "source_url": "https://eprint.iacr.org/2026/1983",
+      "download_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5",
+      "route": "matched_claim",
+      "score_type": "claim_rrf",
+      "score": 0.02426470588235294,
+      "path": [],
+      "claims": [
+        {
+          "claim_id": "a56680c8e24cff2dbb02585d05c4a618ec766ecab9f72a5afc09da7ef9e0678b",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "limits",
+          "object": "packed-coordinate moment approximation",
+          "attribution": "this paper",
+          "qualifiers": "The model’s local 2v bound assumes E[AB]=0 when both second moments are at most v. Exchangeability alone or independence of nonzero-mean inputs does not imply this. Without a cross-moment assumption, certified propagation must retain cross moments or use 4v.",
+          "evidence": [
+            {
+              "chunk_id": "8c30872c2b0ff8e133039c0c4257e35761730d463bb480cc5bae400ae786eba0",
+              "page": 170,
+              "quote": "The model assumes E[AB] = 0: if both input second moments are at most v, this gives the local bound 2v. Exchangeability alone does not imply E[AB] = 0, and independence does not imply it for nonzero-mean inputs",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=170",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=170"
+            },
+            {
+              "chunk_id": "8c30872c2b0ff8e133039c0c4257e35761730d463bb480cc5bae400ae786eba0",
+              "page": 170,
+              "quote": "Without a cross-moment assumption, Cauchy–Schwarz gives the conservative bound 4v, so a certified coordinatewise propagation must retain the cross moments or use that bound.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=170",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=170"
+            }
+          ]
+        },
+        {
+          "claim_id": "6b7a1545d10bd37a562be1852a61749416cddd5103d73040e210e788db59ea8d",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "bounds",
+          "object": "mixed-dimension quotient-free check",
+          "attribution": "this paper",
+          "qualifiers": "With outgoing witness, address maps, multipliers, right-hand sides and row order fixed before uniform α, all ring residuals vanish with probability at most (d_max−1)/|E| if a ring row is false. Conditioned on nonzero evaluated residuals, uniform row batching fails with probability at most s_rel/|E|, where s_rel = ⌈log₂n_rel⌉. These are local algebraic bounds.",
+          "evidence": [
+            {
+              "chunk_id": "55bea3b009cef8dfc02fe12bb77c2736e511c988fe9b4feec28ecf62166a0922",
+              "page": 57,
+              "quote": "Fix the outgoing witness, every address map, every public multiplier and right-hand side, and the canonical row order before sampling α.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=57",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=57"
+            },
+            {
+              "chunk_id": "55bea3b009cef8dfc02fe12bb77c2736e511c988fe9b4feec28ecf62166a0922",
+              "page": 57,
+              "quote": "If some ring row is false, the probability that all ring-row residuals vanish at a uniform α ← E is at most (dmax − 1)/|E|.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=57",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=57"
+            },
+            {
+              "chunk_id": "55bea3b009cef8dfc02fe12bb77c2736e511c988fe9b4feec28ecf62166a0922",
+              "page": 57,
+              "quote": "Conditioned on a nonzero vector of evaluated ring and field residuals, its multilinear row batch vanishes at a uniform τ1 ← Esrel with probability at most srel/|E|.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=57",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=57"
+            }
+          ]
+        }
+      ],
+      "supporting_claims": [
+        {
+          "claim_id": "5f424355739496e1a11e89f0363c01aed3008bb07c2707a4df0c1e4f218fceaf",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "bounds",
+          "object": "ring-check false-row bounds",
+          "attribution": "this paper",
+          "qualifiers": "For a false fixed row and uniform α in E, quotient lifting accepts with probability at most (2d−1)/|E| and the quotient-free direct check at most (d−1)/|E|. These are information-theoretic local check bounds, not full PCS security claims.",
+          "evidence": [
+            {
+              "chunk_id": "9c6a4c97f950a9a17fb403b37c2712fadea2670d26c22d3f118c355932ac3c49",
+              "page": 18,
+              "quote": "Quotient lifting tests a residual of degree below 2d, and the direct check tests the reduced residual, of degree below d, so a false row passes at α with probability at most (2d − 1)/|E| and (d − 1)/|E|, respectively.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=18",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=18"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:a56680c8e24cff2dbb02585d05c4a618ec766ecab9f72a5afc09da7ef9e0678b",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme limits packed-coordinate moment approximation"
+            },
+            {
+              "id": "concept:b2e5aae5d4b4fd20fb9ffeab56c2ff8adfbc71cbb982cf880efb2edc4a0de3a6",
+              "kind": "paper_concept",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme"
+            },
+            {
+              "id": "assertion:5f424355739496e1a11e89f0363c01aed3008bb07c2707a4df0c1e4f218fceaf",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme bounds ring-check false-row bounds"
+            }
+          ]
+        },
+        {
+          "claim_id": "895b128cdf1f6f92a7e6a664b4139a5f1a138ed66de1da2fda0272d62ccf7233",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "characterizes",
+          "object": "bounded rejection sampling",
+          "attribution": "this paper",
+          "qualifiers": "For nonempty C_acc⊆C₀, α=|C_acc|/|C₀| and L≥1 independent uniform draws, abort probability is (1−α)^L; conditional on success, each accepted element has probability 1/|C_acc|.",
+          "evidence": [
+            {
+              "chunk_id": "c46f6580b3e293f706f6d21313ad0ce630e54bce0eeecfd1503aac84df3f0730",
+              "page": 68,
+              "quote": "Pr[⊥] = (1 − α) L , Pr[c = x | c ̸= ⊥] = 1 |Cacc| for every x ∈ Cacc .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=68",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=68"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:a56680c8e24cff2dbb02585d05c4a618ec766ecab9f72a5afc09da7ef9e0678b",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme limits packed-coordinate moment approximation"
+            },
+            {
+              "id": "concept:b2e5aae5d4b4fd20fb9ffeab56c2ff8adfbc71cbb982cf880efb2edc4a0de3a6",
+              "kind": "paper_concept",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme"
+            },
+            {
+              "id": "assertion:895b128cdf1f6f92a7e6a664b4139a5f1a138ed66de1da2fda0272d62ccf7233",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme characterizes bounded rejection sampling"
+            }
+          ]
+        },
+        {
+          "claim_id": "c88887b52f0f4642376f6e0c2a5553b25014a8d7379c5fc83672843f14f4dfba",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "uses technique",
+          "object": "operator-norm rejection sampling",
+          "attribution": "this paper",
+          "qualifiers": "For some Euclidean profiles, a fixed-point enclosure certifies the multiplication-norm threshold and exact spectral moments plus a rational polynomial tail certificate lower-bound accepted support. Complete security also requires scheduled Module-SIS hardness and separate protocol-error accounting in the applicable classical random-oracle model.",
+          "evidence": [
+            {
+              "chunk_id": "758218d09f6d0199d4c9dcc2bbd75e83e8c7d9b26134e16b4df9d99f72c2962d",
+              "page": 153,
+              "quote": "Akita uses operator-norm rejection sampling for sparse folding challenges in some Euclidean security profiles, as in (23). This requires two guarantees. First, the integer predicate replayed by the verifier must never accept a challenge whose true multiplication norm exceeds the threshold. Second, its accepted set must remain large enough for the security analysis.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=153",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=153"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:a56680c8e24cff2dbb02585d05c4a618ec766ecab9f72a5afc09da7ef9e0678b",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme limits packed-coordinate moment approximation"
+            },
+            {
+              "id": "concept:b2e5aae5d4b4fd20fb9ffeab56c2ff8adfbc71cbb982cf880efb2edc4a0de3a6",
+              "kind": "paper_concept",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme"
+            },
+            {
+              "id": "assertion:c88887b52f0f4642376f6e0c2a5553b25014a8d7379c5fc83672843f14f4dfba",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme uses technique operator-norm rejection sampling"
+            }
+          ]
+        },
+        {
+          "claim_id": "fec7518358d6c03113d5326d7a6c825de9cd4c3cbc81d2536af45211ce1b22c4",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "bounds",
+          "object": "adaptive proof-of-work bad-challenge bound",
+          "attribution": "this paper",
+          "qualifiers": "In the ideal-oracle model, for an adaptive prover querying at most N distinct predicate/challenge pairs, the probability is at most min{1,(N+1)2^{-g}ε}, if each bad set is fixed before either pair output is first queried, has conditional mass at most ε, and the predicate independently passes with probability 2^{-g}. This is a local information-theoretic bound, not full PCS security.",
+          "evidence": [
+            {
+              "chunk_id": "37a35b53f62faadf085365920971372306c0b11624c3c72d526fed3aa5a2b39a",
+              "page": 70,
+              "quote": "Assume that B is fixed before either output of the pair is first queried and, conditioned on the preceding history, has mass at most ϵ under the challenge distribution, and that the predicate passes with probability 2 −g independently of the challenge. Then an adaptive prover that queries either output of at most N distinct pairs and finally submits one candidate submits a passing predicate with a bad challenge with probability at most\n\nmin{1,(N + 1)2−g ϵ}.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=70",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=70"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:a56680c8e24cff2dbb02585d05c4a618ec766ecab9f72a5afc09da7ef9e0678b",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme limits packed-coordinate moment approximation"
+            },
+            {
+              "id": "concept:b2e5aae5d4b4fd20fb9ffeab56c2ff8adfbc71cbb982cf880efb2edc4a0de3a6",
+              "kind": "paper_concept",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme"
+            },
+            {
+              "id": "assertion:fec7518358d6c03113d5326d7a6c825de9cd4c3cbc81d2536af45211ce1b22c4",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme bounds adaptive proof-of-work bad-challenge bound"
+            }
+          ]
+        },
+        {
+          "claim_id": "2c8edf4cab7702d04fbd5cc6ddb8810c6fccf1871dfbfa2e44e5955e10012fac",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "proves",
+          "object": "quotient-lifted ring-check special soundness",
+          "attribution": "this paper",
+          "qualifiers": "A failed block has at most 2dmax−1 accepting α values; 2dmax distinct accepting α values with the same matrices, witness, targets and quotients force all block relations. This is a local algebraic result without a hardness assumption; complete Fiat–Shamir knowledge soundness requires scheduled Module-SIS hardness in the classical random-oracle model.",
+          "evidence": [
+            {
+              "chunk_id": "fd72ec9e5448c0098e36e66c070a94299635bf2fd9032d32c47da2aa87cea26e",
+              "page": 141,
+              "quote": "The identities (116) can only hold at an α that is a root of that coordinate, of which there are at most 2dmax −1; conversely 2dmax accepting transcripts with distinct α and the same fixed matrices, witness, targets, and quotients force every coordinate of every p (b) (each of degree < 2dmax) to vanish identically.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=141",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=141"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:a56680c8e24cff2dbb02585d05c4a618ec766ecab9f72a5afc09da7ef9e0678b",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme limits packed-coordinate moment approximation"
+            },
+            {
+              "id": "concept:b2e5aae5d4b4fd20fb9ffeab56c2ff8adfbc71cbb982cf880efb2edc4a0de3a6",
+              "kind": "paper_concept",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme"
+            },
+            {
+              "id": "assertion:2c8edf4cab7702d04fbd5cc6ddb8810c6fccf1871dfbfa2e44e5955e10012fac",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme proves quotient-lifted ring-check special soundness"
+            }
+          ]
+        },
+        {
+          "claim_id": "042088bd68137dde9ad9134e56e2899443440edd803963750da5a930e19c0f37",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "bounds",
+          "object": "mixed-dimension quotient-lift check",
+          "attribution": "this paper",
+          "qualifiers": "For power-of-two ring dimensions, with matrices, witness, targets and degree-<d_b quotients fixed before uniform α ∈ E, a false block relation passes with probability at most (2d_max−1)/|E|; d_max = max_b d_b. This is a local algebraic bound, not full PCS security.",
+          "evidence": [
+            {
+              "chunk_id": "334b07505dc306441e338c90ad50c422aec3cf137639283a6268985b678237e3",
+              "page": 56,
+              "quote": "Fix the matrices, witness, targets, and prover-supplied quotient vectors r (b) of degree less than db before sampling the single challenge α ∈ E.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=56",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=56"
+            },
+            {
+              "chunk_id": "334b07505dc306441e338c90ad50c422aec3cf137639283a6268985b678237e3",
+              "page": 56,
+              "quote": "If some block relation fails, then for any choice of quotients the identities (116) hold simultaneously for at most 2 dmax −1 values of α, where dmax := maxb db; equivalently, the step is 2dmax-special sound in α and a cheating witness passes the check at a uniformly sampled α ← E with probability at most (2 dmax − 1)/|E|.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=56",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=56"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:a56680c8e24cff2dbb02585d05c4a618ec766ecab9f72a5afc09da7ef9e0678b",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme limits packed-coordinate moment approximation"
+            },
+            {
+              "id": "concept:b2e5aae5d4b4fd20fb9ffeab56c2ff8adfbc71cbb982cf880efb2edc4a0de3a6",
+              "kind": "paper_concept",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme"
+            },
+            {
+              "id": "assertion:042088bd68137dde9ad9134e56e2899443440edd803963750da5a930e19c0f37",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme bounds mixed-dimension quotient-lift check"
+            }
+          ]
+        },
+        {
+          "claim_id": "827b82e9cd1bc0d2b48f0e3357bfc10eb0378b92d6bd579a8045b2a1368fba77",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "uses technique",
+          "object": "exact Euclidean response norm check",
+          "attribution": "this paper",
+          "qualifiers": "On a nonterminal Euclidean route, accepting range and norm checks, Stage 2 binding and integer reconstruction imply Eint(ẑ) = Eresp ≤ Smax and ||z||²₂,coef ≤ Eresp, apart from the specified algebraic errors. The terminal computes the integer square sum directly. The local checks are information-theoretic; complete Fiat–Shamir knowledge soundness additionally requires the scheduled Module-SIS assumptions and the classical random-oracle model.",
+          "evidence": [
+            {
+              "chunk_id": "2369ac0a9ab49b99ea10b75a5bb0c47f5ea06265fe12afaa8ad47ef77d8336dc",
+              "page": 90,
+              "quote": "Apart from the ordinary sum-check extraction errors, an accepting range check, Stage 1 norm check, Stage 2 binding to the response digits, and integer reconstruction imply",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=90",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=90"
+            },
+            {
+              "chunk_id": "2369ac0a9ab49b99ea10b75a5bb0c47f5ea06265fe12afaa8ad47ef77d8336dc",
+              "page": 90,
+              "quote": "At the Akita terminal, the verifier obtains (184) by decoding the response and computing the integer square sum directly, with no sum-check or random-linear-combination error.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=90",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=90"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:a56680c8e24cff2dbb02585d05c4a618ec766ecab9f72a5afc09da7ef9e0678b",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme limits packed-coordinate moment approximation"
+            },
+            {
+              "id": "concept:b2e5aae5d4b4fd20fb9ffeab56c2ff8adfbc71cbb982cf880efb2edc4a0de3a6",
+              "kind": "paper_concept",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme"
+            },
+            {
+              "id": "assertion:827b82e9cd1bc0d2b48f0e3357bfc10eb0378b92d6bd579a8045b2a1368fba77",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme uses technique exact Euclidean response norm check"
+            }
+          ]
+        },
+        {
+          "claim_id": "00c7be2b0dd212fc2e4f389cb5658b4fea670def2fec1d47a83c943a87e681fa",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "characterizes",
+          "object": "honest response-stage nonce exhaustion",
+          "attribution": "this paper",
+          "qualifiers": "For fixed reachable honest prefix τ and N_try,h distinct nonce trials, independent runs fail with probability q_h(τ)^{N_try,h}; source vectors stay fixed across trials.",
+          "evidence": [
+            {
+              "chunk_id": "0cdcba6659f9017c45725865549091cda4a31c65eecb46e4386b2236f4b4012e",
+              "page": 72,
+              "quote": "Conditioned on this prefix, an honest prover allowed Ntry,h distinct nonce trials fails to produce an admissible response tuple with probability\n\nqh(τ ) Ntry,h .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=72",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=72"
+            },
+            {
+              "chunk_id": "0cdcba6659f9017c45725865549091cda4a31c65eecb46e4386b2236f4b4012e",
+              "page": 72,
+              "quote": "Distinct nonce inputs give independent runs of the same bounded challenge sampler, while τ , and hence every source vector, stays fixed.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=72",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=72"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:a56680c8e24cff2dbb02585d05c4a618ec766ecab9f72a5afc09da7ef9e0678b",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme limits packed-coordinate moment approximation"
+            },
+            {
+              "id": "concept:b2e5aae5d4b4fd20fb9ffeab56c2ff8adfbc71cbb982cf880efb2edc4a0de3a6",
+              "kind": "paper_concept",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme"
+            },
+            {
+              "id": "assertion:00c7be2b0dd212fc2e4f389cb5658b4fea670def2fec1d47a83c943a87e681fa",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme characterizes honest response-stage nonce exhaustion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "id": "2026/1701",
+      "title": "DTRU: A Versatile, Compact, Simple, and Robust NTRU KEM with Double $E_8$ Encoding",
+      "pdf_sha256": "9fd53f8fc4b4cfaafc19fa3c4dde9fe7e69753509ee9cb7c08fa8b956bbf6678",
+      "source_url": "https://eprint.iacr.org/2026/1701",
+      "download_url": "http://192.168.1.112:8765/v1/papers/2026/1701/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5",
+      "route": "matched_claim",
+      "score_type": "claim_rrf",
+      "score": 0.024186704384724186,
+      "path": [],
+      "claims": [
+        {
+          "claim_id": "5ad94d25b31df7729b71a6bc0103bb20bfaf9df7dc6bfd9ee83528e1b3032996",
+          "paper_id": "2026/1701",
+          "subject": "DTRU: A Versatile, Compact, Simple, and Robust NTRU KEM with Double $E_8$ Encoding",
+          "relation": "provides",
+          "object": "double E8 decryption-failure probability analysis",
+          "attribution": "this paper",
+          "qualifiers": "Numerical evaluation uses an independent Gaussian approximation for the 16 coefficients per block and a union bound. For unequal variances in tricyclotomic rings and LPPNF it matches two moments to a scaled chi-squared law; in power-of-two rings the common variance gives 16 degrees of freedom. Eliminating the independence assumption remains open.",
+          "evidence": [
+            {
+              "chunk_id": "7a3e222243de564808a8dc10350aab4aeaabd6284fa594aa8f4328700e7da443",
+              "page": 13,
+              "quote": "To estimate the decryption failure probability δ, we treat the 16 coefficients of each decoding block as asymptotically independent.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1701/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=13",
+              "source_page_url": "https://eprint.iacr.org/2026/1701.pdf#page=13"
+            },
+            {
+              "chunk_id": "7a3e222243de564808a8dc10350aab4aeaabd6284fa594aa8f4328700e7da443",
+              "page": 13,
+              "quote": "We stress that fully eliminating the independence assumption for highdimensional lattice codes remains an open problem",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1701/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=13",
+              "source_page_url": "https://eprint.iacr.org/2026/1701.pdf#page=13"
+            },
+            {
+              "chunk_id": "df6e0b00ef09e353d9b15e2d7e345281b1f1607da2038766548a6f99c6cbc2df",
+              "page": 14,
+              "quote": "For the tricyclotomic ring and LPPNF, the variances vi,j within one block need not be equal. Our DFR evaluation therefore matches the first two moments of this generalized chi-squared variable with a scaled chi-squared variable λiχ 2 (νi).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1701/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=14",
+              "source_page_url": "https://eprint.iacr.org/2026/1701.pdf#page=14"
+            },
+            {
+              "chunk_id": "df6e0b00ef09e353d9b15e2d7e345281b1f1607da2038766548a6f99c6cbc2df",
+              "page": 14,
+              "quote": "In the power-of-two cyclotomic ring, all 16 variances in a block are equal to a common value σ 2 Err. Hence νi = 16 and λi = σ 2 Err, recovering the usual approximation Qi ≈ σ 2 Errχ 2 (16).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1701/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=14",
+              "source_page_url": "https://eprint.iacr.org/2026/1701.pdf#page=14"
+            }
+          ]
+        }
+      ],
+      "supporting_claims": [
+        {
+          "claim_id": "1f23d9fd652e0c661ef49c703520d37893c783f65266d49a7c142f837494edfb",
+          "paper_id": "2026/1701",
+          "subject": "DTRU: A Versatile, Compact, Simple, and Robust NTRU KEM with Double $E_8$ Encoding",
+          "relation": "derives",
+          "object": "decryption-failure upper bound from block noise",
+          "attribution": "this paper",
+          "qualifiers": "For the ring-specific error vectors in Theorem 1, decryption succeeds if every block's modular Euclidean noise norm is strictly below (q−1)/√2; the probability hypothesis for the stated δ bound is garbled: formula unverified (OCR), see page 12.",
+          "evidence": [
+            {
+              "chunk_id": "688497b5dfeb7e82878e14b3957c4f94a222ce4e342e1f5e27ab3fc0f9b9777a",
+              "page": 12,
+              "quote": "Under the placement map (1), the noise affecting the i-th scaled codeword is exactly $\\mathbf { E r r } ^ { ( i ) } .$ By the minimum-distance property of the scaled code, if",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1701/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=12",
+              "source_page_url": "https://eprint.iacr.org/2026/1701.pdf#page=12"
+            },
+            {
+              "chunk_id": "a0083f882f3b4ae7f6823bea253a455013f3236b73f58529cb66fab1b231b80c",
+              "page": 10,
+              "quote": "the closest codeword to the received vector must be the transmitted codeword, ensuring correct decoding.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1701/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=10",
+              "source_page_url": "https://eprint.iacr.org/2026/1701.pdf#page=10"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:5ad94d25b31df7729b71a6bc0103bb20bfaf9df7dc6bfd9ee83528e1b3032996",
+              "kind": "assertion",
+              "label": "DTRU: A Versatile, Compact, Simple, and Robust NTRU KEM with Double $E_8$ Encoding provides double E8 decryption-failure probability analysis"
+            },
+            {
+              "id": "concept:563bbc873560b88adbce49627f5cbf028d5ee513c1af6936bd3174fb2d938c02",
+              "kind": "paper_concept",
+              "label": "DTRU: A Versatile, Compact, Simple, and Robust NTRU KEM with Double $E_8$ Encoding"
+            },
+            {
+              "id": "assertion:1f23d9fd652e0c661ef49c703520d37893c783f65266d49a7c142f837494edfb",
+              "kind": "assertion",
+              "label": "DTRU: A Versatile, Compact, Simple, and Robust NTRU KEM with Double $E_8$ Encoding derives decryption-failure upper bound from block noise"
+            }
+          ]
+        },
+        {
+          "claim_id": "43f3a1d83e2ff5713cea034774b24c25fea6275241e35cac7e3236aa283f7fdd",
+          "paper_id": "2026/1701",
+          "subject": "DTRU: A Versatile, Compact, Simple, and Robust NTRU KEM with Double $E_8$ Encoding",
+          "relation": "reports",
+          "object": "estimated decryption-failure probabilities",
+          "attribution": "this paper",
+          "qualifiers": "For selected Table 2 parameter sets across security levels, approximately 2^−134 to 2^−204; authors estimate worst-message failure rates increase by at most about 2^20 over average-case rates. Estimates use the independent Gaussian approximation and are not assumption-free exact probabilities.",
+          "evidence": [
+            {
+              "chunk_id": "df6e0b00ef09e353d9b15e2d7e345281b1f1607da2038766548a6f99c6cbc2df",
+              "page": 14,
+              "quote": "Our decryption failure rate (DFR) analysis, detailed in Table 2, demonstrates that the selected parameters achieve failure probabilities in the range of 2 −134 to 2 −204 across different security levels.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1701/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=14",
+              "source_page_url": "https://eprint.iacr.org/2026/1701.pdf#page=14"
+            },
+            {
+              "chunk_id": "df6e0b00ef09e353d9b15e2d7e345281b1f1607da2038766548a6f99c6cbc2df",
+              "page": 14,
+              "quote": "the failure rates increase by no more than a factor of approximately 2 20 compared to average-case scenarios",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1701/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=14",
+              "source_page_url": "https://eprint.iacr.org/2026/1701.pdf#page=14"
+            },
+            {
+              "chunk_id": "7a3e222243de564808a8dc10350aab4aeaabd6284fa594aa8f4328700e7da443",
+              "page": 13,
+              "quote": "To estimate the decryption failure probability δ, we treat the 16 coefficients of each decoding block as asymptotically independent.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1701/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=13",
+              "source_page_url": "https://eprint.iacr.org/2026/1701.pdf#page=13"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:5ad94d25b31df7729b71a6bc0103bb20bfaf9df7dc6bfd9ee83528e1b3032996",
+              "kind": "assertion",
+              "label": "DTRU: A Versatile, Compact, Simple, and Robust NTRU KEM with Double $E_8$ Encoding provides double E8 decryption-failure probability analysis"
+            },
+            {
+              "id": "concept:563bbc873560b88adbce49627f5cbf028d5ee513c1af6936bd3174fb2d938c02",
+              "kind": "paper_concept",
+              "label": "DTRU: A Versatile, Compact, Simple, and Robust NTRU KEM with Double $E_8$ Encoding"
+            },
+            {
+              "id": "assertion:43f3a1d83e2ff5713cea034774b24c25fea6275241e35cac7e3236aa283f7fdd",
+              "kind": "assertion",
+              "label": "DTRU: A Versatile, Compact, Simple, and Robust NTRU KEM with Double $E_8$ Encoding reports estimated decryption-failure probabilities"
+            }
+          ]
+        },
+        {
+          "claim_id": "c510439ecd6ebb2787b6a280ce25d7d0ff65a2a1c71227578c14d6bb0e599076",
+          "paper_id": "2026/1701",
+          "subject": "DTRU: A Versatile, Compact, Simple, and Robust NTRU KEM with Double $E_8$ Encoding",
+          "relation": "uses technique",
+          "object": "RLWE-to-LWE transformation",
+          "attribution": "this paper",
+          "qualifiers": "Used for concrete analysis with standard lattice reduction; authors acknowledge known weak RLWE instances where algebraic structure can be exploited. This conversion and its estimated attack costs do not establish RLWE hardness.",
+          "evidence": [
+            {
+              "chunk_id": "6c3e7eab4a7959139df628734ac31b0d04ced5f8892074b15380c7c763163a98",
+              "page": 16,
+              "quote": "Since standard lattice reduction algorithms like BKZ cannot directly exploit the algebraic structure of RLWE, except for certain weak instances identified in [8,16], we first transform the RLWE instance into an equivalent LWE instance for analysis.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1701/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=16",
+              "source_page_url": "https://eprint.iacr.org/2026/1701.pdf#page=16"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:5ad94d25b31df7729b71a6bc0103bb20bfaf9df7dc6bfd9ee83528e1b3032996",
+              "kind": "assertion",
+              "label": "DTRU: A Versatile, Compact, Simple, and Robust NTRU KEM with Double $E_8$ Encoding provides double E8 decryption-failure probability analysis"
+            },
+            {
+              "id": "concept:563bbc873560b88adbce49627f5cbf028d5ee513c1af6936bd3174fb2d938c02",
+              "kind": "paper_concept",
+              "label": "DTRU: A Versatile, Compact, Simple, and Robust NTRU KEM with Double $E_8$ Encoding"
+            },
+            {
+              "id": "assertion:c510439ecd6ebb2787b6a280ce25d7d0ff65a2a1c71227578c14d6bb0e599076",
+              "kind": "assertion",
+              "label": "DTRU: A Versatile, Compact, Simple, and Robust NTRU KEM with Double $E_8$ Encoding uses technique RLWE-to-LWE transformation"
+            }
+          ]
+        },
+        {
+          "claim_id": "bac87d88fcda82638ee6d2b4ea1ed624d8cc46bf5a360576f5dc645637a065aa",
+          "paper_id": "2026/1701",
+          "subject": "DTRU: A Versatile, Compact, Simple, and Robust NTRU KEM with Double $E_8$ Encoding",
+          "relation": "uses technique",
+          "object": "Core-SVP and lattice-estimator attack-cost analysis",
+          "attribution": "this paper",
+          "qualifiers": "Concrete estimates for RLWE and NTRU, not proofs of hardness; assumes the geometric series model for reduced bases and uses default MATZOV BKZ costs with classical BDGL16 amortized list-decoding sieving and internally optimized primal and dual attack parameters.",
+          "evidence": [
+            {
+              "chunk_id": "6c3e7eab4a7959139df628734ac31b0d04ced5f8892074b15380c7c763163a98",
+              "page": 16,
+              "quote": "To evaluate the security strength of the RLWE problem, we adopt the Core-SVP framework and analyze various attack methodologies.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1701/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=16",
+              "source_page_url": "https://eprint.iacr.org/2026/1701.pdf#page=16"
+            },
+            {
+              "chunk_id": "6c3e7eab4a7959139df628734ac31b0d04ced5f8892074b15380c7c763163a98",
+              "page": 16,
+              "quote": "The reduced basis vectors follow the geometric series assumption, enabling estimation of the block size b required to solve the SVP, which provides the security estimate.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1701/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=16",
+              "source_page_url": "https://eprint.iacr.org/2026/1701.pdf#page=16"
+            },
+            {
+              "chunk_id": "a7f2030ae847cd8208264e01009860584b3b3968b84f50370a9318a46bebd48e",
+              "page": 17,
+              "quote": "All security estimates are computed with the estimator’s default settings: (1) BKZ cost model MATZOV [32], which accounts for amortized list-decoding sieving costs under the classical BDGL16 algorithm; (2) both primal and dual attacks are evaluated with internal parameter optimization to minimize the total attack cost; (3) all other parameters remain at their default values as specified in [2].",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1701/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=17",
+              "source_page_url": "https://eprint.iacr.org/2026/1701.pdf#page=17"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:5ad94d25b31df7729b71a6bc0103bb20bfaf9df7dc6bfd9ee83528e1b3032996",
+              "kind": "assertion",
+              "label": "DTRU: A Versatile, Compact, Simple, and Robust NTRU KEM with Double $E_8$ Encoding provides double E8 decryption-failure probability analysis"
+            },
+            {
+              "id": "concept:563bbc873560b88adbce49627f5cbf028d5ee513c1af6936bd3174fb2d938c02",
+              "kind": "paper_concept",
+              "label": "DTRU: A Versatile, Compact, Simple, and Robust NTRU KEM with Double $E_8$ Encoding"
+            },
+            {
+              "id": "assertion:bac87d88fcda82638ee6d2b4ea1ed624d8cc46bf5a360576f5dc645637a065aa",
+              "kind": "assertion",
+              "label": "DTRU: A Versatile, Compact, Simple, and Robust NTRU KEM with Double $E_8$ Encoding uses technique Core-SVP and lattice-estimator attack-cost analysis"
+            }
+          ]
+        },
+        {
+          "claim_id": "857d6b146805376bf8629110da39da33e718f68a1feb192d9c207e1a5a86b190",
+          "paper_id": "2026/1701",
+          "subject": "DTRU: A Versatile, Compact, Simple, and Robust NTRU KEM with Double $E_8$ Encoding",
+          "relation": "uses technique",
+          "object": "centered binomial noise distributions",
+          "attribution": "this paper",
+          "qualifiers": "Recommended configurations avoid sparse distributions; the centered-binomial parameter is at least 2 for most configurations, not necessarily all. DTRU-1024′ uses minimal sparsity solely for benchmarking.",
+          "evidence": [
+            {
+              "chunk_id": "342d1c12ebf8d849e2397e67ed3e8dee369527ede4c87b02ebb6f69400b774a5",
+              "page": 3,
+              "quote": "the exclusion of sparse noise distributions through centered binomial distributions (parameter at least 2 for most configurations).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1701/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=3",
+              "source_page_url": "https://eprint.iacr.org/2026/1701.pdf#page=3"
+            },
+            {
+              "chunk_id": "2e42fe954ddc6506cb142d8a026f5964cfe56dc4d5e96234aaa3fc2386095309",
+              "page": 4,
+              "quote": "we include DTRU-1024′ which employs minimal sparsity solely for benchmarking purposes, while our recommended configurations avoid sparse distributions entirely.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1701/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=4",
+              "source_page_url": "https://eprint.iacr.org/2026/1701.pdf#page=4"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:5ad94d25b31df7729b71a6bc0103bb20bfaf9df7dc6bfd9ee83528e1b3032996",
+              "kind": "assertion",
+              "label": "DTRU: A Versatile, Compact, Simple, and Robust NTRU KEM with Double $E_8$ Encoding provides double E8 decryption-failure probability analysis"
+            },
+            {
+              "id": "concept:563bbc873560b88adbce49627f5cbf028d5ee513c1af6936bd3174fb2d938c02",
+              "kind": "paper_concept",
+              "label": "DTRU: A Versatile, Compact, Simple, and Robust NTRU KEM with Double $E_8$ Encoding"
+            },
+            {
+              "id": "assertion:857d6b146805376bf8629110da39da33e718f68a1feb192d9c207e1a5a86b190",
+              "kind": "assertion",
+              "label": "DTRU: A Versatile, Compact, Simple, and Robust NTRU KEM with Double $E_8$ Encoding uses technique centered binomial noise distributions"
+            }
+          ]
+        },
+        {
+          "claim_id": "32ae6eb428d7a773ff83ba5956f658598a23f65794d3cd8c355632b222034ed3",
+          "paper_id": "2026/1701",
+          "subject": "DTRU: A Versatile, Compact, Simple, and Robust NTRU KEM with Double $E_8$ Encoding",
+          "relation": "proposes",
+          "object": "tricyclotomic-ring DTRU",
+          "attribution": "this paper",
+          "qualifiers": "Primary instantiation uses Zq[x]/(x^n − x^(n/2) + 1), with n = 2^e 3^ℓ, and is presented for classical security levels 128, 192, 256, 384 and 512 bits; these are target levels supported by concrete estimates, not unconditional hardness guarantees.",
+          "evidence": [
+            {
+              "chunk_id": "1fee9a40aa38c7cb860c6eacf21ea122e99ac67290480b0526548504365f03a5",
+              "page": 2,
+              "quote": "Our primary instantiation utilizes tricyclotomic rings (Zq[x]/(x n−x n/2+ 1 https://www.niccs.org.cn/niccs/",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1701/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=2",
+              "source_page_url": "https://eprint.iacr.org/2026/1701.pdf#page=2"
+            },
+            {
+              "chunk_id": "342d1c12ebf8d849e2397e67ed3e8dee369527ede4c87b02ebb6f69400b774a5",
+              "page": 3,
+              "quote": "1), following the approach in [31]), which enables seamless support for classical security levels spanning 128, 192, 256, 384, and 512 bits.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1701/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=3",
+              "source_page_url": "https://eprint.iacr.org/2026/1701.pdf#page=3"
+            },
+            {
+              "chunk_id": "9f9a891d4ac01a9e36d670691482c216fb26927d647317821f9121881d5b05ed",
+              "page": 5,
+              "quote": "Throughout, we primarily consider the cyclotomic ring Rq = Zq[x]/(x n − x n/2 + 1) with n = 2e3 ℓ .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1701/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=5",
+              "source_page_url": "https://eprint.iacr.org/2026/1701.pdf#page=5"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:5ad94d25b31df7729b71a6bc0103bb20bfaf9df7dc6bfd9ee83528e1b3032996",
+              "kind": "assertion",
+              "label": "DTRU: A Versatile, Compact, Simple, and Robust NTRU KEM with Double $E_8$ Encoding provides double E8 decryption-failure probability analysis"
+            },
+            {
+              "id": "concept:563bbc873560b88adbce49627f5cbf028d5ee513c1af6936bd3174fb2d938c02",
+              "kind": "paper_concept",
+              "label": "DTRU: A Versatile, Compact, Simple, and Robust NTRU KEM with Double $E_8$ Encoding"
+            },
+            {
+              "id": "assertion:32ae6eb428d7a773ff83ba5956f658598a23f65794d3cd8c355632b222034ed3",
+              "kind": "assertion",
+              "label": "DTRU: A Versatile, Compact, Simple, and Robust NTRU KEM with Double $E_8$ Encoding proposes tricyclotomic-ring DTRU"
+            }
+          ]
+        },
+        {
+          "claim_id": "598b3e43f866437a7ed8567530456d930f5ec79696e390584e4d3aadfa32ab0f",
+          "paper_id": "2026/1701",
+          "subject": "DTRU: A Versatile, Compact, Simple, and Robust NTRU KEM with Double $E_8$ Encoding",
+          "relation": "claims reduction proving",
+          "object": "DTRU.PKE IND-CPA security",
+          "attribution": "this paper",
+          "qualifiers": "Theorem 2 claims standard-model IND-CPA security against probabilistic polynomial-time adversaries, including adaptive encryption queries, under decisional NTRU for key distributions Ψf, Ψg and decisional RLWE for encryption distributions Ψr, Ψe. The paper states an advantage bound equal to the sum of the respective NTRU and RLWE advantages; its proof replaces h=g/f by uniform, then hr+e by uniform.",
+          "evidence": [
+            {
+              "chunk_id": "df6e0b00ef09e353d9b15e2d7e345281b1f1607da2038766548a6f99c6cbc2df",
+              "page": 14,
+              "quote": "Then, under the Decisional NTRU assumption and RLWE assumption, our DTRU.PKE scheme is IND-CPA secure in the standard model.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1701/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=14",
+              "source_page_url": "https://eprint.iacr.org/2026/1701.pdf#page=14"
+            },
+            {
+              "chunk_id": "f7c6c8e800ca42e9c3293f6051b4ab23d8a1b2436cbb8f733f52e7f32422348b",
+              "page": 22,
+              "quote": "The adversary A is allowed to make adaptive encryption queries to the challenger, who responds by running the Enc algorithm.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1701/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=22",
+              "source_page_url": "https://eprint.iacr.org/2026/1701.pdf#page=22"
+            },
+            {
+              "chunk_id": "f7c6c8e800ca42e9c3293f6051b4ab23d8a1b2436cbb8f733f52e7f32422348b",
+              "page": 22,
+              "quote": "AdvIND-CPA DTRU.PKE(A) = Pr[S0] − 2 1 ≤ |Pr[S0] − Pr[S1]| + |Pr[S1] − Pr[S2]| ≤ AdvNTRU Ψf ,Ψg (B) + AdvRLWE Ψr,Ψe (C).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1701/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=22",
+              "source_page_url": "https://eprint.iacr.org/2026/1701.pdf#page=22"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:5ad94d25b31df7729b71a6bc0103bb20bfaf9df7dc6bfd9ee83528e1b3032996",
+              "kind": "assertion",
+              "label": "DTRU: A Versatile, Compact, Simple, and Robust NTRU KEM with Double $E_8$ Encoding provides double E8 decryption-failure probability analysis"
+            },
+            {
+              "id": "concept:563bbc873560b88adbce49627f5cbf028d5ee513c1af6936bd3174fb2d938c02",
+              "kind": "paper_concept",
+              "label": "DTRU: A Versatile, Compact, Simple, and Robust NTRU KEM with Double $E_8$ Encoding"
+            },
+            {
+              "id": "assertion:598b3e43f866437a7ed8567530456d930f5ec79696e390584e4d3aadfa32ab0f",
+              "kind": "assertion",
+              "label": "DTRU: A Versatile, Compact, Simple, and Robust NTRU KEM with Double $E_8$ Encoding claims reduction proving DTRU.PKE IND-CPA security"
+            }
+          ]
+        },
+        {
+          "claim_id": "7d3767c49855c0eba0b2376a6eecadf96c2970bb948d56a20fbb3bee3e25e259",
+          "paper_id": "2026/1701",
+          "subject": "DTRU: A Versatile, Compact, Simple, and Robust NTRU KEM with Double $E_8$ Encoding",
+          "relation": "proposes",
+          "object": "DTRU-Prime",
+          "attribution": "this paper",
+          "qualifiers": "Uses LPPNF Zq[x]/(x^n − x − 1); its subring- and subfield-free structure is a conservative defense against potential algebraic attacks, not a proof that attacks are impossible.",
+          "evidence": [
+            {
+              "chunk_id": "342d1c12ebf8d849e2397e67ed3e8dee369527ede4c87b02ebb6f69400b774a5",
+              "page": 3,
+              "quote": "we introduce DTRU-Prime, which operates on large-Galois-group prime-degree prime-ideal number fields (LPPNF, specifically Zq[x]/(x n −x−1)) to provide conservative defense against potential algebraic attacks through subring- and subfield-free structures.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1701/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=3",
+              "source_page_url": "https://eprint.iacr.org/2026/1701.pdf#page=3"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:5ad94d25b31df7729b71a6bc0103bb20bfaf9df7dc6bfd9ee83528e1b3032996",
+              "kind": "assertion",
+              "label": "DTRU: A Versatile, Compact, Simple, and Robust NTRU KEM with Double $E_8$ Encoding provides double E8 decryption-failure probability analysis"
+            },
+            {
+              "id": "concept:563bbc873560b88adbce49627f5cbf028d5ee513c1af6936bd3174fb2d938c02",
+              "kind": "paper_concept",
+              "label": "DTRU: A Versatile, Compact, Simple, and Robust NTRU KEM with Double $E_8$ Encoding"
+            },
+            {
+              "id": "assertion:7d3767c49855c0eba0b2376a6eecadf96c2970bb948d56a20fbb3bee3e25e259",
+              "kind": "assertion",
+              "label": "DTRU: A Versatile, Compact, Simple, and Robust NTRU KEM with Double $E_8$ Encoding proposes DTRU-Prime"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "id": "2026/1022",
+      "title": "Thorns in Polynomial Convolution: Correlation, Large Deviations, and Applications",
+      "pdf_sha256": "d1b5bc1809217de7b155a50b8c83a9c5c88d6750c2ba73865320f51c1adc6b27",
+      "source_url": "https://eprint.iacr.org/2026/1022",
+      "download_url": "http://192.168.1.112:8765/v1/papers/2026/1022/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5",
+      "route": "matched_claim",
+      "score_type": "claim_rrf",
+      "score": 0.02400304800609601,
+      "path": [],
+      "claims": [
+        {
+          "claim_id": "e5d1d4986cfed66085d7c3abe4eb9eb376d223dc4ff379381e9ed56be6b9324d",
+          "paper_id": "2026/1022",
+          "subject": "Thorns in Polynomial Convolution: Correlation, Large Deviations, and Applications",
+          "relation": "identifies limitations of",
+          "object": "coefficient-independence-based decryption failure estimates",
+          "attribution": "this paper",
+          "qualifiers": "In structured lattice encryption, convolution-induced correlations can cause underestimated decryption failure rates and overestimated security; under a chosen-ciphertext failure-observation model failing ciphertexts can leak secret-key information. No computational hardness assumption or more specific oracle is stated for this observation.",
+          "evidence": [
+            {
+              "chunk_id": "dbf7be00f7715dc0c2f4d17c90c9a955975ea5327f6c6786264ad3d21e9b62a2",
+              "page": 1,
+              "quote": "These correlations can create a non-negligible gap between independence-based estimates and empirical failure rates, leading to underestimated DFRs, overestimated security levels, and exploitable attack surfaces.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1022/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=1",
+              "source_page_url": "https://eprint.iacr.org/2026/1022.pdf#page=1"
+            },
+            {
+              "chunk_id": "acf11a43c9e2d0243fcc672cdb140f6e4872fe755eb7d27c0206b302bbd12670",
+              "page": 2,
+              "quote": "The ciphertext that fails to decrypt would leak information about the secret key, and there have been a lot of failure-based CCA attacks on lattice-based KEMs [13,14,10,9,11] and FHE schemes [15,3,4,18].",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1022/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=2",
+              "source_page_url": "https://eprint.iacr.org/2026/1022.pdf#page=2"
+            }
+          ]
+        },
+        {
+          "claim_id": "84880bb3ed133af442332966ed435284cd2a5de4e52a94181d0d72ba08406385",
+          "paper_id": "2026/1022",
+          "subject": "Thorns in Polynomial Convolution: Correlation, Large Deviations, and Applications",
+          "relation": "proposes",
+          "object": "generalized decryption-failure attack strategy",
+          "attribution": "this paper",
+          "qualifiers": "Extends Guo et al.'s LAC failure-based chosen-ciphertext strategy by seeking a common embedding index i with large |σᵢ(s)| and |σᵢ(e)|; the authors report failure probability significantly above the independence estimate. Type 1/2 correspond to index 1 and Type 1b/2b to n/2. No hardness assumption or exact failure-oracle interface is specified.",
+          "evidence": [
+            {
+              "chunk_id": "052a6a3df546246ffd9503990e1908602ddc7c9e5ad75ec5527176b21842a56f",
+              "page": 8,
+              "quote": "our theoretical framework enables a straightforward generalization of the attack proposed in [13]. Specifically, by finding an index i such that both |σi(s)| and |σi(e)| are large, one can achieve a decryption failure probability significantly higher than the value predicted under the independence assumption, thereby making the attack effective.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1022/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=8",
+              "source_page_url": "https://eprint.iacr.org/2026/1022.pdf#page=8"
+            },
+            {
+              "chunk_id": "a87b257be9f538a296e2dcf4e0cc17f284dbd999d50569aac0bbb2d311e0377e",
+              "page": 22,
+              "quote": "We demonstrate that the constraints of Type 1 and Type 2 naturally lead to large values of |σ1(s)| and |σ1(e)| simultaneously. Similarly, the constraints corresponding to Type 1b and Type 2b result in large magnitudes of |σn/2(s)| and |σn/2(e)|.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1022/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=22",
+              "source_page_url": "https://eprint.iacr.org/2026/1022.pdf#page=22"
+            }
+          ]
+        },
+        {
+          "claim_id": "fa41229eb29542a10f97697321a4fe0c10f772c67ec9508df47cec40dd113474",
+          "paper_id": "2026/1022",
+          "subject": "Thorns in Polynomial Convolution: Correlation, Large Deviations, and Applications",
+          "relation": "compares with the true distribution",
+          "object": "coefficient-independence approximation to Gaussian convolution noise",
+          "attribution": "this paper",
+          "qualifiers": "In the analyzed cyclotomic Gaussian-product model, the approximation treats the nonredundant embedded components as i.i.d. complex Gaussian, whereas their true magnitudes follow product-Gaussian marginals; phases and embedding dependence match. The paper reports almost-always norm underestimation at practical scales, illustrating σ=10; intersecting densities do not establish pointwise underestimation for every sample or threshold.",
+          "evidence": [
+            {
+              "chunk_id": "052a6a3df546246ffd9503990e1908602ddc7c9e5ad75ec5527176b21842a56f",
+              "page": 8,
+              "quote": "The independence assumption implicitly treats σ(s · e) as an i.i.d. complex Gaussian vector. By contrast, the only deviation from the true distribution lies in the marginal distribution of the magnitudes of these components. Under practical parameter choices, this mischaracterization consistently underestimates the magnitude of each component of σ(s · e).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1022/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=8",
+              "source_page_url": "https://eprint.iacr.org/2026/1022.pdf#page=8"
+            },
+            {
+              "chunk_id": "e93c13d45a7c914a0b1a95526109f701ce543ccf83ec16a6ad13642fdd7a7f8a",
+              "page": 32,
+              "quote": "The two densities fassum(r) and freal(r) intersect at only two points, and the first intersection point approaches zero as σ grows.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1022/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=32",
+              "source_page_url": "https://eprint.iacr.org/2026/1022.pdf#page=32"
+            },
+            {
+              "chunk_id": "e93c13d45a7c914a0b1a95526109f701ce543ccf83ec16a6ad13642fdd7a7f8a",
+              "page": 32,
+              "quote": "Figure 4 plots fassum(r) and freal(r) for σ = 10. In this case, the first intersection is nearly invisible near the origin, demonstrating that the independence assumption almost always underestimates the noise norm under practical parameter choices.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1022/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=32",
+              "source_page_url": "https://eprint.iacr.org/2026/1022.pdf#page=32"
+            }
+          ]
+        }
+      ],
+      "supporting_claims": [
+        {
+          "claim_id": "2ccc308fb8948e59c5cfa2e79352a375e067653fad3bd3940f59dc5db720f50f",
+          "paper_id": "2026/1022",
+          "subject": "Thorns in Polynomial Convolution: Correlation, Large Deviations, and Applications",
+          "relation": "provides",
+          "object": "thorn-based explanation of decryption-failure CCA attacks",
+          "attribution": "this paper",
+          "qualifiers": "The authors analyze existing failure-based chosen-ciphertext attacks, using Guo et al.'s LAC attack as an example: noise near thorns has strong correlations that facilitate failures. This is not a proof that every possible failure attack must use thorns; no computational hardness assumption or exact oracle interface is specified.",
+          "evidence": [
+            {
+              "chunk_id": "4c1ef1b0093d9b79edbd1e7418a25c671cd370400487fe982f6dd3c399a11284",
+              "page": 4,
+              "quote": "We revisit existing decryption-failure-based CCA attacks, and verify that the feasibility of these attacks essentially relies on noise samples falling close to the aforementioned thorns and exhibiting strong correlation.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1022/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=4",
+              "source_page_url": "https://eprint.iacr.org/2026/1022.pdf#page=4"
+            },
+            {
+              "chunk_id": "ad69ada43615fe4717ea381da4753cb2b4eb870fe37444877053f6eb65c943b9",
+              "page": 7,
+              "quote": "We take the attack on LAC proposed by Guo et al. [13] as an example, and again focus our analysis on the term s · e.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1022/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=7",
+              "source_page_url": "https://eprint.iacr.org/2026/1022.pdf#page=7"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:e5d1d4986cfed66085d7c3abe4eb9eb376d223dc4ff379381e9ed56be6b9324d",
+              "kind": "assertion",
+              "label": "Thorns in Polynomial Convolution: Correlation, Large Deviations, and Applications identifies limitations of coefficient-independence-based decryption failure estimates"
+            },
+            {
+              "id": "concept:3be3ddf6fcbdc05ab30177e6ab787c700c85f51d610554b86c8e9f4f6f8aabd2",
+              "kind": "paper_concept",
+              "label": "Thorns in Polynomial Convolution: Correlation, Large Deviations, and Applications"
+            },
+            {
+              "id": "assertion:2ccc308fb8948e59c5cfa2e79352a375e067653fad3bd3940f59dc5db720f50f",
+              "kind": "assertion",
+              "label": "Thorns in Polynomial Convolution: Correlation, Large Deviations, and Applications provides thorn-based explanation of decryption-failure CCA attacks"
+            }
+          ]
+        },
+        {
+          "claim_id": "e6706283884e32331b5bdaba7cb96db26e19151c34c1a9c58d7c3f234b92f766",
+          "paper_id": "2026/1022",
+          "subject": "Thorns in Polynomial Convolution: Correlation, Large Deviations, and Applications",
+          "relation": "derives",
+          "object": "Gaussian convolution-product coefficient norm density",
+          "attribution": "this paper",
+          "qualifiers": "For K≃Q[x]/(xⁿ+1), n a power of two, independent τ(a),τ(b)∼N(0,σ²Iₙ), and r≥0, f(r)=nr·g^{*(n/2)}(nr²/2), with g(t)=2/(n²σ⁴) K₀(2√t/(nσ²)), t≥0. This covers one Gaussian convolution product, not arbitrary complete scheme noise.",
+          "evidence": [
+            {
+              "chunk_id": "a24829bb3b680ecb6f4689eab85eecaa2f01357cfd4ea252176e251486957809",
+              "page": 29,
+              "quote": "Consider a number field K ∼= Q[x]/(x n + 1) where n is a power of two. For a, b ∈ KR, suppose that τ (a) and τ (b) are independently distributed as N (0, σ2 In). Then the probability density function of the ℓ2-norm of the coefficient vector of a · b is given by\n\nf∥τ(a·b)∥(r) = nr · g ∗(n/2)\u0012 nr2 2 \u0013 , r ≥ 0,",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1022/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=29",
+              "source_page_url": "https://eprint.iacr.org/2026/1022.pdf#page=29"
+            },
+            {
+              "chunk_id": "be448f49848c5da16f380bc067a1669286a078245137ec3b6cb48a5516edc41f",
+              "page": 30,
+              "quote": "The probability density function of σi(c) 2 is then given by\n\ng(r) := fσi(c) 2 (r) = 2 n2σ 4 K0 \u0012 2 nσ2 √ r \u0013 , r ≥ 0.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1022/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=30",
+              "source_page_url": "https://eprint.iacr.org/2026/1022.pdf#page=30"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:e5d1d4986cfed66085d7c3abe4eb9eb376d223dc4ff379381e9ed56be6b9324d",
+              "kind": "assertion",
+              "label": "Thorns in Polynomial Convolution: Correlation, Large Deviations, and Applications identifies limitations of coefficient-independence-based decryption failure estimates"
+            },
+            {
+              "id": "concept:3be3ddf6fcbdc05ab30177e6ab787c700c85f51d610554b86c8e9f4f6f8aabd2",
+              "kind": "paper_concept",
+              "label": "Thorns in Polynomial Convolution: Correlation, Large Deviations, and Applications"
+            },
+            {
+              "id": "assertion:e6706283884e32331b5bdaba7cb96db26e19151c34c1a9c58d7c3f234b92f766",
+              "kind": "assertion",
+              "label": "Thorns in Polynomial Convolution: Correlation, Large Deviations, and Applications derives Gaussian convolution-product coefficient norm density"
+            }
+          ]
+        },
+        {
+          "claim_id": "d59e263a759b41067b53ce3bfb054ebd84c84ef867d66c0d3b8793c78d889442",
+          "paper_id": "2026/1022",
+          "subject": "Thorns in Polynomial Convolution: Correlation, Large Deviations, and Applications",
+          "relation": "uses to transform multiplication into coordinatewise products",
+          "object": "reduced canonical embedding",
+          "attribution": "this paper",
+          "qualifiers": "For independent coefficient-Gaussian inputs with variance σ² in the power-of-two cyclotomic setting, each of the n/2 reduced coordinates of each input is independent CN(0,nσ²); product coordinates are independent products of two such variables.",
+          "evidence": [
+            {
+              "chunk_id": "dab856291f18347bc24c44f79b45ced4a6e84550f762f84b4455dfde374b10b4",
+              "page": 17,
+              "quote": "ρ(a)1, . . . , ρ(a)n/2 i.i.d. ∼ CN (0, nσ2 ).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1022/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=17",
+              "source_page_url": "https://eprint.iacr.org/2026/1022.pdf#page=17"
+            },
+            {
+              "chunk_id": "fdc74d9ce3b62ecee98dfbf36ab5d558ae238e663a7307d21ddf00e30bbd8026",
+              "page": 19,
+              "quote": "Therefore, the coordinates of ρ(c) are independent and identically distributed as the product of two independent CN (0, nσ2 ) variables.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1022/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=19",
+              "source_page_url": "https://eprint.iacr.org/2026/1022.pdf#page=19"
+            },
+            {
+              "chunk_id": "fdc74d9ce3b62ecee98dfbf36ab5d558ae238e663a7307d21ddf00e30bbd8026",
+              "page": 19,
+              "quote": "ρ(c) = ρ(a) ⊙ ρ(b).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1022/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=19",
+              "source_page_url": "https://eprint.iacr.org/2026/1022.pdf#page=19"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:e5d1d4986cfed66085d7c3abe4eb9eb376d223dc4ff379381e9ed56be6b9324d",
+              "kind": "assertion",
+              "label": "Thorns in Polynomial Convolution: Correlation, Large Deviations, and Applications identifies limitations of coefficient-independence-based decryption failure estimates"
+            },
+            {
+              "id": "concept:3be3ddf6fcbdc05ab30177e6ab787c700c85f51d610554b86c8e9f4f6f8aabd2",
+              "kind": "paper_concept",
+              "label": "Thorns in Polynomial Convolution: Correlation, Large Deviations, and Applications"
+            },
+            {
+              "id": "assertion:d59e263a759b41067b53ce3bfb054ebd84c84ef867d66c0d3b8793c78d889442",
+              "kind": "assertion",
+              "label": "Thorns in Polynomial Convolution: Correlation, Large Deviations, and Applications uses to transform multiplication into coordinatewise products reduced canonical embedding"
+            }
+          ]
+        },
+        {
+          "claim_id": "2dd1daa077cc84036fbc6d54700ea473bb4ebe96c3df7c99760580b1626e13ce",
+          "paper_id": "2026/1022",
+          "subject": "Thorns in Polynomial Convolution: Correlation, Large Deviations, and Applications",
+          "relation": "proves",
+          "object": "conditional spherical large-deviation principle under exponential radial tails",
+          "attribution": "this paper",
+          "qualifiers": "For Z of n independent copies of complex X with Lebesgue density f, assume c>0 and for every η>0 constants Mη>0 and 0<Cη−≤Cη+<∞ such that Cη− exp(−(c+η)|z|)≤f(z)≤Cη+ exp(−(c−η)|z|) for |z|≥Mη. The law of Z/||Z||₂ conditioned on ||Z||₂>R has speed R and good rate I(u)=c(||u||₁−1) on the complex unit sphere.",
+          "evidence": [
+            {
+              "chunk_id": "14e0e211e703ba31abba8283828ff68053cf6bd46dab4938e3f9e8659fecb1b7",
+              "page": 11,
+              "quote": "Assume that there exists a constant c > 0 such that for every η > 0 there exist constants Mη > 0 and 0 < C− η ≤ C η < ∞ satisfying +",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1022/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=11",
+              "source_page_url": "https://eprint.iacr.org/2026/1022.pdf#page=11"
+            },
+            {
+              "chunk_id": "14e0e211e703ba31abba8283828ff68053cf6bd46dab4938e3f9e8659fecb1b7",
+              "page": 11,
+              "quote": "C η − e −(c+η)|z| ≤ f(z) ≤ C η + e −(c−η)|z| ,",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1022/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=11",
+              "source_page_url": "https://eprint.iacr.org/2026/1022.pdf#page=11"
+            },
+            {
+              "chunk_id": "14e0e211e703ba31abba8283828ff68053cf6bd46dab4938e3f9e8659fecb1b7",
+              "page": 11,
+              "quote": "where X1, . . . , Xn are independent copies of X. For R > 0, define the conditional directional law µR on the complex unit sphere",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1022/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=11",
+              "source_page_url": "https://eprint.iacr.org/2026/1022.pdf#page=11"
+            },
+            {
+              "chunk_id": "14e0e211e703ba31abba8283828ff68053cf6bd46dab4938e3f9e8659fecb1b7",
+              "page": 11,
+              "quote": "I(u) := c(∥u∥1 − 1), u ∈ S C n−1 ,",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1022/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=11",
+              "source_page_url": "https://eprint.iacr.org/2026/1022.pdf#page=11"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:e5d1d4986cfed66085d7c3abe4eb9eb376d223dc4ff379381e9ed56be6b9324d",
+              "kind": "assertion",
+              "label": "Thorns in Polynomial Convolution: Correlation, Large Deviations, and Applications identifies limitations of coefficient-independence-based decryption failure estimates"
+            },
+            {
+              "id": "concept:3be3ddf6fcbdc05ab30177e6ab787c700c85f51d610554b86c8e9f4f6f8aabd2",
+              "kind": "paper_concept",
+              "label": "Thorns in Polynomial Convolution: Correlation, Large Deviations, and Applications"
+            },
+            {
+              "id": "assertion:2dd1daa077cc84036fbc6d54700ea473bb4ebe96c3df7c99760580b1626e13ce",
+              "kind": "assertion",
+              "label": "Thorns in Polynomial Convolution: Correlation, Large Deviations, and Applications proves conditional spherical large-deviation principle under exponential radial tails"
+            }
+          ]
+        },
+        {
+          "claim_id": "d884f9e6f55e43ddb670c4f0a2c5682e2d12ee3c573bf032430788a9aafb5396",
+          "paper_id": "2026/1022",
+          "subject": "Thorns in Polynomial Convolution: Correlation, Large Deviations, and Applications",
+          "relation": "generalizes",
+          "object": "correlation analysis in polynomial quotient rings",
+          "attribution": "this paper",
+          "qualifiers": "The authors claim that the core methodology applies to arbitrary Z[x]/⟨f(x)⟩; as an example they describe a discrete Fourier transform viewpoint and analogous Gaussian-product correlation conclusions for HQC's Z[x]/⟨xᵖ−1⟩. This is not a claim that every cyclotomic theorem holds unchanged in every quotient ring.",
+          "evidence": [
+            {
+              "chunk_id": "052a6a3df546246ffd9503990e1908602ddc7c9e5ad75ec5527176b21842a56f",
+              "page": 8,
+              "quote": "Our proposed correlation analysis is not limited to lattice-based cryptography, and its core methodology is applicable to arbitrary polynomial quotient rings Z[x]/⟨f(x)⟩.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1022/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=8",
+              "source_page_url": "https://eprint.iacr.org/2026/1022.pdf#page=8"
+            },
+            {
+              "chunk_id": "052a6a3df546246ffd9503990e1908602ddc7c9e5ad75ec5527176b21842a56f",
+              "page": 8,
+              "quote": "Accordingly, analogous correlation conclusions can be derived for the product of two Gaussian polynomials over Z[x]/⟨x p − 1⟩.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1022/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=8",
+              "source_page_url": "https://eprint.iacr.org/2026/1022.pdf#page=8"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:e5d1d4986cfed66085d7c3abe4eb9eb376d223dc4ff379381e9ed56be6b9324d",
+              "kind": "assertion",
+              "label": "Thorns in Polynomial Convolution: Correlation, Large Deviations, and Applications identifies limitations of coefficient-independence-based decryption failure estimates"
+            },
+            {
+              "id": "concept:3be3ddf6fcbdc05ab30177e6ab787c700c85f51d610554b86c8e9f4f6f8aabd2",
+              "kind": "paper_concept",
+              "label": "Thorns in Polynomial Convolution: Correlation, Large Deviations, and Applications"
+            },
+            {
+              "id": "assertion:d884f9e6f55e43ddb670c4f0a2c5682e2d12ee3c573bf032430788a9aafb5396",
+              "kind": "assertion",
+              "label": "Thorns in Polynomial Convolution: Correlation, Large Deviations, and Applications generalizes correlation analysis in polynomial quotient rings"
+            }
+          ]
+        },
+        {
+          "claim_id": "1684bccee3cb696c97f6b032906da7ee8cf43d3b49e9c21890755db717d43396",
+          "paper_id": "2026/1022",
+          "subject": "Thorns in Polynomial Convolution: Correlation, Large Deviations, and Applications",
+          "relation": "states limitations and experimental support for",
+          "object": "continuous spherical Gaussian analytical model",
+          "attribution": "this paper",
+          "qualifiers": "Practical discrete error distributions are not strictly equivalent to the ideal model; the authors report numerical agreement in tested discrete sub-Gaussian settings, not a theorem for all discrete distributions.",
+          "evidence": [
+            {
+              "chunk_id": "f85affca5abc4903c24d814b56596aacf028cca81cf9a9ab38893935398fe350",
+              "page": 5,
+              "quote": "We acknowledge that the discrete distribution of e adopted in practical schemes is not strictly equivalent to the ideal spherical Gaussian model used throughout our analysis.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1022/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=5",
+              "source_page_url": "https://eprint.iacr.org/2026/1022.pdf#page=5"
+            },
+            {
+              "chunk_id": "f85affca5abc4903c24d814b56596aacf028cca81cf9a9ab38893935398fe350",
+              "page": 5,
+              "quote": "we supplement numerical experiments demonstrating that when s and e are drawn from discrete sub-Gaussian distributions, the coefficients of s · e exhibit identical correlation behavior as observed under the spherical Gaussian setting.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1022/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=5",
+              "source_page_url": "https://eprint.iacr.org/2026/1022.pdf#page=5"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:e5d1d4986cfed66085d7c3abe4eb9eb376d223dc4ff379381e9ed56be6b9324d",
+              "kind": "assertion",
+              "label": "Thorns in Polynomial Convolution: Correlation, Large Deviations, and Applications identifies limitations of coefficient-independence-based decryption failure estimates"
+            },
+            {
+              "id": "concept:3be3ddf6fcbdc05ab30177e6ab787c700c85f51d610554b86c8e9f4f6f8aabd2",
+              "kind": "paper_concept",
+              "label": "Thorns in Polynomial Convolution: Correlation, Large Deviations, and Applications"
+            },
+            {
+              "id": "assertion:1684bccee3cb696c97f6b032906da7ee8cf43d3b49e9c21890755db717d43396",
+              "kind": "assertion",
+              "label": "Thorns in Polynomial Convolution: Correlation, Large Deviations, and Applications states limitations and experimental support for continuous spherical Gaussian analytical model"
+            }
+          ]
+        },
+        {
+          "claim_id": "723144c2153bd59d85f4c88f56c54c2c1036df94504d1efd0c93cf84397f2864",
+          "paper_id": "2026/1022",
+          "subject": "Thorns in Polynomial Convolution: Correlation, Large Deviations, and Applications",
+          "relation": "evaluates",
+          "object": "discrete polynomial convolution experiments",
+          "attribution": "this paper",
+          "qualifiers": "For Type 1 or Type 1b special segments fixed in both s and e at random starting positions, longer segments yielded vectors closer to their corresponding planes. Remaining entries were sampled independently as +1 or −1 with probability 1/4 each and 0 with probability 1/2; each violin plot used 2¹² samples. This is experimental evidence, not a universal discrete-distribution theorem.",
+          "evidence": [
+            {
+              "chunk_id": "b633706999d7a078b3df76c88f46738404a21a3b0af017dab0a10ba23b08a870",
+              "page": 28,
+              "quote": "For each test case, we first fix special segments with specified lengths and random starting positions, and then sample the remaining entries at random. A total of 2 12 samples are collected for each violin plot.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1022/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=28",
+              "source_page_url": "https://eprint.iacr.org/2026/1022.pdf#page=28"
+            },
+            {
+              "chunk_id": "b633706999d7a078b3df76c88f46738404a21a3b0af017dab0a10ba23b08a870",
+              "page": 28,
+              "quote": "each entry of s and e is independently assigned a value of 1 or −1 with probability 1/4 each, and 0 with probability 1/2.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1022/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=28",
+              "source_page_url": "https://eprint.iacr.org/2026/1022.pdf#page=28"
+            },
+            {
+              "chunk_id": "a24829bb3b680ecb6f4689eab85eecaa2f01357cfd4ea252176e251486957809",
+              "page": 29,
+              "quote": "as the length of the predefined special segment increases, sampled vectors gradually concentrate closer to the corresponding planes.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1022/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=29",
+              "source_page_url": "https://eprint.iacr.org/2026/1022.pdf#page=29"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:e5d1d4986cfed66085d7c3abe4eb9eb376d223dc4ff379381e9ed56be6b9324d",
+              "kind": "assertion",
+              "label": "Thorns in Polynomial Convolution: Correlation, Large Deviations, and Applications identifies limitations of coefficient-independence-based decryption failure estimates"
+            },
+            {
+              "id": "concept:3be3ddf6fcbdc05ab30177e6ab787c700c85f51d610554b86c8e9f4f6f8aabd2",
+              "kind": "paper_concept",
+              "label": "Thorns in Polynomial Convolution: Correlation, Large Deviations, and Applications"
+            },
+            {
+              "id": "assertion:723144c2153bd59d85f4c88f56c54c2c1036df94504d1efd0c93cf84397f2864",
+              "kind": "assertion",
+              "label": "Thorns in Polynomial Convolution: Correlation, Large Deviations, and Applications evaluates discrete polynomial convolution experiments"
+            }
+          ]
+        },
+        {
+          "claim_id": "86d83a7a9769d632e1bf2c51681a75e76e5a464e66836d29387bb51606ad74ae",
+          "paper_id": "2026/1022",
+          "subject": "Thorns in Polynomial Convolution: Correlation, Large Deviations, and Applications",
+          "relation": "characterizes using",
+          "object": "coefficient correlations in Gaussian polynomial convolution",
+          "attribution": "this paper",
+          "qualifiers": "First systematic characterization claimed; the analytical inputs have Gaussian coefficients.",
+          "evidence": [
+            {
+              "chunk_id": "dbf7be00f7715dc0c2f4d17c90c9a955975ea5327f6c6786264ad3d21e9b62a2",
+              "page": 1,
+              "quote": "we give the first systematic characterization of correlations among the coefficients of convolved polynomials with Gaussian coefficients, using the canonical embedding as the central viewpoint.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1022/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=1",
+              "source_page_url": "https://eprint.iacr.org/2026/1022.pdf#page=1"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:e5d1d4986cfed66085d7c3abe4eb9eb376d223dc4ff379381e9ed56be6b9324d",
+              "kind": "assertion",
+              "label": "Thorns in Polynomial Convolution: Correlation, Large Deviations, and Applications identifies limitations of coefficient-independence-based decryption failure estimates"
+            },
+            {
+              "id": "concept:3be3ddf6fcbdc05ab30177e6ab787c700c85f51d610554b86c8e9f4f6f8aabd2",
+              "kind": "paper_concept",
+              "label": "Thorns in Polynomial Convolution: Correlation, Large Deviations, and Applications"
+            },
+            {
+              "id": "assertion:86d83a7a9769d632e1bf2c51681a75e76e5a464e66836d29387bb51606ad74ae",
+              "kind": "assertion",
+              "label": "Thorns in Polynomial Convolution: Correlation, Large Deviations, and Applications characterizes using coefficient correlations in Gaussian polynomial convolution"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+ "max_centered": 2004318071,
+ "position_energy": 39568,
+ "trace": 1099040768,
+ "offdiag": 0,
+ "low_mean_upper": 9805826,
+ "high_mean_floor": 1082858,
+ "high_cap": 1452800,
+ "overflow_upper_ppm": 11413,
+ "first_high_lower_ppm": 374881,
+ "first_low_and_high_lower_ppm": 97148
+}

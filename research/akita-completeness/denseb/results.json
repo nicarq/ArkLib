@@ -1,0 +1,158 @@
+{
+  "inclusion_ppm": 60453,
+  "results": {
+    "repeated": {
+      "lo": 1046488359,
+      "hi": 1050086591,
+      "second_moment": {
+        "gram": 848012041394048,
+        "op": 7316219,
+        "suffix": 93504149716992,
+        "overlap": 128,
+        "sign": 125712611268538,
+        "trace": 530765604720,
+        "total": 126243376873258
+      },
+      "stdev_ceiling": 11235808,
+      "columns": 504,
+      "max_column": 50500,
+      "density_ppm": 1000355,
+      "histogram_exception_ppm": 2,
+      "max_reject_ppm": 280000,
+      "estimates": [
+        {
+          "cap": 1100000000,
+          "first_excess_ppm": 48246,
+          "joint_success_lower_ppm": 932990
+        },
+        {
+          "cap": 1122345803,
+          "first_excess_ppm": 23616,
+          "joint_success_lower_ppm": 967199
+        },
+        {
+          "cap": 1200000000,
+          "first_excess_ppm": 5588,
+          "joint_success_lower_ppm": 992237
+        },
+        {
+          "cap": 1250000000,
+          "first_excess_ppm": 3150,
+          "joint_success_lower_ppm": 995623
+        },
+        {
+          "cap": 1300000000,
+          "first_excess_ppm": 2018,
+          "joint_success_lower_ppm": 997196
+        },
+        {
+          "cap": 1350000000,
+          "first_excess_ppm": 1403,
+          "joint_success_lower_ppm": 998051
+        }
+      ]
+    },
+    "distinct": {
+      "lo": 1046586660,
+      "hi": 1050176584,
+      "second_moment": {
+        "gram": 838181188444736,
+        "op": 7212283,
+        "suffix": 92502851911680,
+        "overlap": 128,
+        "sign": 123710408817226,
+        "trace": 491449634000,
+        "total": 124201858451226
+      },
+      "stdev_ceiling": 11144589,
+      "columns": 504,
+      "max_column": 50500,
+      "density_ppm": 1000369,
+      "histogram_exception_ppm": 2,
+      "max_reject_ppm": 280000,
+      "estimates": [
+        {
+          "cap": 1100000000,
+          "first_excess_ppm": 47668,
+          "joint_success_lower_ppm": 933794
+        },
+        {
+          "cap": 1122345803,
+          "first_excess_ppm": 23300,
+          "joint_success_lower_ppm": 967638
+        },
+        {
+          "cap": 1200000000,
+          "first_excess_ppm": 5505,
+          "joint_success_lower_ppm": 992353
+        },
+        {
+          "cap": 1250000000,
+          "first_excess_ppm": 3103,
+          "joint_success_lower_ppm": 995690
+        },
+        {
+          "cap": 1300000000,
+          "first_excess_ppm": 1987,
+          "joint_success_lower_ppm": 997239
+        },
+        {
+          "cap": 1350000000,
+          "first_excess_ppm": 1381,
+          "joint_success_lower_ppm": 998081
+        }
+      ]
+    },
+    "sampled": {
+      "lo": 1046703499,
+      "hi": 1050288277,
+      "second_moment": {
+        "gram": 877172873065408,
+        "op": 7201562,
+        "suffix": 92399568027648,
+        "overlap": 128,
+        "sign": 128726166308798,
+        "trace": 491449634000,
+        "total": 129217615942798
+      },
+      "stdev_ceiling": 11367393,
+      "columns": 504,
+      "max_column": 51500,
+      "density_ppm": 1000369,
+      "histogram_exception_ppm": 2,
+      "max_reject_ppm": 280000,
+      "estimates": [
+        {
+          "cap": 1100000000,
+          "first_excess_ppm": 49709,
+          "joint_success_lower_ppm": 930959
+        },
+        {
+          "cap": 1122345803,
+          "first_excess_ppm": 24292,
+          "joint_success_lower_ppm": 966261
+        },
+        {
+          "cap": 1200000000,
+          "first_excess_ppm": 5735,
+          "joint_success_lower_ppm": 992034
+        },
+        {
+          "cap": 1250000000,
+          "first_excess_ppm": 3231,
+          "joint_success_lower_ppm": 995512
+        },
+        {
+          "cap": 1300000000,
+          "first_excess_ppm": 2069,
+          "joint_success_lower_ppm": 997125
+        },
+        {
+          "cap": 1350000000,
+          "first_excess_ppm": 1437,
+          "joint_success_lower_ppm": 998003
+        }
+      ]
+    }
+  }
+}

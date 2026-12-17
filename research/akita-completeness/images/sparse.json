@@ -1,0 +1,89 @@
+{
+ "deterministic": [
+  {
+   "active": 1,
+   "positions": 183
+  },
+  {
+   "active": 2,
+   "positions": 156
+  },
+  {
+   "active": 3,
+   "positions": 129
+  },
+  {
+   "active": 4,
+   "positions": 102
+  },
+  {
+   "active": 5,
+   "positions": 75
+  },
+  {
+   "active": 6,
+   "positions": 48
+  },
+  {
+   "active": 7,
+   "positions": 21
+  }
+ ],
+ "partial_cap": 344960,
+ "groups": [
+  {
+   "active": 6,
+   "groups": 48,
+   "limit": 24200000,
+   "i": 112,
+   "uniform_bits": 343,
+   "ideal_bits": 307,
+   "joint_bits": 173
+  },
+  {
+   "active": 7,
+   "groups": 32,
+   "limit": 24200000,
+   "i": 101,
+   "uniform_bits": 219,
+   "ideal_bits": 195,
+   "joint_bits": 173
+  },
+  {
+   "active": 8,
+   "groups": 10,
+   "limit": 24200000,
+   "i": 167,
+   "uniform_bits": 205,
+   "ideal_bits": 182,
+   "joint_bits": 173
+  },
+  {
+   "active": 7,
+   "groups": 56,
+   "limit": 24950000,
+   "i": 75,
+   "uniform_bits": 194,
+   "ideal_bits": 173,
+   "joint_bits": 172
+  },
+  {
+   "active": 8,
+   "groups": 20,
+   "limit": 24950000,
+   "i": 118,
+   "uniform_bits": 211,
+   "ideal_bits": 188,
+   "joint_bits": 173
+  },
+  {
+   "active": 9,
+   "groups": 4,
+   "limit": 24950000,
+   "i": 262,
+   "uniform_bits": 220,
+   "ideal_bits": 196,
+   "joint_bits": 173
+  }
+ ]
+}

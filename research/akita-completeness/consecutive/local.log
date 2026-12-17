@@ -1,0 +1,8 @@
+F0 4073 F1 16223
+Reproduced the original failure and verified the corrected image on the same input.
+Lean verified the overlap, projection, count and budget results.
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.113s
+
+OK

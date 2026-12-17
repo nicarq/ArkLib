@@ -1,0 +1,50 @@
+Checking coupling/moments.json
+Checking coupling/fold.json
+Checking coupling/prefix_budget.json
+Checking coupling/spectrum_bound.json
+Checking coupling/harmonic.json
+Checking coupling/partial.json
+Checking coupling/budget.json
+test_admission (__main__.Joint.test_admission) ... ok
+test_bounds (__main__.Joint.test_bounds) ... ok
+test_exact_boundaries (__main__.Joint.test_exact_boundaries) ... ok
+test_graph (__main__.Joint.test_graph) ... ok
+test_packing (__main__.Joint.test_packing) ... ok
+test_pair_dp (__main__.Joint.test_pair_dp) ... ok
+test_pair_identity (__main__.Joint.test_pair_identity) ... ok
+test_scalar_cells (__main__.Joint.test_scalar_cells) ... ok
+test_selection (__main__.Joint.test_selection) ... ok
+test_spectral_envelope (__main__.Joint.test_spectral_envelope) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 2.107s
+
+OK
+test_constant_terms (__main__.Rows.test_constant_terms) ... ok
+test_coset_intersections (__main__.Rows.test_coset_intersections) ... ok
+test_defect_order (__main__.Rows.test_defect_order) ... ok
+test_full_pricing (__main__.Rows.test_full_pricing) ... ok
+test_harmonics (__main__.Rows.test_harmonics) ... ok
+test_indices (__main__.Rows.test_indices) ... ok
+test_single_bounds (__main__.Rows.test_single_bounds) ... ok
+test_stalls (__main__.Rows.test_stalls) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 5.521s
+
+OK
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'AkitaCoupling.bothRejected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaCoupling.pairAccounting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaCoupling.selectiveLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaCoupling.sixBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaCoupling.pairedVariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaCoupling.tailAdjustment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaCoupling.meanAdjustment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaCoupling.maskRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaCoupling.highDespiteAdmission' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaCoupling.completePrefix' depends on axioms: [propext]
+'AkitaCoupling.weightedOmission' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaCoupling.harmonicFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaCoupling.rankBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. Shared masks, rejection and selection, two partials, weighted rank, and both budget calculations.

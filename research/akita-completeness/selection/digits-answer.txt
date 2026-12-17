@@ -1,0 +1,19 @@
+## Opinion
+
+Yes — there is a rigorous route, and it is essentially **exact Chernoff on the true per‑term mgf**, with Fourier only used to certify near‑uniformity. Gaussian/CLT reasoning cannot be rescued at 2^−170; don't try.
+
+**1. Where Fourier belongs (smoothing, not tails).** Write the weighted balanced‑square digit functional as its Fourier expansion ĝ on Z_32. For a single position, with sources independent,
+E[e(kz/32)] = e(k·offset/32)·∏_{i=1}^{128} E[e(k c_i ψ(x_i)/32)].
+Because each c_i is invertible, kc_i ≠ 0 for every k ≠ 0, so no source is ever annihilated by the scalar. For a 4‑bit uniform digit against an odd character a,
+|E| = |sin(πa/2)| / (16 sin(πa/32)) ≤ 1/(16 sin(π/32)) ≈ 0.32,
+so odd k gives ≤ 0.32^128 ≈ 2^−230. The only genuinely dangerous k are the 2‑power‑deep ones, k ∈ {8,16}, where ψ's **det = 2** lets a disjoint pair (a+b, b−a) collapse: the pair map's image is an index‑2 subgroup, and k=16 can kill the pair coordinate entirely. So the whole smoothing argument reduces to explicitly bounding |ĝ(8)|, |ĝ(16)| times the number of ψ‑pairs that fail to be 2‑adically surjective for that k. That is a finite, checkable computation, not an estimate. Conclusion to aim for: the joint law of the 2048 logical digits is within statistical distance δ ≈ 2^−200ish of the product‑uniform law, *with the k=16 defect handled exactly rather than bounded away*.
+
+**2. Tail step.** Hoeffding at the position level is hopeless — 512 blocks of range ~7q²/4 against a ~10% mean deviation gives exponent O(1). You must work at the 2048‑term level and, crucially, use the *exact* mgf of a single weighted balanced square mod 32 (a 32‑term sum, closed form), then optimize λ numerically. The distribution of v² is strongly skewed, so Bennett/Bernstein with a variance proxy loses a large constant factor exactly where you cannot afford it. Expect the true answer to be exp(−Θ(2048)) with the constant decided entirely by λ*; at 10.8M vs 9.8M this is plausibly in the 2^−200…2^−300 band, but it is genuinely borderline and only the exact mgf will tell you which side you land on.
+
+**3. Accounting for the two leaks.** Both are multiplicative, not structural:
+- The 8th‑digit dependence is one scalar of index 2^32/q. The conditional law has density ≤ 2^32 against the product law, so P_cond ≤ 2^32 · P_prod. Pay it as a budget factor, don't try to prove independence.
+- First‑success cost 4096 on the joint event: another 2^12.
+
+So prove **2^−214** under the clean product model and you are safe at 2^−170 with slack.
+
+**4. What I'd caution.** (i) The weights 1,2,2,2 break exchangeability; keep four separate mgfs. (ii) Positions share c, so after conditioning on c the positions are independent — do the exposure on c *first*, and verify your Fourier bound is uniform over all admissible c (it is, by invertibility). (iii) Don't let δ enter additively into a 2^−214 target without checking δ ≪ 2^−214; otherwise switch to a Rényi/mgf‑domination form of the smoothing step.

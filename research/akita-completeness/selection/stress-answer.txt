@@ -1,0 +1,15 @@
+**Short answer: yes, there is hidden conditioning, and at least two places where the algebra as stated does not close.**
+
+**1. First-success / candidate independence.** "Independent of x,w" is fine for the *generation* of the 4096 candidates, but the union-over-attempts step (joint mass of first success in the bad set ≤ Σ one-attempt masses) only avoids the 1/p division if the bad event for attempt *j* is measurable in (x, w, c_j) alone. If candidates are resampled conditioned on failure of attempts 1..j−1, then conditionally on that failure the law of x given w is no longer dominated by the uniform/ν product you started from; the domination constant 2^k q^{−32768}ν(w) must be re-derived under the stopped filtration, or you must argue the failure event is x-independent. State the filtration explicitly.
+
+**2. Change of measure.** The injection into 8 base-16 digits gives an iid-uniform comparison with cost (2^32/q)^{32768} only if the map is injective *and* the Radon–Nikodym derivative factorizes coordinatewise. The pushforward of uniform-mod-q onto digits is not uniform unless q | 2^32; the bound is a sup of the density ratio, so you need per-coordinate boundedness, and k must not depend on x (otherwise 2^k is inside the expectation).
+
+**3. The character bound — main algebraic failure.** The design hypothesis is stated for nonzero binary vectors of **weight ≤ 4**. But the moment comparison for the m-th moment expands a product of m terms, each with dual support ≤ 4 coordinates, so the dual vectors occurring have support up to **4m ≤ 16**. For m ≥ 2 the hypothesis gives you nothing; .638^28 is unjustified unless (a) the disjoint-group/packed-ring structure forces each monomial's support into a single group's 4 coordinates, which must be proved, or (b) the design property is strengthened to weight ≤ 16.
+
+**4. Even characters.** Dividing by the largest common power of two is correct, but the resulting character has modulus 32/2^j, and its one-digit Fourier magnitude is *not* .638. For modulus 2 over 16 uniform digits the sum vanishes (good), but for moduli 4, 8, 16 you need separate constants; "a nonzero even factor kills" needs a case table, otherwise the exponent 28 is applied with a constant belonging to a different modulus.
+
+**5. Trivial-character terms.** In the m-fold expansion, sub-tuples whose dual vectors cancel to zero contribute with no decay. These must match the idealized model exactly, not be absorbed into ε·M^m.
+
+**6. Type error in the remainder.** exp-remainder ≤ (4th moment)·(e^{tM} − Taylor₃(tM))/M^4 requires |X| ≤ M almost surely (and t > 0, M the a.s. range). You have M = 224·170.5 as a Fourier ℓ¹ norm, not an a.s. bound; the centered weighted squared balanced variable on r = −16..15 has a different sup. Using one M in both roles is unsound.
+
+**7. T3 / L4 ordering.** Conditioning on the rank event before L4 is safe only if that event is independent of z; otherwise the "independence across positions" used in the moments is destroyed. The post-hoc setup-likelihood transfer must be a uniformly bounded ratio, else Cauchy–Schwarz halves all your exponents.

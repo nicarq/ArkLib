@@ -1,0 +1,2 @@
+{"tag": "aligned", "moments_code": 0, "moments": "4e2ed41169267a2a48fbdf89d886e10291d125f9f40fed82d0b12f4e1c498eb0", "tables": true, "energy_error": "AssertionError", "structural_code": 1}
+{"tag": "blocked", "moments_code": 0, "moments": "a87f5b4ac775e462957fc3476adad096be05ba78a0e8b45727a06272697e885f", "tables": true, "energy_error": "AssertionError", "structural_code": 1}

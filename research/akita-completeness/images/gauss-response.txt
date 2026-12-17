@@ -1,0 +1,21 @@
+**Private opinion: the proof holds.** I checked each step; the Graphify hit (2026/1983, "evaluation-trace opening") only confirms the setting, nothing in it bears on the bound.
+
+Step-by-step:
+
+1. **Factorisation / Cauchy.** Independence gives coefficient Π_j g(tλ_j), g(s)=Eχ(sX). Face 1 of the 9-cube is face 0 scaled by r₉, so Σ_t F(t)F(r₉t) ≤ Σ_t F(t)² because t↦r₉t permutes K*. Only ρ₉∉{0,1} is needed here; r₉=−1 is harmless. F² = Π f(tμ_j) with f=|g|², and the common factor Π(1−ρ_i)≠0 is absorbed by reindexing K*. ✓
+
+2. **m₀.** Σ_{K}f = Q·Pr[X=X'] = Q·2⁻¹⁶, so m₀ = (Q2⁻¹⁶−1)/(Q−1) < 2⁻¹⁶. ✓
+
+3. **Mean/variance.** m'(r) = Σ_ψ|f̂(ψ)|²ψ(r); E_r m' = m², Var = Σ_{ψ≠1}|f̂(ψ)|⁴ ≤ max|f̂(ψ)|²·(1/(Q−1))Σf² ≤ (Q/(Q−1)²)·m using f≤1 and |f̂(ψ)| ≤ (1−p(0))√Q/(Q−1) (d=0 term vanishes, Gauss sum otherwise). ✓ Each f_i is Eχ(tY_i) for a genuine distribution on K, so the same bound applies every round. ✓
+
+4. **Moments.** 0≤m'≤m holds since f(rt)≤1; Lagrange remainder with ξ≤m gives exactly your inequality; Q/(Q−1)² ≈ 2⁻¹²⁸ ≤ 2⁻¹²⁷. ✓
+
+5. **r_i ≠ −1.** Density ratio of (K*∖{−1})⁸ vs (K*)⁸ is ≤ ((Q−1)/(Q−2))⁸ on its support, so one multiplicative correction on any nonnegative expectation is legitimate. ✓
+
+6. **Degeneracies.** Single: cube collapses to 8 nondegenerate axes → one Cauchy, seven rounds. Double: ≤36·(2/Q)² ≈ 2⁻²⁴⁹. ✓
+
+**Numerics.** Recursion gives E[m_{i+2}] ≈ 2⁻¹²⁷E[m_i] once i≥2: E[m₃]≈2⁻¹²⁸, E[m₆]≈2⁻³¹⁸, E[m₈]≈2⁻⁴⁴⁵, so E[L1] ≤ (Q−1)E[m₈] ≈ 2⁻³¹⁷ (seven rounds: ≈2⁻²⁵⁴). Large slack; six rounds would already do.
+
+**Two things to state explicitly:**
+- K must be the *field* F_{q⁴}, not the product ring F_q⁴ — Gauss-sum modulus √Q and uniformity of r_i on K* both need it.
+- The bound is per output coordinate; for a row of n columns the joint nonconstant L1 is (1+L1)ⁿ−1 ≈ n·L1. Trivial here, but say it.

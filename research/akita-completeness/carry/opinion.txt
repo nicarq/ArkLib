@@ -1,0 +1,53 @@
+**Approach:** condition on T0, but use the fact that this leaves U uniform on a coset of ker M. That gives an exact dichotomy for every M. Only one sub-case remains open, and I could not close it.
+
+**Assumptions to check**
+- Tape rows are iid: row r of every A_i is a prefix of the same u_r ∈ R^2560, and T0 row r is M·u_r.
+- q ≡ 5 mod 8, so x^2048+1 = (x^1024−ι)(x^1024+ι) with ι² = −1. I assumed both factors are irreducible, as you state.
+
+**1. Kernel-coset lemma (exact, all M)**
+
+Work in one CRT factor F_i (i = 1, 2), a field of size q^1024. Given T0, the rows u_r are independent and each is uniform on a coset of ker M_i. S1 is a function of T0, so it is fixed.
+
+Define W_i = {v ∈ F_i^640 : (v,0) ∈ rowspace M_i}. Its dimension is rank M_i − rank(M_i restricted to columns 641..2560).
+
+For a digit column s ∈ R^640 and a = u_r[1..640]:
+- **Free case, s mod p_i ∉ W_i:** ⟨a,s⟩ mod p_i is exactly uniform on F_i given T0, and independent across rows r.
+- **Aligned case, (s,0) = λM_i:** ⟨a,s⟩ = ⟨λ, T0_r⟩, a deterministic function of T0.
+
+For several columns S, the row a·S is uniform on a coset of π(ker M_i)·S, whose dimension is rank(S mod W_i). The same holds for A3 with 256 in place of 640.
+
+This generalises your transversal remark: W_i = 0 exactly when the columns outside the prefix carry the full rank of M_i. Your example [I640 0; 0 0] gives W_i = everything.
+
+**2. One free factor is enough**
+
+Write y = y_lo + x^1024·y_hi. The CRT images are y_lo ± ι·y_hi. If one image is uniform and the other fixed at c, then y_lo is uniform on F_q^1024 and y_hi = ±(c − y_lo)/ι. So every coefficient is exactly uniform, and the 1024 pairs (y_lo,k, y_hi,k) are independent.
+
+Each coefficient has 11 balanced base-8 digits, so its digit-square sum lies in [0,176]. Hoeffding over N field coefficients gives:
+
+| Case | Tail bound for Σdigit² − E > t | t for 2^−128 |
+|---|---|---|
+| Both factors free | exp(−2t²/(176²·N)) | ≈ 1172·√N |
+| One factor free | exp(−t²/(176²·N)) | ≈ 1658·√N |
+
+The mean is about 55–58 per coefficient (5.5 per full digit plus the restricted top digit). The top digit's true range will tighten the 176.
+
+Caveat: N counts independent coefficients only. Rows are always independent. Columns within a row are independent only if their classes mod W_i are linearly independent. Check rank(S mod W_i) or count rows only.
+
+**3. Iteration to later rounds**
+
+After T1 = A·S1 is published, replace M by M′ = [M ; (S1ᵀ, 0)]. Given (T0, T1), the rows are uniform on cosets of ker M′, and the lemma repeats for A3 with W′ defined from M′. M′ depends on U, but it is fixed once T0 is given, so the argument is still valid.
+
+Budget check: per factor, 2560 − 1024 − (number of S1 columns absorbed) must stay positive, and the columns of M′ outside the prefix must not lose rank.
+
+**4. The aligned residue (open)**
+
+If s ∈ W_i for both factors, the output is ⟨λ(T0), T0_r⟩, where T0 rows are iid uniform on Im M. This is a self-referential form; for M = I it is Σ_j u_j·digit(u)_j. This will occur: zero rows of M give zero digits, so s lands in coordinate subspaces.
+
+Two attempts on it:
+- **Leave-one-row-out.** Split s = s^(−r) + s^(r) by which T0 row the digits come from. Given the other rows, ⟨a_r, s^(−r)⟩ is linear in u_r with fixed coefficients. If s^(−r) ∉ W_i, redo the lemma with ker M: T0_r is preserved, so s^(r) is frozen and the output is exactly uniform. This recovers every case where alignment comes only through the row's own digits.
+- **Fully aligned.** The output has the form L(x) + g(x), with g built from the digits of the same x. No linear shift argument can work, because g = −L is a formal obstruction. Your "shift preserving all but few T0 values" idea fails for this reason: the changed digits re-enter as g(c). What remains is a collision-probability bound on (x−x′)·s + Σ_ℓ a_ℓ·(d_ℓ(x) − d_ℓ(x′)), using the a_ℓ as fresh randomness. I have not proven it.
+
+**Explicit checks**
+- Compute dim W_i for the actual honest M family.
+- For n0 = 1 the leave-one-row-out split is empty; verify n0 ≥ 2.
+- Confirm the row-major prefix layout, since the lemma depends on it.

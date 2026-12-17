@@ -1,0 +1,54 @@
+4        Zhiyuan Geng and Maxime Plançon
+
+                                           r 6.
+           (i) Succinct representation in Opλq
+          (ii) Projection length linear in Opλq.
+         (iii) Slack factor in polypλ, mq.
+
+Our contributions can be divided in two parts.
+
+Theoretical groundwork. While the properties of TTRP have been extensively studied by the
+machine learning community, the statistical bounds in the settings relevant to the design of approx-
+imate range proofs remained unexplored. We bridge this gap by showing that TTRP is a viable
+approximate-isometry tool for lattice-based cryptography.
+    First, we extend the study of TTRP to prime fields Zq to fit the native arithmetic of lattice-based
+cryptography. We show that–much like standard JL projections–when working modulo some prime
+q, the approximate-isometry guarantees of TTRP only hold for a bounded range of input norms. In
+other words, there is a maximum norm for the witness w after which the statistical control on the
+projection collapses.
+    Second, we derive new ℓ2 -concentration bounds that yield practical slack factors for lattice-based
+proof systems. Asymptotically, these concentration bounds ensure that TTRP satisfies
+
+           (i) Succinct representation in Opλ log mploglog mq2 q “ r
+                                                                   Opλq.
+          (ii) Projection length in Opλq.
+         (iii) Slack factor polypmq.
+
+    Notably, we provide assumption-free bounds for TTRP with entries following the distribution
+D. Schemes that rely on JL projections with entries following D adopt the heuristic assumption
+that D is a Gaussian distribution, in which case the JL bounds are standard chi-square tail bounds.
+In contrast, our analysis is generic to any distribution that is a linear combination of Rademacher
+variables (i.e uniform over ´1, 1) and thus does not rely on any heuristic.
+
+Approximate range RoK. We describe a norm check protocol Π TTRP that is a self-reduction
+for a general Ajtai commitment polynomial relations. This protocol is an approximate norm-check
+module in the sense that the extractor only needs relaxed witnesses to recover the input witness,
+though with a norm bound multiplied by the slack factor of TTRP.
+    This norm check RoK consists in following the JL blueprint, but relies on the sum-check pro-
+tocol to linearise the well-formedness of the projection, drawing inspiration from recent works
+[KLOT25,GLLO26,NS26,BC25b,KLN` 26]. As a self-RoK for general Ajtai commitment relations,
+Π TTRP can be used as a highly efficient drop-in replacement for JL, unstructured JL, or sum-check
+ternary proofs and serve as range proof module.
+    To substantiate the broad applicability of our techniques, we provide examples of integration
+to state-of-the-art lattice-based succinct arguments. More precisely, we use our protocol as a re-
+placement of JL in LaBRADOR, thus achieving a „ 90, 000ˆ improvement in verifier complexity
+at the cost of a „ 2 KB increase in proof size and a „ 29 ˆ increase in the slack factor (Table 1).
+We substitute both the coarse and fine unstructured JL in RoKoko with our protocol, which allows
+us to remove costly commitments to projection vectors, and reduce the verifier complexity of the
+random projection by a factor Opλ2 { log2 mq. In particular, the bottleneck for verifier efficiency in
+the resulting construction is now the shrink factor. Finally, we replace the sum-check based ternary
+proofs in Cyclo with TTRP, thus removing expensive decompositions and extension commitments.
+The resulting folding proof size drops by 30%.
+6
+    For asymptotics, we assume that m “ polypλq
+

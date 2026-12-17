@@ -1,0 +1,16 @@
+high 5 root 983270775 cols 816 rank 28/29
+high 5 root 3311696422 cols 816 rank 28/29
+high 6 root 983270775 cols 992 rank 29/29
+high 6 root 3311696422 cols 992 rank 29/29
+high 7 root 983270775 cols 976 rank 29/29
+high 7 root 3311696422 cols 976 rank 29/29
+high 8 root 983270775 cols 960 rank 29/29
+high 8 root 3311696422 cols 960 rank 29/29
+high 9 root 983270775 cols 992 rank 29/29
+high 9 root 3311696422 cols 992 rank 29/29
+excluded 245
+fresh 144
+active 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 29
+F0 20555 F1 16439
+group 6 protect 0 outer 0 width 224 maps 104 pair 2 fixed 6 moving 7 scalar 1533/1533 reserve 43 margin 24
+Reconstructed perturbation, all earlier products fixed. Nonzero changes: 2177

@@ -1,0 +1,26 @@
+I didn't run any code or search for this. Below are five elementary changes, ordered by how much I think each one gains.
+
+**1. Remove the multiplicative (1+D) and the L^{4/3} step.** For any g ≥ 0 and density f with chi-square D:
+
+E_f g = E_u g + E_u[(f−1)g] ≤ E_u g + √(D·Var_u g).
+
+With g = e^{16tX} (X = energy of one group), the main term stays M(16t). Only the error term pays the doubled exponent, through Var_u g = M(32t) − M(16t)². The density cost becomes additive √D rather than (1+D) on a 64t moment.
+
+**2. Don't condition on the rare class.** Conditioning costs S/m because the average D over the class is at most S/m. Keep the indicator and apply Cauchy–Schwarz over ρ instead: ∫_C √D_ρ ≤ √(m·S). The absolute loss is then:
+- eight scalars: 2^-81.5
+- four scalars: 2^-104.5
+- two scalars: 2^-136.5
+
+If you need a bound for each ρ separately, use Markov on D: P_ρ(D_ρ > λ) ≤ S/λ. For a tail bound, that bad set just adds 4S/λ to the failure probability, with no exponential factor.
+
+**3. Hölder across groups can't be beaten for the moment generating function.** With arbitrary dependence and only marginal information, all groups can move together. In that case E e^{tΣX_i} = E e^{16tX} exactly, so 16t is forced. For a tail statement, use the dual bound instead. For any r < s/16:
+
+P(ΣX_i ≥ s) ≤ Σ_i E(X_i − r)_+ / (s − 16r).
+
+This is linear in each group density, so step 1 applies with g = (X − r)_+, which is bounded by 12320 − r and has small uniform variance in the tail.
+
+**4. Interpolating between block sizes is rigorous for free.** At each ρ, the eight-, four- and two-scalar bounds are all valid, so their minimum is valid, and so is any convex combination λB₈ + (1−λ)B₄. Make the split linear with AM–GM: e^{s(Y₁+Y₂)} ≤ ½(e^{2sY₁} + e^{2sY₂}). That gives the 128t route for four-scalar blocks while keeping steps 1–2 usable. You can choose the block size per group, or per endpoint class: eight scalars on the bulk of endpoints, two scalars only on the 2^-122 classes.
+
+**5. The four rows are independent only for a fixed ρ.** So bound each row as A + B√D_r for that ρ, multiply the four, then average over ρ. Cross terms like √(D₁D₂) average to at most S by Cauchy–Schwarz. Three- and four-way terms need a bound on the worst D or the Markov truncation from step 2. On the trivial side, the maximum total energy is 64·8·1540 = 788,480, and t times that is about 102.5, so e^{102.5} ≈ 2^148. That is too large for the moment generating function with eight-scalar S, so state the result as a tail bound.
+
+My recommendation: tail bound via step 3, the additive change of measure from step 1, and the √(mS) accounting from step 2.

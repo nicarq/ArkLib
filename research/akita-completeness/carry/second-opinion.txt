@@ -1,0 +1,18 @@
+**Verdict.** The skeleton is sound; the entropy step and the "every r" claim are not, and the edge case does not follow at all.
+
+**What is correct.**
+- Given all of T0, U[:256] is uniform on a coset of P = proj₂₅₆(ker M). In component ±, u ↦ ⟨u,s⟩ is surjective iff s± ∉ P⊥ = rowspace(M) ∩ (K^256×0) = W±. Failure in *either* component kills uniformity on R, so union-bound both.
+- Short vectors are injective into one CRT component provided no g with coefficients in [−7,7] has i·g also in [−7,7] mod q, i.e. √−1 ∉ {c/g : |c|,|g| ≤ 7}. Finite check; do it.
+- Pivot count: #short vectors in an r-dim K-subspace ≤ 8^{2048r}. Correct, and it also works for any subspace, not just W.
+- 11 balanced base-8 digits represent F_q uniquely (8^11 = 2^33 > q), so T0-tuple → s is injective on full blocks.
+
+**Gaps.**
+1. *Entropy is tied to the wrong rank.* The feeding T0 values are 25 specific rows of M over all 2560 columns; their min-entropy is 32768·(k₊+k₋) bits where k± is the CRT rank of *those* rows. Rk (rank of the 1024×256 block) and r = dim W involve other rows. An adversary builds W (r up to 255) from rows that never feed s and lets s be fed by one nonzero row. Then your bound is 2^{6144r − 65536}, useless for r ≥ 11. The "max(1,Rk−2)·1024 coordinates" claim has no derivation; the "3·6144 vs 32767" line assumes r ≤ 3 without reason (and it's 32768).
+2. The honest bound is P[fail] ≤ 2·2^{6144r − 32768(k₊+k₋)} over the feeding rows. That is fine for honest M (r = 0 generically, since 1024+256 < 2560; then only s ≠ 0 is needed) but it is not an "adversarially aligned M" theorem.
+3. Since M is fixed and public, compute W directly instead of proving over all M.
+
+**Edge rows (one partial block, d exposed digits).** Entropy is ≤ 3d bits. Bad patterns are not 8^{2048r}: s = f + x with x in the d slots, and the count is ≤ 8^{min(d, dim)} of the slot-subspace ∩ (W−f). If W contains the entry directions hit by the partial block, those U entries are T0-determined and x contributes nothing; T1 is then uniform iff the *fixed* part f ∉ W. Counting cannot prove this; it is a deterministic algebraic property of (M, f). Check it.
+
+**Multiple rows.** Joint uniformity of rows j=1..k given T0 needs s_j ∉ W + span(s_<j). The pivot count still applies (dimension r+j−1), so sequentially P ≤ Σ_j 2^{6144(r+j−1) − H_j} with H_j the fresh entropy of row j's feeding values given earlier rows (shared edge blocks reduce it). Hard limit: U[:256] has 256 R-entries of randomness, so at most 256−r rows can be jointly uniform; beyond that the right statement is "the local S1 block has rank 256−r mod W", not per-row uniformity.
+
+**A2.** Conditioning on T0 and T1 enlarges the annihilator by span(S1 rows). If A2 reads disjoint U columns, W₂ comes from M alone and the same argument applies, but its inputs (≤25 T1 values) must be *jointly* uniform given T0 — the multi-row result above with k = 25, giving exponent 6144(r+24) against the fresh entropy. If A2 shares columns with S1, the count must run over data-dependent W₂ and the argument does not close as stated.

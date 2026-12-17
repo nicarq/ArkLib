@@ -1,0 +1,17 @@
+**The target is below the reference mean, so a small exceedance bound is impossible.**
+
+- The 11 rows hold 11 × 9 × 128 = 12,672 scalars.
+- Their reference mean is at least 12,672 × 897.75 = **11,376,288**.
+- The budget is 11,350,848, which is 25,440 below that mean (about 895.74 per scalar against 897.75).
+- So exceeding the budget is the typical outcome. No Chernoff, Bernstein or exact-convolution bound can put the probability much below 1/2.
+- If the other row's 1.25M also comes out of this budget, the target is about 10.10M, roughly 11% below the mean. Exceeding is then nearly certain.
+
+You need to change the parameters: a larger budget, fewer rows, or a smaller digit law. Better tail analysis will not fix this.
+
+**Avoiding wasted slack:** after the parameters are fixed, bound the whole sum, including the low-response term, in a single estimate. Do not union-bound separate tails, because each split pays its own deviation margin. Either:
+- use one Chernoff bound with a single optimised λ and the exact per-scalar moment generating function, or
+- compute the exact integer convolution of the energy distribution with outward rounding.
+
+Use the exact law of the top plane too; don't drop it.
+
+**Low rank:** no. Rank limits linear dependence, not size. A low-rank matrix can still have full-energy entries, so energy depends on the coordinates' distributions. Low rank helps only if you prove that it changes those distributions.

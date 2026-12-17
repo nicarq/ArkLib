@@ -1,0 +1,22 @@
+high 5 root 983270775 cols 1008 rank 30/30
+high 5 root 3311696422 cols 1008 rank 30/30
+high 6 root 983270775 cols 976 rank 30/30
+high 6 root 3311696422 cols 976 rank 30/30
+high 7 root 983270775 cols 992 rank 30/30
+high 7 root 3311696422 cols 992 rank 30/30
+high 8 root 983270775 cols 800 rank 30/30
+high 8 root 3311696422 cols 800 rank 30/30
+high 9 root 983270775 cols 832 rank 30/30
+high 9 root 3311696422 cols 832 rank 30/30
+excluded
+fresh 150
+active 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29
+group 7 protect 0 width 416 maps 0 pair 2 fixed 6 moving 7 scalar 0/0 reserve 33 margin 8
+group 6 protect 1 width 128 maps 60 pair 0 fixed 7 moving 5 scalar 2044/2044 reserve 44 margin 27
+group 2 protect 0 width 416 maps 64 pair 1 fixed 6 moving 7 scalar 510/511 reserve 38 margin 16
+group 2 protect 1 width 312 maps 64 pair 1 fixed 7 moving 6 scalar 510/511 reserve 39 margin 72
+group 1 protect 0 width 224 maps 64 pair 1 fixed 6 moving 7 scalar 510/511 reserve 36 margin 7
+group 1 protect 1 width 192 maps 64 pair 1 fixed 7 moving 6 scalar 510/511 reserve 35 margin 57
+group 3 protect 0 width 288 maps 64 pair 1 fixed 6 moving 7 scalar 510/511 reserve 36 margin 32
+group 3 protect 1 width 200 maps 64 pair 1 fixed 7 moving 6 scalar 510/511 reserve 36 margin 65
+left 63 195 1

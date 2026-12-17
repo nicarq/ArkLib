@@ -1,0 +1,31 @@
+{
+ "mixed": [
+  {
+   "groups": 0,
+   "threshold": 11000000,
+   "ideal_bits": 204
+  },
+  {
+   "groups": 1,
+   "threshold": 22050000,
+   "ideal_bits": 177
+  },
+  {
+   "groups": 2,
+   "threshold": 22150000,
+   "ideal_bits": 177
+  },
+  {
+   "groups": 2,
+   "threshold": 22200000,
+   "ideal_bits": 186
+  },
+  {
+   "groups": 3,
+   "threshold": 22250000,
+   "ideal_bits": 176
+  }
+ ],
+ "maximum_excess_each": 38192,
+ "joint_bits": 173
+}

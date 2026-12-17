@@ -1,0 +1,1596 @@
+{
+  "query": "random matrices over finite fields rank independent columns subspace intersection counting constrained outputs",
+  "page": 1,
+  "limit": 4,
+  "total_results": 39,
+  "next_page": 2,
+  "next_page_url": "http://192.168.1.112:8765/v1/graph/search?q=random+matrices+over+finite+fields+rank+independent+columns+subspace+intersection+counting+constrained+outputs&limit=4&page=2&snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+  "snapshot": "f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+  "coverage": {
+    "cohort": "superneo-plus-recent-iacr-9000-v1",
+    "papers": 9001,
+    "claims": 261563,
+    "status": "research preview"
+  },
+  "ranking": {
+    "method": "bm25+denseon+graph",
+    "rrf_k": 60,
+    "candidates_per_method": 100,
+    "starting_claims": 50,
+    "reserved_graph_papers": 0
+  },
+  "results": [
+    {
+      "rank": 1,
+      "id": "2026/733",
+      "title": "Explicit Bounds on the Existence Probability of Random Multivariate Quadratic Systems over Finite Fields",
+      "pdf_sha256": "f9d720459ad3487ce30a56007a1e6add9c6bf021e31dc18e60d948daebd83b07",
+      "source_url": "https://eprint.iacr.org/2026/733",
+      "download_url": "http://192.168.1.112:8765/v1/papers/2026/733/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+      "route": "matched_claim",
+      "score_type": "claim_rrf",
+      "score": 0.028484848484848488,
+      "path": [],
+      "claims": [
+        {
+          "claim_id": "c1a9223cb8742c0e8c71553e9cd4b7d4c23dc26663e1cc44e211eac39df9e10f",
+          "paper_id": "2026/733",
+          "subject": "Explicit Bounds on the Existence Probability of Random Multivariate Quadratic Systems over Finite Fields",
+          "relation": "identifies limitation",
+          "object": "exact existence-probability computation by general inclusion–exclusion",
+          "attribution": "this paper",
+          "qualifiers": "The paper supplies bounds rather than a general exact probability and explicitly evaluates Sk only for k = 1, 2, 3, 4; general evaluation requires analyzing rank drops of Bk.",
+          "evidence": [
+            {
+              "chunk_id": "9c1008a7e4b58bfc557cca40cf362ce870dcde62091b9313b4e75e667debbf73",
+              "page": 17,
+              "quote": "In this study, we derived only upper and lower bounds on the existence probability. To compute the existence probability via the inclusion–exclusion principle, it is necessary to explicitly evaluate Sk for arbitrary k. However, in this study we were only able to provide explicit evaluations for k = 1, 2, 3, 4. The difficulty lies in analyzing the rank drop of the matrix Bk that characterizes Sk for general k",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/733/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=17",
+              "source_page_url": "https://eprint.iacr.org/2026/733.pdf#page=17"
+            }
+          ]
+        },
+        {
+          "claim_id": "1ab5850a15196139032e33e2a6764fa157b3942f91eb30b6d3223bedef205a01",
+          "paper_id": "2026/733",
+          "subject": "Explicit Bounds on the Existence Probability of Random Multivariate Quadratic Systems over Finite Fields",
+          "relation": "derives",
+          "object": "fourth-order existence-probability lower bound via affine-invariant rank-drop analysis",
+          "attribution": "this paper",
+          "qualifiers": "For m = n, evaluating S4 gives the K = 4 lower bound; the paper states that it improves the K = 2 lower bound for n ≥ 2. The explicit fourth-order formula is garbled: formula unverified (OCR), see page 11.",
+          "evidence": [
+            {
+              "chunk_id": "8546b5aff58a2584f246a8f775fa174eed2b6fa578e8747f2845094c5f7cdf11",
+              "page": 2,
+              "quote": "Section 4 improves the lower bound by analyzing rank drops through affine invariance.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/733/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=2",
+              "source_page_url": "https://eprint.iacr.org/2026/733.pdf#page=2"
+            },
+            {
+              "chunk_id": "59dc58af50989621fa5c0afacd7fc8300a18ebce9d4db247aa0c5f1b428b0e49",
+              "page": 9,
+              "quote": "In this section, we compute $R _ { \\mathrm { l o w e r } } ^ { ( 4 ) }$ when $m = n ,$ i.e., the quantity in (3) with $K = 4 ,$ by evaluating $S _ { 4 }$ in Definition 3.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/733/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=9",
+              "source_page_url": "https://eprint.iacr.org/2026/733.pdf#page=9"
+            },
+            {
+              "chunk_id": "84c68ad060e89900c408c01a3f661d4d2bfd3c809563fba999e31cf328de7ea9",
+              "page": 11,
+              "quote": "Corollary 4 $( R _ { \\mathrm { l o w e r } } ^ { ( 4 ) }$ improves $R _ { \\mathrm { l o v e r } } ^ { ( 2 ) }$ for $n \\geq 2 )",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/733/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=11",
+              "source_page_url": "https://eprint.iacr.org/2026/733.pdf#page=11"
+            }
+          ]
+        },
+        {
+          "claim_id": "7c90b794beb5ef09c5f318af5c33c537f7c7d76a1cd2fcb0f19ef8153ed93bac",
+          "paper_id": "2026/733",
+          "subject": "Explicit Bounds on the Existence Probability of Random Multivariate Quadratic Systems over Finite Fields",
+          "relation": "derives",
+          "object": "solution-count expectation and variance",
+          "attribution": "this paper",
+          "qualifiers": "For uniformly random coefficient vectors of m quadratic polynomials in n variables over Fq, E[Y] = q^(n−m) and Var[Y] = q^(n−m) − q^(n−2m); in particular, for m = n these are 1 and 1 − q^−n.",
+          "evidence": [
+            {
+              "chunk_id": "215940901a798b3d548623fd331346a5f118f188d4cade927ed5bffad4bf29cc",
+              "page": 12,
+              "quote": "E[Y (θ)] = q n−m, Var[Y (θ)] = q n−m − q n−2m.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/733/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=12",
+              "source_page_url": "https://eprint.iacr.org/2026/733.pdf#page=12"
+            },
+            {
+              "chunk_id": "215940901a798b3d548623fd331346a5f118f188d4cade927ed5bffad4bf29cc",
+              "page": 12,
+              "quote": "Let Y (θ) be the random variable representing the number of solutions of the MQ system determined by the coefficient vector θ ∈ Ω.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/733/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=12",
+              "source_page_url": "https://eprint.iacr.org/2026/733.pdf#page=12"
+            }
+          ]
+        },
+        {
+          "claim_id": "4f2cfb9816dfac4707ba55fdfeff24446565f347af699b3ff9a5130157e4a16f",
+          "paper_id": "2026/733",
+          "subject": "Explicit Bounds on the Existence Probability of Random Multivariate Quadratic Systems over Finite Fields",
+          "relation": "derives",
+          "object": "constant lower bound Pexist > 7/12",
+          "attribution": "this paper",
+          "qualifiers": "For uniformly random MQ systems over Fq with m = n and n ≥ 2, as stated in Corollary 5.",
+          "evidence": [
+            {
+              "chunk_id": "84c68ad060e89900c408c01a3f661d4d2bfd3c809563fba999e31cf328de7ea9",
+              "page": 11,
+              "quote": "$s u m e \\ t h a t \\ m = n \\ a n d \\ n \\geq 2 . \\ T h e n$\n\n$$\\ P _ { \\mathrm { e x i t } } > \\frac { 7 } { 1 2 } .$$",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/733/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=11",
+              "source_page_url": "https://eprint.iacr.org/2026/733.pdf#page=11"
+            }
+          ]
+        },
+        {
+          "claim_id": "dc3b5753c43af2c0b04432d60796b48fb6607a5f67be6ecc32fd3b1682d94a62",
+          "paper_id": "2026/733",
+          "subject": "Explicit Bounds on the Existence Probability of Random Multivariate Quadratic Systems over Finite Fields",
+          "relation": "derives",
+          "object": "underdetermined-system existence lower bound",
+          "attribution": "this paper",
+          "qualifiers": "For uniformly random MQ coefficient vectors with m < n and k = m−n < 0, Cauchy–Schwarz and the first two moments give Pexist ≥ 1/(1+q^k−q^−n) ≥ 1/(1+q^k).",
+          "evidence": [
+            {
+              "chunk_id": "5253dfa26656d56df8ed4abbc37e369d258bbd559800a3f8ceb9e88abb778ca3",
+              "page": 16,
+              "quote": "Theorem 6. Consider an underdetermined MQ instance with m < n. Let k = m − n. Then the existence probability Pexist satisfies",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/733/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=16",
+              "source_page_url": "https://eprint.iacr.org/2026/733.pdf#page=16"
+            },
+            {
+              "chunk_id": "5253dfa26656d56df8ed4abbc37e369d258bbd559800a3f8ceb9e88abb778ca3",
+              "page": 16,
+              "quote": "Pr[Y > 0] ≥ Var[Y ] + (E[Y ])2 (E[Y ])2 .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/733/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=16",
+              "source_page_url": "https://eprint.iacr.org/2026/733.pdf#page=16"
+            },
+            {
+              "chunk_id": "5253dfa26656d56df8ed4abbc37e369d258bbd559800a3f8ceb9e88abb778ca3",
+              "page": 16,
+              "quote": "In particular, 1 1 +q k−q−n ≥ 1+q 1 k .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/733/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=16",
+              "source_page_url": "https://eprint.iacr.org/2026/733.pdf#page=16"
+            }
+          ]
+        },
+        {
+          "claim_id": "162c661a74a913e352aebe5b599e1b934ef20f4b99de295e8edadd14e4e281b3",
+          "paper_id": "2026/733",
+          "subject": "Explicit Bounds on the Existence Probability of Random Multivariate Quadratic Systems over Finite Fields",
+          "relation": "defines",
+          "object": "solution-existence probability Pexist",
+          "attribution": "this paper",
+          "qualifiers": "The probability that a system of m quadratic polynomials in n variables has at least one solution in Fq^n, when its mN coefficients are chosen uniformly from Fq, with N = (n+2)(n+1)/2.",
+          "evidence": [
+            {
+              "chunk_id": "69de7f3b937992472c47c9a28b556313770b5dcd689615c976ae608f658edeb0",
+              "page": 3,
+              "quote": "$p r o b a b i l i t y \\; P _ { \\mathrm { e x i s t } } \\; t h a t , \\; w h e n \\; a \\; c o e f f c i e n t \\; v e c t o r \\; \\boldsymbol { \\theta } \\in \\mathbb { F } _ { q } ^ { m N } \\; i s \\; c h o s e n \\; u n i f o r m l y \\; a t$ $r a n d o m , \\ t h e \\ s y s t e m \\ f ^ { ( \\theta ) } ( { \\pmb x } ) = 0 \\ h a s \\ a t \\ l e a s t \\ o n e \\ s o l u t i o n \\ { \\pmb x } \\in \\mathbb { F } _ { q } ^ { n }",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/733/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=3",
+              "source_page_url": "https://eprint.iacr.org/2026/733.pdf#page=3"
+            },
+            {
+              "chunk_id": "69de7f3b937992472c47c9a28b556313770b5dcd689615c976ae608f658edeb0",
+              "page": 3,
+              "quote": "Each polynomial $f _ { k } \\in \\mathbb { F } _ { q } [ x _ { 1 } , \\ldots , x _ { n } ]$ in an MQ system has $N = { \\frac { ( n + 2 ) ( n + 1 ) } { 2 } }$",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/733/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=3",
+              "source_page_url": "https://eprint.iacr.org/2026/733.pdf#page=3"
+            }
+          ]
+        },
+        {
+          "claim_id": "475dd2f3eab8fd2af42a122ad3e6dbd5014e4027c92839478c46f16213cb2ca4",
+          "paper_id": "2026/733",
+          "subject": "Explicit Bounds on the Existence Probability of Random Multivariate Quadratic Systems over Finite Fields",
+          "relation": "derives",
+          "object": "finite-parameter solution-existence bounds of approximately 0.625 and 0.667",
+          "attribution": "this paper",
+          "qualifiers": "For uniformly random coefficient vectors of systems of m quadratic polynomials in n variables over Fq, focusing on m = n; the numbers are approximate, not parameter-independent exact bounds.",
+          "evidence": [
+            {
+              "chunk_id": "1f2f53e4c6c956439fecf0de7c344cea69b5acda881e770c7dad2dabf70a38ec",
+              "page": 1,
+              "quote": "Using the inclusion–exclusion principle, we obtain a lower bound (approximately 0.625) and an upper bound (approximately 0.667) on the existence probability, focusing on the case m = n.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/733/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=1",
+              "source_page_url": "https://eprint.iacr.org/2026/733.pdf#page=1"
+            },
+            {
+              "chunk_id": "8546b5aff58a2584f246a8f775fa174eed2b6fa578e8747f2845094c5f7cdf11",
+              "page": 2,
+              "quote": "We provide explicit finite-parameter bounds on the solution existence probability Pexist for random systems of m quadratic equations in n variables over Fq, extending the inclusion–exclusion analysis for univariate polynomials [14] to multivariate quadratic polynomial systems over finite fields.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/733/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=2",
+              "source_page_url": "https://eprint.iacr.org/2026/733.pdf#page=2"
+            }
+          ]
+        },
+        {
+          "claim_id": "92c9a89f1dcd463992f4a38893e030d5869e2e804cc2b75eb5097a0f503da649",
+          "paper_id": "2026/733",
+          "subject": "Explicit Bounds on the Existence Probability of Random Multivariate Quadratic Systems over Finite Fields",
+          "relation": "uses technique",
+          "object": "coefficient-space linear-map analysis and Bonferroni inclusion–exclusion inequalities",
+          "attribution": "this paper",
+          "qualifiers": "For uniformly random coefficient vectors of MQ systems over Fq: coefficient sets corresponding to solutions are combined by inclusion–exclusion; even truncations give lower bounds and odd truncations upper bounds. The method extends the cited univariate-polynomial inclusion–exclusion analysis to multivariate quadratic systems.",
+          "evidence": [
+            {
+              "chunk_id": "8546b5aff58a2584f246a8f775fa174eed2b6fa578e8747f2845094c5f7cdf11",
+              "page": 2,
+              "quote": "We provide explicit finite-parameter bounds on the solution existence probability Pexist for random systems of m quadratic equations in n variables over Fq, extending the inclusion–exclusion analysis for univariate polynomials [14] to multivariate quadratic polynomial systems over finite fields.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/733/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=2",
+              "source_page_url": "https://eprint.iacr.org/2026/733.pdf#page=2"
+            },
+            {
+              "chunk_id": "a7bcfeeb093db143c2dd369a8f5f75fd18a4179186d210cdc1e8df0f8e5e5dce",
+              "page": 6,
+              "quote": "truncating the sum Pq k=1(−1)k+1Sk after an even number of terms gives a lower bound for S x∈Fn Zx , and truncating it after an odd number of terms gives an upper bound, by the classical Bonferroni inequalities [8].",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/733/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=6",
+              "source_page_url": "https://eprint.iacr.org/2026/733.pdf#page=6"
+            },
+            {
+              "chunk_id": "9c1008a7e4b58bfc557cca40cf362ce870dcde62091b9313b4e75e667debbf73",
+              "page": 17,
+              "quote": "By evaluating the image space of a linear map from the coefficient space to the polynomials defining an MQ system and applying the inclusion–exclusion principle, we derived explicit upper and lower bounds on the existence probability for MQ systems.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/733/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=17",
+              "source_page_url": "https://eprint.iacr.org/2026/733.pdf#page=17"
+            }
+          ]
+        }
+      ],
+      "supporting_claims": [
+        {
+          "claim_id": "419fc29b0722c002b30c8b8d20004587c6975bdf0e783b433f6918fcc528d0d8",
+          "paper_id": "2026/733",
+          "subject": "Explicit Bounds on the Existence Probability of Random Multivariate Quadratic Systems over Finite Fields",
+          "relation": "derives",
+          "object": "bounds on the probability of exactly one solution",
+          "attribution": "this paper",
+          "qualifiers": "For fixed q, m = n and uniformly random coefficient vector θ, Theorem 4 bounds Pr[Y=1] below by (S1−2S2+3S3−4S4)/q^(mN) and above by (S1−2S2+3S3)/q^(mN); the separately expanded formula is unverified (OCR), see page 15.",
+          "evidence": [
+            {
+              "chunk_id": "8546b5aff58a2584f246a8f775fa174eed2b6fa578e8747f2845094c5f7cdf11",
+              "page": 2,
+              "quote": "We analyze the solution-count distribution by computing the expectation and the variance, and we bound the probability that the MQ system has exactly one solution when m = n (Theorem 4).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/733/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=2",
+              "source_page_url": "https://eprint.iacr.org/2026/733.pdf#page=2"
+            },
+            {
+              "chunk_id": "55399611293189c8b53c2cfbd7d8ff10914ac9e6732daf248eaa91d906334b53",
+              "page": 15,
+              "quote": "$\\ \\frac { 1 } { q ^ { m N } } ( S _ { 1 } - 2 S _ { 2 } + 3 S _ { 3 } - 4 S _ { 4 } ) \\leq \\mathrm { P r } [ Y ( \\theta ) = 1 ] \\leq \\frac { 1 } { q ^ { m N } } ( S _ { 1 } - 2 S _ { 2 } + 3 S _ { 3 } ) .$",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/733/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=15",
+              "source_page_url": "https://eprint.iacr.org/2026/733.pdf#page=15"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:c1a9223cb8742c0e8c71553e9cd4b7d4c23dc26663e1cc44e211eac39df9e10f",
+              "kind": "assertion",
+              "label": "Explicit Bounds on the Existence Probability of Random Multivariate Quadratic Systems over Finite Fields identifies limitation exact existence-probability computation by general inclusion–exclusion"
+            },
+            {
+              "id": "concept:c386f35345e86caff083a1c11a03b7c22578fc81102296ac96f526ad33d5d73e",
+              "kind": "paper_concept",
+              "label": "Explicit Bounds on the Existence Probability of Random Multivariate Quadratic Systems over Finite Fields"
+            },
+            {
+              "id": "assertion:419fc29b0722c002b30c8b8d20004587c6975bdf0e783b433f6918fcc528d0d8",
+              "kind": "assertion",
+              "label": "Explicit Bounds on the Existence Probability of Random Multivariate Quadratic Systems over Finite Fields derives bounds on the probability of exactly one solution"
+            }
+          ]
+        },
+        {
+          "claim_id": "6d4d61a73ec1766837d561d539c2e8f3e6054ef07ada8711e590747885f928dd",
+          "paper_id": "2026/733",
+          "subject": "Explicit Bounds on the Existence Probability of Random Multivariate Quadratic Systems over Finite Fields",
+          "relation": "analyzes",
+          "object": "Hashimoto’s algorithm for underdetermined MQ systems",
+          "attribution": "this paper",
+          "qualifiers": "Revisits its cryptanalytic analysis by replacing the heuristic existence-probability assumption with proven random-system bounds; applying those bounds to its subsystems requires that the systems encountered can be regarded as randomly given.",
+          "evidence": [
+            {
+              "chunk_id": "8546b5aff58a2584f246a8f775fa174eed2b6fa578e8747f2845094c5f7cdf11",
+              "page": 2,
+              "quote": "As an application to cryptanalysis, we revisit the analysis of Hashimoto’s algorithm by replacing the commonly used heuristic assumption on Pexist with our provable bounds (Section 7).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/733/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=2",
+              "source_page_url": "https://eprint.iacr.org/2026/733.pdf#page=2"
+            },
+            {
+              "chunk_id": "5253dfa26656d56df8ed4abbc37e369d258bbd559800a3f8ceb9e88abb778ca3",
+              "page": 16,
+              "quote": "As an efficient attack method for an underdetermined MQ system with n variables and m polynomials, Hashimoto’s algorithm [9] is known.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/733/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=16",
+              "source_page_url": "https://eprint.iacr.org/2026/733.pdf#page=16"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:c1a9223cb8742c0e8c71553e9cd4b7d4c23dc26663e1cc44e211eac39df9e10f",
+              "kind": "assertion",
+              "label": "Explicit Bounds on the Existence Probability of Random Multivariate Quadratic Systems over Finite Fields identifies limitation exact existence-probability computation by general inclusion–exclusion"
+            },
+            {
+              "id": "concept:c386f35345e86caff083a1c11a03b7c22578fc81102296ac96f526ad33d5d73e",
+              "kind": "paper_concept",
+              "label": "Explicit Bounds on the Existence Probability of Random Multivariate Quadratic Systems over Finite Fields"
+            },
+            {
+              "id": "assertion:6d4d61a73ec1766837d561d539c2e8f3e6054ef07ada8711e590747885f928dd",
+              "kind": "assertion",
+              "label": "Explicit Bounds on the Existence Probability of Random Multivariate Quadratic Systems over Finite Fields analyzes Hashimoto’s algorithm for underdetermined MQ systems"
+            }
+          ]
+        },
+        {
+          "claim_id": "cac5c14fc49743b0fcccec5418b68080bdddb5804580b750eb7f8b13ef35ac75",
+          "paper_id": "2026/733",
+          "subject": "Explicit Bounds on the Existence Probability of Random Multivariate Quadratic Systems over Finite Fields",
+          "relation": "revises",
+          "object": "Hashimoto algorithm subsystem success-probability estimates",
+          "attribution": "this paper",
+          "qualifiers": "If each encountered MQ system can be regarded as uniformly random, the paper gives Step (4) probability between 7/12 and 3/4 and Step (5) probability between (3/4)q^−k and q^−k, rather than the heuristic values 1 and q^−k. Step (4) solves a square subsystem of a−1 variables and substitutes one solution into Step (5); the cited 7/12 bound requires a−1 ≥ 2, and the overdetermined Step (5) bound requires k > 0.",
+          "evidence": [
+            {
+              "chunk_id": "9c1008a7e4b58bfc557cca40cf362ce870dcde62091b9313b4e75e667debbf73",
+              "page": 17,
+              "quote": "Hypothesis 1 For an MQ instance over Fq consisting of n variables and m polynomials, when n ≤ m, the solution existence probability Pexist is assumed to satisfy Pexist = q n−m. In particular, when m = n, it is assumed that Pexist = 1.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/733/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=17",
+              "source_page_url": "https://eprint.iacr.org/2026/733.pdf#page=17"
+            },
+            {
+              "chunk_id": "9c1008a7e4b58bfc557cca40cf362ce870dcde62091b9313b4e75e667debbf73",
+              "page": 17,
+              "quote": "Hence, for Hashimoto’s algorithm, if each MQ system solved in each step can be regarded as randomly given, then Step (4) yields a solution with probability between 7 12 and 3 4 , and Step (5) yields a solution with probability between 3 4 q −k and q −k . We note that the above discussion concerns the interpretation of Step (4) in which one solution of the n = m MQ subsystem is computed and substituted into Step (5).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/733/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=17",
+              "source_page_url": "https://eprint.iacr.org/2026/733.pdf#page=17"
+            },
+            {
+              "chunk_id": "5253dfa26656d56df8ed4abbc37e369d258bbd559800a3f8ceb9e88abb778ca3",
+              "page": 16,
+              "quote": "(4) For Y , solve an MQ system with a − 1 variables and a − 1 polynomials, and substitute the obtained solution.\n\n(5) For X, solve an overdetermined MQ system with m − a − k variables and m − a polynomials.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/733/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=16",
+              "source_page_url": "https://eprint.iacr.org/2026/733.pdf#page=16"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:c1a9223cb8742c0e8c71553e9cd4b7d4c23dc26663e1cc44e211eac39df9e10f",
+              "kind": "assertion",
+              "label": "Explicit Bounds on the Existence Probability of Random Multivariate Quadratic Systems over Finite Fields identifies limitation exact existence-probability computation by general inclusion–exclusion"
+            },
+            {
+              "id": "concept:c386f35345e86caff083a1c11a03b7c22578fc81102296ac96f526ad33d5d73e",
+              "kind": "paper_concept",
+              "label": "Explicit Bounds on the Existence Probability of Random Multivariate Quadratic Systems over Finite Fields"
+            },
+            {
+              "id": "assertion:cac5c14fc49743b0fcccec5418b68080bdddb5804580b750eb7f8b13ef35ac75",
+              "kind": "assertion",
+              "label": "Explicit Bounds on the Existence Probability of Random Multivariate Quadratic Systems over Finite Fields revises Hashimoto algorithm subsystem success-probability estimates"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "id": "2026/3348",
+      "title": "Efficient SIS$^\\infty$ Algorithms with Fewer Columns",
+      "pdf_sha256": "f0b8d32b258ddcc9d566bc49ecb2aef5af9790bdf6257b996706a3d5ec51e014",
+      "source_url": "https://eprint.iacr.org/2026/3348",
+      "download_url": "http://192.168.1.112:8765/v1/papers/2026/3348/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+      "route": "matched_claim",
+      "score_type": "claim_rrf",
+      "score": 0.027146130794993832,
+      "path": [],
+      "claims": [
+        {
+          "claim_id": "385ad6e632d26411da88a183a77bfcc2c445036d194cd3b9ce7e7492e2065d8b",
+          "paper_id": "2026/3348",
+          "subject": "Efficient SIS$^\\infty$ Algorithms with Fewer Columns",
+          "relation": "states spanning bound",
+          "object": "random vectors over a finite field",
+          "attribution": "this paper",
+          "qualifiers": "For prime q, n+λ uniformly random vectors in F_q^n fail to span with probability less than q^{−λ}.",
+          "evidence": [
+            {
+              "chunk_id": "bed67d929ecaaaba698d59670580d01615a923ea237a8887d6851839d59c82d2",
+              "page": 9,
+              "quote": "Lemma 5. For any prime q, the probability that n+λ random vectors in F q do n not span F q n is less than q −λ .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/3348/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=9",
+              "source_page_url": "https://eprint.iacr.org/2026/3348.pdf#page=9"
+            }
+          ]
+        }
+      ],
+      "supporting_claims": [
+        {
+          "claim_id": "7c9d23b023b1e5590c94dcf0c622fc3937746e3804285bb17629cb37031cce98",
+          "paper_id": "2026/3348",
+          "subject": "Efficient SIS$^\\infty$ Algorithms with Fewer Columns",
+          "relation": "proposes efficient classical deterministic algorithm",
+          "object": "worst-case SIS∞ algorithm",
+          "attribution": "this paper",
+          "qualifiers": "For any dimension n, prime q and k ∈ N, it uses m=1+n(n⌈log q⌉)^k columns and bound β=⌈q/2^{k+1}⌉. The contribution discussion also gives m=1+n(n⌈log q⌉)^⌈log(q/2β)⌉.",
+          "evidence": [
+            {
+              "chunk_id": "b67ba03343291d6bc19c97b1256b2475a2f0bfed2d76dc49563e0cefd37a3042",
+              "page": 8,
+              "quote": "Theorem 3 (SIS Algorithm). For any dimension n, prime modulus q and parameter k ∈ N, there is an efficient deterministic algorithm for worst-case SIS n, m=1+n(n⌈log q⌉) k, q, β=⌈q/2 k+1⌉ .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/3348/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=8",
+              "source_page_url": "https://eprint.iacr.org/2026/3348.pdf#page=8"
+            },
+            {
+              "chunk_id": "033a42d1c5582de9144a8fd55c48b65f8c6fa827748352bd18bc8f9dffdc6744",
+              "page": 2,
+              "quote": "– An efficient deterministic algorithm for the worst-case SIS∞, which requires a prime modulus and 1 + n(n⌈log q⌉) ⌈log(q/2β)⌉ column vectors (Theorem 3).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/3348/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=2",
+              "source_page_url": "https://eprint.iacr.org/2026/3348.pdf#page=2"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:385ad6e632d26411da88a183a77bfcc2c445036d194cd3b9ce7e7492e2065d8b",
+              "kind": "assertion",
+              "label": "Efficient SIS$^\\infty$ Algorithms with Fewer Columns states spanning bound random vectors over a finite field"
+            },
+            {
+              "id": "concept:78694e8780ff0afaac928c0a35172cebceecaa312a359ed6aa34b471acd71207",
+              "kind": "paper_concept",
+              "label": "Efficient SIS$^\\infty$ Algorithms with Fewer Columns"
+            },
+            {
+              "id": "assertion:7c9d23b023b1e5590c94dcf0c622fc3937746e3804285bb17629cb37031cce98",
+              "kind": "assertion",
+              "label": "Efficient SIS$^\\infty$ Algorithms with Fewer Columns proposes efficient classical deterministic algorithm worst-case SIS∞ algorithm"
+            }
+          ]
+        },
+        {
+          "claim_id": "e5981d910b1e98d1b6252229a7becfe78c1665be26f0d8fa2748b8e1dbd076f1",
+          "paper_id": "2026/3348",
+          "subject": "Efficient SIS$^\\infty$ Algorithms with Fewer Columns",
+          "relation": "proposes efficient classical deterministic algorithm",
+          "object": "worst-case subset zero-sum algorithm",
+          "attribution": "this paper",
+          "qualifiers": "For any dimension n and prime q, it uses m=1+n(n⌈log q⌉)^⌈log q⌉ vectors and finds a nonzero {0,1}-coefficient zero-sum.",
+          "evidence": [
+            {
+              "chunk_id": "bed67d929ecaaaba698d59670580d01615a923ea237a8887d6851839d59c82d2",
+              "page": 9,
+              "quote": "Theorem 4 (Subset Zero-Sum Algorithm). For any dimension n and prime modulus q, there is an efficient deterministic algorithm for the worst-case subset zero-sum problem given m = 1 + n(n⌈log q⌉) ⌈log q⌉ input vectors.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/3348/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=9",
+              "source_page_url": "https://eprint.iacr.org/2026/3348.pdf#page=9"
+            },
+            {
+              "chunk_id": "3b0d476dd48ff1dc1836d3f1412c77dee49f8f71431b4c120dcfe0d2ea95d52b",
+              "page": 4,
+              "quote": "Definition 3 (Subset Zero-sum Problem). Given a collection of m vectors V = (v1, . . . , vm) in Z q n , find a non-zero witness of 0 being a {0, 1}-sum of V.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/3348/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=4",
+              "source_page_url": "https://eprint.iacr.org/2026/3348.pdf#page=4"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:385ad6e632d26411da88a183a77bfcc2c445036d194cd3b9ce7e7492e2065d8b",
+              "kind": "assertion",
+              "label": "Efficient SIS$^\\infty$ Algorithms with Fewer Columns states spanning bound random vectors over a finite field"
+            },
+            {
+              "id": "concept:78694e8780ff0afaac928c0a35172cebceecaa312a359ed6aa34b471acd71207",
+              "kind": "paper_concept",
+              "label": "Efficient SIS$^\\infty$ Algorithms with Fewer Columns"
+            },
+            {
+              "id": "assertion:e5981d910b1e98d1b6252229a7becfe78c1665be26f0d8fa2748b8e1dbd076f1",
+              "kind": "assertion",
+              "label": "Efficient SIS$^\\infty$ Algorithms with Fewer Columns proposes efficient classical deterministic algorithm worst-case subset zero-sum algorithm"
+            }
+          ]
+        },
+        {
+          "claim_id": "23128ab4965fb7f1534a83d2fae90d0981a84eb7af888d05cc1234744b86cf1d",
+          "paper_id": "2026/3348",
+          "subject": "Efficient SIS$^\\infty$ Algorithms with Fewer Columns",
+          "relation": "proposes efficient classical deterministic algorithm",
+          "object": "average-case ISIS∞ algorithm",
+          "attribution": "this paper",
+          "qualifiers": "For any n, modulus q and k ∈ N, with i.i.d. uniform input vectors, m=4n(n⌈log q⌉)^k and β=⌈q/2^{k+1}⌉; success probability is at least 1−e^{−m/100}. The contribution discussion also gives m=4n(n⌈log q⌉)^⌈log(q/2β)⌉.",
+          "evidence": [
+            {
+              "chunk_id": "810d6d59cec57103268da706f0a105507a164637ec5fda5f1f6e752f69610721",
+              "page": 10,
+              "quote": "Theorem 5 (Average-Case ISIS Algorithm). For any dimension n, modulus q and parameter k ∈ N, there is an efficient deterministic algorithm for average-case ISIS∞ n, m=4n(n⌈log q⌉) k, q, β=⌈q/2 k+1⌉ , with a success probability of at least 1 − e m/100 .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/3348/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=10",
+              "source_page_url": "https://eprint.iacr.org/2026/3348.pdf#page=10"
+            },
+            {
+              "chunk_id": "bed67d929ecaaaba698d59670580d01615a923ea237a8887d6851839d59c82d2",
+              "page": 9,
+              "quote": "In this section, we consider the average-case of ISIS and subset sum, where the collection of vectors V are i.i.d. uniform.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/3348/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=9",
+              "source_page_url": "https://eprint.iacr.org/2026/3348.pdf#page=9"
+            },
+            {
+              "chunk_id": "033a42d1c5582de9144a8fd55c48b65f8c6fa827748352bd18bc8f9dffdc6744",
+              "page": 2,
+              "quote": "– An efficient deterministic algorithm for the average-case ISIS∞, which requires m = 4n(n⌈log q⌉) ⌈log(q/2β)⌉ column vectors and succeeds with probability 1 − e m/100 (Theorem 5).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/3348/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=2",
+              "source_page_url": "https://eprint.iacr.org/2026/3348.pdf#page=2"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:385ad6e632d26411da88a183a77bfcc2c445036d194cd3b9ce7e7492e2065d8b",
+              "kind": "assertion",
+              "label": "Efficient SIS$^\\infty$ Algorithms with Fewer Columns states spanning bound random vectors over a finite field"
+            },
+            {
+              "id": "concept:78694e8780ff0afaac928c0a35172cebceecaa312a359ed6aa34b471acd71207",
+              "kind": "paper_concept",
+              "label": "Efficient SIS$^\\infty$ Algorithms with Fewer Columns"
+            },
+            {
+              "id": "assertion:23128ab4965fb7f1534a83d2fae90d0981a84eb7af888d05cc1234744b86cf1d",
+              "kind": "assertion",
+              "label": "Efficient SIS$^\\infty$ Algorithms with Fewer Columns proposes efficient classical deterministic algorithm average-case ISIS∞ algorithm"
+            }
+          ]
+        },
+        {
+          "claim_id": "3d6c5bda97390bfda856f06149e64e0e158f0f3f313e58987c09632c1961c341",
+          "paper_id": "2026/3348",
+          "subject": "Efficient SIS$^\\infty$ Algorithms with Fewer Columns",
+          "relation": "uses in SIS∞ reduction",
+          "object": "Edmonds’s matroid partition algorithm",
+          "attribution": "this paper",
+          "qualifiers": "For prime q, it finds a subspace H, a vector t and ℓ disjoint bases of H from nℓ+1 nonzero input vectors; t is disjoint from the bases. The reduction invokes tISIS∞ in dimension dim H on target −t.",
+          "evidence": [
+            {
+              "chunk_id": "3b0d476dd48ff1dc1836d3f1412c77dee49f8f71431b4c120dcfe0d2ea95d52b",
+              "page": 4,
+              "quote": "Theorem 1 (Edmonds [Edm65]). Let F be a finite field. Given nℓ + 1 nonzero vectors V = (v1, . . . , vnℓ+1) in F n, there is an efficient algorithm to find a subspace H, a vector s ∈ H and ℓ bases B1, . . . , Bℓ of H such that {s}, B1, . . . , Bℓ are disjoint sub-collections of V.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/3348/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=4",
+              "source_page_url": "https://eprint.iacr.org/2026/3348.pdf#page=4"
+            },
+            {
+              "chunk_id": "b67ba03343291d6bc19c97b1256b2475a2f0bfed2d76dc49563e0cefd37a3042",
+              "page": 8,
+              "quote": "Call the tISIS∞ dim H,ℓ,q,β algorithm with target −t and bases B1, . . . , Bℓ. It will find a witness of −t being a [±β]-sum of B1 ∪ · · · ∪ Bℓ.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/3348/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=8",
+              "source_page_url": "https://eprint.iacr.org/2026/3348.pdf#page=8"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:385ad6e632d26411da88a183a77bfcc2c445036d194cd3b9ce7e7492e2065d8b",
+              "kind": "assertion",
+              "label": "Efficient SIS$^\\infty$ Algorithms with Fewer Columns states spanning bound random vectors over a finite field"
+            },
+            {
+              "id": "concept:78694e8780ff0afaac928c0a35172cebceecaa312a359ed6aa34b471acd71207",
+              "kind": "paper_concept",
+              "label": "Efficient SIS$^\\infty$ Algorithms with Fewer Columns"
+            },
+            {
+              "id": "assertion:3d6c5bda97390bfda856f06149e64e0e158f0f3f313e58987c09632c1961c341",
+              "kind": "assertion",
+              "label": "Efficient SIS$^\\infty$ Algorithms with Fewer Columns uses in SIS∞ reduction Edmonds’s matroid partition algorithm"
+            }
+          ]
+        },
+        {
+          "claim_id": "64088ccaa4d43ec1a0528260c1a89c0d42c21f3386a91b9535c63a6fd9458342",
+          "paper_id": "2026/3348",
+          "subject": "Efficient SIS$^\\infty$ Algorithms with Fewer Columns",
+          "relation": "proposes",
+          "object": "certified generating set discovery algorithm",
+          "attribution": "this paper",
+          "qualifiers": "For 4nℓ i.i.d. uniform vectors in Z_q^n, it finds ℓ distinct certified generating sets with probability at least 1−e^{−nℓ/25}; each pair of random vectors advances the procedure with probability at least 0.6.",
+          "evidence": [
+            {
+              "chunk_id": "810d6d59cec57103268da706f0a105507a164637ec5fda5f1f6e752f69610721",
+              "page": 10,
+              "quote": "Every time the algorithm reads two random vectors, the probability of an advance is at least 60%.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/3348/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=10",
+              "source_page_url": "https://eprint.iacr.org/2026/3348.pdf#page=10"
+            },
+            {
+              "chunk_id": "810d6d59cec57103268da706f0a105507a164637ec5fda5f1f6e752f69610721",
+              "page": 10,
+              "quote": "Lemma 6. Given 4nℓ random vectors in Z q n , the certified generating set discovery algorithm finds ℓ distinct certified generating sets with a probability of at least 1 − e nℓ/25 .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/3348/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=10",
+              "source_page_url": "https://eprint.iacr.org/2026/3348.pdf#page=10"
+            },
+            {
+              "chunk_id": "bed67d929ecaaaba698d59670580d01615a923ea237a8887d6851839d59c82d2",
+              "page": 9,
+              "quote": "In this section, we consider the average-case of ISIS and subset sum, where the collection of vectors V are i.i.d. uniform.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/3348/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=9",
+              "source_page_url": "https://eprint.iacr.org/2026/3348.pdf#page=9"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:385ad6e632d26411da88a183a77bfcc2c445036d194cd3b9ce7e7492e2065d8b",
+              "kind": "assertion",
+              "label": "Efficient SIS$^\\infty$ Algorithms with Fewer Columns states spanning bound random vectors over a finite field"
+            },
+            {
+              "id": "concept:78694e8780ff0afaac928c0a35172cebceecaa312a359ed6aa34b471acd71207",
+              "kind": "paper_concept",
+              "label": "Efficient SIS$^\\infty$ Algorithms with Fewer Columns"
+            },
+            {
+              "id": "assertion:64088ccaa4d43ec1a0528260c1a89c0d42c21f3386a91b9535c63a6fd9458342",
+              "kind": "assertion",
+              "label": "Efficient SIS$^\\infty$ Algorithms with Fewer Columns proposes certified generating set discovery algorithm"
+            }
+          ]
+        },
+        {
+          "claim_id": "0e8d277caa03e3c4c5441181a9ec01c06d788314e2d7b998bfcf064f4e2cddd8",
+          "paper_id": "2026/3348",
+          "subject": "Efficient SIS$^\\infty$ Algorithms with Fewer Columns",
+          "relation": "proposes efficient classical deterministic algorithm",
+          "object": "average-case subset sum algorithm",
+          "attribution": "this paper",
+          "qualifiers": "For any n and modulus q, with m=4n(n⌈log q⌉)^⌈log q⌉ i.i.d. uniform input vectors, it finds a {0,1}-sum representing the target with probability at least 1−e^{−m/100}.",
+          "evidence": [
+            {
+              "chunk_id": "810d6d59cec57103268da706f0a105507a164637ec5fda5f1f6e752f69610721",
+              "page": 10,
+              "quote": "Theorem 6 (Average-Case Subset Sum Algorithm). For any dimension n and modulus q, there is an efficient deterministic algorithm for the averagecase subset sum problem given m = 4n(n⌈log q⌉) ⌈log q⌉ vectors, with a success probability of at least 1 − e m/100 .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/3348/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=10",
+              "source_page_url": "https://eprint.iacr.org/2026/3348.pdf#page=10"
+            },
+            {
+              "chunk_id": "bed67d929ecaaaba698d59670580d01615a923ea237a8887d6851839d59c82d2",
+              "page": 9,
+              "quote": "In this section, we consider the average-case of ISIS and subset sum, where the collection of vectors V are i.i.d. uniform.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/3348/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=9",
+              "source_page_url": "https://eprint.iacr.org/2026/3348.pdf#page=9"
+            },
+            {
+              "chunk_id": "3b0d476dd48ff1dc1836d3f1412c77dee49f8f71431b4c120dcfe0d2ea95d52b",
+              "page": 4,
+              "quote": "Definition 5 (Subset Sum Problem). Given a target t and a collection of m vectors V = (v1, . . . , vm) in Z q n , find a witness of t being a {0, 1}-sum of V.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/3348/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=4",
+              "source_page_url": "https://eprint.iacr.org/2026/3348.pdf#page=4"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:385ad6e632d26411da88a183a77bfcc2c445036d194cd3b9ce7e7492e2065d8b",
+              "kind": "assertion",
+              "label": "Efficient SIS$^\\infty$ Algorithms with Fewer Columns states spanning bound random vectors over a finite field"
+            },
+            {
+              "id": "concept:78694e8780ff0afaac928c0a35172cebceecaa312a359ed6aa34b471acd71207",
+              "kind": "paper_concept",
+              "label": "Efficient SIS$^\\infty$ Algorithms with Fewer Columns"
+            },
+            {
+              "id": "assertion:0e8d277caa03e3c4c5441181a9ec01c06d788314e2d7b998bfcf064f4e2cddd8",
+              "kind": "assertion",
+              "label": "Efficient SIS$^\\infty$ Algorithms with Fewer Columns proposes efficient classical deterministic algorithm average-case subset sum algorithm"
+            }
+          ]
+        },
+        {
+          "claim_id": "0f9fa44d95fa559cf6a0702443b90bd38b38e933a14106da54e39fdfea7debe3",
+          "paper_id": "2026/3348",
+          "subject": "Efficient SIS$^\\infty$ Algorithms with Fewer Columns",
+          "relation": "proposes",
+          "object": "worst-case tISIS∞ algorithm",
+          "attribution": "this paper",
+          "qualifiers": "For any dimension n, modulus q and k ∈ N, it deterministically represents an arbitrary target using ℓ=(n⌈log q⌉)^k input bases and coefficient bound β=⌈q/2^{k+1}⌉. It recursively applies the tISIS∞ halving trick.",
+          "evidence": [
+            {
+              "chunk_id": "b67ba03343291d6bc19c97b1256b2475a2f0bfed2d76dc49563e0cefd37a3042",
+              "page": 8,
+              "quote": "The halving trick enables a recursive tISIS algorithm for any modulus q. The base case is tISISn, ℓ=1, q, β=q/2. k recursive applications of the halving trick lead to the following theorem.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/3348/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=8",
+              "source_page_url": "https://eprint.iacr.org/2026/3348.pdf#page=8"
+            },
+            {
+              "chunk_id": "b67ba03343291d6bc19c97b1256b2475a2f0bfed2d76dc49563e0cefd37a3042",
+              "page": 8,
+              "quote": "Theorem 2 (tISIS Algorithm). For any dimension n, modulus q and parameter k ∈ N, there is an efficient deterministic algorithm for worst-case tISIS∞ n, ℓ=(n⌈log q⌉) k, q, β=⌈q/2 k+1⌉ .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/3348/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=8",
+              "source_page_url": "https://eprint.iacr.org/2026/3348.pdf#page=8"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:385ad6e632d26411da88a183a77bfcc2c445036d194cd3b9ce7e7492e2065d8b",
+              "kind": "assertion",
+              "label": "Efficient SIS$^\\infty$ Algorithms with Fewer Columns states spanning bound random vectors over a finite field"
+            },
+            {
+              "id": "concept:78694e8780ff0afaac928c0a35172cebceecaa312a359ed6aa34b471acd71207",
+              "kind": "paper_concept",
+              "label": "Efficient SIS$^\\infty$ Algorithms with Fewer Columns"
+            },
+            {
+              "id": "assertion:0f9fa44d95fa559cf6a0702443b90bd38b38e933a14106da54e39fdfea7debe3",
+              "kind": "assertion",
+              "label": "Efficient SIS$^\\infty$ Algorithms with Fewer Columns proposes worst-case tISIS∞ algorithm"
+            }
+          ]
+        },
+        {
+          "claim_id": "95ed3a6199e54778ea198443b4d10d9d56039f096c151a8af7ee668c06ff7d23",
+          "paper_id": "2026/3348",
+          "subject": "Efficient SIS$^\\infty$ Algorithms with Fewer Columns",
+          "relation": "defines",
+          "object": "total inhomogeneous SIS∞ (tISIS∞)",
+          "attribution": "this paper",
+          "qualifiers": "The input is ℓ bases of Z_q^n and a target t; the task is to express t using coefficients in [−β,β]. Totality is guaranteed for suitable parameters, not arbitrary parameters.",
+          "evidence": [
+            {
+              "chunk_id": "ad16ad49065eceed7e75f198f522e6c31be4fe5f6b013e220ec741b07a5bd914",
+              "page": 7,
+              "quote": "Definition 6 (Total ISIS Problem tISIS∞ nℓqβ). Given ℓ bases B1, . . . , Bℓ of linear space Z q and a target t ∈ Z n q n . Let V be the concatenation of B1, . . . , Bℓ. Find the witness of t being a [±β]-sum of V.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/3348/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=7",
+              "source_page_url": "https://eprint.iacr.org/2026/3348.pdf#page=7"
+            },
+            {
+              "chunk_id": "033a42d1c5582de9144a8fd55c48b65f8c6fa827748352bd18bc8f9dffdc6744",
+              "page": 2,
+              "quote": "As proved in the paper, this restriction makes ISIS total for suitable parameters.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/3348/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=2",
+              "source_page_url": "https://eprint.iacr.org/2026/3348.pdf#page=2"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:385ad6e632d26411da88a183a77bfcc2c445036d194cd3b9ce7e7492e2065d8b",
+              "kind": "assertion",
+              "label": "Efficient SIS$^\\infty$ Algorithms with Fewer Columns states spanning bound random vectors over a finite field"
+            },
+            {
+              "id": "concept:78694e8780ff0afaac928c0a35172cebceecaa312a359ed6aa34b471acd71207",
+              "kind": "paper_concept",
+              "label": "Efficient SIS$^\\infty$ Algorithms with Fewer Columns"
+            },
+            {
+              "id": "assertion:95ed3a6199e54778ea198443b4d10d9d56039f096c151a8af7ee668c06ff7d23",
+              "kind": "assertion",
+              "label": "Efficient SIS$^\\infty$ Algorithms with Fewer Columns defines total inhomogeneous SIS∞ (tISIS∞)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "id": "2025/985",
+      "title": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures",
+      "pdf_sha256": "fbcea8f2701ef334b797e89c32d1d7a400c41692ec4c9d4c647a207de9579fc8",
+      "source_url": "https://eprint.iacr.org/2025/985",
+      "download_url": "http://192.168.1.112:8765/v1/papers/2025/985/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+      "route": "matched_claim",
+      "score_type": "claim_rrf",
+      "score": 0.026200135226504394,
+      "path": [],
+      "claims": [
+        {
+          "claim_id": "a4f6f8f01a7e8a03534e502cff7a751d12bb3e1cf65b00f0402850492e184c50",
+          "paper_id": "2025/985",
+          "subject": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures",
+          "relation": "uses",
+          "object": "finite-field matrix rank distribution identity",
+          "attribution": "this paper, citing Barbosa et al.",
+          "qualifiers": "For random Dilithium keys, the relevant key-matrix rank has the distribution of the sum of ranks of n independent uniformly sampled ℓ×ℓ matrices over Fq. The key-matrix symbol is inconsistent in the transcription: formula unverified (OCR), see page 18.",
+          "evidence": [
+            {
+              "chunk_id": "0e5fe18e0a4210be63d1d8e025f0bc744f3707bdcabed404a2c47cfdafa49b25",
+              "page": 18,
+              "quote": "Crucially, by Lemma $8$ in the full version of [BBD+ 23], over the random choice of the key pair (sk, pk), the distribution of rank(A2) is identical to that of $\\sum _ { i \\in [ n ] } r \\mathrm { a n k } ( \\mathbf { D } _ { i } )$ where $\\mathbf { D } _ { 1 } , \\ldots , \\mathbf { D } _ { n } \\gets \\mathbb { F } _ { q } ^ { \\ell \\times \\ell }$ are sampled uniformly and independently, which we bound below.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/985/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=18",
+              "source_page_url": "https://eprint.iacr.org/2025/985.pdf#page=18"
+            }
+          ]
+        },
+        {
+          "claim_id": "387330216d2e41f9600554b65627a50efe338b816783d9eae66cf59eaa515304",
+          "paper_id": "2025/985",
+          "subject": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures",
+          "relation": "derives",
+          "object": "random finite-field matrix corank bound",
+          "attribution": "this paper",
+          "qualifiers": "For a uniformly sampled ℓ×ℓ matrix Di over Fq, Pr[corank(Di)=r]≤q^(−r²)(1−1/q)^(−ℓ), where corank(Di)=ℓ−rank(Di). The theorem's aggregate rank-tail formula is missing in the transcription: formula unverified (OCR), see page 18.",
+          "evidence": [
+            {
+              "chunk_id": "b56661069556cb766935764df4f1d8beccf3c248813d84b05dd45758da0a9402",
+              "page": 19,
+              "quote": "$\\leq q ^ { - r ^ { 2 } } \\cdot \\left ( 1 - \\frac { 1 } { q } \\right ) ^ { - \\ell } \\; ,$ (8)",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/985/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=19",
+              "source_page_url": "https://eprint.iacr.org/2025/985.pdf#page=19"
+            },
+            {
+              "chunk_id": "0e5fe18e0a4210be63d1d8e025f0bc744f3707bdcabed404a2c47cfdafa49b25",
+              "page": 18,
+              "quote": "Let corank(\\mathbf{D}_{i}):=\\ell-{\\mathsf{rank}}(\\mathbf{D}_{i})",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/985/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=18",
+              "source_page_url": "https://eprint.iacr.org/2025/985.pdf#page=18"
+            }
+          ]
+        }
+      ],
+      "supporting_claims": [
+        {
+          "claim_id": "65808d712a7f52230fd1ca20870d015f56cbbc8da23a8aa930fa55a1764c3d2b",
+          "paper_id": "2025/985",
+          "subject": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures",
+          "relation": "derives",
+          "object": "numerical and analytic Dilithium first-message probability bounds",
+          "attribution": "this paper",
+          "qualifiers": "The numerical method chooses a positive integer a by computer optimization, defines Γϵ by rank(A□)≥nℓ−a, and bounds both Pr[Γϵ]E[ϵsk|Γϵ] and Pr[¬Γϵ]. The analytic method controls matrix rank and thereby ϵsk; the page-18 matrix notation is inconsistent, formula unverified (OCR), see page 18.",
+          "evidence": [
+            {
+              "chunk_id": "eef8a84ab5c635ecbd5ae41fd6d8624bc1f7ec691abdc1e228d9e511e1e9b181",
+              "page": 17,
+              "quote": "For a suitable a ∈ Z>0 (which is determined via computer optimization), let Γϵ be the event that rank(A□) ≥ nℓ−a. Aided by computer again, we numerically compute an upperbound ¯ϵ of Pr[Γϵ]·E[ϵsk | Γϵ] and an upperbound of Pr[¬Γϵ]",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/985/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=17",
+              "source_page_url": "https://eprint.iacr.org/2025/985.pdf#page=17"
+            },
+            {
+              "chunk_id": "0e5fe18e0a4210be63d1d8e025f0bc744f3707bdcabed404a2c47cfdafa49b25",
+              "page": 18,
+              "quote": "Next, we give an analytic bound controlling $\\mathrm { r a n k } ( \\mathbf { A } ^ { \\Pi } )$ and hence $\\epsilon _ { s k }$ via (6).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/985/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=18",
+              "source_page_url": "https://eprint.iacr.org/2025/985.pdf#page=18"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:a4f6f8f01a7e8a03534e502cff7a751d12bb3e1cf65b00f0402850492e184c50",
+              "kind": "assertion",
+              "label": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures uses finite-field matrix rank distribution identity"
+            },
+            {
+              "id": "concept:a015a0795ff673ea92a9824c6f2c6db91cf620be66a2535c5064e1d5ab9af2ff",
+              "kind": "paper_concept",
+              "label": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures"
+            },
+            {
+              "id": "assertion:65808d712a7f52230fd1ca20870d015f56cbbc8da23a8aa930fa55a1764c3d2b",
+              "kind": "assertion",
+              "label": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures derives numerical and analytic Dilithium first-message probability bounds"
+            }
+          ]
+        },
+        {
+          "claim_id": "1c9d3d6f2a4592c366360ff2634ad740b511c8f3c9ab0315664a2cf6431b5c87",
+          "paper_id": "2025/985",
+          "subject": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures",
+          "relation": "reports",
+          "object": "Dilithium rank-based first-message probability bound",
+          "attribution": "this paper, citing Barbosa et al.",
+          "qualifiers": "For the topmost ℓ×ℓ square submatrix A□ of the k×ℓ key matrix, k≥ℓ, and positive integer parameters 0<γ2<γ1<q/2, Barbosa et al.'s bound is ϵsk≤((2γ2+1)/(2γ1−1))^(nℓ) q^(nℓ−rank(A□)). Matrix entries are independently uniform in Fq[X]/(Xn+1), with Xn+1 splitting completely over Fq.",
+          "evidence": [
+            {
+              "chunk_id": "eef8a84ab5c635ecbd5ae41fd6d8624bc1f7ec691abdc1e228d9e511e1e9b181",
+              "page": 17,
+              "quote": "Each key pair (sk, pk) of the Dilithium scheme contains an k × ℓ matrix A for k ≥ ℓ. Each component of A is chosen uniformly and independently from the cyclotomic ring Rq := Fq[X]/(Xn + 1), where Xn + 1 splits completely in the finite field Fq of order q.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/985/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=17",
+              "source_page_url": "https://eprint.iacr.org/2025/985.pdf#page=17"
+            },
+            {
+              "chunk_id": "eef8a84ab5c635ecbd5ae41fd6d8624bc1f7ec691abdc1e228d9e511e1e9b181",
+              "page": 17,
+              "quote": "ϵsk ≤ \u0012 2γ2 + 1 2γ1 − 1 \u0013nℓ · q nℓ−rank(A□) ,\n\n(6)\n\nwhere γ1, γ2 ∈ Z>0 are relevant parameters such that 0 < γ2 < γ1 < q/2",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/985/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=17",
+              "source_page_url": "https://eprint.iacr.org/2025/985.pdf#page=17"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:a4f6f8f01a7e8a03534e502cff7a751d12bb3e1cf65b00f0402850492e184c50",
+              "kind": "assertion",
+              "label": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures uses finite-field matrix rank distribution identity"
+            },
+            {
+              "id": "concept:a015a0795ff673ea92a9824c6f2c6db91cf620be66a2535c5064e1d5ab9af2ff",
+              "kind": "paper_concept",
+              "label": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures"
+            },
+            {
+              "id": "assertion:1c9d3d6f2a4592c366360ff2634ad740b511c8f3c9ab0315664a2cf6431b5c87",
+              "kind": "assertion",
+              "label": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures reports Dilithium rank-based first-message probability bound"
+            }
+          ]
+        },
+        {
+          "claim_id": "dceb4ce69ce05db1b9629eed056422bc81c0b4373d7fbc2531830e21ac59ea31",
+          "paper_id": "2025/985",
+          "subject": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures",
+          "relation": "defines",
+          "object": "generalized FSwA signature construction",
+          "attribution": "this paper",
+          "qualifiers": "Uses a key-dependent distribution D of first messages and a possibly randomized response function f with an abort output. Ordinary FSwA typically uses deterministic f; HSwA typically uses uniform random strings for D and weak-preimage sampling for f. These are typical instantiations, not universal restrictions.",
+          "evidence": [
+            {
+              "chunk_id": "cd428f96936a72842f4f4f6ecbd9ac0e0e0f3d24291dea261ae647308a54f1ca",
+              "page": 8,
+              "quote": "In the case of FSwA signatures, f is usually a deterministic function, which can be efficiently computed given the secret key and the randomness used to sample r (the “first message” in the Σ-protocol); in the case of HSwA signatures, D is typically the uniform distribution over strings of a certain length, and f is the preimage-sampling algorithm of a so-called weak preimage-samplable function.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/985/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=8",
+              "source_page_url": "https://eprint.iacr.org/2025/985.pdf#page=8"
+            },
+            {
+              "chunk_id": "cd428f96936a72842f4f4f6ecbd9ac0e0e0f3d24291dea261ae647308a54f1ca",
+              "page": 8,
+              "quote": "We therefore call the general class of signature schemes specified above (covering FSwA and HSwA signatures) generalized FSwA signature schemes.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/985/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=8",
+              "source_page_url": "https://eprint.iacr.org/2025/985.pdf#page=8"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:a4f6f8f01a7e8a03534e502cff7a751d12bb3e1cf65b00f0402850492e184c50",
+              "kind": "assertion",
+              "label": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures uses finite-field matrix rank distribution identity"
+            },
+            {
+              "id": "concept:a015a0795ff673ea92a9824c6f2c6db91cf620be66a2535c5064e1d5ab9af2ff",
+              "kind": "paper_concept",
+              "label": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures"
+            },
+            {
+              "id": "assertion:dceb4ce69ce05db1b9629eed056422bc81c0b4373d7fbc2531830e21ac59ea31",
+              "kind": "assertion",
+              "label": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures defines generalized FSwA signature construction"
+            }
+          ]
+        },
+        {
+          "claim_id": "84e6050408e12bf93495f30d51d8659499b93bb3028581ab6850fae45aee8ade",
+          "paper_id": "2025/985",
+          "subject": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures",
+          "relation": "proves",
+          "object": "fixed-key QROM UF-CMA-to-UF-NMA bound",
+          "attribution": "this paper",
+          "qualifiers": "For a (ζ,T)-acHVZK generalized FSwA scheme, any UF-CMA attacker with at most qH quantum random-oracle queries and qS classical signing queries yields a UF-NMA attacker with at most qH quantum random-oracle queries. For every fixed key with psk<1, AdvCMA(A,sk) ≤ AdvNMA(B,sk)+8qS√((qH+1)ϵsk/(1−psk))+qSζsk. Here psk is the abort probability, ϵsk the maximum point probability of D, and ζsk the fixed-key accepted-transcript simulation error. Security additionally requires UF-NMA hardness; no single underlying computational assumption is specified.",
+          "evidence": [
+            {
+              "chunk_id": "c4cfc72098bf4d7f07154cf21ac3f204093b3bf19c64c8e6e87c987b5f050469",
+              "page": 9,
+              "quote": "Let S = (KeyGen, SignH, VerH) be (ζ, T)-acHVZK. Then for every UF-CMA attacker AH,• making at most qH quantum queries to H and qS classical queries to the signing oracle, there exists an NMA",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/985/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=9",
+              "source_page_url": "https://eprint.iacr.org/2025/985.pdf#page=9"
+            },
+            {
+              "chunk_id": "75c0a0792e82e3995849a49cece15c21f3509fc4519c94168f175ea43f393152",
+              "page": 10,
+              "quote": "attacker B H making at most qH quantum queries to H such that for every fixed choice of key sk with psk < 1, we have\n\nAdvCMA S (A, sk) ≤ AdvNMA S (B, sk) + 8qS p 1 − psk (qH + 1)ϵsk + qS · ζsk .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/985/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=10",
+              "source_page_url": "https://eprint.iacr.org/2025/985.pdf#page=10"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:a4f6f8f01a7e8a03534e502cff7a751d12bb3e1cf65b00f0402850492e184c50",
+              "kind": "assertion",
+              "label": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures uses finite-field matrix rank distribution identity"
+            },
+            {
+              "id": "concept:a015a0795ff673ea92a9824c6f2c6db91cf620be66a2535c5064e1d5ab9af2ff",
+              "kind": "paper_concept",
+              "label": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures"
+            },
+            {
+              "id": "assertion:84e6050408e12bf93495f30d51d8659499b93bb3028581ab6850fae45aee8ade",
+              "kind": "assertion",
+              "label": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures proves fixed-key QROM UF-CMA-to-UF-NMA bound"
+            }
+          ]
+        },
+        {
+          "claim_id": "5060b03be65a8284d7b4bbc381e6cfe0dc4086a57d09b7e3a4f3be1fed712dc6",
+          "paper_id": "2025/985",
+          "subject": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures",
+          "relation": "proves and uses",
+          "object": "extended adaptive reprogramming lemma",
+          "attribution": "this paper",
+          "qualifiers": "For a family of point distributions with maximum point probability at most ϵ, one challenge-oracle call, at most qr quantum reads and expected at most qw classical writes before that call, distinguishing evaluation from fresh random reprogramming is bounded by (2qw+qr/2)ϵ+√(qrϵ). Arbitrarily many reads and writes are permitted afterward. The information-theoretic lemma follows by simulating writes and reducing to Grilo et al.'s original lemma; no computational hardness assumption is required.",
+          "evidence": [
+            {
+              "chunk_id": "cd428f96936a72842f4f4f6ecbd9ac0e0e0f3d24291dea261ae647308a54f1ca",
+              "page": 8,
+              "quote": "It differs from the original variant in that, next to the quantum read queries, we allow the distinguisher to make (classical) write queries to H (with a bound on the expected number of write queries).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/985/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=8",
+              "source_page_url": "https://eprint.iacr.org/2025/985.pdf#page=8"
+            },
+            {
+              "chunk_id": "c4cfc72098bf4d7f07154cf21ac3f204093b3bf19c64c8e6e87c987b5f050469",
+              "page": 9,
+              "quote": "≤ 2qwϵ + qr 2 ϵ + √ qrϵ .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/985/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=9",
+              "source_page_url": "https://eprint.iacr.org/2025/985.pdf#page=9"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:a4f6f8f01a7e8a03534e502cff7a751d12bb3e1cf65b00f0402850492e184c50",
+              "kind": "assertion",
+              "label": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures uses finite-field matrix rank distribution identity"
+            },
+            {
+              "id": "concept:a015a0795ff673ea92a9824c6f2c6db91cf620be66a2535c5064e1d5ab9af2ff",
+              "kind": "paper_concept",
+              "label": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures"
+            },
+            {
+              "id": "assertion:5060b03be65a8284d7b4bbc381e6cfe0dc4086a57d09b7e3a4f3be1fed712dc6",
+              "kind": "assertion",
+              "label": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures proves and uses extended adaptive reprogramming lemma"
+            }
+          ]
+        },
+        {
+          "claim_id": "c16a5c742133699d44ffb61042cbad6a492de5a65a935dc6aa82a10283adc6bc",
+          "paper_id": "2025/985",
+          "subject": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures",
+          "relation": "improves on",
+          "object": "Barbosa et al.'s FSwA reduction and Kosuge and Xagawa's HSwA reduction",
+          "attribution": "this paper",
+          "qualifiers": "In the QROM with quantum random-oracle and classical signing queries, the new UF-CMA-to-UF-NMA reduction avoids the previous qH√(qSϵ) term and has dominant loss of order qS√(qHϵ), subject to accepting-transcript simulation and UF-NMA hardness. For the illustrative FSwA comparison qH≈2^128, qS≈2^64 and ζacHVZK≈0, the proportional reduction-loss improvement is about 2^32; it is not an estimate of improvement in total security.",
+          "evidence": [
+            {
+              "chunk_id": "acb639d723e32e56af485562bc3ff212b4a539910d077c3a8dcb38587c52740b",
+              "page": 3,
+              "quote": "For FSwA signatures, our result improves on [BBD+23] by offering a loss of order qS √qHϵ, thus avoiding the expensive qH √qSϵ term. Assuming that, in practice, the concrete values of qH and qS are considered to be up to 2128 and 264, respectively, and ζacHVZK ≈ 0, our analysis proportionally reduces the loss in [BBD+23] by an order of magnitude ≈ 2 32.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/985/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=3",
+              "source_page_url": "https://eprint.iacr.org/2025/985.pdf#page=3"
+            },
+            {
+              "chunk_id": "acb639d723e32e56af485562bc3ff212b4a539910d077c3a8dcb38587c52740b",
+              "page": 3,
+              "quote": "For HSwA signatures, comparing with [KX24], we get the same improvement as above over [BBD+23] by offering a loss of order qS √qHϵ, i.e., also here avoiding the qH √qSϵ term.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/985/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=3",
+              "source_page_url": "https://eprint.iacr.org/2025/985.pdf#page=3"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:a4f6f8f01a7e8a03534e502cff7a751d12bb3e1cf65b00f0402850492e184c50",
+              "kind": "assertion",
+              "label": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures uses finite-field matrix rank distribution identity"
+            },
+            {
+              "id": "concept:a015a0795ff673ea92a9824c6f2c6db91cf620be66a2535c5064e1d5ab9af2ff",
+              "kind": "paper_concept",
+              "label": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures"
+            },
+            {
+              "id": "assertion:c16a5c742133699d44ffb61042cbad6a492de5a65a935dc6aa82a10283adc6bc",
+              "kind": "assertion",
+              "label": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures improves on Barbosa et al.'s FSwA reduction and Kosuge and Xagawa's HSwA reduction"
+            }
+          ]
+        },
+        {
+          "claim_id": "5951c5cd6c469b3e1542691cb4dc66b849d1ac64285b1bac35fc9a618a1812a5",
+          "paper_id": "2025/985",
+          "subject": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures",
+          "relation": "proposes",
+          "object": "generic QROM UF-CMA-to-UF-NMA reduction",
+          "attribution": "this paper",
+          "qualifiers": "Covers corresponding instantiations of both Fiat-Shamir-with-aborts and probabilistic hash-and-sign with retry/abort through one generalized construction. The dominant loss is of order qS√(qHϵ), under accepting-transcript simulation; the precise bound also depends on abort probability and simulation error. UF-CMA security is conditional on UF-NMA security and the reduction hypotheses, rather than a specified universal computational hardness assumption. The attacker has quantum random-oracle access and classical signing-oracle access.",
+          "evidence": [
+            {
+              "chunk_id": "1795d782986724bb50e112cfd4384053f53523250d4726ba93d6ed7e3bf40d2c",
+              "page": 1,
+              "quote": "We resolve this matter here by means of a novel UF-CMA-to-UF-NMA reduction that applies to FSwA and HSwA signature schemes simultaneously, and that offers an improved reduction loss (without making the zero-knowledge assumption more stringent).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/985/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=1",
+              "source_page_url": "https://eprint.iacr.org/2025/985.pdf#page=1"
+            },
+            {
+              "chunk_id": "07abeb3c0b1ad4ef17b21e1c8be602786a368169da9de91092f048bcd31d9bcd",
+              "page": 2,
+              "quote": "Our main result then is a UF-CMA-to-UF-NMA reduction in the QROM for the abstract signature scheme we consider, with a reduction loss that is dominated by qS √qHϵ, while relying on the standard assumption that accepting transcript can be simulated (see Table 1).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/985/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=2",
+              "source_page_url": "https://eprint.iacr.org/2025/985.pdf#page=2"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:a4f6f8f01a7e8a03534e502cff7a751d12bb3e1cf65b00f0402850492e184c50",
+              "kind": "assertion",
+              "label": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures uses finite-field matrix rank distribution identity"
+            },
+            {
+              "id": "concept:a015a0795ff673ea92a9824c6f2c6db91cf620be66a2535c5064e1d5ab9af2ff",
+              "kind": "paper_concept",
+              "label": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures"
+            },
+            {
+              "id": "assertion:5951c5cd6c469b3e1542691cb4dc66b849d1ac64285b1bac35fc9a618a1812a5",
+              "kind": "assertion",
+              "label": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures proposes generic QROM UF-CMA-to-UF-NMA reduction"
+            }
+          ]
+        },
+        {
+          "claim_id": "3a1cac6fc7784dbf8e6177c298744f2d2034f60136b9d98e0f9be61de681debf",
+          "paper_id": "2025/985",
+          "subject": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures",
+          "relation": "relates Dilithium UF-NMA security to",
+          "object": "MLWE and SelfTargetMSIS hardness",
+          "attribution": "this paper, reporting Kiltz et al.'s Dilithium reduction",
+          "qualifiers": "The cited Dilithium UF-NMA reduction is tight to MLWE and SelfTargetMSIS; the reported quantum SelfTargetMSIS-to-MLWE bound is approximately AdvSelfTargetMSIS(A)≤qRO²AdvMLWE(B) for comparable runtimes, where qRO counts A's random-oracle queries. This is a conditional reduction, not an assertion of unconditional hardness.",
+          "evidence": [
+            {
+              "chunk_id": "acb639d723e32e56af485562bc3ff212b4a539910d077c3a8dcb38587c52740b",
+              "page": 3,
+              "quote": "The UF-NMA security of Dilithium reduces tightly to (MLWE and) SelfTargetMSIS [KLS18], where the latter reduces to MLWE with a loss roughly given by6\n\nAdvSelfTargetMSIS(A) ≤ q 2 ROAdvMLWE(B)",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/985/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=3",
+              "source_page_url": "https://eprint.iacr.org/2025/985.pdf#page=3"
+            },
+            {
+              "chunk_id": "acb639d723e32e56af485562bc3ff212b4a539910d077c3a8dcb38587c52740b",
+              "page": 3,
+              "quote": "when considering algorithms A and B with comparable runtime T, and where qRO refers to the number of random-oracle queries by A (which may be as large as T).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/985/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=3",
+              "source_page_url": "https://eprint.iacr.org/2025/985.pdf#page=3"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:a4f6f8f01a7e8a03534e502cff7a751d12bb3e1cf65b00f0402850492e184c50",
+              "kind": "assertion",
+              "label": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures uses finite-field matrix rank distribution identity"
+            },
+            {
+              "id": "concept:a015a0795ff673ea92a9824c6f2c6db91cf620be66a2535c5064e1d5ab9af2ff",
+              "kind": "paper_concept",
+              "label": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures"
+            },
+            {
+              "id": "assertion:3a1cac6fc7784dbf8e6177c298744f2d2034f60136b9d98e0f9be61de681debf",
+              "kind": "assertion",
+              "label": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures relates Dilithium UF-NMA security to MLWE and SelfTargetMSIS hardness"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "id": "2026/2316",
+      "title": "Fast Linear Codes over Large Fields: Addition-Only and Small-Coefficient Encoders",
+      "pdf_sha256": "9958591c3099e1100f39dc922f93744bf338a26687f3afbc45746cdb9ffb68b5",
+      "source_url": "https://eprint.iacr.org/2026/2316",
+      "download_url": "http://192.168.1.112:8765/v1/papers/2026/2316/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+      "route": "matched_claim",
+      "score_type": "claim_rrf",
+      "score": 0.02606951871657754,
+      "path": [],
+      "claims": [
+        {
+          "claim_id": "35f0338a50b8f68605947e1fe6607bb6b916bcd0998c27a4cc68a3146c1a843c",
+          "paper_id": "2026/2316",
+          "subject": "Fast Linear Codes over Large Fields: Addition-Only and Small-Coefficient Encoders",
+          "relation": "develops and uses",
+          "object": "support enumeration and zero-equation rank counting",
+          "attribution": "this paper",
+          "qualifiers": "Uniform scan bounds compose across two scans while retaining the same equation span and dependence between cancellations, thereby covering every nonzero message chosen after setup. The complete-run refinement couples free and rank-gaining returns and applies to both Newton and subset-sum precodes.",
+          "evidence": [
+            {
+              "chunk_id": "835c2e8dfc2edb90de2e51bb22cbaa7e63a9c8e2778d972a9dc524d081cd5095",
+              "page": 13,
+              "quote": "We instead enumerate supports and track the rank of their zero equations. This section gives the common argument for Theorems 4.2 and 4.3",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2316/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=13",
+              "source_page_url": "https://eprint.iacr.org/2026/2316.pdf#page=13"
+            },
+            {
+              "chunk_id": "36b56aee38b368f65599e4f9b1f0ac6373836c551c3fd3a86c1da46c4808cd02",
+              "page": 16,
+              "quote": "The complete-run bound (Appendix K) counts a whole run, with its free returns and rank-gaining returns, in a fixed quotient, then lets the quotient change when a new zero equation is imposed. Each bound is uniform over every pool, so Lemma 5.1 applies after each scan.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2316/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=16",
+              "source_page_url": "https://eprint.iacr.org/2026/2316.pdf#page=16"
+            },
+            {
+              "chunk_id": "93fa494cbb1651e1e8817dc1789fe75885570818561427089ff299500689b06e",
+              "page": 47,
+              "quote": "The complete-run bound counts a whole run at once, coupling free returns with returns that add a zero equation. It is uniform over the active forms and can be used with the Newton or subset-sum precode.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2316/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=47",
+              "source_page_url": "https://eprint.iacr.org/2026/2316.pdf#page=47"
+            }
+          ]
+        },
+        {
+          "claim_id": "49b59093467825b10b09cbab543e49084b0d8a4173230c30d530f923ec0fa4c2",
+          "paper_id": "2026/2316",
+          "subject": "Fast Linear Codes over Large Fields: Addition-Only and Small-Coefficient Encoders",
+          "relation": "proves existence of",
+          "object": "dense simultaneous field-universal random binary generator",
+          "attribution": "this paper",
+          "qualifiers": "Sample independent uniform binary columns. For prescribed fields F1,...,Ft, 0 < ε < 1/2, k ≥ 2 and 2n ≥ k − 1, the theorem bounds setup failure and guarantees simultaneously rank k and distance at least (1/2 − ε)n over every listed field. For fixed ε and sufficiently small constant rate, failure is exponentially small in k; direct encoding costs Θ(kn) additions, quadratic at constant rate. Exact failure formula is unverified in the supplied transcription; see page 6.",
+          "evidence": [
+            {
+              "chunk_id": "5dff824743fe7a479b655a548418b1308751ae8fd20ba375a56608b966322ca9",
+              "page": 6,
+              "quote": "Theorem 3.3 (Dense simultaneous baseline). Fix fields F1, . . . , Ft, a real 0 < ε < 1/2, and integers k ≥ 2 and n with 2n ≥ k − 1.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2316/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=6",
+              "source_page_url": "https://eprint.iacr.org/2026/2316.pdf#page=6"
+            },
+            {
+              "chunk_id": "5dff824743fe7a479b655a548418b1308751ae8fd20ba375a56608b966322ca9",
+              "page": 6,
+              "quote": "the sampled matrix G satisfies, simultaneously for every s ∈ [t],\n\nrankFs (G) = k and d(CFs (G)) ≥ (1/2 − ε)n.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2316/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=6",
+              "source_page_url": "https://eprint.iacr.org/2026/2316.pdf#page=6"
+            },
+            {
+              "chunk_id": "5dff824743fe7a479b655a548418b1308751ae8fd20ba375a56608b966322ca9",
+              "page": 6,
+              "quote": "Direct encoding computes n dense subset sums and costs Θ(kn) field additions. At constant rate this is quadratic. Theorem 3.3 settles existence but not efficient encoding.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2316/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=6",
+              "source_page_url": "https://eprint.iacr.org/2026/2316.pdf#page=6"
+            }
+          ]
+        }
+      ],
+      "supporting_claims": [
+        {
+          "claim_id": "9a3afc0e4cbf3e3571d99314cbbad96d7fc945c42d11acbd78b89a1b8747085e",
+          "paper_id": "2026/2316",
+          "subject": "Fast Linear Codes over Large Fields: Addition-Only and Small-Coefficient Encoders",
+          "relation": "proves and applies",
+          "object": "scalar-extension invariance of code distance",
+          "attribution": "this paper",
+          "qualifiers": "For every matrix G over F and every field extension K/F, minimum symbol distance is exactly unchanged, including rank-deficient matrices. The same sampled prime-subfield circuit therefore has the same rate, distance and failure event simultaneously over every finite extension Fp^m, m ≥ 1. This includes the Newton and subset-sum precodes; extension-field operation counts do not imply unchanged machine latency.",
+          "evidence": [
+            {
+              "chunk_id": "df3f68a509d077d52fbe5ae7bc97fd7e1a99da3c8d1e243d82e3c835f8ed5575",
+              "page": 4,
+              "quote": "Theorem 2.1 (Scalar-extension invariance). For every field extension K/F and every matrix G ∈ F k×n,\n\nd(CK(G)) = d(CF (G)).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2316/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=4",
+              "source_page_url": "https://eprint.iacr.org/2026/2316.pdf#page=4"
+            },
+            {
+              "chunk_id": "acf6458ea00516471b3a1b98d9510d5609bd36a509fc96a8193d9d84204722f8",
+              "page": 2,
+              "quote": "The same circuits work over every finite extension Fpm with exactly the same symbol distance and setup-failure probability. All scalar coefficients lie in Fp, so extension-field encoding splits into component encodings over Fp.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2316/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=2",
+              "source_page_url": "https://eprint.iacr.org/2026/2316.pdf#page=2"
+            },
+            {
+              "chunk_id": "6d9becb99c8ba5916ba85ad9994db121e7a319ed9a460fa31fe17febbbbf0114",
+              "page": 8,
+              "quote": "Consequently, each setup-failure bound over Fp holds simultaneously over all finite extensions of Fp for the same sampled circuit.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2316/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=8",
+              "source_page_url": "https://eprint.iacr.org/2026/2316.pdf#page=8"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:35f0338a50b8f68605947e1fe6607bb6b916bcd0998c27a4cc68a3146c1a843c",
+              "kind": "assertion",
+              "label": "Fast Linear Codes over Large Fields: Addition-Only and Small-Coefficient Encoders develops and uses support enumeration and zero-equation rank counting"
+            },
+            {
+              "id": "concept:d6fa26f7c154b0989db9c0582b8e433e6abd0d2375ffb0308b0b6366d89c6798",
+              "kind": "paper_concept",
+              "label": "Fast Linear Codes over Large Fields: Addition-Only and Small-Coefficient Encoders"
+            },
+            {
+              "id": "assertion:9a3afc0e4cbf3e3571d99314cbbad96d7fc945c42d11acbd78b89a1b8747085e",
+              "kind": "assertion",
+              "label": "Fast Linear Codes over Large Fields: Addition-Only and Small-Coefficient Encoders proves and applies scalar-extension invariance of code distance"
+            }
+          ]
+        },
+        {
+          "claim_id": "2f8bc8c884dc0646dda9cc28a656b7be77ea638a1844eef2166afc9cb9ae96a9",
+          "paper_id": "2026/2316",
+          "subject": "Fast Linear Codes over Large Fields: Addition-Only and Small-Coefficient Encoders",
+          "relation": "proves finite distance for",
+          "object": "four-input [8,4,5] MDS precode two-scan encoder",
+          "attribution": "this paper",
+          "qualifiers": "At k = 2^20, n = 2k, q = 2048 and each fixed prime p > q selected before setup, independent uniform permutations and independently uniform coefficients from {1,...,2048} give distance at least 304088, above 14.5%, with failure below 2^−56.90. Rate is 1/2; on successful setup every nonzero message is covered, including after-reveal choices. No simultaneous guarantee across primes is claimed.",
+          "evidence": [
+            {
+              "chunk_id": "bbb89983d78a7ddc49f84063ca15ff76cc8f8b0468966b58a67082e1fa78e123",
+              "page": 26,
+              "quote": "This appendix analyzes the two-scan construction with the four-input precode, an [8, 4, 5] MDS code, in place of the Newton precode. With coefficients from {1, . . . , 2048} it proves relative distance above 14.5% at rate 1/2, with setup failure below 2−56.90.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2316/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=26",
+              "source_page_url": "https://eprint.iacr.org/2026/2316.pdf#page=26"
+            },
+            {
+              "chunk_id": "137736996edbe10cb980e7cd5414c09666a682f4a77e53e098748a1e35c4f800",
+              "page": 27,
+              "quote": "The theorem fixes the prime before setup; it does not claim that one sampled circuit works simultaneously over primes.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2316/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=27",
+              "source_page_url": "https://eprint.iacr.org/2026/2316.pdf#page=27"
+            },
+            {
+              "chunk_id": "137736996edbe10cb980e7cd5414c09666a682f4a77e53e098748a1e35c4f800",
+              "page": 27,
+              "quote": "<tr><td>2048</td><td>304088</td><td>2−56.90</td></tr>",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2316/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=27",
+              "source_page_url": "https://eprint.iacr.org/2026/2316.pdf#page=27"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:35f0338a50b8f68605947e1fe6607bb6b916bcd0998c27a4cc68a3146c1a843c",
+              "kind": "assertion",
+              "label": "Fast Linear Codes over Large Fields: Addition-Only and Small-Coefficient Encoders develops and uses support enumeration and zero-equation rank counting"
+            },
+            {
+              "id": "concept:d6fa26f7c154b0989db9c0582b8e433e6abd0d2375ffb0308b0b6366d89c6798",
+              "kind": "paper_concept",
+              "label": "Fast Linear Codes over Large Fields: Addition-Only and Small-Coefficient Encoders"
+            },
+            {
+              "id": "assertion:2f8bc8c884dc0646dda9cc28a656b7be77ea638a1844eef2166afc9cb9ae96a9",
+              "kind": "assertion",
+              "label": "Fast Linear Codes over Large Fields: Addition-Only and Small-Coefficient Encoders proves finite distance for four-input [8,4,5] MDS precode two-scan encoder"
+            }
+          ]
+        },
+        {
+          "claim_id": "8358db404569a1eb18bd29fddf919c9c8130c294a6a7e0f21f33826533561e0e",
+          "paper_id": "2026/2316",
+          "subject": "Fast Linear Codes over Large Fields: Addition-Only and Small-Coefficient Encoders",
+          "relation": "refutes in the unrestricted setting",
+          "object": "automatic binary-distance inheritance across characteristics",
+          "attribution": "this paper",
+          "qualifiers": "For L ≥ 1 a 4-by-(4L+1) binary matrix has distances L+1 over F2 and 1 over F3, with rank four over both; its rate vanishes and thus it does not exclude a theorem requiring positive rate. Separately, a length-six rate-1/3 repetition-three BAA encoder has distances 4 over F2 and 3 over F7, although 7 exceeds its length.",
+          "evidence": [
+            {
+              "chunk_id": "5dff824743fe7a479b655a548418b1308751ae8fd20ba375a56608b966322ca9",
+              "page": 6,
+              "quote": "Since det(M) = −3, the matrix M is invertible over F2 but not over F3; over F3, the all-one message annihilates every column of M and leaves only the final column. Hence\n\nd(CF2 (GL)) = L + 1, d(CF3 (GL)) = 1.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2316/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=6",
+              "source_page_url": "https://eprint.iacr.org/2026/2316.pdf#page=6"
+            },
+            {
+              "chunk_id": "1ec843d9f0660465d16edb61f3ac1f3be87060800f19a2a0dc2afa4a97561707",
+              "page": 7,
+              "quote": "The family has vanishing rate, so it does not rule out a theorem with an explicit positive-rate hypothesis. It does rule out an inheritance theorem for unrestricted binary matrices based only on their binary relative distance.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2316/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=7",
+              "source_page_url": "https://eprint.iacr.org/2026/2316.pdf#page=7"
+            },
+            {
+              "chunk_id": "1ec843d9f0660465d16edb61f3ac1f3be87060800f19a2a0dc2afa4a97561707",
+              "page": 7,
+              "quote": "For code length six, one rate-1/3 repetition-three encoder has distance 4 over F2 and 3 over F7. Thus even a prime exceeding the code length does not guarantee that every sampled encoder keeps its binary distance.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2316/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=7",
+              "source_page_url": "https://eprint.iacr.org/2026/2316.pdf#page=7"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:35f0338a50b8f68605947e1fe6607bb6b916bcd0998c27a4cc68a3146c1a843c",
+              "kind": "assertion",
+              "label": "Fast Linear Codes over Large Fields: Addition-Only and Small-Coefficient Encoders develops and uses support enumeration and zero-equation rank counting"
+            },
+            {
+              "id": "concept:d6fa26f7c154b0989db9c0582b8e433e6abd0d2375ffb0308b0b6366d89c6798",
+              "kind": "paper_concept",
+              "label": "Fast Linear Codes over Large Fields: Addition-Only and Small-Coefficient Encoders"
+            },
+            {
+              "id": "assertion:8358db404569a1eb18bd29fddf919c9c8130c294a6a7e0f21f33826533561e0e",
+              "kind": "assertion",
+              "label": "Fast Linear Codes over Large Fields: Addition-Only and Small-Coefficient Encoders refutes in the unrestricted setting automatic binary-distance inheritance across characteristics"
+            }
+          ]
+        },
+        {
+          "claim_id": "b183b3f0e5fa1477f715ae6112b7472d6d9877e0ceede4fd40117b60602c3e63",
+          "paper_id": "2026/2316",
+          "subject": "Fast Linear Codes over Large Fields: Addition-Only and Small-Coefficient Encoders",
+          "relation": "proves",
+          "object": "fixed-prime repetition-three BAA distance baselines",
+          "attribution": "this paper",
+          "qualifiers": "For N = 3K and two independent uniform permutations, as K tends to infinity the probabilities that distance is at most floor(0.196N) over F3, floor(N/20) over F5, and floor(9N/500) over F7 each tend to zero. The ternary comparison with the reported binary 0.1323 is an ensemble-bound comparison, not a per-encoder transfer theorem.",
+          "evidence": [
+            {
+              "chunk_id": "2c4f6b79984c66b38e939177cf02b69d183276a9998aeaf5a7e6ce086734486b",
+              "page": 30,
+              "quote": "Pr[dF3 (EP1,P2 ) ≤ ⌊0.196N⌋] −→ 0, Pr[dF5 (EP1,P2 ) ≤ ⌊N/20⌋] −→ 0, Pr[dF7 (EP1,P2 ) ≤ ⌊9N/500⌋] −→ 0.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2316/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=30",
+              "source_page_url": "https://eprint.iacr.org/2026/2316.pdf#page=30"
+            },
+            {
+              "chunk_id": "2c4f6b79984c66b38e939177cf02b69d183276a9998aeaf5a7e6ce086734486b",
+              "page": 30,
+              "quote": "The probability is over (P1, P2) as K → ∞.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2316/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=30",
+              "source_page_url": "https://eprint.iacr.org/2026/2316.pdf#page=30"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:35f0338a50b8f68605947e1fe6607bb6b916bcd0998c27a4cc68a3146c1a843c",
+              "kind": "assertion",
+              "label": "Fast Linear Codes over Large Fields: Addition-Only and Small-Coefficient Encoders develops and uses support enumeration and zero-equation rank counting"
+            },
+            {
+              "id": "concept:d6fa26f7c154b0989db9c0582b8e433e6abd0d2375ffb0308b0b6366d89c6798",
+              "kind": "paper_concept",
+              "label": "Fast Linear Codes over Large Fields: Addition-Only and Small-Coefficient Encoders"
+            },
+            {
+              "id": "assertion:b183b3f0e5fa1477f715ae6112b7472d6d9877e0ceede4fd40117b60602c3e63",
+              "kind": "assertion",
+              "label": "Fast Linear Codes over Large Fields: Addition-Only and Small-Coefficient Encoders proves fixed-prime repetition-three BAA distance baselines"
+            }
+          ]
+        },
+        {
+          "claim_id": "dbedc5458a16780b0e2e38191648aca1c402d364333420e8874e7ef0b72f2b20",
+          "paper_id": "2026/2316",
+          "subject": "Fast Linear Codes over Large Fields: Addition-Only and Small-Coefficient Encoders",
+          "relation": "develops",
+          "object": "hypergeometric support bound",
+          "attribution": "this paper",
+          "qualifiers": "For a width-one scan over any field with nonzero coefficients, zero initial state and unrestricted final state, the allowed previous-output/input/current-output support triples are 000, 011, 101, 110 and 111. The sparse-source bound does not require coefficient randomness.",
+          "evidence": [
+            {
+              "chunk_id": "1d4e377079fec50b473ac580158942f285b4602e643108be741995d4b162b04b",
+              "page": 44,
+              "quote": "Consider a width-one scan with nonzero coefficients over any field, zero initial state, and unrestricted final state. At every position of a realized pair of input and output supports, the triple of previous-output, input, and currentoutput indicators lies in {000, 011, 101, 110, 111}.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2316/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=44",
+              "source_page_url": "https://eprint.iacr.org/2026/2316.pdf#page=44"
+            },
+            {
+              "chunk_id": "cce4964da3076f965da1dcdcd4c00bfa87c25988ac5b5ab20c839eb014257841",
+              "page": 46,
+              "quote": "The local support rule holds for arbitrary fixed nonzero scan coefficients, so this bound also applies to the sampled coefficients.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2316/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=46",
+              "source_page_url": "https://eprint.iacr.org/2026/2316.pdf#page=46"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:35f0338a50b8f68605947e1fe6607bb6b916bcd0998c27a4cc68a3146c1a843c",
+              "kind": "assertion",
+              "label": "Fast Linear Codes over Large Fields: Addition-Only and Small-Coefficient Encoders develops and uses support enumeration and zero-equation rank counting"
+            },
+            {
+              "id": "concept:d6fa26f7c154b0989db9c0582b8e433e6abd0d2375ffb0308b0b6366d89c6798",
+              "kind": "paper_concept",
+              "label": "Fast Linear Codes over Large Fields: Addition-Only and Small-Coefficient Encoders"
+            },
+            {
+              "id": "assertion:dbedc5458a16780b0e2e38191648aca1c402d364333420e8874e7ef0b72f2b20",
+              "kind": "assertion",
+              "label": "Fast Linear Codes over Large Fields: Addition-Only and Small-Coefficient Encoders develops hypergeometric support bound"
+            }
+          ]
+        },
+        {
+          "claim_id": "28527f24cd7a072f7c9e70b82f23a6a850baa38031915d5b8dad67f91cc856b4",
+          "paper_id": "2026/2316",
+          "subject": "Fast Linear Codes over Large Fields: Addition-Only and Small-Coefficient Encoders",
+          "relation": "proves",
+          "object": "cycle-rank barrier for characteristic-dependent rank loss",
+          "attribution": "this paper",
+          "qualifiers": "For a connected residual component of the unweighted repetition-three BAA circuit, rank_Fp R < rank_Q R implies cycle rank at least ceil(log2 p). The result need not hold for arbitrary integer coefficients or elimination that creates larger entries, and does not control large residual cores.",
+          "evidence": [
+            {
+              "chunk_id": "3b0a270a5d29f4d1a55e6d5864687a5dd795e1f174157afc76f57471876d3c5e",
+              "page": 24,
+              "quote": "Proposition A.5 (Cycle-rank barrier). Suppose the matrix R of a connected residual component has rankFp R < rankQ R. Its cycle rank is at least ⌈log2 p⌉.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2316/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=24",
+              "source_page_url": "https://eprint.iacr.org/2026/2316.pdf#page=24"
+            },
+            {
+              "chunk_id": "3b0a270a5d29f4d1a55e6d5864687a5dd795e1f174157afc76f57471876d3c5e",
+              "page": 24,
+              "quote": "This argument concerns the unweighted circuit above. Arbitrary integer coefficients or elimination that creates larger entries need not satisfy it.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2316/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=24",
+              "source_page_url": "https://eprint.iacr.org/2026/2316.pdf#page=24"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:35f0338a50b8f68605947e1fe6607bb6b916bcd0998c27a4cc68a3146c1a843c",
+              "kind": "assertion",
+              "label": "Fast Linear Codes over Large Fields: Addition-Only and Small-Coefficient Encoders develops and uses support enumeration and zero-equation rank counting"
+            },
+            {
+              "id": "concept:d6fa26f7c154b0989db9c0582b8e433e6abd0d2375ffb0308b0b6366d89c6798",
+              "kind": "paper_concept",
+              "label": "Fast Linear Codes over Large Fields: Addition-Only and Small-Coefficient Encoders"
+            },
+            {
+              "id": "assertion:28527f24cd7a072f7c9e70b82f23a6a850baa38031915d5b8dad67f91cc856b4",
+              "kind": "assertion",
+              "label": "Fast Linear Codes over Large Fields: Addition-Only and Small-Coefficient Encoders proves cycle-rank barrier for characteristic-dependent rank loss"
+            }
+          ]
+        },
+        {
+          "claim_id": "ea6e306fc6124b710a9c2945697a5dc7ca277c14c88ca842c1e4b03d396e9753",
+          "paper_id": "2026/2316",
+          "subject": "Fast Linear Codes over Large Fields: Addition-Only and Small-Coefficient Encoders",
+          "relation": "certifies and measures",
+          "object": "finite width-one Newton distance-time points",
+          "attribution": "this paper",
+          "qualifiers": "At k = 2^20, n = 2^21 and p = 2^128 − 159, with two independent permutations and independently sampled coefficients, the tuples (q, minimum distance, relative lower bound, failure exponent, time in ms) are (2,299893,14.3%,45.82,17.911), (4,390595,18.625%,41.50,17.876), (8,471860,22.5%,51.89,17.924), (16,554173,26.425%,54.31,17.942), (32,610796,29.125%,56.31,17.897), (64,637220,30.385%,56.92,17.982), (128,640051,30.52%,58.68,17.909), (256,640135,30.524%,59.13,17.897). Relative bounds are strict and failure probabilities are below 2 to the negative listed exponent. Timings are warm complete Fp encodings on one Ryzen 9 7950X core; they exclude setup and are not strict addition-only implementations.",
+          "evidence": [
+            {
+              "chunk_id": "3046727bf3564ba34a83f1343b7d80f934c1e01f0d352e889495459e95b2d646",
+              "page": 9,
+              "quote": "Theorem 4.2. For each row of Table 1, the encoder in (3) with L = 2, w = 1, and the listed q has minimum distance at least the listed integer, except with probability less than the listed setup-failure bound.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2316/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=9",
+              "source_page_url": "https://eprint.iacr.org/2026/2316.pdf#page=9"
+            },
+            {
+              "chunk_id": "3046727bf3564ba34a83f1343b7d80f934c1e01f0d352e889495459e95b2d646",
+              "page": 9,
+              "quote": "<tr><td>2</td><td>299893</td><td>&gt; 14.3%</td><td>2−45.82</td><td>17.911</td></tr>\n<tr><td>4</td><td>390595</td><td>&gt; 18.625%</td><td>2−41.50</td><td>17.876</td></tr>\n<tr><td>8</td><td>471860</td><td>&gt; 22.5%</td><td>2−51.89</td><td>17.924</td></tr>\n<tr><td>16</td><td>554173</td><td>&gt; 26.425%</td><td>2−54.31</td><td>17.942</td></tr>\n<tr><td>32</td><td>610796</td><td>&gt; 29.125%</td><td>2−56.31</td><td>17.897</td></tr>\n<tr><td>64</td><td>637220</td><td>&gt; 30.385%</td><td>2−56.92</td><td>17.982</td></tr>\n<tr><td>128</td><td>640051</td><td>&gt; 30.52%</td><td>2−58.68</td><td>17.909</td></tr>\n<tr><td>256</td><td>640135</td><td>&gt; 30.524%</td><td>2−59.13</td><td>17.897</td></tr>",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2316/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=9",
+              "source_page_url": "https://eprint.iacr.org/2026/2316.pdf#page=9"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:35f0338a50b8f68605947e1fe6607bb6b916bcd0998c27a4cc68a3146c1a843c",
+              "kind": "assertion",
+              "label": "Fast Linear Codes over Large Fields: Addition-Only and Small-Coefficient Encoders develops and uses support enumeration and zero-equation rank counting"
+            },
+            {
+              "id": "concept:d6fa26f7c154b0989db9c0582b8e433e6abd0d2375ffb0308b0b6366d89c6798",
+              "kind": "paper_concept",
+              "label": "Fast Linear Codes over Large Fields: Addition-Only and Small-Coefficient Encoders"
+            },
+            {
+              "id": "assertion:ea6e306fc6124b710a9c2945697a5dc7ca277c14c88ca842c1e4b03d396e9753",
+              "kind": "assertion",
+              "label": "Fast Linear Codes over Large Fields: Addition-Only and Small-Coefficient Encoders certifies and measures finite width-one Newton distance-time points"
+            }
+          ]
+        },
+        {
+          "claim_id": "8098e9616286e471e37aff0b582aaf5c559b817e562906df8f34bcdc38522a57",
+          "paper_id": "2026/2316",
+          "subject": "Fast Linear Codes over Large Fields: Addition-Only and Small-Coefficient Encoders",
+          "relation": "verifies numerically",
+          "object": "wider-scan finite certificates",
+          "attribution": "this paper",
+          "qualifiers": "For the two-scan Newton construction, (w,q,e) = (2,2048,829633) uses 185 sparse intervals and 216 dense leaves, with log2 failure at most −57.875553147005; (4,65536,901502) uses 180 sparse intervals and 229 dense leaves, with log2 failure at most −61.763321686333. A forbidden weight e yields distance at least e + 1.",
+          "evidence": [
+            {
+              "chunk_id": "63185ff5eba5a6f072c6e781dfba90326785c251e6d84e0fcd0144e06a5dba48",
+              "page": 54,
+              "quote": "For w = 2 and q = 2048, at forbidden weight e = 829633 the sparse range uses 185 intervals and the dense cover has 216 leaves; the total failure probability has base-two logarithm at most −57.875553147005. For w = 4 and q = 65536, at e = 901502 the sparse range uses 180 intervals and the dense cover has 229 leaves; the total has base-two logarithm at most −61.763321686333.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2316/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=54",
+              "source_page_url": "https://eprint.iacr.org/2026/2316.pdf#page=54"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:35f0338a50b8f68605947e1fe6607bb6b916bcd0998c27a4cc68a3146c1a843c",
+              "kind": "assertion",
+              "label": "Fast Linear Codes over Large Fields: Addition-Only and Small-Coefficient Encoders develops and uses support enumeration and zero-equation rank counting"
+            },
+            {
+              "id": "concept:d6fa26f7c154b0989db9c0582b8e433e6abd0d2375ffb0308b0b6366d89c6798",
+              "kind": "paper_concept",
+              "label": "Fast Linear Codes over Large Fields: Addition-Only and Small-Coefficient Encoders"
+            },
+            {
+              "id": "assertion:8098e9616286e471e37aff0b582aaf5c559b817e562906df8f34bcdc38522a57",
+              "kind": "assertion",
+              "label": "Fast Linear Codes over Large Fields: Addition-Only and Small-Coefficient Encoders verifies numerically wider-scan finite certificates"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

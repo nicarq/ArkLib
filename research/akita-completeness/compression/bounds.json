@@ -1,0 +1,265 @@
+{
+  "geometry": [
+    {
+      "b_row": 0,
+      "a3_row": 1,
+      "setup": [
+        784,
+        1024
+      ],
+      "local": [
+        272,
+        512
+      ],
+      "designated_B_digits": [
+        512,
+        752
+      ],
+      "free_after_A2_and_A3_if_no_prior": 198
+    },
+    {
+      "b_row": 1,
+      "a3_row": 6,
+      "setup": [
+        3344,
+        3456
+      ],
+      "local": [
+        272,
+        384
+      ],
+      "designated_B_digits": [
+        672,
+        784
+      ],
+      "free_after_A2_and_A3_if_no_prior": 70
+    }
+  ],
+  "rank_cost": {
+    "B_uniform_exception_bits": 253,
+    "all_rank_exceptions_bits": 248,
+    "new_joint_uniform_bits": 205,
+    "iid_after_transfer_bits": 179,
+    "joint_L4_exhaustion_bits": 170
+  },
+  "family_mass": {
+    "family_log2": 768,
+    "uniform_upper_bits": 7423,
+    "ideal_upper_bits": 7167
+  },
+  "sparse": {
+    "nonzero_pre_suffix_entries": 37,
+    "free_binary_polynomials": 96,
+    "total_upper": 24110080,
+    "next_count": 24224768,
+    "joint_exhaustion_bits": 170
+  },
+  "original": {
+    "lost_outputs": [
+      [
+        0,
+        0
+      ],
+      [
+        11,
+        0
+      ]
+    ],
+    "pre_exposed_chunks": 307,
+    "total_upper": 21242880
+  },
+  "dependent": {
+    "lost_outputs": [
+      [
+        0,
+        0
+      ]
+    ],
+    "pre_exposed_chunks": 307,
+    "total_upper": 20689920
+  },
+  "root_obstruction": {
+    "root_entries": 640,
+    "exposed_128_chunks": 10240,
+    "first_blocks_covering_B2": 300,
+    "remaining_A2_rank": 0
+  },
+  "example": {
+    "S2_impulses": [
+      97,
+      271,
+      446,
+      620,
+      794,
+      969,
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212,
+      213,
+      214,
+      215,
+      216,
+      217,
+      218,
+      219,
+      220,
+      221,
+      222,
+      223,
+      224
+    ],
+    "A2_free_polynomials": 300,
+    "Z2_positions": [
+      [
+        291
+      ],
+      [
+        91,
+        94,
+        97,
+        100,
+        103,
+        106,
+        109,
+        112,
+        115,
+        118,
+        121,
+        124,
+        127,
+        130,
+        133,
+        136,
+        139,
+        142,
+        145,
+        148,
+        151,
+        154,
+        157,
+        160,
+        301
+      ],
+      [
+        314
+      ],
+      [
+        324
+      ],
+      [
+        334
+      ],
+      [
+        347
+      ]
+    ],
+    "dimensions_and_pivots": [
+      [
+        239,
+        [
+          291,
+          301,
+          314,
+          324,
+          334,
+          347
+        ],
+        272
+      ],
+      [
+        238,
+        [
+          291,
+          301,
+          314,
+          324,
+          334,
+          347
+        ],
+        272
+      ],
+      [
+        239,
+        [
+          291,
+          301,
+          314,
+          324,
+          334,
+          347
+        ],
+        272
+      ],
+      [
+        238,
+        [
+          291,
+          301,
+          314,
+          324,
+          334,
+          347
+        ],
+        272
+      ],
+      [
+        239,
+        [
+          291,
+          301,
+          314,
+          324,
+          334,
+          347
+        ],
+        272
+      ],
+      [
+        238,
+        [
+          291,
+          301,
+          314,
+          324,
+          334,
+          347
+        ],
+        272
+      ],
+      [
+        239,
+        [
+          291,
+          301,
+          314,
+          324,
+          334,
+          347
+        ],
+        272
+      ],
+      [
+        238,
+        [
+          291,
+          301,
+          314,
+          324,
+          334,
+          347
+        ],
+        272
+      ]
+    ],
+    "scope": "intermediate input only"
+  }
+}

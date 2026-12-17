@@ -1,0 +1,318 @@
+--- check.cpp
++++ check.cpp
+@@ -1,44 +1,34 @@
+ #include "system.hpp"
+-int main(){
++int main(int argc,char** argv){
+     Data d(loadTape("fixture"));
+-    int pair=3,groups=255;
+-    set<std::pair<int,int>> paid;
++    int remaining=255,pair=3,groups=255;
++    P change(640*2048);
+     for(int step=0;step<8;step++){
+         bool done=false;
+-        for(int phase=0;phase<2&&!done;phase++)for(int g:{7,6,2,1,3,0,5,4})if((groups>>g)&1){
+-            if((g==5||g==4)&&pair)continue;
+-            vector<int> choices={-1};
+-            if(phase){
+-                choices={109};
+-                vector<std::pair<int,int>> ranked;
+-                for(int b=0;b<109;b++){
+-                    int n=0;
+-                    for(auto& [j,x]:d.a.p.S[b])if(j/32==g&&!zero(x))n++;
+-                    if(n>=2)ranked.emplace_back(-n,b);
+-                }
+-                sort(ranked.begin(),ranked.end());
+-                for(auto& [neg,b]:ranked)choices.push_back(b);
+-            }
+-            for(int released:choices){
+-            for(int strategy=0;strategy<6;strategy++){
+-                Local s(d,g,strategy%3,strategy>=3,paid,pair,released);
+-                if(s.dim>4200||!s.prepare())continue;
+-                if(g>=4&&g<=5&&s.dim>=4095&&s.slack()<=4)continue;
+-                int rank=s.solve(nullptr);
++        for(int g:{7,6,2,1,3,0,5,4})if((groups>>g)&1){
++            if(g==0&&(remaining&124))continue;
++            if((g==5||g==4)&&((remaining&124)||pair))continue;
++            for(bool protect:{false,true}){
++                Local s(d,g,protect,remaining,pair);
++                if(!s.prepare())continue;
++                int rank=s.solve(argc>1?&change:nullptr);
+                 s.report(rank);
+-                if(rank!=s.dim||s.slack()<4)continue;
+-                s.record(paid);
++                if(rank!=s.dim||s.slack()<1)continue;
++                remaining&=~s.scalar;
+                 pair&=~s.extras;
+                 groups&=~(1<<g);
+                 done=true;
+                 break;
+             }
+             if(done)break;
+-            }
+-            if(done)break;
+         }
+         if(!done)break;
+     }
+-    cout<<"left "<<groups<<" "<<pair<<endl;
++    cout<<"left "<<groups<<" "<<remaining<<" "<<pair<<endl;
+     if(groups||pair)return 1;
++    if(argc>1){
++        ofstream f(argv[1],ios::binary);
++        f.write(reinterpret_cast<const char*>(change.data()),change.size()*sizeof(Z));
++        assert(f);
++    }
+ }
+--- correct.hpp
++++ correct.hpp
+@@ -36,13 +36,17 @@
+     }
+     return x;
+ }
++Basis fixed(const History& p,int r,const vector<int>& js,Z e){
++    root=e;
++    auto m=constraints(p,r,js);
++    for(int b=0;b<6;b++)assert(append(m,p.Z,b,js));
++    return m;
++}
+ struct Map {
+-    int size,extent,id;
+-    vector<int> needed;
++    int size,extent;
+     vector<P> w;
+-    Map(const History& p,int r,int a,const vector<int>& js,int extra=-1){
+-        id=a;
+-        size=(a==7||a==16)?2048:a>=2?256:128;
++    Map(const History& p,int r,int a,const vector<int>& js){
++        size=a==7?2048:a>=2?256:128;
+         extent=2*size-1;
+         for(int j:js){
+             int col=512*r+j;
+@@ -56,13 +60,8 @@
+                 int b=a-2;
+                 if(b==4){if(tap<1760)t=slice(p.open1,tap,256);}
+                 else if(tap<(cuts[b+1]-cuts[b])*64)t=slice(p.td,cuts[b]*64+tap,256);
+-            }else if(a==16){
+-                assert(extra>=0&&extra<109);
+-                for(const auto& [h,data]:p.S[extra])if(tap==h)t=data;
+-            }else if(a>=8){
+-                for(const auto& [offset,data]:p.outer[a-8])if(tap>=offset&&tap<offset+88)t=slice(data,tap-offset,256);
+             }else{
+-                assert(r==4||r==5||extra>=0);
++                assert(r==4||r==5);
+                 t=slice(p.resp,tap,2048);
+             }
+             copy(t.begin(),t.end(),v.begin()+128*(col%(size/128)));
+@@ -70,36 +69,7 @@
+             w.push_back(std::move(v));
+         }
+     }
+-    void remaining(const set<pair<int,int>>& paid){
+-        if(id==16){
+-            if(any_of(w.begin(),w.end(),[](const P& a){return !zero(a);}))
+-                for(int i=0;i<2048;i++)needed.push_back(i);
+-            return;
+-        }
+-        vector<bool> possible(extent,false);
+-        for(const auto& t:w){
+-            int first=-1,last=-1;
+-            for(int i=0;i<extent;i++)if(t[i]){
+-                if(first<0)first=i;
+-                last=i;
+-            }
+-            if(first>=0)fill(possible.begin()+first,possible.begin()+last+128,true);
+-        }
+-        for(int i=0;i<extent;i++)if(possible[i]&&!paid.count({id,i}))needed.push_back(i);
+-    }
+     void appendImages(const vector<P>& v,Rows& out,int start)const{
+-        if(int(needed.size())==extent){full(v,out,start);return;}
+-        Rows wide(128,Row(extent));
+-        full(v,wide,0);
+-        if(id==16){
+-            for(int k=0;k<128;k++)for(int i=0;i<2048;i++)
+-                out[k][start+i]=i==2047?wide[k][i]:minusq(wide[k][i],wide[k][2048+i]);
+-            return;
+-        }
+-        for(int k=0;k<128;k++)for(unsigned i=0;i<needed.size();i++)
+-            out[k][start+i]=wide[k][needed[i]];
+-    }
+-    void full(const vector<P>& v,Rows& out,int start)const{
+         int n=extent;
+         vector<Wide> tmp(n+1);
+         vector<int> nonzero;
+--- history.hpp
++++ history.hpp
+@@ -28,7 +28,6 @@
+ struct History : Prefix {
+     Opening::Coins coins;
+     Opening::Root input;
+-    array<vector<pair<int,P>>,8> outer;
+     P e0,e1,e2,d0,d1,open1,q0,q1;
+     vector<int8_t> masks;
+     P mask(int level,int row) const{
+@@ -120,7 +119,6 @@
+             auto v=slice(earlier,a,2048);
+             P y(11*2048);
+             digits(y,0,v,8,11,256);
+-            outer[b/128].emplace_back(88*(b%128),y);
+             for(int l=0;l<11;l++){
+                 int j=16768+11*b+l;
+                 S[j/256].emplace_back(j%256,slice(y,l,2048));
+@@ -207,14 +205,15 @@
+         secondLevel();
+ 
+     }
+-    vector<int> allowed(int r,bool restore,int extra=-1) const {
++    vector<int> allowed(int r,bool suffix) const {
+         vector<int> js;
+         for(int h=32*r;h<32*(r+1);h++){
+-            if(h<4||(restore?input.strict:input.occupied).count(h))continue;
++            if(h<4||input.occupied.count(h))continue;
+             bool skip=false;
+             for(int b=0;b<110;b++)for(auto& col:S[b])
+-                if(col.first==h && b!=extra&&!((r==4||r==5||extra>=0)&&b==109))skip=true;
++                if(col.first==h && !((r==4||r==5)&&b==109))skip=true;
+             if(skip)continue;
++            if(!suffix && h%32>=5 && h%32<17)continue;
+             for(int j=0;j<16;j++)js.push_back(h%32*16+j);
+         }
+         return js;
+--- points.hpp
++++ points.hpp
+@@ -5,7 +5,7 @@
+ struct Root {
+     vector<Entry> entries;
+     vector<int> blocks;
+-    set<int> occupied,strict;
++    set<int> occupied;
+     Root(){
+         ifstream f("root");
+         assert(f);
+@@ -17,11 +17,9 @@
+             if(count(blocks.begin(),blocks.end(),a.b)==0)blocks.push_back(a.b);
+             entries.push_back(a);
+             occupied.insert(a.k);
+-            strict.insert(a.k);
+             for(int j=0;j<11;j++){
+                 occupied.insert(11*(a.b%128)+j);
+                 occupied.insert((11*a.b+j)/8);
+-                strict.insert((11*a.b+j)/8);
+             }
+         }
+         assert(f.eof()&&entries.size()==56);
+--- system.hpp
++++ system.hpp
+@@ -22,8 +22,7 @@
+ struct Local {
+     const Data& d;
+     int g;
+-    int protect,extra;
+-    bool restore;
++    bool protect;
+     int scalar=0,extras=0;
+     vector<int> js,fixed,random;
+     vector<Kernel::Map> maps;
+@@ -31,15 +30,13 @@
+     set<int> reserve;
+     int dim=0;
+     bool fresh(int b,int j)const{return d.a.high.allowed(loc(g,b,j));}
+-    bool binary(int b,int j)const{return protect==2&&b==11&&j>=80&&j<144;}
+     bool extraTouches(int b,int j)const{
+         int i=loc(g,b,j);
+         return (0<=i&&i<2400)&&(d.a.high.allowed(i)||!zero(slice(d.td,i,128)));
+     }
+-    Local(const Data& data,int r,int anchor,bool retry,const set<pair<int,int>>& paid,int pair,int release=-1):d(data),g(r),protect(anchor),extra(release),restore(retry){
+-        for(int j:d.a.p.allowed(g,restore,extra)){
+-            if(protect==1&&(fslot(j)||fresh(11,j)))continue;
+-            if(protect==2&&208<=j&&j<240)continue;
++    Local(const Data& data,int r,bool anchor,int outstanding,int pair):d(data),g(r),protect(anchor){
++        for(int j:d.a.p.allowed(g,true)){
++            if(protect&&(fslot(j)||fresh(11,j)))continue;
+             js.push_back(j);
+         }
+         for(int b=0;b<14;b++){
+@@ -56,18 +53,15 @@
+         auto price=[&](int j){
+             int cost=0;
+             for(int b:random)if(fresh(b,j))cost+=100000/(qty[b]*qty[b]+1);
+-            return cost+(binary(11,j)?500:0);
++            return cost;
+         };
+         stable_sort(js.begin(),js.end(),[&](int a,int b){return price(a)<price(b);});
+-        for(int a=0;a<=16;a++){
+-            if(a==16&&(extra<0||extra==109))continue;
+-            if(a>=8&&a<16&&!restore)continue;
+-            if((a<2&&g!=0)||(a==7&&g!=4&&g!=5&&extra<0))continue;
+-            Kernel::Map m(d.a.p,g,a,js,extra);
+-            m.remaining(paid);
+-            if(m.needed.empty())continue;
++        for(int a=0;a<8;a++)if(outstanding&(1<<a)){
++            if((a<2&&g!=0)||(a==7&&g!=4&&g!=5))continue;
++            Kernel::Map m(d.a.p,g,a,js);
++            if(all_of(m.w.begin(),m.w.end(),zero))continue;
+             scalar|=1<<a;
+-            dim+=m.needed.size();
++            dim+=m.extent;
+             maps.push_back(std::move(m));
+         }
+     }
+@@ -95,21 +89,18 @@
+             int n=0;
+             for(unsigned h=0;h<js.size();h++)if(!reserve.count(h)){
+                 int j=js[h];
+-                int worth=0;
+                 for(unsigned i=0;i<random.size();i++)if((set>>i)&1){
+-                    if(fresh(random[i],j)&&hits[loc(g,random[i],j)]==1){worth=4;break;}
+-                    if(binary(random[i],j))worth=1;
++                    if(fresh(random[i],j)&&hits[loc(g,random[i],j)]==1){n++;break;}
+                 }
+-                n+=worth;
+             }
+-            gap=min(gap,n-32*__builtin_popcount(set));
++            gap=min(gap,n-8*__builtin_popcount(set));
+         }
+         return gap;
+     }
+     bool prepare(){
+         if(js.empty()||js.size()<=unsigned((dim+127)/128+fixed.size()))return false;
+         if(!baseRank(ii,plus)||!baseRank(q-ii,minus))return false;
+-        return slack()>=4;
++        return slack()>0;
+     }
+     vector<P> direction(int l)const{
+         auto a=Kernel::single(plus,js.size(),l,ii),b=Kernel::single(minus,js.size(),l,q-ii);
+@@ -126,7 +117,7 @@
+             int start=0;
+             for(const auto& map:maps){
+                 map.appendImages(w,out,start);
+-                start+=map.needed.size();
++                start+=map.extent;
+             }
+             int prev=m.rank;
+             for(int k=0;k<128;k++)m.add(out[k],delta?128*int(kernels.size())+k:-1);
+@@ -140,7 +131,7 @@
+             auto w=direction(l);
+             Rows out(128,Row(dim));
+             int start=0;
+-            for(const auto& map:maps){map.appendImages(w,out,start);start+=map.needed.size();}
++            for(const auto& map:maps){map.appendImages(w,out,start);start+=map.extent;}
+             for(auto& x:out[0])x=minusq(0,x);
+             auto ans=m.solve(out[0],128*kernels.size());
+             for(unsigned h=0;h<js.size();h++)put(*delta,512*g+js[h],w[h]);
+@@ -157,15 +148,8 @@
+         }
+         return m.rank;
+     }
+-    void record(set<pair<int,int>>& paid)const{
+-        for(const auto& m:maps){
+-            cout<<"paid "<<m.id<<" "<<m.needed.front()<<" "<<m.needed.back()<<" "<<m.needed.size()<<endl;
+-            if(m.id!=16)for(int k:m.needed)paid.insert({m.id,k});
+-        }
+-    }
+     void report(int rank)const{
+-        if(extra>=0)cout<<"released "<<extra<<endl;
+-        cout<<"group "<<g<<" protect "<<protect<<" outer "<<restore<<" width "<<js.size()<<" maps "<<scalar<<" pair "<<extras
++        cout<<"group "<<g<<" protect "<<protect<<" width "<<js.size()<<" maps "<<scalar<<" pair "<<extras
+             <<" fixed "<<fixed.size()<<" moving "<<random.size()<<" scalar "<<rank<<"/"<<dim
+             <<" reserve "<<reserve.size()<<" margin "<<slack()<<endl;
+     }

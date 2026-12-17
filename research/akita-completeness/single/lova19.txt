@@ -1,0 +1,56 @@
+   Finally, we perform binary search on n in order to find the smallest n such that
+the underlying SIS instances are κSIS -hard. We rely on the lattice-estimator
+tool [est], which uses the methodology outlined by Gama and Nguyen [GN08].
+Improving Proof Size. For the parameter sets outlined above, we made
+use of a worst-case bound on the norm of folded witnesses to ensure perfect
+completeness. If one is willing to accept a negligibly small completeness error κC ,
+we can leverage probabilistic upper bounds on the norm of folded witnesses to
+reduce proof sizes.
+   Since |Ci,j | isi a Bernoulli-distributed
+  hP                                 hP        random variable with  i p = 3 , we
+                                                                            2
+                                                                                   have
+                                                                           −4ktϵ2
+                      = 3 and Pr          l∈[2kt] |Cl,j | ≥ 3 + 2ktϵ              by a
+                         4kt                                4kt
+E     l∈[2kt] |Cl,j |                                                  ≤ e
+                                                                                 √
+                                                    2                              µ ln 2
+Chernoff-Hoeffding bound. Solving for e4ktϵ = κC = 2−µ yields ϵ = 2kt .
+Putting everything together, we have that
+                             4kt          √                4kt p          √
+                                                                 
+                       b                             b
+          ∥S∗,j ∥ ≤              + 2ktϵ     m=                  + µ ln 2    m
+                       2      3                      2       3
+with all but negligible probability. Setting µ = 128, and for t = 330 and k = 4 as
+above, this bound is roughly a third of the worst-case bound.
+
+4.2    Implementation
+We implement Lova and open-source our implementation6 . In our implementation,
+we translate several nice properties of Lova into hardware-friendly optimizations:
+– We leverage symmetries to compute and send fewer matrix entries; in particular,
+  our prover only computes one matrix instead of two for the protocol in Figure 1,
+  and only computes the lower triangular part of symmetric matrices for the
+  protocol in Figure 2.
+– Since our challenges are ternary, random linear combinations can be computed
+  without any multiplications, using only negations, and additions.
+– We parallelize both the prover and verifier.
+– As mentioned above, we set the SIS modulus to q = 264 , which allows us to
+  eschew modular arithmetic in favor of native 64-bit arithmetic.
+In order to safely instantiate the Fiat-Shamir transform, we rely on and extend
+the nimue framework [nimue]. We benchmark our implementation on an AWS
+EC2 m5.8xlarge instance with 128 GB of RAM and 32 Intel Xeon vCPUs @
+3.1 GHz.
+
+4.3    Evaluation
+
+Proof size. For one run of the Lova folding protocol with two witnesses of
+size m, the prover sends one t × t matrix with entries of norm at most β 2
+(noting that U = V⊤ ), one n × 2kt matrix with entries in Zq , and one 2kt × 2kt
+6
+    https://github.com/lattirust/lova
+
+
+                                           19
+

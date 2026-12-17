@@ -1,0 +1,48 @@
+witness/input/admission.rs: OK
+witness/input/artifact.rs: OK
+witness/input/catalog.tsv: OK
+witness/input/config.rs: OK
+witness/input/decomposition.rs: OK
+witness/input/descriptor.rs: OK
+witness/input/fold_grind.rs: OK
+witness/input/fp32_dense.aks: OK
+witness/input/paths.txt: OK
+witness/input/signed_digit.rs: OK
+witness/input/witness.rs: OK
+refs/akita.pdf: OK
+refs/akita.txt: OK
+refs/cert_d128_w31_gamma13.json: OK
+refs/cert_d64_a31_b11_gamma18.json: OK
+refs/graph.json: OK
+refs/op_norm.rs: OK
+refs/paths.txt: OK
+refs/response_model.rs: OK
+refs/revision.txt: OK
+refs/schedule-catalog.tsv: OK
+refs/selective-l2-fold-security-sizing.md: OK
+refs/static_base.rs: OK
+refs/stream.rs: OK
+Python 3.15.2
+Checking witness/history.json
+Checking witness/residue.json
+Checking witness/prefix.json
+Checking witness/mass.json
+test_carries_and_unique_encoding (__main__.Verification.test_carries_and_unique_encoding) ... ok
+test_fast_gram (__main__.Verification.test_fast_gram) ... ok
+test_filter_and_packing (__main__.Verification.test_filter_and_packing) ... ok
+test_guard_against_wrap (__main__.Verification.test_guard_against_wrap) ... ok
+test_invariance_of_orbit_bounds (__main__.Verification.test_invariance_of_orbit_bounds) ... ok
+test_obstruction_without_kronecker (__main__.Verification.test_obstruction_without_kronecker) ... ok
+test_periodic_obstruction (__main__.Verification.test_periodic_obstruction) ... ok
+test_point_mass_and_forced_parity (__main__.Verification.test_point_mass_and_forced_parity) ... ok
+test_selection_size_bias (__main__.Verification.test_selection_size_bias) ... ok
+test_small_signed_shell_variance (__main__.Verification.test_small_signed_shell_variance) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.250s
+
+OK
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'WitnessTransfer.aboveCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitnessTransfer.selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. All local witness checks replayed.

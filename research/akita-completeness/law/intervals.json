@@ -1,0 +1,62 @@
+{
+  "repeated": {
+    "first_rejected": [
+      2,
+      70,
+      9849
+    ],
+    "first_over_940m": [
+      228,
+      187275,
+      261112
+    ],
+    "selected_over_940m": [
+      228,
+      187275,
+      261112
+    ],
+    "selected_over_cap": [
+      0,
+      0,
+      5834
+    ],
+    "exhausted": [
+      0,
+      0,
+      5834
+    ],
+    "min_W": 915662161,
+    "max_W": 972368111,
+    "max_attempt": 2
+  },
+  "distinct": {
+    "first_rejected": [
+      3,
+      257,
+      11559
+    ],
+    "first_over_940m": [
+      299,
+      252850,
+      333436
+    ],
+    "selected_over_940m": [
+      298,
+      251918,
+      332426
+    ],
+    "selected_over_cap": [
+      0,
+      0,
+      5834
+    ],
+    "exhausted": [
+      0,
+      0,
+      5834
+    ],
+    "min_W": 915782267,
+    "max_W": 978825972,
+    "max_attempt": 2
+  }
+}

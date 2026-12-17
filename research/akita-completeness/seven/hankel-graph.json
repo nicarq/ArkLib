@@ -1,0 +1,2703 @@
+{
+  "query": "Hankel matrix rank counting recurrence convolution finite field",
+  "page": 1,
+  "limit": 6,
+  "total_results": 32,
+  "next_page": 2,
+  "next_page_url": "http://192.168.1.112:8765/v1/graph/search?q=Hankel+matrix+rank+counting+recurrence+convolution+finite+field&limit=6&page=2&snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+  "snapshot": "f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+  "coverage": {
+    "cohort": "superneo-plus-recent-iacr-9000-v1",
+    "papers": 9001,
+    "claims": 261563,
+    "status": "research preview"
+  },
+  "ranking": {
+    "method": "bm25+denseon+graph",
+    "rrf_k": 60,
+    "candidates_per_method": 100,
+    "starting_claims": 50,
+    "reserved_graph_papers": 0
+  },
+  "results": [
+    {
+      "rank": 1,
+      "id": "2026/803",
+      "title": "X24 Down: Cryptanalysis of Hankel-based Multivariate Signatures",
+      "pdf_sha256": "3deac409354dd96e0c9e58874988075bf5d54f5911ebca1d1b3ee93ba5bb4c25",
+      "source_url": "https://eprint.iacr.org/2026/803",
+      "download_url": "http://192.168.1.112:8765/v1/papers/2026/803/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+      "route": "matched_claim",
+      "score_type": "claim_rrf",
+      "score": 0.032266458495966696,
+      "path": [],
+      "claims": [
+        {
+          "claim_id": "4d40122f7e9630f256feeb01152922f0468578ee7f6726d498cf6b2db63425de",
+          "paper_id": "2026/803",
+          "subject": "X24 Down: Cryptanalysis of Hankel-based Multivariate Signatures",
+          "relation": "characterizes",
+          "object": "rank-one matrices in the X24 secret Hankel subspace",
+          "attribution": "this paper",
+          "qualifiers": "For n>1, every rank-one matrix in E_S is a nonzero scalar multiple of (Sᵀv)(Sᵀv)ᵀ for a Vandermonde vector v, including the vector at infinity. There are exactly q+1 equivalence classes under nonzero scalar multiplication.",
+          "evidence": [
+            {
+              "chunk_id": "fb338b1a2e901f0eed815331e1bfb18bbf4104ebca9b4e4ab2bbc8432bdc89ff",
+              "page": 12,
+              "quote": "we prove that all rank-one matrices in ES are of this form, up to a scalar multiple. Since there exist q + 1 Vandermonde vectors, the previous point implies that there exist exactly q+1 non-equivalent rank-one matrices in ES (for n > 1), where we treat matrices as equivalent whenever they are scalar multiples of each other.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/803/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=12",
+              "source_page_url": "https://eprint.iacr.org/2026/803.pdf#page=12"
+            },
+            {
+              "chunk_id": "acde46bdbcc1e8a52176c0ac8d424cda5594891c4ed4d4ea8cd020b36b10f3c1",
+              "page": 30,
+              "quote": "V = {cvαv T α where c ∈ F q ∗ , α ∈ Fq ∪ ∞}.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/803/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=30",
+              "source_page_url": "https://eprint.iacr.org/2026/803.pdf#page=30"
+            }
+          ]
+        },
+        {
+          "claim_id": "883d455bd95d78dbf263f677de85cf4a422fe069908965c8cde6d5dfb1450c8a",
+          "paper_id": "2026/803",
+          "subject": "X24 Down: Cryptanalysis of Hankel-based Multivariate Signatures",
+          "relation": "uses technique",
+          "object": "Hankel rank-2 displacement",
+          "attribution": "this paper",
+          "qualifiers": "For a special displacement with M=N, the alternating displacement matrix has rank at most 2 and yields additional left-orthogonal vectors compared with an arbitrary symmetric matrix.",
+          "evidence": [
+            {
+              "chunk_id": "0e1b4abb98f7b3ec7b2d7fa4f5d3a40654805b88f92d5e5373a6ca7b8d23908b",
+              "page": 23,
+              "quote": "Here, we exploit a special rank-2 displacement $( M , N )$ where $M = N ,$ which means that the matrix $H M ^ { \\mathsf { T } } - N H$ not only has rank $\\leq 2 ,$ but is also equal to $[ H , M ] ,$ which is alternating, and therefore can be rewritten as a 2-form.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/803/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=23",
+              "source_page_url": "https://eprint.iacr.org/2026/803.pdf#page=23"
+            },
+            {
+              "chunk_id": "e7be1014e49bd4c47bc37a747e6ca7e0206fafe7dea1fb33cc49c72b247979c6",
+              "page": 24,
+              "quote": "Lemma 3 provides a new orthogonal vector for a Hankel matrix, compared to Lemma 2 with an arbitrary symmetric matrix.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/803/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=24",
+              "source_page_url": "https://eprint.iacr.org/2026/803.pdf#page=24"
+            }
+          ]
+        },
+        {
+          "claim_id": "654b99024c9027109daee5b7d3656f8dd462a2bac3293721b8b670aa8f3aeae3",
+          "paper_id": "2026/803",
+          "subject": "X24 Down: Cryptanalysis of Hankel-based Multivariate Signatures",
+          "relation": "analyzes",
+          "object": "rank-one retrieval from the X24 secret subspace",
+          "attribution": "this paper",
+          "qualifiers": "Given a basis of E_S and q>n, repeated kernel sampling retrieves n+2 pairwise non-proportional rank-one matrices in expected O(q·poly(n)); if q=(1+Ω(1))n, the stated bound is O(qn^(ω+1)). Pairwise independence here means distinct scalar-equivalence classes, not joint linear independence. The detailed general expected-time formula is unverified (OCR), see page 33. The linear dependence on q improves on the usual heuristic quadratic dependence using the abundance of rank-one matrices.",
+          "evidence": [
+            {
+              "chunk_id": "89abae8754a9a622139c45904a852db76d886923a4a34afed065928dcd4847e4",
+              "page": 33,
+              "quote": "$$\\mathbf { P r o p o s i t i o n ~ \\bf { 3 . } ~ A s s u m e ~ t h a t ~ w e ~ a r e ~ g i v e n ~ a ~ b a s i s ~ A _ { 1 } , \\ldots , A _ { 2 n - 1 } ~ o f E _ { S } . ~ A s s u m e$$\n$$n ~ < ~ q . ~ T h e n ~ t h e r e ~ e x i s t s ~ a ~ p r o b a b i l i s t i c ~ a l g o r i t h m ~ t h a t ~ r e t u r n s ~ n + 2 ~ p a i r w i s e$$",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/803/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=33",
+              "source_page_url": "https://eprint.iacr.org/2026/803.pdf#page=33"
+            },
+            {
+              "chunk_id": "8c051762f152758003a7be0e2417a215b33eaec47e6474bacacd5dd7fcd74851",
+              "page": 6,
+              "quote": "extracts $n + 2$ independent rank-one matrices from $E _ { S } ,$ assuming $q > n .$ This step runs in time $\\mathcal { O } ( q n ^ { \\omega + 1 } ) ,$ provided $q = ( 1 + \\Omega ( 1 ) ) n .$",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/803/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=6",
+              "source_page_url": "https://eprint.iacr.org/2026/803.pdf#page=6"
+            },
+            {
+              "chunk_id": "a2c8a7ad31af1d767ff6fb8a8c50c6161df12563721c40059666728c5704dff7",
+              "page": 29,
+              "quote": "The usual analysis of the kernel attack leads to a heuristic time bound quadratic in q and polynomial in n. We obtain a better bound that is only linear in q and still polynomial in n, due to the high number of rank-one matrices in the subspace ES.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/803/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=29",
+              "source_page_url": "https://eprint.iacr.org/2026/803.pdf#page=29"
+            }
+          ]
+        },
+        {
+          "claim_id": "7583fd49e410fd23aad4db22979fd41c50efc3b3bb672b0e3e02441eea9182a0",
+          "paper_id": "2026/803",
+          "subject": "X24 Down: Cryptanalysis of Hankel-based Multivariate Signatures",
+          "relation": "uses technique",
+          "object": "Goubin–Courtois kernel MinRank attack",
+          "attribution": "this paper; kernel attack by Goubin and Courtois",
+          "qualifiers": "Given a basis of E_S, the Hankel-specific algorithm is stated to output a uniformly random rank-one equivalence class in expected O(qn^ω) time; a one-dimensional solution space guarantees rank one. The paper says the proof will appear in the full version.",
+          "evidence": [
+            {
+              "chunk_id": "a4eab731f14a1a37a31aec23e569cb072cf99b220184e0b28f7f6d1030f40434",
+              "page": 32,
+              "quote": "Algorithm 1 runs in expected time O(qnω). Moreover, its output distribution is uniform over S TVS/ ∼.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/803/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=32",
+              "source_page_url": "https://eprint.iacr.org/2026/803.pdf#page=32"
+            },
+            {
+              "chunk_id": "a4eab731f14a1a37a31aec23e569cb072cf99b220184e0b28f7f6d1030f40434",
+              "page": 32,
+              "quote": "as soon as the solution space Fu,v has dimension one, the matrix M recovered by Algorithm 1 is certain to have rank one.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/803/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=32",
+              "source_page_url": "https://eprint.iacr.org/2026/803.pdf#page=32"
+            },
+            {
+              "chunk_id": "a4eab731f14a1a37a31aec23e569cb072cf99b220184e0b28f7f6d1030f40434",
+              "page": 32,
+              "quote": "As stated in Proposition 1 (and proved in the upcoming full version of the paper)",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/803/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=32",
+              "source_page_url": "https://eprint.iacr.org/2026/803.pdf#page=32"
+            }
+          ]
+        },
+        {
+          "claim_id": "ad290bc970b55fb0d22d93b805e962859e617faa3accac88280220028a0e0786",
+          "paper_id": "2026/803",
+          "subject": "X24 Down: Cryptanalysis of Hankel-based Multivariate Signatures",
+          "relation": "analyzes cost of",
+          "object": "X24 secret Hankel subspace recovery",
+          "attribution": "this paper",
+          "qualifiers": "The paper states O(n^(3ω)) field operations for recovering a basis of E_S, conditional on Conjecture 2. Its complexity discussion uses the stronger four-matrix form for sufficiently large n and a heuristic O(n^(2ω)) right-kernel computation.",
+          "evidence": [
+            {
+              "chunk_id": "aff709b85fd60b61e12aa198e7b40a56ffb65a90899cfb712db24551420a9327",
+              "page": 28,
+              "quote": "A stronger form of the conjecture is that the equality holds as soon as m ≥ 4, for any sufficiently large n.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/803/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=28",
+              "source_page_url": "https://eprint.iacr.org/2026/803.pdf#page=28"
+            },
+            {
+              "chunk_id": "a2c8a7ad31af1d767ff6fb8a8c50c6161df12563721c40059666728c5704dff7",
+              "page": 29,
+              "quote": "The total number of field operations in this algorithm is O(n 3ω) + O(n 2ω) = O(n 3ω).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/803/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=29",
+              "source_page_url": "https://eprint.iacr.org/2026/803.pdf#page=29"
+            },
+            {
+              "chunk_id": "702f5390bc8280c2c46088a9600087b6f59a9cbc461356011cc58aa4500104df",
+              "page": 44,
+              "quote": "We can heuristically extract $O ( n ^ { 2 } )$ equations and still find the same solution space.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/803/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=44",
+              "source_page_url": "https://eprint.iacr.org/2026/803.pdf#page=44"
+            }
+          ]
+        },
+        {
+          "claim_id": "bfa3563474627765067b0150713031244fd703be949c19c3db3d8b626488387d",
+          "paper_id": "2026/803",
+          "subject": "X24 Down: Cryptanalysis of Hankel-based Multivariate Signatures",
+          "relation": "reduces X24 cryptanalysis to",
+          "object": "McEliece variant with Generalized Reed–Solomon codes",
+          "attribution": "this paper",
+          "qualifiers": "After recovering E_S and n+2 rank-one classes for q>n, the attack converts them into a generator matrix for the cited code-based variant. Its secret is essentially the X24 secret; the final Sidelnikov–Shestakov stage recovers an equivalent S in O(n^ω) time. General prior subspace recovery depends on Conjecture 2.",
+          "evidence": [
+            {
+              "chunk_id": "c1f5c752da09e58681e23359e690caadde1745d6c7e3df1240dfab2948854c28",
+              "page": 3,
+              "quote": "the set of rank-one matrices produced by the Min- Rank step can be directly transformed into a public key for a different signature scheme: a McEliece variant based on Generalized Reed-Solomon codes [34]. The secret key of the resulting McEliece variant instance is essentially the same as the secret key of the target X24 instance, so that breaking the McEliece variant implies breaking X24.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/803/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=3",
+              "source_page_url": "https://eprint.iacr.org/2026/803.pdf#page=3"
+            },
+            {
+              "chunk_id": "578ba17c611b0505f6c0313113fceeaf59219db6fa61539aaea99ed343222db6",
+              "page": 35,
+              "quote": "This is exactly the setting of the Sidelnikov-Shestakov attack, which allows one to retrieve the matrix S in time O(n ω). This reveals the secret key corresponding to the original X24 public key {Ai | 1 ≤ i ≤ m} (up to equivalence), and concludes the attack.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/803/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=35",
+              "source_page_url": "https://eprint.iacr.org/2026/803.pdf#page=35"
+            }
+          ]
+        },
+        {
+          "claim_id": "04e74f46042731ab58477b71d1836cfac80d2b4353383c1fbb1e65b731f95cc2",
+          "paper_id": "2026/803",
+          "subject": "X24 Down: Cryptanalysis of Hankel-based Multivariate Signatures",
+          "relation": "assesses countermeasure",
+          "object": "exponentially large X24 field order",
+          "attribution": "this paper",
+          "qualifiers": "An exponential q would appear to defeat the current kernel-based attack, but the authors doubt the countermeasure is viable for security or performance, including signature and key sizes relative to UOV or MAYO.",
+          "evidence": [
+            {
+              "chunk_id": "84a09059b788c90dd98716e934e2765753af9cc51cc2c658646cb61ff03dd370",
+              "page": 4,
+              "quote": "In theory, increasing the parameters of X24 to have an exponential q would thwart the attack as it stands. However, we do not expect that this countermeasure would be viable in terms of performance or security",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/803/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=4",
+              "source_page_url": "https://eprint.iacr.org/2026/803.pdf#page=4"
+            },
+            {
+              "chunk_id": "14d62cff2de8406f5d3538dba652eb28f1be83f78ef38e7fbd016206107293a6",
+              "page": 43,
+              "quote": "we do not see a way to pick a large enough q that would not also result in signature and key sizes that are worse than competing schemes such as UOV or MAYO",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/803/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=43",
+              "source_page_url": "https://eprint.iacr.org/2026/803.pdf#page=43"
+            }
+          ]
+        }
+      ],
+      "supporting_claims": [
+        {
+          "claim_id": "395c662a807328b10c3662a451c1e1bd79f0c8193db74598fca1a90130e92752",
+          "paper_id": "2026/803",
+          "subject": "X24 Down: Cryptanalysis of Hankel-based Multivariate Signatures",
+          "relation": "provides experimental support for",
+          "object": "left-orthogonal Conjectures 1 and 2",
+          "attribution": "this paper",
+          "qualifiers": "Experiments supported both conjectures for tested m≥4 and tested field orders of even and odd characteristic; this is not a proof. The authors also give a heuristic explanation for using four of the 40 X24 matrices for distinguishing and expansion.",
+          "evidence": [
+            {
+              "chunk_id": "807b7952f953feb2d1108df09be1ee995ab2c721c34b79d65a00f825c6f82dc8",
+              "page": 36,
+              "quote": "We have performed experiments to confirm Conjectures 1 and 2 for many values of m, n, and q. Both conjectures always hold as soon as m ≥ 4, regardless of the order q of the finite field, including both odd and even characteristic.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/803/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=36",
+              "source_page_url": "https://eprint.iacr.org/2026/803.pdf#page=36"
+            },
+            {
+              "chunk_id": "a846d513657d00cf892fcd45e5e6da8a3f06962424dcf2cf2f74dbaaa802a2e5",
+              "page": 38,
+              "quote": "We believe that this provides a satisfactory (if heuristic) explanation as to why just 4 (out of $m = 4 0 )$ matrices of the X24 public key suffice, both to distinguish it from a tuple of random symmetric matrices, and to perform key expansion in the first step of our attack.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/803/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=38",
+              "source_page_url": "https://eprint.iacr.org/2026/803.pdf#page=38"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:4d40122f7e9630f256feeb01152922f0468578ee7f6726d498cf6b2db63425de",
+              "kind": "assertion",
+              "label": "X24 Down: Cryptanalysis of Hankel-based Multivariate Signatures characterizes rank-one matrices in the X24 secret Hankel subspace"
+            },
+            {
+              "id": "concept:5fb5697a15b271f871200129c5bd7999647ae3fa210850560d98eb9ccc2919c1",
+              "kind": "paper_concept",
+              "label": "X24 Down: Cryptanalysis of Hankel-based Multivariate Signatures"
+            },
+            {
+              "id": "assertion:395c662a807328b10c3662a451c1e1bd79f0c8193db74598fca1a90130e92752",
+              "kind": "assertion",
+              "label": "X24 Down: Cryptanalysis of Hankel-based Multivariate Signatures provides experimental support for left-orthogonal Conjectures 1 and 2"
+            }
+          ]
+        },
+        {
+          "claim_id": "c0ffecded6e288ebd9cd2496f33b38849df72b9c5f5bbbe8b6f1c563ff8d76c8",
+          "paper_id": "2026/803",
+          "subject": "X24 Down: Cryptanalysis of Hankel-based Multivariate Signatures",
+          "relation": "identifies optimization",
+          "object": "sparse linear algebra for X24 orthogonal computations",
+          "attribution": "this paper",
+          "qualifiers": "The implementation's large linear-map matrices are sparse, but the current implementation does not exploit sparsity; the authors suggest it could save memory at larger parameters.",
+          "evidence": [
+            {
+              "chunk_id": "807b7952f953feb2d1108df09be1ee995ab2c721c34b79d65a00f825c6f82dc8",
+              "page": 36,
+              "quote": "Our current implementation does not take advantage of that fact (considering how fast the attack is for the real X24 parameters, it did not seem necessary). With larger parameters, using sparse linear algebra could save a large amount of memory.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/803/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=36",
+              "source_page_url": "https://eprint.iacr.org/2026/803.pdf#page=36"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:4d40122f7e9630f256feeb01152922f0468578ee7f6726d498cf6b2db63425de",
+              "kind": "assertion",
+              "label": "X24 Down: Cryptanalysis of Hankel-based Multivariate Signatures characterizes rank-one matrices in the X24 secret Hankel subspace"
+            },
+            {
+              "id": "concept:5fb5697a15b271f871200129c5bd7999647ae3fa210850560d98eb9ccc2919c1",
+              "kind": "paper_concept",
+              "label": "X24 Down: Cryptanalysis of Hankel-based Multivariate Signatures"
+            },
+            {
+              "id": "assertion:c0ffecded6e288ebd9cd2496f33b38849df72b9c5f5bbbe8b6f1c563ff8d76c8",
+              "kind": "assertion",
+              "label": "X24 Down: Cryptanalysis of Hankel-based Multivariate Signatures identifies optimization sparse linear algebra for X24 orthogonal computations"
+            }
+          ]
+        },
+        {
+          "claim_id": "58daacd6085b5367ad6d68df805733e02531a53be3150e1970a853085e7b1ff7",
+          "paper_id": "2026/803",
+          "subject": "X24 Down: Cryptanalysis of Hankel-based Multivariate Signatures",
+          "relation": "identifies limitations of",
+          "object": "X24 key-recovery attack",
+          "attribution": "this paper",
+          "qualifiers": "The claimed O(q·poly(n)) attack is not polynomial in input size because of q; its MinRank step requires q>n to obtain n+2 classes for the next stage. The preliminary paper does not give a deeper analysis of q≤n, and some proposition proofs are deferred.",
+          "evidence": [
+            {
+              "chunk_id": "7a6ada1d85795aadf9f0d11192a8192453d405431f5f1578bac07b48c9ed7044",
+              "page": 42,
+              "quote": "Our attack has complexity O(q · poly(n)), which means that it is technically not a polynomial-time attack: its running time is not polynomial in the size of its input, due to the linear dependency on q.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/803/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=42",
+              "source_page_url": "https://eprint.iacr.org/2026/803.pdf#page=42"
+            },
+            {
+              "chunk_id": "14d62cff2de8406f5d3538dba652eb28f1be83f78ef38e7fbd016206107293a6",
+              "page": 43,
+              "quote": "Another limitation of our attack is that the MinRank step requires q > n, in order to recover sufficiently many (n + 2) rank-one matrices for the next step of the attack.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/803/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=43",
+              "source_page_url": "https://eprint.iacr.org/2026/803.pdf#page=43"
+            },
+            {
+              "chunk_id": "84a09059b788c90dd98716e934e2765753af9cc51cc2c658646cb61ff03dd370",
+              "page": 4,
+              "quote": "the proofs of some propositions are not yet included; neither is a deeper analysis of the case q ≤ n.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/803/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=4",
+              "source_page_url": "https://eprint.iacr.org/2026/803.pdf#page=4"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:4d40122f7e9630f256feeb01152922f0468578ee7f6726d498cf6b2db63425de",
+              "kind": "assertion",
+              "label": "X24 Down: Cryptanalysis of Hankel-based Multivariate Signatures characterizes rank-one matrices in the X24 secret Hankel subspace"
+            },
+            {
+              "id": "concept:5fb5697a15b271f871200129c5bd7999647ae3fa210850560d98eb9ccc2919c1",
+              "kind": "paper_concept",
+              "label": "X24 Down: Cryptanalysis of Hankel-based Multivariate Signatures"
+            },
+            {
+              "id": "assertion:58daacd6085b5367ad6d68df805733e02531a53be3150e1970a853085e7b1ff7",
+              "kind": "assertion",
+              "label": "X24 Down: Cryptanalysis of Hankel-based Multivariate Signatures identifies limitations of X24 key-recovery attack"
+            }
+          ]
+        },
+        {
+          "claim_id": "a84a2f113d8de6b86c4d9a7c2830dbc807f12c8934e809420d0cfe2e3b872999",
+          "paper_id": "2026/803",
+          "subject": "X24 Down: Cryptanalysis of Hankel-based Multivariate Signatures",
+          "relation": "proposes",
+          "object": "minors-modeling MinRank algorithms",
+          "attribution": "this paper",
+          "qualifiers": "Proposed as a possible replacement for the kernel step to remove linear dependence on q, potentially at the cost of a heuristic regularity assumption; this is an expectation, not a demonstrated attack bound.",
+          "evidence": [
+            {
+              "chunk_id": "14d62cff2de8406f5d3538dba652eb28f1be83f78ef38e7fbd016206107293a6",
+              "page": 43,
+              "quote": "We believe this dependency could be removed by using other MinRank algorithms, such as minors modeling [3,2].",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/803/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=43",
+              "source_page_url": "https://eprint.iacr.org/2026/803.pdf#page=43"
+            },
+            {
+              "chunk_id": "14d62cff2de8406f5d3538dba652eb28f1be83f78ef38e7fbd016206107293a6",
+              "page": 43,
+              "quote": "In short, it is likely that the linear dependency on q can be removed from the attack, at the cost of a heuristic regularity assumption.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/803/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=43",
+              "source_page_url": "https://eprint.iacr.org/2026/803.pdf#page=43"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:4d40122f7e9630f256feeb01152922f0468578ee7f6726d498cf6b2db63425de",
+              "kind": "assertion",
+              "label": "X24 Down: Cryptanalysis of Hankel-based Multivariate Signatures characterizes rank-one matrices in the X24 secret Hankel subspace"
+            },
+            {
+              "id": "concept:5fb5697a15b271f871200129c5bd7999647ae3fa210850560d98eb9ccc2919c1",
+              "kind": "paper_concept",
+              "label": "X24 Down: Cryptanalysis of Hankel-based Multivariate Signatures"
+            },
+            {
+              "id": "assertion:a84a2f113d8de6b86c4d9a7c2830dbc807f12c8934e809420d0cfe2e3b872999",
+              "kind": "assertion",
+              "label": "X24 Down: Cryptanalysis of Hankel-based Multivariate Signatures proposes minors-modeling MinRank algorithms"
+            }
+          ]
+        },
+        {
+          "claim_id": "9397cde1ab7fadc5da5b896fd624bc32810aa01da0689eb35e4e0c84111e018c",
+          "paper_id": "2026/803",
+          "subject": "X24 Down: Cryptanalysis of Hankel-based Multivariate Signatures",
+          "relation": "proposes",
+          "object": "X24 secret Hankel subspace recovery",
+          "attribution": "this paper",
+          "qualifiers": "Computes the bi-orthogonal of the public matrices under the exterior-algebra map. Its equality to E_S=SᵀH_nS follows from the conjectured equality of the public and secret-space left orthogonals and the paper's stated double-orthogonal result.",
+          "evidence": [
+            {
+              "chunk_id": "af694bf573e7b6a5efa286ad5c4e08538c5b539bdbdcc07978e3e6f583d08a21",
+              "page": 21,
+              "quote": "for any subspace Y ⊆ F, we have Y ⊆ Y ⊥⊥, but we do not necessarily have equality, unlike the special case where ϕ is the dot product over a finite-dimensional vector space and Y is a subspace: our attack is based on this gap, when Y is the subspace spanned by the public key.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/803/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=21",
+              "source_page_url": "https://eprint.iacr.org/2026/803.pdf#page=21"
+            },
+            {
+              "chunk_id": "954e8388ba69964c97e67eb1d9ecf8097991efd3f59db658c5783d2fc50203df",
+              "page": 9,
+              "quote": "ES = {A1, . . . , Am} ⊥⊥.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/803/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=9",
+              "source_page_url": "https://eprint.iacr.org/2026/803.pdf#page=9"
+            },
+            {
+              "chunk_id": "954e8388ba69964c97e67eb1d9ecf8097991efd3f59db658c5783d2fc50203df",
+              "page": 9,
+              "quote": "The reasoning behind that statement will be explained shortly, but we note that it is a conjecture: we do not formally prove it.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/803/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=9",
+              "source_page_url": "https://eprint.iacr.org/2026/803.pdf#page=9"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:4d40122f7e9630f256feeb01152922f0468578ee7f6726d498cf6b2db63425de",
+              "kind": "assertion",
+              "label": "X24 Down: Cryptanalysis of Hankel-based Multivariate Signatures characterizes rank-one matrices in the X24 secret Hankel subspace"
+            },
+            {
+              "id": "concept:5fb5697a15b271f871200129c5bd7999647ae3fa210850560d98eb9ccc2919c1",
+              "kind": "paper_concept",
+              "label": "X24 Down: Cryptanalysis of Hankel-based Multivariate Signatures"
+            },
+            {
+              "id": "assertion:9397cde1ab7fadc5da5b896fd624bc32810aa01da0689eb35e4e0c84111e018c",
+              "kind": "assertion",
+              "label": "X24 Down: Cryptanalysis of Hankel-based Multivariate Signatures proposes X24 secret Hankel subspace recovery"
+            }
+          ]
+        },
+        {
+          "claim_id": "5101494f8efb546088f5478742558a57f9a438c1405265e0d1041645d945979d",
+          "paper_id": "2026/803",
+          "subject": "X24 Down: Cryptanalysis of Hankel-based Multivariate Signatures",
+          "relation": "uses technique",
+          "object": "exterior-algebra bilinear map and bi-orthogonal",
+          "attribution": "this paper",
+          "qualifiers": "The X24 attack uses the map to expand the public key. Its use of exterior algebra works over fields of any characteristic, unlike Ran's then-current wedge attack, which requires even characteristic.",
+          "evidence": [
+            {
+              "chunk_id": "c1f5c752da09e58681e23359e690caadde1745d6c7e3df1240dfab2948854c28",
+              "page": 3,
+              "quote": "The starting point is to compute the bi-orthogonal of the public key matrices with respect to a certain bilinear map. The bilinear map arises from the exterior algebra",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/803/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=3",
+              "source_page_url": "https://eprint.iacr.org/2026/803.pdf#page=3"
+            },
+            {
+              "chunk_id": "c1f5c752da09e58681e23359e690caadde1745d6c7e3df1240dfab2948854c28",
+              "page": 3,
+              "quote": "our use of the exterior algebra works over fields of any characteristic, whereas the wedge attack currently requires even characteristic",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/803/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=3",
+              "source_page_url": "https://eprint.iacr.org/2026/803.pdf#page=3"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:4d40122f7e9630f256feeb01152922f0468578ee7f6726d498cf6b2db63425de",
+              "kind": "assertion",
+              "label": "X24 Down: Cryptanalysis of Hankel-based Multivariate Signatures characterizes rank-one matrices in the X24 secret Hankel subspace"
+            },
+            {
+              "id": "concept:5fb5697a15b271f871200129c5bd7999647ae3fa210850560d98eb9ccc2919c1",
+              "kind": "paper_concept",
+              "label": "X24 Down: Cryptanalysis of Hankel-based Multivariate Signatures"
+            },
+            {
+              "id": "assertion:5101494f8efb546088f5478742558a57f9a438c1405265e0d1041645d945979d",
+              "kind": "assertion",
+              "label": "X24 Down: Cryptanalysis of Hankel-based Multivariate Signatures uses technique exterior-algebra bilinear map and bi-orthogonal"
+            }
+          ]
+        },
+        {
+          "claim_id": "e45de19f6003f59d43aa12df8637dd2c5446fd09e78c419e4e6dbcdd74143875",
+          "paper_id": "2026/803",
+          "subject": "X24 Down: Cryptanalysis of Hankel-based Multivariate Signatures",
+          "relation": "proposes",
+          "object": "X24 public-key expansion",
+          "attribution": "this paper",
+          "qualifiers": "After recovery of E_S, extending the original public-key basis to 2n−1 matrices gives a valid larger-parameter public key with the same secret S. The attack itself only needs any basis of E_S; general recovery relies on Conjecture 2.",
+          "evidence": [
+            {
+              "chunk_id": "a2c8a7ad31af1d767ff6fb8a8c50c6161df12563721c40059666728c5704dff7",
+              "page": 29,
+              "quote": "This results in a valid X24 public key for the same secret S as the original public key, with respect to a larger parameter m = 2n − 1.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/803/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=29",
+              "source_page_url": "https://eprint.iacr.org/2026/803.pdf#page=29"
+            },
+            {
+              "chunk_id": "a2c8a7ad31af1d767ff6fb8a8c50c6161df12563721c40059666728c5704dff7",
+              "page": 29,
+              "quote": "For the purpose of our attack, however, any basis of ES will do; it need not be an extension of the original public key.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/803/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=29",
+              "source_page_url": "https://eprint.iacr.org/2026/803.pdf#page=29"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:4d40122f7e9630f256feeb01152922f0468578ee7f6726d498cf6b2db63425de",
+              "kind": "assertion",
+              "label": "X24 Down: Cryptanalysis of Hankel-based Multivariate Signatures characterizes rank-one matrices in the X24 secret Hankel subspace"
+            },
+            {
+              "id": "concept:5fb5697a15b271f871200129c5bd7999647ae3fa210850560d98eb9ccc2919c1",
+              "kind": "paper_concept",
+              "label": "X24 Down: Cryptanalysis of Hankel-based Multivariate Signatures"
+            },
+            {
+              "id": "assertion:e45de19f6003f59d43aa12df8637dd2c5446fd09e78c419e4e6dbcdd74143875",
+              "kind": "assertion",
+              "label": "X24 Down: Cryptanalysis of Hankel-based Multivariate Signatures proposes X24 public-key expansion"
+            }
+          ]
+        },
+        {
+          "claim_id": "847efb10e7d7f64d1a1eced53976a9f9aed64f58d7d83793fdf99868e1ae62f6",
+          "paper_id": "2026/803",
+          "subject": "Sidelnikov–Shestakov attack",
+          "relation": "attacks",
+          "object": "McEliece variant with Generalized Reed–Solomon codes",
+          "attribution": "Sidelnikov and Shestakov, as cited by this paper",
+          "qualifiers": "Given the public generator matrix, the cited attack recovers an equivalent solution. For recovery of S alone, truncating to k+2 columns yields O(k^ω) field operations, where k is the code dimension.",
+          "evidence": [
+            {
+              "chunk_id": "09d88033d8b8183028e976f1c0bbee3f84f0935c3b1feddf5d138798e49b911f",
+              "page": 14,
+              "quote": "The matrix G is exactly the public key of the natural McEliece variant that uses Generalized Reed-Solomon codes in place of binary Goppa codes, already considered in [34].",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/803/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=14",
+              "source_page_url": "https://eprint.iacr.org/2026/803.pdf#page=14"
+            },
+            {
+              "chunk_id": "578ba17c611b0505f6c0313113fceeaf59219db6fa61539aaea99ed343222db6",
+              "page": 35,
+              "quote": "If our only goal is to recover S, then we are free to truncate G to its first k + 2 columns before running the attack. In that case, the total complexity to recover S is O(k ω) field operations.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/803/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=35",
+              "source_page_url": "https://eprint.iacr.org/2026/803.pdf#page=35"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:bfa3563474627765067b0150713031244fd703be949c19c3db3d8b626488387d",
+              "kind": "assertion",
+              "label": "X24 Down: Cryptanalysis of Hankel-based Multivariate Signatures reduces X24 cryptanalysis to McEliece variant with Generalized Reed–Solomon codes"
+            },
+            {
+              "id": "concept:198a666e3e50f0ddf100fa0e2d4484b44be58b489b804dbf0826ef215408aa8f",
+              "kind": "paper_concept",
+              "label": "McEliece variant with Generalized Reed–Solomon codes"
+            },
+            {
+              "id": "assertion:847efb10e7d7f64d1a1eced53976a9f9aed64f58d7d83793fdf99868e1ae62f6",
+              "kind": "assertion",
+              "label": "Sidelnikov–Shestakov attack attacks McEliece variant with Generalized Reed–Solomon codes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "id": "2026/1986",
+      "title": "Two-Anchor Holdout/Hermite: Solving the TII-254 McEliece Key Recovery Challenge",
+      "pdf_sha256": "167f421320a2c9e765bda773952869dc9a8a183327971730eded64e955d1bbbf",
+      "source_url": "https://eprint.iacr.org/2026/1986",
+      "download_url": "http://192.168.1.112:8765/v1/papers/2026/1986/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+      "route": "matched_claim",
+      "score_type": "claim_rrf",
+      "score": 0.029051670471052088,
+      "path": [],
+      "claims": [
+        {
+          "claim_id": "6d94b235ea6b101e35530941065ce35e244aefc869d64a510b00e4758aeda525",
+          "paper_id": "2026/1986",
+          "subject": "Two-Anchor Holdout/Hermite: Solving the TII-254 McEliece Key Recovery Challenge",
+          "relation": "proves",
+          "object": "shifted-Hankel completeness criterion",
+          "attribution": "this paper",
+          "qualifiers": "For an N-dimensional endomorphism B and a finite shifted block-Hankel matrix built from UᵀB^(i+j+1)Y, rank H ≤ rank B; a replayed subspace of ker B of dimension N − rank H equals the full kernel. A finite projection is not assumed always to attain rank B.",
+          "evidence": [
+            {
+              "chunk_id": "9c60b5071ed9ca39fbfc5bf39723344179274920d1bd8fb385d71045d0844fec",
+              "page": 7,
+              "quote": "Theorem 2 (Shifted-Hankel completeness criterion). Let B be an endomorphism of an N-dimensional space and let H be any finite block Hankel matrix with blocks U ⊤Bi+j+1Y . Then rank H ≤ rank B, so dim ker B ≤ N − rank H. If a replayed subspace Q ≤ ker B has dimension N − rank H, then Q = ker B.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1986/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=7",
+              "source_page_url": "https://eprint.iacr.org/2026/1986.pdf#page=7"
+            }
+          ]
+        }
+      ],
+      "supporting_claims": [
+        {
+          "claim_id": "651fc7e999f5b2af61cb81755c515ffffdd75fe3f569ab8295675bd2648f4136",
+          "paper_id": "2026/1986",
+          "subject": "Two-Anchor Holdout/Hermite: Solving the TII-254 McEliece Key Recovery Challenge",
+          "relation": "certifies",
+          "object": "complete conditioned relation kernels",
+          "attribution": "this paper",
+          "qualifiers": "For TII-254 anchors 2 and 5, operator dimension 15,527,170 and finite-Hankel rank 15,527,049 bound each kernel by 121. Literal replay certifies the first 121-space; relative completion certifies the second using the 106-dimensional overlap and 15 new directions.",
+          "evidence": [
+            {
+              "chunk_id": "9c60b5071ed9ca39fbfc5bf39723344179274920d1bd8fb385d71045d0844fec",
+              "page": 7,
+              "quote": "For both anchors, the validated relation data give rank H = 15,527,049, hence dim Ka = dim ker Ba ≤ 121. The reconstructed label-2 compressed panel Q2 has rank 121 and passes both B2Q2 = 0 and E(J2Q2) = 0.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1986/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=7",
+              "source_page_url": "https://eprint.iacr.org/2026/1986.pdf#page=7"
+            },
+            {
+              "chunk_id": "a986b36b3747049ad37af6d382b9591cc0006b3017b2e2ba5c51b9de7a9b25d8",
+              "page": 8,
+              "quote": "the second Hankel certificate gives κ5 = 121, while reconstruction supplies exactly 15 new directions modulo K2. Thus equality in Eq. (8) certifies the complete K5 even if the reconstructed panel omits directions already supplied by the 106-dimensional overlap.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1986/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=8",
+              "source_page_url": "https://eprint.iacr.org/2026/1986.pdf#page=8"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:6d94b235ea6b101e35530941065ce35e244aefc869d64a510b00e4758aeda525",
+              "kind": "assertion",
+              "label": "Two-Anchor Holdout/Hermite: Solving the TII-254 McEliece Key Recovery Challenge proves shifted-Hankel completeness criterion"
+            },
+            {
+              "id": "concept:f1788d480cbe81491999cd6ca9c2f62413d78754f01cce496655905b0ac7c55e",
+              "kind": "paper_concept",
+              "label": "Two-Anchor Holdout/Hermite: Solving the TII-254 McEliece Key Recovery Challenge"
+            },
+            {
+              "id": "assertion:651fc7e999f5b2af61cb81755c515ffffdd75fe3f569ab8295675bd2648f4136",
+              "kind": "assertion",
+              "label": "Two-Anchor Holdout/Hermite: Solving the TII-254 McEliece Key Recovery Challenge certifies complete conditioned relation kernels"
+            }
+          ]
+        },
+        {
+          "claim_id": "e27cccf9e722d34a94eb21a9ad5bb40408804b1a6bc6059f037f0a340e57c9a2",
+          "paper_id": "2026/1986",
+          "subject": "Two-Anchor Holdout/Hermite: Solving the TII-254 McEliece Key Recovery Challenge",
+          "relation": "uses technique",
+          "object": "graph-pencil recognition",
+          "attribution": "this paper",
+          "qualifiers": "Normalizes labels 66, 114 and 145 to 0, ∞ and 1; recognizes F256 projective-line geometry and recovers eight Frobenius-related branches of 87 points, up to projective change, each replaying local kernels and fourth-power relations.",
+          "evidence": [
+            {
+              "chunk_id": "8b780ee9990f874eacbe924c14f73f1bedd991f026c7c3874c8a787eddb9f74d",
+              "page": 9,
+              "quote": "The graph-pencil routine fixes public labels 66, 114, 145 as the projective points 0, ∞, 1, recognizes the common field action, and solves for the remaining points.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1986/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=9",
+              "source_page_url": "https://eprint.iacr.org/2026/1986.pdf#page=9"
+            },
+            {
+              "chunk_id": "8b780ee9990f874eacbe924c14f73f1bedd991f026c7c3874c8a787eddb9f74d",
+              "page": 9,
+              "quote": "On TII- 254, all eight branches contain 87 distinct projective points, reproduce every local kernel and fourth-power relation, and form one Frobenius orbit.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1986/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=9",
+              "source_page_url": "https://eprint.iacr.org/2026/1986.pdf#page=9"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:6d94b235ea6b101e35530941065ce35e244aefc869d64a510b00e4758aeda525",
+              "kind": "assertion",
+              "label": "Two-Anchor Holdout/Hermite: Solving the TII-254 McEliece Key Recovery Challenge proves shifted-Hankel completeness criterion"
+            },
+            {
+              "id": "concept:f1788d480cbe81491999cd6ca9c2f62413d78754f01cce496655905b0ac7c55e",
+              "kind": "paper_concept",
+              "label": "Two-Anchor Holdout/Hermite: Solving the TII-254 McEliece Key Recovery Challenge"
+            },
+            {
+              "id": "assertion:e27cccf9e722d34a94eb21a9ad5bb40408804b1a6bc6059f037f0a340e57c9a2",
+              "kind": "assertion",
+              "label": "Two-Anchor Holdout/Hermite: Solving the TII-254 McEliece Key Recovery Challenge uses technique graph-pencil recognition"
+            }
+          ]
+        },
+        {
+          "claim_id": "d1bb0c35c2157b8a94291885b5c65fedb5254d1d2630301ab494ed6bb66a566c",
+          "paper_id": "2026/1986",
+          "subject": "Two-Anchor Holdout/Hermite: Solving the TII-254 McEliece Key Recovery Challenge",
+          "relation": "proves",
+          "object": "Toeplitz right-start analysis",
+          "attribution": "this paper",
+          "qualifiers": "For a fixed rank-g quotient and a uniformly sampled width-b Toeplitz panel over Fq, the stated invisibility bound is q^(g−b); union and geometric-retry calculations do not require independence among quotient directions. It is not used to assign a retrospective success probability to TII-254.",
+          "evidence": [
+            {
+              "chunk_id": "785808b91718ae5fcd4b6d5dc509c8e954ee667d54e1c5d38481933873e36bfa",
+              "page": 19,
+              "quote": "For a fixed rank-g quotient and a uniformly sampled width-b Toeplitz panel over Fq, the probability that one panel is invisible is bounded by q g−b ; a union bound and a geometric retry calculation require no independence among quotient directions.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1986/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=19",
+              "source_page_url": "https://eprint.iacr.org/2026/1986.pdf#page=19"
+            },
+            {
+              "chunk_id": "785808b91718ae5fcd4b6d5dc509c8e954ee667d54e1c5d38481933873e36bfa",
+              "page": 19,
+              "quote": "This theorem supports preregistered retry policies, but this paper does not use it to assign a retrospective success probability to the fixed challenge.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1986/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=19",
+              "source_page_url": "https://eprint.iacr.org/2026/1986.pdf#page=19"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:6d94b235ea6b101e35530941065ce35e244aefc869d64a510b00e4758aeda525",
+              "kind": "assertion",
+              "label": "Two-Anchor Holdout/Hermite: Solving the TII-254 McEliece Key Recovery Challenge proves shifted-Hankel completeness criterion"
+            },
+            {
+              "id": "concept:f1788d480cbe81491999cd6ca9c2f62413d78754f01cce496655905b0ac7c55e",
+              "kind": "paper_concept",
+              "label": "Two-Anchor Holdout/Hermite: Solving the TII-254 McEliece Key Recovery Challenge"
+            },
+            {
+              "id": "assertion:d1bb0c35c2157b8a94291885b5c65fedb5254d1d2630301ab494ed6bb66a566c",
+              "kind": "assertion",
+              "label": "Two-Anchor Holdout/Hermite: Solving the TII-254 McEliece Key Recovery Challenge proves Toeplitz right-start analysis"
+            }
+          ]
+        },
+        {
+          "claim_id": "a303127c4978125b10f77e07edd79f68e468515d7a3d734f3d344083dbf923b9",
+          "paper_id": "2026/1986",
+          "subject": "Two-Anchor Holdout/Hermite: Solving the TII-254 McEliece Key Recovery Challenge",
+          "relation": "uses technique",
+          "object": "literal replay",
+          "attribution": "this paper",
+          "qualifiers": "For graph-pencil recognition and the finisher, correct dimensions alone are insufficient: replay requires all observer kernels, locator power relations, the public circuit, support-completion transcript and full 96 × 223 public row space.",
+          "evidence": [
+            {
+              "chunk_id": "785808b91718ae5fcd4b6d5dc509c8e954ee667d54e1c5d38481933873e36bfa",
+              "page": 19,
+              "quote": "A candidate geometry that happens to have the right dimensions still has to reproduce all observer kernels, all locator power relations, the public circuit, the support-completion transcript, and the entire 96 × 223 public row space.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1986/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=19",
+              "source_page_url": "https://eprint.iacr.org/2026/1986.pdf#page=19"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:6d94b235ea6b101e35530941065ce35e244aefc869d64a510b00e4758aeda525",
+              "kind": "assertion",
+              "label": "Two-Anchor Holdout/Hermite: Solving the TII-254 McEliece Key Recovery Challenge proves shifted-Hankel completeness criterion"
+            },
+            {
+              "id": "concept:f1788d480cbe81491999cd6ca9c2f62413d78754f01cce496655905b0ac7c55e",
+              "kind": "paper_concept",
+              "label": "Two-Anchor Holdout/Hermite: Solving the TII-254 McEliece Key Recovery Challenge"
+            },
+            {
+              "id": "assertion:a303127c4978125b10f77e07edd79f68e468515d7a3d734f3d344083dbf923b9",
+              "kind": "assertion",
+              "label": "Two-Anchor Holdout/Hermite: Solving the TII-254 McEliece Key Recovery Challenge uses technique literal replay"
+            }
+          ]
+        },
+        {
+          "claim_id": "4683821cb94fffbb4a3ef88028fb1cac00124e84d0543be0f69b1391c104f6a2",
+          "paper_id": "2026/1986",
+          "subject": "Two-Anchor Holdout/Hermite: Solving the TII-254 McEliece Key Recovery Challenge",
+          "relation": "uses technique",
+          "object": "coordinate deflation",
+          "attribution": "this paper",
+          "qualifiers": "On TII-254 certifies 4,617,031 independent kernel directions and retains 15,654,269 complementary coordinates without losing quotient relations; does not assert that the certified family exhausts the nuisance kernel.",
+          "evidence": [
+            {
+              "chunk_id": "a023355d4be76febe87103b87cca334509a6f507a6f935e3c3dc4e3f7a5e8f4e",
+              "page": 6,
+              "quote": "Every generator is replayed under the original E. A block-triangular minor supplies the same number of distinct pivot coordinates, proving independence without assuming that the listed families exhaust ker E.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1986/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=6",
+              "source_page_url": "https://eprint.iacr.org/2026/1986.pdf#page=6"
+            },
+            {
+              "chunk_id": "a023355d4be76febe87103b87cca334509a6f507a6f935e3c3dc4e3f7a5e8f4e",
+              "page": 6,
+              "quote": "delete the 4,617,031 pivot coordinates and retain a complement of dimension 15,654,269.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1986/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=6",
+              "source_page_url": "https://eprint.iacr.org/2026/1986.pdf#page=6"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:6d94b235ea6b101e35530941065ce35e244aefc869d64a510b00e4758aeda525",
+              "kind": "assertion",
+              "label": "Two-Anchor Holdout/Hermite: Solving the TII-254 McEliece Key Recovery Challenge proves shifted-Hankel completeness criterion"
+            },
+            {
+              "id": "concept:f1788d480cbe81491999cd6ca9c2f62413d78754f01cce496655905b0ac7c55e",
+              "kind": "paper_concept",
+              "label": "Two-Anchor Holdout/Hermite: Solving the TII-254 McEliece Key Recovery Challenge"
+            },
+            {
+              "id": "assertion:4683821cb94fffbb4a3ef88028fb1cac00124e84d0543be0f69b1391c104f6a2",
+              "kind": "assertion",
+              "label": "Two-Anchor Holdout/Hermite: Solving the TII-254 McEliece Key Recovery Challenge uses technique coordinate deflation"
+            }
+          ]
+        },
+        {
+          "claim_id": "2c72e2487e7c8683eaf90ba0e68c08ab9d0df9b25b70a78894b17c56d0b0a0e3",
+          "paper_id": "2026/1986",
+          "subject": "Two-Anchor Holdout/Hermite: Solving the TII-254 McEliece Key Recovery Challenge",
+          "relation": "provides",
+          "object": "equivalent-key verification theorem and independent verifier",
+          "attribution": "this paper",
+          "qualifiers": "For distinct support, monic irreducible degree-t g nonzero at every support entry, equality of the full expanded Goppa-check and public row spaces proves an equivalent decoding key. The TII-254 verifier checks all 223 columns and rank 96.",
+          "evidence": [
+            {
+              "chunk_id": "6aacd2e9a2a0681156316ca3e80806338de34293479a6935be6dcbc37187305e",
+              "page": 10,
+              "quote": "Theorem 5 (Equivalent-key verification). Let (α, g) have distinct support entries, let g be monic and irreducible with deg g = t, and suppose g(αi) ̸= 0.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1986/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=10",
+              "source_page_url": "https://eprint.iacr.org/2026/1986.pdf#page=10"
+            },
+            {
+              "chunk_id": "6aacd2e9a2a0681156316ca3e80806338de34293479a6935be6dcbc37187305e",
+              "page": 10,
+              "quote": "If its row space equals the row space of the public parity-check matrix H, then (α, g) defines exactly the public binary Goppa code and is an equivalent decoding key.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1986/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=10",
+              "source_page_url": "https://eprint.iacr.org/2026/1986.pdf#page=10"
+            },
+            {
+              "chunk_id": "6aacd2e9a2a0681156316ca3e80806338de34293479a6935be6dcbc37187305e",
+              "page": 10,
+              "quote": "Our standalone Sage verifier independently checks all 223 columns, matrix rank 96, polynomial irreducibility and nonvanishing, support distinctness, and exact row-space equality.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1986/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=10",
+              "source_page_url": "https://eprint.iacr.org/2026/1986.pdf#page=10"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:6d94b235ea6b101e35530941065ce35e244aefc869d64a510b00e4758aeda525",
+              "kind": "assertion",
+              "label": "Two-Anchor Holdout/Hermite: Solving the TII-254 McEliece Key Recovery Challenge proves shifted-Hankel completeness criterion"
+            },
+            {
+              "id": "concept:f1788d480cbe81491999cd6ca9c2f62413d78754f01cce496655905b0ac7c55e",
+              "kind": "paper_concept",
+              "label": "Two-Anchor Holdout/Hermite: Solving the TII-254 McEliece Key Recovery Challenge"
+            },
+            {
+              "id": "assertion:2c72e2487e7c8683eaf90ba0e68c08ab9d0df9b25b70a78894b17c56d0b0a0e3",
+              "kind": "assertion",
+              "label": "Two-Anchor Holdout/Hermite: Solving the TII-254 McEliece Key Recovery Challenge provides equivalent-key verification theorem and independent verifier"
+            }
+          ]
+        },
+        {
+          "claim_id": "e60435ce0e03d73e181d171df6d68a657553d0f132eb1c1224b1cf1cdc416d62",
+          "paper_id": "2026/1986",
+          "subject": "Two-Anchor Holdout/Hermite: Solving the TII-254 McEliece Key Recovery Challenge",
+          "relation": "proves",
+          "object": "dual pair-core certificate",
+          "attribution": "this paper",
+          "qualifiers": "For finite-dimensional S, if candidate C lies in every local-kernel pair sum and covectors from the corresponding pairwise annihilator intersections span C's annihilator, C equals the intersection P of those pair sums.",
+          "evidence": [
+            {
+              "chunk_id": "65d522a708d2219b2ae7355f03d07c0d053fd0b1c2e43be47481dcb912bd934e",
+              "page": 17,
+              "quote": "For the certificate form, containment C ≤ P gives P ⊥ ≤ C ⊥. If explicit covectors known to lie in P ⊥ span C ⊥, then C ⊥ ≤ P ⊥ as well; equality of annihilators gives C = P.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1986/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=17",
+              "source_page_url": "https://eprint.iacr.org/2026/1986.pdf#page=17"
+            },
+            {
+              "chunk_id": "a986b36b3747049ad37af6d382b9591cc0006b3017b2e2ba5c51b9de7a9b25d8",
+              "page": 8,
+              "quote": "Consequently, if C ≤ Λi + Λj for every pair and the supplied covectors on the right-hand side span C ⊥, then C = P.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1986/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=8",
+              "source_page_url": "https://eprint.iacr.org/2026/1986.pdf#page=8"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:6d94b235ea6b101e35530941065ce35e244aefc869d64a510b00e4758aeda525",
+              "kind": "assertion",
+              "label": "Two-Anchor Holdout/Hermite: Solving the TII-254 McEliece Key Recovery Challenge proves shifted-Hankel completeness criterion"
+            },
+            {
+              "id": "concept:f1788d480cbe81491999cd6ca9c2f62413d78754f01cce496655905b0ac7c55e",
+              "kind": "paper_concept",
+              "label": "Two-Anchor Holdout/Hermite: Solving the TII-254 McEliece Key Recovery Challenge"
+            },
+            {
+              "id": "assertion:e60435ce0e03d73e181d171df6d68a657553d0f132eb1c1224b1cf1cdc416d62",
+              "kind": "assertion",
+              "label": "Two-Anchor Holdout/Hermite: Solving the TII-254 McEliece Key Recovery Challenge proves dual pair-core certificate"
+            }
+          ]
+        },
+        {
+          "claim_id": "b78ad56a4a373fadd16151899d48f6989c1a03037b559326caf11f534d72337d",
+          "paper_id": "2026/1986",
+          "subject": "Two-Anchor Holdout/Hermite: Solving the TII-254 McEliece Key Recovery Challenge",
+          "relation": "attacks",
+          "object": "TII-254 McEliece key recovery challenge",
+          "attribution": "this paper",
+          "qualifiers": "Public-key structural key recovery on the fixed challenge, not recovery of the author's necessarily identical representation. The target has (m,t,n) = (8,12,223), a binary [223,127] code and a full-rank 96 × 223 public parity-check matrix. It was the hardest solved challenge under the original 2^254 brute-force metric at the time of writing.",
+          "evidence": [
+            {
+              "chunk_id": "942eaa65580f148d210475edbcbb967a42ad2b12521838b6e876cfffc8466501",
+              "page": 1,
+              "quote": "We report on the solution to the TII-254 McEliece key recovery challenge – currently the hardest solved challenge under the original brute-force metric (2254).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1986/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=1",
+              "source_page_url": "https://eprint.iacr.org/2026/1986.pdf#page=1"
+            },
+            {
+              "chunk_id": "dd48b2312ff0be4294649522b6e6ac750bc781729bad70f8c3e72f28685e75f3",
+              "page": 3,
+              "quote": "Two keys are equivalent when they define the same binary code and therefore the same public row space. This is the relevant success condition for key recovery: an equivalent Goppa description supplies a decoder even if it differs from the author’s original representation. We do not claim to have recovered the author’s exact encoding.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1986/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=3",
+              "source_page_url": "https://eprint.iacr.org/2026/1986.pdf#page=3"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:6d94b235ea6b101e35530941065ce35e244aefc869d64a510b00e4758aeda525",
+              "kind": "assertion",
+              "label": "Two-Anchor Holdout/Hermite: Solving the TII-254 McEliece Key Recovery Challenge proves shifted-Hankel completeness criterion"
+            },
+            {
+              "id": "concept:f1788d480cbe81491999cd6ca9c2f62413d78754f01cce496655905b0ac7c55e",
+              "kind": "paper_concept",
+              "label": "Two-Anchor Holdout/Hermite: Solving the TII-254 McEliece Key Recovery Challenge"
+            },
+            {
+              "id": "assertion:b78ad56a4a373fadd16151899d48f6989c1a03037b559326caf11f534d72337d",
+              "kind": "assertion",
+              "label": "Two-Anchor Holdout/Hermite: Solving the TII-254 McEliece Key Recovery Challenge attacks TII-254 McEliece key recovery challenge"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "id": "2025/608",
+      "title": "On some non-linear recurrences over finite fields linked to isogeny graphs",
+      "pdf_sha256": "10843a6f22e6a31a1e970adaaacded7921a0da5f6112c3afeed7ad2ef709c1a0",
+      "source_url": "https://eprint.iacr.org/2025/608",
+      "download_url": "http://192.168.1.112:8765/v1/papers/2025/608/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+      "route": "matched_claim",
+      "score_type": "claim_rrf",
+      "score": 0.027479766610201392,
+      "path": [],
+      "claims": [
+        {
+          "claim_id": "bdd21e714f7dbbf44fccf62b98b60a8d9e9da65da5f5e13fd92f06073e2dffe9",
+          "paper_id": "2025/608",
+          "subject": "On some non-linear recurrences over finite fields linked to isogeny graphs",
+          "relation": "proves",
+          "object": "η recurrence for a root-isogeny chain",
+          "attribution": "this paper",
+          "qualifiers": "For the constructed chain with p≡7 mod 12, suitable signs give ηn+1²=8ηn(ηn+3)/(ηn+1)²; all ηn lie in Fp². The paper uses this recurrence to generate the chain's j-invariants.",
+          "evidence": [
+            {
+              "chunk_id": "2d009f4ac1ffaf6260b84704a45702d244b49b3cc050faa04db8768fe2262c71",
+              "page": 12,
+              "quote": "Proposition 7.1. For each n ≥ 1, let xPn be the x-coordinate of a point of order two in the curve En = E(jn) expressed in root form. Let ϵn = x jn 2 , ηn = 12 √ 1728 − ϵn, and let ψ : En → En+1 be the root isogeny defined by xPn , whose codomain curve is En+1 = E(jn+1). Then, with a suitable choice of sign for each ηn, we have the recurrence η 2 n+1 = 8ηn (ηn + 1)2 ηn + 3 ,",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/608/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=12",
+              "source_page_url": "https://eprint.iacr.org/2025/608.pdf#page=12"
+            },
+            {
+              "chunk_id": "eaa5c6ce6c032745d3f976e6ee65655afeb6c0737086993c2a34e4ef74191a2d",
+              "page": 13,
+              "quote": "$$\\ \\eta _ { n + 1 } ^ { 2 } = 8 \\eta _ { n } \\frac { \\eta _ { n } + 3 } { ( \\eta _ { n } + 1 ) ^ { 2 } } \\ .$$",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/608/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=13",
+              "source_page_url": "https://eprint.iacr.org/2025/608.pdf#page=13"
+            },
+            {
+              "chunk_id": "eaa5c6ce6c032745d3f976e6ee65655afeb6c0737086993c2a34e4ef74191a2d",
+              "page": 13,
+              "quote": "Proposition $7 . 1$ shows that a recurrence in the value $\\eta$ may be used to generate all the $j - i n v a r i a n t s i n a 2 - i s o g e n y c h a i n .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/608/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=13",
+              "source_page_url": "https://eprint.iacr.org/2025/608.pdf#page=13"
+            }
+          ]
+        },
+        {
+          "claim_id": "40b769babb185da0be7c6ee4bc5c5c9f1e807ccee244aad38bec271ee07236f2",
+          "paper_id": "2025/608",
+          "subject": "On some non-linear recurrences over finite fields linked to isogeny graphs",
+          "relation": "proves",
+          "object": "v recurrence for a supersingular 2-isogeny chain",
+          "attribution": "this paper",
+          "qualifiers": "For the chain starting at E(1728), with p≡7 mod 12, v0 is a fourth root of 2 and v_{n+1}²=(v_n+1/v_n)/2. Its terms remain in Fp²; sign choices correspond to the two 2-isogeny choices. The chain's j-invariants are related to the recurrence; the j-invariant formula needs verification in the supplied transcription, see page 14.",
+          "evidence": [
+            {
+              "chunk_id": "f12690297536acd291a9e60d13c9d58dba4d54fd01e10bb0e03640aa76444a31",
+              "page": 14,
+              "quote": "Theorem 7.2. The chain of 2-isogenies En defines a recurrence given by v0 = p√ 2 and",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/608/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=14",
+              "source_page_url": "https://eprint.iacr.org/2025/608.pdf#page=14"
+            },
+            {
+              "chunk_id": "f12690297536acd291a9e60d13c9d58dba4d54fd01e10bb0e03640aa76444a31",
+              "page": 14,
+              "quote": "The two choices of sign of vn corresponds to the two choices of 2-isogenies in the isogeny graph.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/608/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=14",
+              "source_page_url": "https://eprint.iacr.org/2025/608.pdf#page=14"
+            },
+            {
+              "chunk_id": "a68407339852465719e608ffa6e233e4699eb75d6572a1a723a8c0177f6825ea",
+              "page": 15,
+              "quote": "By (19) and η0 = 1, we get µ0 = 2. Therefore v0 = √4 2.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/608/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=15",
+              "source_page_url": "https://eprint.iacr.org/2025/608.pdf#page=15"
+            },
+            {
+              "chunk_id": "869a1f27f1cf40b675cb28ae12cbc6991e569e6fbf04560c1e589e080da48b11",
+              "page": 25,
+              "quote": "$$\\sigma ( v _ { k + 1 } ) ^ { 2 } = \\frac { 1 } { 2 } \\left ( \\sigma ( v _ { k } ) + \\frac { 1 } { \\sigma ( v _ { k } ) } \\right ) ,$$",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/608/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=25",
+              "source_page_url": "https://eprint.iacr.org/2025/608.pdf#page=25"
+            }
+          ]
+        },
+        {
+          "claim_id": "abd1106ddab32d93ed84f627aef0524e332106993e137666cdd592ce09f8852a",
+          "paper_id": "2025/608",
+          "subject": "On some non-linear recurrences over finite fields linked to isogeny graphs",
+          "relation": "constructs",
+          "object": "arithmetic-geometric mean recurrence from the v recurrence",
+          "attribution": "this paper",
+          "qualifiers": "Theorem 8.1 sets bn=∏_{i=0}^{n−1}vi and an=vn²bn for n≥1, yielding AGM sequences. A sufficient condition for their definition in Fp² is that the j-invariant associated with v0∈Fp² is supersingular. Its precise formula needs verification in the supplied transcription, see page 16. The paper contrasts its Fp² treatment with cited Montgomery-form work limited to Fp.",
+          "evidence": [
+            {
+              "chunk_id": "177e5f501597672c4b55e58c8310a5113a7d5cfb02ddb729af562d239b3471b7",
+              "page": 16,
+              "quote": "We note that [10] mentions the relation between the AGM and 2-isogenies of elliptic curves and their j-invariants, when curves are expressed in Montgomery form; however they limit their analysis to the base field Fp. Here we tackle the AGM in the quadratic extension Fp 2 and provide a condition for it to be well-defined in it.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/608/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=16",
+              "source_page_url": "https://eprint.iacr.org/2025/608.pdf#page=16"
+            },
+            {
+              "chunk_id": "177e5f501597672c4b55e58c8310a5113a7d5cfb02ddb729af562d239b3471b7",
+              "page": 16,
+              "quote": "Theorem 8.1. Let vn be the sequence defined by (23) starting at some v0 ∈ Fp 2 . Let an, bn, n ≥ 1, defined by\n\nbn = i0 nY−1 vi , an = v 2 n bn .\n\nThen an, bn are the sequences of the AGM recurrence (25), (26).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/608/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=16",
+              "source_page_url": "https://eprint.iacr.org/2025/608.pdf#page=16"
+            },
+            {
+              "chunk_id": "177e5f501597672c4b55e58c8310a5113a7d5cfb02ddb729af562d239b3471b7",
+              "page": 16,
+              "quote": "is the j-invariant of a supersingular elliptic curve in Fp 2 .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/608/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=16",
+              "source_page_url": "https://eprint.iacr.org/2025/608.pdf#page=16"
+            }
+          ]
+        },
+        {
+          "claim_id": "49cb5656f3c8ca1313ed73a37bed49d5f904d995cfeaa9bebb1d1b2748d8b02e",
+          "paper_id": "2025/608",
+          "subject": "On some non-linear recurrences over finite fields linked to isogeny graphs",
+          "relation": "constructs",
+          "object": "v recurrence from an arithmetic-geometric mean sequence",
+          "attribution": "this paper",
+          "qualifiers": "The converse construction sets vn²=an/bn, with suitable square-root signs and where the division is defined. Formula unverified (OCR), see page 17, for the intervening derivation.",
+          "evidence": [
+            {
+              "chunk_id": "6f7bb576b0313c4f18d84e6b148e374e6aa8206d1a5bf8988d4f576ac8f1540d",
+              "page": 17,
+              "quote": "There is a converse construction. Let us consider a AGM sequence $( a _ { n } , b _ { n } ) ,$ that is a sequence satisfying (25) and (26). Let us define\n\n$$\\ v _ { n } ^ { 2 } = { \\frac { a _ { n } } { b _ { n } } } \\ .$$",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/608/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=17",
+              "source_page_url": "https://eprint.iacr.org/2025/608.pdf#page=17"
+            },
+            {
+              "chunk_id": "6f7bb576b0313c4f18d84e6b148e374e6aa8206d1a5bf8988d4f576ac8f1540d",
+              "page": 17,
+              "quote": "for a suitable choice of square root (that is, sign of $v _ { n - 1 } ) .$",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/608/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=17",
+              "source_page_url": "https://eprint.iacr.org/2025/608.pdf#page=17"
+            }
+          ]
+        },
+        {
+          "claim_id": "64c1e08bf5506c6b834a78dea6882b098628deae75b77f7aad26c165f136495f",
+          "paper_id": "2025/608",
+          "subject": "On some non-linear recurrences over finite fields linked to isogeny graphs",
+          "relation": "conjectures",
+          "object": "supersingularity criterion via all v recurrences",
+          "attribution": "this paper",
+          "qualifiers": "For v0∈Fp² and its associated j1, the conjecture says E(j1) is supersingular if and only if every recurrence v_{n+1}²=(v_n+1/v_n)/2 stays in Fp². The paper says the only-if direction is proved; the converse is conjectural and the proposed test heuristic. The associated j formula needs verification in the supplied transcription, see page 15.",
+          "evidence": [
+            {
+              "chunk_id": "a68407339852465719e608ffa6e233e4699eb75d6572a1a723a8c0177f6825ea",
+              "page": 15,
+              "quote": "Conjecture 7.3. Let v0 ∈ Fp 2 corresponding to the j-invariant j1 = 256 (v 0 − v 8 0 + ) 4 2 . Then the curve E(j1) is supersingular if and only if for any recurrence (vn) defined by (23), all vn ∈ Fp 2 .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/608/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=15",
+              "source_page_url": "https://eprint.iacr.org/2025/608.pdf#page=15"
+            },
+            {
+              "chunk_id": "a68407339852465719e608ffa6e233e4699eb75d6572a1a723a8c0177f6825ea",
+              "page": 15,
+              "quote": "Note that we have proved the “only if” direction. If Conjecture 7.3 is true, then this would produce a good heuristic test for a j-invariant to correspond to a supersingular curve.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/608/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=15",
+              "source_page_url": "https://eprint.iacr.org/2025/608.pdf#page=15"
+            }
+          ]
+        },
+        {
+          "claim_id": "830eb21a36da7e0c7df6e7ed4525478dc79117fc067005296ec9af126a20353f",
+          "paper_id": "2025/608",
+          "subject": "On some non-linear recurrences over finite fields linked to isogeny graphs",
+          "relation": "proves",
+          "object": "field closure of the chain starting at E(1728)",
+          "attribution": "this paper",
+          "qualifiers": "For the constructed supersingular chain and p≡7 mod 12, √(jn−1728) and xPn belong to Fp² at every step, so the root-form equations themselves are over Fp².",
+          "evidence": [
+            {
+              "chunk_id": "e6b067ff894de1b16a825077ad2568332637117d5599a828216af2196c805227",
+              "page": 11,
+              "quote": "Corollary 6.2. For all curves En in a chain we have √ jn − 1728 ∈ Fp 2 and xPn ∈ Fp 2 .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/608/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=11",
+              "source_page_url": "https://eprint.iacr.org/2025/608.pdf#page=11"
+            },
+            {
+              "chunk_id": "e6b067ff894de1b16a825077ad2568332637117d5599a828216af2196c805227",
+              "page": 11,
+              "quote": "Remark 6.3. As √ jn − 1728 ∈ Fp 2 , we have that (12) is an equation for E(jn) defined over Fp 2 .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/608/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=11",
+              "source_page_url": "https://eprint.iacr.org/2025/608.pdf#page=11"
+            }
+          ]
+        },
+        {
+          "claim_id": "9bcf46f4f1f93e0c46fb8c18fab74f17d9cebd5e52bf76a2e8bc7c383f30e254",
+          "paper_id": "2025/608",
+          "subject": "On some non-linear recurrences over finite fields linked to isogeny graphs",
+          "relation": "conjectures",
+          "object": "equations and counts for v-cycle products",
+          "attribution": "this paper",
+          "qualifiers": "Conjecture 10.2 concerns products ωv of length-N v-cycles. The authors report checks over the rationals through N=11 and state that the number of N-cycles is 2kM, with kM the nearest integer to (√2)^N. The conjectured equations are formula unverified (OCR), see page 25; the count is part of the paper's conjectural discussion, not a proved general theorem.",
+          "evidence": [
+            {
+              "chunk_id": "869a1f27f1cf40b675cb28ae12cbc6991e569e6fbf04560c1e589e080da48b11",
+              "page": 25,
+              "quote": "We have the following striking conjecture, that we have checked for values of N up to 11 (we have checked over the rationals, hence it is true for any p).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/608/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=25",
+              "source_page_url": "https://eprint.iacr.org/2025/608.pdf#page=25"
+            },
+            {
+              "chunk_id": "869a1f27f1cf40b675cb28ae12cbc6991e569e6fbf04560c1e589e080da48b11",
+              "page": 25,
+              "quote": "Conjecture 10.2. The values w, always satisfy the equations",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/608/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=25",
+              "source_page_url": "https://eprint.iacr.org/2025/608.pdf#page=25"
+            },
+            {
+              "chunk_id": "614573eabacfaffd10b0af7781988e05cab20972bc92395ea7c25b6a6d4dcbd6",
+              "page": 26,
+              "quote": "$u h e r e$ the $m a x i m u m \\ v a l u e \\ k _ { M } \\ i s \\ t h e \\ n e a r e s t \\ i n t e g e r \\ t o \\ \\sqrt { 2 } ^ { \\ N } . \\ T h e \\ n u m b e r \\ o f \\ N - c y c l e s \\ i s$ $t h u s \\ 2 k _ { M } .$",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/608/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=26",
+              "source_page_url": "https://eprint.iacr.org/2025/608.pdf#page=26"
+            }
+          ]
+        },
+        {
+          "claim_id": "826d6fd386f29757d8a68f2c6ad91cdde097f909c11c837082fcbabbae66161f",
+          "paper_id": "2025/608",
+          "subject": "On some non-linear recurrences over finite fields linked to isogeny graphs",
+          "relation": "uses technique",
+          "object": "Gröbner-basis elimination",
+          "attribution": "this paper",
+          "qualifiers": "In the v-cycle uniqueness proof, five polynomials are used to obtain μn from three consecutive j-values, with lexicographic order (μn+1, μn−1, μn, jn, jn+2, jn+1); Singular is suggested for the computation.",
+          "evidence": [
+            {
+              "chunk_id": "97018fd6780c0a708c39d5a641aefa01b53cdaca71882b58654c73f87a6bf0ea",
+              "page": 24,
+              "quote": "One defines the ideal generated by these five polynomials and calculate a Groebner basis in the lexicographical order (µn+1, µn−1, µn, jn, jn+2, jn+1). Using a mathematical package as Singular, one obtains generators for this ideal.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/608/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=24",
+              "source_page_url": "https://eprint.iacr.org/2025/608.pdf#page=24"
+            }
+          ]
+        },
+        {
+          "claim_id": "eab5c410698683956d67afca1b67c27d3b73f4ecf1f20716cd2543ac9f4d3655",
+          "paper_id": "2025/608",
+          "subject": "On some non-linear recurrences over finite fields linked to isogeny graphs",
+          "relation": "establishes",
+          "object": "connections between isogeny graphs and nonlinear recurrences over finite fields",
+          "attribution": "this paper",
+          "qualifiers": "Proves several theorems and presents two related conjectures; the stated contribution is progress toward, not a solution of, computational characterization of the endomorphism ring of a supersingular elliptic curve.",
+          "evidence": [
+            {
+              "chunk_id": "a0ba56c686aa68d4545d81cd93868ccc04889b9be6eafc32a5a3b264e39490fd",
+              "page": 1,
+              "quote": "Specifically, we prove several theorems that link these two areas, offering deeper insights into the structure of isogeny graphs and their relationship with nonlinear recurrence sequences. We further provide two related conjectures which may be worth of further research.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/608/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=1",
+              "source_page_url": "https://eprint.iacr.org/2025/608.pdf#page=1"
+            },
+            {
+              "chunk_id": "364b7a2aeae2430ad9f7652d70c8766df9e8e9163ec292886bac0592d3da874b",
+              "page": 2,
+              "quote": "These relationships provide deeper insights into the endomorphism ring of a curve, contributing towards the resolution of the so-called Endomorphism Ring Problem which seeks a computational description of the endomorphism ring of a supersingular elliptic curve.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/608/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=2",
+              "source_page_url": "https://eprint.iacr.org/2025/608.pdf#page=2"
+            }
+          ]
+        }
+      ],
+      "supporting_claims": [
+        {
+          "claim_id": "2053aed2811f88df1233290f5816b0690f3fb46365bf8b43e9e256d526367507",
+          "paper_id": "2025/608",
+          "subject": "On some non-linear recurrences over finite fields linked to isogeny graphs",
+          "relation": "constructs using",
+          "object": "root-isogeny chains",
+          "attribution": "this paper",
+          "qualifiers": "A root isogeny is a 2-isogeny between curves in root form. At each step select either of the other two order-2 points; the point with xQ0=−2αxP defines the dual isogeny back to the preceding curve.",
+          "evidence": [
+            {
+              "chunk_id": "9c2901f2c9cf5437ae9d513fcdef0eed17abd4b826fd8e350b8bc1224ae3f031",
+              "page": 7,
+              "quote": "We call the 2-isogeny ψ : E(j) → E(j ′ ) between two curves in root form a “root isogeny”.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/608/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=7",
+              "source_page_url": "https://eprint.iacr.org/2025/608.pdf#page=7"
+            },
+            {
+              "chunk_id": "23db3c952eb5b144b29a79844a256ab23b2a4813f11831a9139b8a875ba589fb",
+              "page": 8,
+              "quote": "According to (4), the value xQ0 = −2αxP corresponds to the dual isogeny which maps E ′ back to E. the other two values",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/608/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=8",
+              "source_page_url": "https://eprint.iacr.org/2025/608.pdf#page=8"
+            },
+            {
+              "chunk_id": "23db3c952eb5b144b29a79844a256ab23b2a4813f11831a9139b8a875ba589fb",
+              "page": 8,
+              "quote": "A chain of 2-isogenies may thus be built using root isogenies by selecting either xQ1 or xQ2 at every step.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/608/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=8",
+              "source_page_url": "https://eprint.iacr.org/2025/608.pdf#page=8"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:bdd21e714f7dbbf44fccf62b98b60a8d9e9da65da5f5e13fd92f06073e2dffe9",
+              "kind": "assertion",
+              "label": "On some non-linear recurrences over finite fields linked to isogeny graphs proves η recurrence for a root-isogeny chain"
+            },
+            {
+              "id": "concept:42a4bfec1d0b165501cb1bdb1630a1328e10f77872b352ce3997784689a18d61",
+              "kind": "paper_concept",
+              "label": "On some non-linear recurrences over finite fields linked to isogeny graphs"
+            },
+            {
+              "id": "assertion:2053aed2811f88df1233290f5816b0690f3fb46365bf8b43e9e256d526367507",
+              "kind": "assertion",
+              "label": "On some non-linear recurrences over finite fields linked to isogeny graphs constructs using root-isogeny chains"
+            }
+          ]
+        },
+        {
+          "claim_id": "db75fd724d04e046c744fa474f3c512cd12e03419f7941640f4ed8100aec1276",
+          "paper_id": "2025/608",
+          "subject": "On some non-linear recurrences over finite fields linked to isogeny graphs",
+          "relation": "characterizes",
+          "object": "self-loop j-invariants",
+          "attribution": "this paper",
+          "qualifiers": "The modular equation gives (j−8000)(j−1728)(j+3375)²=0. Whether these values are supersingular depends on the field characteristic.",
+          "evidence": [
+            {
+              "chunk_id": "9683f99b91db09d5e06df83b1079c054bb16984200757b40a3a8305414964d7a",
+              "page": 19,
+              "quote": "Self loops correspond to j-invariants j that satisfy Φ2 (X, Y ) = 0 when X = Y = j. Substituting in equation (28) one obtains:\n\n(j − 8000) (j − 1728) (j + 3375)2 = 0.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/608/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=19",
+              "source_page_url": "https://eprint.iacr.org/2025/608.pdf#page=19"
+            },
+            {
+              "chunk_id": "bea229833575a484c93322edfdbcbe06e10ad283cf22c145a915ef46cb02f0f5",
+              "page": 22,
+              "quote": "The special cases discussed above involve values of j which may or may not correspond to supersingular curves, depending on the field characteristic.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/608/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=22",
+              "source_page_url": "https://eprint.iacr.org/2025/608.pdf#page=22"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:bdd21e714f7dbbf44fccf62b98b60a8d9e9da65da5f5e13fd92f06073e2dffe9",
+              "kind": "assertion",
+              "label": "On some non-linear recurrences over finite fields linked to isogeny graphs proves η recurrence for a root-isogeny chain"
+            },
+            {
+              "id": "concept:42a4bfec1d0b165501cb1bdb1630a1328e10f77872b352ce3997784689a18d61",
+              "kind": "paper_concept",
+              "label": "On some non-linear recurrences over finite fields linked to isogeny graphs"
+            },
+            {
+              "id": "assertion:db75fd724d04e046c744fa474f3c512cd12e03419f7941640f4ed8100aec1276",
+              "kind": "assertion",
+              "label": "On some non-linear recurrences over finite fields linked to isogeny graphs characterizes self-loop j-invariants"
+            }
+          ]
+        },
+        {
+          "claim_id": "b73ebbd4dab863e0562f7b729ce7a28196fac881a4edf25145be7c2d944103f5",
+          "paper_id": "2025/608",
+          "subject": "On some non-linear recurrences over finite fields linked to isogeny graphs",
+          "relation": "characterizes",
+          "object": "double-edge endpoint j-invariants",
+          "attribution": "this paper",
+          "qualifiers": "The endpoints satisfy j1+j2=−191025 and j1j2=−495³=−121287375, hence j²+191025j−121287375=0. The double-edge derivation requires two distinct edge parameters; supersingularity depends on characteristic.",
+          "evidence": [
+            {
+              "chunk_id": "ed5aa46f72978f07275296d6e40732543433ed4982d393a8469a0188ef5f152a",
+              "page": 21,
+              "quote": "Since $j _ { 1 } + j _ { 2 } = - 1 9 1 0 2 5$ and $j _ { 1 } j _ { 2 } = - 4 9 5 ^ { 3 } ,$ we obtain that double edges correspond to the values of $j$ given by the solutions of\n\n$$j ^ { 2 } + 1 9 1 0 2 5 j - 1 2 1 2 8 7 3 7 5 = 0 \\, .$$",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/608/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=21",
+              "source_page_url": "https://eprint.iacr.org/2025/608.pdf#page=21"
+            },
+            {
+              "chunk_id": "bea229833575a484c93322edfdbcbe06e10ad283cf22c145a915ef46cb02f0f5",
+              "page": 22,
+              "quote": "The special cases discussed above involve values of j which may or may not correspond to supersingular curves, depending on the field characteristic.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/608/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=22",
+              "source_page_url": "https://eprint.iacr.org/2025/608.pdf#page=22"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:bdd21e714f7dbbf44fccf62b98b60a8d9e9da65da5f5e13fd92f06073e2dffe9",
+              "kind": "assertion",
+              "label": "On some non-linear recurrences over finite fields linked to isogeny graphs proves η recurrence for a root-isogeny chain"
+            },
+            {
+              "id": "concept:42a4bfec1d0b165501cb1bdb1630a1328e10f77872b352ce3997784689a18d61",
+              "kind": "paper_concept",
+              "label": "On some non-linear recurrences over finite fields linked to isogeny graphs"
+            },
+            {
+              "id": "assertion:b73ebbd4dab863e0562f7b729ce7a28196fac881a4edf25145be7c2d944103f5",
+              "kind": "assertion",
+              "label": "On some non-linear recurrences over finite fields linked to isogeny graphs characterizes double-edge endpoint j-invariants"
+            }
+          ]
+        },
+        {
+          "claim_id": "2529409b0c398cf231cd23049cb3e0221292e2ed29c2c8b3d510ff7bfc06b596",
+          "paper_id": "2025/608",
+          "subject": "On some non-linear recurrences over finite fields linked to isogeny graphs",
+          "relation": "gives as example",
+          "object": "supersingular 2-isogeny graph at p=103",
+          "attribution": "this paper",
+          "qualifiers": "The authors report p=103 as the lowest characteristic they found exhibiting all the special self-loop and double-edge cases discussed; this is a reported search result.",
+          "evidence": [
+            {
+              "chunk_id": "bea229833575a484c93322edfdbcbe06e10ad283cf22c145a915ef46cb02f0f5",
+              "page": 22,
+              "quote": "The lowest value of the characteristic that we have found to involve all the cases corresponds to p = 103 (see Figure 4).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/608/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=22",
+              "source_page_url": "https://eprint.iacr.org/2025/608.pdf#page=22"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:bdd21e714f7dbbf44fccf62b98b60a8d9e9da65da5f5e13fd92f06073e2dffe9",
+              "kind": "assertion",
+              "label": "On some non-linear recurrences over finite fields linked to isogeny graphs proves η recurrence for a root-isogeny chain"
+            },
+            {
+              "id": "concept:42a4bfec1d0b165501cb1bdb1630a1328e10f77872b352ce3997784689a18d61",
+              "kind": "paper_concept",
+              "label": "On some non-linear recurrences over finite fields linked to isogeny graphs"
+            },
+            {
+              "id": "assertion:2529409b0c398cf231cd23049cb3e0221292e2ed29c2c8b3d510ff7bfc06b596",
+              "kind": "assertion",
+              "label": "On some non-linear recurrences over finite fields linked to isogeny graphs gives as example supersingular 2-isogeny graph at p=103"
+            }
+          ]
+        },
+        {
+          "claim_id": "34e08446ca8e2bcaebd13ded1053d4817a83702cc3e636c03d3563412bf8e2d2",
+          "paper_id": "2025/608",
+          "subject": "On some non-linear recurrences over finite fields linked to isogeny graphs",
+          "relation": "derives",
+          "object": "Galois conjugation of v-cycles",
+          "attribution": "this paper",
+          "qualifiers": "Over Fp²=Fp[i], conjugating each entry of a v-cycle gives a v-cycle whose associated j-cycle consists of the conjugate j-values.",
+          "evidence": [
+            {
+              "chunk_id": "869a1f27f1cf40b675cb28ae12cbc6991e569e6fbf04560c1e589e080da48b11",
+              "page": 25,
+              "quote": "The first one is the Galois automorphism $\\sigma ( v ) \\, = \\, \\overline { { v } }$ defined as conjugation on $\\mathbb { F } _ { p ^ { 2 } } = \\mathbb { F } _ { p } [ \\mathbf { i } ] ,$ that is, $\\sigma ( a + b \\, \\mathbf { i } ) = a - b \\, \\mathbf { i } . \\,$",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/608/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=25",
+              "source_page_url": "https://eprint.iacr.org/2025/608.pdf#page=25"
+            },
+            {
+              "chunk_id": "869a1f27f1cf40b675cb28ae12cbc6991e569e6fbf04560c1e589e080da48b11",
+              "page": 25,
+              "quote": "and hence $\\sigma ( v _ { 1 } ) , \\ldots , \\sigma ( v _ { N } )$ is a $v - c y c l e , a n d t h e c o r r e s p o n d i n g $j-cycle is given by the Galois conjugates of $j _ { 1 } , \\ldots , j _ { N } .$",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/608/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=25",
+              "source_page_url": "https://eprint.iacr.org/2025/608.pdf#page=25"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:bdd21e714f7dbbf44fccf62b98b60a8d9e9da65da5f5e13fd92f06073e2dffe9",
+              "kind": "assertion",
+              "label": "On some non-linear recurrences over finite fields linked to isogeny graphs proves η recurrence for a root-isogeny chain"
+            },
+            {
+              "id": "concept:42a4bfec1d0b165501cb1bdb1630a1328e10f77872b352ce3997784689a18d61",
+              "kind": "paper_concept",
+              "label": "On some non-linear recurrences over finite fields linked to isogeny graphs"
+            },
+            {
+              "id": "assertion:34e08446ca8e2bcaebd13ded1053d4817a83702cc3e636c03d3563412bf8e2d2",
+              "kind": "assertion",
+              "label": "On some non-linear recurrences over finite fields linked to isogeny graphs derives Galois conjugation of v-cycles"
+            }
+          ]
+        },
+        {
+          "claim_id": "a49a2010123e935ae1bf7a883a6c51e4c602ba0fdb848d70735bce08aa541a1a",
+          "paper_id": "2025/608",
+          "subject": "On some non-linear recurrences over finite fields linked to isogeny graphs",
+          "relation": "constructs",
+          "object": "supersingular 2-isogeny chain starting at E(1728)",
+          "attribution": "this paper",
+          "qualifiers": "For the paper's prime p≡7 mod 12, the initial curve is y²=x³−3x; the two choices xP=±√3 lead to E(66³). Supersingularity propagates along the chain, whose j-invariants lie in Fp².",
+          "evidence": [
+            {
+              "chunk_id": "8eed5495d0f523ad6f8a8b1172f77cf18879404f5c8242b4cbce5f7d462fb2ea",
+              "page": 9,
+              "quote": "If E1 is supersingular, then all curves En in the chain will be supersingular. In particular all jn ∈ Fp 2 and all the curves are defined over Fp 2 .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/608/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=9",
+              "source_page_url": "https://eprint.iacr.org/2025/608.pdf#page=9"
+            },
+            {
+              "chunk_id": "8eed5495d0f523ad6f8a8b1172f77cf18879404f5c8242b4cbce5f7d462fb2ea",
+              "page": 9,
+              "quote": "We will start a chain with the curve\n\nE1 = E(1728) : y 2 = x 3 − 3x.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/608/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=9",
+              "source_page_url": "https://eprint.iacr.org/2025/608.pdf#page=9"
+            },
+            {
+              "chunk_id": "8eed5495d0f523ad6f8a8b1172f77cf18879404f5c8242b4cbce5f7d462fb2ea",
+              "page": 9,
+              "quote": "Thus from E1 = E(1728) both points xP = ± √ 3 define the same root isogeny that maps to E2 = E(663 ).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/608/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=9",
+              "source_page_url": "https://eprint.iacr.org/2025/608.pdf#page=9"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:bdd21e714f7dbbf44fccf62b98b60a8d9e9da65da5f5e13fd92f06073e2dffe9",
+              "kind": "assertion",
+              "label": "On some non-linear recurrences over finite fields linked to isogeny graphs proves η recurrence for a root-isogeny chain"
+            },
+            {
+              "id": "concept:42a4bfec1d0b165501cb1bdb1630a1328e10f77872b352ce3997784689a18d61",
+              "kind": "paper_concept",
+              "label": "On some non-linear recurrences over finite fields linked to isogeny graphs"
+            },
+            {
+              "id": "assertion:a49a2010123e935ae1bf7a883a6c51e4c602ba0fdb848d70735bce08aa541a1a",
+              "kind": "assertion",
+              "label": "On some non-linear recurrences over finite fields linked to isogeny graphs constructs supersingular 2-isogeny chain starting at E(1728)"
+            }
+          ]
+        },
+        {
+          "claim_id": "7cc20966505765f761972a1b8970d51aaf2314f25c994c983afbd2c54dcb79c2",
+          "paper_id": "2025/608",
+          "subject": "On some non-linear recurrences over finite fields linked to isogeny graphs",
+          "relation": "derives",
+          "object": "edge parameterization of the supersingular 2-isogeny graph",
+          "attribution": "this paper",
+          "qualifiers": "For endpoint j-invariants X,Y and edge parameter g, XY=g³ and X+Y=g²−495g+54000. A suitable g yields the endpoints as roots of j²−(g²−495g+54000)j+g³=0.",
+          "evidence": [
+            {
+              "chunk_id": "9683f99b91db09d5e06df83b1079c054bb16984200757b40a3a8305414964d7a",
+              "page": 19,
+              "quote": "XY = g 3 , X + Y = g 2 − 495 g + 54000 .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/608/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=19",
+              "source_page_url": "https://eprint.iacr.org/2025/608.pdf#page=19"
+            },
+            {
+              "chunk_id": "9683f99b91db09d5e06df83b1079c054bb16984200757b40a3a8305414964d7a",
+              "page": 19,
+              "quote": "The value g characterizes a particular edge in the graph. Hence, given a suitable value of g, the two j-invariants connected by that edge are obtained by finding the roots of the quadratic equation (29).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/608/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=19",
+              "source_page_url": "https://eprint.iacr.org/2025/608.pdf#page=19"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:bdd21e714f7dbbf44fccf62b98b60a8d9e9da65da5f5e13fd92f06073e2dffe9",
+              "kind": "assertion",
+              "label": "On some non-linear recurrences over finite fields linked to isogeny graphs proves η recurrence for a root-isogeny chain"
+            },
+            {
+              "id": "concept:42a4bfec1d0b165501cb1bdb1630a1328e10f77872b352ce3997784689a18d61",
+              "kind": "paper_concept",
+              "label": "On some non-linear recurrences over finite fields linked to isogeny graphs"
+            },
+            {
+              "id": "assertion:7cc20966505765f761972a1b8970d51aaf2314f25c994c983afbd2c54dcb79c2",
+              "kind": "assertion",
+              "label": "On some non-linear recurrences over finite fields linked to isogeny graphs derives edge parameterization of the supersingular 2-isogeny graph"
+            }
+          ]
+        },
+        {
+          "claim_id": "8258e5656b55d9ed43ef39d6b83b06e43c6723ba14c5bf8b8c6f7fbcb3694683",
+          "paper_id": "2025/608",
+          "subject": "On some non-linear recurrences over finite fields linked to isogeny graphs",
+          "relation": "derives",
+          "object": "Möbius reversal of v-cycles",
+          "attribution": "this paper",
+          "qualifiers": "Applying T(v)=(v+1)/(v−1) to entries in reverse order produces a v-cycle of the same length; repeating the transformation recovers the original cycle.",
+          "evidence": [
+            {
+              "chunk_id": "869a1f27f1cf40b675cb28ae12cbc6991e569e6fbf04560c1e589e080da48b11",
+              "page": 25,
+              "quote": "$$\\ T ( v ) = { \\frac { v + 1 } { v - 1 } } \\, .$$",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/608/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=25",
+              "source_page_url": "https://eprint.iacr.org/2025/608.pdf#page=25"
+            },
+            {
+              "chunk_id": "869a1f27f1cf40b675cb28ae12cbc6991e569e6fbf04560c1e589e080da48b11",
+              "page": 25,
+              "quote": "is a $v - c y c l e$ of the same length. The $T - t r a n s f o r m o f t h i s c y c l e i s a g a i n $\\{v_{1},\\ldots,v_{N}\\}.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/608/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=25",
+              "source_page_url": "https://eprint.iacr.org/2025/608.pdf#page=25"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:bdd21e714f7dbbf44fccf62b98b60a8d9e9da65da5f5e13fd92f06073e2dffe9",
+              "kind": "assertion",
+              "label": "On some non-linear recurrences over finite fields linked to isogeny graphs proves η recurrence for a root-isogeny chain"
+            },
+            {
+              "id": "concept:42a4bfec1d0b165501cb1bdb1630a1328e10f77872b352ce3997784689a18d61",
+              "kind": "paper_concept",
+              "label": "On some non-linear recurrences over finite fields linked to isogeny graphs"
+            },
+            {
+              "id": "assertion:8258e5656b55d9ed43ef39d6b83b06e43c6723ba14c5bf8b8c6f7fbcb3694683",
+              "kind": "assertion",
+              "label": "On some non-linear recurrences over finite fields linked to isogeny graphs derives Möbius reversal of v-cycles"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "id": "2023/1962",
+      "title": "A Survey of Polynomial Multiplications for Lattice-Based Cryptosystems",
+      "pdf_sha256": "294805550abbbc5ebc7384908e2bdccd634b0157057b12fee14b840396dcd592",
+      "source_url": "https://eprint.iacr.org/2023/1962",
+      "download_url": "http://192.168.1.112:8765/v1/papers/2023/1962/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+      "route": "matched_claim",
+      "score_type": "claim_rrf",
+      "score": 0.027443609022556388,
+      "path": [],
+      "claims": [
+        {
+          "claim_id": "0a966ea13466067ffa736a143374239ab71be350e23f00007b9e9e67e3035aab",
+          "paper_id": "2023/1962",
+          "subject": "A Survey of Polynomial Multiplications for Lattice-Based Cryptosystems",
+          "relation": "uses technique",
+          "object": "Toeplitz and Hankel matrix-vector products",
+          "attribution": "this paper",
+          "qualifiers": "Converts fast size-n polynomial multiplication in R[x] to multiplication modulo x^n−αx−β through Toeplitz and Hankel products and bilinear-system transposition; generic parameters can require post-processing.",
+          "evidence": [
+            {
+              "chunk_id": "bdcbd7ad64ddaeab7a6b1bc557b93340d2c64ec8cd32746368bb5018566e6a55",
+              "page": 30,
+              "quote": "There are four steps: (i) interpreting multiplication in $\\, R [ x ] / \\langle x ^ { n } - \\alpha x - \\beta \\rangle$ as a Toeplitz matrix-vector product; (ii) interpreting the Toeplitz matrix-vector product as a composition of applying an anti-diagonal matrix of ones and a Hankel matrix-vector product; (iii) rewriting the Hankel matrix-vector product as a bilinear system of the form $S _ { 2 } ;$ and (iv) converting the computing task into a bilinear system of the form $S _ { 0 } .$",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/1962/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=30",
+              "source_page_url": "https://eprint.iacr.org/2023/1962.pdf#page=30"
+            },
+            {
+              "chunk_id": "bdcbd7ad64ddaeab7a6b1bc557b93340d2c64ec8cd32746368bb5018566e6a55",
+              "page": 30,
+              "quote": "We now explain how to interpret the multiplication in $R [ x ] / \\langle x ^ { n } - \\alpha x - \\beta \\rangle$ as a Toeplitz matrix-vector product with potential post-processing.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/1962/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=30",
+              "source_page_url": "https://eprint.iacr.org/2023/1962.pdf#page=30"
+            }
+          ]
+        }
+      ],
+      "supporting_claims": [
+        {
+          "claim_id": "1cbaea8cc35afc5ac14be94215d415620021931709c9c754c953b4987dc93972",
+          "paper_id": "2023/1962",
+          "subject": "A Survey of Polynomial Multiplications for Lattice-Based Cryptosystems",
+          "relation": "identifies as future work",
+          "object": "finite-field Barrett multiplication",
+          "attribution": "this paper",
+          "qualifiers": "Seeks evaluation of practical impact, not a measured performance improvement.",
+          "evidence": [
+            {
+              "chunk_id": "ccabe7fb2d0948474f99444d02f067ec605ee083936fe370fc2d125da44a8978",
+              "page": 46,
+              "quote": "We would like to know the practical impact of Barrett multiplication for finite fields.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/1962/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=46",
+              "source_page_url": "https://eprint.iacr.org/2023/1962.pdf#page=46"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:0a966ea13466067ffa736a143374239ab71be350e23f00007b9e9e67e3035aab",
+              "kind": "assertion",
+              "label": "A Survey of Polynomial Multiplications for Lattice-Based Cryptosystems uses technique Toeplitz and Hankel matrix-vector products"
+            },
+            {
+              "id": "concept:916d755d8276451cf27e61ac474354af668ae078fce846b376b56e5d985934ce",
+              "kind": "paper_concept",
+              "label": "A Survey of Polynomial Multiplications for Lattice-Based Cryptosystems"
+            },
+            {
+              "id": "assertion:1cbaea8cc35afc5ac14be94215d415620021931709c9c754c953b4987dc93972",
+              "kind": "assertion",
+              "label": "A Survey of Polynomial Multiplications for Lattice-Based Cryptosystems identifies as future work finite-field Barrett multiplication"
+            }
+          ]
+        },
+        {
+          "claim_id": "b744f416b7ee4bac8878913b71601677711ac77cfb4c755e4b9a8e12b16cd48e",
+          "paper_id": "2023/1962",
+          "subject": "A Survey of Polynomial Multiplications for Lattice-Based Cryptosystems",
+          "relation": "extends",
+          "object": "Montgomery–Barrett multiplication correspondence",
+          "attribution": "this paper",
+          "qualifiers": "Extends the prior correspondence to a principal ideal domain R with coprime e_0,e_1 and fixed quotient representatives; Z and F_p[x] are examples. It implies a finite-field Barrett multiplication containing the cited finite-field Barrett reduction as a special case. Correspondence formula unverified (OCR), see page 59.",
+          "evidence": [
+            {
+              "chunk_id": "ccabe7fb2d0948474f99444d02f067ec605ee083936fe370fc2d125da44a8978",
+              "page": 46,
+              "quote": "Appendix A extends the correspondence between Montgomery multiplication and Barrett multiplication [BHK+22b] to principal ideal domains. For a finite field Fp, since Fp[x] is a principal ideal domain, the correspondence implies the finite field version of Barrett multiplication. The Barrett reduction found by [Dhe03] is then a special case in this regard.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/1962/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=46",
+              "source_page_url": "https://eprint.iacr.org/2023/1962.pdf#page=46"
+            },
+            {
+              "chunk_id": "662b30eabbcb16671d2023844ab8d7bcb04f6df07085690698d5d8042746b286",
+              "page": 58,
+              "quote": "Let $R$ be a principal ideal domain, $e _ { 0 } , e _ { 1 } \\in R$ be elements with $\\operatorname { g c d } ( e _ { 0 } , e _ { 1 } ) = 1 .$",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/1962/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=58",
+              "source_page_url": "https://eprint.iacr.org/2023/1962.pdf#page=58"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:0a966ea13466067ffa736a143374239ab71be350e23f00007b9e9e67e3035aab",
+              "kind": "assertion",
+              "label": "A Survey of Polynomial Multiplications for Lattice-Based Cryptosystems uses technique Toeplitz and Hankel matrix-vector products"
+            },
+            {
+              "id": "concept:916d755d8276451cf27e61ac474354af668ae078fce846b376b56e5d985934ce",
+              "kind": "paper_concept",
+              "label": "A Survey of Polynomial Multiplications for Lattice-Based Cryptosystems"
+            },
+            {
+              "id": "assertion:b744f416b7ee4bac8878913b71601677711ac77cfb4c755e4b9a8e12b16cd48e",
+              "kind": "assertion",
+              "label": "A Survey of Polynomial Multiplications for Lattice-Based Cryptosystems extends Montgomery–Barrett multiplication correspondence"
+            }
+          ]
+        },
+        {
+          "claim_id": "ae74c44904b4ee63a031b5abf452fdad84d67b70a118dbe3044b682294ee9d36",
+          "paper_id": "2023/1962",
+          "subject": "A Survey of Polynomial Multiplications for Lattice-Based Cryptosystems",
+          "relation": "identifies as future work",
+          "object": "Toeplitz matrix-vector products for NTRU Prime",
+          "attribution": "this paper",
+          "qualifiers": "Evaluate the performance of the approach for multiplication modulo x^n−αx−β; no performance result is claimed.",
+          "evidence": [
+            {
+              "chunk_id": "ccabe7fb2d0948474f99444d02f067ec605ee083936fe370fc2d125da44a8978",
+              "page": 46,
+              "quote": "Toeplitz matrix-vector product for NTRU Prime. Section 5.5.2 explains that polynomial multiplication modulo x n − αx − β can be turned into a Toeplitz matrix-vector product. We would like to know the performance of the Toeplitz approach for NTRU Prime.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/1962/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=46",
+              "source_page_url": "https://eprint.iacr.org/2023/1962.pdf#page=46"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:0a966ea13466067ffa736a143374239ab71be350e23f00007b9e9e67e3035aab",
+              "kind": "assertion",
+              "label": "A Survey of Polynomial Multiplications for Lattice-Based Cryptosystems uses technique Toeplitz and Hankel matrix-vector products"
+            },
+            {
+              "id": "concept:916d755d8276451cf27e61ac474354af668ae078fce846b376b56e5d985934ce",
+              "kind": "paper_concept",
+              "label": "A Survey of Polynomial Multiplications for Lattice-Based Cryptosystems"
+            },
+            {
+              "id": "assertion:ae74c44904b4ee63a031b5abf452fdad84d67b70a118dbe3044b682294ee9d36",
+              "kind": "assertion",
+              "label": "A Survey of Polynomial Multiplications for Lattice-Based Cryptosystems identifies as future work Toeplitz matrix-vector products for NTRU Prime"
+            }
+          ]
+        },
+        {
+          "claim_id": "017952e6ad56eed7947c56b768d65f1d22b6a14afbed65ca2a3251dd868d7bae",
+          "paper_id": "2023/1962",
+          "subject": "A Survey of Polynomial Multiplications for Lattice-Based Cryptosystems",
+          "relation": "uses technique",
+          "object": "truncation",
+          "attribution": "this paper",
+          "qualifiers": "Derives a transform for R[x]/⟨x^(2^(k−1))+1⟩ from the cyclic transform for R[x]/⟨x^(2^k)−1⟩, assuming the latter is defined using a principal 2^k-th root of unity.",
+          "evidence": [
+            {
+              "chunk_id": "fdf0f314bdc5d66033b0801f22e3b2c25f208d74e34d421f8ceb4480852d906c",
+              "page": 27,
+              "quote": "We derive FFT for $\\, R [ x ] \\big / \\left < x ^ { 2 ^ { k - 1 } } + 1 \\right >$ from the one for $R [ x ] \\big / \\left < x ^ { 2 ^ { k } } - 1 \\right > .$",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/1962/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=27",
+              "source_page_url": "https://eprint.iacr.org/2023/1962.pdf#page=27"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:0a966ea13466067ffa736a143374239ab71be350e23f00007b9e9e67e3035aab",
+              "kind": "assertion",
+              "label": "A Survey of Polynomial Multiplications for Lattice-Based Cryptosystems uses technique Toeplitz and Hankel matrix-vector products"
+            },
+            {
+              "id": "concept:916d755d8276451cf27e61ac474354af668ae078fce846b376b56e5d985934ce",
+              "kind": "paper_concept",
+              "label": "A Survey of Polynomial Multiplications for Lattice-Based Cryptosystems"
+            },
+            {
+              "id": "assertion:017952e6ad56eed7947c56b768d65f1d22b6a14afbed65ca2a3251dd868d7bae",
+              "kind": "assertion",
+              "label": "A Survey of Polynomial Multiplications for Lattice-Based Cryptosystems uses technique truncation"
+            }
+          ]
+        },
+        {
+          "claim_id": "a53f877230ec754d14f9ae88640b9b970558eb9f38f9cb1fdac59a49f8ad1986",
+          "paper_id": "2023/1962",
+          "subject": "A Survey of Polynomial Multiplications for Lattice-Based Cryptosystems",
+          "relation": "surveys",
+          "object": "cryptosystem implementation case studies",
+          "attribution": "this paper",
+          "qualifiers": "Compares Barrett versus Montgomery for Dilithium and Montgomery versus Plantard for Kyber; examines Saber matrix–vector structure, NTRU Toeplitz multiplication and NTRU Prime vectorization choices.",
+          "evidence": [
+            {
+              "chunk_id": "8e631b9820776aafd779da40da295e8c6e0b72321252984acd745ab627f11688",
+              "page": 34,
+              "quote": "Section 7.1 compares Barrett and Montgomery multiplications with Dilithium implementations for modular arithmetic, and Section 7.2 compares Montgomery and Plantard multiplications with Kyber implementations. We then go through several algebraic techniques and vectorization. Section 7.3 explains how to exploit the matrix-to-vector structure with Saber as an example, Section 7.4 reviews the benefit of Toeplitz matrix-vector multiplication with NTRU as an example, and Section 7.5 details the design choices for vectorization with NTRU Prime as an example.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/1962/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=34",
+              "source_page_url": "https://eprint.iacr.org/2023/1962.pdf#page=34"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:0a966ea13466067ffa736a143374239ab71be350e23f00007b9e9e67e3035aab",
+              "kind": "assertion",
+              "label": "A Survey of Polynomial Multiplications for Lattice-Based Cryptosystems uses technique Toeplitz and Hankel matrix-vector products"
+            },
+            {
+              "id": "concept:916d755d8276451cf27e61ac474354af668ae078fce846b376b56e5d985934ce",
+              "kind": "paper_concept",
+              "label": "A Survey of Polynomial Multiplications for Lattice-Based Cryptosystems"
+            },
+            {
+              "id": "assertion:a53f877230ec754d14f9ae88640b9b970558eb9f38f9cb1fdac59a49f8ad1986",
+              "kind": "assertion",
+              "label": "A Survey of Polynomial Multiplications for Lattice-Based Cryptosystems surveys cryptosystem implementation case studies"
+            }
+          ]
+        },
+        {
+          "claim_id": "d05842b922f0d5aebfea3065f304521b6b60de1b43bccdf961aea1b298ee9bee",
+          "paper_id": "2023/1962",
+          "subject": "A Survey of Polynomial Multiplications for Lattice-Based Cryptosystems",
+          "relation": "uses technique",
+          "object": "integer approximation and corresponding modular reduction",
+          "attribution": "this paper",
+          "qualifiers": "Unifies Montgomery, Barrett and Plantard multiplication, building on generalized integer approximations from prior microcontroller Barrett multiplication work; formula unverified (OCR), see page 10.",
+          "evidence": [
+            {
+              "chunk_id": "f0fc8f48422341eede7f8925d349287ce3ec7a219d3787d06fb69407192a5421",
+              "page": 10,
+              "quote": "In this paper, we provide a unified view of Montgomery, Barrett, and Plantard multiplication using the pair ([], modq).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/1962/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=10",
+              "source_page_url": "https://eprint.iacr.org/2023/1962.pdf#page=10"
+            },
+            {
+              "chunk_id": "8c55933f725823e5be050a11ed1e1e63f9ee2fd27951ace6361ed19b410d1506",
+              "page": 6,
+              "quote": "Our survey of modular multiplication is built around the generalization of integer approximations by [HKS23].",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/1962/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=6",
+              "source_page_url": "https://eprint.iacr.org/2023/1962.pdf#page=6"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:0a966ea13466067ffa736a143374239ab71be350e23f00007b9e9e67e3035aab",
+              "kind": "assertion",
+              "label": "A Survey of Polynomial Multiplications for Lattice-Based Cryptosystems uses technique Toeplitz and Hankel matrix-vector products"
+            },
+            {
+              "id": "concept:916d755d8276451cf27e61ac474354af668ae078fce846b376b56e5d985934ce",
+              "kind": "paper_concept",
+              "label": "A Survey of Polynomial Multiplications for Lattice-Based Cryptosystems"
+            },
+            {
+              "id": "assertion:d05842b922f0d5aebfea3065f304521b6b60de1b43bccdf961aea1b298ee9bee",
+              "kind": "assertion",
+              "label": "A Survey of Polynomial Multiplications for Lattice-Based Cryptosystems uses technique integer approximation and corresponding modular reduction"
+            }
+          ]
+        },
+        {
+          "claim_id": "4199ba7522c091985a08c0c4bcf99a43867c4386d96035c87d78a20f44827bba",
+          "paper_id": "2023/1962",
+          "subject": "A Survey of Polynomial Multiplications for Lattice-Based Cryptosystems",
+          "relation": "uses technique",
+          "object": "module-homomorphism decomposition",
+          "attribution": "this paper",
+          "qualifiers": "For R unital and commutative and multiplication in R[x]/⟨x^n−αx−β⟩, select a platform-dependent stopping point at a ring homomorphism and multiply images there.",
+          "evidence": [
+            {
+              "chunk_id": "036e292629756b63936b6b608bd8e86e26eac54cc46e17f3739899202174ff82",
+              "page": 7,
+              "quote": "Let R be a unital commutative ring. This paper surveys various algebra homomorphisms implementing the polynomial ring multiplication of R[x]/⟨x n − αx − β⟩ as an algebra.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/1962/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=7",
+              "source_page_url": "https://eprint.iacr.org/2023/1962.pdf#page=7"
+            },
+            {
+              "chunk_id": "036e292629756b63936b6b608bd8e86e26eac54cc46e17f3739899202174ff82",
+              "page": 7,
+              "quote": "we first write an algebra homomorphism as a composition of module homomorphisms, implement a series of module homomorphisms giving a ring homomorphism, and decide if we want to implement the remaining module homomorphisms, or halt and multiply the images.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/1962/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=7",
+              "source_page_url": "https://eprint.iacr.org/2023/1962.pdf#page=7"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:0a966ea13466067ffa736a143374239ab71be350e23f00007b9e9e67e3035aab",
+              "kind": "assertion",
+              "label": "A Survey of Polynomial Multiplications for Lattice-Based Cryptosystems uses technique Toeplitz and Hankel matrix-vector products"
+            },
+            {
+              "id": "concept:916d755d8276451cf27e61ac474354af668ae078fce846b376b56e5d985934ce",
+              "kind": "paper_concept",
+              "label": "A Survey of Polynomial Multiplications for Lattice-Based Cryptosystems"
+            },
+            {
+              "id": "assertion:4199ba7522c091985a08c0c4bcf99a43867c4386d96035c87d78a20f44827bba",
+              "kind": "assertion",
+              "label": "A Survey of Polynomial Multiplications for Lattice-Based Cryptosystems uses technique module-homomorphism decomposition"
+            }
+          ]
+        },
+        {
+          "claim_id": "c43e60b63efd837dc470c82b2ceca421aeb0f9a8ed79b54fa3e1733b9d1f7538",
+          "paper_id": "2023/1962",
+          "subject": "A Survey of Polynomial Multiplications for Lattice-Based Cryptosystems",
+          "relation": "surveys",
+          "object": "polynomial-modulus optimizations",
+          "attribution": "this paper",
+          "qualifiers": "Includes embedding and evaluation at infinity, twisting, composed multiplication, truncation, incomplete transformation, striding and Toeplitz matrix-vector products.",
+          "evidence": [
+            {
+              "chunk_id": "036e292629756b63936b6b608bd8e86e26eac54cc46e17f3739899202174ff82",
+              "page": 7,
+              "quote": "We also survey generic optimizations that are closely related to the shape of polynomial modulus, including embedding in Section 5.1, twisting and composed multiplication in",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/1962/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=7",
+              "source_page_url": "https://eprint.iacr.org/2023/1962.pdf#page=7"
+            },
+            {
+              "chunk_id": "2b78927589aa33240ca4fe331ef709cc27d7b2cf273fabca2c960a168fa521d6",
+              "page": 8,
+              "quote": "Section 5.2, truncation in Section 5.3, incomplete transformation and striding in Section 5.4, and Toeplitz matrix-vector product (TMVP) in Section 5.5.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/1962/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=8",
+              "source_page_url": "https://eprint.iacr.org/2023/1962.pdf#page=8"
+            },
+            {
+              "chunk_id": "8a2dd3509e50c03636516cbb6a12db3bc23ab4d98c6a0a84aba2dc5e79da57aa",
+              "page": 25,
+              "quote": "Evaluation at ∞ is an optimization for choosing h [Win80].",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/1962/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=25",
+              "source_page_url": "https://eprint.iacr.org/2023/1962.pdf#page=25"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:0a966ea13466067ffa736a143374239ab71be350e23f00007b9e9e67e3035aab",
+              "kind": "assertion",
+              "label": "A Survey of Polynomial Multiplications for Lattice-Based Cryptosystems uses technique Toeplitz and Hankel matrix-vector products"
+            },
+            {
+              "id": "concept:916d755d8276451cf27e61ac474354af668ae078fce846b376b56e5d985934ce",
+              "kind": "paper_concept",
+              "label": "A Survey of Polynomial Multiplications for Lattice-Based Cryptosystems"
+            },
+            {
+              "id": "assertion:c43e60b63efd837dc470c82b2ceca421aeb0f9a8ed79b54fa3e1733b9d1f7538",
+              "kind": "assertion",
+              "label": "A Survey of Polynomial Multiplications for Lattice-Based Cryptosystems surveys polynomial-modulus optimizations"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "id": "2025/985",
+      "title": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures",
+      "pdf_sha256": "fbcea8f2701ef334b797e89c32d1d7a400c41692ec4c9d4c647a207de9579fc8",
+      "source_url": "https://eprint.iacr.org/2025/985",
+      "download_url": "http://192.168.1.112:8765/v1/papers/2025/985/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+      "route": "matched_claim",
+      "score_type": "claim_rrf",
+      "score": 0.0221609477124183,
+      "path": [],
+      "claims": [
+        {
+          "claim_id": "a4f6f8f01a7e8a03534e502cff7a751d12bb3e1cf65b00f0402850492e184c50",
+          "paper_id": "2025/985",
+          "subject": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures",
+          "relation": "uses",
+          "object": "finite-field matrix rank distribution identity",
+          "attribution": "this paper, citing Barbosa et al.",
+          "qualifiers": "For random Dilithium keys, the relevant key-matrix rank has the distribution of the sum of ranks of n independent uniformly sampled ℓ×ℓ matrices over Fq. The key-matrix symbol is inconsistent in the transcription: formula unverified (OCR), see page 18.",
+          "evidence": [
+            {
+              "chunk_id": "0e5fe18e0a4210be63d1d8e025f0bc744f3707bdcabed404a2c47cfdafa49b25",
+              "page": 18,
+              "quote": "Crucially, by Lemma $8$ in the full version of [BBD+ 23], over the random choice of the key pair (sk, pk), the distribution of rank(A2) is identical to that of $\\sum _ { i \\in [ n ] } r \\mathrm { a n k } ( \\mathbf { D } _ { i } )$ where $\\mathbf { D } _ { 1 } , \\ldots , \\mathbf { D } _ { n } \\gets \\mathbb { F } _ { q } ^ { \\ell \\times \\ell }$ are sampled uniformly and independently, which we bound below.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/985/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=18",
+              "source_page_url": "https://eprint.iacr.org/2025/985.pdf#page=18"
+            }
+          ]
+        },
+        {
+          "claim_id": "387330216d2e41f9600554b65627a50efe338b816783d9eae66cf59eaa515304",
+          "paper_id": "2025/985",
+          "subject": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures",
+          "relation": "derives",
+          "object": "random finite-field matrix corank bound",
+          "attribution": "this paper",
+          "qualifiers": "For a uniformly sampled ℓ×ℓ matrix Di over Fq, Pr[corank(Di)=r]≤q^(−r²)(1−1/q)^(−ℓ), where corank(Di)=ℓ−rank(Di). The theorem's aggregate rank-tail formula is missing in the transcription: formula unverified (OCR), see page 18.",
+          "evidence": [
+            {
+              "chunk_id": "b56661069556cb766935764df4f1d8beccf3c248813d84b05dd45758da0a9402",
+              "page": 19,
+              "quote": "$\\leq q ^ { - r ^ { 2 } } \\cdot \\left ( 1 - \\frac { 1 } { q } \\right ) ^ { - \\ell } \\; ,$ (8)",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/985/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=19",
+              "source_page_url": "https://eprint.iacr.org/2025/985.pdf#page=19"
+            },
+            {
+              "chunk_id": "0e5fe18e0a4210be63d1d8e025f0bc744f3707bdcabed404a2c47cfdafa49b25",
+              "page": 18,
+              "quote": "Let corank(\\mathbf{D}_{i}):=\\ell-{\\mathsf{rank}}(\\mathbf{D}_{i})",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/985/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=18",
+              "source_page_url": "https://eprint.iacr.org/2025/985.pdf#page=18"
+            }
+          ]
+        }
+      ],
+      "supporting_claims": [
+        {
+          "claim_id": "65808d712a7f52230fd1ca20870d015f56cbbc8da23a8aa930fa55a1764c3d2b",
+          "paper_id": "2025/985",
+          "subject": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures",
+          "relation": "derives",
+          "object": "numerical and analytic Dilithium first-message probability bounds",
+          "attribution": "this paper",
+          "qualifiers": "The numerical method chooses a positive integer a by computer optimization, defines Γϵ by rank(A□)≥nℓ−a, and bounds both Pr[Γϵ]E[ϵsk|Γϵ] and Pr[¬Γϵ]. The analytic method controls matrix rank and thereby ϵsk; the page-18 matrix notation is inconsistent, formula unverified (OCR), see page 18.",
+          "evidence": [
+            {
+              "chunk_id": "eef8a84ab5c635ecbd5ae41fd6d8624bc1f7ec691abdc1e228d9e511e1e9b181",
+              "page": 17,
+              "quote": "For a suitable a ∈ Z>0 (which is determined via computer optimization), let Γϵ be the event that rank(A□) ≥ nℓ−a. Aided by computer again, we numerically compute an upperbound ¯ϵ of Pr[Γϵ]·E[ϵsk | Γϵ] and an upperbound of Pr[¬Γϵ]",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/985/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=17",
+              "source_page_url": "https://eprint.iacr.org/2025/985.pdf#page=17"
+            },
+            {
+              "chunk_id": "0e5fe18e0a4210be63d1d8e025f0bc744f3707bdcabed404a2c47cfdafa49b25",
+              "page": 18,
+              "quote": "Next, we give an analytic bound controlling $\\mathrm { r a n k } ( \\mathbf { A } ^ { \\Pi } )$ and hence $\\epsilon _ { s k }$ via (6).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/985/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=18",
+              "source_page_url": "https://eprint.iacr.org/2025/985.pdf#page=18"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:a4f6f8f01a7e8a03534e502cff7a751d12bb3e1cf65b00f0402850492e184c50",
+              "kind": "assertion",
+              "label": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures uses finite-field matrix rank distribution identity"
+            },
+            {
+              "id": "concept:a015a0795ff673ea92a9824c6f2c6db91cf620be66a2535c5064e1d5ab9af2ff",
+              "kind": "paper_concept",
+              "label": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures"
+            },
+            {
+              "id": "assertion:65808d712a7f52230fd1ca20870d015f56cbbc8da23a8aa930fa55a1764c3d2b",
+              "kind": "assertion",
+              "label": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures derives numerical and analytic Dilithium first-message probability bounds"
+            }
+          ]
+        },
+        {
+          "claim_id": "1c9d3d6f2a4592c366360ff2634ad740b511c8f3c9ab0315664a2cf6431b5c87",
+          "paper_id": "2025/985",
+          "subject": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures",
+          "relation": "reports",
+          "object": "Dilithium rank-based first-message probability bound",
+          "attribution": "this paper, citing Barbosa et al.",
+          "qualifiers": "For the topmost ℓ×ℓ square submatrix A□ of the k×ℓ key matrix, k≥ℓ, and positive integer parameters 0<γ2<γ1<q/2, Barbosa et al.'s bound is ϵsk≤((2γ2+1)/(2γ1−1))^(nℓ) q^(nℓ−rank(A□)). Matrix entries are independently uniform in Fq[X]/(Xn+1), with Xn+1 splitting completely over Fq.",
+          "evidence": [
+            {
+              "chunk_id": "eef8a84ab5c635ecbd5ae41fd6d8624bc1f7ec691abdc1e228d9e511e1e9b181",
+              "page": 17,
+              "quote": "Each key pair (sk, pk) of the Dilithium scheme contains an k × ℓ matrix A for k ≥ ℓ. Each component of A is chosen uniformly and independently from the cyclotomic ring Rq := Fq[X]/(Xn + 1), where Xn + 1 splits completely in the finite field Fq of order q.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/985/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=17",
+              "source_page_url": "https://eprint.iacr.org/2025/985.pdf#page=17"
+            },
+            {
+              "chunk_id": "eef8a84ab5c635ecbd5ae41fd6d8624bc1f7ec691abdc1e228d9e511e1e9b181",
+              "page": 17,
+              "quote": "ϵsk ≤ \u0012 2γ2 + 1 2γ1 − 1 \u0013nℓ · q nℓ−rank(A□) ,\n\n(6)\n\nwhere γ1, γ2 ∈ Z>0 are relevant parameters such that 0 < γ2 < γ1 < q/2",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/985/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=17",
+              "source_page_url": "https://eprint.iacr.org/2025/985.pdf#page=17"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:a4f6f8f01a7e8a03534e502cff7a751d12bb3e1cf65b00f0402850492e184c50",
+              "kind": "assertion",
+              "label": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures uses finite-field matrix rank distribution identity"
+            },
+            {
+              "id": "concept:a015a0795ff673ea92a9824c6f2c6db91cf620be66a2535c5064e1d5ab9af2ff",
+              "kind": "paper_concept",
+              "label": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures"
+            },
+            {
+              "id": "assertion:1c9d3d6f2a4592c366360ff2634ad740b511c8f3c9ab0315664a2cf6431b5c87",
+              "kind": "assertion",
+              "label": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures reports Dilithium rank-based first-message probability bound"
+            }
+          ]
+        },
+        {
+          "claim_id": "ed381c3616cf2853023287868f847b7835da7f4696ce6e64e7baa3f808a15645",
+          "paper_id": "2025/985",
+          "subject": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures",
+          "relation": "uses",
+          "object": "geometric-series hybrid argument for Prog and Trans",
+          "attribution": "this paper",
+          "qualifiers": "Controls unbounded retry loops by summing geometrically decreasing probabilities, with loop-reaching probability p^(k−1) in the stated hybrid and p<1. The adversary cannot influence the repetition count by choosing the message; the paper says repetition depends on the random choice of r. This is a proof technique, not a separate unconditional signature-security claim.",
+          "evidence": [
+            {
+              "chunk_id": "b67ee8ae227b9fd5ab69a18d717fee3dc073e3d35542a15f91af8acf73d7b3a3",
+              "page": 13,
+              "quote": "However, via similar reasoning as in [BBD+23], we can exploit that it becomes less and less likely that the loop where we switch from BP to BT is reached, and so we can bound the distinguishing advantage by an infinite geometric series, which can be controlled. For this to work it is crucial that A cannot influence the number of loop repetitions (by the way of choosing m); whether the loop is repeated or not depends solely on the random choice of r.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/985/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=13",
+              "source_page_url": "https://eprint.iacr.org/2025/985.pdf#page=13"
+            },
+            {
+              "chunk_id": "db63c59332874be371576e95e6304ea942da95bc982cd23f5cfba44cf024b4a2",
+              "page": 14,
+              "quote": "we observe that it happens with probability $\\mathrm { P r } [ E _ { k } ] = p ^ { k - 1 }$ only.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/985/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=14",
+              "source_page_url": "https://eprint.iacr.org/2025/985.pdf#page=14"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:a4f6f8f01a7e8a03534e502cff7a751d12bb3e1cf65b00f0402850492e184c50",
+              "kind": "assertion",
+              "label": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures uses finite-field matrix rank distribution identity"
+            },
+            {
+              "id": "concept:a015a0795ff673ea92a9824c6f2c6db91cf620be66a2535c5064e1d5ab9af2ff",
+              "kind": "paper_concept",
+              "label": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures"
+            },
+            {
+              "id": "assertion:ed381c3616cf2853023287868f847b7835da7f4696ce6e64e7baa3f808a15645",
+              "kind": "assertion",
+              "label": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures uses geometric-series hybrid argument for Prog and Trans"
+            }
+          ]
+        },
+        {
+          "claim_id": "84e6050408e12bf93495f30d51d8659499b93bb3028581ab6850fae45aee8ade",
+          "paper_id": "2025/985",
+          "subject": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures",
+          "relation": "proves",
+          "object": "fixed-key QROM UF-CMA-to-UF-NMA bound",
+          "attribution": "this paper",
+          "qualifiers": "For a (ζ,T)-acHVZK generalized FSwA scheme, any UF-CMA attacker with at most qH quantum random-oracle queries and qS classical signing queries yields a UF-NMA attacker with at most qH quantum random-oracle queries. For every fixed key with psk<1, AdvCMA(A,sk) ≤ AdvNMA(B,sk)+8qS√((qH+1)ϵsk/(1−psk))+qSζsk. Here psk is the abort probability, ϵsk the maximum point probability of D, and ζsk the fixed-key accepted-transcript simulation error. Security additionally requires UF-NMA hardness; no single underlying computational assumption is specified.",
+          "evidence": [
+            {
+              "chunk_id": "c4cfc72098bf4d7f07154cf21ac3f204093b3bf19c64c8e6e87c987b5f050469",
+              "page": 9,
+              "quote": "Let S = (KeyGen, SignH, VerH) be (ζ, T)-acHVZK. Then for every UF-CMA attacker AH,• making at most qH quantum queries to H and qS classical queries to the signing oracle, there exists an NMA",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/985/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=9",
+              "source_page_url": "https://eprint.iacr.org/2025/985.pdf#page=9"
+            },
+            {
+              "chunk_id": "75c0a0792e82e3995849a49cece15c21f3509fc4519c94168f175ea43f393152",
+              "page": 10,
+              "quote": "attacker B H making at most qH quantum queries to H such that for every fixed choice of key sk with psk < 1, we have\n\nAdvCMA S (A, sk) ≤ AdvNMA S (B, sk) + 8qS p 1 − psk (qH + 1)ϵsk + qS · ζsk .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/985/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=10",
+              "source_page_url": "https://eprint.iacr.org/2025/985.pdf#page=10"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:a4f6f8f01a7e8a03534e502cff7a751d12bb3e1cf65b00f0402850492e184c50",
+              "kind": "assertion",
+              "label": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures uses finite-field matrix rank distribution identity"
+            },
+            {
+              "id": "concept:a015a0795ff673ea92a9824c6f2c6db91cf620be66a2535c5064e1d5ab9af2ff",
+              "kind": "paper_concept",
+              "label": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures"
+            },
+            {
+              "id": "assertion:84e6050408e12bf93495f30d51d8659499b93bb3028581ab6850fae45aee8ade",
+              "kind": "assertion",
+              "label": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures proves fixed-key QROM UF-CMA-to-UF-NMA bound"
+            }
+          ]
+        },
+        {
+          "claim_id": "5951c5cd6c469b3e1542691cb4dc66b849d1ac64285b1bac35fc9a618a1812a5",
+          "paper_id": "2025/985",
+          "subject": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures",
+          "relation": "proposes",
+          "object": "generic QROM UF-CMA-to-UF-NMA reduction",
+          "attribution": "this paper",
+          "qualifiers": "Covers corresponding instantiations of both Fiat-Shamir-with-aborts and probabilistic hash-and-sign with retry/abort through one generalized construction. The dominant loss is of order qS√(qHϵ), under accepting-transcript simulation; the precise bound also depends on abort probability and simulation error. UF-CMA security is conditional on UF-NMA security and the reduction hypotheses, rather than a specified universal computational hardness assumption. The attacker has quantum random-oracle access and classical signing-oracle access.",
+          "evidence": [
+            {
+              "chunk_id": "1795d782986724bb50e112cfd4384053f53523250d4726ba93d6ed7e3bf40d2c",
+              "page": 1,
+              "quote": "We resolve this matter here by means of a novel UF-CMA-to-UF-NMA reduction that applies to FSwA and HSwA signature schemes simultaneously, and that offers an improved reduction loss (without making the zero-knowledge assumption more stringent).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/985/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=1",
+              "source_page_url": "https://eprint.iacr.org/2025/985.pdf#page=1"
+            },
+            {
+              "chunk_id": "07abeb3c0b1ad4ef17b21e1c8be602786a368169da9de91092f048bcd31d9bcd",
+              "page": 2,
+              "quote": "Our main result then is a UF-CMA-to-UF-NMA reduction in the QROM for the abstract signature scheme we consider, with a reduction loss that is dominated by qS √qHϵ, while relying on the standard assumption that accepting transcript can be simulated (see Table 1).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/985/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=2",
+              "source_page_url": "https://eprint.iacr.org/2025/985.pdf#page=2"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:a4f6f8f01a7e8a03534e502cff7a751d12bb3e1cf65b00f0402850492e184c50",
+              "kind": "assertion",
+              "label": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures uses finite-field matrix rank distribution identity"
+            },
+            {
+              "id": "concept:a015a0795ff673ea92a9824c6f2c6db91cf620be66a2535c5064e1d5ab9af2ff",
+              "kind": "paper_concept",
+              "label": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures"
+            },
+            {
+              "id": "assertion:5951c5cd6c469b3e1542691cb4dc66b849d1ac64285b1bac35fc9a618a1812a5",
+              "kind": "assertion",
+              "label": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures proposes generic QROM UF-CMA-to-UF-NMA reduction"
+            }
+          ]
+        },
+        {
+          "claim_id": "c16a5c742133699d44ffb61042cbad6a492de5a65a935dc6aa82a10283adc6bc",
+          "paper_id": "2025/985",
+          "subject": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures",
+          "relation": "improves on",
+          "object": "Barbosa et al.'s FSwA reduction and Kosuge and Xagawa's HSwA reduction",
+          "attribution": "this paper",
+          "qualifiers": "In the QROM with quantum random-oracle and classical signing queries, the new UF-CMA-to-UF-NMA reduction avoids the previous qH√(qSϵ) term and has dominant loss of order qS√(qHϵ), subject to accepting-transcript simulation and UF-NMA hardness. For the illustrative FSwA comparison qH≈2^128, qS≈2^64 and ζacHVZK≈0, the proportional reduction-loss improvement is about 2^32; it is not an estimate of improvement in total security.",
+          "evidence": [
+            {
+              "chunk_id": "acb639d723e32e56af485562bc3ff212b4a539910d077c3a8dcb38587c52740b",
+              "page": 3,
+              "quote": "For FSwA signatures, our result improves on [BBD+23] by offering a loss of order qS √qHϵ, thus avoiding the expensive qH √qSϵ term. Assuming that, in practice, the concrete values of qH and qS are considered to be up to 2128 and 264, respectively, and ζacHVZK ≈ 0, our analysis proportionally reduces the loss in [BBD+23] by an order of magnitude ≈ 2 32.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/985/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=3",
+              "source_page_url": "https://eprint.iacr.org/2025/985.pdf#page=3"
+            },
+            {
+              "chunk_id": "acb639d723e32e56af485562bc3ff212b4a539910d077c3a8dcb38587c52740b",
+              "page": 3,
+              "quote": "For HSwA signatures, comparing with [KX24], we get the same improvement as above over [BBD+23] by offering a loss of order qS √qHϵ, i.e., also here avoiding the qH √qSϵ term.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/985/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=3",
+              "source_page_url": "https://eprint.iacr.org/2025/985.pdf#page=3"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:a4f6f8f01a7e8a03534e502cff7a751d12bb3e1cf65b00f0402850492e184c50",
+              "kind": "assertion",
+              "label": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures uses finite-field matrix rank distribution identity"
+            },
+            {
+              "id": "concept:a015a0795ff673ea92a9824c6f2c6db91cf620be66a2535c5064e1d5ab9af2ff",
+              "kind": "paper_concept",
+              "label": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures"
+            },
+            {
+              "id": "assertion:c16a5c742133699d44ffb61042cbad6a492de5a65a935dc6aa82a10283adc6bc",
+              "kind": "assertion",
+              "label": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures improves on Barbosa et al.'s FSwA reduction and Kosuge and Xagawa's HSwA reduction"
+            }
+          ]
+        },
+        {
+          "claim_id": "c149a239d6b0cb9acc2452e3c432e77e22fa55bf4871461de3a460d1f8c55ba9",
+          "paper_id": "2025/985",
+          "subject": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures",
+          "relation": "proves",
+          "object": "average-key QROM UF-CMA-to-UF-NMA bound",
+          "attribution": "this paper",
+          "qualifiers": "For a (ζ,T)-acHVZK generalized FSwA scheme, 0<ε̄,p̄<1, psk≤p̄ on Γp, and Pr[Γϵ]E[ϵsk|Γϵ]≤ε̄, the advantage is at most AdvNMA(B)+8qS√((qH+1)ε̄/(1−p̄))+qSζ+Pr[sk∉Γp]+Pr[sk∉Γϵ]. A has at most qH quantum random-oracle and qS classical signing queries; B is the theorem's UF-NMA attacker. Security is conditional on UF-NMA hardness and the stated statistical simulation and parameter bounds.",
+          "evidence": [
+            {
+              "chunk_id": "75c0a0792e82e3995849a49cece15c21f3509fc4519c94168f175ea43f393152",
+              "page": 10,
+              "quote": "let Γϵ and Γp be subset of keys sk such that psk ≤ p¯ for all sk ∈ Γp and Pr[sk ∈Γϵ]E[ϵsk|sk ∈Γϵ] ≤ ϵ¯",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/985/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=10",
+              "source_page_url": "https://eprint.iacr.org/2025/985.pdf#page=10"
+            },
+            {
+              "chunk_id": "75c0a0792e82e3995849a49cece15c21f3509fc4519c94168f175ea43f393152",
+              "page": 10,
+              "quote": "AdvCMA S (A) ≤ AdvNMA S (B) + 8qS p 1 − p¯ (qH + 1)¯ϵ + qSζ + Pr[sk ̸∈Γp] + Pr[sk ̸∈Γϵ] .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/985/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=10",
+              "source_page_url": "https://eprint.iacr.org/2025/985.pdf#page=10"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:a4f6f8f01a7e8a03534e502cff7a751d12bb3e1cf65b00f0402850492e184c50",
+              "kind": "assertion",
+              "label": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures uses finite-field matrix rank distribution identity"
+            },
+            {
+              "id": "concept:a015a0795ff673ea92a9824c6f2c6db91cf620be66a2535c5064e1d5ab9af2ff",
+              "kind": "paper_concept",
+              "label": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures"
+            },
+            {
+              "id": "assertion:c149a239d6b0cb9acc2452e3c432e77e22fa55bf4871461de3a460d1f8c55ba9",
+              "kind": "assertion",
+              "label": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures proves average-key QROM UF-CMA-to-UF-NMA bound"
+            }
+          ]
+        },
+        {
+          "claim_id": "06a68a2cdb1703b9611a975a493d1e9a9e9ac25d35bfa186c2a18d6380d55498",
+          "paper_id": "2025/985",
+          "subject": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures",
+          "relation": "defines",
+          "object": "accepting honest-verifier zero-knowledge for generalized FSwA",
+          "attribution": "this paper",
+          "qualifiers": "Statistical acHVZK requires a public-key simulator of runtime T and average statistical error ζ for transcripts conditioned on acceptance. The stated computational extension instead requires computational indistinguishability of polynomially many real and simulated accepted transcripts, against the relevant efficient distinguishers; its hardness assumption is instantiation-dependent and not specified here.",
+          "evidence": [
+            {
+              "chunk_id": "cd428f96936a72842f4f4f6ecbd9ac0e0e0f3d24291dea261ae647308a54f1ca",
+              "page": 8,
+              "quote": "A generalized FSwA signature scheme is called (ζ, T)-acHVZK if there exists an algorithm acSim with runtime T, such that on input a public key pk it outputs a triple (ˆr, y, ˆ zˆ) that (on average over the choice of pk generated by KeyGen) is ζ-close in statistical distance to (r, y, z) conditioned on z ̸= ⊥, where r ← D, y ← Y and z ← f(r, y).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/985/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=8",
+              "source_page_url": "https://eprint.iacr.org/2025/985.pdf#page=8"
+            },
+            {
+              "chunk_id": "cd428f96936a72842f4f4f6ecbd9ac0e0e0f3d24291dea261ae647308a54f1ca",
+              "page": 8,
+              "quote": "our results naturally extend to a computational variant (where we then need to require polynomially many accepted transcripts (r, y, z) to be computationally indistinguishable from the simulated ones).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/985/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=8",
+              "source_page_url": "https://eprint.iacr.org/2025/985.pdf#page=8"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:a4f6f8f01a7e8a03534e502cff7a751d12bb3e1cf65b00f0402850492e184c50",
+              "kind": "assertion",
+              "label": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures uses finite-field matrix rank distribution identity"
+            },
+            {
+              "id": "concept:a015a0795ff673ea92a9824c6f2c6db91cf620be66a2535c5064e1d5ab9af2ff",
+              "kind": "paper_concept",
+              "label": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures"
+            },
+            {
+              "id": "assertion:06a68a2cdb1703b9611a975a493d1e9a9e9ac25d35bfa186c2a18d6380d55498",
+              "kind": "assertion",
+              "label": "Tighter Quantum Security for Fiat-Shamir-with-Aborts and Hash-and-Sign-with-Retry Signatures defines accepting honest-verifier zero-knowledge for generalized FSwA"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "id": "2025/468",
+      "title": "Optimized Frobenius and Cyclotomic Cubing for Enhanced Pairing Computation",
+      "pdf_sha256": "fe70105cd8c64e3a4c244ca489db04d7b21710f25b30b2c686d7f2131efa640c",
+      "source_url": "https://eprint.iacr.org/2025/468",
+      "download_url": "http://192.168.1.112:8765/v1/papers/2025/468/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+      "route": "matched_claim",
+      "score_type": "claim_rrf",
+      "score": 0.02111760883690708,
+      "path": [],
+      "claims": [
+        {
+          "claim_id": "14863a16b2fa3876a06baed4ee076b60d5fd2a46959d5e2b03bddf9f121f5938",
+          "paper_id": "2025/468",
+          "subject": "Optimized Frobenius and Cyclotomic Cubing for Enhanced Pairing Computation",
+          "relation": "derives",
+          "object": "Finite-tower Frobenius representation and recursive counting",
+          "attribution": "this paper",
+          "qualifiers": "For the stated radical tower with composite k=k1⋯ks and each ki dividing p−1, Proposition 34 gives a Kronecker-product matrix; for more than two levels the p-Frobenius count can be computed recursively.",
+          "evidence": [
+            {
+              "chunk_id": "f2658f2a79dccf27781f38973b42a98f58366371faee846bcb6e7577344088cc",
+              "page": 10,
+              "quote": "$$\\mathbf { P r o p o s i t i o n ~ 3 4 } ~ L e t ~ k = k _ { 1 } \\ldots k _ { s } ~ b e ~ a ~ c o m p o s i t e ~ n u m b e r ~ s u c h ~ t h a t ~ k _ { i } ~ | ~ p - 1 ,$$",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/468/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=10",
+              "source_page_url": "https://eprint.iacr.org/2025/468.pdf#page=10"
+            },
+            {
+              "chunk_id": "d2a70a7586593aedf7125e61c6a840ec782d8603ae3d9665696b10d6fc9ab34e",
+              "page": 11,
+              "quote": "In the case of a finite tower of finite fields with more than two levels, the operation count of the p-Frobenius mapping can be computed using a recursive approach.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/468/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=11",
+              "source_page_url": "https://eprint.iacr.org/2025/468.pdf#page=11"
+            },
+            {
+              "chunk_id": "d2a70a7586593aedf7125e61c6a840ec782d8603ae3d9665696b10d6fc9ab34e",
+              "page": 11,
+              "quote": "$$\\ M a t _ { B } ( \\pi _ { p } ) = M _ { \\theta _ { s } } \\otimes \\cdots \\otimes M _ { \\theta _ { 1 } }$$",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/468/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=11",
+              "source_page_url": "https://eprint.iacr.org/2025/468.pdf#page=11"
+            }
+          ]
+        }
+      ],
+      "supporting_claims": [
+        {
+          "claim_id": "e7a84c9f5c6ae36227327f7a103c80ab932fcb20e042ad16547934be2cc7b686",
+          "paper_id": "2025/468",
+          "subject": "Optimized Frobenius and Cyclotomic Cubing for Enhanced Pairing Computation",
+          "relation": "derives",
+          "object": "Simple-extension Frobenius iteration count",
+          "attribution": "this paper",
+          "qualifiers": "For prime p, k ≥ 2 dividing p−1, β in Fp with X^k−β irreducible, and θ=β^((p−1)/k), Proposition 31 gives (k−s_i)M for 1≤i≤k−1, where s_i counts 0≤j≤k−1 with θ^(ji)=±2^l for l in N. M is a base-field multiplication.",
+          "evidence": [
+            {
+              "chunk_id": "ec03fe1f11be6d4bb198c35c2697e1d4184e796e913ac902ad4d63799fc70f13",
+              "page": 6,
+              "quote": "$$e l e m e n t \\ s u c h \\ t h a t \\ k \\ | \\ p - 1 \\ a n d \\ s u c h \\ t h a t \\ t h e \\ p o l y n o m i a l \\ X ^ { k } - \\beta \\ i s \\ i r r e d u c i b l e$$",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/468/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=6",
+              "source_page_url": "https://eprint.iacr.org/2025/468.pdf#page=6"
+            },
+            {
+              "chunk_id": "ec03fe1f11be6d4bb198c35c2697e1d4184e796e913ac902ad4d63799fc70f13",
+              "page": 6,
+              "quote": "$$w h e r e \\; \\theta : = \\beta ^ { ( p - 1 ) / k } \\in \\mathbb { F } _ { p } .$$",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/468/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=6",
+              "source_page_url": "https://eprint.iacr.org/2025/468.pdf#page=6"
+            },
+            {
+              "chunk_id": "87c04c03329fb13890e9c44c2741911aabc541a3616b6fd3aa2252577fce577e",
+              "page": 7,
+              "quote": "2. $M o r e \\ g e n e r a l l y , \\ f o r \\ 1 \\leq i \\leq k - 1 , \\ l e t \\ s _ { i } \\ : = C a r d \\{ 0 \\leq j \\leq k - 1 \\ \\mid \\theta ^ { j i } =$ $\\pm 2 ^ { l } ; \\ l \\ \\in \\mathbb { N } \\} . \\ T h e n , \\ f o r \\ a l l \\ 1 \\leq i \\leq k - 1 , \\ t h e \\ n u m b e r \\ o f \\ m u l t i p l i c a t i o n s \\ t o$ compute the pt -Frobenius map is\n\n$$\\ ( k - s _ { i } ) M .$$",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/468/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=7",
+              "source_page_url": "https://eprint.iacr.org/2025/468.pdf#page=7"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:14863a16b2fa3876a06baed4ee076b60d5fd2a46959d5e2b03bddf9f121f5938",
+              "kind": "assertion",
+              "label": "Optimized Frobenius and Cyclotomic Cubing for Enhanced Pairing Computation derives Finite-tower Frobenius representation and recursive counting"
+            },
+            {
+              "id": "concept:89da0ba1549bcdaa94ac1d9aa36526ae8d28106930d5362285b5ae2e8f181d4a",
+              "kind": "paper_concept",
+              "label": "Optimized Frobenius and Cyclotomic Cubing for Enhanced Pairing Computation"
+            },
+            {
+              "id": "assertion:e7a84c9f5c6ae36227327f7a103c80ab932fcb20e042ad16547934be2cc7b686",
+              "kind": "assertion",
+              "label": "Optimized Frobenius and Cyclotomic Cubing for Enhanced Pairing Computation derives Simple-extension Frobenius iteration count"
+            }
+          ]
+        },
+        {
+          "claim_id": "a99e8741ec1ae7299838919ace0a353beb263e90d70a77c92533130e99949d5c",
+          "paper_id": "2025/468",
+          "subject": "Optimized Frobenius and Cyclotomic Cubing for Enhanced Pairing Computation",
+          "relation": "states",
+          "object": "Theorem 33 two-level p-Frobenius count",
+          "attribution": "this paper",
+          "qualifiers": "For the stated two-level radical field tower, prime p and k1,k2 dividing p−1: (k1−s1)M+k1(k2−1)m_{k1,θ2}, where θ1=β1^((p−1)/k1), θ2=β2^((p−1)/k2), and s1 counts 0≤i≤k1−1 with θ1^i=±2^l, l in N. M is an Fp multiplication and m_{k1,θ2} multiplication by θ2 in Fp^k1.",
+          "evidence": [
+            {
+              "chunk_id": "87c04c03329fb13890e9c44c2741911aabc541a3616b6fd3aa2252577fce577e",
+              "page": 7,
+              "quote": "Let $p$ be a prime number and let $k _ { 1 } , k _ { 2 } \\in \\mathbb { N } ^ { * }$ be two integers such that $k _ { 1 } , k _ { 2 } \\mid p -$ 1.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/468/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=7",
+              "source_page_url": "https://eprint.iacr.org/2025/468.pdf#page=7"
+            },
+            {
+              "chunk_id": "11a67265131460bf86b7c698e51ecffa9543586ee6cc538d1371f28ec3dd9bc7",
+              "page": 8,
+              "quote": "$$w h e r e \\, \\theta _ { 1 } : = \\beta _ { 1 } ^ { ( p - 1 ) / k _ { 1 } } \\in \\mathbb { F } _ { p } , \\, \\theta _ { 2 } : = \\beta _ { 2 } ^ { ( p - 1 ) / k _ { 2 } } \\in \\mathbb { F } _ { p ^ { k } 1 } } \\, \\, a n d$$",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/468/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=8",
+              "source_page_url": "https://eprint.iacr.org/2025/468.pdf#page=8"
+            },
+            {
+              "chunk_id": "ba71478df9f61e885b70f622c02bd41464e3e6d010efa9bc38c8a90d5634aa4f",
+              "page": 9,
+              "quote": "Theorem 33 Using the same notations as in Proposition 32, the number of operations to compute the p-Frobenius map is\n\n(k1 − s1)M + k1(k2 − 1)mk1,θ2 ,\n\nwhere s1 = Card{0 ≤ i ≤ k1 − 1 | θ i 1 = ±2 l ; l ∈ N}.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/468/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=9",
+              "source_page_url": "https://eprint.iacr.org/2025/468.pdf#page=9"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:14863a16b2fa3876a06baed4ee076b60d5fd2a46959d5e2b03bddf9f121f5938",
+              "kind": "assertion",
+              "label": "Optimized Frobenius and Cyclotomic Cubing for Enhanced Pairing Computation derives Finite-tower Frobenius representation and recursive counting"
+            },
+            {
+              "id": "concept:89da0ba1549bcdaa94ac1d9aa36526ae8d28106930d5362285b5ae2e8f181d4a",
+              "kind": "paper_concept",
+              "label": "Optimized Frobenius and Cyclotomic Cubing for Enhanced Pairing Computation"
+            },
+            {
+              "id": "assertion:a99e8741ec1ae7299838919ace0a353beb263e90d70a77c92533130e99949d5c",
+              "kind": "assertion",
+              "label": "Optimized Frobenius and Cyclotomic Cubing for Enhanced Pairing Computation states Theorem 33 two-level p-Frobenius count"
+            }
+          ]
+        },
+        {
+          "claim_id": "9c0b58f574cea62cc6b081435af0120a2d137f3561ac8b339ea8eaada11f6ca2",
+          "paper_id": "2025/468",
+          "subject": "Optimized Frobenius and Cyclotomic Cubing for Enhanced Pairing Computation",
+          "relation": "uses technique",
+          "object": "Kronecker products of Frobenius matrices",
+          "attribution": "this paper",
+          "qualifiers": "For tower field extensions, the representative matrix is expressed using smaller matrices according to the field decomposition; the representation also simplifies operation-count analysis.",
+          "evidence": [
+            {
+              "chunk_id": "f64cb3869d2b49fe61be97700e530ac9c1dd81882b36f74b3f58bc324529fa96",
+              "page": 3,
+              "quote": "Frobenius computation in the finite field Fpk : we introduce a new method utilizing Kronecker product of matrices to perform more efficiently the Frobenius operation and simplifies the complexity analysis.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/468/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=3",
+              "source_page_url": "https://eprint.iacr.org/2025/468.pdf#page=3"
+            },
+            {
+              "chunk_id": "87c04c03329fb13890e9c44c2741911aabc541a3616b6fd3aa2252577fce577e",
+              "page": 7,
+              "quote": "Specifically, for a Frobenius map on a tower field extension, we write a representative matrix of the Frobenius map as a Kronecker product of smaller matrices, according to the decomposition of the finite field extension.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/468/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=7",
+              "source_page_url": "https://eprint.iacr.org/2025/468.pdf#page=7"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:14863a16b2fa3876a06baed4ee076b60d5fd2a46959d5e2b03bddf9f121f5938",
+              "kind": "assertion",
+              "label": "Optimized Frobenius and Cyclotomic Cubing for Enhanced Pairing Computation derives Finite-tower Frobenius representation and recursive counting"
+            },
+            {
+              "id": "concept:89da0ba1549bcdaa94ac1d9aa36526ae8d28106930d5362285b5ae2e8f181d4a",
+              "kind": "paper_concept",
+              "label": "Optimized Frobenius and Cyclotomic Cubing for Enhanced Pairing Computation"
+            },
+            {
+              "id": "assertion:9c0b58f574cea62cc6b081435af0120a2d137f3561ac8b339ea8eaada11f6ca2",
+              "kind": "assertion",
+              "label": "Optimized Frobenius and Cyclotomic Cubing for Enhanced Pairing Computation uses technique Kronecker products of Frobenius matrices"
+            }
+          ]
+        },
+        {
+          "claim_id": "77b7218d2cf7f835b8ad1a23e9281828d2bcb54638966dfcd580d824e770fbf5",
+          "paper_id": "2025/468",
+          "subject": "Optimized Frobenius and Cyclotomic Cubing for Enhanced Pairing Computation",
+          "relation": "uses technique",
+          "object": "Counting nontrivial Frobenius matrix multiplications",
+          "attribution": "this paper",
+          "qualifiers": "Multiplications by ±2^l for l in N are treated as inexpensive shifts and possible negation; other multiplications by θ^j are counted.",
+          "evidence": [
+            {
+              "chunk_id": "87c04c03329fb13890e9c44c2741911aabc541a3616b6fd3aa2252577fce577e",
+              "page": 7,
+              "quote": "Indeed, the complexity of the Frobenius operation is determined by counting the number of multiplications involving $\\theta ^ { j } \\neq \\pm 2 ^ { l } ,$ for $l \\in \\mathbb { N } .$ Multiplication by ±2t can be performed using bitwise shifts, combined with a negation step in the case of a multiplication by -21.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/468/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=7",
+              "source_page_url": "https://eprint.iacr.org/2025/468.pdf#page=7"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:14863a16b2fa3876a06baed4ee076b60d5fd2a46959d5e2b03bddf9f121f5938",
+              "kind": "assertion",
+              "label": "Optimized Frobenius and Cyclotomic Cubing for Enhanced Pairing Computation derives Finite-tower Frobenius representation and recursive counting"
+            },
+            {
+              "id": "concept:89da0ba1549bcdaa94ac1d9aa36526ae8d28106930d5362285b5ae2e8f181d4a",
+              "kind": "paper_concept",
+              "label": "Optimized Frobenius and Cyclotomic Cubing for Enhanced Pairing Computation"
+            },
+            {
+              "id": "assertion:77b7218d2cf7f835b8ad1a23e9281828d2bcb54638966dfcd580d824e770fbf5",
+              "kind": "assertion",
+              "label": "Optimized Frobenius and Cyclotomic Cubing for Enhanced Pairing Computation uses technique Counting nontrivial Frobenius matrix multiplications"
+            }
+          ]
+        },
+        {
+          "claim_id": "be3b5a346a8a669e0b8c4637c43d54a746c6e36529de749252ad9b0802a77019",
+          "paper_id": "2025/468",
+          "subject": "Optimized Frobenius and Cyclotomic Cubing for Enhanced Pairing Computation",
+          "relation": "analyzes",
+          "object": "Fp^15 Frobenius tower example",
+          "attribution": "this paper",
+          "qualifiers": "For the stated field tower u^5=7, v^3=u and 15 dividing p−1, the p^5- and p^10-Frobenius maps cost 10M each in the paper's count.",
+          "evidence": [
+            {
+              "chunk_id": "02d0baccfca7c432c6a197b16d38438b546984b1c96f37e1f070e7f83cb3caf8",
+              "page": 13,
+              "quote": "$\\mathbb { F } _ { p ^ { 5 } } = \\mathbb { F } _ { p } [ u ] ; \\quad \\mathrm { w i t h ~ } u ^ { 5 } = \\beta _ { 1 } = 7$ $\\mathbb { F } _ { p ^ { 1 5 } } = \\mathbb { F } _ { p ^ { 5 } } [ v ] ; \\quad \\mathrm { w i t h } ~ v ^ { 3 } = \\beta _ { 2 } = u \\in \\mathbb { F } _ { p ^ { 5 } } .$",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/468/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=13",
+              "source_page_url": "https://eprint.iacr.org/2025/468.pdf#page=13"
+            },
+            {
+              "chunk_id": "1c79b0f876a9eea24b51cb5248b2d41f043bd431516041a7b30b45d05275e04b",
+              "page": 14,
+              "quote": "$$2 . ~ T h e ~ c o m p u t a t i o n ~ o f ~ t h e ~ p ^ { 5 } ~ o r ~ p ^ { 1 0 } - F r o b e n i u s ~ m a p ~ c o s t s ~ 1 0 M .$$",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/468/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=14",
+              "source_page_url": "https://eprint.iacr.org/2025/468.pdf#page=14"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:14863a16b2fa3876a06baed4ee076b60d5fd2a46959d5e2b03bddf9f121f5938",
+              "kind": "assertion",
+              "label": "Optimized Frobenius and Cyclotomic Cubing for Enhanced Pairing Computation derives Finite-tower Frobenius representation and recursive counting"
+            },
+            {
+              "id": "concept:89da0ba1549bcdaa94ac1d9aa36526ae8d28106930d5362285b5ae2e8f181d4a",
+              "kind": "paper_concept",
+              "label": "Optimized Frobenius and Cyclotomic Cubing for Enhanced Pairing Computation"
+            },
+            {
+              "id": "assertion:be3b5a346a8a669e0b8c4637c43d54a746c6e36529de749252ad9b0802a77019",
+              "kind": "assertion",
+              "label": "Optimized Frobenius and Cyclotomic Cubing for Enhanced Pairing Computation analyzes Fp^15 Frobenius tower example"
+            }
+          ]
+        },
+        {
+          "claim_id": "f17c54870b75434c18524ce6a8732e19ead3aa3b6e8d48c8a825101f891bfddf",
+          "paper_id": "2025/468",
+          "subject": "Optimized Frobenius and Cyclotomic Cubing for Enhanced Pairing Computation",
+          "relation": "proposes",
+          "object": "Typical cubing by Chung–Hasan squaring and Karatsuba multiplication",
+          "attribution": "this paper",
+          "qualifiers": "For prime p, 3|k, k|(p−1), q=p^(k/3), and Fq³=Fq[x]/(x³−ξ) with ξ noncubic, the paper counts 8M_{k/3}+3S_{k/3}+23A_{k/3}+4m_{k/3,ξ}; Nanjo et al.'s count is 7M_{k/3}+5S_{k/3}+18A_{k/3}+4m_{k/3,ξ}. The source labels the cost as cubing in Fq although the element is represented in Fq³; relative cost depends on operation weights.",
+          "evidence": [
+            {
+              "chunk_id": "405a876c64c6b12870ad76bf2ae86efe7c4b3eb6c0b4fb325d4a7b7205543487",
+              "page": 15,
+              "quote": "In the following, let $p$ be a prime number and let $k \\in \\mathbb { N } ^ { * } ,$ divisible by 3, be such that $k \\mid ( p - 1 ) ,$ we denote $q = p ^ { k / 3 } .$ The cubic extension field of $\\mathbb { F } _ { q } , \\mathbb { F } _ { q ^ { 3 } }$ is defined as $\\mathbb { F } _ { q } [ x ] / ( x ^ { 3 } - \\xi ) ,$ where $\\xi$ is an element of $\\mathbb { F } _ { q } ^ { * }$ that does not have a cube $\\mathrm { r o o t }$ in $\\mathbb { F } _ { q } .$",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/468/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=15",
+              "source_page_url": "https://eprint.iacr.org/2025/468.pdf#page=15"
+            },
+            {
+              "chunk_id": "6f532b01d1e3be1ace379a3f99c7a47ff10545a74810a8707e81a7111ab16596",
+              "page": 16,
+              "quote": "By combining the Chung-Hasan method [13] for squaring calculations, and the Karatsuba method [21] for multiplication computations, we find that the complexity of computing a typical cubing in Fq is given by\n\n8Mk/3 + 3Sk/3 + 23Ak/3 + 4mk/3,ξ.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/468/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=16",
+              "source_page_url": "https://eprint.iacr.org/2025/468.pdf#page=16"
+            },
+            {
+              "chunk_id": "6f532b01d1e3be1ace379a3f99c7a47ff10545a74810a8707e81a7111ab16596",
+              "page": 16,
+              "quote": "<tr><td colspan=\"2\">Nanjo et al. [26] 7Mk/3 + 5Sk/3 + 18Ak/3 + 4mk/3,ξ</td></tr>",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/468/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=16",
+              "source_page_url": "https://eprint.iacr.org/2025/468.pdf#page=16"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:14863a16b2fa3876a06baed4ee076b60d5fd2a46959d5e2b03bddf9f121f5938",
+              "kind": "assertion",
+              "label": "Optimized Frobenius and Cyclotomic Cubing for Enhanced Pairing Computation derives Finite-tower Frobenius representation and recursive counting"
+            },
+            {
+              "id": "concept:89da0ba1549bcdaa94ac1d9aa36526ae8d28106930d5362285b5ae2e8f181d4a",
+              "kind": "paper_concept",
+              "label": "Optimized Frobenius and Cyclotomic Cubing for Enhanced Pairing Computation"
+            },
+            {
+              "id": "assertion:f17c54870b75434c18524ce6a8732e19ead3aa3b6e8d48c8a825101f891bfddf",
+              "kind": "assertion",
+              "label": "Optimized Frobenius and Cyclotomic Cubing for Enhanced Pairing Computation proposes Typical cubing by Chung–Hasan squaring and Karatsuba multiplication"
+            }
+          ]
+        },
+        {
+          "claim_id": "57a255a7945235879152b09a549bf0cc7601bd995fb132d48eb521e6518c9692",
+          "paper_id": "2025/468",
+          "subject": "Optimized Frobenius and Cyclotomic Cubing for Enhanced Pairing Computation",
+          "relation": "states",
+          "object": "Theorem 33 stated special-case counts",
+          "attribution": "this paper",
+          "qualifiers": "Under the two-level radical-tower hypotheses of Proposition 32, prime p and k1,k2 dividing p−1, the paper states (k1−s1+k1²(k2−1))M when θ2 is in Fp^k1\\Fp and (k1−s1+k1(k2−1))M when θ2 is in Fp; θ2=β2^((p−1)/k2) and s1 counts powers of θ1 equal to signed powers of two.",
+          "evidence": [
+            {
+              "chunk_id": "ba71478df9f61e885b70f622c02bd41464e3e6d010efa9bc38c8a90d5634aa4f",
+              "page": 9,
+              "quote": "• If θ2 ∈ Fp k1 \\ Fp, then mk1,θ2 = k1M, and the number of multiplications to compute the p-Frobenius map is\n\n(k1 − s1)M + k 1 2 (k2 − 1)M.\n\n• If θ2 ∈ Fp, then mθ2 = M, and the number of multiplications to compute the p-Frobenius map is\n\n(k1 − s1)M + k1(k2 − 1)M.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/468/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=9",
+              "source_page_url": "https://eprint.iacr.org/2025/468.pdf#page=9"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:14863a16b2fa3876a06baed4ee076b60d5fd2a46959d5e2b03bddf9f121f5938",
+              "kind": "assertion",
+              "label": "Optimized Frobenius and Cyclotomic Cubing for Enhanced Pairing Computation derives Finite-tower Frobenius representation and recursive counting"
+            },
+            {
+              "id": "concept:89da0ba1549bcdaa94ac1d9aa36526ae8d28106930d5362285b5ae2e8f181d4a",
+              "kind": "paper_concept",
+              "label": "Optimized Frobenius and Cyclotomic Cubing for Enhanced Pairing Computation"
+            },
+            {
+              "id": "assertion:57a255a7945235879152b09a549bf0cc7601bd995fb132d48eb521e6518c9692",
+              "kind": "assertion",
+              "label": "Optimized Frobenius and Cyclotomic Cubing for Enhanced Pairing Computation states Theorem 33 stated special-case counts"
+            }
+          ]
+        },
+        {
+          "claim_id": "5b5afbf8d48327379a746aff69806606ce215f553572c1134089a769967909fd",
+          "paper_id": "2025/468",
+          "subject": "Optimized Frobenius and Cyclotomic Cubing for Enhanced Pairing Computation",
+          "relation": "proposes",
+          "object": "Frobenius endomorphism computation and complexity analysis",
+          "attribution": "this paper",
+          "qualifiers": "For finite-field extensions Fp^k; the paper states that its results apply to BLS curves with specific embedding degrees.",
+          "evidence": [
+            {
+              "chunk_id": "cf7b11038d842259563f94670e83a1211ebdc7d1db9f0e500c8ff51bdeaf9632",
+              "page": 1,
+              "quote": "In this paper, we present a fast and efficient method for computing the Frobenius endomorphism in the finite field Fpk , along with an analysis of its computational complexity.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/468/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=1",
+              "source_page_url": "https://eprint.iacr.org/2025/468.pdf#page=1"
+            },
+            {
+              "chunk_id": "f64cb3869d2b49fe61be97700e530ac9c1dd81882b36f74b3f58bc324529fa96",
+              "page": 3,
+              "quote": "These new results can be applied to BLS curves with specific embedding degrees.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/468/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=3",
+              "source_page_url": "https://eprint.iacr.org/2025/468.pdf#page=3"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:14863a16b2fa3876a06baed4ee076b60d5fd2a46959d5e2b03bddf9f121f5938",
+              "kind": "assertion",
+              "label": "Optimized Frobenius and Cyclotomic Cubing for Enhanced Pairing Computation derives Finite-tower Frobenius representation and recursive counting"
+            },
+            {
+              "id": "concept:89da0ba1549bcdaa94ac1d9aa36526ae8d28106930d5362285b5ae2e8f181d4a",
+              "kind": "paper_concept",
+              "label": "Optimized Frobenius and Cyclotomic Cubing for Enhanced Pairing Computation"
+            },
+            {
+              "id": "assertion:5b5afbf8d48327379a746aff69806606ce215f553572c1134089a769967909fd",
+              "kind": "assertion",
+              "label": "Optimized Frobenius and Cyclotomic Cubing for Enhanced Pairing Computation proposes Frobenius endomorphism computation and complexity analysis"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

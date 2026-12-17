@@ -1,0 +1,26 @@
+**Short answer:** no bound can give H ≤ 850k for every fixed array with entries in [−16,16], because dense arrays break it almost surely. You need extra conditions on the array. The bound below uses the shared masks through Fourier analysis and gives those conditions. (The IACR graph command was blocked by the permission prompt, so this is from first principles.)
+
+**1. Counterexample.** Set every entry to 16. Then each z_i is a sum of 372 terms of ±16 with random signs, so σ² = 95,232. Each term of H then has mean about σ²/1024 + 1/12 ≈ 93, so E H ≈ 1.07×10⁷. The event H ≤ 850k is the rare one, not the failure. Paley–Zygmund turns this into a rigorous lower bound, using |32h| ≥ |z|−16.
+
+**2. Exact rounding split.** Write 32h = z − e with e ∈ [−16,15]. Then
+
+1024·H = Q − 2Σwze + Σwe², where Q = ‖z‖²_w and Σwe² ≤ 256·W.
+
+- **Triangle (worst case):** H ≤ (√Q + 16√W)²/1024, so you need Q ≤ 5.8×10⁸.
+- **Symmetry:** z is symmetric and e is a sawtooth function of z. By Poisson summation, E[ze] is controlled by φ_z(2πk/32) = ∏cos(2πk·a/32), which is tiny once σ ≫ 32. The one exception is k = 16 when the parity of z is fixed, and that costs only O(1) per coordinate. So on average the cross term vanishes and you need Q ≲ 8.4×10⁸. The 2^−185 tail of the cross term still needs the triangle bound, unless you prove separately that it concentrates.
+
+**3. Shared masks, via Fourier (the real gain).** Let Q = sᵀMs, where s holds the 372 signs. Evaluate at the 128 roots ω and define the 12×12 Gram matrix
+
+G(ω)_{rr′} = Σ_k w_{rk}(ω)·conj(w_{r′k}(ω)).
+
+Parseval gives λ_max(M) ≤ 2·Λ, where Λ = max_ω λ_max(G(ω)). This holds for any supports. √Q is convex and √(2Λ)-Lipschitz in s, so Talagrand's inequality gives, except with probability 2^−185:
+
+√Q ≤ √tr M + 60·√(2Λ)
+
+Here tr M = E Q, which lies between 31·Σ‖w_r‖² and 62·Σ‖w_r‖². The triangle bound would charge ‖w‖₁-type sums instead of a single top eigenvalue.
+
+**Conditions that are enough for H ≤ 850k:**
+- √tr M + 85√Λ ≤ 24,100 using the triangle bound for the cross term
+- or the same with 29,000 on the right, if you prove the cross term concentrates.
+
+**4. First-trial failure.** The first trial fails if some z_i lies outside [−528, 495], which is the same as h outside [−16, 15]. Hoeffding with a union bound over 2¹⁶ coordinates gives a failure rate ≤ 2^−185 when every σ_i² = Σ_{r,j} w_r[i−j]² ≤ 879. That is a mean square of about 2.4 per entry. Under that condition E Q ≤ 1.0×10⁸ and the H bound also holds with margin. So the per-coordinate variance condition is the one to prove for your arrays.

@@ -1,0 +1,33 @@
+{
+  "rows": {
+    "3": {
+      "outputs": 30,
+      "limit": 1296000,
+      "rank_bits": 22255,
+      "tail_bits": 351,
+      "uniform_bits": 351,
+      "ideal_bits": 306
+    },
+    "7": {
+      "outputs": 70,
+      "limit": 2870000,
+      "rank_bits": 247,
+      "tail_bits": 239,
+      "uniform_bits": 239,
+      "ideal_bits": 208
+    }
+  },
+  "unexposed": [
+    544,
+    512,
+    960,
+    960,
+    960,
+    960,
+    960,
+    960,
+    960,
+    960
+  ],
+  "prefix_scalars": 113664
+}

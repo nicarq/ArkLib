@@ -1,0 +1,50 @@
+[
+ {
+  "high": 1300000,
+  "groups": 1,
+  "extra_bits": 0,
+  "excess_bits": 173,
+  "exhaustion_bits": 172,
+  "millionths_of_target": 190540
+ },
+ {
+  "high": 1300000,
+  "groups": 1,
+  "extra_bits": 1,
+  "excess_bits": 172,
+  "exhaustion_bits": 171,
+  "millionths_of_target": 313989
+ },
+ {
+  "high": 1300000,
+  "groups": 1,
+  "extra_bits": 2,
+  "excess_bits": 171,
+  "exhaustion_bits": 170,
+  "millionths_of_target": 544830
+ },
+ {
+  "high": 1300000,
+  "groups": 2,
+  "extra_bits": 0,
+  "excess_bits": 155,
+  "exhaustion_bits": 155,
+  "millionths_of_target": 18723399687
+ },
+ {
+  "high": 1200000,
+  "groups": 2,
+  "extra_bits": 0,
+  "excess_bits": 176,
+  "exhaustion_bits": 173,
+  "millionths_of_target": 78345
+ },
+ {
+  "high": 1200000,
+  "groups": 2,
+  "extra_bits": 4,
+  "excess_bits": 172,
+  "exhaustion_bits": 172,
+  "millionths_of_target": 207226
+ }
+]

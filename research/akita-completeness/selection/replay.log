@@ -1,0 +1,79 @@
+refs/akita.pdf: OK
+refs/akita.txt: OK
+refs/cert_d128_w31_gamma13.json: OK
+refs/cert_d64_a31_b11_gamma18.json: OK
+refs/graph.json: OK
+refs/op_norm.rs: OK
+refs/paths.txt: OK
+refs/response_model.rs: OK
+refs/revision.txt: OK
+refs/schedule-catalog.tsv: OK
+refs/selective-l2-fold-security-sizing.md: OK
+refs/static_base.rs: OK
+refs/stream.rs: OK
+witness/input/admission.rs: OK
+witness/input/artifact.rs: OK
+witness/input/catalog.tsv: OK
+witness/input/config.rs: OK
+witness/input/decomposition.rs: OK
+witness/input/descriptor.rs: OK
+witness/input/fold_grind.rs: OK
+witness/input/fp32_dense.aks: OK
+witness/input/paths.txt: OK
+witness/input/signed_digit.rs: OK
+witness/input/witness.rs: OK
+rustc 1.99.1 (58cf8f9c3 2026-10-13)
+Python 3.15.2
+PASS. Independent Rust replay and L4 moment inequalities.
+PASS. Rank, energy, exposure and retry bounds.
+test_adaptive_leaf_projection (__main__.ProjectionTests.test_adaptive_leaf_projection) ... ok
+test_adaptivity_can_destroy_uniformity (__main__.ProjectionTests.test_adaptivity_can_destroy_uniformity) ... ok
+test_all_5904_slots_monomial (__main__.ProjectionTests.test_all_5904_slots_monomial) ... ok
+test_alternating_response (__main__.ProjectionTests.test_alternating_response) ... ok
+test_energy_threshold_is_material (__main__.ProjectionTests.test_energy_threshold_is_material) ... ok
+test_extreme_rank_charges (__main__.ProjectionTests.test_extreme_rank_charges) ... ok
+test_full_coefficient_occupancy_in_relaxation (__main__.ProjectionTests.test_full_coefficient_occupancy_in_relaxation) ... ok
+test_identical_rows (__main__.ProjectionTests.test_identical_rows) ... ok
+test_packed_energies (__main__.ProjectionTests.test_packed_energies) ... ok
+test_sampling_without_replacement (__main__.ProjectionTests.test_sampling_without_replacement) ... ok
+test_short_pair_limit (__main__.ProjectionTests.test_short_pair_limit) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.107s
+
+OK
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'AkitaProjection.shortPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaProjection.omittedCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaProjection.anyRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaProjection.integrateLeaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. Local extension checks.
+Checking selection/law.json
+Checking selection/reached.json
+Checking selection/distances.json
+Checking selection/tail.json
+test_bad_support_is_real (__main__.DigitMoments.test_bad_support_is_real) ... ok
+test_fourier_digit_masses (__main__.DigitMoments.test_fourier_digit_masses) ... ok
+test_tail_slack (__main__.DigitMoments.test_tail_slack) ... ok
+test_transform_histogram (__main__.DigitMoments.test_transform_histogram) ... ok
+test_uniform_moments_via_binomial_expansion (__main__.DigitMoments.test_uniform_moments_via_binomial_expansion) ... ok
+test_boundary_and_carry (__main__.ExactSelection.test_boundary_and_carry) ... ok
+test_colex_every_initial_segment (__main__.ExactSelection.test_colex_every_initial_segment) ... ok
+test_fixed_weight_sign_convolution (__main__.ExactSelection.test_fixed_weight_sign_convolution) ... ok
+test_packed_dense_and_zero (__main__.ExactSelection.test_packed_dense_and_zero) ... ok
+test_position_specific_bound (__main__.ExactSelection.test_position_specific_bound) ... ok
+test_selected_interval (__main__.ExactSelection.test_selected_interval) ... ok
+test_selection_exact_small_experiment (__main__.ExactSelection.test_selection_exact_small_experiment) ... ok
+test_side_information_rank_drop (__main__.ExactSelection.test_side_information_rank_drop) ... ok
+test_unfiltered_deterministic_parity (__main__.ExactSelection.test_unfiltered_deterministic_parity) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 4.613s
+
+OK
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'AkitaSelection.retryUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaSelection.selectionTV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaSelection.hingeBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaSelection.relaxationObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. Selection and conditional transition checks.

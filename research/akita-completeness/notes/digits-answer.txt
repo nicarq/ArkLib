@@ -1,0 +1,59 @@
+# A route to a rigorous low-energy digit certificate
+
+## 1. Treat the selection step as exact conditioning
+
+Model the nonce-to-challenge map as a random oracle and freeze the transcript. Then the first passing nonce has exactly the law of z conditioned on the event P (pass). Two inequalities follow:
+
+- **Expectations:** E[Φ | P] = E[Φ·1_P] / Pr[P].
+- **Tails:** Pr[Φ > t | P] ≤ Pr[Φ > t] / Pr[P].
+
+So any unconditional rare-event bound is paid for once, by a factor 1/p₀, where p₀ is a lower bound on Pr[P]. Over F folds, a union bound needs Pr[Φ > t] ≤ ε·p₀ / F.
+
+Do not average the conditional mean bound over histories. Prove the tail statement conditionally for each frozen history.
+
+## 2. Digit decomposition: carries live in residues
+
+Let r_m(x) be the centered residue of x mod m, with the same half-open convention as the digits. Then:
+
+- d_j(x) = (r_{b^{j+1}}(x) − r_{b^j}(x)) / b^j, for j < δ−1.
+- d_{δ−1} = (x − r_{b^{δ−1}}(x)) / b^{δ−1}.
+
+**Top digit.** This gives the pointwise bound d_{δ−1}² ≤ 2x²/b^{2(δ−1)} + 1/2. This is affine in x², and it holds deterministically on P because energy ≤ S.
+
+**Lower digits.** Each lower-digit energy is a bounded function g_j of z mod b^{j+1}. The carry pathology is entirely inside these g_j. That is exactly where Fourier analysis is exact.
+
+## 3. Proposed inequality: a pairwise character bound for the lower planes
+
+Let
+
+Ψ = Σ_k Σ_{j<δ−1} g_j(z_k mod b^{j+1}),
+
+summed over the d = 64 or 128 coefficients k, and let μ_j be the mean of g_j under the uniform distribution.
+
+**Mean term.** Write m = b^{j+1}. Then
+
+|E g_j(z_k) − μ_j| ≤ Σ_{t≠0} |ĝ_j(t)| · |E e(t·z_k / m)|.
+
+Since z_k = ⟨c, s^{(k)}⟩ is linear in the challenge, the character sum factors over the independent challenge blocks:
+
+E e(t·z_k / m) = Π_i E e(t·⟨c_i, s_i^{(k)}⟩ / m).
+
+For fixed-weight signed shells, each factor is an exact Krawtchouk-type sum. Bound it by its Poissonized product form plus a total-variation correction for the fixed weight.
+
+**Variance term.** Var(Ψ) is controlled by joint characters
+
+E e((t·z_k + t′·z_l) / m) = Π_i E e(⟨c_i, t·s_i^{(k)} + t′·s_i^{(l)}⟩ / m).
+
+These factor the same way. This is where your near-ideal covariance bound plugs in. Chebyshev, or a fourth-moment version for sharper tails, then gives Pr[Ψ > dΣμ_j + τ].
+
+**What is new.** The statement is a *pairwise character-sum anti-concentration of the response modulo b^{j+1}*. It is uniform over frozen s_i, with explicit dependence on how much of s lies in proper subgroups mod b^{j+1}. You must state it with a degenerate-s exception: if all s_i^{(k)} ≡ 0 mod 2^a, the characters do not decay. In that case shift the plane index instead of claiming uniformity.
+
+## 4. Optional: make it pointwise with a prover-only filter
+
+Add a prover-only filter "Ψ ≤ T" to the pass predicate. The verifier is unchanged, so the protocol is unchanged.
+
+- The certificate becomes deterministic for the next fold.
+- The cost is only the acceptance-rate drop, Pr[Ψ > T | P] ≤ Pr[Ψ > T] / p₀. Section 3 shows this is negligible.
+- Zero-knowledge or leakage must then be re-argued for the joint filter. Soundness is unaffected.
+
+**Recommendation:** use 3 to bound the rejection rate, and 4 to remove all conditioning from the certificate that the next fold consumes.

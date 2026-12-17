@@ -1,0 +1,14 @@
+**Private opinion (no tools needed):**
+
+The algebra is correct, with two caveats.
+
+**What holds.**
+- q = 2³²−99 ≡ 5 (mod 8), so X¹²⁸+1 splits over F_q exactly as (X⁶⁴−i)(X⁶⁴+i); your S-chunk a(1+iX⁶⁴) = i·a·(X⁶⁴−i) is precisely the ideal killed by the X⁶⁴=i projection. dim S = 1024m.
+- X⁶⁴ on R₂₀₄₈ moves a chunk's upper half into the next chunk's lower half (negated at the wrap). Your recurrence a_{k+1} = −a_k, a₀ = a₁₅ forces a₀ = −a₀ = 0, so S ∩ X⁶⁴S = 0. ✓
+- If U = T∩S then X⁶⁴U ⊂ T and X⁶⁴U ∩ U ⊂ X⁶⁴S ∩ S = 0, so 2·dim U ≤ dim T. Adding W: ((T+W)∩S)/(T∩S) injects into (T+W)/T, giving dim((T+W)∩S) ≤ dim T/2 + dim W. ✓ Tight (T = whole space).
+- T is an R-module (rows of multiplication-by-c matrices are coeff₀(rc·) functionals; conjugation preserves ideals), so X^{±64}-invariance holds.
+- Unit multiplier in R₁₂₈ (nonzero in both CRT slots) ⇒ blockwise bijective. ✓
+
+**What I cannot confirm.**
+1. The constants "256 choices per pivot in S" and "16 per pivot in T+W" are not derivable from the dimensions alone; they need the digit base and the exact pivot/prefix definition in Akita. The bound only halves free dimensions; translating that to per-coordinate choice counts requires that pivots are bounded digits, not F_q scalars (q ≈ 2³²).
+2. The bound is vacuous once dim T/2 + dim W ≥ 1024m, so it must be checked at the actual rank.

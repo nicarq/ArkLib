@@ -1,0 +1,24 @@
+**Verdict:** the arithmetic is right, but there are no spare bits, and a few hypotheses carry the argument. I didn't use the IACR search.
+
+**Margin**
+- The leftover hash lemma with leakage gives exactly what you claim. L leaks at most 2048 bits, so H̃∞(B | L) ≥ 6144. Then SD ≤ ½·2^{-(6144−4096)/2} = 2^{-1025}, so l1 ≤ 2^{-1024}.
+- This needs F to be exactly 2-universal (collision probability 2^{-4096}). Any ε-almost-universal excess costs bits directly.
+- The Markov split uses the whole margin: 760 + 264 = 1024. Any loss anywhere breaks it.
+
+**Hypotheses to state explicitly**
+1. **rho must be independent of B given (A,D).** If rho comes from Fiat–Shamir over anything that depends on B (the image hash, the nonce), the fixed-rho step fails. If rho depends on A, Markov over (A,rho) needs a union bound over rho.
+2. **Conditioning on (A,D), not just A.** This is fine only because B ⊥ (A,D) jointly. Say so, because offset(A,D) uses D.
+3. **Hölder after the swap.** Replace (L,F) by (L,U) before Hölder. If you do it after, the 2^{-760} error becomes (2^{-760})^{1/p}.
+4. **Bounded test function.** "2^{-760}·max" only works if the maximum exponential is finite and is small against the main term.
+5. **Image pairs need difference-universality.** Plain collision-universality gives Pr[H(B)=H(B′)]. You need Pr_H[H(B)−H(B′)=c] ≤ 2^{-n} for every shift c, because J_A(F_A(B)) − J_A(F_A(B′)) is a shift that depends on B. If H is linear, the two are the same. Also, the H taps must be independent of the F and J taps jointly, not just of F.
+6. **Digit masks** must be independent of (A,B) and must not feed into rho.
+
+**If B only has high min-entropy and depends on the setup**
+The simplest route is bounded leakage about the seed:
+- Model B's dependence on A as s bits about A. Condition on those s bits and take a union bound over the 2^s distributions, each independent of A. This multiplies the error by 2^s (the seed-dependent leftover hash lemma).
+- An entropy deficit d adds a further 2^{d/2}.
+- The new bound is 2^{-1024 + s + d/2}.
+
+Since the margin is already spent, you must enlarge F's input entropy or shrink its output by 2s + d bits, or move the split to 760 − s.
+
+The alternative is to resample F's key after B is fixed, which restores independence.

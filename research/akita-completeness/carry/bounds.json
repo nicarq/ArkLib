@@ -1,0 +1,106 @@
+{
+  "layout": {
+    "root_order": 1024,
+    "first_T_offset": 34340864,
+    "second_T_offset": 2023424,
+    "single_column_boundary_rows": [
+      67,
+      74,
+      78,
+      85,
+      89,
+      96,
+      100,
+      107
+    ],
+    "T2_early_windows": [
+      [
+        16,
+        4,
+        12
+      ],
+      [
+        17,
+        12,
+        20
+      ],
+      [
+        18,
+        20,
+        28
+      ],
+      [
+        19,
+        28,
+        36
+      ],
+      [
+        20,
+        36,
+        44
+      ],
+      [
+        21,
+        44,
+        52
+      ],
+      [
+        22,
+        52,
+        60
+      ]
+    ]
+  },
+  "nonce": {
+    "rows": [
+      {
+        "level": 0,
+        "overflow": [
+          112348,
+          149797
+        ],
+        "failure_per_10_billion": 32792826,
+        "retry_failure_bits": 32768
+      },
+      {
+        "level": 1,
+        "overflow": [
+          1912,
+          2185
+        ],
+        "failure_per_10_billion": 15,
+        "retry_failure_bits": 118784
+      },
+      {
+        "level": 2,
+        "overflow": [
+          1912,
+          2185
+        ],
+        "failure_per_10_billion": 47198061,
+        "retry_failure_bits": 28672
+      }
+    ],
+    "selected_density_ppm": 1008048,
+    "cumulative_TV_ppm": 7984
+  },
+  "rank": {
+    "full_rank_margin": 40960,
+    "edge_bits": 338,
+    "single_factor_bits": 1961,
+    "T2_bits": 19451
+  },
+  "energy": {
+    "T1_regular": 696000,
+    "T1_regular_bits": 218,
+    "T1_edge": 735000,
+    "T1_edge_bits": 247,
+    "T1_last": 1835008,
+    "T1_total": 78011008,
+    "T2_per_window": 449000,
+    "T2_per_window_bits": 223,
+    "T2_seven": 3143000,
+    "uniform_joint_bits": 211,
+    "ideal_joint_bits": 184
+  }
+}

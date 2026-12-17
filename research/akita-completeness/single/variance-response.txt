@@ -1,0 +1,14 @@
+**Private opinion — the lemma holds, with three caveats.**
+
+**Checks that pass.**
+- Unit: weight 31 odd ⇒ C(1)≡1 mod 2 ⇒ unit in Z₃₂[X]/(X¹²⁸+1). ✓
+- Conditional uniformity: [-8,7] is exactly uniform mod 16; (x,y)↦(x+y,x−y) is 2-to-1 onto the parity-matched coset; C bijects cosets of 2Z₁₆¹²⁸. ✓
+- Singleton factor for x uniform on 16 consecutive integers: |sin(uπ/2)|/(16|sin(uπ/32)|) — 0.638 at u≡±1, ≤0.215 at other odd u, **exactly 0** at even u∉{0} mod 32. ✓
+- Pairing argument: e even ∉{0,16}, f odd ⇒ e±f odd and 2e≢0,±2, so not both ±1; true joint ≤0.638·0.215≈0.137<0.638³. Two odd partners ⇒ 0; even-even partners ⇒ 0 unless both ≡0 mod 32. Exponent bookkeeping 3c_u+(2e−c_u)=2(c_u+e)=2d. ✓
+
+**Caveats.**
+1. "Odd frequencies r,s" omits frequency 16 (parity). ĝ(16)=16/32=0.5 for g=bal32²−85.5, so (16,16) and (odd,16) terms exist. Entry 16 is killed at singletons and at pairs with a zero partner, but survives at (16,16) pairs with factor 1 and at odd partners with ~0.063². Handle parity separately or include it.
+2. Proxy mean: E[max(l,16−l)²] = 150 (even class) / 149 (odd), not 85.5. The domination is sound but biased +64 per site; a tail at thresholds below Σw_i·64 above target is vacuous. Fine only if the threshold is far out.
+3. d can be 1 (A an h-progression gives |A∩(A+h)|=30), so 0.638² per character for 4 matched s per r; the lemma needs the sum over r,s weighted by |ĝ(r)ĝ(s)| to close, not just the per-term bound.
+
+The Z₂₅₆ antipodal trick correctly maps sign-mismatched common positions to "exclusive" ones, consistent with your physical case split.

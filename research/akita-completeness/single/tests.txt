@@ -1,0 +1,19 @@
+test_aligned_frequency_weight (__main__.Single.test_aligned_frequency_weight) ... ok
+test_antipodal_sumset (__main__.Single.test_antipodal_sumset) ... ok
+test_cap_pointwise (__main__.Single.test_cap_pointwise) ... ok
+test_conditional_parity (__main__.Single.test_conditional_parity) ... ok
+test_limits (__main__.Single.test_limits) ... ok
+test_matched_energy (__main__.Single.test_matched_energy) ... ok
+test_odd_even_pair (__main__.Single.test_odd_even_pair) ... ok
+test_proxy_for_both_parities (__main__.Single.test_proxy_for_both_parities) ... ok
+test_proxy_mgf (__main__.Single.test_proxy_mgf) ... ok
+test_restriction_of_variance (__main__.Single.test_restriction_of_variance) ... ok
+test_run_encoding (__main__.Single.test_run_encoding) ... ok
+test_shift_histogram (__main__.Single.test_shift_histogram) ... ok
+test_signed_product (__main__.Single.test_signed_product) ... ok
+test_two_site_character (__main__.Single.test_two_site_character) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.543s
+
+OK

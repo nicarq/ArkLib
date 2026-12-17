@@ -1,0 +1,256 @@
+refs/akita.pdf: OK
+refs/akita.txt: OK
+refs/cert_d128_w31_gamma13.json: OK
+refs/cert_d64_a31_b11_gamma18.json: OK
+refs/graph.json: OK
+refs/op_norm.rs: OK
+refs/paths.txt: OK
+refs/response_model.rs: OK
+refs/revision.txt: OK
+refs/schedule-catalog.tsv: OK
+refs/selective-l2-fold-security-sizing.md: OK
+refs/static_base.rs: OK
+refs/stream.rs: OK
+witness/input/admission.rs: OK
+witness/input/artifact.rs: OK
+witness/input/catalog.tsv: OK
+witness/input/config.rs: OK
+witness/input/decomposition.rs: OK
+witness/input/descriptor.rs: OK
+witness/input/fold_grind.rs: OK
+witness/input/fp32_dense.aks: OK
+witness/input/paths.txt: OK
+witness/input/signed_digit.rs: OK
+witness/input/witness.rs: OK
+rustc 1.99.1 (58cf8f9c3 2026-10-13)
+Python 3.15.2
+PASS. Independent Rust replay and L4 moment inequalities.
+PASS. Rank, energy, exposure and retry bounds.
+test_adaptive_leaf_projection (__main__.ProjectionTests.test_adaptive_leaf_projection) ... ok
+test_adaptivity_can_destroy_uniformity (__main__.ProjectionTests.test_adaptivity_can_destroy_uniformity) ... ok
+test_all_5904_slots_monomial (__main__.ProjectionTests.test_all_5904_slots_monomial) ... ok
+test_alternating_response (__main__.ProjectionTests.test_alternating_response) ... ok
+test_energy_threshold_is_material (__main__.ProjectionTests.test_energy_threshold_is_material) ... ok
+test_extreme_rank_charges (__main__.ProjectionTests.test_extreme_rank_charges) ... ok
+test_full_coefficient_occupancy_in_relaxation (__main__.ProjectionTests.test_full_coefficient_occupancy_in_relaxation) ... ok
+test_identical_rows (__main__.ProjectionTests.test_identical_rows) ... ok
+test_packed_energies (__main__.ProjectionTests.test_packed_energies) ... ok
+test_sampling_without_replacement (__main__.ProjectionTests.test_sampling_without_replacement) ... ok
+test_short_pair_limit (__main__.ProjectionTests.test_short_pair_limit) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.128s
+
+OK
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'AkitaProjection.shortPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaProjection.omittedCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaProjection.anyRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaProjection.integrateLeaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. Local extension checks.
+Checking selection/law.json
+Checking selection/reached.json
+Checking selection/distances.json
+Checking selection/tail.json
+test_bad_support_is_real (__main__.DigitMoments.test_bad_support_is_real) ... ok
+test_fourier_digit_masses (__main__.DigitMoments.test_fourier_digit_masses) ... ok
+test_tail_slack (__main__.DigitMoments.test_tail_slack) ... ok
+test_transform_histogram (__main__.DigitMoments.test_transform_histogram) ... ok
+test_uniform_moments_via_binomial_expansion (__main__.DigitMoments.test_uniform_moments_via_binomial_expansion) ... ok
+test_boundary_and_carry (__main__.ExactSelection.test_boundary_and_carry) ... ok
+test_colex_every_initial_segment (__main__.ExactSelection.test_colex_every_initial_segment) ... ok
+test_fixed_weight_sign_convolution (__main__.ExactSelection.test_fixed_weight_sign_convolution) ... ok
+test_packed_dense_and_zero (__main__.ExactSelection.test_packed_dense_and_zero) ... ok
+test_position_specific_bound (__main__.ExactSelection.test_position_specific_bound) ... ok
+test_selected_interval (__main__.ExactSelection.test_selected_interval) ... ok
+test_selection_exact_small_experiment (__main__.ExactSelection.test_selection_exact_small_experiment) ... ok
+test_side_information_rank_drop (__main__.ExactSelection.test_side_information_rank_drop) ... ok
+test_unfiltered_deterministic_parity (__main__.ExactSelection.test_unfiltered_deterministic_parity) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 5.424s
+
+OK
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'AkitaSelection.retryUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaSelection.selectionTV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaSelection.hingeBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaSelection.relaxationObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. Selection and conditional transition checks.
+Comparing nonzero compression replays and setup projections.
+test_dense_two_images (__main__.Compression.test_dense_two_images) ... ok
+test_digit_layout (__main__.Compression.test_digit_layout) ... ok
+test_family_mass (__main__.Compression.test_family_mass) ... ok
+test_independent_negacyclic (__main__.Compression.test_independent_negacyclic) ... ok
+test_index_windows (__main__.Compression.test_index_windows) ... ok
+test_outer_surjectivity_alone_fails (__main__.Compression.test_outer_surjectivity_alone_fails) ... ok
+test_prior_kernel_can_be_coupled (__main__.Compression.test_prior_kernel_can_be_coupled) ... ok
+test_proper_CRT_pivot (__main__.Compression.test_proper_CRT_pivot) ... ok
+test_root_identifies_entire_A2 (__main__.Compression.test_root_identifies_entire_A2) ... ok
+test_slices_may_have_different_ranks (__main__.Compression.test_slices_may_have_different_ranks) ... ok
+test_sparse_threshold (__main__.Compression.test_sparse_threshold) ... ok
+test_synthetic_intermediate (__main__.Compression.test_synthetic_intermediate) ... ok
+test_three_free_bit_planes (__main__.Compression.test_three_free_bit_planes) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 1.339s
+
+OK
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'AkitaCompression.sliceMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaCompression.adaptiveOutput' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaCompression.translatedOutput' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. Shared setup, adaptive images and compression.
+Checking carry/bounds.json
+Checking carry/aligned.json
+Checking carry/blocks.json
+test_128th_moment_two_methods (__main__.Carry.test_128th_moment_two_methods) ... ok
+test_aligned_window_by_addresses (__main__.Carry.test_aligned_window_by_addresses) ... ok
+test_chernoff_independent (__main__.Carry.test_chernoff_independent) ... ok
+test_coding_affine_dependent_outputs (__main__.Carry.test_coding_affine_dependent_outputs) ... ok
+test_coefficient_differences_are_units (__main__.Carry.test_coefficient_differences_are_units) ... ok
+test_colex_mixture (__main__.Carry.test_colex_mixture) ... ok
+test_coverage (__main__.Carry.test_coverage) ... ok
+test_digit_weight_mean (__main__.Carry.test_digit_weight_mean) ... ok
+test_disclosure_can_break_independence (__main__.Carry.test_disclosure_can_break_independence) ... ok
+test_edge_support_count (__main__.Carry.test_edge_support_count) ... ok
+test_factor_degrees_and_injectivity (__main__.Carry.test_factor_degrees_and_injectivity) ... ok
+test_local_rank_is_the_relevant_rank (__main__.Carry.test_local_rank_is_the_relevant_rank) ... ok
+test_mgf_by_symmetric_polynomial (__main__.Carry.test_mgf_by_symmetric_polynomial) ... ok
+test_packed_weight (__main__.Carry.test_packed_weight) ... ok
+test_partial_observation (__main__.Carry.test_partial_observation) ... ok
+test_root_boundary_chunks (__main__.Carry.test_root_boundary_chunks) ... ok
+test_selection_path_domination (__main__.Carry.test_selection_path_domination) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 1.212s
+
+OK
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'AkitaCarry.pivotBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaCarry.localAverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. Local observations, early retries and energy certificates.
+Checking joint/rows.json
+Checking joint/admission.json
+Checking joint/tails.json
+...............
+----------------------------------------------------------------------
+Ran 15 tests in 1.001s
+
+OK
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'AkitaJoint.totalEnergyThreeGroups' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaJoint.flatten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaJoint.highDigits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaJoint.totalEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. Multirow certificates and finite energy inequalities.
+Checking rank/bounds.json
+....................
+----------------------------------------------------------------------
+Ran 20 tests in 4.497s
+
+OK
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'AkitaRank.replaceSigned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaRank.supportBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaRank.exceptionalMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaRank.restrictedMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaRank.twoAdicLift' depends on axioms: [propext]
+'AkitaRank.compressedBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. Reduced randomness, signed supports and repeated rows.
+Checking placement/bounds.json
+test_affine_prefix_count (__main__.Placement.test_affine_prefix_count) ... ok
+test_crt_inverse (__main__.Placement.test_crt_inverse) ... ok
+test_dimension_controls (__main__.Placement.test_dimension_controls) ... ok
+test_full_arithmetic (__main__.Placement.test_full_arithmetic) ... ok
+test_no_cyclic_shortcut (__main__.Placement.test_no_cyclic_shortcut) ... ok
+test_no_hidden_overlap (__main__.Placement.test_no_hidden_overlap) ... ok
+test_offsets (__main__.Placement.test_offsets) ... ok
+test_scalar_dual_without_field_line (__main__.Placement.test_scalar_dual_without_field_line) ... ok
+test_shift_basis (__main__.Placement.test_shift_basis) ... ok
+test_translation_identity (__main__.Placement.test_translation_identity) ... ok
+test_whole_root_support (__main__.Placement.test_whole_root_support) ... ok
+test_windows (__main__.Placement.test_windows) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 5.654s
+
+OK
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'AkitaPlacement.shiftSeparation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaPlacement.sumOfPivotBounds' depends on axioms: [propext, Quot.sound]
+'AkitaPlacement.packedProjection' depends on axioms: [propext, Quot.sound]
+'AkitaPlacement.recoverProjection' depends on axioms: [propext, Quot.sound]
+'AkitaPlacement.normZero' depends on axioms: [propext, Quot.sound]
+'AkitaPlacement.triangularCard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaPlacement.dualPairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. Placement, shared prefix, conditional rank and compression counts.
+test_aligned_frequency_weight (__main__.Single.test_aligned_frequency_weight) ... ok
+test_antipodal_sumset (__main__.Single.test_antipodal_sumset) ... ok
+test_cap_pointwise (__main__.Single.test_cap_pointwise) ... ok
+test_conditional_parity (__main__.Single.test_conditional_parity) ... ok
+test_limits (__main__.Single.test_limits) ... ok
+test_matched_energy (__main__.Single.test_matched_energy) ... ok
+test_mixed_positions (__main__.Single.test_mixed_positions) ... ok
+test_odd_even_pair (__main__.Single.test_odd_even_pair) ... ok
+test_proxy_for_both_parities (__main__.Single.test_proxy_for_both_parities) ... ok
+test_proxy_mgf (__main__.Single.test_proxy_mgf) ... ok
+test_restriction_of_variance (__main__.Single.test_restriction_of_variance) ... ok
+test_run_encoding (__main__.Single.test_run_encoding) ... ok
+test_shift_histogram (__main__.Single.test_shift_histogram) ... ok
+test_signed_product (__main__.Single.test_signed_product) ... ok
+test_two_site_character (__main__.Single.test_two_site_character) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.591s
+
+OK
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'AkitaSingle.upperDigit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaSingle.runCount' does not depend on any axioms
+'AkitaSingle.pairExponent' depends on axioms: [propext, Quot.sound]
+'AkitaSingle.pairCancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaSingle.excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaSingle.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaSingle.gramBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. Single-row low-plane concentration and conditional L4 admission.
+................
+----------------------------------------------------------------------
+Ran 16 tests in 0.279s
+
+OK
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'AkitaImages.powerRemainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaImages.productMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaImages.centeredPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaImages.sparse' depends on axioms: [propext, Quot.sound]
+'AkitaImages.anchor' depends on axioms: [propext, Quot.sound]
+'AkitaImages.weakRow' depends on axioms: [propext, Quot.sound]
+PASS. Image, partial-opening, sparse and conditional joint certificates.
+...................
+----------------------------------------------------------------------
+Ran 19 tests in 1.743s
+
+OK
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'AkitaTrio.splitWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaTrio.positionCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaTrio.collisionIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaTrio.averageTV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaTrio.capRemainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaTrio.tangentBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaTrio.budget' depends on axioms: [propext, Quot.sound]
+PASS. Three-row images, partials and response under shared setup.
+................
+----------------------------------------------------------------------
+Ran 16 tests in 0.554s
+
+OK
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'AkitaSuffix.centeredFiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaSuffix.l1FromSquares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaSuffix.fiberHash' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaSuffix.shiftBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaSuffix.ratioWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaSuffix.budget' depends on axioms: [propext, Quot.sound]
+PASS. Four-row comparison, suffix leakage and residual model arithmetic.

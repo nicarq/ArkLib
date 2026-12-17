@@ -1,0 +1,13 @@
+Mostly right, with three places I would tighten.
+
+1. Ring arithmetic. Z_4[X]/(X^128+1) is the chain ring Z[ζ_256]/(π^256) with π = X+1; (X+1)^128 ≡ 2X^64 mod 4 since v_2(C(128,j)) = 7 − v_2(j) is 1 only at j = 64. So t' with mod‑2 valuation m < 128 has kernel exactly 2^m, and P[t'G = h] ≤ 2^m · maxatom(G mod 4). Correct.
+
+2. Character of x. Σ_{x=−8}^{7} e(hx/32) vanishes for every even h ≢ 0 (mod 32) and has modulus 1/(16 sin(πh/32)) for odd h, maximised at h = ±1 to 0.638. So the surviving pattern is exactly "odd on w slots, 0 mod 32 elsewhere", each parity pattern has 2^w lifts, and the factor 0.638^w is a valid uniform bound. Correct; it is loose for odd h far from ±1 but you cannot use that without knowing h.
+
+3. The atom bound is where I would push back. The Fourier‑triangle plus Hölder across bijective U_i is fine: Σ_θ Π_i|ĝ(U_i^Tθ)| ≤ Σ_θ|ĝ(θ)|^k, and maxatom ≤ 4^−128·Σ|ĝ_G| with B dropping out as a phase. But the claimed per‑C coefficient |ĝ(θ)| ≤ [z^31](1+z)^a(1−z)^b/2^98, independent of the c entries equal to ±1, is not a bound for arbitrary sign structure (take θ ≡ 1 everywhere with all‑positive signs: |ĝ| = 1, the formula gives 0). It holds only if signs are uniform and independent of the support — and then it is far too generous: with uniform signs, E[i^{±s}] = 0, so every θ with a ±1 entry kills the coefficient exactly, only c = 0 survives, and Σ_b C(128,b)|K_31(b)/C(128,31)|^k is ≈ 2 at k = 8 and ≈ 10 at k = 6, i.e. atoms near 2^−255 / 2^−252 rather than 2^−219 / 2^−202. So either state the sign model and get ~35 more bits, or justify the c‑slot bound separately. Also U_i and t must be fixed before C_i; adaptive U_i breaks the Hölder transfer.
+
+Under your current formula each exact copy is worth roughly 8–9 bits in this range (dominant c ≈ 40 term). My estimate: k = 4 ≈ 176–180 bits, k = 5 ≈ 191, k = 6 ≈ 202. The 2^m·2^w·0.638^w factors are k‑independent, so the gain is purely in the atom. With uniform signs the k‑dependence collapses: even k = 4 gives ≈ 2^−250.
+
+4. Moment transfer. E[L·1_A] ≤ (E L^10)^{1/10}·P(A)^{9/10} = 2^{0.6}P(A)^{0.9} is Hölder. Your mixed form m·2^{0.6−0.9u} (m to the first power) is only valid if the band event is conditionally independent of (L, tail) given the source label and P[band | label] ≤ m holds label‑wise; that is what E[L^r 1_band] ≤ 64m encodes. Without that independence you must write m^{0.9}·2^{0.6−0.9u}.
+
+Also remember s ≥ 1 needs atoms mod 2^{5−s}, which are weaker; s = 4 reduces to a mod‑2 atom and may dominate the union over t.

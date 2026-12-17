@@ -1,0 +1,10 @@
+test 0 b234f4ef7cea3c7643742e90b2494f8423da52a004d18dafe97d8e660316f170
+masks 4490fb0229413610759587ec4be04e15d709f3c6083f6ec38b2dae319ed292fa
+Recovered the previous zero-selector moment file byte for byte.
+Reconstructed the nonzero openings and a shared perturbation using separate polynomial arithmetic.
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.747s
+
+OK
+Passed all finite tests, probability arithmetic and Lean checks.

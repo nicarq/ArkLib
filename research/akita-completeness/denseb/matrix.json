@@ -1,0 +1,2025 @@
+{
+  "query": "rank of matrices with linear constraints independent entries anti concentration random polynomial convolution finite fields",
+  "page": 1,
+  "limit": 5,
+  "total_results": 35,
+  "next_page": 2,
+  "next_page_url": "http://192.168.1.112:8765/v1/graph/search?q=rank+of+matrices+with+linear+constraints+independent+entries+anti+concentration+random+polynomial+convolution+finite+fields&limit=5&page=2&snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+  "snapshot": "f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+  "coverage": {
+    "cohort": "superneo-plus-recent-iacr-9000-v1",
+    "papers": 9001,
+    "claims": 261563,
+    "status": "research preview"
+  },
+  "ranking": {
+    "method": "bm25+denseon+graph",
+    "rrf_k": 60,
+    "candidates_per_method": 100,
+    "starting_claims": 50,
+    "reserved_graph_papers": 0
+  },
+  "results": [
+    {
+      "rank": 1,
+      "id": "2026/1550",
+      "title": "Algorithms for Sparse LWE and LPN with Small Secrets",
+      "pdf_sha256": "aa0391a99113a3b5526268eba2e073a34dc58448e0cdd84556b4a9655c44669b",
+      "source_url": "https://eprint.iacr.org/2026/1550",
+      "download_url": "http://192.168.1.112:8765/v1/papers/2026/1550/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+      "route": "matched_claim",
+      "score_type": "claim_rrf",
+      "score": 0.0287391216352965,
+      "path": [],
+      "claims": [
+        {
+          "claim_id": "3cdf3866c330e26331f0536191c9f1c4322b519a84b9cce6832f2be9ddfd2477",
+          "paper_id": "2026/1550",
+          "subject": "DISTINGUISH-LPN-INSTANCE",
+          "relation": "uses technique",
+          "object": "block-bivariate polynomial anti-concentration",
+          "attribution": "this paper",
+          "qualifiers": "For planted sparse LPN, extends the block-linear framework of Gupta, He, O'Donnell and Singer; the special polynomial analysis requires E[Y^d]=E[Y] for d∈[q−1] and uses continuous auxiliary noise. The random case uses a second-moment bound.",
+          "evidence": [
+            {
+              "chunk_id": "3280f6e48409b314165734f0323b1432123f6678acbb7ea64f162534e2f920b6",
+              "page": 27,
+              "quote": "For the random case, we are able to use the second moment method to show an upper bound on P c∈C χ(c Tb) . For the planted case, we show anti-concentration of P c∈C χ(c Tb) around 0. We use an analogous idea as [GHOS26] of developing anti-concentration results for a certain class of polynomials.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1550/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=27",
+              "source_page_url": "https://eprint.iacr.org/2026/1550.pdf#page=27"
+            },
+            {
+              "chunk_id": "3280f6e48409b314165734f0323b1432123f6678acbb7ea64f162534e2f920b6",
+              "page": 27,
+              "quote": "For our purpose, we will give an anti-concentration result for block-bivariate polynomials. We will reduce this task for block-bivariate polynomials to a similar task for linear polynomials. We will need to impose a special condition on such a block-bivariate polynomial: E[Y d ] = E[Y ] for all d ∈ [q − 1].",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1550/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=27",
+              "source_page_url": "https://eprint.iacr.org/2026/1550.pdf#page=27"
+            },
+            {
+              "chunk_id": "3280f6e48409b314165734f0323b1432123f6678acbb7ea64f162534e2f920b6",
+              "page": 27,
+              "quote": "we will add continuous noise to our random variables of interest {Yi = χ(bi)}, which is done by the random variables {Xi}i∈[m]",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1550/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=27",
+              "source_page_url": "https://eprint.iacr.org/2026/1550.pdf#page=27"
+            }
+          ]
+        },
+        {
+          "claim_id": "1bee244555ab1dda3146b6142208a869e747b39bff0d7570879775f578de264d",
+          "paper_id": "2026/1550",
+          "subject": "Algorithms for Sparse LWE and LPN with Small Secrets",
+          "relation": "proves",
+          "object": "block-bivariate polynomial anti-concentration bound",
+          "attribution": "this paper",
+          "qualifiers": "Generalizes the block-linear Proposition 30 of Gupta, He, O'Donnell and Singer. For m,T≥1, partition π of [m], D on [0,1] with density ≤1, D′ on the complex unit disk with E[Y^d]=E[Y]∈R>0 for all d∈[q−1], and π-block-bivariate P of total degree ≤T with exponents di∈[q−1], let µ=E[P] under independent iid X∼D and Y∼D′. The paper states Pr[|P|<Canti^(−10T)|µ|]≤0.9^T for an absolute constant Canti.",
+          "evidence": [
+            {
+              "chunk_id": "2e273a7799eeb5c74e5cedd8c485ac08f280059a57697ffd1fadf557b339e0e5",
+              "page": 39,
+              "quote": "This Proposition considered block linear polynomials, however we extend it to block bivariate polynomials in a special case for our purpose.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1550/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=39",
+              "source_page_url": "https://eprint.iacr.org/2026/1550.pdf#page=39"
+            },
+            {
+              "chunk_id": "2e273a7799eeb5c74e5cedd8c485ac08f280059a57697ffd1fadf557b339e0e5",
+              "page": 39,
+              "quote": "Let D be a distribution on [0, 1] with probability density fD ≤ 1. Let D′ be another distribution on {x ∈ C : |x| ≤ 1}. Furthermore, for Y ∼ D′ we have E[Y d ] = E[Y ] ∈ R>0 for all d ∈ [q − 1]. Fix integers m, T ≥ 1 and a partition π = (π1, . . . , πT ) of [m].",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1550/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=39",
+              "source_page_url": "https://eprint.iacr.org/2026/1550.pdf#page=39"
+            },
+            {
+              "chunk_id": "2e273a7799eeb5c74e5cedd8c485ac08f280059a57697ffd1fadf557b339e0e5",
+              "page": 39,
+              "quote": "Then for an absolute constant Canti:\n\nX iidDY Pr iidD′ h |P(X1, . . . , Xm, Y1, . . . , Ym)| < C−10T anti |µ| i ≤ 0.9 T .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1550/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=39",
+              "source_page_url": "https://eprint.iacr.org/2026/1550.pdf#page=39"
+            },
+            {
+              "chunk_id": "2e273a7799eeb5c74e5cedd8c485ac08f280059a57697ffd1fadf557b339e0e5",
+              "page": 39,
+              "quote": "be a π-block-bivariate polynomial of total degree ≤ T, such that the exponents di ∈ [q − 1]. Define µ := E X iid∼DY iid∼D′ [P(X1, . . . , Xm, Y1, . . . , Ym)]",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1550/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=39",
+              "source_page_url": "https://eprint.iacr.org/2026/1550.pdf#page=39"
+            }
+          ]
+        }
+      ],
+      "supporting_claims": [
+        {
+          "claim_id": "2fbb78877b385ddb56bd2b7a96c639414d78cfab0a549c9d60b274a3e323ddae",
+          "paper_id": "2026/1550",
+          "subject": "DISTINGUISH-LPN-INSTANCE",
+          "relation": "attacks",
+          "object": "small-secret sparse LPN over Zq",
+          "attribution": "this paper",
+          "qualifiers": "For semirandom coefficient rows and independent noise with mass 1−µ at zero and µ/(q−1) at each nonzero value, combines character statistics χ(cᵀb) from distinct nontrivial relaxed SIS vectors with ∥Aᵀc∥1≤R and ∥c∥1≤2T; a single noise sum can be close to uniform.",
+          "evidence": [
+            {
+              "chunk_id": "ae579f50747b2ae7e2501553e641a1ee1ae60815b822c7638ca9b045d840a20b",
+              "page": 26,
+              "quote": "Secondly, the distributions of c Te and c Tb for b ← Unif(Z q m ) can be statistically very close if c has even moderately many non-zero entries.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1550/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=26",
+              "source_page_url": "https://eprint.iacr.org/2026/1550.pdf#page=26"
+            },
+            {
+              "chunk_id": "ae579f50747b2ae7e2501553e641a1ee1ae60815b822c7638ca9b045d840a20b",
+              "page": 26,
+              "quote": "To mitigate this issue, we will obtain multiple distinct instances C of c ∈ Z q m .\n\nOverall, we will distinguish based on the quantity: P c∈C χ(c Tb).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1550/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=26",
+              "source_page_url": "https://eprint.iacr.org/2026/1550.pdf#page=26"
+            },
+            {
+              "chunk_id": "ae579f50747b2ae7e2501553e641a1ee1ae60815b822c7638ca9b045d840a20b",
+              "page": 26,
+              "quote": "a collection C = {c ∈ Z q } of distinct m non-trivial c ∈ Z q m such that ATc 1 ≤ R and ∥c∥1 ≤ 2T",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1550/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=26",
+              "source_page_url": "https://eprint.iacr.org/2026/1550.pdf#page=26"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:3cdf3866c330e26331f0536191c9f1c4322b519a84b9cce6832f2be9ddfd2477",
+              "kind": "assertion",
+              "label": "DISTINGUISH-LPN-INSTANCE uses technique block-bivariate polynomial anti-concentration"
+            },
+            {
+              "id": "concept:d4d5ba79667eda0222891304609e3f5944133254c680837fd648588e50ed6d81",
+              "kind": "paper_concept",
+              "label": "DISTINGUISH-LPN-INSTANCE"
+            },
+            {
+              "id": "assertion:2fbb78877b385ddb56bd2b7a96c639414d78cfab0a549c9d60b274a3e323ddae",
+              "kind": "assertion",
+              "label": "DISTINGUISH-LPN-INSTANCE attacks small-secret sparse LPN over Zq"
+            }
+          ]
+        },
+        {
+          "claim_id": "651fe022dac40bad81e74008431e28c1b3dcd6e1c4fe7b23ecd71ca03bf88995",
+          "paper_id": "2026/1550",
+          "subject": "Algorithms for Sparse LWE and LPN with Small Secrets",
+          "relation": "proposes",
+          "object": "decisional sparse LWE and LPN sample–runtime tradeoffs",
+          "attribution": "this paper",
+          "qualifiers": "Over Zq with a bounded ℓ∞ secret; the distinguishing model permits semirandom coefficient matrices with arbitrary k-sparse rows. The task distinguishes independent uniform right-hand sides from planted noisy equations, not key recovery.",
+          "evidence": [
+            {
+              "chunk_id": "e4f2b07b1eb7571077dcefd977fcb7eeb8f90126a356136294d65d275bc01bf7",
+              "page": 1,
+              "quote": "We present new sample-runtime tradeoffs for the decisional sparse Learning With Errors (LWE) and sparse Learning Parity with Noise (LPN) problems over Zq, specifically in regimes where the secret vector is constrained by a small l∞ norm.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1550/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=1",
+              "source_page_url": "https://eprint.iacr.org/2026/1550.pdf#page=1"
+            },
+            {
+              "chunk_id": "bc8d1fee8876822d78ad7a028ea06f21da0c4dfdbb2fc696431f57e47539c439",
+              "page": 11,
+              "quote": "Note that (unlike [ABK26]) in these definitions, we do not assume any distribution on the left-hand sides; they are arbitrary k-sparse vectors. In this case, the instance is said to be semirandom.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1550/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=11",
+              "source_page_url": "https://eprint.iacr.org/2026/1550.pdf#page=11"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:1bee244555ab1dda3146b6142208a869e747b39bff0d7570879775f578de264d",
+              "kind": "assertion",
+              "label": "Algorithms for Sparse LWE and LPN with Small Secrets proves block-bivariate polynomial anti-concentration bound"
+            },
+            {
+              "id": "concept:7c3fc289964805063bafa4b367b75f8fd0d1ea96da2ac02230b101b758fa18c0",
+              "kind": "paper_concept",
+              "label": "Algorithms for Sparse LWE and LPN with Small Secrets"
+            },
+            {
+              "id": "assertion:651fe022dac40bad81e74008431e28c1b3dcd6e1c4fe7b23ecd71ca03bf88995",
+              "kind": "assertion",
+              "label": "Algorithms for Sparse LWE and LPN with Small Secrets proposes decisional sparse LWE and LPN sample–runtime tradeoffs"
+            }
+          ]
+        },
+        {
+          "claim_id": "555682ba7eef4d8666b71f4c59a01146bb80a2219f0515025ea4010ba4e3c8c0",
+          "paper_id": "2026/1550",
+          "subject": "Algorithms for Sparse LWE and LPN with Small Secrets",
+          "relation": "proposes",
+          "object": "bounded-noise k-LIN(Zq) distinguisher",
+          "attribution": "this paper",
+          "qualifiers": "Informal theorem for random versus planted n-dimensional instances with ∥s∥∞ ≤ B and ∥e∥∞ ≤ D: ⌈k/2⌉ ≤ l ≤ n, q ≥ Ω(Dl log(Bn)), m ≥ (n/l)^k l ln(Bn), and printed runtime O((Bn)^(l/2+k)).",
+          "evidence": [
+            {
+              "chunk_id": "644716d755b96bca3d83e0055e43e0cd85fb8432bf4be38ef26a82cc79e00ebc",
+              "page": 3,
+              "quote": "Let ⌈k/2⌉ ≤ l ≤ n be a parameter, and q ≥ Ω(Dl log(Bn)). There exists an algorithm to distinguish whether I is random or planted in O \u0010 (Bn) l/2+k \u0011 time, provided the number of samples is m ≥ (n/l) k · l ln(Bn).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1550/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=3",
+              "source_page_url": "https://eprint.iacr.org/2026/1550.pdf#page=3"
+            },
+            {
+              "chunk_id": "644716d755b96bca3d83e0055e43e0cd85fb8432bf4be38ef26a82cc79e00ebc",
+              "page": 3,
+              "quote": "planted with a secret vector s ∈ Z q n satisfying ∥s∥∞ ≤ B, noise e satisfying ∥e∥∞ ≤ D.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1550/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=3",
+              "source_page_url": "https://eprint.iacr.org/2026/1550.pdf#page=3"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:1bee244555ab1dda3146b6142208a869e747b39bff0d7570879775f578de264d",
+              "kind": "assertion",
+              "label": "Algorithms for Sparse LWE and LPN with Small Secrets proves block-bivariate polynomial anti-concentration bound"
+            },
+            {
+              "id": "concept:7c3fc289964805063bafa4b367b75f8fd0d1ea96da2ac02230b101b758fa18c0",
+              "kind": "paper_concept",
+              "label": "Algorithms for Sparse LWE and LPN with Small Secrets"
+            },
+            {
+              "id": "assertion:555682ba7eef4d8666b71f4c59a01146bb80a2219f0515025ea4010ba4e3c8c0",
+              "kind": "assertion",
+              "label": "Algorithms for Sparse LWE and LPN with Small Secrets proposes bounded-noise k-LIN(Zq) distinguisher"
+            }
+          ]
+        },
+        {
+          "claim_id": "f6ea2555e82b15a73b91a9ecb07b54c64a9a15d92faedc9fc3b70e3576219ae7",
+          "paper_id": "2026/1550",
+          "subject": "Algorithms for Sparse LWE and LPN with Small Secrets",
+          "relation": "proposes",
+          "object": "sparse LPN k-LIN(Zq) distinguisher",
+          "attribution": "this paper",
+          "qualifiers": "Informal theorem for random versus planted instances with ∥s∥∞ ≤ B and independent noise Ψ(0)=1−µ, Ψ(a)=µ/(q−1) for a≠0; ⌈k/2⌉ ≤ l ≤ n and ε ∈ (0,0.5). The printed runtime is Õ((1−qµ/(q−1))^(−8/ε)(Bn/ε)^(l(1/2+ε)+k)); the printed sample expression contains an ambiguous n/l fraction and requires verification against the formal theorem.",
+          "evidence": [
+            {
+              "chunk_id": "dc30b020bbc6165ed45f071a3422e4c1fa1a88712aa558ca50d84e9d0aaa468b",
+              "page": 4,
+              "quote": "• planted with a secret vector s ∈ Z q n satisfying ∥s∥∞ ≤ B, noise e ← Ψm with Ψ(0) = 1 − µ, Ψ(a) = µ/(q − 1) for all a ∈ Zq \\ {0}.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1550/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=4",
+              "source_page_url": "https://eprint.iacr.org/2026/1550.pdf#page=4"
+            },
+            {
+              "chunk_id": "dc30b020bbc6165ed45f071a3422e4c1fa1a88712aa558ca50d84e9d0aaa468b",
+              "page": 4,
+              "quote": "Let ⌈k/2⌉ ≤ l ≤ n be a parameter. There exists an algorithm to distinguish whether I is random or planted in Oe \u0012\u0010 1 − q−1 qµ \u0011−8/ε (Bn/ε) l(1/2+ε)+k \u0013 time for some parameter ε ∈ (0, 0.5), provided the number of samples is m ≥ \u0010 1 − q−1 qµ \u0011−8/ε \u0000 l n \u0001k ·(l log (Bn/ε)).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1550/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=4",
+              "source_page_url": "https://eprint.iacr.org/2026/1550.pdf#page=4"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:1bee244555ab1dda3146b6142208a869e747b39bff0d7570879775f578de264d",
+              "kind": "assertion",
+              "label": "Algorithms for Sparse LWE and LPN with Small Secrets proves block-bivariate polynomial anti-concentration bound"
+            },
+            {
+              "id": "concept:7c3fc289964805063bafa4b367b75f8fd0d1ea96da2ac02230b101b758fa18c0",
+              "kind": "paper_concept",
+              "label": "Algorithms for Sparse LWE and LPN with Small Secrets"
+            },
+            {
+              "id": "assertion:f6ea2555e82b15a73b91a9ecb07b54c64a9a15d92faedc9fc3b70e3576219ae7",
+              "kind": "assertion",
+              "label": "Algorithms for Sparse LWE and LPN with Small Secrets proposes sparse LPN k-LIN(Zq) distinguisher"
+            }
+          ]
+        },
+        {
+          "claim_id": "1ed9fea1f20edaeb2c1ed7184d85d305ec44d3f1bb5fbf2f88279f7fd904d12f",
+          "paper_id": "2026/1550",
+          "subject": "DISTINGUISH-LPN-INSTANCE",
+          "relation": "attacks",
+          "object": "decisional higher-modulus sparse LPN",
+          "attribution": "this paper",
+          "qualifiers": "Theorem 5.7 reports failure at most n^(−Ω(εl)), for positive integers n,m,q,k, 0<B≤q/2 and ε∈(0,0.5), under either of two parameter and sample regimes. The precise regime conditions and runtime formula are unverified (OCR), see page 31. This is a distinguishing, not key-recovery, result.",
+          "evidence": [
+            {
+              "chunk_id": "8cdb8855d00bda49849f8996619e7c5b17d24ae9a728f046fe42bfcdfd016431",
+              "page": 31,
+              "quote": "$$\\mathbf { T h e o r e m } \\ \\mathbf { 5 . 7 . \\ L e t \\ n , m , q , k \\ b e \\ p o s i t i v e \\ i n t e g e r s , \\ 0 \\ < \\ B \\leq q / 2 \\ b e \\ a \\ p a r a m e t e r \\ f o r \\ s e c r e t \\ v e c t o r$$",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1550/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=31",
+              "source_page_url": "https://eprint.iacr.org/2026/1550.pdf#page=31"
+            },
+            {
+              "chunk_id": "8cdb8855d00bda49849f8996619e7c5b17d24ae9a728f046fe42bfcdfd016431",
+              "page": 31,
+              "quote": "$$b o u n d , \\ \\varepsilon \\ \\in \\ ( 0 , 0 . 5 ) \\ b e \\ a \\ f a i l u r e \\ p a r a m e t e r . \\ \\ \\ T h e r e \\ e x i s t s \\ a n \\ a l g o r i t h m \\ f o r \\ s o l v i n g \\ t h e \\ d e c i s i o n a l$$\n$$k - L P N _ { n , m , q , \\mu , B } \\ p r o b l e m \\ w i t h \\ f a i l u r e \\ p r o b a b i l i t y \\ a t \\ m o s t \\ n ^ { - \\Omega ( \\varepsilon l ) } \\ p r o v i d e d \\ t h e \\ f o l l o w i n g :$$",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1550/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=31",
+              "source_page_url": "https://eprint.iacr.org/2026/1550.pdf#page=31"
+            },
+            {
+              "chunk_id": "8cdb8855d00bda49849f8996619e7c5b17d24ae9a728f046fe42bfcdfd016431",
+              "page": 31,
+              "quote": "2. Suppose the following on the parameters $k\\leq1\\leq n",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1550/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=31",
+              "source_page_url": "https://eprint.iacr.org/2026/1550.pdf#page=31"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:3cdf3866c330e26331f0536191c9f1c4322b519a84b9cce6832f2be9ddfd2477",
+              "kind": "assertion",
+              "label": "DISTINGUISH-LPN-INSTANCE uses technique block-bivariate polynomial anti-concentration"
+            },
+            {
+              "id": "concept:d4d5ba79667eda0222891304609e3f5944133254c680837fd648588e50ed6d81",
+              "kind": "paper_concept",
+              "label": "DISTINGUISH-LPN-INSTANCE"
+            },
+            {
+              "id": "assertion:1ed9fea1f20edaeb2c1ed7184d85d305ec44d3f1bb5fbf2f88279f7fd904d12f",
+              "kind": "assertion",
+              "label": "DISTINGUISH-LPN-INSTANCE attacks decisional higher-modulus sparse LPN"
+            }
+          ]
+        },
+        {
+          "claim_id": "f5e3f64b587865167fb9cafabaeb3b83d47ee2eeee04e94247074f54bb088cf8",
+          "paper_id": "2026/1550",
+          "subject": "DISTINGUISH-LPN-INSTANCE",
+          "relation": "uses technique",
+          "object": "random equipartition and auxiliary uniform noise",
+          "attribution": "this paper",
+          "qualifiers": "The sparse LPN distinguisher retains relaxed SIS solutions shattered by the random partition and proceeds with uniform noise added to character values only if sufficiently many solutions remain.",
+          "evidence": [
+            {
+              "chunk_id": "34a7013de640864d249222476a928f0fde7d6bc86195bbc80fd052c5e15925ac",
+              "page": 28,
+              "quote": "We first discard those $\\boldsymbol { c } \\in \\mathcal { C }$ which are not shattered by a random equipartition of [m]. If there are still sufficiently many solutions left, we first add a uniform noise to \\chi(bi) (for reasons discussed in above Subsubsection 5.2.1) and then use the distinguishing quantity as discussed above.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1550/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=28",
+              "source_page_url": "https://eprint.iacr.org/2026/1550.pdf#page=28"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:3cdf3866c330e26331f0536191c9f1c4322b519a84b9cce6832f2be9ddfd2477",
+              "kind": "assertion",
+              "label": "DISTINGUISH-LPN-INSTANCE uses technique block-bivariate polynomial anti-concentration"
+            },
+            {
+              "id": "concept:d4d5ba79667eda0222891304609e3f5944133254c680837fd648588e50ed6d81",
+              "kind": "paper_concept",
+              "label": "DISTINGUISH-LPN-INSTANCE"
+            },
+            {
+              "id": "assertion:f5e3f64b587865167fb9cafabaeb3b83d47ee2eeee04e94247074f54bb088cf8",
+              "kind": "assertion",
+              "label": "DISTINGUISH-LPN-INSTANCE uses technique random equipartition and auxiliary uniform noise"
+            }
+          ]
+        },
+        {
+          "claim_id": "0d4b53c5cd5af21c754bdf2690cd4cf0846ffd543de59060bbeb6478136233aa",
+          "paper_id": "2026/1550",
+          "subject": "Algorithms for Sparse LWE and LPN with Small Secrets",
+          "relation": "defines",
+          "object": "R-relaxed T-short integer solution problem",
+          "attribution": "this paper",
+          "qualifiers": "For A ∈ Zq^(m×n), R ≥ 0 and T > 0, find c ∈ Zq^m with ∥Aᵀc∥1 ≤ R and ∥c∥1 ≤ T, with at least one coordinate invertible in Zq. The printed definition gives an inconsistent dimension for c; the surrounding notation gives dimension m.",
+          "evidence": [
+            {
+              "chunk_id": "5c56f0b6ec290fd8ef7915e8d2880aaef98812dcc97e788a0afefdaf55ce1725",
+              "page": 6,
+              "quote": "Definition 2.2. Let A ∈ Z q m×n , let R ≥ 0 be a relaxation parameter and let T > 0 be a shortness parameter. The R-relaxed T-short integer solution problem is to find a non-trivial c ∈ Z q m×n such that ATc 1 ≤ R and ∥c∥1 ≤ T.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1550/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=6",
+              "source_page_url": "https://eprint.iacr.org/2026/1550.pdf#page=6"
+            },
+            {
+              "chunk_id": "5c56f0b6ec290fd8ef7915e8d2880aaef98812dcc97e788a0afefdaf55ce1725",
+              "page": 6,
+              "quote": "We call c ∈ Z q non-trivial if there exists i ∈ [m] such that ci has a multiplicative m inverse in Zq.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1550/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=6",
+              "source_page_url": "https://eprint.iacr.org/2026/1550.pdf#page=6"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:1bee244555ab1dda3146b6142208a869e747b39bff0d7570879775f578de264d",
+              "kind": "assertion",
+              "label": "Algorithms for Sparse LWE and LPN with Small Secrets proves block-bivariate polynomial anti-concentration bound"
+            },
+            {
+              "id": "concept:7c3fc289964805063bafa4b367b75f8fd0d1ea96da2ac02230b101b758fa18c0",
+              "kind": "paper_concept",
+              "label": "Algorithms for Sparse LWE and LPN with Small Secrets"
+            },
+            {
+              "id": "assertion:0d4b53c5cd5af21c754bdf2690cd4cf0846ffd543de59060bbeb6478136233aa",
+              "kind": "assertion",
+              "label": "Algorithms for Sparse LWE and LPN with Small Secrets defines R-relaxed T-short integer solution problem"
+            }
+          ]
+        },
+        {
+          "claim_id": "23a6d58823af718de5541e0a7bf30480a9ffad549c9c0b68bfc0e708c38dc032",
+          "paper_id": "2026/1550",
+          "subject": "Algorithms for Sparse LWE and LPN with Small Secrets",
+          "relation": "uses technique",
+          "object": "relaxed SIS solutions",
+          "attribution": "this paper",
+          "qualifiers": "Applied to distinguishing semirandom k-LIN(Zq) with small planted secrets for both sufficiently bounded noise and LPN noise; bounded noise can use a single solution, while the LPN analysis uses a collection.",
+          "evidence": [
+            {
+              "chunk_id": "2e0b0d8bcaaa0e581dbb20fcc646e12e2732791c45faf5a2c32d966e2a674560",
+              "page": 23,
+              "quote": "In Section 5 we will see how to utilize the solution(s) to the relaxed SIS problem to solve the k-LIN (Zq) problem for two different kinds of noise distributions.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1550/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=23",
+              "source_page_url": "https://eprint.iacr.org/2026/1550.pdf#page=23"
+            },
+            {
+              "chunk_id": "2e0b0d8bcaaa0e581dbb20fcc646e12e2732791c45faf5a2c32d966e2a674560",
+              "page": 23,
+              "quote": "We will consider two kinds of noise distributions: one where the noise is sufficiently bounded with high probability (Subsection 5.1) and the other noise being the LPN noise distribution (Subsection 5.2).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1550/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=23",
+              "source_page_url": "https://eprint.iacr.org/2026/1550.pdf#page=23"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:1bee244555ab1dda3146b6142208a869e747b39bff0d7570879775f578de264d",
+              "kind": "assertion",
+              "label": "Algorithms for Sparse LWE and LPN with Small Secrets proves block-bivariate polynomial anti-concentration bound"
+            },
+            {
+              "id": "concept:7c3fc289964805063bafa4b367b75f8fd0d1ea96da2ac02230b101b758fa18c0",
+              "kind": "paper_concept",
+              "label": "Algorithms for Sparse LWE and LPN with Small Secrets"
+            },
+            {
+              "id": "assertion:23a6d58823af718de5541e0a7bf30480a9ffad549c9c0b68bfc0e708c38dc032",
+              "kind": "assertion",
+              "label": "Algorithms for Sparse LWE and LPN with Small Secrets uses technique relaxed SIS solutions"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "id": "2025/1852",
+      "title": "A Gaussian Leftover Hash Lemma for Modules over Number Fields",
+      "pdf_sha256": "310fdac6a7ad3329e09020f26dca1ecc0ab0af4eff6374c948babd95449658db",
+      "source_url": "https://eprint.iacr.org/2025/1852",
+      "download_url": "http://192.168.1.112:8765/v1/papers/2025/1852/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+      "route": "matched_claim",
+      "score_type": "claim_rrf",
+      "score": 0.02761904761904762,
+      "path": [],
+      "claims": [
+        {
+          "claim_id": "6404cae56bcb37e1e85a6cc8f806d6665004efefd09a15aac72d9b8b3fce7457",
+          "paper_id": "2025/1852",
+          "subject": "A Gaussian Leftover Hash Lemma for Modules over Number Fields",
+          "relation": "proves",
+          "object": "finite-field random-matrix surjectivity bound",
+          "attribution": "this paper",
+          "qualifiers": "For r,m ≥ 0 and independent entries with distributions D_i,j over finite F satisfying max_x D_i,j(x) ≤ α for common α ∈ (0,1), Pr[M F^m = F^r] ≥ 1−rα^(m−r+1).",
+          "evidence": [
+            {
+              "chunk_id": "b42ecde3547b80d7df90b5358ba2a5187280c8d29aad26470bbe3e0c76ec5952",
+              "page": 16,
+              "quote": "Let r, m ≥ 0 be integers. Let F be a finite field, and (Di,j )1≤i≤r,1≤j≤m be distributions over F such that there exists α ∈ (0, 1) such that for any i, j, maxx∈F Di,j (x) ≤ α.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1852/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=16",
+              "source_page_url": "https://eprint.iacr.org/2025/1852.pdf#page=16"
+            },
+            {
+              "chunk_id": "b42ecde3547b80d7df90b5358ba2a5187280c8d29aad26470bbe3e0c76ec5952",
+              "page": 16,
+              "quote": "If M ∈ F r×m is a random matrix such that\n\n– all the entries of M are independent random variables, and\n– the (i, j)-th entry of M is sampled from Di,j , then it holds that\n\nPr(M · F m = F r ) ≥ 1 − r · α m−r+1 .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1852/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=16",
+              "source_page_url": "https://eprint.iacr.org/2025/1852.pdf#page=16"
+            }
+          ]
+        },
+        {
+          "claim_id": "be6a0a19eb42417c9ae038779344226f6f8b661dbbd8811c53c61cf7fb5e954b",
+          "paper_id": "2025/1852",
+          "subject": "A Gaussian Leftover Hash Lemma for Modules over Number Fields",
+          "relation": "identifies application",
+          "object": "module Gaussian convolution and higher-rank NTRU applications",
+          "attribution": "this paper",
+          "qualifiers": "The paper identifies a module generalisation of Gaussian convolution and a building block for extending NTRU rerandomisation and signing-key sampling arguments to rank r > 1. It does not prove a complete new NTRU security reduction; any such claim would require the specific NTRU hardness assumptions and adversary model.",
+          "evidence": [
+            {
+              "chunk_id": "6c9eaf8c7109558ff040a409de08446af422aa805ecbaa0e0360f90e9cff28d4",
+              "page": 7,
+              "quote": "More generally, our result implies a generalisation of Gaussian convolution theorems such as [GMPW20, Theorem 3] to the module setting. Such tools have been used to give tighter reductions for SIS and LWE [MP13].",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1852/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=7",
+              "source_page_url": "https://eprint.iacr.org/2025/1852.pdf#page=7"
+            },
+            {
+              "chunk_id": "6c9eaf8c7109558ff040a409de08446af422aa805ecbaa0e0360f90e9cff28d4",
+              "page": 7,
+              "quote": "Our work is a building block to generalise such results to larger ranks r > 1.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1852/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=7",
+              "source_page_url": "https://eprint.iacr.org/2025/1852.pdf#page=7"
+            }
+          ]
+        },
+        {
+          "claim_id": "9256c47b20ee1466469f547faaf047785646075f6856d2090ee370da771ca09d",
+          "paper_id": "2025/1852",
+          "subject": "A Gaussian Leftover Hash Lemma for Modules over Number Fields",
+          "relation": "uses technique",
+          "object": "continuous-noise and random-matrix singular-value analysis",
+          "attribution": "this paper",
+          "qualifiers": "Used to compare discrete Gaussian matrix geometry with continuous Gaussian matrices and derive almost-spherical output bounds; the analysis uses chi-squared concentration and a refinement of Silverstein's random-matrix argument.",
+          "evidence": [
+            {
+              "chunk_id": "9d36b51745f4456429a730b8d6187a37dded3dcfa9ffe8d169183dc3db33cb88",
+              "page": 35,
+              "quote": "At a high level, we first add continuous noise to the discrete Gaussian matrix $\\bar { \\Phi } ( \\mathbf { X } )$ to make it approach a continuous Gaussian sample. Then we apply the bounds from Lemma 6.2 to the continuous matrices.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1852/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=35",
+              "source_page_url": "https://eprint.iacr.org/2025/1852.pdf#page=35"
+            },
+            {
+              "chunk_id": "e7f10399218dd5eae36845c5e74dfce56692b39ff0b35fde2cd541639022d010",
+              "page": 6,
+              "quote": "In Lemma 6.2, we prove that its singular values can be described as sums and products of independent χ 2 random variables. We then use concentration inequalities of the χ 2 distribution to show that these singular values are all close to √ m · ς with overwhelming probability.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1852/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=6",
+              "source_page_url": "https://eprint.iacr.org/2025/1852.pdf#page=6"
+            }
+          ]
+        }
+      ],
+      "supporting_claims": [
+        {
+          "claim_id": "2a1a2df869b1b3f0c5900b3b9995b295dbc397a57cee6a45a571da4b9d09e5e0",
+          "paper_id": "2025/1852",
+          "subject": "A Gaussian Leftover Hash Lemma for Modules over Number Fields",
+          "relation": "proves",
+          "object": "polynomial smoothing bound for Gaussian ring-kernel lattices",
+          "attribution": "this paper",
+          "qualifiers": "For K ⊇ Q(ζ_f) of degree d, S ≥ max(η_1/2(O_K^r),√(2πd)), Gaussian columns of X and ε > 0, put T = r log(dr Δ_K^(1/(2d)) s_min(S)). For m ≥ C T log T + 2 log(1/ε)/log(f/1.8), absolute C > 2, the bound holds with probability ≥ 1−ε: η_ε(Λ⊥(X)) = O(η_ε^((m−r)d) m^1.5 d^12 δ_K^14 f² Δ_K^(4/d) s_min(S)). The kernel is the rank-deficient O_K-kernel, not the q-ary kernel; f = 2 covers arbitrary number fields.",
+          "evidence": [
+            {
+              "chunk_id": "afadaa553c608ee11cba2d8b6244603eed1f3f8c7f33c8b4693307a6488a9a6a",
+              "page": 24,
+              "quote": "Theorem 4.2. There exists an absolute constant C > 2 such that the following holds. Let K be a number field of degree d containing the cyclotomic field of conductor f. Let S ≥ max(η1/2(Or K), √ 2πd), and X ∈ Or×m K be a matrix with columns sampled from DOr K,S for some m ≥ 1. Let ε > 0, and TK,r,S = r · log(dr · ∆ 1/(2 d) K · smin(S)). For m ≥ C · TK,r,S · log(TK,r,S) + 2 log(1/ε) log(f /1.8),",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1852/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=24",
+              "source_page_url": "https://eprint.iacr.org/2025/1852.pdf#page=24"
+            },
+            {
+              "chunk_id": "afadaa553c608ee11cba2d8b6244603eed1f3f8c7f33c8b4693307a6488a9a6a",
+              "page": 24,
+              "quote": "ηε(Λ ⊥(X)) = O \u0010 η ε ((m−r)d) · m1.5 · d 12 · δ 14 K · f 2 · ∆ 4/d K · smin(S) \u0011 .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1852/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=24",
+              "source_page_url": "https://eprint.iacr.org/2025/1852.pdf#page=24"
+            },
+            {
+              "chunk_id": "f5a7c19a2b074d2a7bd9a10d292d8a14234b8cc38b19566642c9a423cde2533d",
+              "page": 25,
+              "quote": "only the second one (2 log(1/ε)/ log(f /1.8)) related to the failure probability of the theorem",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1852/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=25",
+              "source_page_url": "https://eprint.iacr.org/2025/1852.pdf#page=25"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:6404cae56bcb37e1e85a6cc8f806d6665004efefd09a15aac72d9b8b3fce7457",
+              "kind": "assertion",
+              "label": "A Gaussian Leftover Hash Lemma for Modules over Number Fields proves finite-field random-matrix surjectivity bound"
+            },
+            {
+              "id": "concept:ef416a93cb89d4b63d42d454fb56146dfb36a42f7b35e202be633db6152c986d",
+              "kind": "paper_concept",
+              "label": "A Gaussian Leftover Hash Lemma for Modules over Number Fields"
+            },
+            {
+              "id": "assertion:2a1a2df869b1b3f0c5900b3b9995b295dbc397a57cee6a45a571da4b9d09e5e0",
+              "kind": "assertion",
+              "label": "A Gaussian Leftover Hash Lemma for Modules over Number Fields proves polynomial smoothing bound for Gaussian ring-kernel lattices"
+            }
+          ]
+        },
+        {
+          "claim_id": "07078efdd3b069ec80ee00e78fccfae60ad46e0723219d5d4d1f0214491129b1",
+          "paper_id": "2025/1852",
+          "subject": "A Gaussian Leftover Hash Lemma for Modules over Number Fields",
+          "relation": "proves",
+          "object": "short preimage of fI_r",
+          "attribution": "this paper",
+          "qualifiers": "For the Gaussian matrix and width hypotheses of the polynomial kernel-smoothing bound, with probability ≥ 1−ε there is U ∈ O_K^(m×r) with XU = fI_r and ∥U∥ ≤ O(√(md) f² Δ_K^(4/d) d^10.5 δ_K^13).",
+          "evidence": [
+            {
+              "chunk_id": "773c68b58373a02f588590e8d6c950eded642a0a845ee17a382186016188b5f6",
+              "page": 30,
+              "quote": "there exists a matrix U ∈ Om×r K with ∥U∥ ≤ O( √ md · f 2 · ∆ 4/d K · d 10.5 · δ 13 K ) and X · U = f · Ir, with probability ≥ 1 − ε over the randomness of X.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1852/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=30",
+              "source_page_url": "https://eprint.iacr.org/2025/1852.pdf#page=30"
+            },
+            {
+              "chunk_id": "afadaa553c608ee11cba2d8b6244603eed1f3f8c7f33c8b4693307a6488a9a6a",
+              "page": 24,
+              "quote": "Let S ≥ max(η1/2(Or K), √ 2πd), and X ∈ Or×m K be a matrix with columns sampled from DOr K,S for some m ≥ 1. Let ε > 0, and TK,r,S = r · log(dr · ∆ 1/(2 d) K · smin(S)).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1852/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=24",
+              "source_page_url": "https://eprint.iacr.org/2025/1852.pdf#page=24"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:6404cae56bcb37e1e85a6cc8f806d6665004efefd09a15aac72d9b8b3fce7457",
+              "kind": "assertion",
+              "label": "A Gaussian Leftover Hash Lemma for Modules over Number Fields proves finite-field random-matrix surjectivity bound"
+            },
+            {
+              "id": "concept:ef416a93cb89d4b63d42d454fb56146dfb36a42f7b35e202be633db6152c986d",
+              "kind": "paper_concept",
+              "label": "A Gaussian Leftover Hash Lemma for Modules over Number Fields"
+            },
+            {
+              "id": "assertion:07078efdd3b069ec80ee00e78fccfae60ad46e0723219d5d4d1f0214491129b1",
+              "kind": "assertion",
+              "label": "A Gaussian Leftover Hash Lemma for Modules over Number Fields proves short preimage of fI_r"
+            }
+          ]
+        },
+        {
+          "claim_id": "2da49f2ca75d9914027a1bc8cf69a01c21361044fb3f3f9cd4e22f41cd9c996f",
+          "paper_id": "2025/1852",
+          "subject": "A Gaussian Leftover Hash Lemma for Modules over Number Fields",
+          "relation": "generalises",
+          "object": "Agrawal–Gentry–Halevi–Sahai integer-lattice Gaussian leftover hash lemma",
+          "attribution": "this paper",
+          "qualifiers": "The cited result uses independent columns of X ∈ Z^(r×m) from D_Z^r,ς and v from D_Z^m,ς′; its comparison Gaussian has parameter ς′√(XXᵀ). The introduction gives m ≥ r ln(rς), omitting constant factors.",
+          "evidence": [
+            {
+              "chunk_id": "143207355e714318f45ccef1e854b11d9ebb119f5d5816eca6bef0f19c851b7a",
+              "page": 2,
+              "quote": "In [AGHS13], Agrawal, Gentry, Halevi, and Sahai prove an LHL-type statement that holds over lattices rather than in finite groups. For X ∈ Z r×m with columns sampled independently from DZr,ς – a discrete Gaussian over Z r – and v sampled from DZm,ς′ , they upper bound the statistical distance between (X, X·v) and (X, DZrς′ · √ XXT ) for any m ≥ r ln(rς) (constant factors are omitted for this introduction).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1852/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=2",
+              "source_page_url": "https://eprint.iacr.org/2025/1852.pdf#page=2"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:6404cae56bcb37e1e85a6cc8f806d6665004efefd09a15aac72d9b8b3fce7457",
+              "kind": "assertion",
+              "label": "A Gaussian Leftover Hash Lemma for Modules over Number Fields proves finite-field random-matrix surjectivity bound"
+            },
+            {
+              "id": "concept:ef416a93cb89d4b63d42d454fb56146dfb36a42f7b35e202be633db6152c986d",
+              "kind": "paper_concept",
+              "label": "A Gaussian Leftover Hash Lemma for Modules over Number Fields"
+            },
+            {
+              "id": "assertion:2da49f2ca75d9914027a1bc8cf69a01c21361044fb3f3f9cd4e22f41cd9c996f",
+              "kind": "assertion",
+              "label": "A Gaussian Leftover Hash Lemma for Modules over Number Fields generalises Agrawal–Gentry–Halevi–Sahai integer-lattice Gaussian leftover hash lemma"
+            }
+          ]
+        },
+        {
+          "claim_id": "16ef84e2331a7bdc18a2fa04f13a2bc49b39386c38e30fcfc2061017aeb2151c",
+          "paper_id": "2025/1852",
+          "subject": "A Gaussian Leftover Hash Lemma for Modules over Number Fields",
+          "relation": "uses technique",
+          "object": "input covariance adaptation",
+          "attribution": "this paper",
+          "qualifiers": "Under the Gaussian LHL and its GRH and parameter hypotheses, adapting the input covariance to X and setting c = 0 yields an X-independent spherical comparison distribution. The detailed corollary formula is garbled: formula unverified (OCR), see page 33.",
+          "evidence": [
+            {
+              "chunk_id": "fb33c51dd7523c4d987ebcb92af7e7c4908ecb0a0d751432c1011aa325f3aef6",
+              "page": 32,
+              "quote": "One way to make the distribution close to a spherical Discrete Gaussian is to adapt the covariance parameter of the input vector, as in the corollary below. Besides this, we set the centre of the distribution to c = 0 to remove the dependence on X in the second distribution completely.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1852/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=32",
+              "source_page_url": "https://eprint.iacr.org/2025/1852.pdf#page=32"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:6404cae56bcb37e1e85a6cc8f806d6665004efefd09a15aac72d9b8b3fce7457",
+              "kind": "assertion",
+              "label": "A Gaussian Leftover Hash Lemma for Modules over Number Fields proves finite-field random-matrix surjectivity bound"
+            },
+            {
+              "id": "concept:ef416a93cb89d4b63d42d454fb56146dfb36a42f7b35e202be633db6152c986d",
+              "kind": "paper_concept",
+              "label": "A Gaussian Leftover Hash Lemma for Modules over Number Fields"
+            },
+            {
+              "id": "assertion:16ef84e2331a7bdc18a2fa04f13a2bc49b39386c38e30fcfc2061017aeb2151c",
+              "kind": "assertion",
+              "label": "A Gaussian Leftover Hash Lemma for Modules over Number Fields uses technique input covariance adaptation"
+            }
+          ]
+        },
+        {
+          "claim_id": "430b8b81e9665c2ece295c186fd28340d07b95c12d59cf9232b3546325869b0b",
+          "paper_id": "2025/1852",
+          "subject": "A Gaussian Leftover Hash Lemma for Modules over Number Fields",
+          "relation": "identifies open problem",
+          "object": "negligible-distance spherical comparison",
+          "attribution": "this paper",
+          "qualifiers": "The authors expect an equivalent negligible-statistical-distance result to require exponentially many columns in rd, but explicitly leave it open; this is not a proved lower bound.",
+          "evidence": [
+            {
+              "chunk_id": "acd5501701240c05208e1ad52ffe6fd8509811dbe8987cdc5a6fd496cbf22323",
+              "page": 37,
+              "quote": "We expect an equivalent statement for negl(\\lambda) statistical distance requires a number of columns exponential in rd. We leave this as an open problem.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1852/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=37",
+              "source_page_url": "https://eprint.iacr.org/2025/1852.pdf#page=37"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:6404cae56bcb37e1e85a6cc8f806d6665004efefd09a15aac72d9b8b3fce7457",
+              "kind": "assertion",
+              "label": "A Gaussian Leftover Hash Lemma for Modules over Number Fields proves finite-field random-matrix surjectivity bound"
+            },
+            {
+              "id": "concept:ef416a93cb89d4b63d42d454fb56146dfb36a42f7b35e202be633db6152c986d",
+              "kind": "paper_concept",
+              "label": "A Gaussian Leftover Hash Lemma for Modules over Number Fields"
+            },
+            {
+              "id": "assertion:430b8b81e9665c2ece295c186fd28340d07b95c12d59cf9232b3546325869b0b",
+              "kind": "assertion",
+              "label": "A Gaussian Leftover Hash Lemma for Modules over Number Fields identifies open problem negligible-distance spherical comparison"
+            }
+          ]
+        },
+        {
+          "claim_id": "8070063fe6cf905066f731118f341fe49b1ffd7d3d0372e9f2ef0f832b9ac6a1",
+          "paper_id": "2025/1852",
+          "subject": "A Gaussian Leftover Hash Lemma for Modules over Number Fields",
+          "relation": "proves",
+          "object": "free-module Gaussian generation bound",
+          "attribution": "this paper",
+          "qualifiers": "Under GRH, for Gaussian columns x_i ← D_M,S,c_i of a free rank-r module M, r ≥ 1, m ≥ 2r, ε ∈ (0,1/4), ς > 0, S ≥ √2ςI or S = ςI, B > log(Δ_K)^(c/d), B^d ≥ rd² ln(drς), and ς ≥ BΔ_K^(1/d)η_ε(M), for an absolute c > 1. The upper bound on failure involves the number-field prime zeta function; its first fraction is corrupted in the text extraction and needs verification.",
+          "evidence": [
+            {
+              "chunk_id": "92b16e15eeeebb08974d4ec0155c3aca3cf9bcaf3fb72e31ec11248d7b6f986d",
+              "page": 18,
+              "quote": "Lemma 3.4 (Assuming GRH). There exists an absolute constant c > 1 such that the following holds. Let r ≥ 1 and m ≥ 2r be integers. Let C = [c1, . . . , cm] ∈ R rd×rm be a centre matrix and ς > 0. Let S ≥ √ 2ςI or equal to ςI. Let M ⊂ Kr be a free module of rank r. Let ε ∈ (0, 1/4). Let B > log(∆K) c/d be such that B d ≥ r · d 2 ln(dr · ς) and ς ≥ B · ∆ 1/d K · ηε(M).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1852/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=18",
+              "source_page_url": "https://eprint.iacr.org/2025/1852.pdf#page=18"
+            },
+            {
+              "chunk_id": "92b16e15eeeebb08974d4ec0155c3aca3cf9bcaf3fb72e31ec11248d7b6f986d",
+              "page": 18,
+              "quote": "where PK(s) = P p N (p) −s is the prime zeta function of K.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1852/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=18",
+              "source_page_url": "https://eprint.iacr.org/2025/1852.pdf#page=18"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:6404cae56bcb37e1e85a6cc8f806d6665004efefd09a15aac72d9b8b3fce7457",
+              "kind": "assertion",
+              "label": "A Gaussian Leftover Hash Lemma for Modules over Number Fields proves finite-field random-matrix surjectivity bound"
+            },
+            {
+              "id": "concept:ef416a93cb89d4b63d42d454fb56146dfb36a42f7b35e202be633db6152c986d",
+              "kind": "paper_concept",
+              "label": "A Gaussian Leftover Hash Lemma for Modules over Number Fields"
+            },
+            {
+              "id": "assertion:8070063fe6cf905066f731118f341fe49b1ffd7d3d0372e9f2ef0f832b9ac6a1",
+              "kind": "assertion",
+              "label": "A Gaussian Leftover Hash Lemma for Modules over Number Fields proves free-module Gaussian generation bound"
+            }
+          ]
+        },
+        {
+          "claim_id": "8e30ffe11214fb2e60d869869143ad542afd1aecbf42e83da200a8f58931cb7a",
+          "paper_id": "2025/1852",
+          "subject": "A Gaussian Leftover Hash Lemma for Modules over Number Fields",
+          "relation": "uses technique",
+          "object": "canonical embedding for a baseline kernel bound",
+          "attribution": "this paper",
+          "qualifiers": "For 0 < r < m and an invertible first r-column block, the baseline constructs m−r kernel vectors and d(m−r) independent real embedded vectors, obtaining a smoothing bound exponential in r. The detailed probability formula is garbled: formula unverified (OCR), see page 23.",
+          "evidence": [
+            {
+              "chunk_id": "6a0ae64b07fff83962dd5bb7b0c4e05145cb39a65d4766d62478f4edeb052748",
+              "page": 23,
+              "quote": "It uses the short vectors in $\\mathbf { X }$ to construct $m - r$ short linearly independent kernel vectors. Via the canonical embedding of $\\mathcal { O } _ { \\mathcal { K } }$ we transform them into $d \\cdot ( m - r )$ short linearly independent kernel vectors in $\\mathbb { R } ^ { d m } .$",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1852/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=23",
+              "source_page_url": "https://eprint.iacr.org/2025/1852.pdf#page=23"
+            },
+            {
+              "chunk_id": "6a0ae64b07fff83962dd5bb7b0c4e05145cb39a65d4766d62478f4edeb052748",
+              "page": 23,
+              "quote": "We first write down an approach which gives an upper bound of $\\eta _ { \\varepsilon } ( A ^ { \\perp } ( \\mathbf { X } ) )$ which is exponential in $r .$",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1852/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=23",
+              "source_page_url": "https://eprint.iacr.org/2025/1852.pdf#page=23"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:6404cae56bcb37e1e85a6cc8f806d6665004efefd09a15aac72d9b8b3fce7457",
+              "kind": "assertion",
+              "label": "A Gaussian Leftover Hash Lemma for Modules over Number Fields proves finite-field random-matrix surjectivity bound"
+            },
+            {
+              "id": "concept:ef416a93cb89d4b63d42d454fb56146dfb36a42f7b35e202be633db6152c986d",
+              "kind": "paper_concept",
+              "label": "A Gaussian Leftover Hash Lemma for Modules over Number Fields"
+            },
+            {
+              "id": "assertion:8e30ffe11214fb2e60d869869143ad542afd1aecbf42e83da200a8f58931cb7a",
+              "kind": "assertion",
+              "label": "A Gaussian Leftover Hash Lemma for Modules over Number Fields uses technique canonical embedding for a baseline kernel bound"
+            }
+          ]
+        },
+        {
+          "claim_id": "55e3a28220983f10c9525755c3d8f3a700c2589c2621f8cf007f849ab953584d",
+          "paper_id": "2025/1852",
+          "subject": "A Gaussian Leftover Hash Lemma for Modules over Number Fields",
+          "relation": "proves",
+          "object": "Gaussian leftover hash lemma over number-field modules",
+          "attribution": "this paper",
+          "qualifiers": "The introduction gives m ≥ r·(log(drς))^(1+o(1)) for rank r and field degree d, with Gaussian X and input v; the comparison output still depends on X through XΣXᵀ. The formal general theorem assumes GRH and additional Gaussian-parameter and width conditions; its width and input-covariance formulas are partly garbled, formula unverified (OCR), see page 31. Norm growth is polynomial but has large degree.",
+          "evidence": [
+            {
+              "chunk_id": "99c52cb4d93be37b7596181f2c9de67b8a238af38b41c9d638f80656648b98b6",
+              "page": 1,
+              "quote": "We generalise the Gaussian LHL initially stated over Z by Agrawal, Gentry, Halevi, and Sahai (2013) to modules over number fields. Our results have a sub-linear dependency on the degree of the number field and require only polynomial norm growth: ∥v∥/∥X∥.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1852/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=1",
+              "source_page_url": "https://eprint.iacr.org/2025/1852.pdf#page=1"
+            },
+            {
+              "chunk_id": "143207355e714318f45ccef1e854b11d9ebb119f5d5816eca6bef0f19c851b7a",
+              "page": 2,
+              "quote": "if m ≥ r ·(log(drς))1+o(1) , X ∈ Or×m K is a Gaussian matrix and v ∈ Om K is a Gaussian vector with parameter √ Σ then the distributions (X, X · v) and (X, DOr , √ X·Σ·XT ) have negligible statistical distance.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1852/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=2",
+              "source_page_url": "https://eprint.iacr.org/2025/1852.pdf#page=2"
+            },
+            {
+              "chunk_id": "1649720f878ce5809e5866032ea63f7766af86776b46544c8690c93faebefc43",
+              "page": 31,
+              "quote": "Theorem 5.1 (Gaussian LHL, Assuming GRH).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1852/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=31",
+              "source_page_url": "https://eprint.iacr.org/2025/1852.pdf#page=31"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:6404cae56bcb37e1e85a6cc8f806d6665004efefd09a15aac72d9b8b3fce7457",
+              "kind": "assertion",
+              "label": "A Gaussian Leftover Hash Lemma for Modules over Number Fields proves finite-field random-matrix surjectivity bound"
+            },
+            {
+              "id": "concept:ef416a93cb89d4b63d42d454fb56146dfb36a42f7b35e202be633db6152c986d",
+              "kind": "paper_concept",
+              "label": "A Gaussian Leftover Hash Lemma for Modules over Number Fields"
+            },
+            {
+              "id": "assertion:55e3a28220983f10c9525755c3d8f3a700c2589c2621f8cf007f849ab953584d",
+              "kind": "assertion",
+              "label": "A Gaussian Leftover Hash Lemma for Modules over Number Fields proves Gaussian leftover hash lemma over number-field modules"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "id": "2026/733",
+      "title": "Explicit Bounds on the Existence Probability of Random Multivariate Quadratic Systems over Finite Fields",
+      "pdf_sha256": "f9d720459ad3487ce30a56007a1e6add9c6bf021e31dc18e60d948daebd83b07",
+      "source_url": "https://eprint.iacr.org/2026/733",
+      "download_url": "http://192.168.1.112:8765/v1/papers/2026/733/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+      "route": "matched_claim",
+      "score_type": "claim_rrf",
+      "score": 0.02528560548362529,
+      "path": [],
+      "claims": [
+        {
+          "claim_id": "c1a9223cb8742c0e8c71553e9cd4b7d4c23dc26663e1cc44e211eac39df9e10f",
+          "paper_id": "2026/733",
+          "subject": "Explicit Bounds on the Existence Probability of Random Multivariate Quadratic Systems over Finite Fields",
+          "relation": "identifies limitation",
+          "object": "exact existence-probability computation by general inclusion–exclusion",
+          "attribution": "this paper",
+          "qualifiers": "The paper supplies bounds rather than a general exact probability and explicitly evaluates Sk only for k = 1, 2, 3, 4; general evaluation requires analyzing rank drops of Bk.",
+          "evidence": [
+            {
+              "chunk_id": "9c1008a7e4b58bfc557cca40cf362ce870dcde62091b9313b4e75e667debbf73",
+              "page": 17,
+              "quote": "In this study, we derived only upper and lower bounds on the existence probability. To compute the existence probability via the inclusion–exclusion principle, it is necessary to explicitly evaluate Sk for arbitrary k. However, in this study we were only able to provide explicit evaluations for k = 1, 2, 3, 4. The difficulty lies in analyzing the rank drop of the matrix Bk that characterizes Sk for general k",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/733/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=17",
+              "source_page_url": "https://eprint.iacr.org/2026/733.pdf#page=17"
+            }
+          ]
+        },
+        {
+          "claim_id": "92c9a89f1dcd463992f4a38893e030d5869e2e804cc2b75eb5097a0f503da649",
+          "paper_id": "2026/733",
+          "subject": "Explicit Bounds on the Existence Probability of Random Multivariate Quadratic Systems over Finite Fields",
+          "relation": "uses technique",
+          "object": "coefficient-space linear-map analysis and Bonferroni inclusion–exclusion inequalities",
+          "attribution": "this paper",
+          "qualifiers": "For uniformly random coefficient vectors of MQ systems over Fq: coefficient sets corresponding to solutions are combined by inclusion–exclusion; even truncations give lower bounds and odd truncations upper bounds. The method extends the cited univariate-polynomial inclusion–exclusion analysis to multivariate quadratic systems.",
+          "evidence": [
+            {
+              "chunk_id": "8546b5aff58a2584f246a8f775fa174eed2b6fa578e8747f2845094c5f7cdf11",
+              "page": 2,
+              "quote": "We provide explicit finite-parameter bounds on the solution existence probability Pexist for random systems of m quadratic equations in n variables over Fq, extending the inclusion–exclusion analysis for univariate polynomials [14] to multivariate quadratic polynomial systems over finite fields.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/733/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=2",
+              "source_page_url": "https://eprint.iacr.org/2026/733.pdf#page=2"
+            },
+            {
+              "chunk_id": "a7bcfeeb093db143c2dd369a8f5f75fd18a4179186d210cdc1e8df0f8e5e5dce",
+              "page": 6,
+              "quote": "truncating the sum Pq k=1(−1)k+1Sk after an even number of terms gives a lower bound for S x∈Fn Zx , and truncating it after an odd number of terms gives an upper bound, by the classical Bonferroni inequalities [8].",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/733/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=6",
+              "source_page_url": "https://eprint.iacr.org/2026/733.pdf#page=6"
+            },
+            {
+              "chunk_id": "9c1008a7e4b58bfc557cca40cf362ce870dcde62091b9313b4e75e667debbf73",
+              "page": 17,
+              "quote": "By evaluating the image space of a linear map from the coefficient space to the polynomials defining an MQ system and applying the inclusion–exclusion principle, we derived explicit upper and lower bounds on the existence probability for MQ systems.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/733/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=17",
+              "source_page_url": "https://eprint.iacr.org/2026/733.pdf#page=17"
+            }
+          ]
+        },
+        {
+          "claim_id": "1ab5850a15196139032e33e2a6764fa157b3942f91eb30b6d3223bedef205a01",
+          "paper_id": "2026/733",
+          "subject": "Explicit Bounds on the Existence Probability of Random Multivariate Quadratic Systems over Finite Fields",
+          "relation": "derives",
+          "object": "fourth-order existence-probability lower bound via affine-invariant rank-drop analysis",
+          "attribution": "this paper",
+          "qualifiers": "For m = n, evaluating S4 gives the K = 4 lower bound; the paper states that it improves the K = 2 lower bound for n ≥ 2. The explicit fourth-order formula is garbled: formula unverified (OCR), see page 11.",
+          "evidence": [
+            {
+              "chunk_id": "8546b5aff58a2584f246a8f775fa174eed2b6fa578e8747f2845094c5f7cdf11",
+              "page": 2,
+              "quote": "Section 4 improves the lower bound by analyzing rank drops through affine invariance.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/733/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=2",
+              "source_page_url": "https://eprint.iacr.org/2026/733.pdf#page=2"
+            },
+            {
+              "chunk_id": "59dc58af50989621fa5c0afacd7fc8300a18ebce9d4db247aa0c5f1b428b0e49",
+              "page": 9,
+              "quote": "In this section, we compute $R _ { \\mathrm { l o w e r } } ^ { ( 4 ) }$ when $m = n ,$ i.e., the quantity in (3) with $K = 4 ,$ by evaluating $S _ { 4 }$ in Definition 3.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/733/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=9",
+              "source_page_url": "https://eprint.iacr.org/2026/733.pdf#page=9"
+            },
+            {
+              "chunk_id": "84c68ad060e89900c408c01a3f661d4d2bfd3c809563fba999e31cf328de7ea9",
+              "page": 11,
+              "quote": "Corollary 4 $( R _ { \\mathrm { l o w e r } } ^ { ( 4 ) }$ improves $R _ { \\mathrm { l o v e r } } ^ { ( 2 ) }$ for $n \\geq 2 )",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/733/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=11",
+              "source_page_url": "https://eprint.iacr.org/2026/733.pdf#page=11"
+            }
+          ]
+        },
+        {
+          "claim_id": "dc3b5753c43af2c0b04432d60796b48fb6607a5f67be6ecc32fd3b1682d94a62",
+          "paper_id": "2026/733",
+          "subject": "Explicit Bounds on the Existence Probability of Random Multivariate Quadratic Systems over Finite Fields",
+          "relation": "derives",
+          "object": "underdetermined-system existence lower bound",
+          "attribution": "this paper",
+          "qualifiers": "For uniformly random MQ coefficient vectors with m < n and k = m−n < 0, Cauchy–Schwarz and the first two moments give Pexist ≥ 1/(1+q^k−q^−n) ≥ 1/(1+q^k).",
+          "evidence": [
+            {
+              "chunk_id": "5253dfa26656d56df8ed4abbc37e369d258bbd559800a3f8ceb9e88abb778ca3",
+              "page": 16,
+              "quote": "Theorem 6. Consider an underdetermined MQ instance with m < n. Let k = m − n. Then the existence probability Pexist satisfies",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/733/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=16",
+              "source_page_url": "https://eprint.iacr.org/2026/733.pdf#page=16"
+            },
+            {
+              "chunk_id": "5253dfa26656d56df8ed4abbc37e369d258bbd559800a3f8ceb9e88abb778ca3",
+              "page": 16,
+              "quote": "Pr[Y > 0] ≥ Var[Y ] + (E[Y ])2 (E[Y ])2 .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/733/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=16",
+              "source_page_url": "https://eprint.iacr.org/2026/733.pdf#page=16"
+            },
+            {
+              "chunk_id": "5253dfa26656d56df8ed4abbc37e369d258bbd559800a3f8ceb9e88abb778ca3",
+              "page": 16,
+              "quote": "In particular, 1 1 +q k−q−n ≥ 1+q 1 k .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/733/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=16",
+              "source_page_url": "https://eprint.iacr.org/2026/733.pdf#page=16"
+            }
+          ]
+        },
+        {
+          "claim_id": "475dd2f3eab8fd2af42a122ad3e6dbd5014e4027c92839478c46f16213cb2ca4",
+          "paper_id": "2026/733",
+          "subject": "Explicit Bounds on the Existence Probability of Random Multivariate Quadratic Systems over Finite Fields",
+          "relation": "derives",
+          "object": "finite-parameter solution-existence bounds of approximately 0.625 and 0.667",
+          "attribution": "this paper",
+          "qualifiers": "For uniformly random coefficient vectors of systems of m quadratic polynomials in n variables over Fq, focusing on m = n; the numbers are approximate, not parameter-independent exact bounds.",
+          "evidence": [
+            {
+              "chunk_id": "1f2f53e4c6c956439fecf0de7c344cea69b5acda881e770c7dad2dabf70a38ec",
+              "page": 1,
+              "quote": "Using the inclusion–exclusion principle, we obtain a lower bound (approximately 0.625) and an upper bound (approximately 0.667) on the existence probability, focusing on the case m = n.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/733/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=1",
+              "source_page_url": "https://eprint.iacr.org/2026/733.pdf#page=1"
+            },
+            {
+              "chunk_id": "8546b5aff58a2584f246a8f775fa174eed2b6fa578e8747f2845094c5f7cdf11",
+              "page": 2,
+              "quote": "We provide explicit finite-parameter bounds on the solution existence probability Pexist for random systems of m quadratic equations in n variables over Fq, extending the inclusion–exclusion analysis for univariate polynomials [14] to multivariate quadratic polynomial systems over finite fields.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/733/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=2",
+              "source_page_url": "https://eprint.iacr.org/2026/733.pdf#page=2"
+            }
+          ]
+        },
+        {
+          "claim_id": "7c90b794beb5ef09c5f318af5c33c537f7c7d76a1cd2fcb0f19ef8153ed93bac",
+          "paper_id": "2026/733",
+          "subject": "Explicit Bounds on the Existence Probability of Random Multivariate Quadratic Systems over Finite Fields",
+          "relation": "derives",
+          "object": "solution-count expectation and variance",
+          "attribution": "this paper",
+          "qualifiers": "For uniformly random coefficient vectors of m quadratic polynomials in n variables over Fq, E[Y] = q^(n−m) and Var[Y] = q^(n−m) − q^(n−2m); in particular, for m = n these are 1 and 1 − q^−n.",
+          "evidence": [
+            {
+              "chunk_id": "215940901a798b3d548623fd331346a5f118f188d4cade927ed5bffad4bf29cc",
+              "page": 12,
+              "quote": "E[Y (θ)] = q n−m, Var[Y (θ)] = q n−m − q n−2m.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/733/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=12",
+              "source_page_url": "https://eprint.iacr.org/2026/733.pdf#page=12"
+            },
+            {
+              "chunk_id": "215940901a798b3d548623fd331346a5f118f188d4cade927ed5bffad4bf29cc",
+              "page": 12,
+              "quote": "Let Y (θ) be the random variable representing the number of solutions of the MQ system determined by the coefficient vector θ ∈ Ω.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/733/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=12",
+              "source_page_url": "https://eprint.iacr.org/2026/733.pdf#page=12"
+            }
+          ]
+        }
+      ],
+      "supporting_claims": [
+        {
+          "claim_id": "4f2cfb9816dfac4707ba55fdfeff24446565f347af699b3ff9a5130157e4a16f",
+          "paper_id": "2026/733",
+          "subject": "Explicit Bounds on the Existence Probability of Random Multivariate Quadratic Systems over Finite Fields",
+          "relation": "derives",
+          "object": "constant lower bound Pexist > 7/12",
+          "attribution": "this paper",
+          "qualifiers": "For uniformly random MQ systems over Fq with m = n and n ≥ 2, as stated in Corollary 5.",
+          "evidence": [
+            {
+              "chunk_id": "84c68ad060e89900c408c01a3f661d4d2bfd3c809563fba999e31cf328de7ea9",
+              "page": 11,
+              "quote": "$s u m e \\ t h a t \\ m = n \\ a n d \\ n \\geq 2 . \\ T h e n$\n\n$$\\ P _ { \\mathrm { e x i t } } > \\frac { 7 } { 1 2 } .$$",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/733/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=11",
+              "source_page_url": "https://eprint.iacr.org/2026/733.pdf#page=11"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:c1a9223cb8742c0e8c71553e9cd4b7d4c23dc26663e1cc44e211eac39df9e10f",
+              "kind": "assertion",
+              "label": "Explicit Bounds on the Existence Probability of Random Multivariate Quadratic Systems over Finite Fields identifies limitation exact existence-probability computation by general inclusion–exclusion"
+            },
+            {
+              "id": "concept:c386f35345e86caff083a1c11a03b7c22578fc81102296ac96f526ad33d5d73e",
+              "kind": "paper_concept",
+              "label": "Explicit Bounds on the Existence Probability of Random Multivariate Quadratic Systems over Finite Fields"
+            },
+            {
+              "id": "assertion:4f2cfb9816dfac4707ba55fdfeff24446565f347af699b3ff9a5130157e4a16f",
+              "kind": "assertion",
+              "label": "Explicit Bounds on the Existence Probability of Random Multivariate Quadratic Systems over Finite Fields derives constant lower bound Pexist > 7/12"
+            }
+          ]
+        },
+        {
+          "claim_id": "419fc29b0722c002b30c8b8d20004587c6975bdf0e783b433f6918fcc528d0d8",
+          "paper_id": "2026/733",
+          "subject": "Explicit Bounds on the Existence Probability of Random Multivariate Quadratic Systems over Finite Fields",
+          "relation": "derives",
+          "object": "bounds on the probability of exactly one solution",
+          "attribution": "this paper",
+          "qualifiers": "For fixed q, m = n and uniformly random coefficient vector θ, Theorem 4 bounds Pr[Y=1] below by (S1−2S2+3S3−4S4)/q^(mN) and above by (S1−2S2+3S3)/q^(mN); the separately expanded formula is unverified (OCR), see page 15.",
+          "evidence": [
+            {
+              "chunk_id": "8546b5aff58a2584f246a8f775fa174eed2b6fa578e8747f2845094c5f7cdf11",
+              "page": 2,
+              "quote": "We analyze the solution-count distribution by computing the expectation and the variance, and we bound the probability that the MQ system has exactly one solution when m = n (Theorem 4).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/733/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=2",
+              "source_page_url": "https://eprint.iacr.org/2026/733.pdf#page=2"
+            },
+            {
+              "chunk_id": "55399611293189c8b53c2cfbd7d8ff10914ac9e6732daf248eaa91d906334b53",
+              "page": 15,
+              "quote": "$\\ \\frac { 1 } { q ^ { m N } } ( S _ { 1 } - 2 S _ { 2 } + 3 S _ { 3 } - 4 S _ { 4 } ) \\leq \\mathrm { P r } [ Y ( \\theta ) = 1 ] \\leq \\frac { 1 } { q ^ { m N } } ( S _ { 1 } - 2 S _ { 2 } + 3 S _ { 3 } ) .$",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/733/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=15",
+              "source_page_url": "https://eprint.iacr.org/2026/733.pdf#page=15"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:c1a9223cb8742c0e8c71553e9cd4b7d4c23dc26663e1cc44e211eac39df9e10f",
+              "kind": "assertion",
+              "label": "Explicit Bounds on the Existence Probability of Random Multivariate Quadratic Systems over Finite Fields identifies limitation exact existence-probability computation by general inclusion–exclusion"
+            },
+            {
+              "id": "concept:c386f35345e86caff083a1c11a03b7c22578fc81102296ac96f526ad33d5d73e",
+              "kind": "paper_concept",
+              "label": "Explicit Bounds on the Existence Probability of Random Multivariate Quadratic Systems over Finite Fields"
+            },
+            {
+              "id": "assertion:419fc29b0722c002b30c8b8d20004587c6975bdf0e783b433f6918fcc528d0d8",
+              "kind": "assertion",
+              "label": "Explicit Bounds on the Existence Probability of Random Multivariate Quadratic Systems over Finite Fields derives bounds on the probability of exactly one solution"
+            }
+          ]
+        },
+        {
+          "claim_id": "6d4d61a73ec1766837d561d539c2e8f3e6054ef07ada8711e590747885f928dd",
+          "paper_id": "2026/733",
+          "subject": "Explicit Bounds on the Existence Probability of Random Multivariate Quadratic Systems over Finite Fields",
+          "relation": "analyzes",
+          "object": "Hashimoto’s algorithm for underdetermined MQ systems",
+          "attribution": "this paper",
+          "qualifiers": "Revisits its cryptanalytic analysis by replacing the heuristic existence-probability assumption with proven random-system bounds; applying those bounds to its subsystems requires that the systems encountered can be regarded as randomly given.",
+          "evidence": [
+            {
+              "chunk_id": "8546b5aff58a2584f246a8f775fa174eed2b6fa578e8747f2845094c5f7cdf11",
+              "page": 2,
+              "quote": "As an application to cryptanalysis, we revisit the analysis of Hashimoto’s algorithm by replacing the commonly used heuristic assumption on Pexist with our provable bounds (Section 7).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/733/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=2",
+              "source_page_url": "https://eprint.iacr.org/2026/733.pdf#page=2"
+            },
+            {
+              "chunk_id": "5253dfa26656d56df8ed4abbc37e369d258bbd559800a3f8ceb9e88abb778ca3",
+              "page": 16,
+              "quote": "As an efficient attack method for an underdetermined MQ system with n variables and m polynomials, Hashimoto’s algorithm [9] is known.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/733/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=16",
+              "source_page_url": "https://eprint.iacr.org/2026/733.pdf#page=16"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:c1a9223cb8742c0e8c71553e9cd4b7d4c23dc26663e1cc44e211eac39df9e10f",
+              "kind": "assertion",
+              "label": "Explicit Bounds on the Existence Probability of Random Multivariate Quadratic Systems over Finite Fields identifies limitation exact existence-probability computation by general inclusion–exclusion"
+            },
+            {
+              "id": "concept:c386f35345e86caff083a1c11a03b7c22578fc81102296ac96f526ad33d5d73e",
+              "kind": "paper_concept",
+              "label": "Explicit Bounds on the Existence Probability of Random Multivariate Quadratic Systems over Finite Fields"
+            },
+            {
+              "id": "assertion:6d4d61a73ec1766837d561d539c2e8f3e6054ef07ada8711e590747885f928dd",
+              "kind": "assertion",
+              "label": "Explicit Bounds on the Existence Probability of Random Multivariate Quadratic Systems over Finite Fields analyzes Hashimoto’s algorithm for underdetermined MQ systems"
+            }
+          ]
+        },
+        {
+          "claim_id": "162c661a74a913e352aebe5b599e1b934ef20f4b99de295e8edadd14e4e281b3",
+          "paper_id": "2026/733",
+          "subject": "Explicit Bounds on the Existence Probability of Random Multivariate Quadratic Systems over Finite Fields",
+          "relation": "defines",
+          "object": "solution-existence probability Pexist",
+          "attribution": "this paper",
+          "qualifiers": "The probability that a system of m quadratic polynomials in n variables has at least one solution in Fq^n, when its mN coefficients are chosen uniformly from Fq, with N = (n+2)(n+1)/2.",
+          "evidence": [
+            {
+              "chunk_id": "69de7f3b937992472c47c9a28b556313770b5dcd689615c976ae608f658edeb0",
+              "page": 3,
+              "quote": "$p r o b a b i l i t y \\; P _ { \\mathrm { e x i s t } } \\; t h a t , \\; w h e n \\; a \\; c o e f f c i e n t \\; v e c t o r \\; \\boldsymbol { \\theta } \\in \\mathbb { F } _ { q } ^ { m N } \\; i s \\; c h o s e n \\; u n i f o r m l y \\; a t$ $r a n d o m , \\ t h e \\ s y s t e m \\ f ^ { ( \\theta ) } ( { \\pmb x } ) = 0 \\ h a s \\ a t \\ l e a s t \\ o n e \\ s o l u t i o n \\ { \\pmb x } \\in \\mathbb { F } _ { q } ^ { n }",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/733/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=3",
+              "source_page_url": "https://eprint.iacr.org/2026/733.pdf#page=3"
+            },
+            {
+              "chunk_id": "69de7f3b937992472c47c9a28b556313770b5dcd689615c976ae608f658edeb0",
+              "page": 3,
+              "quote": "Each polynomial $f _ { k } \\in \\mathbb { F } _ { q } [ x _ { 1 } , \\ldots , x _ { n } ]$ in an MQ system has $N = { \\frac { ( n + 2 ) ( n + 1 ) } { 2 } }$",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/733/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=3",
+              "source_page_url": "https://eprint.iacr.org/2026/733.pdf#page=3"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:c1a9223cb8742c0e8c71553e9cd4b7d4c23dc26663e1cc44e211eac39df9e10f",
+              "kind": "assertion",
+              "label": "Explicit Bounds on the Existence Probability of Random Multivariate Quadratic Systems over Finite Fields identifies limitation exact existence-probability computation by general inclusion–exclusion"
+            },
+            {
+              "id": "concept:c386f35345e86caff083a1c11a03b7c22578fc81102296ac96f526ad33d5d73e",
+              "kind": "paper_concept",
+              "label": "Explicit Bounds on the Existence Probability of Random Multivariate Quadratic Systems over Finite Fields"
+            },
+            {
+              "id": "assertion:162c661a74a913e352aebe5b599e1b934ef20f4b99de295e8edadd14e4e281b3",
+              "kind": "assertion",
+              "label": "Explicit Bounds on the Existence Probability of Random Multivariate Quadratic Systems over Finite Fields defines solution-existence probability Pexist"
+            }
+          ]
+        },
+        {
+          "claim_id": "cac5c14fc49743b0fcccec5418b68080bdddb5804580b750eb7f8b13ef35ac75",
+          "paper_id": "2026/733",
+          "subject": "Explicit Bounds on the Existence Probability of Random Multivariate Quadratic Systems over Finite Fields",
+          "relation": "revises",
+          "object": "Hashimoto algorithm subsystem success-probability estimates",
+          "attribution": "this paper",
+          "qualifiers": "If each encountered MQ system can be regarded as uniformly random, the paper gives Step (4) probability between 7/12 and 3/4 and Step (5) probability between (3/4)q^−k and q^−k, rather than the heuristic values 1 and q^−k. Step (4) solves a square subsystem of a−1 variables and substitutes one solution into Step (5); the cited 7/12 bound requires a−1 ≥ 2, and the overdetermined Step (5) bound requires k > 0.",
+          "evidence": [
+            {
+              "chunk_id": "9c1008a7e4b58bfc557cca40cf362ce870dcde62091b9313b4e75e667debbf73",
+              "page": 17,
+              "quote": "Hypothesis 1 For an MQ instance over Fq consisting of n variables and m polynomials, when n ≤ m, the solution existence probability Pexist is assumed to satisfy Pexist = q n−m. In particular, when m = n, it is assumed that Pexist = 1.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/733/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=17",
+              "source_page_url": "https://eprint.iacr.org/2026/733.pdf#page=17"
+            },
+            {
+              "chunk_id": "9c1008a7e4b58bfc557cca40cf362ce870dcde62091b9313b4e75e667debbf73",
+              "page": 17,
+              "quote": "Hence, for Hashimoto’s algorithm, if each MQ system solved in each step can be regarded as randomly given, then Step (4) yields a solution with probability between 7 12 and 3 4 , and Step (5) yields a solution with probability between 3 4 q −k and q −k . We note that the above discussion concerns the interpretation of Step (4) in which one solution of the n = m MQ subsystem is computed and substituted into Step (5).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/733/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=17",
+              "source_page_url": "https://eprint.iacr.org/2026/733.pdf#page=17"
+            },
+            {
+              "chunk_id": "5253dfa26656d56df8ed4abbc37e369d258bbd559800a3f8ceb9e88abb778ca3",
+              "page": 16,
+              "quote": "(4) For Y , solve an MQ system with a − 1 variables and a − 1 polynomials, and substitute the obtained solution.\n\n(5) For X, solve an overdetermined MQ system with m − a − k variables and m − a polynomials.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/733/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=16",
+              "source_page_url": "https://eprint.iacr.org/2026/733.pdf#page=16"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:c1a9223cb8742c0e8c71553e9cd4b7d4c23dc26663e1cc44e211eac39df9e10f",
+              "kind": "assertion",
+              "label": "Explicit Bounds on the Existence Probability of Random Multivariate Quadratic Systems over Finite Fields identifies limitation exact existence-probability computation by general inclusion–exclusion"
+            },
+            {
+              "id": "concept:c386f35345e86caff083a1c11a03b7c22578fc81102296ac96f526ad33d5d73e",
+              "kind": "paper_concept",
+              "label": "Explicit Bounds on the Existence Probability of Random Multivariate Quadratic Systems over Finite Fields"
+            },
+            {
+              "id": "assertion:cac5c14fc49743b0fcccec5418b68080bdddb5804580b750eb7f8b13ef35ac75",
+              "kind": "assertion",
+              "label": "Explicit Bounds on the Existence Probability of Random Multivariate Quadratic Systems over Finite Fields revises Hashimoto algorithm subsystem success-probability estimates"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "id": "2026/1182",
+      "title": "Fast Bounded-Independence Functions and Their Duals",
+      "pdf_sha256": "47cb90bd7ca2ae6544404d689b0e9e6c12bb531e136325396942963cd0918051",
+      "source_url": "https://eprint.iacr.org/2026/1182",
+      "download_url": "http://192.168.1.112:8765/v1/papers/2026/1182/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+      "route": "matched_claim",
+      "score_type": "claim_rrf",
+      "score": 0.02439344262295082,
+      "path": [],
+      "claims": [
+        {
+          "claim_id": "7a91bbb59bb09aee03109c16301ec8f1e0375e2fc389d9f5aa5696db88e03c7d",
+          "paper_id": "2026/1182",
+          "subject": "Fast Bounded-Independence Functions and Their Duals",
+          "relation": "uses technique",
+          "object": "Vazirani's XOR lemma over finite fields",
+          "attribution": "this paper",
+          "qualifiers": "Used to show that if a random k×r matrix A over F_q is a linear uniform output family, then Aᵀ and −Aᵀ are also linear uniform output families.",
+          "evidence": [
+            {
+              "chunk_id": "fc9c831b4e24fa997476435c7a56c2466eb60732fdb03aceaba422565930a68c",
+              "page": 6,
+              "quote": "we show that if A is LUOF, then so is A>: the crucial ingredient in this argument is Vazirani’s XOR Lemma [CGH+85, Rao07].",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1182/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=6",
+              "source_page_url": "https://eprint.iacr.org/2026/1182.pdf#page=6"
+            },
+            {
+              "chunk_id": "3454b948816a5fd8a56028ea114203145ccf30ac859e048d8165fe7ef5d066ec",
+              "page": 15,
+              "quote": "Let r, k ∈ N. Let A be a random matrix distributed over F q k×r . If A is LUOF, then so is −A>.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1182/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=15",
+              "source_page_url": "https://eprint.iacr.org/2026/1182.pdf#page=15"
+            }
+          ]
+        }
+      ],
+      "supporting_claims": [
+        {
+          "claim_id": "db76baf3ac1ee3531b300b3917d5a4cda9e6ef851273a2b7ee9eefe89e92e802",
+          "paper_id": "2026/1182",
+          "subject": "Fast Bounded-Independence Functions and Their Duals",
+          "relation": "proves",
+          "object": "bounded joint codeword-inclusion probability",
+          "attribution": "this paper",
+          "qualifiers": "For 1≤b≤t≤k, a random k×r t-LUOF A, C={(x,xA):x∈F_q^k}, and b linearly independent vectors in F_q^{k+r}, joint inclusion is at most q^{−rb}; the dual has the analogous bound with its own redundancy.",
+          "evidence": [
+            {
+              "chunk_id": "4cb02798d44de382d46176915f3f5d157e36638791c17fdb0acb73016f3e7e7b",
+              "page": 17,
+              "quote": "Let b, t, r, k ∈ N with b ≤ t, and let A be a random matrix distributed over F q k×r which is t-LUOF. Consider systematic linear code C := {(x, xA) : x ∈ F q }, which has block-length k n := k + r. Then, for all x1, . . . , xb ∈ F q n linearly independent, we have P [∀j ∈ [b], xj ∈ C] ≤ q −rb .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1182/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=17",
+              "source_page_url": "https://eprint.iacr.org/2026/1182.pdf#page=17"
+            },
+            {
+              "chunk_id": "f493d4d3f2bc73571d6f5b10f3ac4c355cadc5877385bf5e5eb01d6635530522",
+              "page": 16,
+              "quote": "A completely analogous proof establishes this result for H",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1182/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=16",
+              "source_page_url": "https://eprint.iacr.org/2026/1182.pdf#page=16"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:7a91bbb59bb09aee03109c16301ec8f1e0375e2fc389d9f5aa5696db88e03c7d",
+              "kind": "assertion",
+              "label": "Fast Bounded-Independence Functions and Their Duals uses technique Vazirani's XOR lemma over finite fields"
+            },
+            {
+              "id": "concept:3830c1f37a7ba26c550521b3508c626c6eadf20620af5888886fd38e2dbcf276",
+              "kind": "paper_concept",
+              "label": "Fast Bounded-Independence Functions and Their Duals"
+            },
+            {
+              "id": "assertion:db76baf3ac1ee3531b300b3917d5a4cda9e6ef851273a2b7ee9eefe89e92e802",
+              "kind": "assertion",
+              "label": "Fast Bounded-Independence Functions and Their Duals proves bounded joint codeword-inclusion probability"
+            }
+          ]
+        },
+        {
+          "claim_id": "ceed08585119c720187d2e15ee30f3bf8b7c3e6722fa1374f888e144ea9c9f89",
+          "paper_id": "2026/1182",
+          "subject": "Fast Bounded-Independence Functions and Their Duals",
+          "relation": "uses technique",
+          "object": "code–random-matrix–transpose construction of t-LUOF",
+          "attribution": "this paper",
+          "qualifiers": "Choose 0<ε,δ₂<1 with q^t ε<δ₂ and β≥t; use additive codes of distances 1−ε and δ₂, independently sampled β×β random matrices, and the transpose of the second code's generator. For fixed q and t the circuit and randomness have size O(k+r).",
+          "evidence": [
+            {
+              "chunk_id": "d70e6fe1167f6307648d6dd370ed67ad8efdf55dd6e3a118ec3ac6e9cef921cf",
+              "page": 22,
+              "quote": "Fix 0 < ε, δ2 < 1 with 1 − q t · ε + δ2 > 1. Fix β ∈ N with β ≥ t large enough so that the following hold.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1182/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=22",
+              "source_page_url": "https://eprint.iacr.org/2026/1182.pdf#page=22"
+            },
+            {
+              "chunk_id": "d70e6fe1167f6307648d6dd370ed67ad8efdf55dd6e3a118ec3ac6e9cef921cf",
+              "page": 22,
+              "quote": "Lastly, the circuit samples m·β 2 = O(r+k) uniformly random symbols which we take to describe m random matrices F1, . . . , Fm ∈ F q β×β .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1182/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=22",
+              "source_page_url": "https://eprint.iacr.org/2026/1182.pdf#page=22"
+            },
+            {
+              "chunk_id": "2e2d4505f57d0cb54b385a4b705accf599a2418cb8c1b3c7e27b943b1ed9feae",
+              "page": 23,
+              "quote": "The final circuit $C _ { k , r }$ is then defined as $C _ { 2 } \\circ B \\circ C _ { 1 } .$ That they have size $O ( k + r )$ follows from the given construction. The circuit samples $O ( r + k )$ uniformly random field elements to implement $F .$",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1182/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=23",
+              "source_page_url": "https://eprint.iacr.org/2026/1182.pdf#page=23"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:7a91bbb59bb09aee03109c16301ec8f1e0375e2fc389d9f5aa5696db88e03c7d",
+              "kind": "assertion",
+              "label": "Fast Bounded-Independence Functions and Their Duals uses technique Vazirani's XOR lemma over finite fields"
+            },
+            {
+              "id": "concept:3830c1f37a7ba26c550521b3508c626c6eadf20620af5888886fd38e2dbcf276",
+              "kind": "paper_concept",
+              "label": "Fast Bounded-Independence Functions and Their Duals"
+            },
+            {
+              "id": "assertion:ceed08585119c720187d2e15ee30f3bf8b7c3e6722fa1374f888e144ea9c9f89",
+              "kind": "assertion",
+              "label": "Fast Bounded-Independence Functions and Their Duals uses technique code–random-matrix–transpose construction of t-LUOF"
+            }
+          ]
+        },
+        {
+          "claim_id": "d3d336d2e4ff0e511f9650b09249e604e133912e8cfcf4413d45434ac01cf82b",
+          "paper_id": "2026/1182",
+          "subject": "Fast Bounded-Independence Functions and Their Duals",
+          "relation": "constructs",
+          "object": "fast t-wise linear uniform output families",
+          "attribution": "this paper",
+          "qualifiers": "For constant t and fixed prime-power q, the randomized arithmetic circuit has size O(k+r) and uses O(k+r) uniformly random field elements. The generalized Druk–Ishai construction uses a first code of relative distance greater than 1−1/q^t; the paper says fast LUOF was previously known for t=1.",
+          "evidence": [
+            {
+              "chunk_id": "4b370a9578a9af653fbda593f6ee05bb4a99c6eb133116e22a061d9b9e6549b8",
+              "page": 1,
+              "quote": "constructing, for any constant t, a family of fast linear functions that map any t linearly independent inputs to uniform and statistically independent outputs. Prior to our work, this was only known for t = 1.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1182/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=1",
+              "source_page_url": "https://eprint.iacr.org/2026/1182.pdf#page=1"
+            },
+            {
+              "chunk_id": "d70a6a4194fd33c27240b8f91b4a4b447ab90ffd6b609e51d741e1558b69c184",
+              "page": 7,
+              "quote": "by assuming the first code of the DI construction has sufficiently good distance (> 1−1/qt ), we can obtain a t-LUOF via their construction.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1182/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=7",
+              "source_page_url": "https://eprint.iacr.org/2026/1182.pdf#page=7"
+            },
+            {
+              "chunk_id": "d70e6fe1167f6307648d6dd370ed67ad8efdf55dd6e3a118ec3ac6e9cef921cf",
+              "page": 22,
+              "quote": "There exists an arithmetic circuit Ck,r : F q → F k r q of size O(k + r) with O(k + r) uniformly random field elements such that, over the O(k + r) uniformly random field elements, the circuit implements a t-LUOF.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1182/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=22",
+              "source_page_url": "https://eprint.iacr.org/2026/1182.pdf#page=22"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:7a91bbb59bb09aee03109c16301ec8f1e0375e2fc389d9f5aa5696db88e03c7d",
+              "kind": "assertion",
+              "label": "Fast Bounded-Independence Functions and Their Duals uses technique Vazirani's XOR lemma over finite fields"
+            },
+            {
+              "id": "concept:3830c1f37a7ba26c550521b3508c626c6eadf20620af5888886fd38e2dbcf276",
+              "kind": "paper_concept",
+              "label": "Fast Bounded-Independence Functions and Their Duals"
+            },
+            {
+              "id": "assertion:d3d336d2e4ff0e511f9650b09249e604e133912e8cfcf4413d45434ac01cf82b",
+              "kind": "assertion",
+              "label": "Fast Bounded-Independence Functions and Their Duals constructs fast t-wise linear uniform output families"
+            }
+          ]
+        },
+        {
+          "claim_id": "13c942c4437ed7c5a6152b66e3e66f62264dc72b5a8e382e2abd8fd40f457d9e",
+          "paper_id": "2026/1182",
+          "subject": "Fast Bounded-Independence Functions and Their Duals",
+          "relation": "uses technique",
+          "object": "Druk–Ishai fast linear uniform output family",
+          "attribution": "this paper",
+          "qualifiers": "For a k×r LUOF A over any finite field, the systematic encoders are x↦(x,xA) and y↦(−yAᵀ,y); use the same sampled A for the primal and dual.",
+          "evidence": [
+            {
+              "chunk_id": "c801e9a272707338b971a8b8c78f34ccbd40ceaf6096a8b3c18b814322bb1bb3",
+              "page": 13,
+              "quote": "Here we use the fast (i.e., linear-size universal circuit) LUOF construction of Druk and Ishai [DI14], which works over any finite field Fq and for any choice of k and r.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1182/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=13",
+              "source_page_url": "https://eprint.iacr.org/2026/1182.pdf#page=13"
+            },
+            {
+              "chunk_id": "c801e9a272707338b971a8b8c78f34ccbd40ceaf6096a8b3c18b814322bb1bb3",
+              "page": 13,
+              "quote": "we suppose that we have a k × r LUOF called A. We then consider the linear maps x 7→ (x, xA) and x 7→ (−xA>, x).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1182/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=13",
+              "source_page_url": "https://eprint.iacr.org/2026/1182.pdf#page=13"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:7a91bbb59bb09aee03109c16301ec8f1e0375e2fc389d9f5aa5696db88e03c7d",
+              "kind": "assertion",
+              "label": "Fast Bounded-Independence Functions and Their Duals uses technique Vazirani's XOR lemma over finite fields"
+            },
+            {
+              "id": "concept:3830c1f37a7ba26c550521b3508c626c6eadf20620af5888886fd38e2dbcf276",
+              "kind": "paper_concept",
+              "label": "Fast Bounded-Independence Functions and Their Duals"
+            },
+            {
+              "id": "assertion:13c942c4437ed7c5a6152b66e3e66f62264dc72b5a8e382e2abd8fd40f457d9e",
+              "kind": "assertion",
+              "label": "Fast Bounded-Independence Functions and Their Duals uses technique Druk–Ishai fast linear uniform output family"
+            }
+          ]
+        },
+        {
+          "claim_id": "5b544a98c42a8076fce77d94fe7f7198d950012bba53c5f9b08be4ccd3f1e091",
+          "paper_id": "2026/1182",
+          "subject": "Fast Bounded-Independence Functions and Their Duals",
+          "relation": "defines",
+          "object": "t-wise linear uniform output family",
+          "attribution": "this paper",
+          "qualifiers": "For a random k×r matrix A over F_q, every t linearly independent inputs have jointly uniform outputs in F_q^{tr}; the definition is vacuous when t>k.",
+          "evidence": [
+            {
+              "chunk_id": "f493d4d3f2bc73571d6f5b10f3ac4c355cadc5877385bf5e5eb01d6635530522",
+              "page": 16,
+              "quote": "We call A a t-wise linear uniform output family (t-LUOF) if, for all x1, x2, . . . , xt ∈ F q k linearly independent, we have (x1A, x2A, . . . , xtA) ∼ F tr q . That is, the collection of random variables xiA for i ∈ [t] are all uniform over F r q , and independent.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1182/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=16",
+              "source_page_url": "https://eprint.iacr.org/2026/1182.pdf#page=16"
+            },
+            {
+              "chunk_id": "d70a6a4194fd33c27240b8f91b4a4b447ab90ffd6b609e51d741e1558b69c184",
+              "page": 7,
+              "quote": "for t > k, the concept is vacuous, as there are no sets of k + 1 or more linearly independent vectors in F q k",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1182/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=7",
+              "source_page_url": "https://eprint.iacr.org/2026/1182.pdf#page=7"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:7a91bbb59bb09aee03109c16301ec8f1e0375e2fc389d9f5aa5696db88e03c7d",
+              "kind": "assertion",
+              "label": "Fast Bounded-Independence Functions and Their Duals uses technique Vazirani's XOR lemma over finite fields"
+            },
+            {
+              "id": "concept:3830c1f37a7ba26c550521b3508c626c6eadf20620af5888886fd38e2dbcf276",
+              "kind": "paper_concept",
+              "label": "Fast Bounded-Independence Functions and Their Duals"
+            },
+            {
+              "id": "assertion:5b544a98c42a8076fce77d94fe7f7198d950012bba53c5f9b08be4ccd3f1e091",
+              "kind": "assertion",
+              "label": "Fast Bounded-Independence Functions and Their Duals defines t-wise linear uniform output family"
+            }
+          ]
+        },
+        {
+          "claim_id": "a989c1734ec100b2f1a0ac970a0d3ec9d7673480834be5be17fa45ed20469461",
+          "paper_id": "2026/1182",
+          "subject": "Fast Bounded-Independence Functions and Their Duals",
+          "relation": "constructs",
+          "object": "information-theoretic oblivious linear evaluation",
+          "attribution": "this paper",
+          "qualifiers": "Over finite F, computes xy+z for receiver input x and sender inputs y,z. Requires C≤F^{n+1} and C⊥ to have respective distances >t+1 and encoder circuits of size s. Perfect information-theoretic security holds against passive corruption of up to t servers and at most one client, without computational hardness assumptions; total arithmetic circuit size is O(n+s).",
+          "evidence": [
+            {
+              "chunk_id": "17f17b8cfdfcb6836a28bcafe0445e8436d3891c937969fe5761727cf15c0197",
+              "page": 25,
+              "quote": "Let f : F×F 2 → F be the OLE functionality, which takes x ∈ F from a Receiver client and y, z ∈ F from a Sender client, and delivers f(x,(y, z)) = xy+z to Receiver.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1182/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=25",
+              "source_page_url": "https://eprint.iacr.org/2026/1182.pdf#page=25"
+            },
+            {
+              "chunk_id": "17f17b8cfdfcb6836a28bcafe0445e8436d3891c937969fe5761727cf15c0197",
+              "page": 25,
+              "quote": "C has minimum distance dist > t + 1.\n2. C ⊥ has minimum distance dist⊥ > t + 1.\n3. Both C and C ⊥ have encoder circuits, E and E⊥, of size s.\n\nThen, there exists a perfectly secure protocol that computes f against any passive adversary corrupting up to t servers and at most one client. Furthermore, the total arithmetic circuit size of all parties is O(n + s).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1182/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=25",
+              "source_page_url": "https://eprint.iacr.org/2026/1182.pdf#page=25"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:7a91bbb59bb09aee03109c16301ec8f1e0375e2fc389d9f5aa5696db88e03c7d",
+              "kind": "assertion",
+              "label": "Fast Bounded-Independence Functions and Their Duals uses technique Vazirani's XOR lemma over finite fields"
+            },
+            {
+              "id": "concept:3830c1f37a7ba26c550521b3508c626c6eadf20620af5888886fd38e2dbcf276",
+              "kind": "paper_concept",
+              "label": "Fast Bounded-Independence Functions and Their Duals"
+            },
+            {
+              "id": "assertion:a989c1734ec100b2f1a0ac970a0d3ec9d7673480834be5be17fa45ed20469461",
+              "kind": "assertion",
+              "label": "Fast Bounded-Independence Functions and Their Duals constructs information-theoretic oblivious linear evaluation"
+            }
+          ]
+        },
+        {
+          "claim_id": "f65232bb35725153ed5978e8c6f7a86ed3adc9efce986d9aabdf7d123257e3f8",
+          "paper_id": "2026/1182",
+          "subject": "Fast Bounded-Independence Functions and Their Duals",
+          "relation": "constructs",
+          "object": "fast list-decodable code with fast list-decodable dual",
+          "attribution": "this paper",
+          "qualifiers": "For fixed prime-power q, R,ε∈(0,1), and c>0 with min{1−R−cε,R−cε}>0, rates approach R and 1−R. With list size ⌈1/ε⌉, the respective radii are h_q^{-1}(1−R_i−cε) and h_q^{-1}(R_i−cε), each except with probability q^{−Ω(n_i)}. Both encoders are systematic and linear-size; their randomness must be shared for duality.",
+          "evidence": [
+            {
+              "chunk_id": "77cf95c3a94e8ebb9b7bbe640cb663768f5a06fb922974ce11e204c8c8945ec0",
+              "page": 12,
+              "quote": "Let q be a prime power and fix R, ε ∈ (0, 1). There is a c > 0 such that, assuming min{1 − R − cε, R − cε} > 0, the following holds.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1182/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=12",
+              "source_page_url": "https://eprint.iacr.org/2026/1182.pdf#page=12"
+            },
+            {
+              "chunk_id": "77cf95c3a94e8ebb9b7bbe640cb663768f5a06fb922974ce11e204c8c8945ec0",
+              "page": 12,
+              "quote": "Then Ci has rate Ri and is (h q −1 (1 − Ri − cε), d1/εe)-list-decodable except with probability q −Ω(ni) (list-decoding capacity).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1182/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=12",
+              "source_page_url": "https://eprint.iacr.org/2026/1182.pdf#page=12"
+            },
+            {
+              "chunk_id": "c801e9a272707338b971a8b8c78f34ccbd40ceaf6096a8b3c18b814322bb1bb3",
+              "page": 13,
+              "quote": "Then C i has rate 1 − Ri and is (h ⊥ q −1 (Ri − cε), d1/εe)-list-decodable except with probability q −Ω(ni) (list-decoding capacity).\n• Duality: For each i ∈ N, the codes Ci and C i ⊥ are dual to one another, assuming the encoder circuits use the same randomness.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1182/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=13",
+              "source_page_url": "https://eprint.iacr.org/2026/1182.pdf#page=13"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:7a91bbb59bb09aee03109c16301ec8f1e0375e2fc389d9f5aa5696db88e03c7d",
+              "kind": "assertion",
+              "label": "Fast Bounded-Independence Functions and Their Duals uses technique Vazirani's XOR lemma over finite fields"
+            },
+            {
+              "id": "concept:3830c1f37a7ba26c550521b3508c626c6eadf20620af5888886fd38e2dbcf276",
+              "kind": "paper_concept",
+              "label": "Fast Bounded-Independence Functions and Their Duals"
+            },
+            {
+              "id": "assertion:f65232bb35725153ed5978e8c6f7a86ed3adc9efce986d9aabdf7d123257e3f8",
+              "kind": "assertion",
+              "label": "Fast Bounded-Independence Functions and Their Duals constructs fast list-decodable code with fast list-decodable dual"
+            }
+          ]
+        },
+        {
+          "claim_id": "d9935f5f0194732379d0f7f90c77e90995ff0d9753e5d85cd674efbbc35678d1",
+          "paper_id": "2026/1182",
+          "subject": "Fast Bounded-Independence Functions and Their Duals",
+          "relation": "constructs",
+          "object": "fast systematic codes with fast systematic duals near the Gilbert–Varshamov bound",
+          "attribution": "this paper",
+          "qualifiers": "For prime-power q and target R∈(0,1), with ε∈(0,1) and ε<min{R,1−R}, rates approach R and 1−R. At block length n, the two distances are at least h_q^{-1}(1−R_i−ε) and h_q^{-1}(R_i−ε), respectively, each except with probability q^{−εn}; both hold with probability at least 1−2q^{−εn}. The encoders have linear-size universal circuits and must use the same randomness to produce dual codes.",
+          "evidence": [
+            {
+              "chunk_id": "b27099bf7b991e2c893ebc2c73036e582f173171cbbd22951698f6548c75128e",
+              "page": 4,
+              "quote": "Building on the work of Druk and Ishai [DI14] (which, in turn, builds on [IKOS08]), we provide a simpler alternative construction that does not suffer from any of these drawbacks.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1182/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=4",
+              "source_page_url": "https://eprint.iacr.org/2026/1182.pdf#page=4"
+            },
+            {
+              "chunk_id": "b27099bf7b991e2c893ebc2c73036e582f173171cbbd22951698f6548c75128e",
+              "page": 4,
+              "quote": "Theorem 1.2 (Fast code with fast dual; informal version of Theorem 3.1). For any R ∈ (0, 1) and any prime power q, there is a family of codes C ≤ F q of rate R along with their duals C n ⊥, for which:\n\n• Both C and C ⊥ admit fast systematic encoding;\n• ∀ε > 0, C and C ⊥ are both ε-close to the GV bound with probability ≥ 1 − 2q −εn.\n\nFurthermore, the encoding matrices for C and C ⊥ are determined by a linear-sized universal circuit.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1182/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=4",
+              "source_page_url": "https://eprint.iacr.org/2026/1182.pdf#page=4"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:7a91bbb59bb09aee03109c16301ec8f1e0375e2fc389d9f5aa5696db88e03c7d",
+              "kind": "assertion",
+              "label": "Fast Bounded-Independence Functions and Their Duals uses technique Vazirani's XOR lemma over finite fields"
+            },
+            {
+              "id": "concept:3830c1f37a7ba26c550521b3508c626c6eadf20620af5888886fd38e2dbcf276",
+              "kind": "paper_concept",
+              "label": "Fast Bounded-Independence Functions and Their Duals"
+            },
+            {
+              "id": "assertion:d9935f5f0194732379d0f7f90c77e90995ff0d9753e5d85cd674efbbc35678d1",
+              "kind": "assertion",
+              "label": "Fast Bounded-Independence Functions and Their Duals constructs fast systematic codes with fast systematic duals near the Gilbert–Varshamov bound"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "id": "2026/2432",
+      "title": "Lattice Bingo: Asynchrony and One-Shot Adaptivity in Verifiable Secret Sharing via Erasure Code Commitments",
+      "pdf_sha256": "334a086841939597d4ecd6e631dd13e54fe2b18554f88efc00f708366d010c88",
+      "source_url": "https://eprint.iacr.org/2026/2432",
+      "download_url": "http://192.168.1.112:8765/v1/papers/2026/2432/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+      "route": "matched_claim",
+      "score_type": "claim_rrf",
+      "score": 0.024285714285714285,
+      "path": [],
+      "claims": [
+        {
+          "claim_id": "91d1de041b1d6cc9e29d802c20b4cd413e211496e5c6cf039feb9bf2d76afcb2",
+          "paper_id": "2026/2432",
+          "subject": "LatBingo",
+          "relation": "uses technique",
+          "object": "random integer encoder matrices",
+          "attribution": "this paper",
+          "qualifiers": "Entries of Gcode and Hcode are independently uniform in {0,…,Dcode−1}; for sufficiently large constant Dcode depending on ϵ, every t_G^c-row set has rank r and every t_H^c-row set has rank c except with negligible setup probability.",
+          "evidence": [
+            {
+              "chunk_id": "e7b374ff96c6a54aa22b35175fd4baf47e91c758450485b41e1077396564ba87",
+              "page": 15,
+              "quote": "every entry of Gcode ∈ Z q k×r and Hcode ∈ Z q k×c is sampled independently and uniformly from {0, . . . , Dcode − 1}. Then, for a sufficiently large constant Dcode depending on ϵ, every set of t c G rows of Gcode has rank r, and every set of t c H rows of Hcode has rank c, except with negligible probability over setup.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2432/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=15",
+              "source_page_url": "https://eprint.iacr.org/2026/2432.pdf#page=15"
+            }
+          ]
+        }
+      ],
+      "supporting_claims": [
+        {
+          "claim_id": "6d7c46173db10aa688e043cd4a85b2eb1048f68c84e3edf005fe7246adf01eb0",
+          "paper_id": "2026/2432",
+          "subject": "LatBingo",
+          "relation": "uses technique",
+          "object": "bounded-encoder linear codes",
+          "attribution": "this paper",
+          "qualifiers": "A random matrix is encoded along its rows and columns instead of Bingo’s bivariate polynomial. Small integer encoder entries help keep opening proofs short; the PowerBASIS framework supplies homomorphism for proof interpolation.",
+          "evidence": [
+            {
+              "chunk_id": "84e006cddb62d1bf1c03d1124063db5d2db1d42d10da0f40bf4f6ff4ba3392a4",
+              "page": 2,
+              "quote": "we replace the bivariate polynomial in Bingo with a random matrix encoded along its rows and columns using Bounded-Encoder Linear Codes, linear erasure codes whose encoder matrices have small integer entries.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2432/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=2",
+              "source_page_url": "https://eprint.iacr.org/2026/2432.pdf#page=2"
+            },
+            {
+              "chunk_id": "84e006cddb62d1bf1c03d1124063db5d2db1d42d10da0f40bf4f6ff4ba3392a4",
+              "page": 2,
+              "quote": "This framework provides the homomorphism needed for proof interpolation, while the small entries of the encoder matrix help keep opening proofs short.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2432/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=2",
+              "source_page_url": "https://eprint.iacr.org/2026/2432.pdf#page=2"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:91d1de041b1d6cc9e29d802c20b4cd413e211496e5c6cf039feb9bf2d76afcb2",
+              "kind": "assertion",
+              "label": "LatBingo uses technique random integer encoder matrices"
+            },
+            {
+              "id": "concept:adbbe764e697200788f844419eef4cefc0dd09c2a140d95c1fab60a2c3c31e52",
+              "kind": "paper_concept",
+              "label": "LatBingo"
+            },
+            {
+              "id": "assertion:6d7c46173db10aa688e043cd4a85b2eb1048f68c84e3edf005fe7246adf01eb0",
+              "kind": "assertion",
+              "label": "LatBingo uses technique bounded-encoder linear codes"
+            }
+          ]
+        },
+        {
+          "claim_id": "5dd05d2da5e263a1ed1baed17168b195ce04a76e055d12450ba218530751f549",
+          "paper_id": "2026/2432",
+          "subject": "LatBingo",
+          "relation": "proposes",
+          "object": "semi-packed sharing",
+          "attribution": "this paper",
+          "qualifiers": "For μ = Ω(k), ℓ = Θ(k), Lwf = O(k), Theorem 6’s component-code and packing hypotheses and the efficiency length assumptions, independently share ⌈μ/ℓ⌉ blocks, padding the last as needed. Total sharing is O(kμ) words with polynomial λ factors suppressed; one field-element reconstruction costs O(k²) words and messages and O(1) rounds.",
+          "evidence": [
+            {
+              "chunk_id": "931e4a5212449f2f031f83eeff64c338e056f7b501a8e69191d3a6cf6e1af67c",
+              "page": 73,
+              "quote": "Corollary 2. Suppose the component-code and packing parameters satisfy Theorem 6 with ℓ = Θ(k), the communication-length assumptions of the efficiency theorem, and Lwf = O(k). For any µ = Ω(k), there exists a semi-packed AVSS protocol sharing µ secrets requiring",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2432/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=73",
+              "source_page_url": "https://eprint.iacr.org/2026/2432.pdf#page=73"
+            },
+            {
+              "chunk_id": "931e4a5212449f2f031f83eeff64c338e056f7b501a8e69191d3a6cf6e1af67c",
+              "page": 73,
+              "quote": "O \u0000 (k 2 + kLwf) ⌈µ/ℓ⌉ \u0001 = O \u0000 k 2 ⌈µ/ℓ⌉ \u0001 = O(kµ)",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2432/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=73",
+              "source_page_url": "https://eprint.iacr.org/2026/2432.pdf#page=73"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:91d1de041b1d6cc9e29d802c20b4cd413e211496e5c6cf039feb9bf2d76afcb2",
+              "kind": "assertion",
+              "label": "LatBingo uses technique random integer encoder matrices"
+            },
+            {
+              "id": "concept:adbbe764e697200788f844419eef4cefc0dd09c2a140d95c1fab60a2c3c31e52",
+              "kind": "paper_concept",
+              "label": "LatBingo"
+            },
+            {
+              "id": "assertion:5dd05d2da5e263a1ed1baed17168b195ce04a76e055d12450ba218530751f549",
+              "kind": "assertion",
+              "label": "LatBingo proposes semi-packed sharing"
+            }
+          ]
+        },
+        {
+          "claim_id": "5050a3bc428563f2f447d8e4edce8d60e0d398575974d51b0af9cabf9afe3883",
+          "paper_id": "2026/2432",
+          "subject": "LatBingo",
+          "relation": "analyzes",
+          "object": "sharing communication",
+          "attribution": "this paper",
+          "qualifiers": "With r,c,ℓ = O(k), polynomial lattice dimensions and polynomial-in-λ field-element, commitment-column and point-proof lengths, sharing costs O(k² + kLwf) words and O(k²) messages from nonfaulty parties. If Lwf = O(k), cost is O(k²); if also ℓ = Θ(k), amortized cost is O(k) per secret. Polynomial λ factors are suppressed, CRS is already available, and Theorem 6’s hypotheses apply.",
+          "evidence": [
+            {
+              "chunk_id": "74d9a1261d18849fd0bfebc57a3f360b6994962a94aa96e3d61757a8ca96a01f",
+              "page": 70,
+              "quote": "Then, the commitment has size O(k) + Lwf, and LatBingoShare shares ℓ field elements using O(k 2 + kLwf) words and O(k 2 ) messages from nonfaulty parties.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2432/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=70",
+              "source_page_url": "https://eprint.iacr.org/2026/2432.pdf#page=70"
+            },
+            {
+              "chunk_id": "0f309a565bd713447422018ad18c45d8e9d9cf23a9b0af7dfbcd20b64f0c814f",
+              "page": 71,
+              "quote": "For ℓ = Θ(k), a single instance therefore shares Θ(k) field elements at amortized communication O(k) words per secret.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2432/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=71",
+              "source_page_url": "https://eprint.iacr.org/2026/2432.pdf#page=71"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:91d1de041b1d6cc9e29d802c20b4cd413e211496e5c6cf039feb9bf2d76afcb2",
+              "kind": "assertion",
+              "label": "LatBingo uses technique random integer encoder matrices"
+            },
+            {
+              "id": "concept:adbbe764e697200788f844419eef4cefc0dd09c2a140d95c1fab60a2c3c31e52",
+              "kind": "paper_concept",
+              "label": "LatBingo"
+            },
+            {
+              "id": "assertion:5050a3bc428563f2f447d8e4edce8d60e0d398575974d51b0af9cabf9afe3883",
+              "kind": "assertion",
+              "label": "LatBingo analyzes sharing communication"
+            }
+          ]
+        },
+        {
+          "claim_id": "f4837a3409d476a89653086bbda20205f23054f8107e4e7ec2d76ed2838f1a2a",
+          "paper_id": "2026/2432",
+          "subject": "LatBingo",
+          "relation": "applies to",
+          "object": "bounded-encoder linear codes",
+          "attribution": "this paper",
+          "qualifiers": "The generic section 6.1 results are not restricted to the later random-integer-matrix example; their theorem-specific code, parameter, setup and commitment hypotheses still apply.",
+          "evidence": [
+            {
+              "chunk_id": "c524e5d3a98e0cdc0407d2fe6d08e3e183b49a3e3f0a5af4eb876429801a4f1b",
+              "page": 65,
+              "quote": "We stress that the results of Section 6.1 hold for all bounded-encoder linear codes satisfying Definition 7.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2432/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=65",
+              "source_page_url": "https://eprint.iacr.org/2026/2432.pdf#page=65"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:91d1de041b1d6cc9e29d802c20b4cd413e211496e5c6cf039feb9bf2d76afcb2",
+              "kind": "assertion",
+              "label": "LatBingo uses technique random integer encoder matrices"
+            },
+            {
+              "id": "concept:adbbe764e697200788f844419eef4cefc0dd09c2a140d95c1fab60a2c3c31e52",
+              "kind": "paper_concept",
+              "label": "LatBingo"
+            },
+            {
+              "id": "assertion:f4837a3409d476a89653086bbda20205f23054f8107e4e7ec2d76ed2838f1a2a",
+              "kind": "assertion",
+              "label": "LatBingo applies to bounded-encoder linear codes"
+            }
+          ]
+        },
+        {
+          "claim_id": "5353b46cf9be8c87b791508ec52c22ade3e9b018343272b9b4eb35378572de83",
+          "paper_id": "2026/2432",
+          "subject": "LatBingo",
+          "relation": "proves security",
+          "object": "generic packed-AVSS security theorem",
+          "attribution": "this paper",
+          "qualifiers": "Assumes reliable broadcast, authenticated private channels, and Basis2DLCCom correctness, evaluation binding, two-direction proof interpolation, computational proof canonicality and one-shot simulation hiding, plus odd-prime q, k > 3f, ν + 1 ≤ ℓ, f + 1 ≤ r ≤ t_G^c ≤ k − 2f, f + ℓ ≤ c ≤ t_H^c ≤ k − f, constant-rate codes and negligible good-setup failure. For ν + 1 field elements, secrecy is against a PPT adversary making one adaptive batch of at most f corruptions and reconstruction requests. This generic theorem assumes commitment properties rather than naming an underlying hardness assumption; their concrete instantiation uses PowerBASIS.",
+          "evidence": [
+            {
+              "chunk_id": "89192a2a78ffe872fbd9ee15641f3d3f8673bdd3b5c3ee2beb3279feaacae6bf",
+              "page": 52,
+              "quote": "Theorem 6 (Security of LatBingo). Consider reliable broadcast and authenticated private channels. Suppose Basis2DLCCom satisfies correctness, evaluation binding, proof interpolation in both",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2432/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=52",
+              "source_page_url": "https://eprint.iacr.org/2026/2432.pdf#page=52"
+            },
+            {
+              "chunk_id": "a889bba72362f679ef0b887dbd1521154571c168b5ab1f0cfac42ee0c1dd4090",
+              "page": 53,
+              "quote": "directions, computational proof canonicality and one-shot adaptive simulation-hiding (as defined in Definition 12). Moreover, suppose the parameters satisfy the following conditions.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2432/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=53",
+              "source_page_url": "https://eprint.iacr.org/2026/2432.pdf#page=53"
+            },
+            {
+              "chunk_id": "a889bba72362f679ef0b887dbd1521154571c168b5ab1f0cfac42ee0c1dd4090",
+              "page": 53,
+              "quote": "Then (LatBingoShare, LatBingoReconst) is an f-resilient packed AVSS for ν+1 field-element secrets. It satisfies correctness and termination, and one-shot adaptive secrecy.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2432/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=53",
+              "source_page_url": "https://eprint.iacr.org/2026/2432.pdf#page=53"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:91d1de041b1d6cc9e29d802c20b4cd413e211496e5c6cf039feb9bf2d76afcb2",
+              "kind": "assertion",
+              "label": "LatBingo uses technique random integer encoder matrices"
+            },
+            {
+              "id": "concept:adbbe764e697200788f844419eef4cefc0dd09c2a140d95c1fab60a2c3c31e52",
+              "kind": "paper_concept",
+              "label": "LatBingo"
+            },
+            {
+              "id": "assertion:5353b46cf9be8c87b791508ec52c22ade3e9b018343272b9b4eb35378572de83",
+              "kind": "assertion",
+              "label": "LatBingo proves security generic packed-AVSS security theorem"
+            }
+          ]
+        },
+        {
+          "claim_id": "0f2d57b72f97c466b6552ab3e66ac7bf7de35f9834dfd27462a4f2023b5962c0",
+          "paper_id": "2026/2432",
+          "subject": "LatBingo",
+          "relation": "improves communication relative to",
+          "object": "known post-quantum AVSS alternatives",
+          "attribution": "this paper",
+          "qualifiers": "The paper compares worst-case communication for field-element secrets, suppressing polynomial factors in λ and assuming log k < λ: the alternatives have higher cost for comparable batch sizes or need substantially larger batches for linear amortized communication.",
+          "evidence": [
+            {
+              "chunk_id": "7cddcb91259f15289573be17bebf60c372f0ad50cc92c3b4562d329842315656",
+              "page": 1,
+              "quote": "Known post-quantum alternatives have higher worst-case communication for comparable batch sizes or require substantially larger batches to achieve linear amortized communication.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2432/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=1",
+              "source_page_url": "https://eprint.iacr.org/2026/2432.pdf#page=1"
+            },
+            {
+              "chunk_id": "5cd3bf69d285c300a225ca3c638a3119ab0e01f7598255e9a6a366eaf67f9e6a",
+              "page": 3,
+              "quote": "Secrets are field elements in the compared instantiations. We suppress polynomial factors in λ and assume log k < λ. Communication bounds concern the worst case.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2432/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=3",
+              "source_page_url": "https://eprint.iacr.org/2026/2432.pdf#page=3"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:91d1de041b1d6cc9e29d802c20b4cd413e211496e5c6cf039feb9bf2d76afcb2",
+              "kind": "assertion",
+              "label": "LatBingo uses technique random integer encoder matrices"
+            },
+            {
+              "id": "concept:adbbe764e697200788f844419eef4cefc0dd09c2a140d95c1fab60a2c3c31e52",
+              "kind": "paper_concept",
+              "label": "LatBingo"
+            },
+            {
+              "id": "assertion:0f2d57b72f97c466b6552ab3e66ac7bf7de35f9834dfd27462a4f2023b5962c0",
+              "kind": "assertion",
+              "label": "LatBingo improves communication relative to known post-quantum AVSS alternatives"
+            }
+          ]
+        },
+        {
+          "claim_id": "32223dec9e3c6aff0a9d43ade4972ad53d2281fac02456909738013529aaff7a",
+          "paper_id": "2026/2432",
+          "subject": "LatBingo",
+          "relation": "requires",
+          "object": "linear dimension gaps for short directions",
+          "attribution": "this paper",
+          "qualifiers": "The concrete simulation-hiding parameterization requires both r − f and c − f − ℓ + 1 to be linear in k; the full one-shot security claim additionally needs its specified Gaussian, proof-system and setup conditions.",
+          "evidence": [
+            {
+              "chunk_id": "e7b374ff96c6a54aa22b35175fd4baf47e91c758450485b41e1077396564ba87",
+              "page": 15,
+              "quote": "Additionally, we need both r − f and c − f − ℓ + 1 to be linear in k, so that there do indeed exist short directions as described in (2), which are crucial for the simulation-hiding proof to go through.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2432/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=15",
+              "source_page_url": "https://eprint.iacr.org/2026/2432.pdf#page=15"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:91d1de041b1d6cc9e29d802c20b4cd413e211496e5c6cf039feb9bf2d76afcb2",
+              "kind": "assertion",
+              "label": "LatBingo uses technique random integer encoder matrices"
+            },
+            {
+              "id": "concept:adbbe764e697200788f844419eef4cefc0dd09c2a140d95c1fab60a2c3c31e52",
+              "kind": "paper_concept",
+              "label": "LatBingo"
+            },
+            {
+              "id": "assertion:32223dec9e3c6aff0a9d43ade4972ad53d2281fac02456909738013529aaff7a",
+              "kind": "assertion",
+              "label": "LatBingo requires linear dimension gaps for short directions"
+            }
+          ]
+        },
+        {
+          "claim_id": "fc25cf8ab4e1b4317194d45d74d869365e8f359c1f92139f5c5486906ad8705c",
+          "paper_id": "2026/2432",
+          "subject": "LatBingo",
+          "relation": "achieves",
+          "object": "thresholds approaching one-third",
+          "attribution": "this paper",
+          "qualifiers": "In the described parameterization the reconstruction fraction is reported as (1 + ϵ)/(3 + ϵ), and privacy and reconstruction thresholds approach 1/3 from below and above as fixed ϵ decreases. Privacy assumes selected-parameter PowerBASIS hardness, the required Πwf properties, reliable broadcast and authenticated private channels, against the one-shot corruption/reconstruction adversary.",
+          "evidence": [
+            {
+              "chunk_id": "e7b374ff96c6a54aa22b35175fd4baf47e91c758450485b41e1077396564ba87",
+              "page": 15,
+              "quote": "Any t c /k = (1 + ϵ)/(3 + ϵ) fraction of the parties can reconstruct a secret. Thus, both the privacy and G reconstruction thresholds approach 1/3 from below and above respectively, as the fixed constant ϵ is made smaller.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2432/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=15",
+              "source_page_url": "https://eprint.iacr.org/2026/2432.pdf#page=15"
+            },
+            {
+              "chunk_id": "76293ff08b363a6ff8e4d86dceb759d7ea4e7af2791dbb6dfcdaf3d449421b10",
+              "page": 69,
+              "quote": "Assume the PowerBASIS assumption of Section 3.5 at the parameters above, and that Πwf is complete, knowledge sound, and zero-knowledge as required by the commitment security theorems.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2432/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=69",
+              "source_page_url": "https://eprint.iacr.org/2026/2432.pdf#page=69"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:91d1de041b1d6cc9e29d802c20b4cd413e211496e5c6cf039feb9bf2d76afcb2",
+              "kind": "assertion",
+              "label": "LatBingo uses technique random integer encoder matrices"
+            },
+            {
+              "id": "concept:adbbe764e697200788f844419eef4cefc0dd09c2a140d95c1fab60a2c3c31e52",
+              "kind": "paper_concept",
+              "label": "LatBingo"
+            },
+            {
+              "id": "assertion:fc25cf8ab4e1b4317194d45d74d869365e8f359c1f92139f5c5486906ad8705c",
+              "kind": "assertion",
+              "label": "LatBingo achieves thresholds approaching one-third"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

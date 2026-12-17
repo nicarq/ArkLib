@@ -1,0 +1,23 @@
+**Short answer:** the outline works, but four points need to be stated explicitly. One of them could make the T11 bound empty.
+
+**1. T11 entropy budget (main risk).** Y gives 8192 bits. F(Ybits) uses 4096 and the A3 image uses another 4096, so the two together leave no slack. The collision lemma (leftover hash lemma) for A3 holds only if the T11 term never conditions on the values in columns 208..239. Conditioning on the F taps alone is fine and gives distance 2^−2048. The Hölder split is the step that makes this possible. So check that no part of the T11 statistic, offsets included, reads F(Ybits) or the P11 projection. If it does, the bound is vacuous.
+
+**2. Seed independence in the P11 step.** The collision lemma needs the conditioned leakage to be independent of the seed F. Offsets that depend on F are harmless: the projection is L_ρ(Ybits) + c(setup), and an additive shift carries no information about Y. But ρ must be independent of F and Y. With Fiat–Shamir, that means a fresh random-oracle query. Otherwise the leakage L could be chosen per F, and the averaged bound would no longer apply.
+
+**3. Moving from distance to the exponential moment.** Statistical distance δ changes E[e^{λS}] by at most δ·sup e^{λS}. So you need λ·sup|S| ≪ 1024·ln 2 in P11 and ≪ 2048·ln 2 in T11. Splitting into lane halves adds one more Cauchy–Schwarz step, which doubles λ. Charge that in the same place.
+
+**4. Face ratios (a simplification).** Let t_i = ρ_i/(1−ρ_i) over the high column bits i = 0..3. The weight ratios to face 7 (0111) are:
+- face 5: t₁⁻¹
+- face 6: t₀⁻¹
+- face 8: t₃·(t₀t₁t₂)⁻¹
+
+Only face 8 contains t₃, so the three ratios are exactly independent. Each is uniform on K* minus at most two points. The bad events ρ_i ∈ {0, 1} cost about 8/|K|. Writing this out replaces "extending to uniform nonzero ratios".
+
+**5. Shared ratios across lanes.** If all 32 lanes share ρ, the ratios add only three elements of K of randomness. Averaging over them turns each nonzero character a ∈ K^{32} into the indicator of the event Σ_ℓ a_ℓ S_{j,ℓ} = 0 for j = 5, 6, 8. The chi-squared sum then needs a Littlewood–Offord-type bound over the bits for every a. The bits contribute the mixing here, not the ratios. Make sure that count is in the proof and not assumed from the averaging.
+
+**Smaller checks:**
+- Density 1.001: make sure it is a max-ratio (min-entropy) bound for the whole 8192-bit vector, not per bit. Per bit, 1.001^8192 ≈ 2^11.8, which still fits the slack but should be charged.
+- Uniform outputs: q^128 < 2^4096, so "uniform" means uniform on R_q. Its bit columns are not uniform bits. Do the later chi-squared step over R_q.
+- Unit position: it gives exact 1/q^128 collision probability for both F and A3. Good.
+
+I didn't run the IACR search or change any files.

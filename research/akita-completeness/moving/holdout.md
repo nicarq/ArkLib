@@ -1,0 +1,3 @@
+# Four additional placements
+
+Freeze check.cpp, its headers, the root generator and the energy calculation at the versions in freeze.sha256. Take four additional independent 32-byte seeds from the operating system after improving the sufficient test on the first eight. Run that test once per seed with identical sampling rules and the original first proposals. Keep all four outcomes, including incomplete certificates. Do not change the code for this test in response to new outcomes. The endpoint is the structural test from plan.md. The energy margins are exploratory. No population estimate will be inferred from four draws.

@@ -1,0 +1,12 @@
+test 0 b234f4ef7cea3c7643742e90b2494f8423da52a004d18dafe97d8e660316f170
+masks 4490fb0229413610759587ec4be04e15d709f3c6083f6ec38b2dae319ed292fa
+Checked shared-tape certificate and moments 0.
+Checked shared-tape certificate and moments 1.
+Checked shared-tape certificate and moments 2.
+Reconstructed a perturbation and independently verified compression, openings and prior products.
+........
+----------------------------------------------------------------------
+Ran 8 tests in 1.762s
+
+OK
+PASS. Formal product corrections, rank counting inputs and conditional nonce budgets.

@@ -1,0 +1,50 @@
+{
+ "tails": [
+  {
+   "images": 0,
+   "partial": true,
+   "threshold": 187000,
+   "theta_1e5": 433,
+   "uniform_raw_bits": 226,
+   "uniform_bits": 224,
+   "ideal_bits": 200
+  },
+  {
+   "images": 4,
+   "partial": false,
+   "threshold": 600000,
+   "theta_1e5": 215,
+   "uniform_raw_bits": 216,
+   "uniform_bits": 214,
+   "ideal_bits": 191
+  },
+  {
+   "images": 4,
+   "partial": true,
+   "threshold": 750000,
+   "theta_1e5": 215,
+   "uniform_raw_bits": 270,
+   "uniform_bits": 241,
+   "ideal_bits": 215
+  },
+  {
+   "images": 8,
+   "partial": false,
+   "threshold": 1120000,
+   "theta_1e5": 155,
+   "uniform_raw_bits": 219,
+   "uniform_bits": 217,
+   "ideal_bits": 193
+  },
+  {
+   "images": 8,
+   "partial": true,
+   "threshold": 1250000,
+   "theta_1e5": 148,
+   "uniform_raw_bits": 225,
+   "uniform_bits": 223,
+   "ideal_bits": 199
+  }
+ ],
+ "residual": 11350848
+}

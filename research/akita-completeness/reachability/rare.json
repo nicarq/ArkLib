@@ -1,0 +1,19 @@
+{
+  "sparse_class": {
+    "max_active": 24,
+    "setup_uniform_bad_mass_bits": 2000,
+    "setup_iid_bad_mass_bits": 999,
+    "per_group_factor_upper_ppm": 36666,
+    "source_energy_upper": 23641184,
+    "energy_failure_ppm": 945257,
+    "encoding_failure_ppm": 24997,
+    "pass_lower_ppm": 29747,
+    "one_shot_lower_milli": 29,
+    "joint_class_and_exhaustion_bits": 170
+  },
+  "original": {
+    "gap": 142614233,
+    "per_trial_upper_trillionths": 1186992,
+    "all_4096_success_upper_ppm": 4862
+  }
+}

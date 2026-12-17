@@ -1,0 +1,11 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'AkitaDense.correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaDense.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaDense.localElimination' depends on axioms: [propext]
+'AkitaDense.shiftedColumn' depends on axioms: [propext, Quot.sound]
+'AkitaDense.injectiveShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaDense.countGap' depends on axioms: [propext, Quot.sound]
+'AkitaDense.exceptionBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaDense.pairPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaDense.planeBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaDense.jointProbability' depends on axioms: [propext, Classical.choice, Quot.sound]

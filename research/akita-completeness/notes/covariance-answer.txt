@@ -1,0 +1,17 @@
+Here are the places I'd attack, roughly in order of how likely I think they are to actually break the lemma.
+
+**1. Angle-doubling halves the alias-free range.** The alias-free claim "no angular aliases for k<d" comes from the frequency power sums vanishing for 0<k<d. But you also need exact moments of cos(2t·projected root). Doubling the angular argument doubles the effective index, so the relevant power sums are p_{2k}, and those first alias at k = d/2 — i.e. 32 for d=64, 64 for d=128. If the moment counts 62 and 110 are paired with d=64 and d=128 respectively, both exceed d/2 and the exact-moment claim fails for the doubled kernel. Either the Newton recursion must be truncated at ⌊d/2⌋ for that term, or you need an independent argument for the aliasing contribution at k=d/2 (which carries weight ±d and is not small). This is the most concrete falsification route.
+
+**2. Isotropy for d a power of two.** Monomial shifts plus odd automorphisms act transitively on the *units* mod 2d. For d ∈ {64,128}, (Z/2d)* is index-2^j-stratified: frequencies with a common factor with 2d form separate orbits (2·units, 4·units, …). So the symmetrized E[cc^T] is block-diagonal with distinct constants per orbit, not κ²/d·I. The identity holds only if c is supported on primitive frequencies; otherwise the top eigenvalue can exceed κ²/d by the orbit-size ratio.
+
+**3. A is not automorphism-invariant.** Only the sandwiching events {max < R−ε} and {max ≤ R} are invariant; A itself need not be. Conditioning on a non-invariant event destroys isotropy, so you cannot transport E_O to E_A by symmetry and then add a scalar inflation. The honest statement is a two-sided sandwich with the annulus defect appearing *before* symmetrization.
+
+**4. The factor 1/2.** The inflation dβ/(2α) implicitly needs the bad-set quadratic form R² to be ≤ κ²/2. If κ is itself the spectral bound R, the constant is dβ/α, not dβ/(2α) — a clean factor-2 loss.
+
+**5. Grid-to-continuum peak.** The annulus mass β is estimated at a single evaluation point; the spectral max lives on a continuum. The union/linearity step (which, I agree, needs no independence) bounds expected *sample* counts, not the probability that the true max lands in the annulus between samples. A Bernstein–Markov local-peak bound is required and the wedge interpolation does not supply it.
+
+**6. Sonin gives envelopes, not means.** E = f²+f'²/Q increasing (Q'<0) correctly lower-bounds |√x J₀| at its local maxima, but ∫J₀² over a period is not ≥ ½·(envelope)² without separately controlling ∫f'². Likely patchable, but the 0.26 constant is not yet earned.
+
+**7. Fixed weight ≠ independence.** a ones and b twos at random positions are negatively associated. Cauchy extraction restores a product form at complex fugacity, but AM–GM across frequencies then discards exactly the phase cancellation that supplies tail decay; check that the saddle radius keeps the bound nontrivial.
+
+K(r)≥0 (ball autocorrelation, Schoenberg Φ₃⊂Φ₂) and the T³/24 Lipschitz constant both check out.

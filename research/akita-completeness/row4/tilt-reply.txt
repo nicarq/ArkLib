@@ -1,0 +1,15 @@
+**Short answer:** yes, both bounds are valid, with the conditions below. The simplest way to use several values of g is to take the smallest bound. You can do better by choosing g, and which of the two bounds to use, separately for each label class.
+
+**Per-label step (correct).** Hölder across the g groups gives E e^{tΣ} ≤ ∏_j (E_d e^{gtX_j})^{1/g}. Write E_d e^{gtX} = E_U e^{gtX} + E_U[(d−1)e^{gtX}] ≤ A + E_U[f·e^{gtX}], where f = (d−1)_+. Apply Hölder with exponents p = n/(n−1) and n. Log-convexity of L^p norms gives ‖f‖_p ≤ (E f)^{(2−p)/p}(E f²)^{(p−1)/p} ≤ 1·D^{1/n}. So the term is ≤ D^{1/n}B^{1/n}, as you wrote.
+
+**Label step (correct).** Applying Hölder to the ng factors with exponent ng gives ∏‖A + D^{1/n}B^{1/n}‖_{L^n}^{1/g}. Minkowski then gives ≤ m^{1/n}A + S^{1/n}B^{1/n}. This needs three things:
+- A and B are uniform in the label.
+- S bounds ∫D for each (row, group) pair over that class.
+- If the label classes split one global S, you should give class c its own S_c with ΣS_c ≤ S. Charging every class the full S is valid but loose.
+
+**Second bound (correct).** Use ‖d‖_p ≤ (1+D)^{1/n}. That gives a per-group factor ((1+D)B)^{1/(ng)}, and Hölder over labels gives (m+S)∏B^{1/(ng)}. Jensen gives A ≤ B^{1/n}, so the first bound wins when S is small. Taking the minimum is fine, and you can make that choice separately for each class.
+
+**Three tightenings:**
+1. **TV in place of 1.** You used E f ≤ 1, but E f = TV ≤ ½√D. That makes the term TV^{(n−2)/n}D^{1/n}, and after Minkowski ∫TV^{n−2}D appears. With only ∫D ≤ S this gains nothing. If you also have a pointwise bound D ≤ D_max on a class, S^{1/n} gets multiplied by min(1, D_max/4)^{(n−2)/(2n)}. For n = 4 that is (D_max/4)^{1/4}.
+2. **A free exponent q ≥ n.** Using the mgf at qgt instead of ngt gives m^{1/n−1/q}S^{1/q}B(q)^{1/q}, so you can optimise over q. When S is small, q = n is usually best.
+3. **Several decompositions (g = 16, 32, 64).** Each g gives an upper bound on the same quantity, so min over g is always valid. The better approach is to split the label space into classes and pick the best (g, bound type) pair for each class, using that class's S_c(g). The total is the sum over classes, so these choices don't interact. Hölder also allows a different g per row (exponent n·g_r for row r's factors, and Σ_r g_r/(n g_r) = 1). Rows are symmetric here, so that only helps if rows differ. Groups of unequal size with weighted Hölder exponents (Σ1/p_j = 1) give a continuous range between the g values. For identical groups, equal weights are already optimal by convexity, so there's little gain beyond min over g per class.

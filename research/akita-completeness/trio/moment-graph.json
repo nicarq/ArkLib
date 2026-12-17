@@ -1,0 +1,2726 @@
+{
+  "query": "limited independence moments concentration tail bounds sums small bias random linear map high moments",
+  "page": 1,
+  "limit": 7,
+  "total_results": 44,
+  "next_page": 2,
+  "next_page_url": "http://192.168.1.112:8765/v1/graph/search?q=limited+independence+moments+concentration+tail+bounds+sums+small+bias+random+linear+map+high+moments&limit=7&page=2&snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+  "snapshot": "f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+  "coverage": {
+    "cohort": "superneo-plus-recent-iacr-9000-v1",
+    "papers": 9001,
+    "claims": 261563,
+    "status": "research preview"
+  },
+  "ranking": {
+    "method": "bm25+denseon+graph",
+    "rrf_k": 60,
+    "candidates_per_method": 100,
+    "starting_claims": 50,
+    "reserved_graph_papers": 0
+  },
+  "results": [
+    {
+      "rank": 1,
+      "id": "2026/2212",
+      "title": "Hidden-Bits Generators with Succinct CRS and Openings",
+      "pdf_sha256": "9ac442a9a1ae9a7d3b5e3f2fba0ed87c21362a756f3ca7c8f7ef5d2537186c4c",
+      "source_url": "https://eprint.iacr.org/2026/2212",
+      "download_url": "http://192.168.1.112:8765/v1/papers/2026/2212/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+      "route": "matched_claim",
+      "score_type": "claim_rrf",
+      "score": 0.029116045245077504,
+      "path": [],
+      "claims": [
+        {
+          "claim_id": "338585cdec319311422f61f9f114e9a2ef939e4e284e3040ed611cf419f3ab88",
+          "paper_id": "2026/2212",
+          "subject": "Hidden-Bits Generators with Succinct CRS and Openings",
+          "relation": "uses technique",
+          "object": "limited-wise independent random shifts",
+          "attribution": "this paper",
+          "qualifiers": "In the polynomial modulus-to-noise regime, δ : [k] → Zq is t-wise independent for t = poly(λ), independent of k; concentration bounds limit faulty indices to a small polynomial independent of k.",
+          "evidence": [
+            {
+              "chunk_id": "fa8de01245155ff11056f8e50be21aad3cc784cf32db84c68c6f9467fda2320b",
+              "page": 10,
+              "quote": "We achieve this by introducing a random shift δ(i) into the computation of αi , computed by a t-wise independent function δ : [k] → Zq for a t = poly(λ) that is independent of k, that is, we set αi = ⌈d (i)π (i) + δ(i)⌋.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2212/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=10",
+              "source_page_url": "https://eprint.iacr.org/2026/2212.pdf#page=10"
+            },
+            {
+              "chunk_id": "fa8de01245155ff11056f8e50be21aad3cc784cf32db84c68c6f9467fda2320b",
+              "page": 10,
+              "quote": "This allows us to use strong concentration bounds to bound the number of faulty indices i at which a disagreement may occur to a small polynomial number (independent of k), which suffices to achieve the sparsity condition of HBGs.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2212/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=10",
+              "source_page_url": "https://eprint.iacr.org/2026/2212.pdf#page=10"
+            }
+          ]
+        }
+      ],
+      "supporting_claims": [
+        {
+          "claim_id": "a0a4abff93c59928879e60521f90c8121fc67181ca755d04e7a05556bf1f5a4d",
+          "paper_id": "2026/2212",
+          "subject": "Hidden-Bits Generators with Succinct CRS and Openings",
+          "relation": "proves",
+          "object": "statistical binding of the LWE HBG",
+          "attribution": "this paper",
+          "qualifiers": "For q > ω(k² · σ · d · m²), against possibly inefficient stateful adversaries; the proof bounds output sparsity by 2^(2m). This binding theorem is information-theoretic and does not assume LWE.",
+          "evidence": [
+            {
+              "chunk_id": "93f9b4b373b75ebb13b3261ba6f70e5276d511bc5f8ab774725b979b5ae891bc",
+              "page": 21,
+              "quote": "$\\mathbf { T h e o r e m } \\ \\mathbf { 8 . } \\ I f \\ q > \\omega ( k ^ { 2 } \\cdot \\sigma \\cdot d \\cdot m ^ { 2 } ) , \\ t h e n \\ t h e \\ s c h e m e \\ p r e s e n t e d \\ a b o v e \\ i s \\ s t a t i s t i c a l l y \\ b i n d i n g .$",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2212/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=21",
+              "source_page_url": "https://eprint.iacr.org/2026/2212.pdf#page=21"
+            },
+            {
+              "chunk_id": "760f7e1ecb755bfccb9f361bdb362e4cdc351becf61d04a32ad93374f444a6ec",
+              "page": 24,
+              "quote": "Hence, we achieve output sparsity 22m, and the statistical binding property follows.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2212/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=24",
+              "source_page_url": "https://eprint.iacr.org/2026/2212.pdf#page=24"
+            },
+            {
+              "chunk_id": "c0d76fe5cd80e6f2c3f7f2e8286a4f4da8b33797741c4a66410a7d0954482f92",
+              "page": 17,
+              "quote": "– Statistical binding. For every (possibly inefficient) stateful adversary A",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2212/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=17",
+              "source_page_url": "https://eprint.iacr.org/2026/2212.pdf#page=17"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:338585cdec319311422f61f9f114e9a2ef939e4e284e3040ed611cf419f3ab88",
+              "kind": "assertion",
+              "label": "Hidden-Bits Generators with Succinct CRS and Openings uses technique limited-wise independent random shifts"
+            },
+            {
+              "id": "concept:c5ea866c6e4820444ca76c28e15866e6107ce9200e8eb1a08a286580aff8454f",
+              "kind": "paper_concept",
+              "label": "Hidden-Bits Generators with Succinct CRS and Openings"
+            },
+            {
+              "id": "assertion:a0a4abff93c59928879e60521f90c8121fc67181ca755d04e7a05556bf1f5a4d",
+              "kind": "assertion",
+              "label": "Hidden-Bits Generators with Succinct CRS and Openings proves statistical binding of the LWE HBG"
+            }
+          ]
+        },
+        {
+          "claim_id": "66eb60231ba4d41d8da3785dc8bb0086028f28e873c73dea1d140d9d66f12dd9",
+          "paper_id": "2026/2212",
+          "subject": "Hidden-Bits Generators with Succinct CRS and Openings",
+          "relation": "proves",
+          "object": "statistical binding of the q-XSqPole pairing HBG",
+          "attribution": "this paper",
+          "qualifiers": "Against inefficient cheating provers, each index has only one opening value for fixed public parameters and commitment; statistical binding itself does not assume q-XSqPole.",
+          "evidence": [
+            {
+              "chunk_id": "af5ba2378e8ad70cf086fb6a215a2527edef9a26ad8822e7ce2fc5e7faf10781",
+              "page": 31,
+              "quote": "Theorem 14. The scheme presented above is statistically binding.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2212/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=31",
+              "source_page_url": "https://eprint.iacr.org/2026/2212.pdf#page=31"
+            },
+            {
+              "chunk_id": "af5ba2378e8ad70cf086fb6a215a2527edef9a26ad8822e7ce2fc5e7faf10781",
+              "page": 31,
+              "quote": "First, we show that for a particular pp and commitment com, an index i can be opened to just one value $\\alpha _ { i } .$",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2212/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=31",
+              "source_page_url": "https://eprint.iacr.org/2026/2212.pdf#page=31"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:338585cdec319311422f61f9f114e9a2ef939e4e284e3040ed611cf419f3ab88",
+              "kind": "assertion",
+              "label": "Hidden-Bits Generators with Succinct CRS and Openings uses technique limited-wise independent random shifts"
+            },
+            {
+              "id": "concept:c5ea866c6e4820444ca76c28e15866e6107ce9200e8eb1a08a286580aff8454f",
+              "kind": "paper_concept",
+              "label": "Hidden-Bits Generators with Succinct CRS and Openings"
+            },
+            {
+              "id": "assertion:66eb60231ba4d41d8da3785dc8bb0086028f28e873c73dea1d140d9d66f12dd9",
+              "kind": "assertion",
+              "label": "Hidden-Bits Generators with Succinct CRS and Openings proves statistical binding of the q-XSqPole pairing HBG"
+            }
+          ]
+        },
+        {
+          "claim_id": "75451ed6aca4d1e63d9ac06381fcc259a38af33dbf90a716baf25731186231b8",
+          "paper_id": "2026/2212",
+          "subject": "Hidden-Bits Generators with Succinct CRS and Openings",
+          "relation": "constructs",
+          "object": "LWE hidden-bits generator with transparent succinct CRS",
+          "attribution": "this paper",
+          "qualifiers": "Assuming LWE with polynomial modulus-to-noise ratio, for k hidden bits the CRS has size poly(λ, log k). The paper reports an exponential improvement in k over the cited lattice constructions and the prior best known direct HBG CRS size, at least k · poly(λ), regardless of assumption.",
+          "evidence": [
+            {
+              "chunk_id": "12a358118366ea9361eaeb3c8c4c1fb581d85440b57cdefee43ff10a464d2334",
+              "page": 3,
+              "quote": "Assuming LWE with polynomial modulus-to-noise ratio, there is a direct construction of an HBG for generating k bits with a transparent CRS of size poly(λ, log k).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2212/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=3",
+              "source_page_url": "https://eprint.iacr.org/2026/2212.pdf#page=3"
+            },
+            {
+              "chunk_id": "12a358118366ea9361eaeb3c8c4c1fb581d85440b57cdefee43ff10a464d2334",
+              "page": 3,
+              "quote": "In fact, before our work, this was the best-known CRS size achieved by all known direct constructions of HBGs, regardless of the computational assumptions.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2212/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=3",
+              "source_page_url": "https://eprint.iacr.org/2026/2212.pdf#page=3"
+            },
+            {
+              "chunk_id": "c0207c3c08752bc958d8d5bc4a7fcc029f8f977c63779e2a875d7f7a1526820e",
+              "page": 1,
+              "quote": "This achieves an exponential improvement over a recent sequence of works by Waters [STOC’24], Branco et al. [EUROCRYPT’25], and Waters, Wee, Wu [EUROCRYPT’25] that required a CRS of size at least k · poly(λ).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2212/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=1",
+              "source_page_url": "https://eprint.iacr.org/2026/2212.pdf#page=1"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:338585cdec319311422f61f9f114e9a2ef939e4e284e3040ed611cf419f3ab88",
+              "kind": "assertion",
+              "label": "Hidden-Bits Generators with Succinct CRS and Openings uses technique limited-wise independent random shifts"
+            },
+            {
+              "id": "concept:c5ea866c6e4820444ca76c28e15866e6107ce9200e8eb1a08a286580aff8454f",
+              "kind": "paper_concept",
+              "label": "Hidden-Bits Generators with Succinct CRS and Openings"
+            },
+            {
+              "id": "assertion:75451ed6aca4d1e63d9ac06381fcc259a38af33dbf90a716baf25731186231b8",
+              "kind": "assertion",
+              "label": "Hidden-Bits Generators with Succinct CRS and Openings constructs LWE hidden-bits generator with transparent succinct CRS"
+            }
+          ]
+        },
+        {
+          "claim_id": "22111ff616abcac3d4a75e1baa0be994b56ff722490d55356a6914831a359098",
+          "paper_id": "2026/2212",
+          "subject": "Hidden-Bits Generators with Succinct CRS and Openings",
+          "relation": "uses technique",
+          "object": "Merkle commitments with linear local openings",
+          "attribution": "this paper",
+          "qualifiers": "The LWE HBG uses this technique, attributed to DKL+23, to compress commitments.",
+          "evidence": [
+            {
+              "chunk_id": "188a238e4039d446cff5116e3e66aefd6f93cce937d69a04979a87d0891dbac1",
+              "page": 6,
+              "quote": "In order to compress these commitments, we will resort to a technique proposed in [DKL+23], which (implicitly) allows one to construct Merkle tree commitments with linear local opening.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2212/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=6",
+              "source_page_url": "https://eprint.iacr.org/2026/2212.pdf#page=6"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:338585cdec319311422f61f9f114e9a2ef939e4e284e3040ed611cf419f3ab88",
+              "kind": "assertion",
+              "label": "Hidden-Bits Generators with Succinct CRS and Openings uses technique limited-wise independent random shifts"
+            },
+            {
+              "id": "concept:c5ea866c6e4820444ca76c28e15866e6107ce9200e8eb1a08a286580aff8454f",
+              "kind": "paper_concept",
+              "label": "Hidden-Bits Generators with Succinct CRS and Openings"
+            },
+            {
+              "id": "assertion:22111ff616abcac3d4a75e1baa0be994b56ff722490d55356a6914831a359098",
+              "kind": "assertion",
+              "label": "Hidden-Bits Generators with Succinct CRS and Openings uses technique Merkle commitments with linear local openings"
+            }
+          ]
+        },
+        {
+          "claim_id": "7658bd09df11498fd05439517b15f1b1071b5a2e4cec435476571351626f2cff",
+          "paper_id": "2026/2212",
+          "subject": "Hidden-Bits Generators with Succinct CRS and Openings",
+          "relation": "compares LWE NIZK with",
+          "object": "prior HBG-based and correlation-intractable-hashing LWE NIZKs",
+          "attribution": "this paper",
+          "qualifiers": "The LWE NIZK has additive security-parameter CRS overhead, unlike prior HBG-based NIZKs reported to require |C| · poly(λ, log|C|); shorter, even circuit-independent, CRS was already known via correlation-intractable hashing, with non-black-box use of trapdoor commitments.",
+          "evidence": [
+            {
+              "chunk_id": "380da02f5eec3c38bca64d0c56bdc033466e1ed11e63a3895296a3d03bc37063",
+              "page": 4,
+              "quote": "All prior constructions of NIZK proofs via HBGs required CRS size at least |C| · poly(λ, log |C|), that is, with multiplicative overhead in the security parameter.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2212/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=4",
+              "source_page_url": "https://eprint.iacr.org/2026/2212.pdf#page=4"
+            },
+            {
+              "chunk_id": "380da02f5eec3c38bca64d0c56bdc033466e1ed11e63a3895296a3d03bc37063",
+              "page": 4,
+              "quote": "While NIZK proofs with shorter CRS (even size independent of |C|) exist from LWE via CI hashing [PS19], they make non-black-box use of trapdoor commitment schemes. On the other hand, our NIZK construction does not require such non-black-box use of cryptographic primitives.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2212/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=4",
+              "source_page_url": "https://eprint.iacr.org/2026/2212.pdf#page=4"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:338585cdec319311422f61f9f114e9a2ef939e4e284e3040ed611cf419f3ab88",
+              "kind": "assertion",
+              "label": "Hidden-Bits Generators with Succinct CRS and Openings uses technique limited-wise independent random shifts"
+            },
+            {
+              "id": "concept:c5ea866c6e4820444ca76c28e15866e6107ce9200e8eb1a08a286580aff8454f",
+              "kind": "paper_concept",
+              "label": "Hidden-Bits Generators with Succinct CRS and Openings"
+            },
+            {
+              "id": "assertion:7658bd09df11498fd05439517b15f1b1071b5a2e4cec435476571351626f2cff",
+              "kind": "assertion",
+              "label": "Hidden-Bits Generators with Succinct CRS and Openings compares LWE NIZK with prior HBG-based and correlation-intractable-hashing LWE NIZKs"
+            }
+          ]
+        },
+        {
+          "claim_id": "ec51903fc4d71d249d2bce508e320e20a514d831f804b24f8409b6f9e02a1fb8",
+          "paper_id": "2026/2212",
+          "subject": "Hidden-Bits Generators with Succinct CRS and Openings",
+          "relation": "uses technique",
+          "object": "limited-independence prime generation",
+          "attribution": "this paper",
+          "qualifiers": "The RSA HBG uses the cited O(λ)-wise independent prime-generation observation to describe k primes succinctly; the cited sampler uses λ³ · log k random bits. Its hiding argument remains conditional on RSA hardness.",
+          "evidence": [
+            {
+              "chunk_id": "1a5607d2db22f54cfa927a7b1f1c32e776a7b2dfc6eb5c4414826c02d36c3da1",
+              "page": 14,
+              "quote": "Subsequently, Applebaum et al. [ABI+23] observed that the primes (e1, . . . , ek) can be generated using an O(λ)-wise independent hash function, and this is sufficient for the hiding argument to go through.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2212/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=14",
+              "source_page_url": "https://eprint.iacr.org/2026/2212.pdf#page=14"
+            },
+            {
+              "chunk_id": "1e7ea78d384534eba111963ce06e1a8e4ecadf9808aec47215c19e71892e17e5",
+              "page": 33,
+              "quote": "The randomness complexity of Samp is λ 3 · log k.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2212/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=33",
+              "source_page_url": "https://eprint.iacr.org/2026/2212.pdf#page=33"
+            },
+            {
+              "chunk_id": "1a5607d2db22f54cfa927a7b1f1c32e776a7b2dfc6eb5c4414826c02d36c3da1",
+              "page": 14,
+              "quote": "Thus, it is sufficient to include the description of this hash function in the public parameters rather than giving the entire set of k primes.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2212/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=14",
+              "source_page_url": "https://eprint.iacr.org/2026/2212.pdf#page=14"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:338585cdec319311422f61f9f114e9a2ef939e4e284e3040ed611cf419f3ab88",
+              "kind": "assertion",
+              "label": "Hidden-Bits Generators with Succinct CRS and Openings uses technique limited-wise independent random shifts"
+            },
+            {
+              "id": "concept:c5ea866c6e4820444ca76c28e15866e6107ce9200e8eb1a08a286580aff8454f",
+              "kind": "paper_concept",
+              "label": "Hidden-Bits Generators with Succinct CRS and Openings"
+            },
+            {
+              "id": "assertion:ec51903fc4d71d249d2bce508e320e20a514d831f804b24f8409b6f9e02a1fb8",
+              "kind": "assertion",
+              "label": "Hidden-Bits Generators with Succinct CRS and Openings uses technique limited-independence prime generation"
+            }
+          ]
+        },
+        {
+          "claim_id": "93772bf413c5390d24de68451f2d6a5220799d06b54b9ad81e8fc3764c38218c",
+          "paper_id": "2026/2212",
+          "subject": "Hidden-Bits Generators with Succinct CRS and Openings",
+          "relation": "analyzes",
+          "object": "communication costs of the q-XSqPole pairing HBG",
+          "attribution": "this paper",
+          "qualifiers": "Public parameters contain 2k group elements and extraction randomness, size k · poly(λ); commitment and proof for any subset each consist of one source-group element, size poly(λ). The proof exponent formula is unverified (OCR), see page 32.",
+          "evidence": [
+            {
+              "chunk_id": "07ea88bf4c46f8fecd86c766ea1cc2243eb2a381a5860e1c9769fe0e510680c8",
+              "page": 32,
+              "quote": "The public parameters ${ \\mathfrak { p p } }$ consist of $2 k$ group elements $( \\{ g ^ { m _ { i } } , g ^ { r i } \\} _ { i } }$ and the extraction randomness t. Hence, we have that\n\n$$| { \\mathfrak { p p } } | = k \\cdot { \\mathsf { p o l y } } ( \\lambda ) .$$",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2212/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=32",
+              "source_page_url": "https://eprint.iacr.org/2026/2212.pdf#page=32"
+            },
+            {
+              "chunk_id": "07ea88bf4c46f8fecd86c766ea1cc2243eb2a381a5860e1c9769fe0e510680c8",
+              "page": 32,
+              "quote": "Both the commitment $\\mathsf { c o m } = g ^ { s }$ and the local proof $\\pi _ { W } = g ^ { \\Sigma _ { j } \\varepsilon w \\; { \\vec { x } } ^ { \\ddagger j } \\,$ consist of a single group element from the source group, hence |com| = poly(\\lambda) and |\\pi w|= poly(\\lambda).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2212/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=32",
+              "source_page_url": "https://eprint.iacr.org/2026/2212.pdf#page=32"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:338585cdec319311422f61f9f114e9a2ef939e4e284e3040ed611cf419f3ab88",
+              "kind": "assertion",
+              "label": "Hidden-Bits Generators with Succinct CRS and Openings uses technique limited-wise independent random shifts"
+            },
+            {
+              "id": "concept:c5ea866c6e4820444ca76c28e15866e6107ce9200e8eb1a08a286580aff8454f",
+              "kind": "paper_concept",
+              "label": "Hidden-Bits Generators with Succinct CRS and Openings"
+            },
+            {
+              "id": "assertion:93772bf413c5390d24de68451f2d6a5220799d06b54b9ad81e8fc3764c38218c",
+              "kind": "assertion",
+              "label": "Hidden-Bits Generators with Succinct CRS and Openings analyzes communication costs of the q-XSqPole pairing HBG"
+            }
+          ]
+        },
+        {
+          "claim_id": "3b06732abfc852adfd04ed270d314ef67d7a4571a6e9d660fc57048b9ccaf687",
+          "paper_id": "2026/2212",
+          "subject": "Hidden-Bits Generators with Succinct CRS and Openings",
+          "relation": "proves",
+          "object": "completeness and statistical binding of the RSA HBG",
+          "attribution": "this paper",
+          "qualifiers": "Against inefficient cheating provers, for fixed CRS and commitment each index has a unique opening value; the output set has size at most 2^(2λ). These information-theoretic properties do not require RSA hardness.",
+          "evidence": [
+            {
+              "chunk_id": "af332522f81b371e1be06cfd4480c4b3c886a650eda3b20158b316132d1aff3a",
+              "page": 34,
+              "quote": "Theorem 16. The scheme presented above is complete.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2212/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=34",
+              "source_page_url": "https://eprint.iacr.org/2026/2212.pdf#page=34"
+            },
+            {
+              "chunk_id": "af332522f81b371e1be06cfd4480c4b3c886a650eda3b20158b316132d1aff3a",
+              "page": 34,
+              "quote": "Theorem 17. The scheme presented above satisfies statistical binding.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2212/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=34",
+              "source_page_url": "https://eprint.iacr.org/2026/2212.pdf#page=34"
+            },
+            {
+              "chunk_id": "34a016ad6f2fc4696c5d2c030a9c0ef51bcccedff4f3690a10e5287d810371d5",
+              "page": 35,
+              "quote": "The size of V pp is at most 22λ . Thus, it satisfies output sparsity. The statistical binding property was argued above.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2212/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=35",
+              "source_page_url": "https://eprint.iacr.org/2026/2212.pdf#page=35"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:338585cdec319311422f61f9f114e9a2ef939e4e284e3040ed611cf419f3ab88",
+              "kind": "assertion",
+              "label": "Hidden-Bits Generators with Succinct CRS and Openings uses technique limited-wise independent random shifts"
+            },
+            {
+              "id": "concept:c5ea866c6e4820444ca76c28e15866e6107ce9200e8eb1a08a286580aff8454f",
+              "kind": "paper_concept",
+              "label": "Hidden-Bits Generators with Succinct CRS and Openings"
+            },
+            {
+              "id": "assertion:3b06732abfc852adfd04ed270d314ef67d7a4571a6e9d660fc57048b9ccaf687",
+              "kind": "assertion",
+              "label": "Hidden-Bits Generators with Succinct CRS and Openings proves completeness and statistical binding of the RSA HBG"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "id": "2026/2146",
+      "title": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections",
+      "pdf_sha256": "7ab7fb91cc76514cd78692dc2b271e86033dbb10a3dbdee40c8e3c880fc52b93",
+      "source_url": "https://eprint.iacr.org/2026/2146",
+      "download_url": "http://192.168.1.112:8765/v1/papers/2026/2146/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+      "route": "matched_claim",
+      "score_type": "claim_rrf",
+      "score": 0.027205882352941177,
+      "path": [],
+      "claims": [
+        {
+          "claim_id": "9ad7b69bbfab7674f946451b9704cf8c288c958dc56d64a855bffb0c4654f786",
+          "paper_id": "2026/2146",
+          "subject": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections",
+          "relation": "derives",
+          "object": "TTRP concentration bounds without a Gaussian heuristic",
+          "attribution": "this paper",
+          "qualifiers": "The analysis covers distributions that are linear combinations of Rademacher variables, including Dghl; the claim concerns statistical bounds, not computational security.",
+          "evidence": [
+            {
+              "chunk_id": "42940a01136b154c2e402ae2c752e201665c2e8d4854cfa5107d031565393aa6",
+              "page": 4,
+              "quote": "Notably, we provide assumption-free bounds for TTRP with entries following the distribution D. Schemes that rely on JL projections with entries following D adopt the heuristic assumption that D is a Gaussian distribution, in which case the JL bounds are standard chi-square tail bounds. In contrast, our analysis is generic to any distribution that is a linear combination of Rademacher variables (i.e uniform over ´1, 1) and thus does not rely on any heuristic.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2146/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=4",
+              "source_page_url": "https://eprint.iacr.org/2026/2146.pdf#page=4"
+            }
+          ]
+        }
+      ],
+      "supporting_claims": [
+        {
+          "claim_id": "1ca0563cae50cae8d89c3ec89c68497f5b471634307cbb509f014e04a5812062",
+          "paper_id": "2026/2146",
+          "subject": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections",
+          "relation": "proves",
+          "object": "ℓ2 bound derived from modular ℓ∞ concentration",
+          "attribution": "this paper",
+          "qualifiers": "For fixed x ∈ [−q/2,q/2]^m with ||x||₂ ≥ B and B < q√m/4, the probability that ||TTRP(x) mod q||₂ < B/(√m·2^µ) is at most (1/2+(µ−1)/2^(c+1))^k.",
+          "evidence": [
+            {
+              "chunk_id": "07195771dbae667aa966bb1de6eefc5b0581af10e5a8904aafbdce5edbc37f2b",
+              "page": 11,
+              "quote": "Furthermore, if }x}2 ě B for some B ă q ? m{4, the projection satisfies\n\nPr „ }y}2 ă ? m2 B µ ȷ ď ˆ 2 1 ` µ ´ 1 2 c`1 ˙k .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2146/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=11",
+              "source_page_url": "https://eprint.iacr.org/2026/2146.pdf#page=11"
+            },
+            {
+              "chunk_id": "174517c5d1746d6a5011638512ec10cd1df6d3aa9b5a2441d560725a0a053d2e",
+              "page": 12,
+              "quote": "The bound for the ℓ2 norm follows from algebraic relations. The hypothesis }x}2 ě B implies }x}8 ě B{ ? m.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2146/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=12",
+              "source_page_url": "https://eprint.iacr.org/2026/2146.pdf#page=12"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:9ad7b69bbfab7674f946451b9704cf8c288c958dc56d64a855bffb0c4654f786",
+              "kind": "assertion",
+              "label": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections derives TTRP concentration bounds without a Gaussian heuristic"
+            },
+            {
+              "id": "concept:aeada3b637a170f983aa2130f448c3bfe15b1d612f035a91db0a81b8ac6fb8a0",
+              "kind": "paper_concept",
+              "label": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections"
+            },
+            {
+              "id": "assertion:1ca0563cae50cae8d89c3ec89c68497f5b471634307cbb509f014e04a5812062",
+              "kind": "assertion",
+              "label": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections proves ℓ2 bound derived from modular ℓ∞ concentration"
+            }
+          ]
+        },
+        {
+          "claim_id": "93a1ba614149c2a5a4250ef7ecce49a64e87acdbde723f163d8274a580d1a13c",
+          "paper_id": "2026/2146",
+          "subject": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections",
+          "relation": "proves",
+          "object": "single-row TTRP moment and variance bounds",
+          "attribution": "this paper",
+          "qualifiers": "For fixed x in the integer input domain of Lemma 9 and independent Dghl cores, E[y²] = c^(µ−1)||x||₂²/2^µ, E[y⁴] ≤ (3/4)(c(c+2)/4)^(µ−1)||x||₂⁴, and Var(y²) ≤ E[y²]²(3(1+2/c)^(µ−1)−1).",
+          "evidence": [
+            {
+              "chunk_id": "cc8e1a90e3de2531ab999c33463ef9d9a7f2c7a1450ac36ef35075042679f5cc",
+              "page": 29,
+              "quote": "Lemma 9 (Variance). Let y “ fTTpµ,cq pxq be the single-row output of the TTRP as defined in Definition 4. For any input x P Z mφ, we have\n\nEry 4 s ď 3 4 ˆ cpc ` 2q 4 ˙µ´1 }x} 4 2 ,\n\nVarpy 2 q ď ` Ery 2 s ˘2 « 3 ˆ 1 ` 2 c ˙µ´1 ´ 1 ff\n\nwhere Ery 2 s “ c µ´1 2 µ }x} 2 2 .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2146/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=29",
+              "source_page_url": "https://eprint.iacr.org/2026/2146.pdf#page=29"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:9ad7b69bbfab7674f946451b9704cf8c288c958dc56d64a855bffb0c4654f786",
+              "kind": "assertion",
+              "label": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections derives TTRP concentration bounds without a Gaussian heuristic"
+            },
+            {
+              "id": "concept:aeada3b637a170f983aa2130f448c3bfe15b1d612f035a91db0a81b8ac6fb8a0",
+              "kind": "paper_concept",
+              "label": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections"
+            },
+            {
+              "id": "assertion:93a1ba614149c2a5a4250ef7ecce49a64e87acdbde723f163d8274a580d1a13c",
+              "kind": "assertion",
+              "label": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections proves single-row TTRP moment and variance bounds"
+            }
+          ]
+        },
+        {
+          "claim_id": "0c3811f7456d82751fac48b7f92aef43caa5502df58aba4e2c6eec313cf6fbf1",
+          "paper_id": "2026/2146",
+          "subject": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections",
+          "relation": "analyzes",
+          "object": "variance-based completeness bound",
+          "attribution": "this paper",
+          "qualifiers": "Cantelli's inequality can parameterize completeness error and tighten verification-check constants, but does not asymptotically reduce extraction slack; the second- versus fourth-moment divergence scales exponentially with tensor order µ.",
+          "evidence": [
+            {
+              "chunk_id": "9fca8a40d547320122314384eea9ded2b91b68e8f153ccf0edd5c108c8672378",
+              "page": 14,
+              "quote": "One can derive a variance-based upper bound using Cantelli’s inequality on the sum of independent projection rows to parameterize the completeness error. While this approach tightens the constant factors of the verification check, it provides no asymptotic reduction to the extraction slack factor B{B. The slack is dominated by the divergence between the second and fourth moments of the TTRP distribution, which scales exponentially with the tensor order µ.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2146/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=14",
+              "source_page_url": "https://eprint.iacr.org/2026/2146.pdf#page=14"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:9ad7b69bbfab7674f946451b9704cf8c288c958dc56d64a855bffb0c4654f786",
+              "kind": "assertion",
+              "label": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections derives TTRP concentration bounds without a Gaussian heuristic"
+            },
+            {
+              "id": "concept:aeada3b637a170f983aa2130f448c3bfe15b1d612f035a91db0a81b8ac6fb8a0",
+              "kind": "paper_concept",
+              "label": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections"
+            },
+            {
+              "id": "assertion:0c3811f7456d82751fac48b7f92aef43caa5502df58aba4e2c6eec313cf6fbf1",
+              "kind": "assertion",
+              "label": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections analyzes variance-based completeness bound"
+            }
+          ]
+        },
+        {
+          "claim_id": "6f3317c7f226c4b49c973cdda0a47600696b865bf3b7b6830270011f2eaae29a",
+          "paper_id": "2026/2146",
+          "subject": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections",
+          "relation": "proves",
+          "object": "ℓ∞-based modular TTRP concentration",
+          "attribution": "this paper",
+          "qualifiers": "For fixed x ∈ [−q/2,q/2]^m with ||x||∞ ≥ B∞ and B∞ < q/4, the chance that ||TTRP(x) mod q||∞ < B∞/2^µ is at most (1/2+(µ−1)/2^(c+1))^k. For constant integer δ ≥ 1, c ≥ ceil(log₂(µ−1))+δ and k ≥ λ/[−log₂(1/2+2^(−δ−1))] give error at most 2^−λ. With constant d, c = O(log µ) and k = O(λ), representation is O(λ log m (log log m)²), soft-O(λ) for m = poly(λ). This is a fixed-input statistical bound, not an adaptive-oracle or computational soundness theorem.",
+          "evidence": [
+            {
+              "chunk_id": "07195771dbae667aa966bb1de6eefc5b0581af10e5a8904aafbdce5edbc37f2b",
+              "page": 11,
+              "quote": "For any constant integer δ ě 1, setting the internal rank c ě rlog2 pµ ´ 1qs ` δ and the row count k ě ´ log2 p1{2`2´δ´1q λ P Opλq bounds this probability by 2 ´λ .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2146/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=11",
+              "source_page_url": "https://eprint.iacr.org/2026/2146.pdf#page=11"
+            },
+            {
+              "chunk_id": "174517c5d1746d6a5011638512ec10cd1df6d3aa9b5a2441d560725a0a053d2e",
+              "page": 12,
+              "quote": "Instantiating the TTRP with d P Op1q and c P Oplog µq achieves λ bits of soundness for a projection dimension k P Opλq, yielding the asymptotic representation size of Opλ log mplog log mq 2 q P Opλq.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2146/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=12",
+              "source_page_url": "https://eprint.iacr.org/2026/2146.pdf#page=12"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:9ad7b69bbfab7674f946451b9704cf8c288c958dc56d64a855bffb0c4654f786",
+              "kind": "assertion",
+              "label": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections derives TTRP concentration bounds without a Gaussian heuristic"
+            },
+            {
+              "id": "concept:aeada3b637a170f983aa2130f448c3bfe15b1d612f035a91db0a81b8ac6fb8a0",
+              "kind": "paper_concept",
+              "label": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections"
+            },
+            {
+              "id": "assertion:6f3317c7f226c4b49c973cdda0a47600696b865bf3b7b6830270011f2eaae29a",
+              "kind": "assertion",
+              "label": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections proves ℓ∞-based modular TTRP concentration"
+            }
+          ]
+        },
+        {
+          "claim_id": "e5e94dbe52322f44b61ff911aeb50ac5b12d75596733871ca31651cac83fa29a",
+          "paper_id": "2026/2146",
+          "subject": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections",
+          "relation": "derives",
+          "object": "variance-based ℓ2 TTRP concentration",
+          "attribution": "this paper",
+          "qualifiers": "The analysis gives tighter ℓ2 slack than the ℓ∞-to-ℓ2 norm-equivalence bound, with k = O(λ), internal rank c = O(log m), and O(λ log³m) matrix representation, soft-O(λ) for m = poly(λ). The modular theorem has an explicit upper bound on the input-norm threshold to control overflow.",
+          "evidence": [
+            {
+              "chunk_id": "174517c5d1746d6a5011638512ec10cd1df6d3aa9b5a2441d560725a0a053d2e",
+              "page": 12,
+              "quote": "To achieve a tighter ℓ2 slack, we introduce a variance-based analysis in Lemma 5 and Theorem 3. Compared to Theorem 2, our ℓ2 slack factor is tighter, while the internal rank increases to c “ Oplog mq.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2146/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=12",
+              "source_page_url": "https://eprint.iacr.org/2026/2146.pdf#page=12"
+            },
+            {
+              "chunk_id": "6a340dc52376fd4c8fd6add9856c8b23340b5e1b48e40afd1188d8364a635698",
+              "page": 6,
+              "quote": "Concretely, we obtain approximate-isometry concentration bounds in ℓ2-norm for k “ Opλq and c “ Oplog mq. The representation of this TTRP projection matrix is asymptotically Opλ log3 mq P Opλq.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2146/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=6",
+              "source_page_url": "https://eprint.iacr.org/2026/2146.pdf#page=6"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:9ad7b69bbfab7674f946451b9704cf8c288c958dc56d64a855bffb0c4654f786",
+              "kind": "assertion",
+              "label": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections derives TTRP concentration bounds without a Gaussian heuristic"
+            },
+            {
+              "id": "concept:aeada3b637a170f983aa2130f448c3bfe15b1d612f035a91db0a81b8ac6fb8a0",
+              "kind": "paper_concept",
+              "label": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections"
+            },
+            {
+              "id": "assertion:e5e94dbe52322f44b61ff911aeb50ac5b12d75596733871ca31651cac83fa29a",
+              "kind": "assertion",
+              "label": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections derives variance-based ℓ2 TTRP concentration"
+            }
+          ]
+        },
+        {
+          "claim_id": "df50ae75add40e9ef5772a70cff09dca3b922a77e63b4b96c5f54daf2a084eba",
+          "paper_id": "2026/2146",
+          "subject": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections",
+          "relation": "uses technique",
+          "object": "indicator contraction method for TTRP",
+          "attribution": "this paper",
+          "qualifiers": "Adapts the cited Rademacher-based method to Dghl cores by replacing Rademacher moments with Dghl moments, to bound TTRP variance.",
+          "evidence": [
+            {
+              "chunk_id": "d9714fb13270e1a8c0ea20d249fb78cd86f9b4b7e4db35faa3413cc3c674ac81",
+              "page": 27,
+              "quote": "We can establish the variance bound of the TTRP over the Dghl distribution by adapting the indicator contraction method from [RR21]. By replacing Rademacher moments with Dghl moments.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2146/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=27",
+              "source_page_url": "https://eprint.iacr.org/2026/2146.pdf#page=27"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:9ad7b69bbfab7674f946451b9704cf8c288c958dc56d64a855bffb0c4654f786",
+              "kind": "assertion",
+              "label": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections derives TTRP concentration bounds without a Gaussian heuristic"
+            },
+            {
+              "id": "concept:aeada3b637a170f983aa2130f448c3bfe15b1d612f035a91db0a81b8ac6fb8a0",
+              "kind": "paper_concept",
+              "label": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections"
+            },
+            {
+              "id": "assertion:df50ae75add40e9ef5772a70cff09dca3b922a77e63b4b96c5f54daf2a084eba",
+              "kind": "assertion",
+              "label": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections uses technique indicator contraction method for TTRP"
+            }
+          ]
+        },
+        {
+          "claim_id": "fe035e87c2caa04956e4e5ba1969a78af4ac95a30d19de61b0f6a23e01f04a86",
+          "paper_id": "2026/2146",
+          "subject": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections",
+          "relation": "proves",
+          "object": "Π0 extraction and knowledge error",
+          "attribution": "this paper",
+          "qualifiers": "In the interactive rewinding reduction, a changed extracted W yields a nonzero SIS solution of norm at most 2B′ϱ; for unchanged W, independent TTRP challenges and the modular concentration bound control failure. The original-relation witness has norm bound B̃ = √(k(c/2)^(µ−1)/θ)·B and the knowledge error is at most p + q^−k′. Computational knowledge soundness requires hardness of SIS at that bound; no random-oracle model is asserted.",
+          "evidence": [
+            {
+              "chunk_id": "90052b5ef94ab21cc487db4e2ef8a555d4ee49a72184461275dfdf369fe6d3ac",
+              "page": 26,
+              "quote": "If W ‰ W1 mod q, then WSS1 ´ W1S 1S ‰ 0 mod q. This yields ApWSS1 ´ W1S 1Sq “ 0 and }WSS1´W1S 1S mod q}2 ď 2B1ϱ.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2146/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=26",
+              "source_page_url": "https://eprint.iacr.org/2026/2146.pdf#page=26"
+            },
+            {
+              "chunk_id": "90052b5ef94ab21cc487db4e2ef8a555d4ee49a72184461275dfdf369fe6d3ac",
+              "page": 26,
+              "quote": "A successful extraction outputs pW, Sq satisfying the starting relation or breaks SIS. The total knowledge error is at most δ0 “ p ` q ´k",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2146/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=26",
+              "source_page_url": "https://eprint.iacr.org/2026/2146.pdf#page=26"
+            },
+            {
+              "chunk_id": "3994117e85323d9e69e7ba5395fe23a6814ec3108c2a5ec5fdb87716d5db47f8",
+              "page": 13,
+              "quote": "– Π0 is knowledge sound with a knowledge error of δ0 “ p ` q ´k 1 for the reduction\n\nΞ poly B˜ Y Ξ 2B1ϱ Ð Ξ sis sum-rel B1 ,ϱ .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2146/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=13",
+              "source_page_url": "https://eprint.iacr.org/2026/2146.pdf#page=13"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:9ad7b69bbfab7674f946451b9704cf8c288c958dc56d64a855bffb0c4654f786",
+              "kind": "assertion",
+              "label": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections derives TTRP concentration bounds without a Gaussian heuristic"
+            },
+            {
+              "id": "concept:aeada3b637a170f983aa2130f448c3bfe15b1d612f035a91db0a81b8ac6fb8a0",
+              "kind": "paper_concept",
+              "label": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections"
+            },
+            {
+              "id": "assertion:fe035e87c2caa04956e4e5ba1969a78af4ac95a30d19de61b0f6a23e01f04a86",
+              "kind": "assertion",
+              "label": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections proves Π0 extraction and knowledge error"
+            }
+          ]
+        },
+        {
+          "claim_id": "054fd56f71631b13b58aa040f2902540e4c819a26a5cd4913611f0c9f16479ac",
+          "paper_id": "2026/2146",
+          "subject": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections",
+          "relation": "proposes",
+          "object": "ΠTTRP approximate norm-check self-reduction",
+          "attribution": "this paper",
+          "qualifiers": "Interactive reduction of knowledge for general Ajtai-commitment polynomial relations, using relaxed output witnesses and allowing a TTRP extraction slack. Knowledge extraction either yields a witness for the original relation with the enlarged norm bound or a SIS solution; interpreting this as computational knowledge soundness requires hardness of the corresponding SIS instance. The reduction's stated knowledge error is δ₀ + q^−e + 2ν/|C|, with δ₀ = p + q^−k′, Rq ≅ Fq^e^(φ/e), and the Theorem 4 TTRP parameters. This is not a random-oracle or noninteractive security claim.",
+          "evidence": [
+            {
+              "chunk_id": "42940a01136b154c2e402ae2c752e201665c2e8d4854cfa5107d031565393aa6",
+              "page": 4,
+              "quote": "We describe a norm check protocol ΠTTRP that is a self-reduction for a general Ajtai commitment polynomial relations. This protocol is an approximate norm-check module in the sense that the extractor only needs relaxed witnesses to recover the input witness, though with a norm bound multiplied by the slack factor of TTRP.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2146/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=4",
+              "source_page_url": "https://eprint.iacr.org/2026/2146.pdf#page=4"
+            },
+            {
+              "chunk_id": "e5c78e75f10d2e8a6d37117dc8700ea4e82ff7ad5a3610a47d58e7a1cd9b2ec6",
+              "page": 15,
+              "quote": "ΠTTRP is knowledge sound with a knowledge error of δ0 ` q ´e ` |C| 2ν for the reduction\n\nΞ poly B˜ Y Ξ 2B1ϱ Ð Ξ sis poly-rel B1 ,ϱ",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2146/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=15",
+              "source_page_url": "https://eprint.iacr.org/2026/2146.pdf#page=15"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:9ad7b69bbfab7674f946451b9704cf8c288c958dc56d64a855bffb0c4654f786",
+              "kind": "assertion",
+              "label": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections derives TTRP concentration bounds without a Gaussian heuristic"
+            },
+            {
+              "id": "concept:aeada3b637a170f983aa2130f448c3bfe15b1d612f035a91db0a81b8ac6fb8a0",
+              "kind": "paper_concept",
+              "label": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections"
+            },
+            {
+              "id": "assertion:054fd56f71631b13b58aa040f2902540e4c819a26a5cd4913611f0c9f16479ac",
+              "kind": "assertion",
+              "label": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections proposes ΠTTRP approximate norm-check self-reduction"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "id": "2026/1196",
+      "title": "Grand Danois: Succinct Multilinear Polynomial Commitments over Lattices",
+      "pdf_sha256": "29cfa953889754a625764ff69c9072a0d1660af0542a98a990aafaa92583728c",
+      "source_url": "https://eprint.iacr.org/2026/1196",
+      "download_url": "http://192.168.1.112:8765/v1/papers/2026/1196/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+      "route": "matched_claim",
+      "score_type": "claim_rrf",
+      "score": 0.026008827238335436,
+      "path": [],
+      "claims": [
+        {
+          "claim_id": "3e22a80de5c46b1738b12cb01bcde4a583bae10e4dbcc3fa1541b8cdbb4a0058",
+          "paper_id": "2026/1196",
+          "subject": "Grand Danois: Succinct Multilinear Polynomial Commitments over Lattices",
+          "relation": "recalls",
+          "object": "heuristic modular Johnson–Lindenstrauss concentration bounds",
+          "attribution": "this paper",
+          "qualifiers": "As recalled from LaBRADOR, for fixed x ∈ [−q/2,q/2]^n with ∥x∥₂ = b ≤ q/125 and Π ∈ {−1,0,1}^{256×n} sampled independently with probabilities 1/4, 1/2, 1/4 for −1, 0, 1, respectively, the lower and upper tail probabilities at √30·b and √337·b are each at most 2^−128. The paper explicitly describes the result as heuristic.",
+          "evidence": [
+            {
+              "chunk_id": "9c075a159be15c2588023177a70215225104d29cb5227313214516182db2963b",
+              "page": 15,
+              "quote": "We recall the following useful heuristic result from [BS23].",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1196/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=15",
+              "source_page_url": "https://eprint.iacr.org/2026/1196.pdf#page=15"
+            },
+            {
+              "chunk_id": "9c075a159be15c2588023177a70215225104d29cb5227313214516182db2963b",
+              "page": 15,
+              "quote": "Given a vector x ∈ [−q/2, q/2]n with ∥x∥2 = b ≤ q/125 and Π ∈ {−1, 0, 1} 256×n where each entry is sampled i.i.d. from the distribution D such that\n\nPr[D = 1] = Pr[D = −1] = 1/4 and Pr[D = 0] = 1/2,",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1196/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=15",
+              "source_page_url": "https://eprint.iacr.org/2026/1196.pdf#page=15"
+            },
+            {
+              "chunk_id": "9c075a159be15c2588023177a70215225104d29cb5227313214516182db2963b",
+              "page": 15,
+              "quote": "Pr[∥Πx mod q∥2 ≤ √ 30b] ≤ 2 −128 Pr[∥Πx mod q∥2 ≥ √ 337b] ≤ 2 −128",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1196/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=15",
+              "source_page_url": "https://eprint.iacr.org/2026/1196.pdf#page=15"
+            }
+          ]
+        }
+      ],
+      "supporting_claims": [
+        {
+          "claim_id": "0571a7488b3d87f16360248b1fa196feeeab0b9abbdb64b2ab663b7ae01ebe58",
+          "paper_id": "2026/1196",
+          "subject": "Grand Danois: Succinct Multilinear Polynomial Commitments over Lattices",
+          "relation": "uses technique",
+          "object": "batching of matrix-constraint and evaluation-form sumchecks",
+          "attribution": "this paper",
+          "qualifiers": "Uses a random verifier-sampled challenge to batch the sumchecks for the ring-matrix constraint and polynomial evaluation linear form.",
+          "evidence": [
+            {
+              "chunk_id": "6716831d47f3d8275ec0a93f3e409a14d54033685c3768386e483c8acd1cf34d",
+              "page": 19,
+              "quote": "Furthermore, these two invocations of sumcheck can be batched via a random verifier-sampled challenge producing the sum",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1196/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=19",
+              "source_page_url": "https://eprint.iacr.org/2026/1196.pdf#page=19"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:3e22a80de5c46b1738b12cb01bcde4a583bae10e4dbcc3fa1541b8cdbb4a0058",
+              "kind": "assertion",
+              "label": "Grand Danois: Succinct Multilinear Polynomial Commitments over Lattices recalls heuristic modular Johnson–Lindenstrauss concentration bounds"
+            },
+            {
+              "id": "concept:324d1ab0b3259d40b0fd037528af9b10c9a3ac10c6adb86244bcd5cc24d1d334",
+              "kind": "paper_concept",
+              "label": "Grand Danois: Succinct Multilinear Polynomial Commitments over Lattices"
+            },
+            {
+              "id": "assertion:0571a7488b3d87f16360248b1fa196feeeab0b9abbdb64b2ab663b7ae01ebe58",
+              "kind": "assertion",
+              "label": "Grand Danois: Succinct Multilinear Polynomial Commitments over Lattices uses technique batching of matrix-constraint and evaluation-form sumchecks"
+            }
+          ]
+        },
+        {
+          "claim_id": "570ca766b05f63b82c2bab27937023c9ae52b1180c8e0c3271b17a89df49daad",
+          "paper_id": "2026/1196",
+          "subject": "Grand Danois: Succinct Multilinear Polynomial Commitments over Lattices",
+          "relation": "develops",
+          "object": "sumcheck for vSIS matrix-vector products",
+          "attribution": "this paper",
+          "qualifiers": "Combines rotation-matrix representations of multiplication by fixed Rq elements with structured vSIS commitment parameters to prove Mx = y when M is a vSIS matrix.",
+          "evidence": [
+            {
+              "chunk_id": "4479ac1785b35626154f6ccea4e500326c688338de505ec719c90748ea5a14c1",
+              "page": 18,
+              "quote": "Our approach is now to utilize this formulation of multiplication over Rq along with the structure of the public parameters of a vector commitment scheme based on the vSIS assumption to obtain a sumcheck-based protocol for the claim Mx = y where M is a vSIS matrix.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1196/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=18",
+              "source_page_url": "https://eprint.iacr.org/2026/1196.pdf#page=18"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:3e22a80de5c46b1738b12cb01bcde4a583bae10e4dbcc3fa1541b8cdbb4a0058",
+              "kind": "assertion",
+              "label": "Grand Danois: Succinct Multilinear Polynomial Commitments over Lattices recalls heuristic modular Johnson–Lindenstrauss concentration bounds"
+            },
+            {
+              "id": "concept:324d1ab0b3259d40b0fd037528af9b10c9a3ac10c6adb86244bcd5cc24d1d334",
+              "kind": "paper_concept",
+              "label": "Grand Danois: Succinct Multilinear Polynomial Commitments over Lattices"
+            },
+            {
+              "id": "assertion:570ca766b05f63b82c2bab27937023c9ae52b1180c8e0c3271b17a89df49daad",
+              "kind": "assertion",
+              "label": "Grand Danois: Succinct Multilinear Polynomial Commitments over Lattices develops sumcheck for vSIS matrix-vector products"
+            }
+          ]
+        },
+        {
+          "claim_id": "68c0be8d44b041e4947d971d4ae49b4bd3625c47f7918d15011ee84f3cc9ce8b",
+          "paper_id": "2026/1196",
+          "subject": "Grand Danois: Succinct Multilinear Polynomial Commitments over Lattices",
+          "relation": "uses technique",
+          "object": "rotation-matrix representation of fixed ring multiplication",
+          "attribution": "this paper",
+          "qualifiers": "In sumcheck over Fq^k, the verifier folds each constraint-matrix row in O(d), linear rather than quadratic in ring degree d, instead of Hachi’s residual technique casting ring relations into Fq^k[X].",
+          "evidence": [
+            {
+              "chunk_id": "68fbd6f3b3454b8bc5dea83ca339948a14f8d64708a431646ca2df8d0249de16",
+              "page": 5,
+              "quote": "Rather than casting ring relations into Fq k [X] using the residual technique of [NOZ26], we express multiplication by fixed Rq elements through its rotation matrix. This yields a sumcheck protocol over Fq k in which the verifier’s per-row work is linear rather than quadratic in the ring degree d.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1196/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=5",
+              "source_page_url": "https://eprint.iacr.org/2026/1196.pdf#page=5"
+            },
+            {
+              "chunk_id": "4479ac1785b35626154f6ccea4e500326c688338de505ec719c90748ea5a14c1",
+              "page": 18,
+              "quote": "given the structure of Ma the vector αM can be computed in O(d) time",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1196/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=18",
+              "source_page_url": "https://eprint.iacr.org/2026/1196.pdf#page=18"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:3e22a80de5c46b1738b12cb01bcde4a583bae10e4dbcc3fa1541b8cdbb4a0058",
+              "kind": "assertion",
+              "label": "Grand Danois: Succinct Multilinear Polynomial Commitments over Lattices recalls heuristic modular Johnson–Lindenstrauss concentration bounds"
+            },
+            {
+              "id": "concept:324d1ab0b3259d40b0fd037528af9b10c9a3ac10c6adb86244bcd5cc24d1d334",
+              "kind": "paper_concept",
+              "label": "Grand Danois: Succinct Multilinear Polynomial Commitments over Lattices"
+            },
+            {
+              "id": "assertion:68c0be8d44b041e4947d971d4ae49b4bd3625c47f7918d15011ee84f3cc9ce8b",
+              "kind": "assertion",
+              "label": "Grand Danois: Succinct Multilinear Polynomial Commitments over Lattices uses technique rotation-matrix representation of fixed ring multiplication"
+            }
+          ]
+        },
+        {
+          "claim_id": "d849cb6009f3ca93455cd4d8b52736c9b4a9e643aac2016f575fc642d33647f6",
+          "paper_id": "2026/1196",
+          "subject": "Grand Danois: Succinct Multilinear Polynomial Commitments over Lattices",
+          "relation": "uses technique",
+          "object": "two-stage structured random projections",
+          "attribution": "this paper",
+          "qualifiers": "Builds on RoK and Roll to reduce witness size more aggressively at each recursion level without compromising verifier complexity. J and J′ are 256 × 256j projections, composed as J′(I_j ⊗ J) to give a 256 × 256j² projection.",
+          "evidence": [
+            {
+              "chunk_id": "68fbd6f3b3454b8bc5dea83ca339948a14f8d64708a431646ca2df8d0249de16",
+              "page": 5,
+              "quote": "With the goal of obtaining more aggressive size reduction of the witness at each level of recursion without compromising the verifier’s complexity, we build on the structured random projection technique introduced in [KLNO25].",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1196/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=5",
+              "source_page_url": "https://eprint.iacr.org/2026/1196.pdf#page=5"
+            },
+            {
+              "chunk_id": "678c955bc01323928bf221628434d4a01e94bcbf178a0186c6f261e9ae85a92b",
+              "page": 11,
+              "quote": "<tr><td colspan=\"2\">J, J ′ ∈ {−1, 0, 1} 256×256ȷ structured random projections</td></tr>\n<tr><td>Jˆ = J ′ (Iȷ ⊗ J)</td><td>256 × 256ȷ 2 composed projection</td></tr>",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1196/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=11",
+              "source_page_url": "https://eprint.iacr.org/2026/1196.pdf#page=11"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:3e22a80de5c46b1738b12cb01bcde4a583bae10e4dbcc3fa1541b8cdbb4a0058",
+              "kind": "assertion",
+              "label": "Grand Danois: Succinct Multilinear Polynomial Commitments over Lattices recalls heuristic modular Johnson–Lindenstrauss concentration bounds"
+            },
+            {
+              "id": "concept:324d1ab0b3259d40b0fd037528af9b10c9a3ac10c6adb86244bcd5cc24d1d334",
+              "kind": "paper_concept",
+              "label": "Grand Danois: Succinct Multilinear Polynomial Commitments over Lattices"
+            },
+            {
+              "id": "assertion:d849cb6009f3ca93455cd4d8b52736c9b4a9e643aac2016f575fc642d33647f6",
+              "kind": "assertion",
+              "label": "Grand Danois: Succinct Multilinear Polynomial Commitments over Lattices uses technique two-stage structured random projections"
+            }
+          ]
+        },
+        {
+          "claim_id": "c9d6e5655676fd9c36e9b6a7ef3b4c35a0b705c4dd6d19b7f82aebce681fe50f",
+          "paper_id": "2026/1196",
+          "subject": "Grand Danois: Succinct Multilinear Polynomial Commitments over Lattices",
+          "relation": "claims",
+          "object": "evaluation-protocol completeness and knowledge soundness",
+          "attribution": "this paper",
+          "qualifiers": "Theorem 3.3 claims norm slack √(337/30) ≈ 3.35 for relation R, under the norm-bounded PCS abstraction. The interactive extraction argument uses SIS-based Ajtai commitment binding, coordinate-wise special soundness, sumcheck and knowledge soundness of the invoked proof; the construction identifies MSIS and vSIS hardness. Its modular Johnson–Lindenstrauss input is described as heuristic. Recursive limb packing can increase slack unless suitable padding or alignment is used. For Fiat–Shamir, the cited special-soundness implication is in the random-oracle model.",
+          "evidence": [
+            {
+              "chunk_id": "8e8e78d64b400c5e2c5f42dd51c0858a14be3dbb5205c10eaaf7256b5114b394",
+              "page": 20,
+              "quote": "Theorem 3.3. IIo1 is complete and knowledge sound for the relation R with $n o r m \\ s l a c k \\ \\sqrt { 3 3 7 / 3 0 } \\approx 3 . 3 5 .$",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1196/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=20",
+              "source_page_url": "https://eprint.iacr.org/2026/1196.pdf#page=20"
+            },
+            {
+              "chunk_id": "8e8e78d64b400c5e2c5f42dd51c0858a14be3dbb5205c10eaaf7256b5114b394",
+              "page": 20,
+              "quote": "This follows from the binding property of Ajtai commitments under the SIS assumption and from CWSS.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1196/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=20",
+              "source_page_url": "https://eprint.iacr.org/2026/1196.pdf#page=20"
+            },
+            {
+              "chunk_id": "9c075a159be15c2588023177a70215225104d29cb5227313214516182db2963b",
+              "page": 15,
+              "quote": "We recall the following useful heuristic result from [BS23].",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1196/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=15",
+              "source_page_url": "https://eprint.iacr.org/2026/1196.pdf#page=15"
+            },
+            {
+              "chunk_id": "f8aee87637ad04dffb7986568c86a97160123e631cdd4397112929cf84ca1604",
+              "page": 22,
+              "quote": "Depending on how the limbs are packed during recursion this may increase the slack beyond the amount incurred by lemma 3.2, since the limbs containing the first and last projections may also contain parts of wˆ , t, zˆ. However, it is always possible to ensure that this does not happen with appropriate padding/alignment.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1196/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=22",
+              "source_page_url": "https://eprint.iacr.org/2026/1196.pdf#page=22"
+            },
+            {
+              "chunk_id": "52307627e075732d085d1a0cad16a2ddbcff7654d5b7d852c34cf8f1e7aeaeb0",
+              "page": 13,
+              "quote": "This holds for both the interactive case and the non-interactive variant in the random oracle (see Lemma 2.31 in [FMN23]).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1196/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=13",
+              "source_page_url": "https://eprint.iacr.org/2026/1196.pdf#page=13"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:3e22a80de5c46b1738b12cb01bcde4a583bae10e4dbcc3fa1541b8cdbb4a0058",
+              "kind": "assertion",
+              "label": "Grand Danois: Succinct Multilinear Polynomial Commitments over Lattices recalls heuristic modular Johnson–Lindenstrauss concentration bounds"
+            },
+            {
+              "id": "concept:324d1ab0b3259d40b0fd037528af9b10c9a3ac10c6adb86244bcd5cc24d1d334",
+              "kind": "paper_concept",
+              "label": "Grand Danois: Succinct Multilinear Polynomial Commitments over Lattices"
+            },
+            {
+              "id": "assertion:c9d6e5655676fd9c36e9b6a7ef3b4c35a0b705c4dd6d19b7f82aebce681fe50f",
+              "kind": "assertion",
+              "label": "Grand Danois: Succinct Multilinear Polynomial Commitments over Lattices claims evaluation-protocol completeness and knowledge soundness"
+            }
+          ]
+        },
+        {
+          "claim_id": "8c03bbc3a92462796f4d4894820532e2fabcd656378fa61144f6a2280ef5b849",
+          "paper_id": "2026/1196",
+          "subject": "Grand Danois: Succinct Multilinear Polynomial Commitments over Lattices",
+          "relation": "develops",
+          "object": "integrated evaluation and Johnson–Lindenstrauss norm-bound protocol",
+          "attribution": "this paper",
+          "qualifiers": "Modifies the quadratic relation used in Hachi and Greyhound, adapting RoK and Roll’s structured projections; integrating evaluation correctness and norm bounds reduces the number of prover commitments.",
+          "evidence": [
+            {
+              "chunk_id": "eb0b44da25e32e95d6359e11f008562f1f9f686da6d3d0f6d79938e097a8f9b9",
+              "page": 1,
+              "quote": "we modify the quadratic relation used in Hachi and Greyhound (CRYPTO 2024) so that it becomes compatible with proving norm bounds using Johnson- Lindenstrauss projections. This is achieved through an adaptation of the structured projection strategy introduced in RoK and Roll (ASI- ACRYPT 2025).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1196/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=1",
+              "source_page_url": "https://eprint.iacr.org/2026/1196.pdf#page=1"
+            },
+            {
+              "chunk_id": "eb0b44da25e32e95d6359e11f008562f1f9f686da6d3d0f6d79938e097a8f9b9",
+              "page": 1,
+              "quote": "proving norm bounds and correct polynomial evaluation are integrated into a single protocol, reducing the number of commitments sent by the prover.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1196/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=1",
+              "source_page_url": "https://eprint.iacr.org/2026/1196.pdf#page=1"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:3e22a80de5c46b1738b12cb01bcde4a583bae10e4dbcc3fa1541b8cdbb4a0058",
+              "kind": "assertion",
+              "label": "Grand Danois: Succinct Multilinear Polynomial Commitments over Lattices recalls heuristic modular Johnson–Lindenstrauss concentration bounds"
+            },
+            {
+              "id": "concept:324d1ab0b3259d40b0fd037528af9b10c9a3ac10c6adb86244bcd5cc24d1d334",
+              "kind": "paper_concept",
+              "label": "Grand Danois: Succinct Multilinear Polynomial Commitments over Lattices"
+            },
+            {
+              "id": "assertion:8c03bbc3a92462796f4d4894820532e2fabcd656378fa61144f6a2280ef5b849",
+              "kind": "assertion",
+              "label": "Grand Danois: Succinct Multilinear Polynomial Commitments over Lattices develops integrated evaluation and Johnson–Lindenstrauss norm-bound protocol"
+            }
+          ]
+        },
+        {
+          "claim_id": "863c881e900e887b6b4b0cb75851d8d71fd5ec6a4d96cc6f436eb7a1e3e3da51",
+          "paper_id": "2026/1196",
+          "subject": "Grand Danois: Succinct Multilinear Polynomial Commitments over Lattices",
+          "relation": "uses technique",
+          "object": "row-tensor commitment matrices and Hachi-inspired sumcheck",
+          "attribution": "this paper",
+          "qualifiers": "The vSIS-based public-parameter structure enables efficient verifier evaluation of the multilinear extension of βMα; the adapted sumcheck extends arithmetic to Rq^k.",
+          "evidence": [
+            {
+              "chunk_id": "68fbd6f3b3454b8bc5dea83ca339948a14f8d64708a431646ca2df8d0249de16",
+              "page": 5,
+              "quote": "We endow the commitment matrices with a row tensor structure and develop an adaptation of the sumcheck protocol introduced in [NOZ26] that allows succinct verification. This works by extending arithmetic to Rq k .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1196/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=5",
+              "source_page_url": "https://eprint.iacr.org/2026/1196.pdf#page=5"
+            },
+            {
+              "chunk_id": "e2d9ff2b42c9d80c07e5d8479c1194adcd8b2a5cc2b30d6cee2e1dda7bce151a",
+              "page": 9,
+              "quote": "In our protocol we specifically consider the vanishing SIS assumption. This is to obtain structure in M that can be utilized by the verifier to efficiently evaluate the multilinear extension of βMα.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1196/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=9",
+              "source_page_url": "https://eprint.iacr.org/2026/1196.pdf#page=9"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:3e22a80de5c46b1738b12cb01bcde4a583bae10e4dbcc3fa1541b8cdbb4a0058",
+              "kind": "assertion",
+              "label": "Grand Danois: Succinct Multilinear Polynomial Commitments over Lattices recalls heuristic modular Johnson–Lindenstrauss concentration bounds"
+            },
+            {
+              "id": "concept:324d1ab0b3259d40b0fd037528af9b10c9a3ac10c6adb86244bcd5cc24d1d334",
+              "kind": "paper_concept",
+              "label": "Grand Danois: Succinct Multilinear Polynomial Commitments over Lattices"
+            },
+            {
+              "id": "assertion:863c881e900e887b6b4b0cb75851d8d71fd5ec6a4d96cc6f436eb7a1e3e3da51",
+              "kind": "assertion",
+              "label": "Grand Danois: Succinct Multilinear Polynomial Commitments over Lattices uses technique row-tensor commitment matrices and Hachi-inspired sumcheck"
+            }
+          ]
+        },
+        {
+          "claim_id": "baaf2110adb523946bb621f7af0e01b86446ead074fda68287b89cdbb2f48390",
+          "paper_id": "2026/1196",
+          "subject": "Grand Danois: Succinct Multilinear Polynomial Commitments over Lattices",
+          "relation": "estimates",
+          "object": "detailed 80–90 KB proof-size estimate",
+          "attribution": "this paper",
+          "qualifiers": "For a 2^32-element Fq witness, with Fiat–Shamir and no verifier challenges counted, a 32-bit prime q, k = 4 and estimated 4 KB Ajtai commitments, the authors estimate 8 KB commitment material and 1.5 KB degree-at-most-2 sumcheck communication per invocation when z′ has at most 2^32 Fq elements. If splitting and decomposition make z′ at least 32 or 64 times shorter than f, around 5–6 or fewer invocations precede more efficient composition with LaBRADOR or Greyhound. Hachi reports approximately 55 KB but square-root rather than polylogarithmic verification. No implementation or optimized concrete parameters are provided.",
+          "evidence": [
+            {
+              "chunk_id": "29405a27cc6a17eb7574ef16300130c44542d6fb2b787d3aff52aab39c933c25",
+              "page": 23,
+              "quote": "We leave it to future work to provide an implementation and finding optimal choices of concrete parameters. We assume throughout that we have an instantiation of Πeval that is rendered non-interactive using the Fiat-Shamir heuristic and thus we do not count any challenges sent by the verifier.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1196/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=23",
+              "source_page_url": "https://eprint.iacr.org/2026/1196.pdf#page=23"
+            },
+            {
+              "chunk_id": "29405a27cc6a17eb7574ef16300130c44542d6fb2b787d3aff52aab39c933c25",
+              "page": 23,
+              "quote": "For a 32-bit prime q, k = 4, and using the estimate that an Ajtai commitment is 4KB we have for a single invocation of Πeval 8KB of commitment material from v and cm. Then we have an invocation of the sumcheck protocol over a polynomial of individual degree at most 2. Assuming that the length of z ′ = (pˆ, wˆ , t, zˆ) is at most 232 Fq elements, this yields 4 · 32 · 3 · 32bits = 1.5KB of communication.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1196/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=23",
+              "source_page_url": "https://eprint.iacr.org/2026/1196.pdf#page=23"
+            },
+            {
+              "chunk_id": "29405a27cc6a17eb7574ef16300130c44542d6fb2b787d3aff52aab39c933c25",
+              "page": 23,
+              "quote": "Assuming for instance that we have a splitting factor and decomposition parameters such that z ′ is at least 32 or 64 times smaller in length than f, we only need around 5-6 or less invocations to bring a witness of size 2 32 down to a size where composing with LaBRADOR or Greyhound becomes more efficient.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1196/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=23",
+              "source_page_url": "https://eprint.iacr.org/2026/1196.pdf#page=23"
+            },
+            {
+              "chunk_id": "29405a27cc6a17eb7574ef16300130c44542d6fb2b787d3aff52aab39c933c25",
+              "page": 23,
+              "quote": "We note that Hachi [NOZ26] reports smaller proofs of approximately 55KB, but at square-root rather than polylogarithmic verification complexity; our construction trades a modest increase in proof size for the asymptotically faster verifier.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1196/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=23",
+              "source_page_url": "https://eprint.iacr.org/2026/1196.pdf#page=23"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:3e22a80de5c46b1738b12cb01bcde4a583bae10e4dbcc3fa1541b8cdbb4a0058",
+              "kind": "assertion",
+              "label": "Grand Danois: Succinct Multilinear Polynomial Commitments over Lattices recalls heuristic modular Johnson–Lindenstrauss concentration bounds"
+            },
+            {
+              "id": "concept:324d1ab0b3259d40b0fd037528af9b10c9a3ac10c6adb86244bcd5cc24d1d334",
+              "kind": "paper_concept",
+              "label": "Grand Danois: Succinct Multilinear Polynomial Commitments over Lattices"
+            },
+            {
+              "id": "assertion:baaf2110adb523946bb621f7af0e01b86446ead074fda68287b89cdbb2f48390",
+              "kind": "assertion",
+              "label": "Grand Danois: Succinct Multilinear Polynomial Commitments over Lattices estimates detailed 80–90 KB proof-size estimate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "id": "2023/1602",
+      "title": "A one-query lower bound for unitary synthesis and breaking quantum cryptography",
+      "pdf_sha256": "289afab9d32aef0178894764f0a9d7d02dd5ce8f001bd040c069213101aa2470",
+      "source_url": "https://eprint.iacr.org/2023/1602",
+      "download_url": "http://192.168.1.112:8765/v1/papers/2023/1602/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+      "route": "matched_claim",
+      "score_type": "claim_rrf",
+      "score": 0.02574682290807064,
+      "path": [],
+      "claims": [
+        {
+          "claim_id": "9e41648d8af11e63a4bdecf499d6768dab984d3b9d7c095b97972cdad31208b5",
+          "paper_id": "2023/1602",
+          "subject": "A one-query lower bound for unitary synthesis and breaking quantum cryptography",
+          "relation": "uses technique",
+          "object": "decoupling and matrix Rademacher concentration",
+          "attribution": "this paper",
+          "qualifiers": "Uses independent random function families to turn quadratic dependence into bilinear dependence, bounds expected spectral advantage, and then uses concentration to obtain a high-probability result with optimal dependence on K.",
+          "evidence": [
+            {
+              "chunk_id": "ff539a3ce7f5ec6569e9a88faf19c2f7b0bbcf4d9588cf51405507dd7648d8c4",
+              "page": 20,
+              "quote": "To bound the expected distinguishing advantage, we use a different technique called “decoupling”",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/1602/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=20",
+              "source_page_url": "https://eprint.iacr.org/2023/1602.pdf#page=20"
+            },
+            {
+              "chunk_id": "ff539a3ce7f5ec6569e9a88faf19c2f7b0bbcf4d9588cf51405507dd7648d8c4",
+              "page": 20,
+              "quote": "The second proof, which achieves the optimal dependence on K, is presented in Section 4.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/1602/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=20",
+              "source_page_url": "https://eprint.iacr.org/2023/1602.pdf#page=20"
+            }
+          ]
+        }
+      ],
+      "supporting_claims": [
+        {
+          "claim_id": "7ed640d1e011628d60dfb64a450cd47a8ee85cf7210a891db8faad788e3147a2",
+          "paper_id": "2023/1602",
+          "subject": "A one-query lower bound for unitary synthesis and breaking quantum cryptography",
+          "relation": "proves upper-tail bound for",
+          "object": "maximum distinguishing advantage concentration",
+          "attribution": "this paper",
+          "qualifiers": "For any fixed t-query adversary A and uniformly random R : [K] × [N] → {±1}, Pr[Δ_A(R) ≥ E_R Δ_A(R) + ε] ≤ 4 exp(−cε²KN) for every ε ≥ 0 and some constant c > 0. The maximum allows an R-dependent Boolean oracle; the bound concerns deviation from the mean, not the mean itself.",
+          "evidence": [
+            {
+              "chunk_id": "d5bd86a21e960f0ccc643e72802a450e57429afae97ddfadfc4e701a8f21c224",
+              "page": 29,
+              "quote": "Lemma 3.18 (Upper tail for ∆A(R)). There exists a constant c > 0 such that the following is true. Let R : [K] × [N] → {±1} be a uniformly random function family. Then for all ε ≥ 0,\n\nPr R [∆A(R) ≥ ∆ avg A + ε] ≤ 4 · exp\u0000 −c · ε 2KN\u0001 .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/1602/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=29",
+              "source_page_url": "https://eprint.iacr.org/2023/1602.pdf#page=29"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:9e41648d8af11e63a4bdecf499d6768dab984d3b9d7c095b97972cdad31208b5",
+              "kind": "assertion",
+              "label": "A one-query lower bound for unitary synthesis and breaking quantum cryptography uses technique decoupling and matrix Rademacher concentration"
+            },
+            {
+              "id": "concept:52995e4a66619ad60b8ceb75b05e7ad8fd647b5759add619d6627f239849f125",
+              "kind": "paper_concept",
+              "label": "A one-query lower bound for unitary synthesis and breaking quantum cryptography"
+            },
+            {
+              "id": "assertion:7ed640d1e011628d60dfb64a450cd47a8ee85cf7210a891db8faad788e3147a2",
+              "kind": "assertion",
+              "label": "A one-query lower bound for unitary synthesis and breaking quantum cryptography proves upper-tail bound for maximum distinguishing advantage concentration"
+            }
+          ]
+        },
+        {
+          "claim_id": "df2aa0e6790122d0b4ce2b6818458dc05dec82ebc2e453c77bc47be58b28278d",
+          "paper_id": "2023/1602",
+          "subject": "A one-query lower bound for unitary synthesis and breaking quantum cryptography",
+          "relation": "uses technique",
+          "object": "Talagrand concentration inequality",
+          "attribution": "this paper",
+          "qualifiers": "Applied to convex modified maximum distinguishing advantages with Lipschitz constant 2/√(KN), treating uniformly random R as KN independent signs.",
+          "evidence": [
+            {
+              "chunk_id": "03f3658fb213e83de9d91d3b508afefb2d2c6da0f9c640809e4bde5164e42032",
+              "page": 34,
+              "quote": "By Lemma 3.26, ∆Ab(·) is convex and has Lipschitz constant (2/ √ KN). Let R : [k] × [N] → {±1} be a uniformly random function family. Viewing R as a collection of KN independent {±1} random variables, we can apply Talagrand’s concentration inequality",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/1602/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=34",
+              "source_page_url": "https://eprint.iacr.org/2023/1602.pdf#page=34"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:9e41648d8af11e63a4bdecf499d6768dab984d3b9d7c095b97972cdad31208b5",
+              "kind": "assertion",
+              "label": "A one-query lower bound for unitary synthesis and breaking quantum cryptography uses technique decoupling and matrix Rademacher concentration"
+            },
+            {
+              "id": "concept:52995e4a66619ad60b8ceb75b05e7ad8fd647b5759add619d6627f239849f125",
+              "kind": "paper_concept",
+              "label": "A one-query lower bound for unitary synthesis and breaking quantum cryptography"
+            },
+            {
+              "id": "assertion:df2aa0e6790122d0b4ce2b6818458dc05dec82ebc2e453c77bc47be58b28278d",
+              "kind": "assertion",
+              "label": "A one-query lower bound for unitary synthesis and breaking quantum cryptography uses technique Talagrand concentration inequality"
+            }
+          ]
+        },
+        {
+          "claim_id": "34a1d1c22de36db696cbd85c0a7cbeed2a0fcf9a2fcd3cde229549fa09b5adc8",
+          "paper_id": "2023/1602",
+          "subject": "A one-query lower bound for unitary synthesis and breaking quantum cryptography",
+          "relation": "uses technique",
+          "object": "Bernstein inequality for sub-exponential averages",
+          "attribution": "this paper",
+          "qualifiers": "Used to bound the tail of the width of a uniformly random function family; the precise tail formula is unverified (OCR), see page 51.",
+          "evidence": [
+            {
+              "chunk_id": "995ca8265f230a0974b8612bc3bfcca25296ce4429925dce5210a05d8ded3139",
+              "page": 51,
+              "quote": "This can be shown using Bernstein’s inequality for averages of independent sub-exponential random variables, which is stated in [Ver18, Corollary 2.8.3].",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/1602/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=51",
+              "source_page_url": "https://eprint.iacr.org/2023/1602.pdf#page=51"
+            },
+            {
+              "chunk_id": "995ca8265f230a0974b8612bc3bfcca25296ce4429925dce5210a05d8ded3139",
+              "page": 51,
+              "quote": "Now we combine these ingredients to show the following tail bound on the width.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/1602/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=51",
+              "source_page_url": "https://eprint.iacr.org/2023/1602.pdf#page=51"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:9e41648d8af11e63a4bdecf499d6768dab984d3b9d7c095b97972cdad31208b5",
+              "kind": "assertion",
+              "label": "A one-query lower bound for unitary synthesis and breaking quantum cryptography uses technique decoupling and matrix Rademacher concentration"
+            },
+            {
+              "id": "concept:52995e4a66619ad60b8ceb75b05e7ad8fd647b5759add619d6627f239849f125",
+              "kind": "paper_concept",
+              "label": "A one-query lower bound for unitary synthesis and breaking quantum cryptography"
+            },
+            {
+              "id": "assertion:34a1d1c22de36db696cbd85c0a7cbeed2a0fcf9a2fcd3cde229549fa09b5adc8",
+              "kind": "assertion",
+              "label": "A one-query lower bound for unitary synthesis and breaking quantum cryptography uses technique Bernstein inequality for sub-exponential averages"
+            }
+          ]
+        },
+        {
+          "claim_id": "387f904958534b51c15b84fee7869ef759cc099282670c954f95e7cf75fe46ff",
+          "paper_id": "2023/1602",
+          "subject": "A one-query lower bound for unitary synthesis and breaking quantum cryptography",
+          "relation": "uses technique",
+          "object": "matrix Rademacher-series concentration",
+          "attribution": "this paper",
+          "qualifiers": "For fixed R and uniformly random R′, the expected decoupled spectral relaxation is at most √(2 ln(2M)·width(R)/K).",
+          "evidence": [
+            {
+              "chunk_id": "e20c10dbad133e6be4e3d8accab82d2eb44b7aed8af20863143d018a46d75064",
+              "page": 47,
+              "quote": "Keeping R fixed, we can consider a uniformly random R′ : [K] × [N] → {±1}, and doing so makes this a random matrix whose entries are linear combinations of random {±1} variables.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/1602/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=47",
+              "source_page_url": "https://eprint.iacr.org/2023/1602.pdf#page=47"
+            },
+            {
+              "chunk_id": "e20c10dbad133e6be4e3d8accab82d2eb44b7aed8af20863143d018a46d75064",
+              "page": 47,
+              "quote": "R′ E [∆Spectral Decup (R, R′ )] ≤ r 2 ln(2M) · width(R) K .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/1602/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=47",
+              "source_page_url": "https://eprint.iacr.org/2023/1602.pdf#page=47"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:9e41648d8af11e63a4bdecf499d6768dab984d3b9d7c095b97972cdad31208b5",
+              "kind": "assertion",
+              "label": "A one-query lower bound for unitary synthesis and breaking quantum cryptography uses technique decoupling and matrix Rademacher concentration"
+            },
+            {
+              "id": "concept:52995e4a66619ad60b8ceb75b05e7ad8fd647b5759add619d6627f239849f125",
+              "kind": "paper_concept",
+              "label": "A one-query lower bound for unitary synthesis and breaking quantum cryptography"
+            },
+            {
+              "id": "assertion:387f904958534b51c15b84fee7869ef759cc099282670c954f95e7cf75fe46ff",
+              "kind": "assertion",
+              "label": "A one-query lower bound for unitary synthesis and breaking quantum cryptography uses technique matrix Rademacher-series concentration"
+            }
+          ]
+        },
+        {
+          "claim_id": "3a2a887b50e185ad439f577f72196fa29c5f7aa99149666b3e02629b63a2764d",
+          "paper_id": "2023/1602",
+          "subject": "A one-query lower bound for unitary synthesis and breaking quantum cryptography",
+          "relation": "uses technique",
+          "object": "diagonal truncation and matrix Hoeffding",
+          "attribution": "this paper",
+          "qualifiers": "The alternative proof truncates entries above B and obtains O(K^{−1/4}) distinguishing advantage for, for example, M ≤ exp(K^{1/8}/4), with high probability over random R. It is weaker than the optimal-K-dependence main proof.",
+          "evidence": [
+            {
+              "chunk_id": "ff539a3ce7f5ec6569e9a88faf19c2f7b0bbcf4d9588cf51405507dd7648d8c4",
+              "page": 20,
+              "quote": "Our first approach is to truncate the diagonal matrices DV,Rk so that any entries whose magnitude exceeds some number B are scaled down so that their magnitude is equal to B.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/1602/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=20",
+              "source_page_url": "https://eprint.iacr.org/2023/1602.pdf#page=20"
+            },
+            {
+              "chunk_id": "ff539a3ce7f5ec6569e9a88faf19c2f7b0bbcf4d9588cf51405507dd7648d8c4",
+              "page": 20,
+              "quote": "Ultimately, this results in a bound of O(1/K1/4 ) on the adversary’s distinguishing advantage for reasonably small values of M (say, M ≤ exp\u0000 K1/8/4 \u0001 ), which is more than enough to prove the one-query lower bound for the Unitary Synthesis Problem.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/1602/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=20",
+              "source_page_url": "https://eprint.iacr.org/2023/1602.pdf#page=20"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:9e41648d8af11e63a4bdecf499d6768dab984d3b9d7c095b97972cdad31208b5",
+              "kind": "assertion",
+              "label": "A one-query lower bound for unitary synthesis and breaking quantum cryptography uses technique decoupling and matrix Rademacher concentration"
+            },
+            {
+              "id": "concept:52995e4a66619ad60b8ceb75b05e7ad8fd647b5759add619d6627f239849f125",
+              "kind": "paper_concept",
+              "label": "A one-query lower bound for unitary synthesis and breaking quantum cryptography"
+            },
+            {
+              "id": "assertion:3a2a887b50e185ad439f577f72196fa29c5f7aa99149666b3e02629b63a2764d",
+              "kind": "assertion",
+              "label": "A one-query lower bound for unitary synthesis and breaking quantum cryptography uses technique diagonal truncation and matrix Hoeffding"
+            }
+          ]
+        },
+        {
+          "claim_id": "00d545ad319d6fb31c18d99c588038555271aec92a9192ed63be6f3fd5696336",
+          "paper_id": "2023/1602",
+          "subject": "A one-query lower bound for unitary synthesis and breaking quantum cryptography",
+          "relation": "defines and bounds",
+          "object": "B-bounded function families",
+          "attribution": "this paper",
+          "qualifiers": "h is B-bounded if every |D_{V,h,i}| ≤ B, and R is B-bounded if every R_k is; for uniformly random R, Pr[R is not B-bounded] ≤ 4KM exp(−B²/4).",
+          "evidence": [
+            {
+              "chunk_id": "426bd92a5eb90fa49cdd75ab66018dd629a217311fb53ea711d73525ff6ae52a",
+              "page": 64,
+              "quote": "A function h : [N] → {±1} is B-bounded if |DV,h,i| ≤ B for all 1 ≤ i ≤ M. In addition, a function family R : [K] × [N] → {±1} is B-bounded if Rk is B-bounded for all 1 ≤ k ≤ K.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/1602/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=64",
+              "source_page_url": "https://eprint.iacr.org/2023/1602.pdf#page=64"
+            },
+            {
+              "chunk_id": "426bd92a5eb90fa49cdd75ab66018dd629a217311fb53ea711d73525ff6ae52a",
+              "page": 64,
+              "quote": "Pr [R is not B-bounded] ≤ 4KM · e −B2/4 .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/1602/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=64",
+              "source_page_url": "https://eprint.iacr.org/2023/1602.pdf#page=64"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:9e41648d8af11e63a4bdecf499d6768dab984d3b9d7c095b97972cdad31208b5",
+              "kind": "assertion",
+              "label": "A one-query lower bound for unitary synthesis and breaking quantum cryptography uses technique decoupling and matrix Rademacher concentration"
+            },
+            {
+              "id": "concept:52995e4a66619ad60b8ceb75b05e7ad8fd647b5759add619d6627f239849f125",
+              "kind": "paper_concept",
+              "label": "A one-query lower bound for unitary synthesis and breaking quantum cryptography"
+            },
+            {
+              "id": "assertion:00d545ad319d6fb31c18d99c588038555271aec92a9192ed63be6f3fd5696336",
+              "kind": "assertion",
+              "label": "A one-query lower bound for unitary synthesis and breaking quantum cryptography defines and bounds B-bounded function families"
+            }
+          ]
+        },
+        {
+          "claim_id": "ec4d2d1c883c091f5c6e419baac475136559bcbf8d4be51482a8455ad4a968ab",
+          "paper_id": "2023/1602",
+          "subject": "A one-query lower bound for unitary synthesis and breaking quantum cryptography",
+          "relation": "bounds",
+          "object": "expected width of random function families",
+          "attribution": "this paper",
+          "qualifiers": "For uniformly random R : [K] × [N] → {±1}, expected width is O(1) when M ≤ e^K; the authors also state a 1 + o(1) bound is available for a wide range of M and K without specifying that range here.",
+          "evidence": [
+            {
+              "chunk_id": "3ac89005f31c28fda2ea373dd594db3f047f6dd435de3fc61d135ffae8f8c5e4",
+              "page": 52,
+              "quote": "Finally, we use our tail bound to derive an expectation bound on the width. Our proof will allow us to prove a bound of $1 + o ( 1 )$ for a wide range of parameters $M$ and $K ,$ as our initial intuition suggested. However, to get a bound which applies to the widest relevant range of parameters, we will prove a slightly weaker $O ( 1 )$ bound",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/1602/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=52",
+              "source_page_url": "https://eprint.iacr.org/2023/1602.pdf#page=52"
+            },
+            {
+              "chunk_id": "3ac89005f31c28fda2ea373dd594db3f047f6dd435de3fc61d135ffae8f8c5e4",
+              "page": 52,
+              "quote": "$M \\leq e ^ { K } . \\ T h e n$",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/1602/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=52",
+              "source_page_url": "https://eprint.iacr.org/2023/1602.pdf#page=52"
+            },
+            {
+              "chunk_id": "7faef3f19c99414c70d27c150eef1fb2bf61a6932cfe78ac25e72084c1387a94",
+              "page": 53,
+              "quote": "When M ≤ e K, this is at most\n\n1 + max{1, c−1 } + 2 ,\n\nwhich is a constant.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/1602/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=53",
+              "source_page_url": "https://eprint.iacr.org/2023/1602.pdf#page=53"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:9e41648d8af11e63a4bdecf499d6768dab984d3b9d7c095b97972cdad31208b5",
+              "kind": "assertion",
+              "label": "A one-query lower bound for unitary synthesis and breaking quantum cryptography uses technique decoupling and matrix Rademacher concentration"
+            },
+            {
+              "id": "concept:52995e4a66619ad60b8ceb75b05e7ad8fd647b5759add619d6627f239849f125",
+              "kind": "paper_concept",
+              "label": "A one-query lower bound for unitary synthesis and breaking quantum cryptography"
+            },
+            {
+              "id": "assertion:ec4d2d1c883c091f5c6e419baac475136559bcbf8d4be51482a8455ad4a968ab",
+              "kind": "assertion",
+              "label": "A one-query lower bound for unitary synthesis and breaking quantum cryptography bounds expected width of random function families"
+            }
+          ]
+        },
+        {
+          "claim_id": "5d1291812bea2000287fa299c32445fd62803336c22355ad33110d566f60739a",
+          "paper_id": "2023/1602",
+          "subject": "A one-query lower bound for unitary synthesis and breaking quantum cryptography",
+          "relation": "proves",
+          "object": "counting bound for S-small adversaries",
+          "attribution": "this paper",
+          "qualifiers": "For a fixed adversary with at most S distinct unitaries over all Boolean oracles, uniformly random R : [K] × [N] → {±1}, S = exp(cε²KN), and universal c > 0, Pr_R[Δ_A(R) ≥ ε] ≤ 2 exp(−cε²KN). This includes the maximum over oracle choices.",
+          "evidence": [
+            {
+              "chunk_id": "a8e02240e8ef300c065f0455304254ef1d0852fa71cdac5d344c1a9b6bc6d481",
+              "page": 70,
+              "quote": "An oracle circuit A(·) is S-small if the number of distinct unitaries Af , ranging over all oracles f, is at most S.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/1602/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=70",
+              "source_page_url": "https://eprint.iacr.org/2023/1602.pdf#page=70"
+            },
+            {
+              "chunk_id": "a8e02240e8ef300c065f0455304254ef1d0852fa71cdac5d344c1a9b6bc6d481",
+              "page": 70,
+              "quote": "Let A(·) be an adversary which is S-small, for S = exp\u0000 c · ε 2KN\u0001 . Then\n\nPr R h ∆A(R) ≥ ε i ≤ 2 · exp\u0000 −c · ε 2KN\u0001 .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/1602/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=70",
+              "source_page_url": "https://eprint.iacr.org/2023/1602.pdf#page=70"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:9e41648d8af11e63a4bdecf499d6768dab984d3b9d7c095b97972cdad31208b5",
+              "kind": "assertion",
+              "label": "A one-query lower bound for unitary synthesis and breaking quantum cryptography uses technique decoupling and matrix Rademacher concentration"
+            },
+            {
+              "id": "concept:52995e4a66619ad60b8ceb75b05e7ad8fd647b5759add619d6627f239849f125",
+              "kind": "paper_concept",
+              "label": "A one-query lower bound for unitary synthesis and breaking quantum cryptography"
+            },
+            {
+              "id": "assertion:5d1291812bea2000287fa299c32445fd62803336c22355ad33110d566f60739a",
+              "kind": "assertion",
+              "label": "A one-query lower bound for unitary synthesis and breaking quantum cryptography proves counting bound for S-small adversaries"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "id": "2026/2032",
+      "title": "Tight Constants in Talagrand's Boolean Convolution Inequality",
+      "pdf_sha256": "7abb65842994745018a34887b1af40f2157a0165022c5717e7e0713eae9d2fa7",
+      "source_url": "https://eprint.iacr.org/2026/2032",
+      "download_url": "http://192.168.1.112:8765/v1/papers/2026/2032/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+      "route": "matched_claim",
+      "score_type": "claim_rrf",
+      "score": 0.02547482665058788,
+      "path": [],
+      "claims": [
+        {
+          "claim_id": "cdad44573f885ce8cfd4f60048536f5d706049154b408d4526c06ee256a5368c",
+          "paper_id": "2026/2032",
+          "subject": "Tight Constants in Talagrand's Boolean Convolution Inequality",
+          "relation": "proves",
+          "object": "antichain concentration bound for independent mixture sums",
+          "attribution": "this paper",
+          "qualifiers": "For m independent identically distributed mixture variables with component probabilities 1−θ and θ and every upper value at least h>0 above every lower value, Pr[∑i Vi ∈ [t,t+h)) ≤ bm(θ) for every real t.",
+          "evidence": [
+            {
+              "chunk_id": "c03bba1b47f5eba2b1d793710431aa37536fbd647ddfa4dee8d82a7b80778320",
+              "page": 39,
+              "quote": "Lemma 5.3 (An antichain concentration bound). Let V1, . . . , Vm be independent copies of a real random variable whose law is a mixture of an upper component and a lower component, of probabilities 1−θ and θ, respectively. Suppose every possible value of the upper component exceeds every possible value of the lower component by at least h > 0. Then, for every real t,\n\nPr[∑︂m Vi ∈ [t, t + h)] ≤ bm(θ).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2032/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=39",
+              "source_page_url": "https://eprint.iacr.org/2026/2032.pdf#page=39"
+            }
+          ]
+        }
+      ],
+      "supporting_claims": [
+        {
+          "claim_id": "c018c62fe725b2146a2a94694dd1b186ebeb3a99bb87fec4b91dad494eb46737",
+          "paper_id": "2026/2032",
+          "subject": "Tight Constants in Talagrand's Boolean Convolution Inequality",
+          "relation": "uses technique",
+          "object": "aligned entropy clock and exponential martingale concentration",
+          "attribution": "this paper",
+          "qualifiers": "Splits the score by agreement between latent sign and predictable bias; the adaptive embedding also preserves the joint law for correlated latent coordinates. The entropy budget satisfies ∑i ei ≤ log u pathwise.",
+          "evidence": [
+            {
+              "chunk_id": "dbff3755a7dc54e8510aae97c325641c102e99f5f064f995920eb4a257db25ae",
+              "page": 7,
+              "quote": "For the final improvement, split the score according to whether the latent sign agrees with the predictable bias.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2032/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=7",
+              "source_page_url": "https://eprint.iacr.org/2026/2032.pdf#page=7"
+            },
+            {
+              "chunk_id": "32a1e3d7b8adc17d5997143b87db85c60128d190095766762226b9dfbe4505c3",
+              "page": 37,
+              "quote": "The new upper proof separates the score according to the latent coordinate and controls its aligned entropy clock by exponential martingale bounds.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2032/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=37",
+              "source_page_url": "https://eprint.iacr.org/2026/2032.pdf#page=37"
+            },
+            {
+              "chunk_id": "f6201ad5730137fb5b8941cff9406b0843fd84a760f833a724f5c1f38a5bb6e1",
+              "page": 33,
+              "quote": "This realizes the full adaptive joint law even when the latent coordinates are correlated.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2032/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=33",
+              "source_page_url": "https://eprint.iacr.org/2026/2032.pdf#page=33"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:cdad44573f885ce8cfd4f60048536f5d706049154b408d4526c06ee256a5368c",
+              "kind": "assertion",
+              "label": "Tight Constants in Talagrand's Boolean Convolution Inequality proves antichain concentration bound for independent mixture sums"
+            },
+            {
+              "id": "concept:7ef7bcda96ef5b62787b2302a8c10163f904581923273a6104cb398f96134275",
+              "kind": "paper_concept",
+              "label": "Tight Constants in Talagrand's Boolean Convolution Inequality"
+            },
+            {
+              "id": "assertion:c018c62fe725b2146a2a94694dd1b186ebeb3a99bb87fec4b91dad494eb46737",
+              "kind": "assertion",
+              "label": "Tight Constants in Talagrand's Boolean Convolution Inequality uses technique aligned entropy clock and exponential martingale concentration"
+            }
+          ]
+        },
+        {
+          "claim_id": "e89e05162c7eb8f85280ee860c0b5bb332124529c91569c8e7e17cb2c94ce332",
+          "paper_id": "2026/2032",
+          "subject": "Tight Constants in Talagrand's Boolean Convolution Inequality",
+          "relation": "proves",
+          "object": "direct positive-part martingale bound",
+          "attribution": "this paper",
+          "qualifiers": "E[(LT)+] ≤ ΓB√V for bounded L starting at zero, built from finitely many compensated simple counting processes with predictable intensities and no simultaneous jumps, with nonpositive jumps, continuous bracket and ⟨L⟩T ≤ V pathwise for deterministic V > 0; applies to the finite-stage entropy-drift score embedding.",
+          "evidence": [
+            {
+              "chunk_id": "27174000b38c43e46b149eac505071944540d63f6ed7dc2204148d87d59ab7ae",
+              "page": 21,
+              "quote": "Theorem 4.15 (Direct positive-part bound). Let L be a bounded martingale with L0 = 0, obtained from finitely many compensated simple counting processes with predictable intensities and no simultaneous jumps. Assume its jumps are nonpositive and its predictable quadratic variation is continuous. Suppose that for a deterministic V > 0, ⟨L⟩T ≤ V on every path. Then\n\n## E[(LT )+] ≤ ΓB √ V .\n\nIn particular, the theorem applies to the finite-stage embedding of the entropy-drift edge score.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2032/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=21",
+              "source_page_url": "https://eprint.iacr.org/2026/2032.pdf#page=21"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:cdad44573f885ce8cfd4f60048536f5d706049154b408d4526c06ee256a5368c",
+              "kind": "assertion",
+              "label": "Tight Constants in Talagrand's Boolean Convolution Inequality proves antichain concentration bound for independent mixture sums"
+            },
+            {
+              "id": "concept:7ef7bcda96ef5b62787b2302a8c10163f904581923273a6104cb398f96134275",
+              "kind": "paper_concept",
+              "label": "Tight Constants in Talagrand's Boolean Convolution Inequality"
+            },
+            {
+              "id": "assertion:e89e05162c7eb8f85280ee860c0b5bb332124529c91569c8e7e17cb2c94ce332",
+              "kind": "assertion",
+              "label": "Tight Constants in Talagrand's Boolean Convolution Inequality proves direct positive-part martingale bound"
+            }
+          ]
+        },
+        {
+          "claim_id": "de3ab1f149cf07e0bb680387bf43711b07b12938f8e138bf90ef4601bec66d98",
+          "paper_id": "2026/2032",
+          "subject": "Tight Constants in Talagrand's Boolean Convolution Inequality",
+          "relation": "proves",
+          "object": "vanishing normalized tail constant for nonflat fixed-block tensors",
+          "attribution": "this paper",
+          "qualifiers": "For a fixed density g on a fixed finite Boolean cube with at least two distinct positive values, Cg(a)=O_g(1) as a ↑ 1 and Cg(a)/√κa → 0, uniformly over tensor exponents m ≥ 1 and thresholds u > 1; for g ≡ 1, Cg(a)=0.",
+          "evidence": [
+            {
+              "chunk_id": "e4035654e5c1a0a49628fb2c509e774290eed657b901f035f55a138693bf1bc8",
+              "page": 40,
+              "quote": "If g has at least two distinct positive values, then",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2032/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=40",
+              "source_page_url": "https://eprint.iacr.org/2026/2032.pdf#page=40"
+            },
+            {
+              "chunk_id": "dd2e8bc9756d686465a93f0eba6fc6292d9e808cd95ad374dc865caf3e3ad9fb",
+              "page": 41,
+              "quote": "Since ga ≤ max g, the argument bounds Cg(a) by a constant depending only on g, uniformly for a close to one. Dividing by √ κa → ∞ proves Eq. (91). The remaining constant density g ≡ 1 has no tail at u > 1.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2032/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=41",
+              "source_page_url": "https://eprint.iacr.org/2026/2032.pdf#page=41"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:cdad44573f885ce8cfd4f60048536f5d706049154b408d4526c06ee256a5368c",
+              "kind": "assertion",
+              "label": "Tight Constants in Talagrand's Boolean Convolution Inequality proves antichain concentration bound for independent mixture sums"
+            },
+            {
+              "id": "concept:7ef7bcda96ef5b62787b2302a8c10163f904581923273a6104cb398f96134275",
+              "kind": "paper_concept",
+              "label": "Tight Constants in Talagrand's Boolean Convolution Inequality"
+            },
+            {
+              "id": "assertion:de3ab1f149cf07e0bb680387bf43711b07b12938f8e138bf90ef4601bec66d98",
+              "kind": "assertion",
+              "label": "Tight Constants in Talagrand's Boolean Convolution Inequality proves vanishing normalized tail constant for nonflat fixed-block tensors"
+            }
+          ]
+        },
+        {
+          "claim_id": "4140c0620297ceb08a90814dd00558a1288eb59d960806ad13122d080b4599dd",
+          "paper_id": "2026/2032",
+          "subject": "Tight Constants in Talagrand's Boolean Convolution Inequality",
+          "relation": "uses technique",
+          "object": "exact likelihood capping and conditional variance evaluation",
+          "attribution": "this paper",
+          "qualifiers": "Retains Shaposhnikov's joint law and edge-flip framework, eliminates likelihood overshoot and gives C∗(a) ≤ √H(a) ≤ √Ja, with preliminary asymptotic upper leading coefficient 1/2.",
+          "evidence": [
+            {
+              "chunk_id": "dbff3755a7dc54e8510aae97c325641c102e99f5f064f995920eb4a257db25ae",
+              "page": 7,
+              "quote": "Our proof in Section 4 retains Shaposhnikov’s joint law, coordinate likelihood identity (11), and edge-flip identity behind Eq. (12).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2032/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=7",
+              "source_page_url": "https://eprint.iacr.org/2026/2032.pdf#page=7"
+            },
+            {
+              "chunk_id": "dbff3755a7dc54e8510aae97c325641c102e99f5f064f995920eb4a257db25ae",
+              "page": 7,
+              "quote": "An exact cap attenuates the final coefficient so that the likelihood reaches its barrier without an overshoot. The conditional variance is evaluated before taking a worst-case bound, giving the scalar coefficient H(a) and its explicit upper bound Ja. This already improves the leading coefficient to 1/2.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2032/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=7",
+              "source_page_url": "https://eprint.iacr.org/2026/2032.pdf#page=7"
+            },
+            {
+              "chunk_id": "ea8e793c5c6e0f5a32fdffd8367338235003db5be460e9f9e351f70dfb4f8593",
+              "page": 14,
+              "quote": "Consequently y √ ℓ ≤ 2 √︁ H(a)q(1 − q). (34) ψa,n(u) ≤ R( H(a) ℓ ), C∗(a) ≤ √︁ H(a). (35)",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2032/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=14",
+              "source_page_url": "https://eprint.iacr.org/2026/2032.pdf#page=14"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:cdad44573f885ce8cfd4f60048536f5d706049154b408d4526c06ee256a5368c",
+              "kind": "assertion",
+              "label": "Tight Constants in Talagrand's Boolean Convolution Inequality proves antichain concentration bound for independent mixture sums"
+            },
+            {
+              "id": "concept:7ef7bcda96ef5b62787b2302a8c10163f904581923273a6104cb398f96134275",
+              "kind": "paper_concept",
+              "label": "Tight Constants in Talagrand's Boolean Convolution Inequality"
+            },
+            {
+              "id": "assertion:4140c0620297ceb08a90814dd00558a1288eb59d960806ad13122d080b4599dd",
+              "kind": "assertion",
+              "label": "Tight Constants in Talagrand's Boolean Convolution Inequality uses technique exact likelihood capping and conditional variance evaluation"
+            }
+          ]
+        },
+        {
+          "claim_id": "6452844eefa23b8baf07f8293f65bcf84addc3e0094543f4c1652efb5c2f0d4f",
+          "paper_id": "2026/2032",
+          "subject": "Tight Constants in Talagrand's Boolean Convolution Inequality",
+          "relation": "uses technique",
+          "object": "double-barrier likelihood and entropy capping",
+          "attribution": "this paper",
+          "qualifiers": "For ℓ=log u and A={Ta f ≥ u}, the capped likelihood and accumulated entropy satisfy 0 < Gi ≤ u and 0 ≤ Di ≤ ℓ pathwise; on A, Gn=u or Dn=ℓ. The construction yields yℓ ≤ EQ[S+] + √(yℓ).",
+          "evidence": [
+            {
+              "chunk_id": "9508efe65a0aa8f65492d16fdff29542d0f08973a4f410617d4dbc5f958df4ae",
+              "page": 16,
+              "quote": "The construction has 0 < Gi ≤ u and 0 ≤ Di ≤ ℓ on every path. On A, at least one of Gn = u and Dn = ℓ holds.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2032/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=16",
+              "source_page_url": "https://eprint.iacr.org/2026/2032.pdf#page=16"
+            },
+            {
+              "chunk_id": "9508efe65a0aa8f65492d16fdff29542d0f08973a4f410617d4dbc5f958df4ae",
+              "page": 16,
+              "quote": "yℓ ≤ EQ[S+] + √︁ yℓ.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2032/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=16",
+              "source_page_url": "https://eprint.iacr.org/2026/2032.pdf#page=16"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:cdad44573f885ce8cfd4f60048536f5d706049154b408d4526c06ee256a5368c",
+              "kind": "assertion",
+              "label": "Tight Constants in Talagrand's Boolean Convolution Inequality proves antichain concentration bound for independent mixture sums"
+            },
+            {
+              "id": "concept:7ef7bcda96ef5b62787b2302a8c10163f904581923273a6104cb398f96134275",
+              "kind": "paper_concept",
+              "label": "Tight Constants in Talagrand's Boolean Convolution Inequality"
+            },
+            {
+              "id": "assertion:6452844eefa23b8baf07f8293f65bcf84addc3e0094543f4c1652efb5c2f0d4f",
+              "kind": "assertion",
+              "label": "Tight Constants in Talagrand's Boolean Convolution Inequality uses technique double-barrier likelihood and entropy capping"
+            }
+          ]
+        },
+        {
+          "claim_id": "368baed388366d4b35d368ab7cb839fbcecbf06459d477bb720184e6488204d4",
+          "paper_id": "2026/2032",
+          "subject": "Tight Constants in Talagrand's Boolean Convolution Inequality",
+          "relation": "proves",
+          "object": "joint entropy-cost upper bound",
+          "attribution": "this paper",
+          "qualifiers": "For every n ≥ 1, 0 < a < 1, u > 1 and nonnegative mean-one f, with ℓ=log u and y=u Prµ[Ta f ≥ u], y√ℓ ≤ cj√(κa+1)+√y, where cj=4541/12500=0.36328. Consequently C∗(a) ≤ cj√(κa+1)+1 and its normalized limsup is at most cj; the bound is uniform in dimension, input and threshold.",
+          "evidence": [
+            {
+              "chunk_id": "6f37a8051767afbeaa787e9b38514d9e5dbb8594c07c52b598ed1b88dc47fca1",
+              "page": 25,
+              "quote": "Theorem 4.19 (Joint entropy-cost upper bound). For every integer n ≥ 1, 0 < a < 1, u > 1, and nonnegative f with Eµ[f] = 1, set ℓ := log u and y := uPrµ[Taf ≥ u]. Then\n\ny √ ℓ ≤ cj √ κa + 1 + √ y.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2032/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=25",
+              "source_page_url": "https://eprint.iacr.org/2026/2032.pdf#page=25"
+            },
+            {
+              "chunk_id": "6f37a8051767afbeaa787e9b38514d9e5dbb8594c07c52b598ed1b88dc47fca1",
+              "page": 25,
+              "quote": "cj := 12500 4541 = 0.36328.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2032/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=25",
+              "source_page_url": "https://eprint.iacr.org/2026/2032.pdf#page=25"
+            },
+            {
+              "chunk_id": "31af39ab7df1a76e94e2c36033c3874d99f37de829e49abdd03424a0afb0d73a",
+              "page": 32,
+              "quote": "The factors √︁ (κa + 1)/κa and 1/ √ κa tend to one and zero, respectively.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2032/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=32",
+              "source_page_url": "https://eprint.iacr.org/2026/2032.pdf#page=32"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:cdad44573f885ce8cfd4f60048536f5d706049154b408d4526c06ee256a5368c",
+              "kind": "assertion",
+              "label": "Tight Constants in Talagrand's Boolean Convolution Inequality proves antichain concentration bound for independent mixture sums"
+            },
+            {
+              "id": "concept:7ef7bcda96ef5b62787b2302a8c10163f904581923273a6104cb398f96134275",
+              "kind": "paper_concept",
+              "label": "Tight Constants in Talagrand's Boolean Convolution Inequality"
+            },
+            {
+              "id": "assertion:368baed388366d4b35d368ab7cb839fbcecbf06459d477bb720184e6488204d4",
+              "kind": "assertion",
+              "label": "Tight Constants in Talagrand's Boolean Convolution Inequality proves joint entropy-cost upper bound"
+            }
+          ]
+        },
+        {
+          "claim_id": "541227af38f5c859e6905e0e1461f1ff50c75554aa64f000ef696c805904e7e4",
+          "paper_id": "2026/2032",
+          "subject": "Tight Constants in Talagrand's Boolean Convolution Inequality",
+          "relation": "proves",
+          "object": "uniform small-parameter binomial envelope",
+          "attribution": "this paper",
+          "qualifiers": "If bm(θ) is the largest atom of Bin(m,θ), then limθ↓0 supm≥1 √(mθ) bm(θ)=1/√(2e).",
+          "evidence": [
+            {
+              "chunk_id": "d783685b9dbb2d063a05dc878f17e18a411b3935246c056b4f0c16536eed2cde",
+              "page": 38,
+              "quote": "For an integer m ≥ 1 and 0 < θ < 1, let\n\nbm(θ) := max 0≤j≤m (︃ j m )︃ θ j (1 − θ) m−j .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2032/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=38",
+              "source_page_url": "https://eprint.iacr.org/2026/2032.pdf#page=38"
+            },
+            {
+              "chunk_id": "d783685b9dbb2d063a05dc878f17e18a411b3935246c056b4f0c16536eed2cde",
+              "page": 38,
+              "quote": "lim θ↓0 sup m≥1 √ mθbm(θ) = 1 √ 2e .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2032/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=38",
+              "source_page_url": "https://eprint.iacr.org/2026/2032.pdf#page=38"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:cdad44573f885ce8cfd4f60048536f5d706049154b408d4526c06ee256a5368c",
+              "kind": "assertion",
+              "label": "Tight Constants in Talagrand's Boolean Convolution Inequality proves antichain concentration bound for independent mixture sums"
+            },
+            {
+              "id": "concept:7ef7bcda96ef5b62787b2302a8c10163f904581923273a6104cb398f96134275",
+              "kind": "paper_concept",
+              "label": "Tight Constants in Talagrand's Boolean Convolution Inequality"
+            },
+            {
+              "id": "assertion:541227af38f5c859e6905e0e1461f1ff50c75554aa64f000ef696c805904e7e4",
+              "kind": "assertion",
+              "label": "Tight Constants in Talagrand's Boolean Convolution Inequality proves uniform small-parameter binomial envelope"
+            }
+          ]
+        },
+        {
+          "claim_id": "ab213f92f6d07f6867c076a5cecca31a8f9d04c9ee9e00d8aed6bdac8b72ff3d",
+          "paper_id": "2026/2032",
+          "subject": "Tight Constants in Talagrand's Boolean Convolution Inequality",
+          "relation": "proves",
+          "object": "asymptotic upper leading constant cA = 0.357671",
+          "attribution": "this paper",
+          "qualifiers": "With κa = (1+a)/(1−a), limsup as a ↑ 1 of C∗(a)/√κa is at most cA < 0.3577; dimension, density and threshold need not be fixed as a varies.",
+          "evidence": [
+            {
+              "chunk_id": "1870cb0b5c57269b59fc361c132b02e712f80fbad8c3a3fb8a8f2066adcb3a67",
+              "page": 1,
+              "quote": "We establish explicit upper bounds for every 0 < a < 1 and prove lim supa↑1 C∗(a)/ √ κa < 0.3577, where κa := (1 + a)/(1 − a).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2032/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=1",
+              "source_page_url": "https://eprint.iacr.org/2026/2032.pdf#page=1"
+            },
+            {
+              "chunk_id": "5d3f5e635b71da2f57cb9c191adce5c65b9c2ffc9a73757a0845c4ec734e43ec",
+              "page": 8,
+              "quote": "Together with the earlier branches this is Ua, with limiting coefficient cA = 0.357671. The estimates hold before the suprema over dimension, density, and threshold are taken.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2032/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=8",
+              "source_page_url": "https://eprint.iacr.org/2026/2032.pdf#page=8"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:cdad44573f885ce8cfd4f60048536f5d706049154b408d4526c06ee256a5368c",
+              "kind": "assertion",
+              "label": "Tight Constants in Talagrand's Boolean Convolution Inequality proves antichain concentration bound for independent mixture sums"
+            },
+            {
+              "id": "concept:7ef7bcda96ef5b62787b2302a8c10163f904581923273a6104cb398f96134275",
+              "kind": "paper_concept",
+              "label": "Tight Constants in Talagrand's Boolean Convolution Inequality"
+            },
+            {
+              "id": "assertion:ab213f92f6d07f6867c076a5cecca31a8f9d04c9ee9e00d8aed6bdac8b72ff3d",
+              "kind": "assertion",
+              "label": "Tight Constants in Talagrand's Boolean Convolution Inequality proves asymptotic upper leading constant cA = 0.357671"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "id": "2024/200",
+      "title": "A Better Proof-of-Work Fork Choice Rule",
+      "pdf_sha256": "f395ab685d6638dc40d733c90980a5544892a9ef8825e28bd30c51a401cf1f13",
+      "source_url": "https://eprint.iacr.org/2024/200",
+      "download_url": "http://192.168.1.112:8765/v1/papers/2024/200/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+      "route": "matched_claim",
+      "score_type": "claim_rrf",
+      "score": 0.024320652173913042,
+      "path": [],
+      "claims": [
+        {
+          "claim_id": "9375b9d65239ec275c61631542e8317f1bb596c15e183d97b8c208d8b49cadd5",
+          "paper_id": "2024/200",
+          "subject": "A Better Proof-of-Work Fork Choice Rule",
+          "relation": "proves",
+          "object": "Bernoulli-times-biased-exponential concentration",
+          "attribution": "this paper",
+          "qualifiers": "For nonnegative γ and mutually independent i.i.d. families Ai ∼ Bern(p), Bi ∼ γ + Exp(λ), the paper gives exponential upper- and lower-tail bounds for sums of products. The full lemma statement is corrupted in the supplied page 35 text and needs verification; these bounds alone do not prove PoEM security for finite positive γ.",
+          "evidence": [
+            {
+              "chunk_id": "bbdae7701f3868c2e795823613a77cc1b9427fc54c34a0cea379d871477fa0c0",
+              "page": 33,
+              "quote": "the relevant Chernoff bounds for non-negative biases γ are well-behaved, as we analytically prove in Lemma 13.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2024/200/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=33",
+              "source_page_url": "https://eprint.iacr.org/2024/200.pdf#page=33"
+            },
+            {
+              "chunk_id": "d409f1abae4cb863e5f88d03a4fe1acc7cd79899768a821763aa64ff2c90974d",
+              "page": 35,
+              "quote": "Lemma 13 (Concentration of Bern × Exp). Let {Ai}i∈[n] and {Bi}i∈[n] be two families of i.i.d. random variables, all mutually independent, with Ai distributed as Bern(p) and Bi distributed as γ + Exp(λ)",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2024/200/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=35",
+              "source_page_url": "https://eprint.iacr.org/2024/200.pdf#page=35"
+            },
+            {
+              "chunk_id": "d409f1abae4cb863e5f88d03a4fe1acc7cd79899768a821763aa64ff2c90974d",
+              "page": 35,
+              "quote": "Pr[X < (1 − ϵ) E[X]] < e−Ω(n) , which is negligible in n.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2024/200/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=35",
+              "source_page_url": "https://eprint.iacr.org/2024/200.pdf#page=35"
+            }
+          ]
+        }
+      ],
+      "supporting_claims": [
+        {
+          "claim_id": "fd345f7a2542056abf2a25604e17c6b1d4c2d1930122376238c6d5bf3698f338",
+          "paper_id": "2024/200",
+          "subject": "A Better Proof-of-Work Fork Choice Rule",
+          "relation": "observes",
+          "object": "PoEM latency versus bias γ",
+          "attribution": "this paper",
+          "qualifiers": "For simulated examples β = 0.1, g = 1.7 and β = 0.3, g = 0.4, with 100,000 simulations per point, the plots appear convex and approach latency below Bitcoin's for large γ. This is an experimental observation, not a general proof.",
+          "evidence": [
+            {
+              "chunk_id": "421526fdcbfb11af8211e98ff8c03cb226f9442ba250159ee0d201bae3096803",
+              "page": 38,
+              "quote": "(a) β = 0.1 and g = 1.7",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2024/200/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=38",
+              "source_page_url": "https://eprint.iacr.org/2024/200.pdf#page=38"
+            },
+            {
+              "chunk_id": "421526fdcbfb11af8211e98ff8c03cb226f9442ba250159ee0d201bae3096803",
+              "page": 38,
+              "quote": "(b) β = 0.3 and g = 0.4\n\nFig. 5: Fixing β and g, we compare Bitcoin’s latency against PoEM’s parameterized under different γ values (denser around the points of interest). We observe the plot is convex and for large γ, the latency approaches a value lower than Bitcoin’s. The results were obtained by running 100,000 simulations per point.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2024/200/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=38",
+              "source_page_url": "https://eprint.iacr.org/2024/200.pdf#page=38"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:9375b9d65239ec275c61631542e8317f1bb596c15e183d97b8c208d8b49cadd5",
+              "kind": "assertion",
+              "label": "A Better Proof-of-Work Fork Choice Rule proves Bernoulli-times-biased-exponential concentration"
+            },
+            {
+              "id": "concept:f64cdd8f40efd9849044a97009b061ffe5bc26c8c105771accbcae4ea47bafd9",
+              "kind": "paper_concept",
+              "label": "A Better Proof-of-Work Fork Choice Rule"
+            },
+            {
+              "id": "assertion:fd345f7a2542056abf2a25604e17c6b1d4c2d1930122376238c6d5bf3698f338",
+              "kind": "assertion",
+              "label": "A Better Proof-of-Work Fork Choice Rule observes PoEM latency versus bias γ"
+            }
+          ]
+        },
+        {
+          "claim_id": "186bf05f3c673e6c9230f9580d0e7e993de141009ac8b8fcd570b89cda60adce",
+          "paper_id": "2024/200",
+          "subject": "A Better Proof-of-Work Fork Choice Rule",
+          "relation": "defines",
+          "object": "PoEM typical execution",
+          "attribution": "this paper",
+          "qualifiers": "For ϵ ∈ (0,1) and integer λ > 4, a typical execution satisfies the stated work-concentration inequalities for every set S of at least λ consecutive rounds, is causal, and has hash separation. The concentration formulas in the supplied page text are corrupted and need verification on page 20.",
+          "evidence": [
+            {
+              "chunk_id": "548bde47d845d424495287cd4ba8644b3bb25197c59ba8a96b37f58832c43ec8",
+              "page": 20,
+              "quote": "Definition 18 (PoEM Typical Execution). An execution of PoEM is (ϵ, λ)- typical (or just typical), for ϵ ∈ (0, 1) and integer λ > 4, if for any set S of at least λ consecutive rounds, the following hold.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2024/200/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=20",
+              "source_page_url": "https://eprint.iacr.org/2024/200.pdf#page=20"
+            },
+            {
+              "chunk_id": "548bde47d845d424495287cd4ba8644b3bb25197c59ba8a96b37f58832c43ec8",
+              "page": 20,
+              "quote": "– It is causal.\n\n– It has hash separation.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2024/200/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=20",
+              "source_page_url": "https://eprint.iacr.org/2024/200.pdf#page=20"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:9375b9d65239ec275c61631542e8317f1bb596c15e183d97b8c208d8b49cadd5",
+              "kind": "assertion",
+              "label": "A Better Proof-of-Work Fork Choice Rule proves Bernoulli-times-biased-exponential concentration"
+            },
+            {
+              "id": "concept:f64cdd8f40efd9849044a97009b061ffe5bc26c8c105771accbcae4ea47bafd9",
+              "kind": "paper_concept",
+              "label": "A Better Proof-of-Work Fork Choice Rule"
+            },
+            {
+              "id": "assertion:186bf05f3c673e6c9230f9580d0e7e993de141009ac8b8fcd570b89cda60adce",
+              "kind": "assertion",
+              "label": "A Better Proof-of-Work Fork Choice Rule defines PoEM typical execution"
+            }
+          ]
+        },
+        {
+          "claim_id": "72cac17e7afb7c679f20ae0a3facd440d81991c8f14c1d4cfd0d61f2b172436c",
+          "paper_id": "2024/200",
+          "subject": "A Better Proof-of-Work Fork Choice Rule",
+          "relation": "proves",
+          "object": "Entropic Quality",
+          "attribution": "this paper",
+          "qualifiers": "For typical PoEM executions in the γ = 0 random-oracle analysis. The expressions for ℓ and μ are corrupted in the supplied text and need verification on page 29.",
+          "evidence": [
+            {
+              "chunk_id": "bdcb813a25f040e57572dbe6d9798bf780231c86305581f28d9493a4dfede518",
+              "page": 29,
+              "quote": "Theorem 6 (Entropic Quality). Typical executions of PoEM satisfy the Entropic Quality property with ℓ = 2λ 1−f f ln 2 + 8 and µ = 1 − (1 + δ 1 2 ) n−t − t 1−ϵ ϵ .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2024/200/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=29",
+              "source_page_url": "https://eprint.iacr.org/2024/200.pdf#page=29"
+            },
+            {
+              "chunk_id": "dcc7a35bb4927edd82141652f9a46fa7cdd830878d591fc9e9ef82cd3bd2a830",
+              "page": 15,
+              "quote": "To simplify the analysis, we will set bias γ = 0.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2024/200/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=15",
+              "source_page_url": "https://eprint.iacr.org/2024/200.pdf#page=15"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:9375b9d65239ec275c61631542e8317f1bb596c15e183d97b8c208d8b49cadd5",
+              "kind": "assertion",
+              "label": "A Better Proof-of-Work Fork Choice Rule proves Bernoulli-times-biased-exponential concentration"
+            },
+            {
+              "id": "concept:f64cdd8f40efd9849044a97009b061ffe5bc26c8c105771accbcae4ea47bafd9",
+              "kind": "paper_concept",
+              "label": "A Better Proof-of-Work Fork Choice Rule"
+            },
+            {
+              "id": "assertion:72cac17e7afb7c679f20ae0a3facd440d81991c8f14c1d4cfd0d61f2b172436c",
+              "kind": "assertion",
+              "label": "A Better Proof-of-Work Fork Choice Rule proves Entropic Quality"
+            }
+          ]
+        },
+        {
+          "claim_id": "115df111ccb68eeca316fa99841c69249990408c7ac5ea5510e8aef98d252337",
+          "paper_id": "2024/200",
+          "subject": "A Better Proof-of-Work Fork Choice Rule",
+          "relation": "uses technique",
+          "object": "exponential-distribution and Chernoff-bound analysis",
+          "attribution": "this paper",
+          "qualifiers": "For γ = 0, successful blocks have real intrinsic work distributed as Exp(ln 2), with mean 1/ln 2. The real-valued random-oracle analysis uses continuous distributions and Chernoff bounds for sums of work; sums of independent identically distributed exponentials have a gamma distribution.",
+          "evidence": [
+            {
+              "chunk_id": "dcc7a35bb4927edd82141652f9a46fa7cdd830878d591fc9e9ef82cd3bd2a830",
+              "page": 15,
+              "quote": "To simplify the analysis, we will set bias γ = 0.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2024/200/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=15",
+              "source_page_url": "https://eprint.iacr.org/2024/200.pdf#page=15"
+            },
+            {
+              "chunk_id": "dcc7a35bb4927edd82141652f9a46fa7cdd830878d591fc9e9ef82cd3bd2a830",
+              "page": 15,
+              "quote": "In particular, the work of a block is distributed as exp( 1 ln 2 ). The sum of the works of multiple blocks in a chain has a variance that can be bounded using Chernoff bounds that would not be available if we were to use the quantized work.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2024/200/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=15",
+              "source_page_url": "https://eprint.iacr.org/2024/200.pdf#page=15"
+            },
+            {
+              "chunk_id": "9e2d86599840904e8cb3bf2873b5d6e5237edbcb1c585783a225cddbeb40ae28",
+              "page": 19,
+              "quote": "real random variable Wr,i,j ∼ Exp(ln 2) measuring the real work of the block found.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2024/200/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=19",
+              "source_page_url": "https://eprint.iacr.org/2024/200.pdf#page=19"
+            },
+            {
+              "chunk_id": "794f19939f21aa63c39cf00274ca177271159c4258c39288742f07590f6e0da6",
+              "page": 21,
+              "quote": "These distributions lend themselves to easier tools than conducting a cumbersome analysis in the discrete domain; for instance, the sum of i.i.d. exponentially distributed variables is the gamma distribution.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2024/200/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=21",
+              "source_page_url": "https://eprint.iacr.org/2024/200.pdf#page=21"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:9375b9d65239ec275c61631542e8317f1bb596c15e183d97b8c208d8b49cadd5",
+              "kind": "assertion",
+              "label": "A Better Proof-of-Work Fork Choice Rule proves Bernoulli-times-biased-exponential concentration"
+            },
+            {
+              "id": "concept:f64cdd8f40efd9849044a97009b061ffe5bc26c8c105771accbcae4ea47bafd9",
+              "kind": "paper_concept",
+              "label": "A Better Proof-of-Work Fork Choice Rule"
+            },
+            {
+              "id": "assertion:115df111ccb68eeca316fa99841c69249990408c7ac5ea5510e8aef98d252337",
+              "kind": "assertion",
+              "label": "A Better Proof-of-Work Fork Choice Rule uses technique exponential-distribution and Chernoff-bound analysis"
+            }
+          ]
+        },
+        {
+          "claim_id": "6f131e6affc104de10754f99404005420a35a94a478c140f0df1095225ff43df",
+          "paper_id": "2024/200",
+          "subject": "A Better Proof-of-Work Fork Choice Rule",
+          "relation": "observes",
+          "object": "PoEM latency versus block-production rate",
+          "attribution": "this paper",
+          "qualifiers": "The observed convex behavior is for β = 0.2 and γ = 0, with 100,000 Monte Carlo iterations per point under the Section 4 private-mining simulation methodology; it is not a general analytical proof.",
+          "evidence": [
+            {
+              "chunk_id": "6d166db7dba162f47d9d1a06eea20b1ba98add8dbc15629e8f253d02b6517707",
+              "page": 32,
+              "quote": "Fixing β = 0.2 and γ = 0, we plot the latency of PoEM parameterized under different block production rates g. The results were obtained by running 100,000 Monte Carlo iterations per point.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2024/200/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=32",
+              "source_page_url": "https://eprint.iacr.org/2024/200.pdf#page=32"
+            },
+            {
+              "chunk_id": "6d166db7dba162f47d9d1a06eea20b1ba98add8dbc15629e8f253d02b6517707",
+              "page": 32,
+              "quote": "the confirmation latency of PoEM behaves convexly as the block production rate g is varied.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2024/200/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=32",
+              "source_page_url": "https://eprint.iacr.org/2024/200.pdf#page=32"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:9375b9d65239ec275c61631542e8317f1bb596c15e183d97b8c208d8b49cadd5",
+              "kind": "assertion",
+              "label": "A Better Proof-of-Work Fork Choice Rule proves Bernoulli-times-biased-exponential concentration"
+            },
+            {
+              "id": "concept:f64cdd8f40efd9849044a97009b061ffe5bc26c8c105771accbcae4ea47bafd9",
+              "kind": "paper_concept",
+              "label": "A Better Proof-of-Work Fork Choice Rule"
+            },
+            {
+              "id": "assertion:6f131e6affc104de10754f99404005420a35a94a478c140f0df1095225ff43df",
+              "kind": "assertion",
+              "label": "A Better Proof-of-Work Fork Choice Rule observes PoEM latency versus block-production rate"
+            }
+          ]
+        },
+        {
+          "claim_id": "9b79227f6a21a3b11edc81249a2f4ea0ee1fe88f5e1ada3cfdef50c649d77956",
+          "paper_id": "2024/200",
+          "subject": "A Better Proof-of-Work Fork Choice Rule",
+          "relation": "uses technique",
+          "object": "real-to-discrete work approximation and hash separation",
+          "attribution": "this paper",
+          "qualifiers": "In polynomially bounded PoEM computations in the real-valued random-oracle model, ideal real work and κ-bit discrete work notably diverge only with negligible probability; the hash-separation lemma additionally requires a causal execution.",
+          "evidence": [
+            {
+              "chunk_id": "794f19939f21aa63c39cf00274ca177271159c4258c39288742f07590f6e0da6",
+              "page": 21,
+              "quote": "We show the difference between these two quantities is immaterial for polynomially bound computations, namely they notably diverge only with negligible probability.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2024/200/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=21",
+              "source_page_url": "https://eprint.iacr.org/2024/200.pdf#page=21"
+            },
+            {
+              "chunk_id": "b02bff20fea180114a9c451528df16a9b55582f6763be47fd31e759796db6005",
+              "page": 24,
+              "quote": "Lemma 5 (Hash Separation). A causal execution of PoEM has Hash Separation except with negligible probability in κ.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2024/200/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=24",
+              "source_page_url": "https://eprint.iacr.org/2024/200.pdf#page=24"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:9375b9d65239ec275c61631542e8317f1bb596c15e183d97b8c208d8b49cadd5",
+              "kind": "assertion",
+              "label": "A Better Proof-of-Work Fork Choice Rule proves Bernoulli-times-biased-exponential concentration"
+            },
+            {
+              "id": "concept:f64cdd8f40efd9849044a97009b061ffe5bc26c8c105771accbcae4ea47bafd9",
+              "kind": "paper_concept",
+              "label": "A Better Proof-of-Work Fork Choice Rule"
+            },
+            {
+              "id": "assertion:9b79227f6a21a3b11edc81249a2f4ea0ee1fe88f5e1ada3cfdef50c649d77956",
+              "kind": "assertion",
+              "label": "A Better Proof-of-Work Fork Choice Rule uses technique real-to-discrete work approximation and hash separation"
+            }
+          ]
+        },
+        {
+          "claim_id": "ef34010ef37d664993ccbf4a12b0a3a766b7d9d8a94454cb31ca5a60080a331e",
+          "paper_id": "2024/200",
+          "subject": "A Better Proof-of-Work Fork Choice Rule",
+          "relation": "proves",
+          "object": "PoEM typicality theorem",
+          "attribution": "this paper",
+          "qualifiers": "For a duration-L PoEM execution in the q-bounded random-oracle analysis with γ = 0, the theorem states probability 1 − exp(−Ω(λ − log L)) − exp(−Ω(κ − log L)) of (ϵ,λ)-typicality, where ϵ = δ/6 and integer λ > 4. The overwhelming-probability interpretation depends on parameter growth relative to log L.",
+          "evidence": [
+            {
+              "chunk_id": "164d3f22a4aa256bd8049681508458e0bcd9761e1b8cffb95e2f52a76c01f1f4",
+              "page": 25,
+              "quote": "Theorem 3 (Typicality). An execution of duration L of PoEM is (ϵ, λ)-typical with probability 1 − e −Ω(λ−log L) − e −Ω(κ−log L) , namely, overwhelming in λ and κ.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2024/200/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=25",
+              "source_page_url": "https://eprint.iacr.org/2024/200.pdf#page=25"
+            },
+            {
+              "chunk_id": "5414522cd072cee07a97974b74c5d881ba3068c6adfc56ef3cd85cd2415fc11d",
+              "page": 5,
+              "quote": "We model H as a random oracle.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2024/200/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=5",
+              "source_page_url": "https://eprint.iacr.org/2024/200.pdf#page=5"
+            },
+            {
+              "chunk_id": "794f19939f21aa63c39cf00274ca177271159c4258c39288742f07590f6e0da6",
+              "page": 21,
+              "quote": "In our analysis, we will let ϵ = 6 δ .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2024/200/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=21",
+              "source_page_url": "https://eprint.iacr.org/2024/200.pdf#page=21"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:9375b9d65239ec275c61631542e8317f1bb596c15e183d97b8c208d8b49cadd5",
+              "kind": "assertion",
+              "label": "A Better Proof-of-Work Fork Choice Rule proves Bernoulli-times-biased-exponential concentration"
+            },
+            {
+              "id": "concept:f64cdd8f40efd9849044a97009b061ffe5bc26c8c105771accbcae4ea47bafd9",
+              "kind": "paper_concept",
+              "label": "A Better Proof-of-Work Fork Choice Rule"
+            },
+            {
+              "id": "assertion:ef34010ef37d664993ccbf4a12b0a3a766b7d9d8a94454cb31ca5a60080a331e",
+              "kind": "assertion",
+              "label": "A Better Proof-of-Work Fork Choice Rule proves PoEM typicality theorem"
+            }
+          ]
+        },
+        {
+          "claim_id": "35033a57d0e4e8e02e4ef7cf584e5a5bcb1d066b328c0d8ddc2e28573a679342",
+          "paper_id": "2024/200",
+          "subject": "A Better Proof-of-Work Fork Choice Rule",
+          "relation": "reports improvement over",
+          "object": "Bitcoin latency across simulated adversarial ratios",
+          "attribution": "this paper",
+          "qualifiers": "Against private mining, with a 90% common-prefix reference estimated through 20% expected shortfall, optimized PoEM is reported up to 70% faster for small β and 11.7% faster around β = 0.4. The search uses 30 β values from 0 to 0.4, 50 g values from 0.05 to 85 honest blocks per network delay, and 40 γ values starting at 0 then ranging from 0.01 to 20. Runs assigned infinite k were excluded from expected shortfall. PoEM attack optimality and safety against other attacks were not established.",
+          "evidence": [
+            {
+              "chunk_id": "55574f1dc82e58db841f4a539f0d361c873f1f0d454f40346024f9930f2010bc",
+              "page": 11,
+              "quote": "We get the optimal system latency for 30 different adversarial ratios β ranging linearly from 0 to 0.4. We explore the latency of the system for 50 different block production rates g increasing geometrically from 0.05 to 85 blocks per network delay. For PoEM, we explore 40 different bias parameters γ starting at 0 and then ranging geometrically from 0.01 to 20.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2024/200/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=11",
+              "source_page_url": "https://eprint.iacr.org/2024/200.pdf#page=11"
+            },
+            {
+              "chunk_id": "dd0fbb662259d00db660be002e2b892780753fa457b7e5ef54e319cea839e38a",
+              "page": 12,
+              "quote": "For small values of β, PoEM has as much as 70% faster confirmation than Bitcoin. The speedup decreases as β increases, but PoEM still outperforms Bitcoin by 11.7% for adversarial ratios around 0.4.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2024/200/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=12",
+              "source_page_url": "https://eprint.iacr.org/2024/200.pdf#page=12"
+            },
+            {
+              "chunk_id": "9a717ee8a53d952a586340f51a17e03aedcac0b7487e915b336bc9f11541ef58",
+              "page": 13,
+              "quote": "In the calculation of the expected shortfall, we discard the executions for which k is infinite.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2024/200/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=13",
+              "source_page_url": "https://eprint.iacr.org/2024/200.pdf#page=13"
+            },
+            {
+              "chunk_id": "7b391576d07f4a787a35da46047799ee0b9b57f284f7255fa55e707e7dfdf550",
+              "page": 14,
+              "quote": "Firstly, the private attack has been proven optimal for Bitcoin only, and not for PoEM, but in our experiments we have used the same attack for both protocols.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2024/200/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=14",
+              "source_page_url": "https://eprint.iacr.org/2024/200.pdf#page=14"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:9375b9d65239ec275c61631542e8317f1bb596c15e183d97b8c208d8b49cadd5",
+              "kind": "assertion",
+              "label": "A Better Proof-of-Work Fork Choice Rule proves Bernoulli-times-biased-exponential concentration"
+            },
+            {
+              "id": "concept:f64cdd8f40efd9849044a97009b061ffe5bc26c8c105771accbcae4ea47bafd9",
+              "kind": "paper_concept",
+              "label": "A Better Proof-of-Work Fork Choice Rule"
+            },
+            {
+              "id": "assertion:35033a57d0e4e8e02e4ef7cf584e5a5bcb1d066b328c0d8ddc2e28573a679342",
+              "kind": "assertion",
+              "label": "A Better Proof-of-Work Fork Choice Rule reports improvement over Bitcoin latency across simulated adversarial ratios"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 7,
+      "id": "2024/353",
+      "title": "FuLeakage: Breaking FuLeeca by Learning Attacks",
+      "pdf_sha256": "3590f793135c5b0f4f17f3e706410d562123e0ddc2896b91c079455e77b22095",
+      "source_url": "https://eprint.iacr.org/2024/353",
+      "download_url": "http://192.168.1.112:8765/v1/papers/2024/353/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+      "route": "matched_claim",
+      "score_type": "claim_rrf",
+      "score": 0.023746383799421407,
+      "path": [],
+      "claims": [
+        {
+          "claim_id": "1870b088528e904f06ddac0bd568ad9bddba515caa88bf9574db5200bf03af8b",
+          "paper_id": "2024/353",
+          "subject": "FuLeakage learning attack",
+          "relation": "exploits",
+          "object": "fixed-order concentration bias",
+          "attribution": "this paper",
+          "qualifiers": "The reference implementation repeatedly considers secret rows in fixed order, giving the first row a higher chance of being added or subtracted than later rows. The attack precomputes approximate coordinate second moments from 2,500,000 signatures for one key per parameter set and reuses them for other keys.",
+          "evidence": [
+            {
+              "chunk_id": "1ab55ff746980467721247d819faf9d5ac330fbaf00f557cc0a80b8a9e98f511",
+              "page": 23,
+              "quote": "the first vector g1 is considered first every time and thus has a higher probability to be added or subtracted in contrast to, say, the last vector gk.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2024/353/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=23",
+              "source_page_url": "https://eprint.iacr.org/2024/353.pdf#page=23"
+            },
+            {
+              "chunk_id": "1ab55ff746980467721247d819faf9d5ac330fbaf00f557cc0a80b8a9e98f511",
+              "page": 23,
+              "quote": "Therefore, we precomputed a single key and 2,500,000 signatures",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2024/353/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=23",
+              "source_page_url": "https://eprint.iacr.org/2024/353.pdf#page=23"
+            },
+            {
+              "chunk_id": "1f841948bba3eb5be569cd43b40703647fa630e37d340fb4c8325739cb656ab1",
+              "page": 24,
+              "quote": "for each parameter setting, and saved the average values as d= (d1, . . . , dk) := \u0000 Avg- x 2 1 \u0003 , . . . , Avg- x 2 k \u0003\u0001. Figure 6a shows that not all keys have exactly the same bias, but their individual values turn out to be sufficiently close to the precomputed data to permit our attack.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2024/353/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=24",
+              "source_page_url": "https://eprint.iacr.org/2024/353.pdf#page=24"
+            }
+          ]
+        }
+      ],
+      "supporting_claims": [
+        {
+          "claim_id": "106368c6e0504725cef660503c8127e4191774185443142379e98a7742dddf06",
+          "paper_id": "2024/353",
+          "subject": "FuLeakage learning attack",
+          "relation": "attacks",
+          "object": "FuLeeca",
+          "attribution": "this paper",
+          "qualifiers": "Classical full-key recovery exploits concentration bias. In experiments with 50 random keys per parameter set, all tested keys were recovered with 90,000, 175,000 and 175,000 signatures for FuLeeca-I, III and V, respectively; these are experimental results, not a guarantee for every key.",
+          "evidence": [
+            {
+              "chunk_id": "1ab55ff746980467721247d819faf9d5ac330fbaf00f557cc0a80b8a9e98f511",
+              "page": 23,
+              "quote": "a learning attack on FuLeeca that recovers the full secret key for all parameter sets FuLeeca-I, FuLeeca-III, and FuLeeca-V with only 90,000, 175,000, and 175,000 signatures, respectively. The attack exploits a bias introduced by the concentration procedure within the signing algorithm.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2024/353/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=23",
+              "source_page_url": "https://eprint.iacr.org/2024/353.pdf#page=23"
+            },
+            {
+              "chunk_id": "821076b204f32e3ff16c00c89384177774877608b47ebe08f718f43c80dedcdb",
+              "page": 31,
+              "quote": "we generated 50 random keys and 100,000, 200,000, and 200,000 signatures for FuLeeca-I, FuLeeca-III, and FuLeeca-V parameters, respectively. We then ran the attack using the first N signatures for different values of N.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2024/353/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=31",
+              "source_page_url": "https://eprint.iacr.org/2024/353.pdf#page=31"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:1870b088528e904f06ddac0bd568ad9bddba515caa88bf9574db5200bf03af8b",
+              "kind": "assertion",
+              "label": "FuLeakage learning attack exploits fixed-order concentration bias"
+            },
+            {
+              "id": "concept:83e254352b0c7982baf94c2c82ae0ba3559800c620c63c2b4cfb47307845e418",
+              "kind": "paper_concept",
+              "label": "FuLeakage learning attack"
+            },
+            {
+              "id": "assertion:106368c6e0504725cef660503c8127e4191774185443142379e98a7742dddf06",
+              "kind": "assertion",
+              "label": "FuLeakage learning attack attacks FuLeeca"
+            }
+          ]
+        },
+        {
+          "claim_id": "22f225219cde6ba875debc9954be94999f028738e17d8f1c96552a88121d6506",
+          "paper_id": "2024/353",
+          "subject": "FuLeakage learning attack",
+          "relation": "uses technique",
+          "object": "coefficient rounding",
+          "attribution": "this paper",
+          "qualifiers": "The learning attack rounds an approximate integral signature-coordinate vector and uses w = xA to derive the secret circulant matrix if x is correctly recovered. The rounding-threshold fraction is garbled in the supplied source: formula unverified (OCR), see page 29.",
+          "evidence": [
+            {
+              "chunk_id": "0bbabcaa0404d6af86e04cf54a2ce43b15d7336029614ae2d7f24ce54189ee9a",
+              "page": 29,
+              "quote": "Because both E′ and w are small, xe is close to x. Additionally, we know that x is an integral vector. We can thus recover x = ⌊xe⌉ by rounding the individual coefficients if ∥x−xe∥∞ < 2 1 applies. Once the correct x is recovered, the equation w = xA allows to derive the circulant matrix A and thus the secret vector a.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2024/353/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=29",
+              "source_page_url": "https://eprint.iacr.org/2024/353.pdf#page=29"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:1870b088528e904f06ddac0bd568ad9bddba515caa88bf9574db5200bf03af8b",
+              "kind": "assertion",
+              "label": "FuLeakage learning attack exploits fixed-order concentration bias"
+            },
+            {
+              "id": "concept:83e254352b0c7982baf94c2c82ae0ba3559800c620c63c2b4cfb47307845e418",
+              "kind": "paper_concept",
+              "label": "FuLeakage learning attack"
+            },
+            {
+              "id": "assertion:22f225219cde6ba875debc9954be94999f028738e17d8f1c96552a88121d6506",
+              "kind": "assertion",
+              "label": "FuLeakage learning attack uses technique coefficient rounding"
+            }
+          ]
+        },
+        {
+          "claim_id": "7b74e21ffc32bd156acd04226d10c0f91525f65d8568e625f0f4b0309471e730",
+          "paper_id": "2024/353",
+          "subject": "FuLeakage learning attack",
+          "relation": "uses technique",
+          "object": "rank-1 approximation",
+          "attribution": "this paper",
+          "qualifiers": "From first-half partial signatures and precomputed approximate coordinate second moments, the learning attack approximates the secret vector a up to sign. Its accuracy depends on empirical error behavior rather than a proof of exact recovery.",
+          "evidence": [
+            {
+              "chunk_id": "f0032387912e24811fbc07bf9a7cb1ad6c2ae64552e59b87f136b9ed52d84fd6",
+              "page": 27,
+              "quote": "We can thus hope to recover an approximation $\\widetilde { \\boldsymbol a }$ of $\\pm \\boldsymbol { a }$ by computing an optimal rank-1 approximation of $\\boldsymbol { Y } .$",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2024/353/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=27",
+              "source_page_url": "https://eprint.iacr.org/2024/353.pdf#page=27"
+            },
+            {
+              "chunk_id": "cf5e3ee575c9c8ecd933d570c1d2b4882e5e1d8cac7ded03cb16299652b8b65d",
+              "page": 28,
+              "quote": "Input : Partial Fuleeca signatures w1,.., wN,\n\napproximation $\\boldsymbol { \\bar { d } }$ of $\\boldsymbol { d } = \\left ( \\mathbb { E } [ x _ { 1 } ^ { 2 } \\right ] , \\ldots , \\mathbb { E } [ x _ { k } ^ { 2 } ] ) .$ Output : Approximation $\\widetilde { a }$ of $\\pm \\boldsymbol { a } .$",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2024/353/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=28",
+              "source_page_url": "https://eprint.iacr.org/2024/353.pdf#page=28"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:1870b088528e904f06ddac0bd568ad9bddba515caa88bf9574db5200bf03af8b",
+              "kind": "assertion",
+              "label": "FuLeakage learning attack exploits fixed-order concentration bias"
+            },
+            {
+              "id": "concept:83e254352b0c7982baf94c2c82ae0ba3559800c620c63c2b4cfb47307845e418",
+              "kind": "paper_concept",
+              "label": "FuLeakage learning attack"
+            },
+            {
+              "id": "assertion:7b74e21ffc32bd156acd04226d10c0f91525f65d8568e625f0f4b0309471e730",
+              "kind": "assertion",
+              "label": "FuLeakage learning attack uses technique rank-1 approximation"
+            }
+          ]
+        },
+        {
+          "claim_id": "227ce9d3cc2df49bbf5f6e64f4a61c20e33952fe877b8ea2d871cc370da3a7e1",
+          "paper_id": "2024/353",
+          "subject": "FuLeakage learning attack",
+          "relation": "attacks",
+          "object": "FuLeeca-I, FuLeeca-III and FuLeeca-V",
+          "attribution": "this paper",
+          "qualifiers": "In the 50-key-per-parameter experiment, more than 80% of keys were recovered with 40,000, 125,000 and 100,000 signatures, respectively. The observed success rate was higher for FuLeeca-V than FuLeeca-III.",
+          "evidence": [
+            {
+              "chunk_id": "821076b204f32e3ff16c00c89384177774877608b47ebe08f718f43c80dedcdb",
+              "page": 31,
+              "quote": "More than 80% of the keys get recovered with only 40,000, 125,000, and 100,000 signatures, respectively. Note in particular that FuLeeca-V requires less signatures to break than FuLeeca-III.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2024/353/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=31",
+              "source_page_url": "https://eprint.iacr.org/2024/353.pdf#page=31"
+            },
+            {
+              "chunk_id": "e7c5ab4c603c84865b53523ade602444b83adf6bb74c05c09e5f8f84bb2d3585",
+              "page": 3,
+              "quote": "Fig. 1: Success rate of the learning attack with respect to the number of available signatures. Averaged over 50 instantiations for each parameter set.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2024/353/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=3",
+              "source_page_url": "https://eprint.iacr.org/2024/353.pdf#page=3"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:1870b088528e904f06ddac0bd568ad9bddba515caa88bf9574db5200bf03af8b",
+              "kind": "assertion",
+              "label": "FuLeakage learning attack exploits fixed-order concentration bias"
+            },
+            {
+              "id": "concept:83e254352b0c7982baf94c2c82ae0ba3559800c620c63c2b4cfb47307845e418",
+              "kind": "paper_concept",
+              "label": "FuLeakage learning attack"
+            },
+            {
+              "id": "assertion:227ce9d3cc2df49bbf5f6e64f4a61c20e33952fe877b8ea2d871cc370da3a7e1",
+              "kind": "assertion",
+              "label": "FuLeakage learning attack attacks FuLeeca-I, FuLeeca-III and FuLeeca-V"
+            }
+          ]
+        },
+        {
+          "claim_id": "2bae8854caf2aa409407b29fac87de6d88cb04464b6523964555663f34978e30",
+          "paper_id": "2024/353",
+          "subject": "FuLeakage learning attack",
+          "relation": "uses technique",
+          "object": "rounding to a typical vector",
+          "attribution": "this paper",
+          "qualifiers": "FuLeeca key generation makes the secret a signed permutation of a known typical vector. Matching coefficients by sorted absolute value generally improved the observed Euclidean approximation error compared with ordinary rounding.",
+          "evidence": [
+            {
+              "chunk_id": "0bbabcaa0404d6af86e04cf54a2ce43b15d7336029614ae2d7f24ce54189ee9a",
+              "page": 29,
+              "quote": "Due to the use of a typical vector in the key generation, we already know a up to a signed permutation. We can thus try to round our approximation ae to the closest typical vector. We do this by sorting the coefficients of ae and of the typical vector by absolute value, respectively, and matching the results up.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2024/353/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=29",
+              "source_page_url": "https://eprint.iacr.org/2024/353.pdf#page=29"
+            },
+            {
+              "chunk_id": "0bbabcaa0404d6af86e04cf54a2ce43b15d7336029614ae2d7f24ce54189ee9a",
+              "page": 29,
+              "quote": "The operation is efficient and we have observed that this generally improves the distance ∥a − ae∥2 compared to simply rounding ae.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2024/353/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=29",
+              "source_page_url": "https://eprint.iacr.org/2024/353.pdf#page=29"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:1870b088528e904f06ddac0bd568ad9bddba515caa88bf9574db5200bf03af8b",
+              "kind": "assertion",
+              "label": "FuLeakage learning attack exploits fixed-order concentration bias"
+            },
+            {
+              "id": "concept:83e254352b0c7982baf94c2c82ae0ba3559800c620c63c2b4cfb47307845e418",
+              "kind": "paper_concept",
+              "label": "FuLeakage learning attack"
+            },
+            {
+              "id": "assertion:2bae8854caf2aa409407b29fac87de6d88cb04464b6523964555663f34978e30",
+              "kind": "assertion",
+              "label": "FuLeakage learning attack uses technique rounding to a typical vector"
+            }
+          ]
+        },
+        {
+          "claim_id": "cb697693e165007b1b486de86ff2bfd462df20cd7dfa72393abbf5a18daea243",
+          "paper_id": "2024/353",
+          "subject": "FuLeakage learning attack",
+          "relation": "uses technique",
+          "object": "iterative averaging",
+          "attribution": "this paper",
+          "qualifiers": "The learning attack repeatedly averages approximate secret solutions obtained from signatures. The authors observed that rounding or making the approximation typical after each iteration helps avoid fixed points.",
+          "evidence": [
+            {
+              "chunk_id": "168fdd3a8e7f2007620dab20ddbd931202ea60814f8215d0f316c298ef37f335",
+              "page": 30,
+              "quote": "Averaging over all these solutions a ′ yields a new approximate solution ae which is hopefully better than our initial approximation.\n\nWe can iteratively continue the process until the approximation is good enough to directly recover the secret key.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2024/353/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=30",
+              "source_page_url": "https://eprint.iacr.org/2024/353.pdf#page=30"
+            },
+            {
+              "chunk_id": "168fdd3a8e7f2007620dab20ddbd931202ea60814f8215d0f316c298ef37f335",
+              "page": 30,
+              "quote": "Because the same signature equations are used continuously, we observed that rounding or making ae typical after each iteration is important to not get stuck in a fixed point.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2024/353/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=30",
+              "source_page_url": "https://eprint.iacr.org/2024/353.pdf#page=30"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:1870b088528e904f06ddac0bd568ad9bddba515caa88bf9574db5200bf03af8b",
+              "kind": "assertion",
+              "label": "FuLeakage learning attack exploits fixed-order concentration bias"
+            },
+            {
+              "id": "concept:83e254352b0c7982baf94c2c82ae0ba3559800c620c63c2b4cfb47307845e418",
+              "kind": "paper_concept",
+              "label": "FuLeakage learning attack"
+            },
+            {
+              "id": "assertion:cb697693e165007b1b486de86ff2bfd462df20cd7dfa72393abbf5a18daea243",
+              "kind": "assertion",
+              "label": "FuLeakage learning attack uses technique iterative averaging"
+            }
+          ]
+        },
+        {
+          "claim_id": "c36453e56291d00b8cf8f503a66607851e6fde35aa89319cc07571b44847ed32",
+          "paper_id": "2024/353",
+          "subject": "FuLeakage learning attack",
+          "relation": "considers technique",
+          "object": "near-integer coefficient selection",
+          "attribution": "this paper",
+          "qualifiers": "A proposed variant selects k exceptionally near-integral coefficients from multiple signatures and solves the resulting system. It was omitted from the final attack script because it appeared to reduce averaging iterations but not improve overall success.",
+          "evidence": [
+            {
+              "chunk_id": "168fdd3a8e7f2007620dab20ddbd931202ea60814f8215d0f316c298ef37f335",
+              "page": 30,
+              "quote": "We can thus consider multiple signatures and only select k coefficients that are exceptionally close-to-integral already, and then recover a from the resulting linear system. This method is similar to the threshold rounding in [22, 29]. For simplicity, we did not use this idea for the final attack script, as it only seemed to",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2024/353/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=30",
+              "source_page_url": "https://eprint.iacr.org/2024/353.pdf#page=30"
+            },
+            {
+              "chunk_id": "821076b204f32e3ff16c00c89384177774877608b47ebe08f718f43c80dedcdb",
+              "page": 31,
+              "quote": "improve the required number of averaging iterations but not the overall success rate.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2024/353/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=31",
+              "source_page_url": "https://eprint.iacr.org/2024/353.pdf#page=31"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:1870b088528e904f06ddac0bd568ad9bddba515caa88bf9574db5200bf03af8b",
+              "kind": "assertion",
+              "label": "FuLeakage learning attack exploits fixed-order concentration bias"
+            },
+            {
+              "id": "concept:83e254352b0c7982baf94c2c82ae0ba3559800c620c63c2b4cfb47307845e418",
+              "kind": "paper_concept",
+              "label": "FuLeakage learning attack"
+            },
+            {
+              "id": "assertion:c36453e56291d00b8cf8f503a66607851e6fde35aa89319cc07571b44847ed32",
+              "kind": "assertion",
+              "label": "FuLeakage learning attack considers technique near-integer coefficient selection"
+            }
+          ]
+        },
+        {
+          "claim_id": "1eaef5f907066e1644da21b9a56adb9044158dab5b4412fe9e8a6be6e0de4820",
+          "paper_id": "2024/353",
+          "subject": "FuLeakage learning attack",
+          "relation": "attacks",
+          "object": "FuLeeca reference implementation",
+          "attribution": "this paper",
+          "qualifiers": "The concentration-loop order is material to the learning attack but is not properly defined in the specification. The paper follows the reference implementation wherever it differs from the specification.",
+          "evidence": [
+            {
+              "chunk_id": "659929db73b8886f85466b36ce6e6f68169bac7d6ec067148857b443a1c5ef42",
+              "page": 10,
+              "quote": "There are significant differences between the specification and the reference implementation of FuLeeca. In particular, the order of the loop on line 21 within the concentration procedure is important for our attack but not properly defined in the specification. Whenever specification and reference implementation differ, we follow the implementation.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2024/353/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=10",
+              "source_page_url": "https://eprint.iacr.org/2024/353.pdf#page=10"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:1870b088528e904f06ddac0bd568ad9bddba515caa88bf9574db5200bf03af8b",
+              "kind": "assertion",
+              "label": "FuLeakage learning attack exploits fixed-order concentration bias"
+            },
+            {
+              "id": "concept:83e254352b0c7982baf94c2c82ae0ba3559800c620c63c2b4cfb47307845e418",
+              "kind": "paper_concept",
+              "label": "FuLeakage learning attack"
+            },
+            {
+              "id": "assertion:1eaef5f907066e1644da21b9a56adb9044158dab5b4412fe9e8a6be6e0de4820",
+              "kind": "assertion",
+              "label": "FuLeakage learning attack attacks FuLeeca reference implementation"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

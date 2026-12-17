@@ -1,0 +1,2353 @@
+{
+  "query": "Akita evaluation trace partial opening random endpoint witness entropy inner commitment image reused setup correlations",
+  "page": 1,
+  "limit": 8,
+  "total_results": 4,
+  "next_page": null,
+  "next_page_url": null,
+  "snapshot": "f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+  "coverage": {
+    "cohort": "superneo-plus-recent-iacr-9000-v1",
+    "papers": 9001,
+    "claims": 261563,
+    "status": "research preview"
+  },
+  "ranking": {
+    "method": "bm25+denseon+graph",
+    "rrf_k": 60,
+    "candidates_per_method": 100,
+    "starting_claims": 50,
+    "reserved_graph_papers": 1
+  },
+  "results": [
+    {
+      "rank": 1,
+      "id": "2026/1983",
+      "title": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+      "pdf_sha256": "f35c9a3ae56b515789ab8ce90267d34f60785454ef0c75bfcf1470712278d5b5",
+      "source_url": "https://eprint.iacr.org/2026/1983",
+      "download_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+      "route": "matched_claim",
+      "score_type": "claim_rrf",
+      "score": 0.03252247488101534,
+      "path": [],
+      "claims": [
+        {
+          "claim_id": "53e9bdbd1aeb5dff5a23d3686270ec65a4ef4dc238598d8e5c893a9090f99d80",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "specifies",
+          "object": "setup-opening receiver",
+          "attribution": "this paper",
+          "qualifiers": "At an evaluation-trace receiver, setup and recursive-witness groups share a tensor reduction while retaining their own shapes and points. Fresh claim coefficients are sampled after the shared opening payload is fixed, with the first coefficient one. At most one setup opening is pending.",
+          "evidence": [
+            {
+              "chunk_id": "1109daa9cda55aa66da0d516e0de17b75bcdca854338efd6293f34b4bb2e576c",
+              "page": 63,
+              "quote": "The receiving fold checks Sh before producing any new setup claim for its successor, so at most one setup opening is pending at any time.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=63",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=63"
+            },
+            {
+              "chunk_id": "07911f0d4eb93475f8660c0be0bef2551210ce8366e34137a5273fc751b9c441",
+              "page": 64,
+              "quote": "At an evaluation-trace receiver, the setup and recursive-witness groups enter one shared tensor reduction under their own shapes and points, and the receiver samples fresh claim coefficients only after the shared opening payload is fixed, with the first coefficient equal to one.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=64",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=64"
+            }
+          ]
+        },
+        {
+          "claim_id": "d36c97f3becde064fa3430ab4ef33c761b3b085c9d8ccd1294d11101b132ed14",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "proposes",
+          "object": "evaluation-trace field relation",
+          "attribution": "this paper",
+          "qualifiers": "Proves the trace relation on committed opening digits rather than transmitting Hachi’s separately checked ring element, removing that element and its ring-switch quotient witness. The removed element is 4096 bytes at Hachi’s parameters.",
+          "evidence": [
+            {
+              "chunk_id": "84e1afd8eb2479f746dfd86f2b273dc303b77730b4f9d409b7256a05966472b3",
+              "page": 16,
+              "quote": "Hachi transmits the ring element vR of (2) and checks its trace separately. We instead prove (11) on the committed opening digits, removing that element (4096 bytes at Hachi’s parameters [80, §5.2]) and its ring-switch quotient witness.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=16",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=16"
+            }
+          ]
+        },
+        {
+          "claim_id": "b6892b5e7eb0a8deb8e101cb9716b6ed6ca2a691ff95f411d803221dd2731959",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "uses technique",
+          "object": "shared tensor reduction",
+          "attribution": "this paper",
+          "qualifiers": "At an evaluation-trace receiver of an offloaded edge, the recursive-witness and setup-prefix instances are reduced together without identifying their potentially distinct opening points.",
+          "evidence": [
+            {
+              "chunk_id": "182ce6b465cd9ccfaf556edf7ec2268f9afb592230df4322497b1849f814788a",
+              "page": 93,
+              "quote": "At level h + 1, the witness and setup prefix are two instances, each at its own point. At an evaluationtrace receiver, Lemma 10.28 first reduces them in one shared tensor reduction, which does not identify distinct incoming opening points.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=93",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=93"
+            }
+          ]
+        },
+        {
+          "claim_id": "9c40eda8c01485e922a936a16c84de0a31d9c4b481fbe60f59b2dafaa80f0a33",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "uses technique",
+          "object": "evaluation-trace opening",
+          "attribution": "this paper",
+          "qualifiers": "Applies tensor reduction first when extension degree k > 1; direct packing and evaluation trace both produce an ordinary recursive opening. The terminal uses evaluation trace, with identity tensor reduction when k = 1.",
+          "evidence": [
+            {
+              "chunk_id": "2c1f1c461144d106535d18d7b0c090410b85c8253814d96a21803312e49b7248",
+              "page": 29,
+              "quote": "The evaluationtrace method first applies, for k > 1, the tensor reduction of Section 3.7 and then the evaluation-trace relation. Both methods produce the same ordinary recursive opening. Section 9.3 assigns methods to nonterminal folds; the terminal uses evaluation trace, whose tensor reduction is the identity when k = 1.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=29",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=29"
+            }
+          ]
+        },
+        {
+          "claim_id": "f5845fb521b4e59838e62c364a28cdd083827b929a09f223e648abc6abd962d1",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "defines",
+          "object": "Akita algebraic decommitment",
+          "attribution": "this paper",
+          "qualifiers": "The commitment-side relation permits noncanonical gadget decompositions and decoded vectors outside the honest padding image; it excludes partial evaluations, the D/H path, opening point and claimed value.",
+          "evidence": [
+            {
+              "chunk_id": "7e4f18dbf00169b0973931eba62b30b5ad61983d25522c5efda4d4d0859c9800",
+              "page": 82,
+              "quote": "The relation contains the honest commitment state but requires neither the canonical gadget decomposition of sg,c,i nor a decoded vector in the image of an honest padding map. It excludes partial opening evaluations, the D/H path, the opening point, and the claimed value",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=82",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=82"
+            }
+          ]
+        },
+        {
+          "claim_id": "5afec0925e3b58111d4c9fd486ec5ce1410f9c566d534bf331331e2d86e798ee",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "proposes",
+          "object": "structured-factor evaluation of verifier weights",
+          "attribution": "this paper",
+          "qualifiers": "Applied to Akita opening, range, norm and setup weights, including layouts with offsets, non-power-of-two strides and interleaved coordinates.",
+          "evidence": [
+            {
+              "chunk_id": "26979999b42201680bd85488baefb49a01012af10b07a0cd16351d3a278ec48d",
+              "page": 128,
+              "quote": "This appendix gives a general method that evaluates these weights from their structure. Appendix C applies it to Akita’s opening, range, norm, and setup weights, and also derives the residue kernels of quotient-free ring checking.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=128",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=128"
+            },
+            {
+              "chunk_id": "26979999b42201680bd85488baefb49a01012af10b07a0cd16351d3a278ec48d",
+              "page": 128,
+              "quote": "Offsets, strides that are not powers of two, and interleaved coordinates need not respect the bit boundaries of the factors, so the usual factorization of the equality polynomial does not apply directly.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=128",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=128"
+            }
+          ]
+        },
+        {
+          "claim_id": "1fc1a152de25d8a411de85866221f4bc3b2ca36bcd21390209abaeebad661673",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "specifies",
+          "object": "opening-representation schedule",
+          "attribution": "this paper",
+          "qualifiers": "Either representation can be used when its compatibility conditions hold. The analyzed schedules use direct packing at nonterminal levels 0 and 1, if present, and evaluation trace afterwards.",
+          "evidence": [
+            {
+              "chunk_id": "f1dd6d0fa25cc79050e949ed0bd3be35eb2ccd880da17e4cd1735191021df814",
+              "page": 17,
+              "quote": "Either representation is available whenever its compatibility conditions hold; the schedules analyzed in this paper fix the choice by level (127), with direct packing at nonterminal levels 0 and 1 and evaluation trace afterwards.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=17",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=17"
+            }
+          ]
+        },
+        {
+          "claim_id": "93127771dea003ff147670d4d7be1da3eac708a396a1b401c0f2bc2c417d4390",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "uses technique",
+          "object": "recursive folding",
+          "attribution": "this paper",
+          "qualifiers": "A fold leaves one successor-witness claim regardless of its incoming group count; it can repeat when the successor commitment shape matches the next source shape. Switching to evaluation trace requires no bridge message.",
+          "evidence": [
+            {
+              "chunk_id": "f57e7418001a593f44b68f199a6a058bba9068ff56ae431c96c14d15d263dfb6",
+              "page": 60,
+              "quote": "The fold now leaves one claim about its successor witness, regardless of how many groups it received. We can repeat the same construction as long as that successor’s commitment shape agrees with the next fold’s source shape.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=60",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=60"
+            },
+            {
+              "chunk_id": "f57e7418001a593f44b68f199a6a058bba9068ff56ae431c96c14d15d263dfb6",
+              "page": 60,
+              "quote": "Both opening methods leave an ordinary base-field witness opening, and the receiving fold performs its own opening-method reduction. Switching to evaluation trace therefore needs no bridge message",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=60",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=60"
+            }
+          ]
+        },
+        {
+          "claim_id": "e03bf828e3cff01d5881de4b4315c34cfc98040227414f465488b579c607d69f",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "reduces to",
+          "object": "setup-offloading consistency",
+          "attribution": "this paper",
+          "qualifiers": "With correct preprocessing, an accepted successor-opening certificate either agrees with the canonical decoded setup source or yields a collision in the setup commitment’s comparison class at its recorded mixed radius. Stage 3 soundness then fixes the setup inner product. Computational consistency requires hardness of the relevant scheduled Module-SIS instance; complete Fiat–Shamir security uses the classical random-oracle model.",
+          "evidence": [
+            {
+              "chunk_id": "fd72ec9e5448c0098e36e66c070a94299635bf2fd9032d32c47da2aa87cea26e",
+              "page": 141,
+              "quote": "Correct preprocessing commits CS,h to the canonical padded source S ♭ and fixes its canonical algebraic decommitment state. Compare the source certificate extracted from the accepted successor opening with the canonical reference certificate (162). By Corollary 10.25, either their decoded source vectors agree or their difference yields a matrix collision in C cmp Sh at its recorded mixed radius.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=141",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=141"
+            }
+          ]
+        },
+        {
+          "claim_id": "297614f1cedfaa048365a967a63f3186c293e0e0f3bbdd7a0fbd06c3cd06e28f",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "uses technique",
+          "object": "offloaded setup-weight evaluation",
+          "attribution": "this paper",
+          "qualifiers": "The verifier evaluates the combined weight without reading setup coefficients; a setup opening passed to the next level authenticates the setup value. The technique does not assume a small tensor description of pseudorandom setup.",
+          "evidence": [
+            {
+              "chunk_id": "03c0ce7e3afecb31bd6ef4de877480c214133835e8bd7ecd1cc961c95d4cbf30",
+              "page": 140,
+              "quote": "Summing the families gives the setup weight without reading any setup coefficient. The setup value itself is authenticated by the setup opening passed to the next level, so no evaluator here assumes that the pseudorandom setup has a small tensor description.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=140",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=140"
+            }
+          ]
+        },
+        {
+          "claim_id": "92646ef128045bf2df818d68d61c04034d674ce0078df693c21b9f2aae4dea0d",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "proves",
+          "object": "terminal extraction certificate",
+          "attribution": "this paper",
+          "qualifiers": "Every admissible terminal has one incoming recursive-witness group and no pending setup opening. From the specified mixed accepting tree, extraction returns a descendant certificate or a short A-matrix collision; exact terminal equations add no field error, while challenge-related errors remain. The computational interpretation assumes hardness of the terminal A Module-SIS instance and the full Fiat–Shamir theorem uses the classical random-oracle model.",
+          "evidence": [
+            {
+              "chunk_id": "e7e9f8f353d9eb2c75a42e6a5ad93eae601c75308cf34bd2abfe8356e31d4e02",
+              "page": 87,
+              "quote": "Every admissible schedule ends in the evaluation-trace terminal of Section 8.2, which has exactly one incoming recursive-witness group and no pending setup opening.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=87",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=87"
+            },
+            {
+              "chunk_id": "e7e9f8f353d9eb2c75a42e6a5ad93eae601c75308cf34bd2abfe8356e31d4e02",
+              "page": 87,
+              "quote": "From the terminal’s mixed accepting tree, with a nested tensor-prefix tree and coordinate-wise fold siblings, a deterministic extractor returns a descendant certificate for its incoming openings or a short A-matrix collision. The exact terminal equations add no field error.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=87",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=87"
+            }
+          ]
+        },
+        {
+          "claim_id": "532cf7878b9dbd47d726ed70b6295c10d9d6afe95cba99eeec5d19553d66c697",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "analyzes",
+          "object": "evaluation-trace opening-weight cost",
+          "attribution": "this paper",
+          "qualifiers": "For an aligned interval, B a power of two and digit axis zero-padded to Δ=2^⌈log2 δopen⌉<2δopen, the weight costs O(µ′+δopen+dA) operations given the φν values computed within one ring; that ring work does not depend on B. This is a component cost.",
+          "evidence": [
+            {
+              "chunk_id": "595b3a4dbad814fdc78a71747886b3cbf91216f29a2b859d038d1a409a6a804d",
+              "page": 137,
+              "quote": "First suppose the opening interval is aligned, B is a power of two, and the digit axis of each block is padded from δopen to ∆ = 2⌈log2 δopen⌉ with zero weights.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=137",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=137"
+            },
+            {
+              "chunk_id": "595b3a4dbad814fdc78a71747886b3cbf91216f29a2b859d038d1a409a6a804d",
+              "page": 137,
+              "quote": "For this layout the weight therefore costs O(µ ′ + δopen + dA) operations, and the work within one ring does not depend on B.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=137",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=137"
+            }
+          ]
+        },
+        {
+          "claim_id": "b8b2d47ba0ddb7938e43c46a7663dccd5898941afa63aa63ea50ee4dd29fcdbc",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "proposes",
+          "object": "batched openings of independently formed commitments",
+          "attribution": "this paper",
+          "qualifiers": "The common certified digit alphabet is fixed before commitment formation. Source, carried-digit and response bases may differ, but their digits must fit the alphabet and each commitment must cover its full digit-difference bound. The same condition applies when batching a setup-prefix opening with the next recursive witness.",
+          "evidence": [
+            {
+              "chunk_id": "b5e50142569a547aeb85830b386c5c298ebb6c12de79964b5a552afba5fd7fe4",
+              "page": 8,
+              "quote": "We support opening independently formed commitments in one proof, as required by Jolt, which commits to its trace, advice polynomials, and preprocessed data at different stages of execution.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=8",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=8"
+            },
+            {
+              "chunk_id": "b5e50142569a547aeb85830b386c5c298ebb6c12de79964b5a552afba5fd7fe4",
+              "page": 8,
+              "quote": "We fix this alphabet before forming the commitments,10 while allowing the source, carried-digit, and response bases to differ. Their digits must fit the common alphabet, and each commitment must be sized for its full digit-difference bound. We impose the same compatibility condition when batching a setup-prefix opening with the next recursive witness",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=8",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=8"
+            }
+          ]
+        },
+        {
+          "claim_id": "d130103e32100dba2363d0954391c46d33e8ce609bac3b469a0129c7ea3e7379",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "uses technique",
+          "object": "relation-specific ring dimensions",
+          "attribution": "this paper",
+          "qualifiers": "Uses d_A for the inner commitment and folded response, d_B for the outer commitment, and d_D for the opening commitment; ring equations are reduced to field identities before batching.",
+          "evidence": [
+            {
+              "chunk_id": "d27da4d0c74fd23dfa6dd463356b53cd97cef547f676bf44aefd58b2724d896c",
+              "page": 13,
+              "quote": "Akita chooses separate ring dimensions dA, dB, dD for the inner commitment (and hence the folded response), the outer commitment, and the opening commitment, and reduces each ring equation to a field identity before batching",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=13",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=13"
+            }
+          ]
+        },
+        {
+          "claim_id": "cac7350ec657e4d634bd80bb260cd7f586d48306c092a8b47055e94171e64d0c",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "defines",
+          "object": "Akita batch relation",
+          "attribution": "this paper",
+          "qualifiers": "The witness contains full decoded commitment-grid vectors and one algebraic decommitment state per group occurrence. It verifies padded claims but omits padding-image membership. Repeated commitment occurrences agree or yield a matrix collision; computational uniqueness assumes applicable Module-SIS hardness, and the full noninteractive knowledge theorem is in the classical random-oracle model.",
+          "evidence": [
+            {
+              "chunk_id": "7e4f18dbf00169b0973931eba62b30b5ad61983d25522c5efda4d4d0859c9800",
+              "page": 82,
+              "quote": "An Akita batch witness consists of decoded full commitment-grid vectors (f g,c)g,c and one algebraic decom- ⋆ mitment state st⋆ com,g for every group occurrence.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=82",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=82"
+            },
+            {
+              "chunk_id": "7e4f18dbf00169b0973931eba62b30b5ad61983d25522c5efda4d4d0859c9800",
+              "page": 82,
+              "quote": "The last conjunct is the padded claim that the protocol verifies; the relation omits the padding-image predicate f g,c = Padg,c(Fg,c), which would recover the natural-domain claim Fg,c(πg,c(rg)) = vg,c by (51). If ⋆ one commitment occurs in several groups, Theorem 10.40 shows that their vector families agree or returns a matrix collision.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=82",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=82"
+            }
+          ]
+        },
+        {
+          "claim_id": "6397e8aa420522290786ed67b4b5909c4bfe3e70978294116d52d0e7a502210e",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "proves",
+          "object": "scheduled Akita completeness",
+          "attribution": "this paper",
+          "qualifiers": "In the random-oracle model, for an admissible schedule fixed independently of expanded setup and before challenges, assuming the specified response-exhaustion bounds for every publicly admitted honest request, honest abort is bounded by the sum of response-exhaustion bounds, G_h(κ_h+m_max,h)/|E_h| for each nondegenerate evaluation-trace receiver, and (1−2^{-g_i})^{M_i} for each active proof-of-work site. Identity tensor reductions add no factor-rejection event.",
+          "evidence": [
+            {
+              "chunk_id": "611c9c9d86282ec69a1a59559f267d47d49b874f0f279c36c70ff069c88259c9",
+              "page": 73,
+              "quote": "Theorem 10.9 (Completeness of scheduled Akita). Fix an admissible schedule sch; by Section 9.3, it is fixed independently of the expanded setup and before the protocol challenges.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=73",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=73"
+            },
+            {
+              "chunk_id": "611c9c9d86282ec69a1a59559f267d47d49b874f0f279c36c70ff069c88259c9",
+              "page": 73,
+              "quote": "The honest-abort part of Theorem 5.1 therefore bounds its rejection probability by Gh(κh+mmax,h)/|Eh|. An identity tensor reduction has no such rejection event. At each active proof-of-work site, independent predicate outputs give exhaustion probability (1 − 2 −gi )Mi . A union bound over these sites, response stages, and nondegenerate receivers gives (155).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=73",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=73"
+            }
+          ]
+        },
+        {
+          "claim_id": "fd7da51d817a2887a1ffe30f808ee5bd320e32af145bcd9bb35f90800a559375",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "uses technique",
+          "object": "setup offloading",
+          "attribution": "this paper",
+          "qualifiers": "On an offloaded edge h → h+1, a degree-2 Stage 3 sum-check uses log2 N^R_setup,h variables; the recursive-witness and setup commitments remain separate. The receiver is nonterminal: the last nonterminal fold checks a pending setup group and cannot create one for the terminal.",
+          "evidence": [
+            {
+              "chunk_id": "182ce6b465cd9ccfaf556edf7ec2268f9afb592230df4322497b1849f814788a",
+              "page": 93,
+              "quote": "Stage 3 is an ordinary degree-2 sum-check over log2 N R setuph variables",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=93",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=93"
+            },
+            {
+              "chunk_id": "182ce6b465cd9ccfaf556edf7ec2268f9afb592230df4322497b1849f814788a",
+              "page": 93,
+              "quote": "The receiver h+ 1 is nonterminal: the last nonterminal fold must check a pending setup group and may not create another one for the terminal.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=93",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=93"
+            },
+            {
+              "chunk_id": "05b7f4248f6ea0126147ec3be821bc2bdda61ecf8327b76181efc7f3a8c98959",
+              "page": 95,
+              "quote": "If setup offloading creates two input groups, the recursive-witness and setup commitments remain separate through this conversion",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=95",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=95"
+            }
+          ]
+        },
+        {
+          "claim_id": "c6247d9cdfac63a9f4747d56dbc15096e8b1f656e2225274a93109f8a16a8af3",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "uses technique",
+          "object": "Diamond–Posen tensor reduction with Hachi trace packing",
+          "attribution": "this paper",
+          "qualifiers": "In later evaluation-trace folds, connects the original base-field evaluation to the packed claim; the paper identifies missing binding in Hachi’s base-field shortcut. Akita’s overall knowledge soundness assumes the scheduled Module-SIS instances are hard and is proved for classical adversaries in the classical random-oracle model.",
+          "evidence": [
+            {
+              "chunk_id": "b5e50142569a547aeb85830b386c5c298ebb6c12de79964b5a552afba5fd7fe4",
+              "page": 8,
+              "quote": "In later folds, Hachi’s trace-based packing permits smaller commitment rings and shorter opening material, at the cost of using Diamond and Posen’s tensor reduction [39] to connect the original base-field evaluation to the packed claim. This reduction supplies the binding missing from Hachi’s base-field shortcut",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=8",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=8"
+            }
+          ]
+        },
+        {
+          "claim_id": "4d4197d3f95c3c664ef48194546e3cc86923cdd7b655114d38a30a7180fa253c",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "specifies",
+          "object": "Euclidean-route schedule restriction",
+          "attribution": "this paper",
+          "qualifiers": "In the analyzed family, the Euclidean route applies only to one recursive-witness response at an evaluation-trace fold after setup openings and response chunking have ended, or at the terminal. The terminal checks the revealed response bound directly.",
+          "evidence": [
+            {
+              "chunk_id": "07911f0d4eb93475f8660c0be0bef2551210ce8366e34137a5273fc751b9c441",
+              "page": 64,
+              "quote": "The Euclidean route is used only for one recursive-witness response, at an evaluation-trace fold after setup openings and response chunking have ended, or at the terminal.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=64",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=64"
+            },
+            {
+              "chunk_id": "776d32465076cce8f51b21e74eeb548bfbd6b43b25290a0040fa8816491f63a0",
+              "page": 61,
+              "quote": "Since z is revealed, the verifier checks its scheduled coefficient-wise or squared-norm bound directly, without a digit range sumcheck.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=61",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=61"
+            }
+          ]
+        },
+        {
+          "claim_id": "a177d7131aece21435dfde90aabc7506146a975cfc76c098286a0e81c523e989",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "uses technique",
+          "object": "prefix-shared public setup",
+          "attribution": "this paper",
+          "qualifiers": "Matrix views use prefixes of one coefficient stream expanded by a domain-separated extendable-output function from a public 256-bit seed; setup accommodates the largest matrix.",
+          "evidence": [
+            {
+              "chunk_id": "bb39d29507ea54fd827892f0c80be11c7f4a5ba7f61eb8b102ec87e6ed3f040d",
+              "page": 32,
+              "quote": "Each matrix uses a prefix of this vector, so the setup need only accommodate the largest matrix.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=32",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=32"
+            },
+            {
+              "chunk_id": "bb39d29507ea54fd827892f0c80be11c7f4a5ba7f61eb8b102ec87e6ed3f040d",
+              "page": 32,
+              "quote": "The vector S is expanded from a public 256-bit seed by a domain-separated extendableoutput function as one coefficient-indexed flat stream:",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=32",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=32"
+            }
+          ]
+        },
+        {
+          "claim_id": "2ff6b268ff856b80e30a3d9c5cedfea651e9c6a34605de6b8985eccc4adbdf69",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "proves security",
+          "object": "size-adaptive batched-opening knowledge soundness",
+          "attribution": "this paper",
+          "qualifiers": "For a finite public family fixed independently of setup, the verifier admits only valid declarations and schedules, recomputes the canonical planner output or independently validates a transmitted schedule, binds declaration and schedule before the first challenge, and enforces the common error and extractor-time bounds. A classical random-oracle prover may choose its schedule after seeing setup; computational soundness requires ordinary Module-SIS hardness across the union of accepted instances and negligible setup distance. Extracted vectors are on the full grid; natural-domain padding remains a separate application obligation.",
+          "evidence": [
+            {
+              "chunk_id": "c0c45276b44e94f8bff738137a3303c9d2ed16c3b594dd6d19f1e43c62e3470d",
+              "page": 105,
+              "quote": "Theorem 10.52 (Size-adaptive knowledge soundness). Fix the public policy P and its finite accepted family SP independently of the setup.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=105",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=105"
+            },
+            {
+              "chunk_id": "c0c45276b44e94f8bff738137a3303c9d2ed16c3b594dd6d19f1e43c62e3470d",
+              "page": 105,
+              "quote": "(iv) binds (N, sch) before the first challenge; and\n(v) accepts only schedules satisfying (195) and (142) for the common public profile.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=105",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=105"
+            },
+            {
+              "chunk_id": "d3554eccc8b7c007404342fc0a4d2fea6c1023dac9a20a66dc6df9114c55b99c",
+              "page": 106,
+              "quote": "The Module-SIS term covers every schedule that the verifier may accept, however the planner orders them.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=106",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=106"
+            }
+          ]
+        },
+        {
+          "claim_id": "3080c6876a68fb7d50460d40a6f65f1ee8d270e652a22fefc615a1fb1a93f254",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "proposes",
+          "object": "aggregate relation and recursive commitment for response chunks",
+          "attribution": "this paper",
+          "qualifiers": "The relation constrains the sum, not each local fold identity. All chunks share one F and one H compression chain. Local contributions and a shared tail form the next commitment without one machine materializing the full witness; the verifier receives one payload and one opening claim.",
+          "evidence": [
+            {
+              "chunk_id": "87959bc36580a0177cb18e839d198b18ec00e1b6413f33aa970f4986a463cd1f",
+              "page": 108,
+              "quote": "These rows constrain only the sum of the retained responses, not the local fold identity of each chunk.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=108",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=108"
+            },
+            {
+              "chunk_id": "87959bc36580a0177cb18e839d198b18ec00e1b6413f33aa970f4986a463cd1f",
+              "page": 108,
+              "quote": "One F compression chain binds the stack u = (us)s∈[SB] and one H chain binds v; their intermediate digit vectors and public payloads are shared by all chunks.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=108",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=108"
+            },
+            {
+              "chunk_id": "052e58100d094422c2162acec4f3800e51f64d69110e31a252299ad3d865a714",
+              "page": 109,
+              "quote": "No machine materializes all of w′ : each supplies the contribution of its chunk unit to the target commitment, an aggregation machine supplies the shared tail, and the outer slices of the target commitment determine where these contributions are added.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=109",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=109"
+            }
+          ]
+        },
+        {
+          "claim_id": "dbd178cd35619712b3596a96abc8a37803eb738f55bb4485662936c9c74f1a11",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "proposes",
+          "object": "shared batch folding",
+          "attribution": "this paper",
+          "qualifiers": "Each opening group retains its own response and inner and sliced outer commitment path; all partial evaluations share one unsliced D/H path and one relation and digit-range argument. All groups in a fold use its prescribed opening method.",
+          "evidence": [
+            {
+              "chunk_id": "3f3bfb69dd501bd21e767a9e4ffb8068117f35fbe4c208f66c559e90d9a5acd0",
+              "page": 38,
+              "quote": "As in Greyhound [82, §3.2], each opening group keeps its own response and its own inner and sliced outer commitment path. All partial opening evaluations share one unsliced D/H path, and the responses and auxiliary values are checked in one relation and one digit-range argument.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=38",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=38"
+            }
+          ]
+        },
+        {
+          "claim_id": "d93094f117734f5110fd3cd231f669aebd9724a7473c61fec42ebf51b9d43839",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "limits",
+          "object": "Binius64 and Flock benchmark scope",
+          "attribution": "this paper",
+          "qualifiers": "Native packed-field measurements exclude prover time, verifier time, communication and working memory for converting arbitrary original bit or binary-subfield evaluation claims through tensor-algebra reduction. Native opening equality-weight work remains included.",
+          "evidence": [
+            {
+              "chunk_id": "a20790542e9f1ba891e190c9f79f399b18631b1bdc358140978054473547dc6e",
+              "page": 176,
+              "quote": "Neither adapter measures the tensor-algebra reduction needed to convert an arbitrary evaluation claim about an original bit or binary-subfield polynomial into the packed-field claims.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=176",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=176"
+            },
+            {
+              "chunk_id": "a20790542e9f1ba891e190c9f79f399b18631b1bdc358140978054473547dc6e",
+              "page": 176,
+              "quote": "Its prover and verifier time, additional communication, and working memory are excluded from the reported Binius64 and Flock results. The equality-weight work required by their native packed-field openings remains included in the adapters’ opening measurements.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=176",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=176"
+            }
+          ]
+        },
+        {
+          "claim_id": "5ba190953da629fbe6cdc74e02bceb82e63761a67ae9b271d2060e49e402482e",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "limits",
+          "object": "zero-padding and extracted-vector guarantee",
+          "attribution": "this paper",
+          "qualifiers": "Honest commitment formation zero-extends, but an opening does not prove zero extension. Included final-block cells beyond declared length N remain in the decoded vector. A natural-domain interpretation needs a separate padding-image proof. The knowledge guarantee assumes scheduled Module-SIS hardness and applies to classical adversaries in the classical random-oracle model.",
+          "evidence": [
+            {
+              "chunk_id": "9d47b4c55608481d99c213cd1bf3a27ceaddde773f55e6e637e4639de825b558",
+              "page": 35,
+              "quote": "The zero extension in (41) specifies honest commitment formation; an Akita opening does not prove it.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=35",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=35"
+            },
+            {
+              "chunk_id": "9d47b4c55608481d99c213cd1bf3a27ceaddde773f55e6e637e4639de825b558",
+              "page": 35,
+              "quote": "Cells of an included final block remain part of this vector, even beyond the declared input length N.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=35",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=35"
+            },
+            {
+              "chunk_id": "9d47b4c55608481d99c213cd1bf3a27ceaddde773f55e6e637e4639de825b558",
+              "page": 35,
+              "quote": "the knowledge extractor is required only to return the decoded vector on the left. A statement that identifies it with a smaller natural-domain evaluation vector, or with several such vectors embedded into one common grid, must separately establish membership in the image of Padshape.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=35",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=35"
+            }
+          ]
+        },
+        {
+          "claim_id": "de5a32f9f54966150d693db146c03f1f84f78f69d8d39967770a992f624c7005",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "proves",
+          "object": "finite-state structured inner product",
+          "attribution": "this paper",
+          "qualifiers": "Given local factor values and bit weights, the recurrence uses O(Σt Gt(|Jt|+1)+Gfin) field operations and O(|Q|) stored field elements, with Gt=|Γt| and Gfin=|supp(ωfin)|. Counts exclude initialization, transition construction and local-weight preparation; the theorem does not ensure every address map has a small transducer.",
+          "evidence": [
+            {
+              "chunk_id": "a77838ae06207325edf8a56291fd0a70bb49a7bb187bb584711e748b79568630",
+              "page": 131,
+              "quote": "Let Gt = |Γt| and Gfin = |supp(ωfin)|. Given the local factor values and bit weights, the recurrence uses O( P t Gt(|Jt| + 1) + Gfin) field operations and stores O(|Q|) field elements for the current and next state vectors.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=131",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=131"
+            },
+            {
+              "chunk_id": "a77838ae06207325edf8a56291fd0a70bb49a7bb187bb584711e748b79568630",
+              "page": 131,
+              "quote": "These counts exclude initialization, construction of the transitions, and preparation of the local weights.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=131",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=131"
+            }
+          ]
+        },
+        {
+          "claim_id": "888e82cb79816b89a95eb799d47beafec3b68b90fc031772b442ba932f9c8632",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "uses technique",
+          "object": "shared tensor reduction",
+          "attribution": "this paper",
+          "qualifiers": "One sum-check handles evaluation-trace groups with different points and tail arities using cylindrical extensions. Groups share an extension basis and split parameter κ; the extensions change the sum-check expression, not committed vectors.",
+          "evidence": [
+            {
+              "chunk_id": "ac7b83677b2b419e86eff7e1ca96cf58340af3722ec99d17362fade6f90d05bb",
+              "page": 40,
+              "quote": "All groups use the same extension basis and split parameter κ, but their points and tail arities may differ.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=40",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=40"
+            },
+            {
+              "chunk_id": "ac7b83677b2b419e86eff7e1ca96cf58340af3722ec99d17362fade6f90d05bb",
+              "page": 40,
+              "quote": "The extension changes only the sum-check expression; it does not pad the group’s committed vector.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=40",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=40"
+            }
+          ]
+        },
+        {
+          "claim_id": "6e7aead3ba13cb407c4f5929486bd18bea05a8e97215345079fbf3a463d41681",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "specifies",
+          "object": "fold challenge sampling",
+          "attribution": "this paper",
+          "qualifiers": "Packing folds sample from an audited d_car-dimensional subring family meeting the schedule’s Fiat–Shamir entropy target and having unit nonzero pairwise differences; trace folds use the full A ring. Each claim–block pair receives an independent draw.",
+          "evidence": [
+            {
+              "chunk_id": "9b13df1cc1649050894b90a3f497e87184bef1cadedec373868a1bff80c62f91",
+              "page": 33,
+              "quote": "At such a packing fold, the protocol samples each challenge from an audited family in the challenge subring of dimension dcar and embeds it into the A ring. The family must meet the schedule’s Fiat–Shamir entropy target, and every nonzero pairwise difference must be a unit in S",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=33",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=33"
+            },
+            {
+              "chunk_id": "9b13df1cc1649050894b90a3f497e87184bef1cadedec373868a1bff80c62f91",
+              "page": 33,
+              "quote": "An evaluation-trace fold instead samples its challenge in the full ring Rq,dA and has no challengesubring dimension. For either opening method, each claim–block pair receives an independent draw from the challenge family fixed for its level.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=33",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=33"
+            }
+          ]
+        },
+        {
+          "claim_id": "7fc9b577203e9583365ad2c312cff0fbf72361c48ebf951702f8e39e13c4d660",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "bounds",
+          "object": "expanded verifier setup",
+          "attribution": "this paper",
+          "qualifiers": "For the constant-root family, Õ_{K,λ}(N^{1/K}) expanded setup, in addition to the setup seed and commitments to offloaded prefixes.",
+          "evidence": [
+            {
+              "chunk_id": "9ab9b510b987681108add50aa5292e13ae3f27350fce3ddbcfbcc0e762f7d681",
+              "page": 7,
+              "quote": "The verifier’s expanded setup has the same asymptotic size as its running time, in addition to the setup seed and commitments to the offloaded prefixes.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=7",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=7"
+            }
+          ]
+        },
+        {
+          "claim_id": "05a29801936223ee18fef97ee6839130678ded440b9c770a6c152dbef3200d41",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "characterizes",
+          "object": "direct-packing partial evaluation",
+          "attribution": "this paper",
+          "qualifiers": "Each partial has k·d_car = d_A/h_car base-field coordinates, h_car times fewer than an A-ring element. Requires k·d_car to divide d_A and sufficiently many admissible subring challenges; extra nonzero challenge coefficients can enlarge the response bound and Module-SIS collision radius.",
+          "evidence": [
+            {
+              "chunk_id": "f1dd6d0fa25cc79050e949ed0bd3be35eb2ccd880da17e4cd1735191021df814",
+              "page": 17,
+              "quote": "It has kdcar = dA/hcar base-field coordinates, a factor hcar fewer than an A-ring element.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=17",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=17"
+            },
+            {
+              "chunk_id": "f1dd6d0fa25cc79050e949ed0bd3be35eb2ccd880da17e4cd1735191021df814",
+              "page": 17,
+              "quote": "In exchange, dA must be divisible by kdcar and the smaller challenge ring must still contain enough admissible challenges. If this needs more nonzero challenge coefficients, the response bound and the Module- SIS collision radius grow, offsetting part of the saving.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=17",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=17"
+            }
+          ]
+        },
+        {
+          "claim_id": "8f7c6b9d135f1813c2f8ca8b35892a9d7f23f1f2373e3a2816dcdf6750a9e705",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "reports",
+          "object": "setup-offloading benchmark tradeoff",
+          "attribution": "this paper",
+          "qualifiers": "At the largest measured 32-bit-field lattice input, verification fell from 32.2 to 14.1 ms, opening time rose from 5.69 to 8.35 seconds and opening-proof size rose from 61.0 to 63.7 KB. Planning and validation precede the online measurements.",
+          "evidence": [
+            {
+              "chunk_id": "2c0975025459ebae66add132d8c4ed2c5e6cf9c8812caec89075e8bce1dc3f2b",
+              "page": 117,
+              "quote": "At the largest input, offloading reduces verification from 32.2 to 14.1 ms, while opening time grows from 5.69 to 8.35 seconds and proof size from 61.0 to 63.7 KB.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=117",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=117"
+            }
+          ]
+        },
+        {
+          "claim_id": "9b200c1f5f0de64077d92cf9f60e311a395932bc69364ef08e9706608fbdbf3b",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "uses technique",
+          "object": "direct coefficient packing with subring challenges",
+          "attribution": "this paper",
+          "qualifiers": "For large early witnesses, direct coefficient packing and subring-restricted folding challenges reduce the coordinates occupied by each block’s partial evaluation.",
+          "evidence": [
+            {
+              "chunk_id": "b5e50142569a547aeb85830b386c5c298ebb6c12de79964b5a552afba5fd7fe4",
+              "page": 8,
+              "quote": "to embed evaluation claims for the large early witnesses, we pack coefficients directly into the commitment ring and restrict folding challenges to a subring, allowing each block’s partial evaluation to occupy fewer coordinates.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=8",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=8"
+            }
+          ]
+        },
+        {
+          "claim_id": "255675cdf78ffa334eec72a628a70bbadaada79eb88d3b64385d187a5bf82d93",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "improves on",
+          "object": "Greyhound verification and opening-proof size",
+          "attribution": "this paper",
+          "qualifiers": "In single-threaded standalone lattice benchmarks, supported offloaded Akita openings verify in 6.7–14.1 ms versus calibrated Greyhound’s 148–1537 ms, a 22.1×–108.7× speedup. Direct and offloaded Akita opening proofs are 57.7–63.7 KB versus 60.1–67.2 KB; commitment payloads are 128 bytes. Greyhound’s 128-bit quantum ADPS16 policy uses a truncated-output assumption distinct from Akita’s standard Module-SIS assumption; this is not a common end-to-end security guarantee.",
+          "evidence": [
+            {
+              "chunk_id": "2c0975025459ebae66add132d8c4ed2c5e6cf9c8812caec89075e8bce1dc3f2b",
+              "page": 117,
+              "quote": "Across the supported offloaded instances, verification takes 6.7–14.1 ms, compared with 148–1537 ms for Greyhound. The corresponding speedup grows from 22.1× to 108.7×. Akita’s opening proofs remain 57.7–63.7 KB across the direct and offloaded configurations, compared with 60.1–67.2 KB for Greyhound; Akita’s commitments are 128 bytes.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=117",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=117"
+            },
+            {
+              "chunk_id": "7ce200f2d69460a59cbfed4198a9384c399fb2bb54b54f226f681beda7785005",
+              "page": 116,
+              "quote": "Greyhound uses a 128-bit quantum ADPS16 Euclidean-SIS policy, but its truncated-output Ring-SIS assumption is distinct from Akita’s standard Module-SIS assumption.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=116",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=116"
+            }
+          ]
+        },
+        {
+          "claim_id": "ad658325b03bf879c4d913666d4660c717ad7320a93e9c380127a72000ba0e53",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "proposes",
+          "object": "constant-root example instantiation",
+          "attribution": "this paper",
+          "qualifiers": "The example uses one root opening, common ring degree d, rank one, one B slice, E=Fq, the entire ring as challenge subring at the first two levels, later evaluation trace and balanced bases b=b1=4. It omits Euclidean certificates, operator filtering and response-dependent grinding.",
+          "evidence": [
+            {
+              "chunk_id": "874dadf236d8ea329158be9f70ca40b98227b335e1d20c72910e5155e4534efe",
+              "page": 147,
+              "quote": "one root opening, a common ring degree d for all maps, module rank one, and one B slice;",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=147",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=147"
+            },
+            {
+              "chunk_id": "874dadf236d8ea329158be9f70ca40b98227b335e1d20c72910e5155e4534efe",
+              "page": 147,
+              "quote": "E = Fq (extension degree one), the entire ring as the challenge subring at the first two levels, and the corresponding evaluation-trace encoding later;",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=147",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=147"
+            },
+            {
+              "chunk_id": "874dadf236d8ea329158be9f70ca40b98227b335e1d20c72910e5155e4534efe",
+              "page": 147,
+              "quote": "the balanced digit base b = b1 = 4, without Euclidean norm certificates, operator filtering, or responsedependent grinding;",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=147",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=147"
+            }
+          ]
+        },
+        {
+          "claim_id": "b5d39fd747b2e2153e3c35bc070b00208023da179761c4e02b3200c55edf64bf",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "supports",
+          "object": "composition with a public-coin application segment",
+          "attribution": "this paper",
+          "qualifiers": "The application relation must be polynomial-time decidable in explicit instance-and-witness length. For each permitted auxiliary environment and source projection, a badness bit must be initially 1 for a false application relation, remain 1 outside stage bad sets of probability at most εapp,t, and become 0 when final checks and the opening row hold. The resulting Fiat–Shamir reduction concerns classical random-oracle provers and includes application error, setup distance and scheduled Module-SIS advantages; computational soundness requires the relevant Module-SIS hardness.",
+          "evidence": [
+            {
+              "chunk_id": "66ffb7c2eeadc8b1ea6865ae6fc7f98c2573f68c758da6baa814675c821082cd",
+              "page": 100,
+              "quote": "The application relation Rapp(x; f) relates the statement to a family f of decoded vectors for the root commitments and is decidable in time polynomial in the explicit instance-and-witness length.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=100",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=100"
+            },
+            {
+              "chunk_id": "66ffb7c2eeadc8b1ea6865ae6fc7f98c2573f68c758da6baa814675c821082cd",
+              "page": 100,
+              "quote": "if Rapp(x; Dec(σ)) = 0, then D(ξ; σ) = 1 at every input ξ of stage ℓ0 with statement x;",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=100",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=100"
+            },
+            {
+              "chunk_id": "66ffb7c2eeadc8b1ea6865ae6fc7f98c2573f68c758da6baa814675c821082cd",
+              "page": 100,
+              "quote": "if D(ξ; σ) = 1 at a stage-t input ξ and the answer ρ is outside Badt(ξ; σ), then D(ξ ′ ; σ) = 1 at every next input ξ ′ that extends ξ by ρ;",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=100",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=100"
+            },
+            {
+              "chunk_id": "66ffb7c2eeadc8b1ea6865ae6fc7f98c2573f68c758da6baa814675c821082cd",
+              "page": 100,
+              "quote": "if ξf passes every verifier check that it determines and Rowξf (σ) holds, then D(ξf ; σ) = 0.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=100",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=100"
+            }
+          ]
+        },
+        {
+          "claim_id": "648c9e6621654308e19358ed8c282adb80209376bc0544580be2927c7cf1ca1f",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "reports",
+          "object": "concrete compression costs",
+          "attribution": "this paper",
+          "qualifiers": "For a complete B stack or shared D image of at most 8 KiB in the 32-bit field, rank-one maps of dimensions 64 and 32 yield a 256-byte intermediate and 128-byte payload; 64- and 128-bit field profiles also end at 128 bytes. A 32-bit image with s₀ coefficients adds 32s₀ + 2048 binary witness coordinates, two map relations, and quotient material if quotient lifting is used.",
+          "evidence": [
+            {
+              "chunk_id": "64896188205fdff301fb6b61c341fc176ad312b2c115929a531cb92595b98307",
+              "page": 19,
+              "quote": "In our concrete profile, each complete B stack or shared D image has at most 8 KiB. Over the 32-bit field, the two rank-one maps use ring dimensions 64 and 32, producing a 256-byte intermediate image and a 128-byte final payload; the 64- and 128-bit profiles also end at 128 bytes",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=19",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=19"
+            },
+            {
+              "chunk_id": "64896188205fdff301fb6b61c341fc176ad312b2c115929a531cb92595b98307",
+              "page": 19,
+              "quote": "for a 32-bit image with s0 coefficients, the chain adds 32s0 + 2048 private binary coordinates, two map relations, and, under quotient lifting, their quotient material.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=19",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=19"
+            }
+          ]
+        },
+        {
+          "claim_id": "2c5dff5bc46e751bae8b796ac8550be19c1dedc269e20fdde1a500ade0b57617",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "proposes",
+          "object": "offline planner and independent validator",
+          "attribution": "this paper",
+          "qualifiers": "The planner searches complete recursive schedules for admitted input shapes, deriving successor witnesses and deferred setup obligations. The separate validator checks transitions and complete-schedule conditions but does not prove optimality; the opening binds the validated schedule before its first challenge.",
+          "evidence": [
+            {
+              "chunk_id": "46ada4a2228b8b2116f4b6023fb530cba751610dc3bde60c8e7f1ebf5ed7b10c",
+              "page": 9,
+              "quote": "Our planner searches exhaustively over complete recursive schedules; for each candidate fold, it derives the witness and any setup opening passed to its successor, then compares the cost of finishing the proof.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=9",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=9"
+            },
+            {
+              "chunk_id": "5d4580afbbdd0b07e9328da158de36667e62c516c6393a162d12d207d2f4ce20",
+              "page": 21,
+              "quote": "A separate validator checks the selected transitions and complete-schedule conditions; it neither repeats the search nor proves optimality. An opening binds that validated schedule before its first challenge.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=21",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=21"
+            }
+          ]
+        },
+        {
+          "claim_id": "3ad5ff7bc6b1eb4161dc0b3099df84d19ffdd300ac03bf4ea4d5a0f8bb68a3f4",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "analyzes",
+          "object": "recursive prover and transcript scaling",
+          "attribution": "this paper",
+          "qualifiers": "In the analyzed constant-root construction, witness sizes form a geometric series beginning at N, including carried setup groups. Early folds contribute a constant number of logarithmic transcripts; in the direct suffix, sufficiently large witnesses contract to at most Nh^(3/4) and the sum of log Nh is O(log N).",
+          "evidence": [
+            {
+              "chunk_id": "874dadf236d8ea329158be9f70ca40b98227b335e1d20c72910e5155e4534efe",
+              "page": 147,
+              "quote": "The witness sizes at successive levels form a geometric series beginning at N. Summing the total source lengths, including carried setup groups, gives the prover bound.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=147",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=147"
+            },
+            {
+              "chunk_id": "874dadf236d8ea329158be9f70ca40b98227b335e1d20c72910e5155e4534efe",
+              "page": 147,
+              "quote": "The early folds add a constant number of logarithmic transcripts.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=147",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=147"
+            },
+            {
+              "chunk_id": "0dfd9579df260852dba979c94b6d4afc73aba322e760e3ec8a414b5b07b39082",
+              "page": 148,
+              "quote": "each balanced direct fold reduces Nh to at most N h 3/4 . Consequently P h log Nh = O(log N) over the suffix",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=148",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=148"
+            }
+          ]
+        },
+        {
+          "claim_id": "faf5ccb162970f0babf2cb6fc367f77ae15a1d70c5cdcacbba93991b745e4002",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "uses technique",
+          "object": "conditional challenge-answer sampling",
+          "attribution": "this paper",
+          "qualifiers": "The classical random-oracle extractor programs an ideal coordinate stream rather than a SHAKE-seed preimage. The implementation allows 4096 draws per coordinate; inner integer rejection is unlimited and terminates almost surely in the ideal model. Full Akita knowledge soundness also assumes scheduled Module-SIS hardness.",
+          "evidence": [
+            {
+              "chunk_id": "37a35b53f62faadf085365920971372306c0b11624c3c72d526fed3aa5a2b39a",
+              "page": 70,
+              "quote": "The extractor programs the ideal stream of the challenged coordinate, not a preimage of the SHAKE seed, and keeps all other inputs and answers.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=70",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=70"
+            },
+            {
+              "chunk_id": "37a35b53f62faadf085365920971372306c0b11624c3c72d526fed3aa5a2b39a",
+              "page": 70,
+              "quote": "The implementation’s draw limit is 4096 per coordinate; its inner integer rejection has no limit and terminates almost surely in the ideal model.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=70",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=70"
+            }
+          ]
+        },
+        {
+          "claim_id": "15cd1b69cce849fd3dafdd4148689d5bf864a8213b02d4871a08e412064b66ec",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "proposes",
+          "object": "Boolean-domain authentication of transformed digits",
+          "attribution": "this paper",
+          "qualifiers": "Pairs j and −(j + 1) for 0 ≤ j < b/2. The relation sum-check binds the uncommitted multilinear extension of Boolean values w(x)(w(x)+1); its evaluation need not equal the product of the witness extension at a non-Boolean point.",
+          "evidence": [
+            {
+              "chunk_id": "57308fe48eeefca8c2af224f602c13226f403d67d64fb452940123df96a91f88",
+              "page": 15,
+              "quote": "Pair each digit j with −(j + 1), for 0 ≤ j < b/2. Since (w − j)(w + j + 1) = w(w + 1) − j(j + 1), both digits give the same value of w(w + 1)",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=15",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=15"
+            },
+            {
+              "chunk_id": "57308fe48eeefca8c2af224f602c13226f403d67d64fb452940123df96a91f88",
+              "page": 15,
+              "quote": "We do not commit to es. The subsequent relation sum-check proves",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=15",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=15"
+            },
+            {
+              "chunk_id": "57308fe48eeefca8c2af224f602c13226f403d67d64fb452940123df96a91f88",
+              "page": 15,
+              "quote": "The restriction to Boolean inputs matters: at a general point r, es(r) need not equal we (r)(we (r) + 1)",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=15",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=15"
+            }
+          ]
+        },
+        {
+          "claim_id": "6cf9bb9c486c91d85860693f6060cb61aedd37588f0568e5362106eb6df3867b",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "specifies",
+          "object": "compression transition",
+          "attribution": "this paper",
+          "qualifiers": "The analyzed schedule family permits one transition to uncompressed images, after which compression does not resume; root and setup-prefix commitments remain compressed.",
+          "evidence": [
+            {
+              "chunk_id": "64896188205fdff301fb6b61c341fc176ad312b2c115929a531cb92595b98307",
+              "page": 19,
+              "quote": "Akita permits one transition to uncompressed images, after which compression does not resume; root and setup-prefix commitments remain compressed.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=19",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=19"
+            }
+          ]
+        },
+        {
+          "claim_id": "59b5d00fe4453f133f2085bf63a68de3e621cf567c585e51fe3147ffda79d0cb",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "uses technique",
+          "object": "terminal last-block recomputation",
+          "attribution": "this paper",
+          "qualifiers": "Replaces one terminal state block and one partial-opening block with digests fixed before the relevant challenges. Removes (1+n_A,term)d_A,term field elements and adds two 32-byte digests. Standalone measurements use it; Jolt measurements predate it.",
+          "evidence": [
+            {
+              "chunk_id": "776d32465076cce8f51b21e74eeb548bfbd6b43b25290a0040fa8816491f63a0",
+              "page": 61,
+              "quote": "This removes (1+nA,term) dA,term field elements from the proof and adds two 32-byte digests. Lemma 10.47 shows that the change costs at most a collision term in the random-oracle model. The standalone measurements in Section 13 use this variant; the Jolt measurements predate it.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=61",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=61"
+            }
+          ]
+        },
+        {
+          "claim_id": "f9d89f20d1febf98ff127be9ac49f119d9c71df384b5a26b9e8ec5cd1a5372fb",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "uses technique",
+          "object": "shared setup views",
+          "attribution": "this paper",
+          "qualifiers": "Active A/B/D instances can overlap and use different ring dimensions. Instance I reads its first nI mI dI coefficients; combining weights lets the verifier scan only Nactive=maxI nI mI dI coefficients.",
+          "evidence": [
+            {
+              "chunk_id": "bdf382d7a00dc51df63213376b49861036513afd18bf13c27fbc64abf1698de2",
+              "page": 139,
+              "quote": "Instance I ∈ Msetup has shape (nI , mI , dI ) and reads the first nImIdI setup coefficients, and the longest of these prefixes has length Nactive := maxI∈Msetup nImIdI . One setup coefficient can belong to several instances.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=139",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=139"
+            },
+            {
+              "chunk_id": "bdf382d7a00dc51df63213376b49861036513afd18bf13c27fbc64abf1698de2",
+              "page": 139,
+              "quote": "Since overlapping views are combined in ¯ω, the verifier scans only the longest prefix.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=139",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=139"
+            }
+          ]
+        },
+        {
+          "claim_id": "5113542b7c32bd77b45eed5454d3133920d6e9315ac2756a27802e23284b091e",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "defines",
+          "object": "supported witness shapes",
+          "attribution": "this paper",
+          "qualifiers": "Full-field values use gadget depth ⌈log_b q⌉; recursive witnesses use balanced digits in {−b/2,…,b/2−1} and a depth-1 identity source map; one-hot blocks have exactly one 1 and otherwise zeros, with a 1-of-2^κ guarantee.",
+          "evidence": [
+            {
+              "chunk_id": "686df451d2656e737304ac2f382bde9da30e8b82a6b9ef6e4c43ae2a3c6556ee",
+              "page": 30,
+              "quote": "1. Full-field. Arbitrary coefficients in Fq. The commitment digit-decomposes every coefficient (gadget depth δcom = ⌈logb q⌉).\n2. Small balanced digits. Coefficients already lie in the balanced alphabet {−b/2, . . . , b/2 − 1}. This is the shape of every recursive witness (Section 5.5). We use a depth-1 identity source map, with the packed-coefficient bound obtained after the selected packing.\n3. One-hot. The evaluation vector is a concatenation of blocks, each containing exactly one coefficient equal to 1 and zeros elsewhere (a 1-of-2κ guarantee).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=30",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=30"
+            }
+          ]
+        },
+        {
+          "claim_id": "83277bbba950cdab2437234f1856412d9510b3853866e805aa231819f8100d2a",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "proposes",
+          "object": "two-stage negative-binary commitment compression",
+          "attribution": "this paper",
+          "qualifiers": "Compresses the complete sliced B-image and unsliced D-image independently using digits in {−1,0}; the recursive relation checks recomposition and both map links. Each map is sized for coefficient-wise difference norm at most one. Computational binding assumes hardness of the corresponding scheduled Module-SIS instances; Akita’s full proof uses the classical random-oracle model against classical adversaries.",
+          "evidence": [
+            {
+              "chunk_id": "64896188205fdff301fb6b61c341fc176ad312b2c115929a531cb92595b98307",
+              "page": 19,
+              "quote": "We reduce them by committing to their binary decompositions, independently for the complete sliced B-image and the unsliced D-image; the recursive relation checks both the recomposition and the new commitment.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=19",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=19"
+            },
+            {
+              "chunk_id": "64896188205fdff301fb6b61c341fc176ad312b2c115929a531cb92595b98307",
+              "page": 19,
+              "quote": "Two legal negative-binary openings differ coefficientwise by at most one, so we size each map as a standalone Module-SIS instance with ∥∆yˆj∥∞ ≤ 1.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=19",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=19"
+            }
+          ]
+        },
+        {
+          "claim_id": "f492b8a6bf0bff633d9a7625245e4365c4d77e3da7beecde02c0cfc1b37d3fa6",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "uses technique",
+          "object": "two-tier Ajtai commitment",
+          "attribution": "this paper",
+          "qualifiers": "Instantiated at scheduled ring dimensions. At a compressed level, both commitment and opening paths have exactly two maps; otherwise both have zero and images are sent directly. Compression mode and matrix shapes are fixed before commitment.",
+          "evidence": [
+            {
+              "chunk_id": "a72c06a5181313845ee070254f0dc71065b9f17cfe2483c3134f9f3a59366684",
+              "page": 34,
+              "quote": "Akita uses a two-tier Ajtai commitment, instantiated separately at each scheduled ring dimension and extended with optional compression chains.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=34",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=34"
+            },
+            {
+              "chunk_id": "509365c0270c10730e4d264c319c6278d1e26dff3ac71b3f8331dd762fe5a947",
+              "page": 36,
+              "quote": "At a compressed level both the commitment and opening paths use exactly two maps, LF = LH = 2; otherwise LF = LH = 0 and the images are transmitted directly. The schedule fixes this choice and every matrix shape before the commitments are formed.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=36",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=36"
+            }
+          ]
+        },
+        {
+          "claim_id": "e4b5c5f089efcdbcfb2e5c2d491e812047aeb86b69da33f8eedb3104fc383426",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "limits",
+          "object": "scope of batched-opening extraction",
+          "attribution": "this paper",
+          "qualifiers": "The extracted relation concerns decoded full-grid vectors. Transferring a claim to a smaller natural domain needs a separate padding certificate, or an application-specific used-slot reduction. The theorem does not itself prove completeness or binding. Its knowledge-soundness conclusion is conditional on ordinary Module-SIS hardness for every scheduled instance and negligible Δsetup in the classical random-oracle model.",
+          "evidence": [
+            {
+              "chunk_id": "b68b4d145cb4c4515ffafcc41c513099a235834ed83443c7cc9d060e88ff54c3",
+              "page": 102,
+              "quote": "With one commitment containing one decoded full-grid vector, one opening claim, and no natural-domain padding obligation, RelAkita batch specializes to Releval in (27). If a surrounding application separately certifies that an extracted common-grid vector is the canonical padding of a smaller evaluation vector, (51) transfers the extracted padded claim to that smaller natural-domain polynomial.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=102",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=102"
+            },
+            {
+              "chunk_id": "b68b4d145cb4c4515ffafcc41c513099a235834ed83443c7cc9d060e88ff54c3",
+              "page": 102,
+              "quote": "Theorem 10.46 asserts neither completeness nor binding; these are separate properties of the PCS definition.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=102",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=102"
+            }
+          ]
+        }
+      ],
+      "supporting_claims": [
+        {
+          "claim_id": "abf20ea0256d58573193307b37ddc70624ab52dff577efe009c5aa8a1ce2adbf",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "proves security",
+          "object": "interactive batched-opening extraction",
+          "attribution": "this paper",
+          "qualifiers": "For an extraction-admissible schedule and a complete accepting tree with the prescribed mixed challenges, extraction returns a batch witness or a nonzero scheduled matrix-kernel vector of norm at most ηI. Relative to collisions, interactive knowledge error is at most εint(sch); expected time is polynomial in Tree(sch), not necessarily in the logarithmic variable count. Computational interpretation requires hardness of each relevant scheduled Module-SIS instance at its certified radius.",
+          "evidence": [
+            {
+              "chunk_id": "05b7f4248f6ea0126147ec3be821bc2bdda61ecf8327b76181efc7f3a8c98959",
+              "page": 95,
+              "quote": "Fix an extraction-admissible schedule sch. Given a complete accepting transcript tree whose challenges form the mixed family prescribed by Rounds(sch), a deterministic extractor returns either:",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=95",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=95"
+            },
+            {
+              "chunk_id": "05b7f4248f6ea0126147ec3be821bc2bdda61ecf8327b76181efc7f3a8c98959",
+              "page": 95,
+              "quote": "(i) an Akita batch witness satisfying RelAkita batch from (173); or (ii) a short nonzero kernel vector for one matrix view I ∈ I(sch), with norm at most ηI .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=95",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=95"
+            },
+            {
+              "chunk_id": "05b7f4248f6ea0126147ec3be821bc2bdda61ecf8327b76181efc7f3a8c98959",
+              "page": 95,
+              "quote": "Consequently, relative to the matrixcollision alternative, the interactive protocol specified by sch has knowledge error at most εint(sch) from (194), with an extractor whose expected running time is polynomial in Tree(sch).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=95",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=95"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:53e9bdbd1aeb5dff5a23d3686270ec65a4ef4dc238598d8e5c893a9090f99d80",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme specifies setup-opening receiver"
+            },
+            {
+              "id": "concept:b2e5aae5d4b4fd20fb9ffeab56c2ff8adfbc71cbb982cf880efb2edc4a0de3a6",
+              "kind": "paper_concept",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme"
+            },
+            {
+              "id": "assertion:abf20ea0256d58573193307b37ddc70624ab52dff577efe009c5aa8a1ce2adbf",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme proves security interactive batched-opening extraction"
+            }
+          ]
+        },
+        {
+          "claim_id": "b9ac27127c8819dcfddac37f2c328617e15c1201fc207d85cfb80ff2213523ad",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "specifies",
+          "object": "quotient-free offloading restriction",
+          "attribution": "this paper",
+          "qualifiers": "The analyzed schedule family permits quotient-free folds only from level 2, with evaluation trace and no incoming or outgoing setup opening. This is a family restriction, not an algebraic impossibility: the setup-product identity also holds for quotient-free rows.",
+          "evidence": [
+            {
+              "chunk_id": "07911f0d4eb93475f8660c0be0bef2551210ce8366e34137a5273fc751b9c441",
+              "page": 64,
+              "quote": "Quotient-free folds occur only from level 2, use evaluation trace, and neither receive nor produce a setup opening, so their outgoing claims go directly to the next witness fold or the terminal.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=64",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=64"
+            },
+            {
+              "chunk_id": "07911f0d4eb93475f8660c0be0bef2551210ce8366e34137a5273fc751b9c441",
+              "page": 64,
+              "quote": "Excluding quotient-free offloading is only a simplification. The setup-product identity (133) also holds for quotient-free rows, with the transposed residue kernel in place of the quotient-lift weights; only the publicweight evaluation cost changes.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=64",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=64"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:53e9bdbd1aeb5dff5a23d3686270ec65a4ef4dc238598d8e5c893a9090f99d80",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme specifies setup-opening receiver"
+            },
+            {
+              "id": "concept:b2e5aae5d4b4fd20fb9ffeab56c2ff8adfbc71cbb982cf880efb2edc4a0de3a6",
+              "kind": "paper_concept",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme"
+            },
+            {
+              "id": "assertion:b9ac27127c8819dcfddac37f2c328617e15c1201fc207d85cfb80ff2213523ad",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme specifies quotient-free offloading restriction"
+            }
+          ]
+        },
+        {
+          "claim_id": "3d93de520af56b985e1c2dc9a6fee958072621dd3a3dc1469bf86ecc33059238",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "proves security",
+          "object": "shared extracted source for repeated commitments",
+          "attribution": "this paper",
+          "qualifiers": "In the fixed-schedule complete accepting-tree extraction, repeated application commitments have equal extracted full-grid vector families or yield a scheduled matrix collision. Computational uniqueness requires the corresponding Module-SIS hardness. Complete weak openings can differ across points, including partial evaluations and D/H paths.",
+          "evidence": [
+            {
+              "chunk_id": "05b7f4248f6ea0126147ec3be821bc2bdda61ecf8327b76181efc7f3a8c98959",
+              "page": 95,
+              "quote": "If the same application commitment occurs in several opening groups, the extracted full-grid vector families for those occurrences agree; otherwise Corollary 10.25 gives alternative (ii).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=95",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=95"
+            },
+            {
+              "chunk_id": "ee7c51e9c8df9c1443b41348f8efd92073aa9480481d84255c93bbb8ebb17efd",
+              "page": 91,
+              "quote": "the witness subject to uniqueness is Src(ω), not the complete weak opening, whose partial opening evaluations and D/H paths may legitimately change with the opening point.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=91",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=91"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:53e9bdbd1aeb5dff5a23d3686270ec65a4ef4dc238598d8e5c893a9090f99d80",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme specifies setup-opening receiver"
+            },
+            {
+              "id": "concept:b2e5aae5d4b4fd20fb9ffeab56c2ff8adfbc71cbb982cf880efb2edc4a0de3a6",
+              "kind": "paper_concept",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme"
+            },
+            {
+              "id": "assertion:3d93de520af56b985e1c2dc9a6fee958072621dd3a3dc1469bf86ecc33059238",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme proves security shared extracted source for repeated commitments"
+            }
+          ]
+        },
+        {
+          "claim_id": "0bbb24f6a919b361c9a04cf3bf6e795d4d4ccc25170417dae33c0147d6d4084a",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "uses technique",
+          "object": "norm fusion",
+          "attribution": "this paper",
+          "qualifiers": "In the norm-fused range stage, di ∈ {2,4}; direct and digit-expanded norm terms have degrees 2 and 3. Fusion adds one field element per existing sum-check round and no round; endpoint values and other fixed messages are excluded from this round-message count.",
+          "evidence": [
+            {
+              "chunk_id": "d90b7dfb29495e9bee96d2ef7b0e42dcd95f4fee8e47631409a6eaf894fb4270",
+              "page": 115,
+              "quote": "For the norm-fused row, di ∈ {2, 4}, while the direct and digit-expanded norm terms have degrees two and three.\n\nFusion therefore changes the message format and adds one field element per existing round, but adds no round.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=115",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=115"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:53e9bdbd1aeb5dff5a23d3686270ec65a4ef4dc238598d8e5c893a9090f99d80",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme specifies setup-opening receiver"
+            },
+            {
+              "id": "concept:b2e5aae5d4b4fd20fb9ffeab56c2ff8adfbc71cbb982cf880efb2edc4a0de3a6",
+              "kind": "paper_concept",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme"
+            },
+            {
+              "id": "assertion:0bbb24f6a919b361c9a04cf3bf6e795d4d4ccc25170417dae33c0147d6d4084a",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme uses technique norm fusion"
+            }
+          ]
+        },
+        {
+          "claim_id": "38fe3ffddcadb67323a2b5a5dcccd2cbb89ed65890d26d3223005dc2236ba701",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "proves",
+          "object": "checkpoint extraction theorem",
+          "attribution": "this paper",
+          "qualifiers": "For a classical random-oracle prover, conditional-answer sampling at extraction stages and checkpoint conditions (iv)–(viii) for every aux∈Good imply knowledge error at most Pr[aux∉Good]+(Q+1)ε_ck. The abstract extractor may return an R witness or an R_bind witness; converting this to Akita computational knowledge soundness additionally assumes the relevant scheduled Module-SIS instances are hard.",
+          "evidence": [
+            {
+              "chunk_id": "e1549c1d0628d0c078a65f5ea592c45491149e636da1840ebfcacd6b3e0f1779",
+              "page": 78,
+              "quote": "Theorem 10.17 (Checkpoint extraction). Assume a checkpoint structure whose stages in X satisfy the conditional-answer sampling hypothesis of Lemma 10.14. Let Good be an event on auxiliary environments such that the conditions of items (iv)–(viii) of Definition 10.16 hold for every aux ∈ Good. For every classical random-oracle prover P ∗ there is an extractor E",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=78",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=78"
+            },
+            {
+              "chunk_id": "e1549c1d0628d0c078a65f5ea592c45491149e636da1840ebfcacd6b3e0f1779",
+              "page": 78,
+              "quote": "κ(P ∗ , E) ≤ Pr[aux ∈/ Good] + (Q + 1) εck.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=78",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=78"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:53e9bdbd1aeb5dff5a23d3686270ec65a4ef4dc238598d8e5c893a9090f99d80",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme specifies setup-opening receiver"
+            },
+            {
+              "id": "concept:b2e5aae5d4b4fd20fb9ffeab56c2ff8adfbc71cbb982cf880efb2edc4a0de3a6",
+              "kind": "paper_concept",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme"
+            },
+            {
+              "id": "assertion:38fe3ffddcadb67323a2b5a5dcccd2cbb89ed65890d26d3223005dc2236ba701",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme proves checkpoint extraction theorem"
+            }
+          ]
+        },
+        {
+          "claim_id": "572e8c5720e7bdf4ece208b56da17f35cc297322ce797a2fa5ad2dcac7c22ca7",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "proposes",
+          "object": "coordinate-wise special-soundness extensions",
+          "attribution": "this paper",
+          "qualifiers": "Extends the framework to heterogeneous challenge-coordinate set sizes, coordinate-by-coordinate vector interpolation, and fixed-witness test stages without rewinding. These extraction tools do not depend on Akita’s algebra.",
+          "evidence": [
+            {
+              "chunk_id": "d7ddf959783b3ce181f3f1620ea931a46bf17360fc746d7b064f92e19bfb9f54",
+              "page": 74,
+              "quote": "The tools below do not use Akita’s algebra; they extend the coordinate-wise special-soundness (CWSS) framework of Section 3.8 in three steps: the coordinates of one challenge may come from sets of different sizes (Corollary 10.11); a vector challenge may be interpolated one coordinate at a time (Lemma 10.14); and a stage that only tests a witness already fixed by the transcript needs no rewinding, with each queried challenge address charged its own error in the extraction experiment of Definition 10.15 (Theorem 10.17).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=74",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=74"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:53e9bdbd1aeb5dff5a23d3686270ec65a4ef4dc238598d8e5c893a9090f99d80",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme specifies setup-opening receiver"
+            },
+            {
+              "id": "concept:b2e5aae5d4b4fd20fb9ffeab56c2ff8adfbc71cbb982cf880efb2edc4a0de3a6",
+              "kind": "paper_concept",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme"
+            },
+            {
+              "id": "assertion:572e8c5720e7bdf4ece208b56da17f35cc297322ce797a2fa5ad2dcac7c22ca7",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme proposes coordinate-wise special-soundness extensions"
+            }
+          ]
+        },
+        {
+          "claim_id": "74fb2cd278ba36748750f839a9862eae9d47b1716504285d2e313dfa98ee6246",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "uses technique",
+          "object": "outer-commitment slicing",
+          "attribution": "this paper",
+          "qualifiers": "The B setup view has nB mB dB field coefficients and its Module-SIS width is mB. Slicing increases the stacked image from nB to SB nB ring elements and increases weight-evaluation work, without replicating the setup matrix.",
+          "evidence": [
+            {
+              "chunk_id": "bdcd1720570f96ddbb891fdf00c4bd9b6e963efd8120e0a136ab3b9f35f6bb9f",
+              "page": 174,
+              "quote": "Slicing the outer commitment (45) bounds the B setup view at nBmBdB field coefficients and sizes its Module-SIS instance at the matrix width mB. In exchange, the stacked image has SB nB ring elements rather than nB.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=174",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=174"
+            },
+            {
+              "chunk_id": "bdcd1720570f96ddbb891fdf00c4bd9b6e963efd8120e0a136ab3b9f35f6bb9f",
+              "page": 174,
+              "quote": "The public weights of the slices can be combined before reading each setup coefficient, so slicing increases the weight-evaluation work without replicating the setup matrix",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=174",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=174"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:53e9bdbd1aeb5dff5a23d3686270ec65a4ef4dc238598d8e5c893a9090f99d80",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme specifies setup-opening receiver"
+            },
+            {
+              "id": "concept:b2e5aae5d4b4fd20fb9ffeab56c2ff8adfbc71cbb982cf880efb2edc4a0de3a6",
+              "kind": "paper_concept",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme"
+            },
+            {
+              "id": "assertion:74fb2cd278ba36748750f839a9862eae9d47b1716504285d2e313dfa98ee6246",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme uses technique outer-commitment slicing"
+            }
+          ]
+        },
+        {
+          "claim_id": "adcfff0718084b52eb57874b1167a8f0a5d659a1858d53b16e184b5d8af42eb4",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "uses technique",
+          "object": "setup-product sum-check and quotient-free schedule restrictions",
+          "attribution": "this paper",
+          "qualifiers": "With quotient lifting, offloading may replace the A/B/D scan. Admissible schedules require quotient-free folds to scan directly and use quotient-free checking only after switching to evaluation trace, never at coefficient packing; these are schedule restrictions.",
+          "evidence": [
+            {
+              "chunk_id": "03c0ce7e3afecb31bd6ef4de877480c214133835e8bd7ecd1cc961c95d4cbf30",
+              "page": 140,
+              "quote": "With quotient lifting, verifier offloading (Section 9) may replace the A/B/D scan by the setup-product sum-check. The admissibility rules require quotient-free folds to use the direct scan; this is a restriction of the schedules, not of Lemma 7.3.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=140",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=140"
+            },
+            {
+              "chunk_id": "d8faf6c85b2919863009e568439fb4f57e94f9da2de19f5dcc0ab2c4ddaebf4d",
+              "page": 138,
+              "quote": "Admissible schedules use this route only after the switch to evaluation trace, never at a coefficient-packing fold (Definition 9.2).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=138",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=138"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:53e9bdbd1aeb5dff5a23d3686270ec65a4ef4dc238598d8e5c893a9090f99d80",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme specifies setup-opening receiver"
+            },
+            {
+              "id": "concept:b2e5aae5d4b4fd20fb9ffeab56c2ff8adfbc71cbb982cf880efb2edc4a0de3a6",
+              "kind": "paper_concept",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme"
+            },
+            {
+              "id": "assertion:adcfff0718084b52eb57874b1167a8f0a5d659a1858d53b16e184b5d8af42eb4",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme uses technique setup-product sum-check and quotient-free schedule restrictions"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "id": "2023/478",
+      "title": "TENET : Sublogarithmic Proof and Sublinear Verifier Inner Product Argument without a Trusted Setup",
+      "pdf_sha256": "49d3182530c6b6ce3e267eb3aba43a3023b680abee036ee677e06efec5c9a9f7",
+      "source_url": "https://eprint.iacr.org/2023/478",
+      "download_url": "http://192.168.1.112:8765/v1/papers/2023/478/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+      "route": "matched_claim",
+      "score_type": "claim_rrf",
+      "score": 0.017193034238488784,
+      "path": [],
+      "claims": [
+        {
+          "claim_id": "5e52fe4e3533d11b57b254ad3e08ac0b2ec3157c4b33d7d287f76466b3a02af9",
+          "paper_id": "2023/478",
+          "subject": "TENET : Sublogarithmic Proof and Sublinear Verifier Inner Product Argument without a Trusted Setup",
+          "relation": "uses technique",
+          "object": "redundant-witness aggregation",
+          "attribution": "this paper",
+          "qualifiers": "APMEA adds redundant witnesses to address the issue that naive random combination does not ensure other commitment bases are unused; it aggregates R commitments and evaluations using verifier challenges, then applies recursive reduction.",
+          "evidence": [
+            {
+              "chunk_id": "9b6a4ed36577d0c3605aacbe264d345afe3cb43639857e83cd538fbb433e0cf6",
+              "page": 11,
+              "quote": "However, naïve random combination does not guarantee unuseness of $\\boldsymbol { F } _ { s }$ to construct $V _ { \\ell }$ for all $s \\neq \\ell .$ To detour it, we use idea of $\\mathsf { a A g g M E A , }$ which are used in Protocol2. Similarly, we add redundant witness $\\boldsymbol { v } _ { \\ell , r }$ and construct an argument for the following relation.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/478/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=11",
+              "source_page_url": "https://eprint.iacr.org/2023/478.pdf#page=11"
+            },
+            {
+              "chunk_id": "9b6a4ed36577d0c3605aacbe264d345afe3cb43639857e83cd538fbb433e0cf6",
+              "page": 11,
+              "quote": "APEMA consists of two steps, the aggregation and the recursive reduction. Using the verifier challenges, the protocol lets $R$ distinct commitments $V _ { \\ell }$ and evaluation $\\nu _ { \\ell }$ aggregate to one group element $P .$",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/478/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=11",
+              "source_page_url": "https://eprint.iacr.org/2023/478.pdf#page=11"
+            }
+          ]
+        }
+      ],
+      "supporting_claims": [
+        {
+          "claim_id": "a7e4f23ec5f59423b3006da19b8c148392bba7fac3750a6460c59f88b11f2cda",
+          "paper_id": "2023/478",
+          "subject": "TENET : Sublogarithmic Proof and Sublinear Verifier Inner Product Argument without a Trusted Setup",
+          "relation": "proves security of",
+          "object": "ProdPMEA perfect completeness and witness-extended emulation",
+          "attribution": "this paper",
+          "qualifiers": "Under the double pairing assumption, in the interactive model with deterministic polynomial-time cheating provers and a transcript-oracle emulator permitted to rewind with fresh verifier randomness.",
+          "evidence": [
+            {
+              "chunk_id": "9b6a4ed36577d0c3605aacbe264d345afe3cb43639857e83cd538fbb433e0cf6",
+              "page": 11,
+              "quote": "Theorem 3. The ProdPMEA protocol provides perfect completeness and witness extended emulator under the double pairing assumption.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/478/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=11",
+              "source_page_url": "https://eprint.iacr.org/2023/478.pdf#page=11"
+            },
+            {
+              "chunk_id": "24441decf1dd8193a9fc387c38f429d2a8ae57ea161268ac9e5766967e8c3bdc",
+              "page": 6,
+              "quote": "Emulator E can access the oracle hP∗ (σ, x, s), V(σ, x)i, which outputs the transcript between P ∗ and V. E permits to rewind P ∗ at a specific round and rerun V using fresh randomness.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/478/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=6",
+              "source_page_url": "https://eprint.iacr.org/2023/478.pdf#page=6"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:5e52fe4e3533d11b57b254ad3e08ac0b2ec3157c4b33d7d287f76466b3a02af9",
+              "kind": "assertion",
+              "label": "TENET : Sublogarithmic Proof and Sublinear Verifier Inner Product Argument without a Trusted Setup uses technique redundant-witness aggregation"
+            },
+            {
+              "id": "concept:c39b85a4e78027d8e9208fb881ea72955877c0437e9d1b2533b79afdd2483871",
+              "kind": "paper_concept",
+              "label": "TENET : Sublogarithmic Proof and Sublinear Verifier Inner Product Argument without a Trusted Setup"
+            },
+            {
+              "id": "assertion:a7e4f23ec5f59423b3006da19b8c148392bba7fac3750a6460c59f88b11f2cda",
+              "kind": "assertion",
+              "label": "TENET : Sublogarithmic Proof and Sublinear Verifier Inner Product Argument without a Trusted Setup proves security of ProdPMEA perfect completeness and witness-extended emulation"
+            }
+          ]
+        },
+        {
+          "claim_id": "0fc7f74186fc160d1ae41c6ac02bc94b0c998fcf519e97ebe11d52c125d792b3",
+          "paper_id": "2023/478",
+          "subject": "TENET : Sublogarithmic Proof and Sublinear Verifier Inner Product Argument without a Trusted Setup",
+          "relation": "proves security of TENET",
+          "object": "perfect completeness and computational witness-extended emulation",
+          "attribution": "this paper",
+          "qualifiers": "Under the discrete logarithm and double pairing assumptions; Theorem 4 additionally assumes APMEA and aAggMEA have perfect completeness and witness-extended emulation. The interactive model considers deterministic polynomial-time cheating provers and an emulator with transcript-oracle access and rewinding with fresh verifier randomness.",
+          "evidence": [
+            {
+              "chunk_id": "d9e2997886a7f84d6936cdf3cce24e13bda5aa3de54f307aabf4333665e9338a",
+              "page": 2,
+              "quote": "Certainly, we prove security of TENET with perfect completeness and computational witness extended emulation under discrete logarithm (DL) and double pairing (DPair) assumption.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/478/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=2",
+              "source_page_url": "https://eprint.iacr.org/2023/478.pdf#page=2"
+            },
+            {
+              "chunk_id": "ebaba4373a81e85fca562a1b8b28bebcfb73551629ac14c9d2166f2bc144ff34",
+              "page": 14,
+              "quote": "Theorem 4. TENET provides perfect completeness and witness extended emulator under the discrete logarithm and double pairing assumptions if APMEA and aAggMEA provide perfect completeness and witness extended emulator.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/478/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=14",
+              "source_page_url": "https://eprint.iacr.org/2023/478.pdf#page=14"
+            },
+            {
+              "chunk_id": "24441decf1dd8193a9fc387c38f429d2a8ae57ea161268ac9e5766967e8c3bdc",
+              "page": 6,
+              "quote": "Emulator E can access the oracle hP∗ (σ, x, s), V(σ, x)i, which outputs the transcript between P ∗ and V. E permits to rewind P ∗ at a specific round and rerun V using fresh randomness.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/478/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=6",
+              "source_page_url": "https://eprint.iacr.org/2023/478.pdf#page=6"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:5e52fe4e3533d11b57b254ad3e08ac0b2ec3157c4b33d7d287f76466b3a02af9",
+              "kind": "assertion",
+              "label": "TENET : Sublogarithmic Proof and Sublinear Verifier Inner Product Argument without a Trusted Setup uses technique redundant-witness aggregation"
+            },
+            {
+              "id": "concept:c39b85a4e78027d8e9208fb881ea72955877c0437e9d1b2533b79afdd2483871",
+              "kind": "paper_concept",
+              "label": "TENET : Sublogarithmic Proof and Sublinear Verifier Inner Product Argument without a Trusted Setup"
+            },
+            {
+              "id": "assertion:0fc7f74186fc160d1ae41c6ac02bc94b0c998fcf519e97ebe11d52c125d792b3",
+              "kind": "assertion",
+              "label": "TENET : Sublogarithmic Proof and Sublinear Verifier Inner Product Argument without a Trusted Setup proves security of TENET perfect completeness and computational witness-extended emulation"
+            }
+          ]
+        },
+        {
+          "claim_id": "fd2afd65361463ca833eb87d4298556315cbc2a5932da2aaf9d709caeb105a1c",
+          "paper_id": "2023/478",
+          "subject": "TENET : Sublogarithmic Proof and Sublinear Verifier Inner Product Argument without a Trusted Setup",
+          "relation": "introduces optimization",
+          "object": "column compression of v and w",
+          "attribution": "this paper",
+          "qualifiers": "For APMEA and aAggMEA, also applicable to Protocol2: group columns with equal challenge exponents, leaving 4d−2 terms for the P update and reducing witness-vector length from O(d²) to O(d), the relevant F and K CRS dimensions to O(d), and proof size and verifier cost. The claimed extraction of witness vectors from products relies on the discrete logarithm relation assumption, against non-uniform polynomial-time adversaries; the interactive extraction model uses rewinding and transcript-oracle access.",
+          "evidence": [
+            {
+              "chunk_id": "6905dee3dcb6a9e27720ac0597f996b6419c50096c61361c21768960c21bdd47",
+              "page": 13,
+              "quote": "This implies that only 4d − 2 different terms are sufficient to update P 0 .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/478/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=13",
+              "source_page_url": "https://eprint.iacr.org/2023/478.pdf#page=13"
+            },
+            {
+              "chunk_id": "6905dee3dcb6a9e27720ac0597f996b6419c50096c61361c21768960c21bdd47",
+              "page": 13,
+              "quote": "Under the DLR assumption, witness vectors aj and bi are extractable from products of v[i, j].",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/478/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=13",
+              "source_page_url": "https://eprint.iacr.org/2023/478.pdf#page=13"
+            },
+            {
+              "chunk_id": "6905dee3dcb6a9e27720ac0597f996b6419c50096c61361c21768960c21bdd47",
+              "page": 13,
+              "quote": "Since the witness size is reduced from O(d 2 )(resp. v, w) to O(d)(resp. v¯, w¯ ), the required CRS size F and K decrease to O(d), and proof size and verifier cost for APMEA and aAggMEA can be decreased.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/478/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=13",
+              "source_page_url": "https://eprint.iacr.org/2023/478.pdf#page=13"
+            },
+            {
+              "chunk_id": "6905dee3dcb6a9e27720ac0597f996b6419c50096c61361c21768960c21bdd47",
+              "page": 13,
+              "quote": "Certainly, this idea can be applied to Protocol2, which contains aAggMEA as a subprotocol.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/478/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=13",
+              "source_page_url": "https://eprint.iacr.org/2023/478.pdf#page=13"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:5e52fe4e3533d11b57b254ad3e08ac0b2ec3157c4b33d7d287f76466b3a02af9",
+              "kind": "assertion",
+              "label": "TENET : Sublogarithmic Proof and Sublinear Verifier Inner Product Argument without a Trusted Setup uses technique redundant-witness aggregation"
+            },
+            {
+              "id": "concept:c39b85a4e78027d8e9208fb881ea72955877c0437e9d1b2533b79afdd2483871",
+              "kind": "paper_concept",
+              "label": "TENET : Sublogarithmic Proof and Sublinear Verifier Inner Product Argument without a Trusted Setup"
+            },
+            {
+              "id": "assertion:fd2afd65361463ca833eb87d4298556315cbc2a5932da2aaf9d709caeb105a1c",
+              "kind": "assertion",
+              "label": "TENET : Sublogarithmic Proof and Sublinear Verifier Inner Product Argument without a Trusted Setup introduces optimization column compression of v and w"
+            }
+          ]
+        },
+        {
+          "claim_id": "cbc06bb681a3ead7ae7ecbc23217c96b9b16d8f8deba0c8d27ffea92e248523d",
+          "paper_id": "2023/478",
+          "subject": "TENET : Sublogarithmic Proof and Sublinear Verifier Inner Product Argument without a Trusted Setup",
+          "relation": "states security theorem for",
+          "object": "VRPT3 perfect completeness and witness-extended emulation",
+          "attribution": "this paper",
+          "qualifiers": "Theorem 1 states the result under the discrete logarithm assumption; VRPT3 is a variant of round-reduced Protocol3. The interactive witness-emulation definition uses a transcript oracle and rewinding of a deterministic polynomial-time cheating prover with fresh verifier randomness.",
+          "evidence": [
+            {
+              "chunk_id": "328290acf614ba8ed84744d1e4c78901f843b4164e551ffb04241b36595bb4bd",
+              "page": 9,
+              "quote": "Now, we describe VRPT3, a variant of RRPT3, as shown in Fig. 2.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/478/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=9",
+              "source_page_url": "https://eprint.iacr.org/2023/478.pdf#page=9"
+            },
+            {
+              "chunk_id": "328290acf614ba8ed84744d1e4c78901f843b4164e551ffb04241b36595bb4bd",
+              "page": 9,
+              "quote": "Theorem 1. VRPT3 provides perfect completeness and witness extended emulator under the discrete logarithm assumption.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/478/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=9",
+              "source_page_url": "https://eprint.iacr.org/2023/478.pdf#page=9"
+            },
+            {
+              "chunk_id": "24441decf1dd8193a9fc387c38f429d2a8ae57ea161268ac9e5766967e8c3bdc",
+              "page": 6,
+              "quote": "Emulator E can access the oracle hP∗ (σ, x, s), V(σ, x)i, which outputs the transcript between P ∗ and V. E permits to rewind P ∗ at a specific round and rerun V using fresh randomness.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/478/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=6",
+              "source_page_url": "https://eprint.iacr.org/2023/478.pdf#page=6"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:5e52fe4e3533d11b57b254ad3e08ac0b2ec3157c4b33d7d287f76466b3a02af9",
+              "kind": "assertion",
+              "label": "TENET : Sublogarithmic Proof and Sublinear Verifier Inner Product Argument without a Trusted Setup uses technique redundant-witness aggregation"
+            },
+            {
+              "id": "concept:c39b85a4e78027d8e9208fb881ea72955877c0437e9d1b2533b79afdd2483871",
+              "kind": "paper_concept",
+              "label": "TENET : Sublogarithmic Proof and Sublinear Verifier Inner Product Argument without a Trusted Setup"
+            },
+            {
+              "id": "assertion:cbc06bb681a3ead7ae7ecbc23217c96b9b16d8f8deba0c8d27ffea92e248523d",
+              "kind": "assertion",
+              "label": "TENET : Sublogarithmic Proof and Sublinear Verifier Inner Product Argument without a Trusted Setup states security theorem for VRPT3 perfect completeness and witness-extended emulation"
+            }
+          ]
+        },
+        {
+          "claim_id": "e2e2ecc0dc262a3626ba291e178c9ced480ecbc462bcd47b6ae8138aa0b4d284",
+          "paper_id": "2023/478",
+          "subject": "TENET : Sublogarithmic Proof and Sublinear Verifier Inner Product Argument without a Trusted Setup",
+          "relation": "proves conditional security of",
+          "object": "APMEA perfect completeness and witness-extended emulation",
+          "attribution": "this paper",
+          "qualifiers": "Under the double pairing assumption, provided ProdPMEA has perfect completeness and witness-extended emulation. The interactive definition considers deterministic polynomial-time cheating provers and a transcript-oracle emulator permitted to rewind with fresh verifier randomness.",
+          "evidence": [
+            {
+              "chunk_id": "9b6a4ed36577d0c3605aacbe264d345afe3cb43639857e83cd538fbb433e0cf6",
+              "page": 11,
+              "quote": "Theorem 2. Let ProdPMEA provide perfect completeness and witness extended emulator. Then, the APMEA protocol provides perfect completeness and witness extended emulator under the double pairing assumption.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/478/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=11",
+              "source_page_url": "https://eprint.iacr.org/2023/478.pdf#page=11"
+            },
+            {
+              "chunk_id": "24441decf1dd8193a9fc387c38f429d2a8ae57ea161268ac9e5766967e8c3bdc",
+              "page": 6,
+              "quote": "Emulator E can access the oracle hP∗ (σ, x, s), V(σ, x)i, which outputs the transcript between P ∗ and V. E permits to rewind P ∗ at a specific round and rerun V using fresh randomness.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/478/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=6",
+              "source_page_url": "https://eprint.iacr.org/2023/478.pdf#page=6"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:5e52fe4e3533d11b57b254ad3e08ac0b2ec3157c4b33d7d287f76466b3a02af9",
+              "kind": "assertion",
+              "label": "TENET : Sublogarithmic Proof and Sublinear Verifier Inner Product Argument without a Trusted Setup uses technique redundant-witness aggregation"
+            },
+            {
+              "id": "concept:c39b85a4e78027d8e9208fb881ea72955877c0437e9d1b2533b79afdd2483871",
+              "kind": "paper_concept",
+              "label": "TENET : Sublogarithmic Proof and Sublinear Verifier Inner Product Argument without a Trusted Setup"
+            },
+            {
+              "id": "assertion:e2e2ecc0dc262a3626ba291e178c9ced480ecbc462bcd47b6ae8138aa0b4d284",
+              "kind": "assertion",
+              "label": "TENET : Sublogarithmic Proof and Sublinear Verifier Inner Product Argument without a Trusted Setup proves conditional security of APMEA perfect completeness and witness-extended emulation"
+            }
+          ]
+        },
+        {
+          "claim_id": "ef9a5f1c8ccf12468e6d1bf21327c4740e46eee2a57e6fae8d11d8fa14f5c4e9",
+          "paper_id": "2023/478",
+          "subject": "TENET : Sublogarithmic Proof and Sublinear Verifier Inner Product Argument without a Trusted Setup",
+          "relation": "uses",
+          "object": "uniformly random common reference strings",
+          "attribution": "this paper",
+          "qualifiers": "No trusted party is required. The total size is (2m+1)|G1| + (R(4d−2)(n+1)+1)|G2|; the strings include per-round Fℓ and Kℓ.",
+          "evidence": [
+            {
+              "chunk_id": "6905dee3dcb6a9e27720ac0597f996b6419c50096c61361c21768960c21bdd47",
+              "page": 13,
+              "quote": "The required common reference strings for TENET are g, h ∈ Gm 1 , H ∈ Gn 2 , F` ∈ G 2 n×4d−2 , K` ∈ G 4d−2 2 , and (u, U) ∈ G1 × G2, which are all chosen randomly from a uniform distribution, not depending on a trusted party. The total size of common reference strings is (2m + 1)|G1| + (R(4d − 2)(n + 1) + 1)|G2|.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/478/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=13",
+              "source_page_url": "https://eprint.iacr.org/2023/478.pdf#page=13"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:5e52fe4e3533d11b57b254ad3e08ac0b2ec3157c4b33d7d287f76466b3a02af9",
+              "kind": "assertion",
+              "label": "TENET : Sublogarithmic Proof and Sublinear Verifier Inner Product Argument without a Trusted Setup uses technique redundant-witness aggregation"
+            },
+            {
+              "id": "concept:c39b85a4e78027d8e9208fb881ea72955877c0437e9d1b2533b79afdd2483871",
+              "kind": "paper_concept",
+              "label": "TENET : Sublogarithmic Proof and Sublinear Verifier Inner Product Argument without a Trusted Setup"
+            },
+            {
+              "id": "assertion:ef9a5f1c8ccf12468e6d1bf21327c4740e46eee2a57e6fae8d11d8fa14f5c4e9",
+              "kind": "assertion",
+              "label": "TENET : Sublogarithmic Proof and Sublinear Verifier Inner Product Argument without a Trusted Setup uses uniformly random common reference strings"
+            }
+          ]
+        },
+        {
+          "claim_id": "d2c6b5532477afb8b1bac9de6b97f0dfaa2dbd720d61bf385f17a36bf8994627",
+          "paper_id": "2023/478",
+          "subject": "TENET : Sublogarithmic Proof and Sublinear Verifier Inner Product Argument without a Trusted Setup",
+          "relation": "uses optimization",
+          "object": "APMEA redundant-witness cost reduction in TENET",
+          "attribution": "this paper",
+          "qualifiers": "Computing the aggregated witness generally costs O(ndR²); TENET sets off-diagonal redundant witnesses to the identity, allowing their exponentiations to be omitted.",
+          "evidence": [
+            {
+              "chunk_id": "ac7ca8dfc38f2263ed8267fbc4d1c453620c3749b338295a5b28f4eb36350e1e",
+              "page": 15,
+              "quote": "2 The complexity for computing v 0 ` is O(ndR2 ). However, in TENET, the prover sets vs,` = 1 for all distinct s, `. For this reason, the exponentiation of the redundant terms can be omitted.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/478/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=15",
+              "source_page_url": "https://eprint.iacr.org/2023/478.pdf#page=15"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:5e52fe4e3533d11b57b254ad3e08ac0b2ec3157c4b33d7d287f76466b3a02af9",
+              "kind": "assertion",
+              "label": "TENET : Sublogarithmic Proof and Sublinear Verifier Inner Product Argument without a Trusted Setup uses technique redundant-witness aggregation"
+            },
+            {
+              "id": "concept:c39b85a4e78027d8e9208fb881ea72955877c0437e9d1b2533b79afdd2483871",
+              "kind": "paper_concept",
+              "label": "TENET : Sublogarithmic Proof and Sublinear Verifier Inner Product Argument without a Trusted Setup"
+            },
+            {
+              "id": "assertion:d2c6b5532477afb8b1bac9de6b97f0dfaa2dbd720d61bf385f17a36bf8994627",
+              "kind": "assertion",
+              "label": "TENET : Sublogarithmic Proof and Sublinear Verifier Inner Product Argument without a Trusted Setup uses optimization APMEA redundant-witness cost reduction in TENET"
+            }
+          ]
+        },
+        {
+          "claim_id": "2e7efc79c0a3ecdad89261e8d438fc9c6a7aeb37847d9c8c31194ead3d195a7c",
+          "paper_id": "2023/478",
+          "subject": "TENET : Sublogarithmic Proof and Sublinear Verifier Inner Product Argument without a Trusted Setup",
+          "relation": "uses technique",
+          "object": "bilinear source-group message decomposition",
+          "attribution": "this paper",
+          "qualifiers": "Uses the special bilinear structure with public H to replace target-group messages by source-group elements that can be committed; the inner-product term is also committed using a G1 base and an additional G2 CRS element U.",
+          "evidence": [
+            {
+              "chunk_id": "d9e2997886a7f84d6936cdf3cce24e13bda5aa3de54f307aabf4333665e9338a",
+              "page": 2,
+              "quote": "Owing to this structure, we substitute the prover’s message v with the source group elements g a[j] . After substitution, we apply pairing-based group commitments to g a[j] for a commit-and-prove approach.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/478/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=2",
+              "source_page_url": "https://eprint.iacr.org/2023/478.pdf#page=2"
+            },
+            {
+              "chunk_id": "328290acf614ba8ed84744d1e4c78901f843b4164e551ffb04241b36595bb4bd",
+              "page": 9,
+              "quote": "In Protocol3, the inner product part ha, bi is committed using single exponentiation on the base u ∈ Gt. To apply pairing-based group commitments to the exponentiation u ha,bi , we use G1 base for commitment, not Gt. Then, we add additional CRS U ∈ G2 to combine vector commitment and inner product terms to one target group element P ∈ Gt",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2023/478/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=9",
+              "source_page_url": "https://eprint.iacr.org/2023/478.pdf#page=9"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:5e52fe4e3533d11b57b254ad3e08ac0b2ec3157c4b33d7d287f76466b3a02af9",
+              "kind": "assertion",
+              "label": "TENET : Sublogarithmic Proof and Sublinear Verifier Inner Product Argument without a Trusted Setup uses technique redundant-witness aggregation"
+            },
+            {
+              "id": "concept:c39b85a4e78027d8e9208fb881ea72955877c0437e9d1b2533b79afdd2483871",
+              "kind": "paper_concept",
+              "label": "TENET : Sublogarithmic Proof and Sublinear Verifier Inner Product Argument without a Trusted Setup"
+            },
+            {
+              "id": "assertion:2e7efc79c0a3ecdad89261e8d438fc9c6a7aeb37847d9c8c31194ead3d195a7c",
+              "kind": "assertion",
+              "label": "TENET : Sublogarithmic Proof and Sublinear Verifier Inner Product Argument without a Trusted Setup uses technique bilinear source-group message decomposition"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "id": "2026/2501",
+      "title": "Aerie: Efficient Aggregation of Falcon Signatures",
+      "pdf_sha256": "efc7038f38102e3c854f0288d4ecfad0f1560da8d2a9e8be7a4b2e530d5c9d5b",
+      "source_url": "https://eprint.iacr.org/2026/2501",
+      "download_url": "http://192.168.1.112:8765/v1/papers/2026/2501/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+      "route": "matched_claim",
+      "score_type": "claim_rrf",
+      "score": 0.01712807606263982,
+      "path": [],
+      "claims": [
+        {
+          "claim_id": "b94633e21ae1340eb7bc3d386721f080331701fba32fbb7252efdfd951e74e3b",
+          "paper_id": "2026/2501",
+          "subject": "Aerie: Efficient Aggregation of Falcon Signatures",
+          "relation": "uses technique",
+          "object": "four-group Akita opening",
+          "attribution": "this paper",
+          "qualifiers": "The groups contain (1,1,4,3) polynomials with signed source widths (14,14,4,4); each retains its own packing map, basis, commitment matrix, point and evaluation functional, so groups need not share parameters.",
+          "evidence": [
+            {
+              "chunk_id": "67bb9a9b230fe21539809cdb426294567a85ef1aeb727790757b37faa9a5f7ea",
+              "page": 44,
+              "quote": "The root row has one term for each group and polynomial, and every group keeps its own packing map, decomposition basis, commitment matrix, point, and evaluation functional. The four groups, with polynomial counts (1, 1, 4, 3) and signed source widths (14, 14, 4, 4), therefore need not share parameters.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2501/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=44",
+              "source_page_url": "https://eprint.iacr.org/2026/2501.pdf#page=44"
+            }
+          ]
+        },
+        {
+          "claim_id": "103f80c2a3632749c9ec1d845059a3be228eecc0b9630a866e4281473f7eede5",
+          "paper_id": "2026/2501",
+          "subject": "Aerie: Efficient Aggregation of Falcon Signatures",
+          "relation": "uses technique",
+          "object": "three-stage sum-check and batched Akita opening",
+          "attribution": "this paper",
+          "qualifiers": "Batches the checks into three sum-check stages and proves nine committed-polynomial evaluations in one Akita opening across four commitment groups.",
+          "evidence": [
+            {
+              "chunk_id": "03719eab8eecbb61aed5b7112c8ac96f8cb98281b28f84b092dd67da15bd0617",
+              "page": 6,
+              "quote": "The proof therefore has three sum-check stages, and every other check is batched into one of them. At the end, every claim is about a committed polynomial, and one batched Akita opening proves the nine resulting evaluations",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2501/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=6",
+              "source_page_url": "https://eprint.iacr.org/2026/2501.pdf#page=6"
+            }
+          ]
+        }
+      ],
+      "supporting_claims": [
+        {
+          "claim_id": "b4245111ba8e23ba2d0abc334f666b8ea4a30eee50ca70659cbbcb20101ef5f9",
+          "paper_id": "2026/2501",
+          "subject": "Aerie: Efficient Aggregation of Falcon Signatures",
+          "relation": "uses technique",
+          "object": "Akita polynomial commitment scheme",
+          "attribution": "this paper",
+          "qualifiers": "Combines Akita with protocols tailored to Falcon's algebraic and norm checks and proves Falcon's byte-format requirements.",
+          "evidence": [
+            {
+              "chunk_id": "61565a23f592e85959d921a762fa97c542f0079284a7074f5ea3906cd07067d6",
+              "page": 1,
+              "quote": "Aerie combines protocols tailored to these checks with the Akita polynomial commitment scheme. Unlike prior Falcon aggregation schemes, it also proves that the signatures satisfy Falcon’s byte-format requirements.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2501/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=1",
+              "source_page_url": "https://eprint.iacr.org/2026/2501.pdf#page=1"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:b94633e21ae1340eb7bc3d386721f080331701fba32fbb7252efdfd951e74e3b",
+              "kind": "assertion",
+              "label": "Aerie: Efficient Aggregation of Falcon Signatures uses technique four-group Akita opening"
+            },
+            {
+              "id": "concept:7249b30f05c5e4d3b4b3f42b7120b68bee9746848fccd2b19c87dcbb9694fa20",
+              "kind": "paper_concept",
+              "label": "Aerie: Efficient Aggregation of Falcon Signatures"
+            },
+            {
+              "id": "assertion:b4245111ba8e23ba2d0abc334f666b8ea4a30eee50ca70659cbbcb20101ef5f9",
+              "kind": "assertion",
+              "label": "Aerie: Efficient Aggregation of Falcon Signatures uses technique Akita polynomial commitment scheme"
+            }
+          ]
+        },
+        {
+          "claim_id": "d47ca420ed2b41ae55be9a3f10d29a69873a0f2310ab197c687e1b6fe6a15136",
+          "paper_id": "2026/2501",
+          "subject": "Aerie: Efficient Aggregation of Falcon Signatures",
+          "relation": "proves security",
+          "object": "classical-ROM knowledge soundness",
+          "attribution": "this paper",
+          "qualifiers": "Conditional on hardness of the scheduled ordinary Module-SIS collision instances and the independent classical random-oracle families for transcript, expansion, signature hash, compression, key hash, terminal digests and setup. For Falcon-512 padded powers of two 8 through 2¹⁶ and Falcon-1024 padded powers of two 4 through 2¹⁶, using the selected four-group Akita schedules, specified transcript and work difficulties, an expected-cost rewinding extractor preserves the original execution and extracts Rbatch witnesses except for the explicit Module-SIS, hash-binding, seed-density, sampling and query errors. The query term is (Q+Rf+Rcoord)·2⁻¹²⁸, not merely Q·2⁻¹²⁸.",
+          "evidence": [
+            {
+              "chunk_id": "0e27faa7cc07d1749e15e558a8ceb35a8bb165ac3fe38aed352dffa025d3ea8a",
+              "page": 19,
+              "quote": "For Falcon-512 and Falcon-1024 at every padded batch 𝑁 ∗ = 2 𝑑sig in the supported range of Section 3, that is, 𝑁 ∗ = 8, . . . , 2 16 and 𝑁 ∗ = 4, . . . , 2 16 respectively, use the selected four-group Akita schedules, the transcript of Section C.1, and the work difficulties of Equation (17). For every prover 𝑃 in Definition 5.7, there is an extractor of expected cost 𝑇𝐸 that preserves the original execution",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2501/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=19",
+              "source_page_url": "https://eprint.iacr.org/2026/2501.pdf#page=19"
+            },
+            {
+              "chunk_id": "d654863b7f23d14f3114218e5791b94e6709da235049027331a4d360cd788c38",
+              "page": 18,
+              "quote": "We work in the classical ROM with the independent oracle families H = (𝐻tr, 𝐻exp, 𝐺, 𝐻cmp, 𝐻pk, 𝐻dig, 𝐻setup) for transcript challenges, projection expansion, signature hashing, prefix compression, public-key hashing, the terminal-block digests and setup.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2501/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=18",
+              "source_page_url": "https://eprint.iacr.org/2026/2501.pdf#page=18"
+            },
+            {
+              "chunk_id": "0e27faa7cc07d1749e15e558a8ceb35a8bb165ac3fe38aed352dffa025d3ea8a",
+              "page": 19,
+              "quote": "𝜀 ext := (𝑄 + 𝑅f + 𝑅coord)2 ROM −128 + 𝛿𝑋 + 𝛿setup",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2501/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=19",
+              "source_page_url": "https://eprint.iacr.org/2026/2501.pdf#page=19"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:b94633e21ae1340eb7bc3d386721f080331701fba32fbb7252efdfd951e74e3b",
+              "kind": "assertion",
+              "label": "Aerie: Efficient Aggregation of Falcon Signatures uses technique four-group Akita opening"
+            },
+            {
+              "id": "concept:7249b30f05c5e4d3b4b3f42b7120b68bee9746848fccd2b19c87dcbb9694fa20",
+              "kind": "paper_concept",
+              "label": "Aerie: Efficient Aggregation of Falcon Signatures"
+            },
+            {
+              "id": "assertion:d47ca420ed2b41ae55be9a3f10d29a69873a0f2310ab197c687e1b6fe6a15136",
+              "kind": "assertion",
+              "label": "Aerie: Efficient Aggregation of Falcon Signatures proves security classical-ROM knowledge soundness"
+            }
+          ]
+        },
+        {
+          "claim_id": "abda254e309bf0d3ae8898fab206ae9217ea7bbb691b3369aa29bc065cdea5a1",
+          "paper_id": "2026/2501",
+          "subject": "Aerie: Efficient Aggregation of Falcon Signatures",
+          "relation": "analyzes",
+          "object": "PIOP communication and witness-table costs",
+          "attribution": "this paper",
+          "qualifiers": "Nine witness tables contain (5n+7)N* base-field elements; there are 3d sum-check rounds and one query per polynomial. Excluding tables, the prover sends 187 Fp elements and 10d+22 K elements for Falcon-512 or 10d+24 K elements for Falcon-1024. Counts exclude Akita commitments and openings.",
+          "evidence": [
+            {
+              "chunk_id": "5f417f97a51fdb3366b362b35d00ae4e46ed41d782657dd514d1d843738a3f35",
+              "page": 17,
+              "quote": "The tables defining the nine witness polynomials contain (5𝑛+7)𝑁 ∗ base-field elements. The protocol has 3𝑑 sum-check rounds, followed by one query to each polynomial. Excluding these tables, the prover sends 187 elements of F𝑝 and 10𝑑 + 22 elements of 𝐾 for Falcon-512, or 10𝑑 + 24 elements of 𝐾 for Falcon-1024.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2501/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=17",
+              "source_page_url": "https://eprint.iacr.org/2026/2501.pdf#page=17"
+            },
+            {
+              "chunk_id": "5f417f97a51fdb3366b362b35d00ae4e46ed41d782657dd514d1d843738a3f35",
+              "page": 17,
+              "quote": "These counts exclude Akita commitments and openings.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2501/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=17",
+              "source_page_url": "https://eprint.iacr.org/2026/2501.pdf#page=17"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:b94633e21ae1340eb7bc3d386721f080331701fba32fbb7252efdfd951e74e3b",
+              "kind": "assertion",
+              "label": "Aerie: Efficient Aggregation of Falcon Signatures uses technique four-group Akita opening"
+            },
+            {
+              "id": "concept:7249b30f05c5e4d3b4b3f42b7120b68bee9746848fccd2b19c87dcbb9694fa20",
+              "kind": "paper_concept",
+              "label": "Aerie: Efficient Aggregation of Falcon Signatures"
+            },
+            {
+              "id": "assertion:abda254e309bf0d3ae8898fab206ae9217ea7bbb691b3369aa29bc065cdea5a1",
+              "kind": "assertion",
+              "label": "Aerie: Efficient Aggregation of Falcon Signatures analyzes PIOP communication and witness-table costs"
+            }
+          ]
+        },
+        {
+          "claim_id": "60d7dec5cea54a613fe0f1943f685e48fc01ca9708ccf60361e4cbc1752863b2",
+          "paper_id": "2026/2501",
+          "subject": "Aerie: Efficient Aggregation of Falcon Signatures",
+          "relation": "uses technique",
+          "object": "structured norm and residual projections",
+          "attribution": "this paper",
+          "qualifiers": "A 256-bit seed determines 20 independent matrices: four sequences of four width-43 norm matrices, one shared width-156 final norm matrix, and three width-31 residual matrices. Norm entries are −1, 0, 1 with probabilities 1/4, 1/2, 1/4; residual entries are uniform in {−12,…,12}.",
+          "evidence": [
+            {
+              "chunk_id": "84d6fae974b7ec6d68889a3de574b69d9108dc81616f90337ebda42c13a937b3",
+              "page": 12,
+              "quote": "The seed determines the twenty independent matrices: four norm projection sequences, each with four matrices of width 43, one shared final matrix of width 156, and three residual projection matrices of width 31.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2501/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=12",
+              "source_page_url": "https://eprint.iacr.org/2026/2501.pdf#page=12"
+            },
+            {
+              "chunk_id": "84d6fae974b7ec6d68889a3de574b69d9108dc81616f90337ebda42c13a937b3",
+              "page": 12,
+              "quote": "The norm projection matrices have entries that take the values −1, 0, 1 with probabilities 1/4, 1/2, 1/4, and residual entries are uniform on {−12, . . . , 12}.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2501/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=12",
+              "source_page_url": "https://eprint.iacr.org/2026/2501.pdf#page=12"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:b94633e21ae1340eb7bc3d386721f080331701fba32fbb7252efdfd951e74e3b",
+              "kind": "assertion",
+              "label": "Aerie: Efficient Aggregation of Falcon Signatures uses technique four-group Akita opening"
+            },
+            {
+              "id": "concept:7249b30f05c5e4d3b4b3f42b7120b68bee9746848fccd2b19c87dcbb9694fa20",
+              "kind": "paper_concept",
+              "label": "Aerie: Efficient Aggregation of Falcon Signatures"
+            },
+            {
+              "id": "assertion:60d7dec5cea54a613fe0f1943f685e48fc01ca9708ccf60361e4cbc1752863b2",
+              "kind": "assertion",
+              "label": "Aerie: Efficient Aggregation of Falcon Signatures uses technique structured norm and residual projections"
+            }
+          ]
+        },
+        {
+          "claim_id": "1463c3520482c05acfc4060a7771a7b957dc2b8453bd5e5055dd5f23d9bd92a5",
+          "paper_id": "2026/2501",
+          "subject": "Aerie: Efficient Aggregation of Falcon Signatures",
+          "relation": "uses technique",
+          "object": "virtual polynomials",
+          "attribution": "this paper",
+          "qualifiers": "Commits to s1, norm slack, signs and magnitude digits of s2, and unused-length digits; other witness-dependent polynomials are determined on Boolean inputs by committed and public polynomials without separate commitments.",
+          "evidence": [
+            {
+              "chunk_id": "14556afcbe874147d0696c206c4aa3840921c3ee314bd0576c392a336a542c20",
+              "page": 5,
+              "quote": "Aerie commits only to 𝑠1, the norm slack 𝑒, the signs and magnitude digits of 𝑠2 in Falcon’s encoding, and digits of each signature’s unused encoding length. Every other witness-dependent polynomial is virtual: its values on Boolean inputs are determined by the committed and public polynomials, and the prover never commits to it.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2501/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=5",
+              "source_page_url": "https://eprint.iacr.org/2026/2501.pdf#page=5"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:b94633e21ae1340eb7bc3d386721f080331701fba32fbb7252efdfd951e74e3b",
+              "kind": "assertion",
+              "label": "Aerie: Efficient Aggregation of Falcon Signatures uses technique four-group Akita opening"
+            },
+            {
+              "id": "concept:7249b30f05c5e4d3b4b3f42b7120b68bee9746848fccd2b19c87dcbb9694fa20",
+              "kind": "paper_concept",
+              "label": "Aerie: Efficient Aggregation of Falcon Signatures"
+            },
+            {
+              "id": "assertion:1463c3520482c05acfc4060a7771a7b957dc2b8453bd5e5055dd5f23d9bd92a5",
+              "kind": "assertion",
+              "label": "Aerie: Efficient Aggregation of Falcon Signatures uses technique virtual polynomials"
+            }
+          ]
+        },
+        {
+          "claim_id": "b1431637129bbd553072d9bbf58a8e5d00a3972031eec42090ea445d292dfb11",
+          "paper_id": "2026/2501",
+          "subject": "Aerie: Efficient Aggregation of Falcon Signatures",
+          "relation": "uses technique",
+          "object": "setup rejection sampling",
+          "attribution": "this paper",
+          "qualifiers": "Each page produces 4096 coefficients by rejecting independent 64-bit words at least p=2⁶⁴−59. Accepted coefficients are independent and uniform in [0,p), δsetup=0, and expected words per coefficient are 2⁶⁴/p<2; matrix views use consistent prefixes.",
+          "evidence": [
+            {
+              "chunk_id": "1a31ce962751232ef0b4431e5823c7cc98893cd9d74537e66dfca69cc9324c77",
+              "page": 39,
+              "quote": "Each page produces 4096 coefficients by reading independent 64-bit words and rejecting words at least 𝑝. Concatenating the pages gives one consistent coefficient stream for every matrix view. For 𝑝 = 2 64 − 59, each accepted word is exactly uniform in [0, 𝑝), independently of the other accepted words, so\n\n𝛿setup = 0, E[words per coefficient] = 2 64/𝑝 < 2.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2501/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=39",
+              "source_page_url": "https://eprint.iacr.org/2026/2501.pdf#page=39"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:b94633e21ae1340eb7bc3d386721f080331701fba32fbb7252efdfd951e74e3b",
+              "kind": "assertion",
+              "label": "Aerie: Efficient Aggregation of Falcon Signatures uses technique four-group Akita opening"
+            },
+            {
+              "id": "concept:7249b30f05c5e4d3b4b3f42b7120b68bee9746848fccd2b19c87dcbb9694fa20",
+              "kind": "paper_concept",
+              "label": "Aerie: Efficient Aggregation of Falcon Signatures"
+            },
+            {
+              "id": "assertion:b1431637129bbd553072d9bbf58a8e5d00a3972031eec42090ea445d292dfb11",
+              "kind": "assertion",
+              "label": "Aerie: Efficient Aggregation of Falcon Signatures uses technique setup rejection sampling"
+            }
+          ]
+        },
+        {
+          "claim_id": "6425bbd40261b3e7f399d646b21ed6aa2ee3f7022bfdec6ca1379f9d87c4f771",
+          "paper_id": "2026/2501",
+          "subject": "Aerie: Efficient Aggregation of Falcon Signatures",
+          "relation": "proves",
+          "object": "PIOP completeness and soundness",
+          "attribution": "this paper",
+          "qualifiers": "For supported parameters, nine polynomials fixed before independent projection matrices, independent uniform field challenges and oracle queries authenticating all nine evaluations, an invalid extracted witness is accepted with probability at most 2⁻¹³⁶+(12d+11)/|K|; honest valid padded batches are rejected with probability at most 2⁻¹²⁹+εwrap<2⁻¹²⁸. Later prover messages can depend on preceding challenges. This interactive oracle-model bound is not standalone scheme security.",
+          "evidence": [
+            {
+              "chunk_id": "ec3a435b2bc4527b030f3353c1d4504971d957112749331cfdf5d722962e4b05",
+              "page": 16,
+              "quote": "The prover fixes the nine multilinear polynomials 𝑓 over F𝑝 of Table 1 before the verifier’s random choices. Field challenges are independent and uniform, and the matrices are sampled independently as in Section 4.2.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2501/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=16",
+              "source_page_url": "https://eprint.iacr.org/2026/2501.pdf#page=16"
+            },
+            {
+              "chunk_id": "ec3a435b2bc4527b030f3353c1d4504971d957112749331cfdf5d722962e4b05",
+              "page": 16,
+              "quote": "𝜀alg ≤ 8 + 𝑑 + 3 + (3 + 5 + 3)𝑑 |𝐾| = 12𝑑 + 11 |𝐾| .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2501/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=16",
+              "source_page_url": "https://eprint.iacr.org/2026/2501.pdf#page=16"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:b94633e21ae1340eb7bc3d386721f080331701fba32fbb7252efdfd951e74e3b",
+              "kind": "assertion",
+              "label": "Aerie: Efficient Aggregation of Falcon Signatures uses technique four-group Akita opening"
+            },
+            {
+              "id": "concept:7249b30f05c5e4d3b4b3f42b7120b68bee9746848fccd2b19c87dcbb9694fa20",
+              "kind": "paper_concept",
+              "label": "Aerie: Efficient Aggregation of Falcon Signatures"
+            },
+            {
+              "id": "assertion:6425bbd40261b3e7f399d646b21ed6aa2ee3f7022bfdec6ca1379f9d87c4f771",
+              "kind": "assertion",
+              "label": "Aerie: Efficient Aggregation of Falcon Signatures proves PIOP completeness and soundness"
+            }
+          ]
+        },
+        {
+          "claim_id": "6e0c46386852c2a16c197da9b7f089977294727147de6932130930e7dbd2f56f",
+          "paper_id": "2026/2501",
+          "subject": "Aerie: Efficient Aggregation of Falcon Signatures",
+          "relation": "uses technique",
+          "object": "random residual divisibility projection",
+          "attribution": "this paper",
+          "qualifiers": "Three matrices with entries uniform in {−12,…,12} yield 31 field outputs, whose centered representatives must be divisible by q. Under the preceding norm-derived residual bound, an invalid residual fixed before sampling passes with probability below 2⁻¹⁴² including wraparound; the test avoids quotient commitments.",
+          "evidence": [
+            {
+              "chunk_id": "14556afcbe874147d0696c206c4aa3840921c3ee314bd0576c392a336a542c20",
+              "page": 5,
+              "quote": "A second projection Πres of three matrices with entries uniform in {−12, . . . , 12} tests this: the prover sends 𝑦res = Πres(Δ) ∈ F 31 𝑝 , and 𝑞 must divide the centered representative of every output.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2501/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=5",
+              "source_page_url": "https://eprint.iacr.org/2026/2501.pdf#page=5"
+            },
+            {
+              "chunk_id": "14556afcbe874147d0696c206c4aa3840921c3ee314bd0576c392a336a542c20",
+              "page": 5,
+              "quote": "An invalid residual fixed before sampling therefore passes with probability less than 2 −142, including wraparound modulo 𝑝 (Lemma A.8); Section 5 accounts for a prover that tries many seeds.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2501/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=5",
+              "source_page_url": "https://eprint.iacr.org/2026/2501.pdf#page=5"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:b94633e21ae1340eb7bc3d386721f080331701fba32fbb7252efdfd951e74e3b",
+              "kind": "assertion",
+              "label": "Aerie: Efficient Aggregation of Falcon Signatures uses technique four-group Akita opening"
+            },
+            {
+              "id": "concept:7249b30f05c5e4d3b4b3f42b7120b68bee9746848fccd2b19c87dcbb9694fa20",
+              "kind": "paper_concept",
+              "label": "Aerie: Efficient Aggregation of Falcon Signatures"
+            },
+            {
+              "id": "assertion:6e0c46386852c2a16c197da9b7f089977294727147de6932130930e7dbd2f56f",
+              "kind": "assertion",
+              "label": "Aerie: Efficient Aggregation of Falcon Signatures uses technique random residual divisibility projection"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "id": "2026/2067",
+      "title": "Maltese: Succinct Polynomial Commitment from Lattices",
+      "pdf_sha256": "a345f54a7ab317b00664377ac89b41c149e83e5f71649fa1ad258b699f6c84c1",
+      "source_url": "https://eprint.iacr.org/2026/2067",
+      "download_url": "http://192.168.1.112:8765/v1/papers/2026/2067/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+      "route": "shared_concept",
+      "score_type": "path_weight",
+      "score": 0.125,
+      "path": [
+        {
+          "id": "assertion:93127771dea003ff147670d4d7be1da3eac708a396a1b401c0f2bc2c417d4390",
+          "kind": "assertion",
+          "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme uses technique recursive folding"
+        },
+        {
+          "id": "concept:af599c483f1b35e19f20800755a55f90834fd7fd1c531c36fc6ab08fed2d2c07",
+          "kind": "paper_concept",
+          "label": "recursive folding"
+        },
+        {
+          "id": "lexical_match:f30a058a3332f69e793e820919f203e4fb67f47fc58763255b634df825b77fe0",
+          "kind": "lexical_match",
+          "label": "recursive folding"
+        },
+        {
+          "id": "concept:ff6f6e040f87468d156083b88139fea20c75f72fb7c9292b51cbca41c3d331e9",
+          "kind": "paper_concept",
+          "label": "recursive folding"
+        },
+        {
+          "id": "assertion:8a5ea01c3a6336f716d7712e77066a51f4cca4e7d3d7d24b9788e43fa8a85fb9",
+          "kind": "assertion",
+          "label": "Akita uses technique recursive folding"
+        },
+        {
+          "id": "paper:2026/2067",
+          "kind": "paper",
+          "label": "Maltese: Succinct Polynomial Commitment from Lattices"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "8a5ea01c3a6336f716d7712e77066a51f4cca4e7d3d7d24b9788e43fa8a85fb9",
+          "paper_id": "2026/2067",
+          "subject": "Akita",
+          "relation": "uses technique",
+          "object": "recursive folding",
+          "attribution": "this paper",
+          "qualifiers": "For fixed small K, folds N^(1/K) commitments of size N/N^(1/K), recurses on the smaller instance, and uses public setup generation work O(N/N^(1/K)); verifier time is not asymptotically polylogarithmic for small fixed K.",
+          "evidence": [
+            {
+              "chunk_id": "93939cce88bd300dfd72e20dbdb0f3ee9222734ef5c8a6edbe3bea88047c5aa7",
+              "page": 5,
+              "quote": "Akita folds N1/K commitments of size N/N1/K for a fixed small constant K, then provides techniques to recurse on the smaller instance of size N/N1/K. In Figure 1, we categorize Akita in the “non-succinct norm-fixing” category as the verifier does not achieve asymptotic polylogarithmic time, as K must be chosen to be small. Further, Akita relies on a public setup that takes work O(N/N1/K) to generate.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2067/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=5",
+              "source_page_url": "https://eprint.iacr.org/2026/2067.pdf#page=5"
+            }
+          ]
+        }
+      ],
+      "supporting_claims": [],
+      "connection": {
+        "from_paper": "2026/1983",
+        "from_claim": {
+          "claim_id": "93127771dea003ff147670d4d7be1da3eac708a396a1b401c0f2bc2c417d4390",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "uses technique",
+          "object": "recursive folding",
+          "attribution": "this paper",
+          "qualifiers": "A fold leaves one successor-witness claim regardless of its incoming group count; it can repeat when the successor commitment shape matches the next source shape. Switching to evaluation trace requires no bridge message.",
+          "evidence": [
+            {
+              "chunk_id": "f57e7418001a593f44b68f199a6a058bba9068ff56ae431c96c14d15d263dfb6",
+              "page": 60,
+              "quote": "The fold now leaves one claim about its successor witness, regardless of how many groups it received. We can repeat the same construction as long as that successor’s commitment shape agrees with the next fold’s source shape.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=60",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=60"
+            },
+            {
+              "chunk_id": "f57e7418001a593f44b68f199a6a058bba9068ff56ae431c96c14d15d263dfb6",
+              "page": 60,
+              "quote": "Both opening methods leave an ordinary base-field witness opening, and the receiving fold performs its own opening-method reduction. Switching to evaluation trace therefore needs no bridge message",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=60",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=60"
+            }
+          ]
+        },
+        "shared_label": "recursive folding"
+      }
+    }
+  ]
+}

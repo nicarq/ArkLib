@@ -1,0 +1,21 @@
+**Verdict: both arguments are essentially valid, but each has one unstated hypothesis and one misstated constant, and the proposed alternative for (A) fails.**
+
+**(A)**
+
+1. *Hidden hypothesis:* the per‑s mass bound ≈ 8^(−2048) needs the 2048 extracted digits to be near‑uniform and independent, i.e. the T0 row must be a rank‑256 linear image of U (plus the ≤99/2^32 bias of the top plane). "One nonzero T0 row" does not give this; state rank 256 explicitly.
+2. *Rank claim:* kernel of s ↦ φ∘M_s is the annihilator ideal of φ, so rank is 2048 unless φ lies in one dual CRT component. Correct, but say it; it is the whole case split.
+3. *Single‑CRT duals with coefficient support ≤128:* the annihilator of (X^1024+ζ) forces w_{i+1024} = −ζ w_i, so support is paired, ≤64 pairs → 2·C(1024,64)·q^64. Correct.
+4. *Injectivity of CRT projection on short polynomials:* s−s' = (X^1024−ζ)g with g and ζg small requires ζ ≡ a/c with |a|,|c| ≤ 7, hence a²+c² ≡ 0 mod q — impossible. Valid, but this is the only place q enters; write it down (the q ≡ 5 mod 8 split into X^1024 ± ζ is what makes the pairing clean).
+5. *Alphabet 64 is right* (unsigned digits 0..7 paired), so bad s ≤ 64^256 and per‑dual probability ≤ 2^(−6144+1536) = 2^(−4608) against a 2^(≈2450) union: fine.
+6. *The codimension‑768 alternative is invalid as a sufficient bound.* Preimage of a 256‑dim space under a rank‑1024 map has dimension 1280 in s‑space; pivoting with alphabet 8 gives 8^1280 bad s, per‑dual probability 8^(−768) = 2^(−2304), and 2·C(1024,64)·q^64 ≈ 2^2450 exceeds that. Keep the 64^256 argument.
+7. Union counts should quotient duals by scalars; immaterial.
+
+**(B)**
+
+1. The reduction to a single (row, component) is correct: restricting the pulled‑back functional to row k, component c gives φ_{k,c}·proj_c(s) ∈ W_{k,c}, dim ≤ d, depending only on φ_{k,c} and L. So 20·q^64 multipliers suffice. Disjointness of the 10 rows is what makes the restriction clean — say so.
+2. *Constant:* balanced base‑16 digits give pair alphabet 16² = 256, not 33². 33² only if digits range over [−16,16]; fix to match the encoder (256 is tighter anyway).
+3. Injectivity on shorts: same a²+c² argument with |a|,|c| ≤ 32 (or 16); still trivially fine.
+4. "s determines LU injectively" needs the packing to be a bijection on the actual image of L (rank d ≤ 16384, 16^8 > q); fine but state it.
+5. "No other observations affect the marginal": true only if every earlier revealed quantity is a fixed function of LU (L may depend on earlier fixed data, e.g. x from (A), but not on U beyond LU). The (A) output is linear in U only given x, so x must be among the rows of L.
+
+So: no invalid step except (A)‑6; add the rank‑256 hypothesis in (A), the bijection/observation hypotheses in (B), and the small‑ζ check in both.

@@ -1,0 +1,40 @@
+{
+  "root_blocks_0_and_1": {
+    "129": 4,
+    "308": 512,
+    "65": 512,
+    "423": 8388608,
+    "9": 512,
+    "393": 512
+  },
+  "other_root_blocks": [
+    224,
+    992
+  ],
+  "other_position": 460,
+  "setup_sha256": "df004267bcf12e14fb4195e8569413bb7dc9be114a0cd08b508709bd85ec5233",
+  "setup_nonzero_coordinates": 12297,
+  "packed_sha256": "03fb07d4d5a45cab9f5e388b7fc481e148644ec36d84028a4a2e3d343a1f9933",
+  "max_z3": 32,
+  "packed_source_energy": 31217903,
+  "result": {
+    "energy": [
+      41034,
+      92855,
+      51929,
+      108,
+      7433406,
+      11258101,
+      11263867
+    ],
+    "off": 237056455022848,
+    "cross": 142158655307520,
+    "op_sq_upper": 34097478,
+    "aux_energy_upper": 46080,
+    "variance_upper": 137193224915138,
+    "mean_lower": "465297577773/500",
+    "gap": "77284479273/500",
+    "pass_upper": "557553266055118986475906181/97652865078579068974723330181",
+    "pass_upper_ppm": 5710
+  }
+}

@@ -1,0 +1,27 @@
+Here is a suggested plan. I worked it out myself and haven't checked it numerically.
+
+**1. The correlations are not a problem.** Each x_j entry lies in [-8,7], a complete set of residues mod 16. Since Cψ is invertible mod 16 and the offsets are fixed, the low digit vector L_j determines x_j. So the middle and high digits are fixed functions of L_j. The 3-column blocks D_j are then independent across j, and all dependence stays inside one block.
+
+**2. Average over the endpoint, not the digits.** For a character t of the packed output, the exponent is f(ρ) = Σ_c eq(ρ,c)·⟨t,D_c⟩. This is multilinear in ρ ∈ K^9. Summing out one ρ_i at a time gives:
+
+E_ρ|P̂(t)|² ≤ Pr_{L,L'}[f ≡ 0] + 8/|K|.
+
+The eq(ρ,c) are linearly independent, so f ≡ 0 needs every column coefficient to vanish. Column 3j holds only the low digit, so f ≡ 0 forces ⟨t,ΔL_j⟩ = 0 for every j. The middle and high digits drop out completely. That leaves Pr ≤ c(t)^170, where c(t) is the collision probability of ⟨t,L⟩ for L uniform on the 464-bit subgroup H.
+
+**Caveat:** this needs ρ independent of x. With offsets fixed first and ρ = H(commitment) queried once in the random oracle model, it is.
+
+**3. Exponential moment.** Write g = exp(λ·energy). Then:
+
+|E g − E_unif g| ≤ Σ_{t≠0} |ĝ(t)|·E_ρ|P̂(t)|.
+
+Over all 128 scalars this fails. The 8/|K| ≈ 2^-125 floor gets multiplied by the Fourier L1 norm of g, roughly q^64. A better route is a two-stage step: first use the endpoint to mix lanes, then use your Gauss-sum argument inside a face. I'd only try that if the fallback below loses too much.
+
+**4. Simpler fallback: Hölder over small blocks of scalars.**
+
+E Π_k e^{λe_k} ≤ Π_blocks (E e^{(128/m)λ e_B})^{m/128}
+
+Here e_k is the digit energy of scalar k and e_B the energy of a block of m scalars. Per block, Σ|ĝ| ≤ q^{m/2}·‖g‖₂, so the error is about q^{m/2}·√(c^170 + 8/|K|) ≈ 2^{16m−62}. That works for m = 1 or 2.
+
+Each physical scalar is a singleton or ±sum/difference of two coordinates. So c(t) is the largest fiber of ±L_a ± L_b on H's projection to two coordinates. Check by direct computation that every such projection is near-uniform; then c ≤ ~1/16 and c^170 is negligible.
+
+The uniform-reference moments at (128/m)λ are exact one- or two-scalar computations. The cost is a 128/m factor in λ, which may or may not fit the 115248/344960 margin; compute it.

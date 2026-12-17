@@ -1,0 +1,13 @@
+Checked both CRT components and isolated digit positions.
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.432s
+
+OK
+Materialized a shared setup with all 300 T2 images, preserved S2 and D2 and prescribed B2.
+Materialized a shared setup with all 300 T2 images, preserved S2 and D2 and prescribed B2.
+repeated matched S2, 300 images, two B2 choices, D2, S3, 768 fixed coefficient tables and first raw score 934052453
+distinct matched S2, 300 images, two B2 choices, D2, S3, 768 fixed coefficient tables and first raw score 929147353
+checked repeated.csv 1024
+checked distinct.csv 1024
+PASS. Two conditional shared-setup families, joint rank and raw score calculations, restricted L3 and L4 budgets.

@@ -1,0 +1,18 @@
+The query returned the Akita paper (ePrint 2026/1983). It confirms that the terminal step uses the evaluation-trace opening, but it says nothing about your completeness bound. Everything below is my own reasoning.
+
+**Shared observations.** I think your plan handles them correctly, but only under one layout fact that you should state. If both matrices read the tape from offset zero in the same row-major order and the same ring encoding, then A3 row r is half of A2 row ⌊r/2⌋. So disclosing all of A3 discloses A2 rows 0–3. Your retained sets fit this. Rows 9 and 10 keep only a≥4 and a≥6. Outputs 0,1 lie on A2 row 0 and keep i161 (a=1). Outputs 2,3 lie on A2 row 1 and keep i160 (a=0). Outputs 4–7 lie on A2 rows 2,3 and keep both. Check that the offset unit really is a ring element and not a single coordinate. If it were a coordinate, A3 rows would cover only part of one A2 row, and the overlap would be different.
+
+**Essential hypotheses:**
+1. The lemma must still hold when the other A2 rows are fixed, not only on average over them. Its bad event must be bounded in expectation over the disclosed rows, and you need to pay that bound before you condition.
+2. Each shift must be measurable with respect to what you condition on, and must not depend on the T2 polynomials you retain. The collision comparison must hold uniformly over shifts.
+3. Each Hölder factor needs either a fixed worst-case energy bound or a higher-moment bound on the bad-seed event. Otherwise the bad-seed term is not controlled.
+4. Using a different observation tree for each factor is sound. Each factor is an expectation under the original joint law, and the tower property lets you condition differently each time. The step "return to the original law" is just this marginal invariance.
+
+**Where you lose.** Hölder with exponent p turns the tiny probability ε into ε^{1/p}. With three row-8 groups, rows 9 and 10, and the partial opening, p is about 5 or 6. That makes ε^{1/6}, which is likely your main loss.
+
+**A stronger order:**
+- The energy of the 24 products is a sum, so bound each group's expectation separately and add them. Linearity needs no Hölder. Each group keeps its own tree, at no exponent cost.
+- Condition on the ideal tensor endpoint first. If the A3 energies are independent of it, the final product factors exactly. If they depend on it only through the endpoint, use Cauchy–Schwarz once, which costs ε^{1/2}.
+- Pay all the bad events (seeds and the lemma) once at the start in a single union bound, and then do the moment estimates on the good event. This avoids raising them to Hölder exponents.
+
+Your argument is sound but loose. Replacing the product structure with linearity should recover most of the exponent.

@@ -1,0 +1,56 @@
+[
+ {
+  "support_prefix": 110,
+  "counts": 2159027333610174189382983840,
+  "quantum": 64,
+  "cap": 2212224,
+  "classes": [
+   5080,
+   5167
+  ],
+  "events": [
+   {
+    "threshold": 850000,
+    "sign_excess": 12107712,
+    "lower_power": 74,
+    "scaled_floor": 1689704
+   }
+  ]
+ },
+ {
+  "support_prefix": 78,
+  "counts": 5325020998862991666240,
+  "quantum": 64,
+  "cap": 2212224,
+  "classes": [
+   6576,
+   6633
+  ],
+  "events": [
+   {
+    "threshold": 1208659,
+    "sign_excess": 379060,
+    "lower_power": 116,
+    "scaled_floor": 1921081
+   }
+  ]
+ },
+ {
+  "support_prefix": 70,
+  "counts": 71416438784701299520,
+  "quantum": 64,
+  "cap": 2212224,
+  "classes": [
+   6770,
+   6895
+  ],
+  "events": [
+   {
+    "threshold": 1300000,
+    "sign_excess": 381312,
+    "lower_power": 128,
+    "scaled_floor": 1566303
+   }
+  ]
+ }
+]

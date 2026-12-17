@@ -1,0 +1,17 @@
+# Source and review record
+
+The paper is [Akita, ePrint 2026/1983](https://eprint.iacr.org/2026/1983). The [frozen IACR page 73](http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=73) gives the average over reached prefixes in equation (154). [Page 74](http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=74) permits charging an exceptional history once. [Page 171](http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f9e72f5370dda69a8b3260c4fa419d0cccff511d0d5477ebf04232f7183573a5#page=171) discusses the modeled digit transition. The fixed profile comes from the [implementation snapshot](../refs.md). The IACR Graphify searches on [the ring](ring.json) and [linear dependence](matroid.json) informed the search. They did not supply a theorem for the remaining recursive tail.
+
+[The earlier history discussion](../reachability/review.md) records qualifications on reachability. The [Rust coefficient replay](../independent/README.md) uses the paper's shared setup model. The base-16 alphabet uses exactly 16 digits as in [the recursive shape](../refs/akita.pdf#page=30). For full-field values the lift cuts off at the smaller of the digit capacity and the half modulus under Section 3.3. At L3 seven base-32 digits include the entire centered interval. The concrete replays use centered representatives that fit in the designated intervals and the Rust harness checks the outgoing carry.
+
+## How the external math suggestions were evaluated
+
+Each consultation used a tool-free text prompt. Answers are saved as raw opinions, outside the proof. None is independent verification.
+
+* [First prompt](rank-question.txt) and [answer](rank-answer.txt). Factoring the ring is useful. The claim that full-rank concentration carries through an arbitrary rank factorization is unjustified. Duplicating a row repeats its digit energy exactly. A pointwise result for a fixed source also need not survive setup-dependent selection. The test suite includes both failures. There was no change to the challenge generation.
+* [Second prompt](dense-question.txt) and [answer](dense-answer.txt). Independent digit exposure at L2 could help with the residual Z term. The overlapping packed pairs and reused challenges require a proof of the conditional laws. The suggested independent fresh digits were not assumed.
+* [Third prompt](check-question.txt) and [answer](check-answer.txt). Projection onto independent outputs justifies paying an additive energy charge for lost dimensions. We verified the alphabet against the paper and separated the fixed-family argument from the adaptive affine one. A single observation can destroy a dimension of many repeated rows, so their lost dimensions need not sum to the number of observations. A bound for hitting one prescribed vector also cannot replace a tail over all high-energy digit vectors.
+
+## What remains
+
+The useful next calculation is the joint tail of the residual Z, partial opening and compression energies and the rank loss in the same execution. Taking the unconditional mean of each could hide rare prefixes that exhaust their retries. The [observed example](occupied.json) is a test of nonvacuity and shared addressing. It provides no lower bound on how often the new classes occur. No general density percentage or success estimate is warranted. The [earlier L5 obstruction](../witness/obstruction.md) still lacks a reachability argument.

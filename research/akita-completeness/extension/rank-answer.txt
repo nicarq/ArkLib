@@ -1,0 +1,29 @@
+## Short version
+
+Your L4 counterexample is unconditionally void, and the rank condition comes off by a measure identity, not by Hölder/BL.
+
+## 1. The L4 objection fails on quantifier order
+
+The theorem you want is `Pr_A[∃S ∈ C : bad(A, S Sᵀ-packing)] ≤ ε`, with the exceptional set in *A*. Exhibiting a prescribed ideal setup vector A★ with p_L4 < 1.84% does **not** contradict it unless `Pr[A = A★] > ε`. Here A ranges over R^{8×512}, i.e. q^{128·4096} = 2^{~16.8M} atoms, so a prescribed vector has weight 2^{−16.8M}. "Positive probability on a finite set" is exactly the negligible case the union bound already absorbs. The counterexample only becomes live if the earlier prefix supplies A with min-entropy deficit δ satisfying 2^δ·ε ≥ 1 — i.e. it is a statement about the *prefix sampler*, not about L4. Kill it with no extra coins by deriving the challenge coins deterministically from A (so no independent adversarial atom can be prescribed after seeing A).
+
+## 2. Removing the rank condition
+
+Use the split you already have: q ≡ 5 mod 8 ⇒ R ≅ K₁ × K₂, K_j = F_q[X]/(X^64 ± i) ≅ **F_{q^64}, a field**. So S = (S₁, S₂), and rank_{K_j}(S_j) = r_j is honest field rank — no zero divisors inside a component, no module pathologies.
+
+**Rank-reduction lemma.** Fix S. In each component write S_j = G_j S′_j with G_j ∈ K_j^{12×r_j} injective and S′_j ∈ K_j^{r_j×512} of full rank r_j. For A uniform, A_j S′_jᵀ is uniform on K_j^{8×r_j}, hence
+
+  law(A_j S_jᵀ) = law(U_j G_jᵀ), U_j uniform on K_j^{8×r_j}.
+
+Therefore `Pr[E(A Sᵀ)] = Pr[E(U Gᵀ)]`, and E∘(·Gᵀ) is an event on the *smaller* space to which your full-rank concentration, proved uniformly in the number of rows r ≤ 12, applies verbatim.
+
+This is an equality of laws, so: no slack, no proof-size growth, no coins. Cost is only the union: ≤24 nonzero input polys × 169 mixed strata (r₁, r₂) ∈ {0..12}², i.e. ~2^{7.4} in the exponent.
+
+Two cases needing hand treatment:
+- **r_j = 0** in a component: T_j ≡ 0 deterministically. Excluded only by "S nonzero in at least one component" — state it componentwise, since full rank in K₁ with rank 0 in K₂ is a genuine mixed stratum, and the top-digit ≤ 2 bound must be asserted per component.
+- **Normalization.** The packing form Q(v) = v₁² + 2v₂² + 2v₃² + 2v₄² has Gram det 8; any lattice-point count for the ≤2 top digit picks up 8^{1/2}. Use the same normalization in the deficient strata or the six base-32 balanced digits will not line up.
+
+## 3. Why not Hölder/BL over a matroid
+
+Brascamp–Lieb buys you entropy subadditivity with fractional-cover constants — paid per stratum, and it does nothing about adaptivity, which is the real difficulty. Over F_{q^64} the linear-algebraic BL/matroid inequality degenerates to rank submodularity, i.e. exactly the dimension count the lemma gives for free. Strictly lossy here.
+
+**Dense vs. low-entropy:** irrelevant. The lemma is pointwise in S, so density/entropy of the source family never enters; only the uniformity (and min-entropy) of A does.

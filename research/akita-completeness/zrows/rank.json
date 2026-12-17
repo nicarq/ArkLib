@@ -1,0 +1,95 @@
+{
+ "columns": 342,
+ "T1_required": [
+  77,
+  83,
+  84,
+  85,
+  91,
+  92,
+  99,
+  100,
+  101,
+  107,
+  108,
+  109
+ ],
+ "source_rows": [
+  36,
+  37,
+  38,
+  39,
+  40,
+  41,
+  42,
+  43,
+  44
+ ],
+ "rows": [
+  {
+   "output": 0,
+   "slots": 16,
+   "pivot_cap": 0,
+   "full_triples_per_slot": 4,
+   "sites": 64,
+   "exception_bits": 13312
+  },
+  {
+   "output": 1,
+   "slots": 16,
+   "pivot_cap": 0,
+   "full_triples_per_slot": 4,
+   "sites": 64,
+   "exception_bits": 21504
+  },
+  {
+   "output": 2,
+   "slots": 16,
+   "pivot_cap": 0,
+   "full_triples_per_slot": 4,
+   "sites": 64,
+   "exception_bits": 21504
+  },
+  {
+   "output": 3,
+   "slots": 12,
+   "pivot_cap": 0,
+   "full_triples_per_slot": 4,
+   "sites": 48,
+   "exception_bits": 14080
+  },
+  {
+   "output": 4,
+   "slots": 32,
+   "pivot_cap": 24,
+   "full_triples_per_slot": 4,
+   "sites": 32,
+   "exception_bits": 6656
+  },
+  {
+   "output": 5,
+   "slots": 31,
+   "pivot_cap": 24,
+   "full_triples_per_slot": 4,
+   "sites": 28,
+   "exception_bits": 4800
+  },
+  {
+   "output": 6,
+   "slots": 31,
+   "pivot_cap": 24,
+   "full_triples_per_slot": 4,
+   "sites": 28,
+   "exception_bits": 4800
+  },
+  {
+   "output": 7,
+   "slots": 32,
+   "pivot_cap": 24,
+   "full_triples_per_slot": 4,
+   "sites": 32,
+   "exception_bits": 6656
+  }
+ ],
+ "rank_failure_bits": 4796
+}

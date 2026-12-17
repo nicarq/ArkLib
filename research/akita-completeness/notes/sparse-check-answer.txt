@@ -1,0 +1,31 @@
+# Hidden quantifiers that could break this pointwise refutation
+
+I can't verify the internals of 2026/1983, so I'll take your arithmetic as given. These are the places where a pointwise refutation can fail to contradict the paper's completeness statement, roughly in order of how often they decide such disputes.
+
+**1. Order of quantifiers over the witness and setup.**
+The usual statement is: for every (x, w) in R, the probability over setup and challenges that the verifier accepts is at least 1 − ε. Here the setup is fixed first (a finite tape of XOF coefficients), and then the root, impulse positions and A3 realizations are tuned to that tape. That is *adaptive* completeness. If the paper only claims completeness for witnesses fixed before the setup is sampled, conditioning on the tape is not allowed. You would need one fixed witness that fails with non-negligible probability over the setup.
+
+**2. Mass of the bad event versus the claimed error ε.**
+Even if adaptivity is allowed, the unconditional failure probability is roughly Pr[tape] × 0.98. With coefficients in Z_q (q ≈ 2^32) and fixed earlier challenges, Pr[tape] may be around q^(−k) times the challenge-space mass. That refutes perfect or 1 − 2^(−λ) completeness only if it exceeds the paper's ε. Check whether ε is stated, and whether it is negligible or concrete.
+
+**3. Restrictions in the relation and the instance.**
+- Opening point 0 may be excluded, or sampled by the verifier from an extension field. If so, it is not an instance you get to choose.
+- A sparse root, or impulse witnesses, may violate a structural condition: a norm or ℓ∞ bound per block, a "well-formed or honestly committed" requirement, or a coefficient range in centered representatives mod q.
+- Batching or tensor randomness that you set to all-zero may be required to be nonzero or drawn from an exceptional set.
+
+**4. Prover-side retries.**
+If honest provers use rejection sampling, abort-and-restart, or re-randomize the decomposition, completeness is measured after the retries. A 98% per-attempt failure becomes irrelevant if fresh randomness is consumed on each try. The tape must also fix the prover's coins, not just the verifier's.
+
+**5. Independence and conditioning in the tail bound.** These are internal issues with your inequality rather than the paper.
+- **The α = 0.48 filter.** Var ≤ D/α suggests conditioning on an event of probability at least α. But then Pr(pass) ≤ Pr(¬event) + …, and Pr(¬event) could be up to 0.52, which would swamp the 1.93% bound. Confirm that α is a deterministic fraction, not a probability you need to union-bound.
+- **The mean bound.** The lower mean 31E − √((1/α − 1)·7D) is itself a one-sided deviation bound. Using it as an exact mean inside Cantelli double-counts slack unless its failure probability is added.
+- **The "independent" final challenge.** It must actually be independent given the transcript prefix. With one shared coefficient vector reused by prefix, verifier challenges derived via Fiat–Shamir are deterministic functions of everything prior.
+- **Ignoring x ≥ 244.** Dropping the overlapping positions must be monotone in the direction you need. ‖x‖² + 2⟨x, y⟩ is not monotone in the dropped blocks unless you lower-bound their cross terms too.
+
+**6. Modular wraparound.**
+Your energy comparisons assume integer representatives. With q = 2^32 − 99, lifts whose "image contributions cancel exactly" may cancel only mod q. Check that the formal residual is zero over Z, if the norm check is over Z.
+
+**7. Definition of the shared vector.**
+If the paper samples matrices independently, or salts by index, and the single-prefix reuse is only an implementation optimization, the security theorem may still hold for the idealized model. In that case your counterexample targets the instantiation, not the theorem.
+
+**Bottom line:** the most likely way the refutation misses the paper is items 1 and 2: adaptive choice of witness after the setup, and a conditioning event whose probability is below ε. After that, re-check how α enters your bound (item 5).

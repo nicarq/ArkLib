@@ -1,0 +1,17 @@
+test_affine_prefix_count (__main__.Placement.test_affine_prefix_count) ... ok
+test_crt_inverse (__main__.Placement.test_crt_inverse) ... ok
+test_dimension_controls (__main__.Placement.test_dimension_controls) ... ok
+test_full_arithmetic (__main__.Placement.test_full_arithmetic) ... ok
+test_no_cyclic_shortcut (__main__.Placement.test_no_cyclic_shortcut) ... ok
+test_no_hidden_overlap (__main__.Placement.test_no_hidden_overlap) ... ok
+test_offsets (__main__.Placement.test_offsets) ... ok
+test_scalar_dual_without_field_line (__main__.Placement.test_scalar_dual_without_field_line) ... ok
+test_shift_basis (__main__.Placement.test_shift_basis) ... ok
+test_translation_identity (__main__.Placement.test_translation_identity) ... ok
+test_whole_root_support (__main__.Placement.test_whole_root_support) ... ok
+test_windows (__main__.Placement.test_windows) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 5.081s
+
+OK

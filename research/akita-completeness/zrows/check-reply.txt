@@ -1,0 +1,13 @@
+**No fatal error if three conditions hold. The real risks are in the conditioning.**
+
+1. **Hölder bookkeeping is fine.** Splitting exp(t(P+P')) as ∏ exp(x_i·t(P+P')) gives the full tilt t in each comparison. Each image appears in only one comparison, so it gets t/x. The P-factor is the same in every comparison at the same ρ, and the weights put it back together exactly once. The per-pair exponents also check out: each pair contributes M_pair^{1/32}(1+χ²_i)^{1/32}. That gives M_row(32t)^{1/16} times the geometric mean over the 32 pairs, and AM–GM finishes it.
+
+2. **Dropping the indicator is fine.** E[1_G·f] = P(G)·E_unif f ≤ E_unif f because f ≥ 0. One condition: joint uniformity of the 16 images must hold conditional on G **and** on the fixed new inputs, not only on average.
+
+3. **Possible fatal point (conditioning):** "at fixed ρ" after the change of measure. The 1.001 density bound and the independence of the two rows given the offsets hold unconditionally. If ρ or the candidate is chosen from the same tape, conditioning on ρ can break both. Either change the measure before selecting ρ and sum over ρ explicitly (a union, not a conditional), or show that ρ depends only on the offsets.
+
+4. **Old integration with new factors fixed:** the bounds for earlier contributions must hold uniformly in the new inputs. A bound proven only on average over them is invalid here.
+
+5. **Reusing endpoint classes:** "m+S" is right only if S is the mass-weighted sum of χ². If S is the mean, the total is m(1+S). min(cap, ·)·m needs the cap to hold for each endpoint, not on average. Each setup's tilted transfer needs its own Hölder step with the class mass; don't charge m once and share it.
+
+6. **Bottom exception:** p·e^{2t(max−mean)} must use the same tilt as the moment it sits in (32t after the Hölder and CS steps, not 2t).

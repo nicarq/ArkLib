@@ -1,0 +1,60 @@
+{
+  "live_positions": [
+    5904,
+    1972
+  ],
+  "short_unit": {
+    "prime": 4294967197,
+    "order_mod_256": 64,
+    "sqrt_minus_one": 983270775,
+    "pairs": 1089
+  },
+  "setup": {
+    "max_independent_scalars": 8388608,
+    "uniform_bits": 201,
+    "ideal_iid_bits": 175
+  },
+  "sampler": {
+    "pool": 172,
+    "candidate_success_lower_ppm": 369205,
+    "failure_bits": 80
+  },
+  "admission": {
+    "energy_cap": 24200000,
+    "energy_failure_ppm": 967600,
+    "encoding_failure_ppm": 2577,
+    "pass_lower_ppm": 29823,
+    "joint_exhaustion_bits": 170
+  },
+  "sparse": {
+    "max_nonzero_ring_entries": 26,
+    "per_row_base_bits": 213,
+    "upper_T": 16989200,
+    "upper_source": 24159760,
+    "next_count_above_certificate": 24372648
+  },
+  "dense_monomial": {
+    "live_positions": 5904,
+    "per_row_bits": 754,
+    "max_log2_dictionary": 548,
+    "upper_Z": 4392576,
+    "upper_T": 15480000,
+    "upper_source": 24061248
+  },
+  "affine": {
+    "1": {
+      "baseline_T": 13440000,
+      "per_group_bits": 219,
+      "max_residual_at_zero_defect": 10760000,
+      "Z_if_E_worst": 6571328,
+      "max_residual_at_defect_128": 10366784
+    },
+    "12": {
+      "baseline_T": 11780000,
+      "per_group_bits": 218,
+      "max_residual_at_zero_defect": 12420000,
+      "Z_if_E_worst": 8231328,
+      "max_residual_at_defect_128": 12026784
+    }
+  }
+}

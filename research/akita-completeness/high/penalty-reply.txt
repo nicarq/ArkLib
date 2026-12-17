@@ -1,0 +1,31 @@
+Yes. You can keep part of the negative W term, and you never give up anything. The trick is a chord bound in a second variable.
+
+**Setup.** Put x = tR_j, y = t²B²W_j and D = y − x². Then D ≥ 0 because R² ≤ B²W. You need an upper bound on W_j. It holds because the digits are bounded: W_j ≤ W_max, so y ≤ Y := t²B²W_max. Since x² ≤ y, you also get |x| ≤ s := √Y.
+
+**Step 1: chord bound.** The function y ↦ e^{−ay} is convex. On [x², Y] it lies below its chord, so
+
+  e^{x−ay} ≤ e^{x−ax²}·(1 − θD),  with θ = (1 − e^{−a(Y−x²)})/(Y−x²).
+
+The function g(u) = (1 − e^{−au})/u decreases in u, so θ ≥ κ := (1 − e^{−aY})/Y. Also 1 − κD ≥ e^{−aY} > 0.
+
+**Step 2: separate the factors.** On |x| ≤ s, e^{x−ax²} ≥ L := e^{−s−as²}. Combine this with your global bound e^{x−ax²} ≤ 1 + x + C(a)x²:
+
+  e^{x−ay} ≤ 1 + x + C(a)x² − κL·D.
+
+Substitute D back and take expectations:
+
+  E exp(tR_j − a t²B²W_j) ≤ 1 + t·ER_j + t²[(C(a) + κL)·ER_j² − κL·B²·EW_j].
+
+**What you gain.** The new bracket equals your old one, C(a)·ER_j², minus κL·(B²EW_j − ER_j²). That difference is never negative, so the bound is never worse. It is strictly better when B²EW_j is much larger than ER_j², that is, when the Cauchy–Schwarz bound R² ≤ B²W is loose on average. For small Y, κL = a(1 − O(√Y)), so the effective bracket is about
+
+  (C(a) + a)·ER_j² − a·B²·EW_j.
+
+You already compute ER_j² through Fourier derivatives, and EW_j is a plain second moment of m_j + AX_j. So the extra term is cheap.
+
+**Caveats.**
+- The method needs a finite Y. Without an upper bound on y, the inequality e^{x−ay} ≤ 1 + x + c·x² − λ(y − x²) fails for every λ > 0 as y → ∞. If the worst-case W_max makes s too large at the t you need, replace y by min(y, Y₀). Then you need a lower bound on E min(W_j, W₀) instead of EW_j.
+- Taking the product over the 512 blocks and using log(1 + u) ≤ u gives
+  log E ≤ Σ_j [t·ER_j + t²((C(a) + κL)·ER_j² − κL·B²·EW_j)].
+  You can then optimise over a and t together. A larger a now also lowers the bound through the −a·B²·EW_j term, not only through C(a).
+
+I didn't use the IACR search, because this is a pointwise convexity argument.

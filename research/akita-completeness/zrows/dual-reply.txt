@@ -1,0 +1,17 @@
+**Verdict:** the bottom‑layer step (finding the bad endpoints u) holds. Two steps need more work: the move from per‑pair bounds to the whole partial, and the bookkeeping that gives 2^-123.
+
+**Steps that hold**
+- **Atom ≤ 2^-12:** the coset is closed under even shifts mod 16 on each lane, and t has a nonzero coefficient on some K component. Fixing all other coordinates leaves at least 8^4 distinct values, since 14 < q.
+- **Pair bound (τ − 2^-12)²:** first require ΔL₁ ≠ 0. Then ΔL₂ falls on span(ΔL₁) with probability ≤ 2^-12, because that span is the kernel of some functional t′.
+- **Determinant argument:** det(D₁(u), D₂(u)) has degree ≤ 6 and equals det(ΔL₁, ΔL₂) ≠ 0 at the low corner. The event "det(u) = 0 and det ≢ 0" does not depend on t, so it covers all t at once. Averaging over samples first, then over u, is valid. "Bad u" depends only on the distribution, so it doesn't matter that u comes from a transcript built on these samples.
+
+**Gaps**
+1. **Mass:** 6·2^24/q^4 ≈ 2^-101.4, not 2^-123. Group sources can have different mid/high maps, so bad sets differ by group and pair. A union over 64 groups × 16 pairs gives ≈ 2^-91.4, unless the distributions are identical.
+2. **Hölder across pairs:** per‑pair bounds don't give a bound on the whole partial. Counterexample: if Z₂ = Z₁, each pair is uniform but the pair together is not. Lows cover all 128 coordinates and mid/high mix lanes, so pairs are correlated. Fix: run the pair argument conditioned on the other pairs' data. Schwartz–Zippel still averages over samples, so the 6/|K| bound survives.
+3. **Recurrence:** collision bounds only control averages of Fourier coefficients, not single ones. The recurrence must average over the six other axes v, uniform in K and independent of the samples. Fold steps where v_i or 1 − v_i is 0 add about 12/|K|.
+4. **u must range over K³:** if u ∈ F_q³, the bound becomes vacuous.
+
+**Improvements**
+- **Raise τ:** the bad mass is 6/(|K|(τ − 2^-12)²). With τ = ½ that is 24/|K| ≈ 2^-123.4, which may be where your number comes from. Letting τ → 1 gives ≈ 2^-125.4 if the recurrence tolerates large per‑group collision.
+- **One sample per fixed t** has degree 3, so E_u coll_t(u) ≤ 2^-12 + 3/|K| with no 2^24 loss. This only helps where the downstream bound is linear in u.
+- **Floor:** with mid = −low and high constant, W(u) loses all randomness on {eq_low(u) = eq_mid(u)}. That set has mass about 1/|K| ≈ 2^-128. So a mass near 1/|K| can't be removed without assumptions on mid/high; only the constant can shrink.

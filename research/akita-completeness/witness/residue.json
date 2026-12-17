@@ -1,0 +1,18 @@
+{
+  "L4": {
+    "worst_nonparity_fourier_upper": "472957097713/500000000000000",
+    "fresh_low_per_scalar_upper": "171322556740640159/500000000000000",
+    "selected_low_per_scalar_upper": "13813474676898549/40000000000000",
+    "conditional_packed_low_upper": 19802998,
+    "conditional_packed_high_upper": 469357,
+    "conditional_packed_digits_upper": 20272354
+  },
+  "L5": {
+    "worst_nonparity_fourier_upper": "236478792157/250000000000000",
+    "fresh_low_per_scalar_upper": "85661278536250921/250000000000000",
+    "selected_low_per_scalar_upper": "174031399743502151/500000000000000",
+    "conditional_packed_low_upper": 9979657,
+    "conditional_packed_high_upper": 797276,
+    "conditional_packed_digits_upper": 10776933
+  }
+}

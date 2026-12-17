@@ -1,0 +1,448 @@
+{
+ "uniform_reference_mean_9_rows": 9335089,
+ "uniform_reference_mean_11_rows": 11409553,
+ "threshold": 14200000,
+ "classes": [
+  {
+   "strong": 2,
+   "endpoint_bits": 0,
+   "ideal_bits": 175,
+   "bands": [
+    {
+     "band": 16,
+     "tilt": 212,
+     "uniform_bits": 224,
+     "charged_bits": 200
+    },
+    {
+     "band": 32,
+     "tilt": 211,
+     "uniform_bits": 220,
+     "charged_bits": 212
+    },
+    {
+     "band": 40,
+     "tilt": 202,
+     "uniform_bits": 206,
+     "charged_bits": 215
+    },
+    {
+     "band": 44,
+     "tilt": 187,
+     "uniform_bits": 192,
+     "charged_bits": 211
+    },
+    {
+     "band": 46,
+     "tilt": 181,
+     "uniform_bits": 185,
+     "charged_bits": 208
+    },
+    {
+     "band": 48,
+     "tilt": 170,
+     "uniform_bits": 174,
+     "charged_bits": 201
+    },
+    {
+     "band": 49,
+     "tilt": 163,
+     "uniform_bits": 169,
+     "charged_bits": 198
+    },
+    {
+     "band": 50,
+     "tilt": 157,
+     "uniform_bits": 163,
+     "charged_bits": 194
+    },
+    {
+     "band": 51,
+     "tilt": 157,
+     "uniform_bits": 159,
+     "charged_bits": 191
+    },
+    {
+     "band": 52,
+     "tilt": 151,
+     "uniform_bits": 155,
+     "charged_bits": 188
+    },
+    {
+     "band": -1,
+     "tilt": 115,
+     "uniform_bits": 100,
+     "charged_bits": 202
+    },
+    {
+     "band": -2,
+     "tilt": 121,
+     "uniform_bits": 109,
+     "charged_bits": 198
+    },
+    {
+     "band": -3,
+     "tilt": 133,
+     "uniform_bits": 122,
+     "charged_bits": 199
+    },
+    {
+     "band": -4,
+     "tilt": 145,
+     "uniform_bits": 134,
+     "charged_bits": 201
+    },
+    {
+     "band": -5,
+     "tilt": 151,
+     "uniform_bits": 143,
+     "charged_bits": 201
+    },
+    {
+     "band": -6,
+     "tilt": 157,
+     "uniform_bits": 149,
+     "charged_bits": 198
+    },
+    {
+     "band": -7,
+     "tilt": 157,
+     "uniform_bits": 151,
+     "charged_bits": 193
+    },
+    {
+     "band": -8,
+     "tilt": 163,
+     "uniform_bits": 153,
+     "charged_bits": 188
+    },
+    {
+     "band": -9,
+     "tilt": 163,
+     "uniform_bits": 154,
+     "charged_bits": 189
+    }
+   ]
+  },
+  {
+   "strong": 1,
+   "endpoint_bits": 60,
+   "ideal_bits": 197,
+   "bands": [
+    {
+     "band": 16,
+     "tilt": 203,
+     "uniform_bits": 168,
+     "charged_bits": 209
+    },
+    {
+     "band": 32,
+     "tilt": 202,
+     "uniform_bits": 165,
+     "charged_bits": 222
+    },
+    {
+     "band": 40,
+     "tilt": 193,
+     "uniform_bits": 155,
+     "charged_bits": 229
+    },
+    {
+     "band": 44,
+     "tilt": 181,
+     "uniform_bits": 145,
+     "charged_bits": 228
+    },
+    {
+     "band": 46,
+     "tilt": 169,
+     "uniform_bits": 139,
+     "charged_bits": 227
+    },
+    {
+     "band": 48,
+     "tilt": 163,
+     "uniform_bits": 131,
+     "charged_bits": 222
+    },
+    {
+     "band": 49,
+     "tilt": 157,
+     "uniform_bits": 128,
+     "charged_bits": 221
+    },
+    {
+     "band": 50,
+     "tilt": 151,
+     "uniform_bits": 123,
+     "charged_bits": 218
+    },
+    {
+     "band": 51,
+     "tilt": 145,
+     "uniform_bits": 120,
+     "charged_bits": 216
+    },
+    {
+     "band": 52,
+     "tilt": 145,
+     "uniform_bits": 117,
+     "charged_bits": 214
+    },
+    {
+     "band": -1,
+     "tilt": 103,
+     "uniform_bits": 73,
+     "charged_bits": 238
+    },
+    {
+     "band": -2,
+     "tilt": 109,
+     "uniform_bits": 79,
+     "charged_bits": 231
+    },
+    {
+     "band": -3,
+     "tilt": 121,
+     "uniform_bits": 89,
+     "charged_bits": 229
+    },
+    {
+     "band": -4,
+     "tilt": 133,
+     "uniform_bits": 98,
+     "charged_bits": 228
+    },
+    {
+     "band": -5,
+     "tilt": 139,
+     "uniform_bits": 106,
+     "charged_bits": 227
+    },
+    {
+     "band": -6,
+     "tilt": 145,
+     "uniform_bits": 110,
+     "charged_bits": 223
+    },
+    {
+     "band": -7,
+     "tilt": 145,
+     "uniform_bits": 112,
+     "charged_bits": 218
+    },
+    {
+     "band": -8,
+     "tilt": 145,
+     "uniform_bits": 113,
+     "charged_bits": 212
+    },
+    {
+     "band": -9,
+     "tilt": 151,
+     "uniform_bits": 114,
+     "charged_bits": 213
+    }
+   ]
+  },
+  {
+   "strong": 0,
+   "endpoint_bits": 122,
+   "ideal_bits": 207,
+   "bands": [
+    {
+     "band": 16,
+     "tilt": 200,
+     "uniform_bits": 110,
+     "charged_bits": 219
+    },
+    {
+     "band": 32,
+     "tilt": 199,
+     "uniform_bits": 108,
+     "charged_bits": 233
+    },
+    {
+     "band": 40,
+     "tilt": 183,
+     "uniform_bits": 101,
+     "charged_bits": 243
+    },
+    {
+     "band": 44,
+     "tilt": 171,
+     "uniform_bits": 95,
+     "charged_bits": 245
+    },
+    {
+     "band": 46,
+     "tilt": 159,
+     "uniform_bits": 91,
+     "charged_bits": 246
+    },
+    {
+     "band": 48,
+     "tilt": 153,
+     "uniform_bits": 86,
+     "charged_bits": 243
+    },
+    {
+     "band": 49,
+     "tilt": 147,
+     "uniform_bits": 84,
+     "charged_bits": 244
+    },
+    {
+     "band": 50,
+     "tilt": 141,
+     "uniform_bits": 81,
+     "charged_bits": 242
+    },
+    {
+     "band": 51,
+     "tilt": 137,
+     "uniform_bits": 79,
+     "charged_bits": 241
+    },
+    {
+     "band": 52,
+     "tilt": 131,
+     "uniform_bits": 77,
+     "charged_bits": 240
+    },
+    {
+     "band": -1,
+     "tilt": 91,
+     "uniform_bits": 45,
+     "charged_bits": 274
+    },
+    {
+     "band": -2,
+     "tilt": 95,
+     "uniform_bits": 50,
+     "charged_bits": 267
+    },
+    {
+     "band": -3,
+     "tilt": 107,
+     "uniform_bits": 57,
+     "charged_bits": 262
+    },
+    {
+     "band": -4,
+     "tilt": 119,
+     "uniform_bits": 63,
+     "charged_bits": 259
+    },
+    {
+     "band": -5,
+     "tilt": 125,
+     "uniform_bits": 68,
+     "charged_bits": 255
+    },
+    {
+     "band": -6,
+     "tilt": 131,
+     "uniform_bits": 70,
+     "charged_bits": 249
+    },
+    {
+     "band": -7,
+     "tilt": 131,
+     "uniform_bits": 72,
+     "charged_bits": 244
+    },
+    {
+     "band": -8,
+     "tilt": 131,
+     "uniform_bits": 73,
+     "charged_bits": 238
+    },
+    {
+     "band": -9,
+     "tilt": 137,
+     "uniform_bits": 73,
+     "charged_bits": 238
+    }
+   ]
+  }
+ ],
+ "groups": [
+  {
+   "pair": [
+    0,
+    1
+   ],
+   "blocked": [
+    170,
+    180,
+    190,
+    200,
+    210,
+    220
+   ],
+   "reserve": []
+  },
+  {
+   "pair": [
+    2,
+    3
+   ],
+   "blocked": [
+    171,
+    181,
+    191,
+    201,
+    211,
+    221
+   ],
+   "reserve": []
+  },
+  {
+   "pair": [
+    4,
+    5
+   ],
+   "blocked": [
+    162,
+    172,
+    182,
+    192,
+    202,
+    212,
+    222
+   ],
+   "reserve": [
+    164,
+    165,
+    166
+   ]
+  },
+  {
+   "pair": [
+    6,
+    7
+   ],
+   "blocked": [
+    163,
+    173,
+    183,
+    193,
+    203,
+    213,
+    223
+   ],
+   "reserve": [
+    167,
+    168,
+    169
+   ]
+  }
+ ],
+ "extra_bits": 181,
+ "joint_bits": 175,
+ "fractions_of_170_millionths": 21486,
+ "leftover": 9400848,
+ "reference_upper": 9380448,
+ "over_reference": 20400
+}

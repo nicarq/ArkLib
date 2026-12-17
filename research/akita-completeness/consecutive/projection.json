@@ -1,0 +1,1273 @@
+{
+  "query": "random linear map on affine subspace uniform conditioned linear observations CRT ring module lattice",
+  "page": 1,
+  "limit": 3,
+  "total_results": 50,
+  "next_page": 2,
+  "next_page_url": "http://192.168.1.112:8765/v1/graph/search?q=random+linear+map+on+affine+subspace+uniform+conditioned+linear+observations+CRT+ring+module+lattice&limit=3&page=2&snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+  "snapshot": "f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+  "coverage": {
+    "cohort": "superneo-plus-recent-iacr-9000-v1",
+    "papers": 9001,
+    "claims": 261563,
+    "status": "research preview"
+  },
+  "ranking": {
+    "method": "bm25+denseon+graph",
+    "rrf_k": 60,
+    "candidates_per_method": 100,
+    "starting_claims": 50,
+    "reserved_graph_papers": 0
+  },
+  "results": [
+    {
+      "rank": 1,
+      "id": "2026/2420",
+      "title": "Provable Subexponential Algorithms for Module-SIS and Module-LWE",
+      "pdf_sha256": "f861b91d1917b3e0a5e20aa90109d20606ad96febdf48d2b24e10f27a7f7d126",
+      "source_url": "https://eprint.iacr.org/2026/2420",
+      "download_url": "http://192.168.1.112:8765/v1/papers/2026/2420/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+      "route": "matched_claim",
+      "score_type": "claim_rrf",
+      "score": 0.03047794966520434,
+      "path": [],
+      "claims": [
+        {
+          "claim_id": "324eefcfc98077e729230566c19940bd64aec181ba2976eae885a89ee9af5d10",
+          "paper_id": "2026/2420",
+          "subject": "Provable Subexponential Algorithms for Module-SIS and Module-LWE",
+          "relation": "proves",
+          "object": "CRT-supported dual-label image distribution",
+          "attribution": "this paper",
+          "qualifiers": "For uniform A′ ∈ Rq^(k×ℓ) and fixed α ∈ Rq^k with CRT support S, A′†α is uniform on the supported subgroup V_S^ℓ of size q^(δℓ|S|), where δ = ord_(2d)(q).",
+          "evidence": [
+            {
+              "chunk_id": "b5bc05b5508f6d8730bd5d98d063d736d47fe39e29bf4c7e588fe5b376a43ae9",
+              "page": 9,
+              "quote": "Lemma 9 (Conditional image). For every fixed α ∈ Rk q with CRT support S, the vector A′†α is uniform on V S ℓ .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2420/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=9",
+              "source_page_url": "https://eprint.iacr.org/2026/2420.pdf#page=9"
+            },
+            {
+              "chunk_id": "65d34dae5d55bb04b639f879566347b70a24079c0e40af6963af8f369e936986",
+              "page": 4,
+              "quote": "Then A′†α is uniform, but only on the subgroup V S ℓ , of size q δℓ|S|, where δ = ord2d(q) is the residue degree (Lemma 9).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2420/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=4",
+              "source_page_url": "https://eprint.iacr.org/2026/2420.pdf#page=4"
+            }
+          ]
+        },
+        {
+          "claim_id": "b1d1e5262025d0106d77615a048ad5a336c320c8164e02e77194dc244fdf7034",
+          "paper_id": "2026/2420",
+          "subject": "Provable Subexponential Algorithms for Module-SIS and Module-LWE",
+          "relation": "proves",
+          "object": "CRT-support arithmetic uncertainty principle",
+          "attribution": "this paper",
+          "qualifiers": "For R = Z[x]/(x^d+1), d a power of two, odd prime q, residue degree δ, S ⊆ [g] and nonzero f ∈ R vanishing modulo all CRT factors outside S, ∥f∥ ≥ q^(1−δ|S|/d). This compensates for sparse dual labels' reduced image randomness.",
+          "evidence": [
+            {
+              "chunk_id": "b5bc05b5508f6d8730bd5d98d063d736d47fe39e29bf4c7e588fe5b376a43ae9",
+              "page": 9,
+              "quote": "Lemma 10 (Arithmetic uncertainty principle). Let S ⊆ [g] and let 0 ̸= f ∈ R satisfy (f mod q)ν = 0 for all ν /∈ S. Then ∥f∥ ≥ q 1−δ|S|/d .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2420/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=9",
+              "source_page_url": "https://eprint.iacr.org/2026/2420.pdf#page=9"
+            },
+            {
+              "chunk_id": "65d34dae5d55bb04b639f879566347b70a24079c0e40af6963af8f369e936986",
+              "page": 4,
+              "quote": "An arithmetic uncertainty principle (Lemma 10) compensates: a nonzero f ∈ R that vanishes modulo every pν with ν /∈ S has norm at least λS := q 1−δ|S|/d, because q d−δ|S| divides its algebraic norm.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2420/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=4",
+              "source_page_url": "https://eprint.iacr.org/2026/2420.pdf#page=4"
+            }
+          ]
+        }
+      ],
+      "supporting_claims": [
+        {
+          "claim_id": "223de7a51469ef216e890881774d2e5cb07e1c42c947d4872f10c2eedb6bd5f8",
+          "paper_id": "2026/2420",
+          "subject": "Provable Subexponential Algorithms for Module-SIS and Module-LWE",
+          "relation": "uses technique",
+          "object": "equal-degree CRT decomposition for odd prime moduli",
+          "attribution": "this paper",
+          "qualifiers": "The module analysis uses power-of-two cyclotomic rings and the equal-degree decomposition for odd prime q; it does not impose a residue-degree condition. Composite or ramified moduli would require different support analysis, and other cyclotomics incur ring-dependent distortion.",
+          "evidence": [
+            {
+              "chunk_id": "ec8c938050a96b893deb47a1f345f663d260678918e8072e2ac70dacc8147703",
+              "page": 26,
+              "quote": "Other cyclotomic rings would lose a ring-dependent distortion factor. Prime moduli give the equal-degree CRT decomposition used throughout. Composite or ramified moduli would require a different support analysis. No condition on the residue degree is needed.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2420/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=26",
+              "source_page_url": "https://eprint.iacr.org/2026/2420.pdf#page=26"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:324eefcfc98077e729230566c19940bd64aec181ba2976eae885a89ee9af5d10",
+              "kind": "assertion",
+              "label": "Provable Subexponential Algorithms for Module-SIS and Module-LWE proves CRT-supported dual-label image distribution"
+            },
+            {
+              "id": "concept:9013a22d7c3f15555d8b59a6a6d5649a508055741e35cb8062e16dfe0c047e5b",
+              "kind": "paper_concept",
+              "label": "Provable Subexponential Algorithms for Module-SIS and Module-LWE"
+            },
+            {
+              "id": "assertion:223de7a51469ef216e890881774d2e5cb07e1c42c947d4872f10c2eedb6bd5f8",
+              "kind": "assertion",
+              "label": "Provable Subexponential Algorithms for Module-SIS and Module-LWE uses technique equal-degree CRT decomposition for odd prime moduli"
+            }
+          ]
+        },
+        {
+          "claim_id": "b5950125defd116ae8ed8df0f368d5fa62470482d8fb32089947063f5b8afc27",
+          "paper_id": "2026/2420",
+          "subject": "Provable Subexponential Algorithms for Module-SIS and Module-LWE",
+          "relation": "proposes",
+          "object": "finite shifted Gaussian sampler",
+          "attribution": "this paper",
+          "qualifiers": "For full-rank Γ ⊂ R^b with rational basis, c ∈ Q^b, rational s² > 0, s ≥ η1/2(Γ), and integer K ≥ 1, deterministic computation using ⌈log M⌉+2K+10 uniform random bits outputs a distribution within e^(−K) statistical distance of DΓ,s,c; M is bounded by the paper's enumeration bound.",
+          "evidence": [
+            {
+              "chunk_id": "779693d676926826ded4cb8c767e05625ed8df5c99cd684a345846178de2f511",
+              "page": 13,
+              "quote": "Lemma 17 (Finite shifted sampler). Let Γ ⊂ R b be a full-rank lattice with a rational basis, let c ∈ Qb and s 2 ∈ Q>0 with s ≥ η1/2(Γ), and let K ≥ 1 be an integer. There is a deterministic algorithm that, given ⌈log M⌉ + 2K + 10 uniform random bits, where M is bounded in (4), outputs a vector of Γ whose law is within statistical distance e −K of DΓ,s,c.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2420/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=13",
+              "source_page_url": "https://eprint.iacr.org/2026/2420.pdf#page=13"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:324eefcfc98077e729230566c19940bd64aec181ba2976eae885a89ee9af5d10",
+              "kind": "assertion",
+              "label": "Provable Subexponential Algorithms for Module-SIS and Module-LWE proves CRT-supported dual-label image distribution"
+            },
+            {
+              "id": "concept:9013a22d7c3f15555d8b59a6a6d5649a508055741e35cb8062e16dfe0c047e5b",
+              "kind": "paper_concept",
+              "label": "Provable Subexponential Algorithms for Module-SIS and Module-LWE"
+            },
+            {
+              "id": "assertion:b5950125defd116ae8ed8df0f368d5fa62470482d8fb32089947063f5b8afc27",
+              "kind": "assertion",
+              "label": "Provable Subexponential Algorithms for Module-SIS and Module-LWE proposes finite shifted Gaussian sampler"
+            }
+          ]
+        },
+        {
+          "claim_id": "f9a26059412f9afa583d1998c42aab8b2bc464b4d49bfb6b140876ad4e4c464f",
+          "paper_id": "2026/2420",
+          "subject": "Provable Subexponential Algorithms for Module-SIS and Module-LWE",
+          "relation": "proposes",
+          "object": "smooth systematic-lattice Gaussian–Wagner sampler",
+          "attribution": "this paper",
+          "qualifiers": "Combines the Ducas–Engelberts–Loyer walk, Han–Gao–Hu random prime-index auxiliary lattices, projection of prefix lattices, width-matched per-level primes and a finite enumeration sampler, yielding worst-case bit-complexity bounds.",
+          "evidence": [
+            {
+              "chunk_id": "4d829e75ae6099c8abb28b20531b7a435747d7c24114663403387ba3b0c0d805",
+              "page": 12,
+              "quote": "We use the lattice walk of [DEL25] with the random prime-index auxiliary lattices of [HGH26]. We make two changes. First, the prefix conditions are derived from a single assumption on the last lattice, by projection. Second, each level gets its own prime, matched to its width, so that an explicit shifted sampler based on deterministic enumeration has subexponential cost. This gives worst-case bit-complexity bounds.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2420/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=12",
+              "source_page_url": "https://eprint.iacr.org/2026/2420.pdf#page=12"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:324eefcfc98077e729230566c19940bd64aec181ba2976eae885a89ee9af5d10",
+              "kind": "assertion",
+              "label": "Provable Subexponential Algorithms for Module-SIS and Module-LWE proves CRT-supported dual-label image distribution"
+            },
+            {
+              "id": "concept:9013a22d7c3f15555d8b59a6a6d5649a508055741e35cb8062e16dfe0c047e5b",
+              "kind": "paper_concept",
+              "label": "Provable Subexponential Algorithms for Module-SIS and Module-LWE"
+            },
+            {
+              "id": "assertion:f9a26059412f9afa583d1998c42aab8b2bc464b4d49bfb6b140876ad4e4c464f",
+              "kind": "assertion",
+              "label": "Provable Subexponential Algorithms for Module-SIS and Module-LWE proposes smooth systematic-lattice Gaussian–Wagner sampler"
+            }
+          ]
+        },
+        {
+          "claim_id": "6eaf074c467f316e06a6ff8065b37c24b7df2d44c941a52cce154bbc0937fd40",
+          "paper_id": "2026/2420",
+          "subject": "Provable Subexponential Algorithms for Module-SIS and Module-LWE",
+          "relation": "solves",
+          "object": "decision and search Module-LWE",
+          "attribution": "this paper",
+          "qualifiers": "For uniform A over R = Z[x]/(x^d+1), power-of-two d, odd prime q of any residue degree, fixed k, ℓ ≥ 1, n = kd, m = (k+ℓ)d, ln(q/√n) = (ln n)^(b+o(1)), 0 ≤ a < b, σ ≥ 1 and fixed ξ > 0: every secret and every error independent of A with Pr[∥e∥ > σ√m] = o(1) and ln(2+σ) = (ln n)^(a+o(1)) are allowed. Decision has error o(1) on both distributions and search succeeds with probability 1−o(1), using the given k+ℓ ring samples; error coordinates need not be independent. Worst-case time and space are 2^((1/(2(b−a))+ξ)n/ln ln n).",
+          "evidence": [
+            {
+              "chunk_id": "280d9e4a14cfe9576dc10d6c4ed0f49098ca1f3bd9a7dd54e8e7c2183c68ba2b",
+              "page": 3,
+              "quote": "Decision and search Module-LWE (Theorems 6 and 7): distinguish (A, A† s+e) from uniform, and recover s. This holds for every secret, and for every error independent of A with ∥e∥ ≤ σ √ m with probability 1 − o(1), where ln(2 + σ) = (ln n) a+o(1). The worst-case time is 2 (1/(2(b−a))+ξ)n/ ln ln n, and there is no condition on the residue degree of q.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2420/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=3",
+              "source_page_url": "https://eprint.iacr.org/2026/2420.pdf#page=3"
+            },
+            {
+              "chunk_id": "6ed5654ec599713e6b5c05c8da181f2ff1d689c7a4e159810471e27d6c03a686",
+              "page": 1,
+              "quote": "Success is 1 − o(1) using only the given k + ℓ ring samples; error coordinates need not be independent.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2420/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=1",
+              "source_page_url": "https://eprint.iacr.org/2026/2420.pdf#page=1"
+            },
+            {
+              "chunk_id": "bfcf21b161ae7b268cb166a75f835c9e28440f1bd6f35b1808f5b6b572e5f3d3",
+              "page": 21,
+              "quote": "Theorem 6 (Decision Module-LWE). In the setting of (7), for every ξ > 0 there is a randomized algorithm that distinguishes (A, A† s + e) from (A, u), with u uniform, with error probability o(1) on both. Its worst-case time and space are 2 (1/(2(b−a))+ξ)n/ ln ln n.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2420/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=21",
+              "source_page_url": "https://eprint.iacr.org/2026/2420.pdf#page=21"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:324eefcfc98077e729230566c19940bd64aec181ba2976eae885a89ee9af5d10",
+              "kind": "assertion",
+              "label": "Provable Subexponential Algorithms for Module-SIS and Module-LWE proves CRT-supported dual-label image distribution"
+            },
+            {
+              "id": "concept:9013a22d7c3f15555d8b59a6a6d5649a508055741e35cb8062e16dfe0c047e5b",
+              "kind": "paper_concept",
+              "label": "Provable Subexponential Algorithms for Module-SIS and Module-LWE"
+            },
+            {
+              "id": "assertion:6eaf074c467f316e06a6ff8065b37c24b7df2d44c941a52cce154bbc0937fd40",
+              "kind": "assertion",
+              "label": "Provable Subexponential Algorithms for Module-SIS and Module-LWE solves decision and search Module-LWE"
+            }
+          ]
+        },
+        {
+          "claim_id": "22b3c82eb752dafe2a7cdc3babd7d8fc9977491ad478ce1851eb2dcdbac4c6dc",
+          "paper_id": "2026/2420",
+          "subject": "Provable Subexponential Algorithms for Module-SIS and Module-LWE",
+          "relation": "solves",
+          "object": "one-ring-sample narrow Module-LWE",
+          "attribution": "this paper",
+          "qualifiers": "For prime q = n^(κ+o(1)), κ > 1/2, fixed B ≥ 1 and ξ > 0, fixed pairs satisfying ∥s∥²+∥e∥² ≤ B²(k+1)d, d → ∞ through powers of two, ℓ = 1, k = ⌈ln ln d⌉ and n = kd: decision and search use one ring sample, giving d = (1+o(1))n/ln ln n scalar responses, in worst-case time and space 2^((1/2+ξ)n/ln ln n).",
+          "evidence": [
+            {
+              "chunk_id": "d05054b1a113c87fbb333cf1ff2084df97a58ca259503974a9250f5ae5aa43f2",
+              "page": 23,
+              "quote": "Sublinear samples. For d → ∞ through powers of two, take ℓ = 1 and k = ⌈ln ln d⌉. Then d = (1 + o(1))n/ ln ln n scalar samples suffice, Υ = (κ − 2 + o(1))ln n/(k + 1), 1 and the time is 2 (1/2+ξ)n/ ln ln n.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2420/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=23",
+              "source_page_url": "https://eprint.iacr.org/2026/2420.pdf#page=23"
+            },
+            {
+              "chunk_id": "6ed5654ec599713e6b5c05c8da181f2ff1d689c7a4e159810471e27d6c03a686",
+              "page": 1,
+              "quote": "In particular, for polynomial prime q = n κ+o(1) , κ > 1/2, one ring sample and growing rank suffice for decision and search in time and space 2 (1/2+ξ)n/ ln ln n when the sample supplies (1 +o(1))n/ ln ln n scalar responses.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2420/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=1",
+              "source_page_url": "https://eprint.iacr.org/2026/2420.pdf#page=1"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:324eefcfc98077e729230566c19940bd64aec181ba2976eae885a89ee9af5d10",
+              "kind": "assertion",
+              "label": "Provable Subexponential Algorithms for Module-SIS and Module-LWE proves CRT-supported dual-label image distribution"
+            },
+            {
+              "id": "concept:9013a22d7c3f15555d8b59a6a6d5649a508055741e35cb8062e16dfe0c047e5b",
+              "kind": "paper_concept",
+              "label": "Provable Subexponential Algorithms for Module-SIS and Module-LWE"
+            },
+            {
+              "id": "assertion:22b3c82eb752dafe2a7cdc3babd7d8fc9977491ad478ce1851eb2dcdbac4c6dc",
+              "kind": "assertion",
+              "label": "Provable Subexponential Algorithms for Module-SIS and Module-LWE solves one-ring-sample narrow Module-LWE"
+            }
+          ]
+        },
+        {
+          "claim_id": "832be885ec7eb10403884d440d731eb18fe511a6c6447183fdfc045b44f6c42f",
+          "paper_id": "2026/2420",
+          "subject": "Provable Subexponential Algorithms for Module-SIS and Module-LWE",
+          "relation": "extends",
+          "object": "Gaussian–Wagner sampling for module matrices",
+          "attribution": "this paper",
+          "qualifiers": "Extends the Ducas–Engelberts–Loyer unstructured Gaussian-sampling framework to power-of-two cyclotomic rings and every residue degree of the prime modulus.",
+          "evidence": [
+            {
+              "chunk_id": "6ed5654ec599713e6b5c05c8da181f2ff1d689c7a4e159810471e27d6c03a686",
+              "page": 1,
+              "quote": "We extend it to module matrices over power-of-two cyclotomic rings, for every residue degree of the prime modulus.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2420/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=1",
+              "source_page_url": "https://eprint.iacr.org/2026/2420.pdf#page=1"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:324eefcfc98077e729230566c19940bd64aec181ba2976eae885a89ee9af5d10",
+              "kind": "assertion",
+              "label": "Provable Subexponential Algorithms for Module-SIS and Module-LWE proves CRT-supported dual-label image distribution"
+            },
+            {
+              "id": "concept:9013a22d7c3f15555d8b59a6a6d5649a508055741e35cb8062e16dfe0c047e5b",
+              "kind": "paper_concept",
+              "label": "Provable Subexponential Algorithms for Module-SIS and Module-LWE"
+            },
+            {
+              "id": "assertion:832be885ec7eb10403884d440d731eb18fe511a6c6447183fdfc045b44f6c42f",
+              "kind": "assertion",
+              "label": "Provable Subexponential Algorithms for Module-SIS and Module-LWE extends Gaussian–Wagner sampling for module matrices"
+            }
+          ]
+        },
+        {
+          "claim_id": "dd0eadc9c5cdea1bcf7e68185d0a38fa83b6cadf4e04141b02ec15f4c12e6d1d",
+          "paper_id": "2026/2420",
+          "subject": "Provable Subexponential Algorithms for Module-SIS and Module-LWE",
+          "relation": "reports",
+          "object": "finite algebraic regression checks",
+          "attribution": "this paper",
+          "qualifiers": "Checks 640 adjoint identities, 1898 CRT image-rank and support instances, 15044 nonzero lifts against the uncertainty inequality, and 4800 scalar-search, narrow-search and affine identities, for (d,q) = (1,3),(2,3),(2,5),(4,3),(4,5),(4,17),(8,3),(8,17). These tests do not formally verify the theorems.",
+          "evidence": [
+            {
+              "chunk_id": "ed9aa3e9650e10906b258185fbdb2c6b6b54185e3ce19c9dc60fa6705ef8e609",
+              "page": 32,
+              "quote": "Exact finite algebra. Using integer modular arithmetic, exact Gaussian elimination and polynomial remainders, the script checks 640 adjoint identities, 1898 CRT image-rank and support instances, 15044 nonzero integer lifts against the uncertainty inequality, and 4800 scalar-search, narrow-search and affine identities. The rings have (d, q) = (1, 3),(2, 3),(2, 5),(4, 3),(4, 5),(4, 17),(8, 3),(8, 17).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2420/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=32",
+              "source_page_url": "https://eprint.iacr.org/2026/2420.pdf#page=32"
+            },
+            {
+              "chunk_id": "ed9aa3e9650e10906b258185fbdb2c6b6b54185e3ce19c9dc60fa6705ef8e609",
+              "page": 32,
+              "quote": "None of these finite tests constitutes formal verification of the theorems.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2420/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=32",
+              "source_page_url": "https://eprint.iacr.org/2026/2420.pdf#page=32"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:324eefcfc98077e729230566c19940bd64aec181ba2976eae885a89ee9af5d10",
+              "kind": "assertion",
+              "label": "Provable Subexponential Algorithms for Module-SIS and Module-LWE proves CRT-supported dual-label image distribution"
+            },
+            {
+              "id": "concept:9013a22d7c3f15555d8b59a6a6d5649a508055741e35cb8062e16dfe0c047e5b",
+              "kind": "paper_concept",
+              "label": "Provable Subexponential Algorithms for Module-SIS and Module-LWE"
+            },
+            {
+              "id": "assertion:dd0eadc9c5cdea1bcf7e68185d0a38fa83b6cadf4e04141b02ec15f4c12e6d1d",
+              "kind": "assertion",
+              "label": "Provable Subexponential Algorithms for Module-SIS and Module-LWE reports finite algebraic regression checks"
+            }
+          ]
+        },
+        {
+          "claim_id": "9b72778b25fbbe1585dc49c3e0faf77ed2ae5c39a5c100ca8ef87c8a16382daa",
+          "paper_id": "2026/2420",
+          "subject": "Provable Subexponential Algorithms for Module-SIS and Module-LWE",
+          "relation": "solves",
+          "object": "homogeneous Module-SIS∞ and module SIS×",
+          "attribution": "this paper",
+          "qualifiers": "For R = Z[x]/(x^d+1), d a power of two, odd prime q, uniform A, fixed k, ℓ ≥ 1 and b, c, ξ > 0, n = kd, m = (k+ℓ)d and ln(q/√n) = (ln n)^(b+o(1)), finds Az = 0 mod q with z nonzero modulo q, ∥z∥∞ ≤ q/(ln n)^c and ∥z∥ ≤ √m q/(ln n)^c, with probability 1−o(1). Worst-case time and space are 2^((1/(2b)+ξ)n/ln ln n). No inhomogeneous result is claimed.",
+          "evidence": [
+            {
+              "chunk_id": "0102c63136e6c7269a252e4b5c6bce22b59f67f35faf30b25391424587f8279b",
+              "page": 19,
+              "quote": "Theorem 5 (Module-SIS∞). Fix integers k, ℓ ≥ 1 and reals b, c, ξ > 0. For d a power of two let n = kd, m = (k + ℓ)d, let q be prime with ln(q/√ n) = (ln n) b+o(1), and let β = q/(ln n) c . There is a randomized algorithm that, given a uniform A ∈ R q , solves k×(k+ℓ) MSIS∞ kℓqβ with probability 1 − o(1). Its worst-case time and space are 2 (1/(2b)+ξ)n/ ln ln n.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2420/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=19",
+              "source_page_url": "https://eprint.iacr.org/2026/2420.pdf#page=19"
+            },
+            {
+              "chunk_id": "280d9e4a14cfe9576dc10d6c4ed0f49098ca1f3bd9a7dd54e8e7c2183c68ba2b",
+              "page": 3,
+              "quote": "The Module-SIS output is also nonzero modulo q and has Euclidean norm at most √ m q/(ln n) c ; see Corollary 5. No inhomogeneous-MSIS result is claimed.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2420/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=3",
+              "source_page_url": "https://eprint.iacr.org/2026/2420.pdf#page=3"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:324eefcfc98077e729230566c19940bd64aec181ba2976eae885a89ee9af5d10",
+              "kind": "assertion",
+              "label": "Provable Subexponential Algorithms for Module-SIS and Module-LWE proves CRT-supported dual-label image distribution"
+            },
+            {
+              "id": "concept:9013a22d7c3f15555d8b59a6a6d5649a508055741e35cb8062e16dfe0c047e5b",
+              "kind": "paper_concept",
+              "label": "Provable Subexponential Algorithms for Module-SIS and Module-LWE"
+            },
+            {
+              "id": "assertion:9b72778b25fbbe1585dc49c3e0faf77ed2ae5c39a5c100ca8ef87c8a16382daa",
+              "kind": "assertion",
+              "label": "Provable Subexponential Algorithms for Module-SIS and Module-LWE solves homogeneous Module-SIS∞ and module SIS×"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "id": "2026/2357",
+      "title": "Rare-Event Decorrelation for Linear Tests of Low-Complexity Pseudorandom Functions",
+      "pdf_sha256": "e8a7e188275a9673dc3d4c26a28179dfbb3c864a83f399b80e429ec78e45322a",
+      "source_url": "https://eprint.iacr.org/2026/2357",
+      "download_url": "http://192.168.1.112:8765/v1/papers/2026/2357/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+      "route": "matched_claim",
+      "score_type": "claim_rrf",
+      "score": 0.028474711270410194,
+      "path": [],
+      "claims": [
+        {
+          "claim_id": "2a612db002109e0a0b277f1a8747efb65f7f1ebd4b3ba3de5ef9d29d9a095289",
+          "paper_id": "2026/2357",
+          "subject": "Rare-Event Decorrelation for Linear Tests of Low-Complexity Pseudorandom Functions",
+          "relation": "uses technique",
+          "object": "adaptive affine-map coupling",
+          "attribution": "this paper",
+          "qualifiers": "Used for the Ball et al. candidate's adaptive theorem with few affine relations: pointwise estimates are summed over query-tree leaves, then a uniform affine map is coupled to one with a uniform invertible linear part along the adaptive affine span.",
+          "evidence": [
+            {
+              "chunk_id": "5a8490ba2dcc40f55df12f1123dd2c75bb09dafad806d3a7501ee99b1c5da2b5",
+              "page": 30,
+              "quote": "The pointwise estimate can be summed over the leaves of an adaptive query tree without a multiplicative factor for the number of leaves. We then couple the uniform affine map to a uniform invertible one along the adaptively chosen affine span.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2357/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=30",
+              "source_page_url": "https://eprint.iacr.org/2026/2357.pdf#page=30"
+            }
+          ]
+        }
+      ],
+      "supporting_claims": [
+        {
+          "claim_id": "47c3feca365ecf7c48e9dfc7e607156aa6c4c782b8402f9210efcc404ac20c10",
+          "paper_id": "2026/2357",
+          "subject": "Rare-Event Decorrelation for Linear Tests of Low-Complexity Pseudorandom Functions",
+          "relation": "proves security",
+          "object": "quasipolynomial-query linear-test resistance of Ball et al. affine-map/XOR-of-TRIBES candidate",
+          "attribution": "this paper",
+          "qualifiers": "For balanced parameters, any fixed a∈(0,1), and q≤2^{a(log₂λ)²} distinct non-adaptive chosen queries with arbitrary affine dependencies, every nonzero output parity has absolute bias at most exp(−λ^{1−a−o(1)}). Information-theoretic, without computational hardness assumptions; not full strong-PRF security.",
+          "evidence": [
+            {
+              "chunk_id": "a85f8ddbfdf257884bf3470d1beca752d75c23d184b0bc2df25a9f481f97f91d",
+              "page": 3,
+              "quote": "For every fixed a ∈ (0, 1),\n\nq ≤ 2 a(log2 λ) 2 =⇒ Bias(x1, . . . , xq) ≤ exp(−λ 1−a−o(1)).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2357/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=3",
+              "source_page_url": "https://eprint.iacr.org/2026/2357.pdf#page=3"
+            },
+            {
+              "chunk_id": "5c0d1d7f0e41999ab7932d4267e212aadeeab58ed2b7ad339c2920764751cc6a",
+              "page": 21,
+              "quote": "Uniformly over every q ≤ Qa and every set of q distinct chosen queries,",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2357/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=21",
+              "source_page_url": "https://eprint.iacr.org/2026/2357.pdf#page=21"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:2a612db002109e0a0b277f1a8747efb65f7f1ebd4b3ba3de5ef9d29d9a095289",
+              "kind": "assertion",
+              "label": "Rare-Event Decorrelation for Linear Tests of Low-Complexity Pseudorandom Functions uses technique adaptive affine-map coupling"
+            },
+            {
+              "id": "concept:928ee127ae6d3037f3d0d99a53c6f6d7cf4a13694857a7c79ececa63ca512b2b",
+              "kind": "paper_concept",
+              "label": "Rare-Event Decorrelation for Linear Tests of Low-Complexity Pseudorandom Functions"
+            },
+            {
+              "id": "assertion:47c3feca365ecf7c48e9dfc7e607156aa6c4c782b8402f9210efcc404ac20c10",
+              "kind": "assertion",
+              "label": "Rare-Event Decorrelation for Linear Tests of Low-Complexity Pseudorandom Functions proves security quasipolynomial-query linear-test resistance of Ball et al. affine-map/XOR-of-TRIBES candidate"
+            }
+          ]
+        },
+        {
+          "claim_id": "e5ba6293d5d8789fdcda2730357fd4bbd6ed18f94c201189f1cf64f0249276a6",
+          "paper_id": "2026/2357",
+          "subject": "Rare-Event Decorrelation for Linear Tests of Low-Complexity Pseudorandom Functions",
+          "relation": "proves security",
+          "object": "key-length query/bias tradeoff for Ball et al. affine-map/XOR-of-TRIBES candidate",
+          "attribution": "this paper",
+          "qualifiers": "For balanced parameters, fixed αq,ρ>0 with 16αq+4ρ<1 and sufficiently large κ, every set of q≤2^{αq(log₂κ)²} distinct non-adaptive chosen queries has parity bias at most 2^{−κ^ρ}. Information-theoretic linear tests, unrestricted affine dependencies, and no computational hardness assumption.",
+          "evidence": [
+            {
+              "chunk_id": "5c0d1d7f0e41999ab7932d4267e212aadeeab58ed2b7ad339c2920764751cc6a",
+              "page": 21,
+              "quote": "In key-length notation, if αq, ρ > 0 are fixed and 16αq + 4ρ < 1, then for all sufficiently large κ,\n\nq ≤ 2 αq(log2 κ) 2 =⇒ Bias(x1, . . . , xq) ≤ 2 −κ ρ .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2357/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=21",
+              "source_page_url": "https://eprint.iacr.org/2026/2357.pdf#page=21"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:2a612db002109e0a0b277f1a8747efb65f7f1ebd4b3ba3de5ef9d29d9a095289",
+              "kind": "assertion",
+              "label": "Rare-Event Decorrelation for Linear Tests of Low-Complexity Pseudorandom Functions uses technique adaptive affine-map coupling"
+            },
+            {
+              "id": "concept:928ee127ae6d3037f3d0d99a53c6f6d7cf4a13694857a7c79ececa63ca512b2b",
+              "kind": "paper_concept",
+              "label": "Rare-Event Decorrelation for Linear Tests of Low-Complexity Pseudorandom Functions"
+            },
+            {
+              "id": "assertion:e5ba6293d5d8789fdcda2730357fd4bbd6ed18f94c201189f1cf64f0249276a6",
+              "kind": "assertion",
+              "label": "Rare-Event Decorrelation for Linear Tests of Low-Complexity Pseudorandom Functions proves security key-length query/bias tradeoff for Ball et al. affine-map/XOR-of-TRIBES candidate"
+            }
+          ]
+        },
+        {
+          "claim_id": "374b35e99e9c438274ec1fc104e9713db7691f4eb1433f390e48c6ae3450f8a2",
+          "paper_id": "2026/2357",
+          "subject": "Rare-Event Decorrelation for Linear Tests of Low-Complexity Pseudorandom Functions",
+          "relation": "proves security",
+          "object": "polynomial-query linear-test resistance of Ball et al. affine-map/XOR-of-TRIBES candidate",
+          "attribution": "this paper",
+          "qualifiers": "For balanced ℓ=λ, mn=λ, N=λ², 2⁻ⁿ=Θ(log λ/λ), and κ=N²+N=Θ(λ⁴), every fixed C>0 and every q≤λ^C distinct non-adaptive chosen queries, every nonzero output parity has absolute bias at most exp(−Ω_C(λ)), without rank or affine-dependency restrictions. Information-theoretic; no computational hardness assumption or full strong-PRF guarantee.",
+          "evidence": [
+            {
+              "chunk_id": "a85f8ddbfdf257884bf3470d1beca752d75c23d184b0bc2df25a9f481f97f91d",
+              "page": 3,
+              "quote": "For the balanced parameters of Ball et al., ℓ = λ, mn = λ, N = λ 2 , and 2 −n = Θ(︂ log λ λ )︂ , and the key length is κ = N2 + N = Θ(λ 4 ).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2357/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=3",
+              "source_page_url": "https://eprint.iacr.org/2026/2357.pdf#page=3"
+            },
+            {
+              "chunk_id": "a85f8ddbfdf257884bf3470d1beca752d75c23d184b0bc2df25a9f481f97f91d",
+              "page": 3,
+              "quote": "For every fixed C > 0, uniformly over every set of q ≤ λ C distinct chosen queries, Bias(x1, . . . , xq) ≤ exp(−ΩC(λ)), with no restriction on the rank or affine-dependence structure of the queries.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2357/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=3",
+              "source_page_url": "https://eprint.iacr.org/2026/2357.pdf#page=3"
+            },
+            {
+              "chunk_id": "3542b755e7347174f83a1285eb37c2a852bb7459ca033f4e70ddb058d1539ea1",
+              "page": 8,
+              "quote": "Our main linear-test result is informationtheoretic for the specified class of tests.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2357/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=8",
+              "source_page_url": "https://eprint.iacr.org/2026/2357.pdf#page=8"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:2a612db002109e0a0b277f1a8747efb65f7f1ebd4b3ba3de5ef9d29d9a095289",
+              "kind": "assertion",
+              "label": "Rare-Event Decorrelation for Linear Tests of Low-Complexity Pseudorandom Functions uses technique adaptive affine-map coupling"
+            },
+            {
+              "id": "concept:928ee127ae6d3037f3d0d99a53c6f6d7cf4a13694857a7c79ececa63ca512b2b",
+              "kind": "paper_concept",
+              "label": "Rare-Event Decorrelation for Linear Tests of Low-Complexity Pseudorandom Functions"
+            },
+            {
+              "id": "assertion:374b35e99e9c438274ec1fc104e9713db7691f4eb1433f390e48c6ae3450f8a2",
+              "kind": "assertion",
+              "label": "Rare-Event Decorrelation for Linear Tests of Low-Complexity Pseudorandom Functions proves security polynomial-query linear-test resistance of Ball et al. affine-map/XOR-of-TRIBES candidate"
+            }
+          ]
+        },
+        {
+          "claim_id": "5c0ffd94cc3d82dfde5bdfea3224a147dd52086461c170b1ea9a558f98d494ea",
+          "paper_id": "2026/2357",
+          "subject": "Rare-Event Decorrelation for Linear Tests of Low-Complexity Pseudorandom Functions",
+          "relation": "proves security",
+          "object": "exactly unbiased nonrelation linear tests of Boyle et al. Sipser-noise candidate",
+          "attribution": "this paper",
+          "qualifiers": "For any fixed public sample tuple and nonzero linear attack vector u with Σ_i u_i x_i≠0, averaging over independent uniform secret s makes the output-parity bias exactly zero. Information-theoretic, with no computational hardness assumption; the attack may be selected after observing the samples.",
+          "evidence": [
+            {
+              "chunk_id": "209d85080d72e9c883ed595d773c589285e772708a6fc05823546c9b7fdc04b9",
+              "page": 22,
+              "quote": "If ∑︁ i uixi ̸= 0, then",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2357/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=22",
+              "source_page_url": "https://eprint.iacr.org/2026/2357.pdf#page=22"
+            },
+            {
+              "chunk_id": "209d85080d72e9c883ed595d773c589285e772708a6fc05823546c9b7fdc04b9",
+              "page": 22,
+              "quote": "because the expectation over the uniform s vanishes. Thus only coefficient vectors in the linear relation space of the public samples can contribute.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2357/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=22",
+              "source_page_url": "https://eprint.iacr.org/2026/2357.pdf#page=22"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:2a612db002109e0a0b277f1a8747efb65f7f1ebd4b3ba3de5ef9d29d9a095289",
+              "kind": "assertion",
+              "label": "Rare-Event Decorrelation for Linear Tests of Low-Complexity Pseudorandom Functions uses technique adaptive affine-map coupling"
+            },
+            {
+              "id": "concept:928ee127ae6d3037f3d0d99a53c6f6d7cf4a13694857a7c79ececa63ca512b2b",
+              "kind": "paper_concept",
+              "label": "Rare-Event Decorrelation for Linear Tests of Low-Complexity Pseudorandom Functions"
+            },
+            {
+              "id": "assertion:5c0ffd94cc3d82dfde5bdfea3224a147dd52086461c170b1ea9a558f98d494ea",
+              "kind": "assertion",
+              "label": "Rare-Event Decorrelation for Linear Tests of Low-Complexity Pseudorandom Functions proves security exactly unbiased nonrelation linear tests of Boyle et al. Sipser-noise candidate"
+            }
+          ]
+        },
+        {
+          "claim_id": "592821deec457f833c8f91355a337255a5b9da027ab7d7a278bdd012b541b7a7",
+          "paper_id": "2026/2357",
+          "subject": "Rare-Event Decorrelation for Linear Tests of Low-Complexity Pseudorandom Functions",
+          "relation": "uses technique",
+          "object": "second-moment bound before conditioning on invertibility",
+          "attribution": "this paper",
+          "qualifiers": "For the Ball et al. candidate, independent uniform matrix row blocks are combined before conditioning the shared matrix on invertibility; directly conditioning a signed expectation can destroy cancellation.",
+          "evidence": [
+            {
+              "chunk_id": "96da0a53e5664435fb19a5fe564a9f44fb377e25584d8ba9fd78669a6372285c",
+              "page": 18,
+              "quote": "We therefore first use a second moment to bound ER[|z(R)|], multiply this bound across independent blocks, and only then condition on invertibility.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2357/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=18",
+              "source_page_url": "https://eprint.iacr.org/2026/2357.pdf#page=18"
+            },
+            {
+              "chunk_id": "1cee677edb7a66d9856e6b1668bb5c444a170733fbf969021ae4d694fa00e0c2",
+              "page": 6,
+              "quote": "Only after this multiplication do we condition the matrix on invertibility, which costs a constant factor because a uniform binary matrix is invertible with constant probability.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2357/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=6",
+              "source_page_url": "https://eprint.iacr.org/2026/2357.pdf#page=6"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:2a612db002109e0a0b277f1a8747efb65f7f1ebd4b3ba3de5ef9d29d9a095289",
+              "kind": "assertion",
+              "label": "Rare-Event Decorrelation for Linear Tests of Low-Complexity Pseudorandom Functions uses technique adaptive affine-map coupling"
+            },
+            {
+              "id": "concept:928ee127ae6d3037f3d0d99a53c6f6d7cf4a13694857a7c79ececa63ca512b2b",
+              "kind": "paper_concept",
+              "label": "Rare-Event Decorrelation for Linear Tests of Low-Complexity Pseudorandom Functions"
+            },
+            {
+              "id": "assertion:592821deec457f833c8f91355a337255a5b9da027ab7d7a278bdd012b541b7a7",
+              "kind": "assertion",
+              "label": "Rare-Event Decorrelation for Linear Tests of Low-Complexity Pseudorandom Functions uses technique second-moment bound before conditioning on invertibility"
+            }
+          ]
+        },
+        {
+          "claim_id": "efa3ba033d9ef1f216d4a65eef164fadf5743f9438086ee38b7609e4ec59ddb6",
+          "paper_id": "2026/2357",
+          "subject": "Rare-Event Decorrelation for Linear Tests of Low-Complexity Pseudorandom Functions",
+          "relation": "proves",
+          "object": "rare-event decorrelation theorem for arbitrary local predicates",
+          "attribution": "this paper",
+          "qualifiers": "For independent uniform block-coordinate samples and distinct nonzero binary linear forms, let pφ be the local-event probability, βφ=(1−pφ)^m, and t the least integer at least 1 with qβφ(2pφ)^t ≤ 1/4. If 1/3 ≤ βφ ≤ 2/3, pφ ≤ 1/8, tpφ ≤ 1/10, and t ≤ m/2, the absolute correlation is at most (15/16)^(1/2^t).",
+          "evidence": [
+            {
+              "chunk_id": "2b62840c9e0a80768ee35c4591ea23add4fec50f2d083fc5884c8ddc70d55a87",
+              "page": 14,
+              "quote": "Theorem 4.6 (Rare-event decorrelation). Assume 1 3 ≤ βφ ≤ 2 3 and pφ ≤ 8 1 . Let L1, . . . , Lq : V → F2 be distinct nonzero linear forms, let t = tq(φ), and suppose tpφ ≤ 10 and t ≤ 1 m 2 .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2357/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=14",
+              "source_page_url": "https://eprint.iacr.org/2026/2357.pdf#page=14"
+            },
+            {
+              "chunk_id": "db5e8801ca06020cf7a1458be9fe1752df7a950038a7ad41873ac8913976ca7b",
+              "page": 11,
+              "quote": "For s ≥ 1, let ts(φ) be the least integer t ≥ 1 satisfying sβφ(2pφ) t ≤ 4 1 .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2357/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=11",
+              "source_page_url": "https://eprint.iacr.org/2026/2357.pdf#page=11"
+            },
+            {
+              "chunk_id": "2b62840c9e0a80768ee35c4591ea23add4fec50f2d083fc5884c8ddc70d55a87",
+              "page": 14,
+              "quote": "⃓ ⃓ ⃓ ⃓ ⃓ E [︄∏︂ i=1 q hφ,m(Yi) ]︄⃓ ⃓ ⃓ ⃓ ⃓ ≤ η 1/2 t , η := 15 16 .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2357/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=14",
+              "source_page_url": "https://eprint.iacr.org/2026/2357.pdf#page=14"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:2a612db002109e0a0b277f1a8747efb65f7f1ebd4b3ba3de5ef9d29d9a095289",
+              "kind": "assertion",
+              "label": "Rare-Event Decorrelation for Linear Tests of Low-Complexity Pseudorandom Functions uses technique adaptive affine-map coupling"
+            },
+            {
+              "id": "concept:928ee127ae6d3037f3d0d99a53c6f6d7cf4a13694857a7c79ececa63ca512b2b",
+              "kind": "paper_concept",
+              "label": "Rare-Event Decorrelation for Linear Tests of Low-Complexity Pseudorandom Functions"
+            },
+            {
+              "id": "assertion:efa3ba033d9ef1f216d4a65eef164fadf5743f9438086ee38b7609e4ec59ddb6",
+              "kind": "assertion",
+              "label": "Rare-Event Decorrelation for Linear Tests of Low-Complexity Pseudorandom Functions proves rare-event decorrelation theorem for arbitrary local predicates"
+            }
+          ]
+        },
+        {
+          "claim_id": "631e03d5b3c7c254fc98381e0e2a3a070114fa4c9d0a73eea7e7dbc2914864f0",
+          "paper_id": "2026/2357",
+          "subject": "Rare-Event Decorrelation for Linear Tests of Low-Complexity Pseudorandom Functions",
+          "relation": "proves security",
+          "object": "quasipolynomial-sample linear-attack resistance of Boyle et al. Sipser-noise candidate",
+          "attribution": "this paper",
+          "qualifiers": "For balanced tuning pλ=Θ(1/λ), βλ∈[1/3,2/3], nλ=Θ(λ² log λ), every fixed 0<ε<2 and Q≤2^{(2−ε)(log₂λ)²} independent uniform public samples, with probability at least 1−2^{−Ω(nλ)} every nonzero output-parity attack simultaneously has absolute bias at most exp(−λ^{ε−o(1)}), even if its coefficients are selected after seeing all samples. Information-theoretic; no hardness assumption, and not full weak-PRF security. Extension to the conjectured subexponential regime remains open.",
+          "evidence": [
+            {
+              "chunk_id": "209d85080d72e9c883ed595d773c589285e772708a6fc05823546c9b7fdc04b9",
+              "page": 22,
+              "quote": "We assume the standard balanced tuning, for which pλ = Θ(1/λ) and 1 3 ≤ βλ := (1 − pλ) mλ ≤ 2 3 for all sufficiently large λ.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2357/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=22",
+              "source_page_url": "https://eprint.iacr.org/2026/2357.pdf#page=22"
+            },
+            {
+              "chunk_id": "209d85080d72e9c883ed595d773c589285e772708a6fc05823546c9b7fdc04b9",
+              "page": 22,
+              "quote": "Theorem 6.1 (Quasipolynomial linear tests for the Sipser-based family). Fix 0 < ε < 2 and let Q ≤ 2 (2−ε)(log2 λ) 2 . Let x1, . . . , xQ ← F 2 nλ be independent and uniform. With probability 1 − 2 −Ω(nλ) over these public samples, simultaneously for every nonzero u ∈ F 2 Q ,",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2357/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=22",
+              "source_page_url": "https://eprint.iacr.org/2026/2357.pdf#page=22"
+            },
+            {
+              "chunk_id": "a85f8ddbfdf257884bf3470d1beca752d75c23d184b0bc2df25a9f481f97f91d",
+              "page": 3,
+              "quote": "≤ exp(−λ ε−o(1)).\n\n(4)\n\nThe attack vector may be chosen after seeing the entire sample tuple. This establishes linear-attack resistance in this quasipolynomial-sample regime. Extending the guarantee to the conjectured subexponential weak-PRF regime remains open.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2357/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=3",
+              "source_page_url": "https://eprint.iacr.org/2026/2357.pdf#page=3"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:2a612db002109e0a0b277f1a8747efb65f7f1ebd4b3ba3de5ef9d29d9a095289",
+              "kind": "assertion",
+              "label": "Rare-Event Decorrelation for Linear Tests of Low-Complexity Pseudorandom Functions uses technique adaptive affine-map coupling"
+            },
+            {
+              "id": "concept:928ee127ae6d3037f3d0d99a53c6f6d7cf4a13694857a7c79ececa63ca512b2b",
+              "kind": "paper_concept",
+              "label": "Rare-Event Decorrelation for Linear Tests of Low-Complexity Pseudorandom Functions"
+            },
+            {
+              "id": "assertion:631e03d5b3c7c254fc98381e0e2a3a070114fa4c9d0a73eea7e7dbc2914864f0",
+              "kind": "assertion",
+              "label": "Rare-Event Decorrelation for Linear Tests of Low-Complexity Pseudorandom Functions proves security quasipolynomial-sample linear-attack resistance of Boyle et al. Sipser-noise candidate"
+            }
+          ]
+        },
+        {
+          "claim_id": "04a6c07b0a2df5f682c2c2380af769757aff73baf3150d6fd4bef00607703d17",
+          "paper_id": "2026/2357",
+          "subject": "Rare-Event Decorrelation for Linear Tests of Low-Complexity Pseudorandom Functions",
+          "relation": "proves security",
+          "object": "adaptive statistical security with few affine relations for Ball et al. candidate",
+          "attribution": "this paper",
+          "qualifiers": "For balanced parameters, sufficiently large λ, fixed γ∈(0,1), and an arbitrary computationally unbounded adaptive oracle adversary making q≤(1−γ)N=(1−γ)λ² distinct queries, if every root-to-leaf query path has affine-relation dimension at most c*λ/log λ for an absolute c*>0, its random-function distinguishing advantage is at most exp(−Ω(λ)). No hardness assumption.",
+          "evidence": [
+            {
+              "chunk_id": "8caee7d7f76d37591404dab65f9bcae9c158068c603042c4f63718545ea53680",
+              "page": 27,
+              "quote": "Theorem 8.1 (Adaptive statistical security with few affine relations). Fix γ ∈ (0, 1). There is an absolute constant c∗ > 0 such that, for the balanced BDEKRS parameters and all sufficiently large λ, the following holds. Let A be an arbitrary computationally unbounded adaptive adversary making at most q ≤ (1−γ)N = (1 − γ)λ 2 distinct queries. Suppose that on every root-to-leaf path of its query tree the affine relation space of the queried points has dimension at most ν ≤ c∗λ/ log λ. Then\n\nAdvFBDEKRS (A) ≤ exp(−Ω(λ)).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2357/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=27",
+              "source_page_url": "https://eprint.iacr.org/2026/2357.pdf#page=27"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:2a612db002109e0a0b277f1a8747efb65f7f1ebd4b3ba3de5ef9d29d9a095289",
+              "kind": "assertion",
+              "label": "Rare-Event Decorrelation for Linear Tests of Low-Complexity Pseudorandom Functions uses technique adaptive affine-map coupling"
+            },
+            {
+              "id": "concept:928ee127ae6d3037f3d0d99a53c6f6d7cf4a13694857a7c79ececa63ca512b2b",
+              "kind": "paper_concept",
+              "label": "Rare-Event Decorrelation for Linear Tests of Low-Complexity Pseudorandom Functions"
+            },
+            {
+              "id": "assertion:04a6c07b0a2df5f682c2c2380af769757aff73baf3150d6fd4bef00607703d17",
+              "kind": "assertion",
+              "label": "Rare-Event Decorrelation for Linear Tests of Low-Complexity Pseudorandom Functions proves security adaptive statistical security with few affine relations for Ball et al. candidate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "id": "2026/098",
+      "title": "Structured Module Lattice-based Cryptography",
+      "pdf_sha256": "57e18804a03564f658b7572c9d6888170b9aeed5c81b367e77307ba3202846e5",
+      "source_url": "https://eprint.iacr.org/2026/098",
+      "download_url": "http://192.168.1.112:8765/v1/papers/2026/098/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+      "route": "matched_claim",
+      "score_type": "claim_rrf",
+      "score": 0.02399425287356322,
+      "path": [],
+      "claims": [
+        {
+          "claim_id": "489c1e9322a52316f1b622453e2b6d6ca9b60d4c6767288730ad8af6dbd38f23",
+          "paper_id": "2026/098",
+          "subject": "Structured Module Lattice-based Cryptography :: RR-LWR",
+          "relation": "improves on",
+          "object": "Saber-style Module-LWR matrix sampling and transformation",
+          "attribution": "this paper",
+          "qualifiers": "For a power-of-two modulus q, radical Ring-LWR reduces uniform matrix-sampling randomness by factor k. If a coefficient-ring extension is used for polynomial NTTs, matrix transformation needs k rather than k² NTTs; Saber does not precompute the matrix in the NTT domain.",
+          "evidence": [
+            {
+              "chunk_id": "5b3e8185ac978621720e7fac6eb517e74c82282a9eb68ee3eafff3e9f58d3fb8",
+              "page": 13,
+              "quote": "Taking the design from Saber [DKR+20], selecting a power-of-two q, and replacing Module-LWR by Ring-LWR based on Sq,n,k would reduce the randomness required the (uniform) matrix sampling by a factor k.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/098/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=13",
+              "source_page_url": "https://eprint.iacr.org/2026/098.pdf#page=13"
+            },
+            {
+              "chunk_id": "5b3e8185ac978621720e7fac6eb517e74c82282a9eb68ee3eafff3e9f58d3fb8",
+              "page": 13,
+              "quote": "if a coefficient ring extension is used to apply NTTs to the polynomial multiplications, only k as opposed to k 2 NTTs are required to transform the matrix to NTT domain.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/098/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=13",
+              "source_page_url": "https://eprint.iacr.org/2026/098.pdf#page=13"
+            }
+          ]
+        },
+        {
+          "claim_id": "16277a89e599390577d8297c3950612904028e37d23b77ea0d605f1fb1c8f1ba",
+          "paper_id": "2026/098",
+          "subject": "Structured Module Lattice-based Cryptography :: RR-LWE",
+          "relation": "argues security based on",
+          "object": "standard Ring-LWE and ideal-lattice hardness",
+          "attribution": "this paper",
+          "qualifiers": "The authors argue security for properly instantiated RR-LWE at sufficiently large dimension kn, conditional on the corresponding Ring-LWE and lattice hardness assumptions and suitable secret and error sampling; this is not a proof of concrete hardness for every practical distribution or parameter set. The Ring-LWE model supplies polynomially many samples for search or decision distinguishing.",
+          "evidence": [
+            {
+              "chunk_id": "1e5bda61c5ba35606c0e3dd141df8a4c2168ff37370949da859db7fa08ab029e",
+              "page": 9,
+              "quote": "As shown in [Pei16b], we note that sampling small coefficients in the first representation would not necessarily give rise to a secure instance of Ring-LWE due to the distortion when mapping from the canonical embedding (see Section 4.1 for more details).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/098/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=9",
+              "source_page_url": "https://eprint.iacr.org/2026/098.pdf#page=9"
+            },
+            {
+              "chunk_id": "1e5bda61c5ba35606c0e3dd141df8a4c2168ff37370949da859db7fa08ab029e",
+              "page": 9,
+              "quote": "the security assumption of RR-LWE is standard Ring-LWE",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/098/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=9",
+              "source_page_url": "https://eprint.iacr.org/2026/098.pdf#page=9"
+            },
+            {
+              "chunk_id": "7b0c38b08ad830badb30f0a6631557756a7d717a2426b19c97b7defbb6e8429d",
+              "page": 11,
+              "quote": "As such we can conclude that the secret sampling and error distribution used result in a secure instance of Ring-LWE (for large enough dimensions). We can thus follow the usual approach (e.g. as is done for 2-power cyclotomics) and derive the security of that of generic lattice problems of dimension kn.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/098/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=11",
+              "source_page_url": "https://eprint.iacr.org/2026/098.pdf#page=11"
+            }
+          ]
+        },
+        {
+          "claim_id": "f7baf990e5405852eff2c409afb9cd0649eb4e586e5a5958a091ae208bf7cf12",
+          "paper_id": "2026/098",
+          "subject": "Structured Module Lattice-based Cryptography :: RR-LWE",
+          "relation": "uses technique",
+          "object": "radical-extension ring representation and structured matrix",
+          "attribution": "this paper",
+          "qualifiers": "S(q,n,k) is isomorphic to (Zq[y]/(y^n + 1))[x]/(x^k − y − 2); its matrix uses k rather than k² uniformly random cyclotomic-ring elements, with NTT arithmetic in the cyclotomic subring.",
+          "evidence": [
+            {
+              "chunk_id": "bd15ab4c893d5147d367aaa018dbc48aac6a045a1c9e27158647d526b64739fa",
+              "page": 7,
+              "quote": "Sq,n,k := Zq[x]/((x k − 2)n + 1) ∼= (Zq[y]/(y n + 1)[x]) /(x k − y − 2), (5)",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/098/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=7",
+              "source_page_url": "https://eprint.iacr.org/2026/098.pdf#page=7"
+            },
+            {
+              "chunk_id": "506e518273c49fa88835fa4fe9e35d0dd283b777c8eaa9960d34fc3928d06f31",
+              "page": 8,
+              "quote": "That is, the matrix $\\mathbf { a }$ consists of $k$ as opposed to $k ^ { 2 }$ uniformly random elements in the cyclotomic ring.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/098/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=8",
+              "source_page_url": "https://eprint.iacr.org/2026/098.pdf#page=8"
+            },
+            {
+              "chunk_id": "506e518273c49fa88835fa4fe9e35d0dd283b777c8eaa9960d34fc3928d06f31",
+              "page": 8,
+              "quote": "All operations in this matrix multiplication take place in the cyclotomic ring $\\mathbf { Z } _ { q } [ y ] / ( y ^ { n } + 1 )$ and can use Number-Theoretic Transforms, while the multiplications with $( y + 2 )$ are a result of the reduction modulo $x ^ { k } - y - 2 .$",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/098/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=8",
+              "source_page_url": "https://eprint.iacr.org/2026/098.pdf#page=8"
+            }
+          ]
+        },
+        {
+          "claim_id": "4bf515dc664e5d815d4ff61ae1da67fa76e440a4b4a0c7eb8aa525e19c5db56e",
+          "paper_id": "2026/098",
+          "subject": "Structured Module Lattice-based Cryptography :: RR-LWE",
+          "relation": "reduces",
+          "object": "ML-KEM-768 matrix sampling randomness",
+          "attribution": "this paper",
+          "qualifiers": "Example n = 256, k = 3 and q = 3329: rejection sampling uses approximately 1,418 uniformly random bytes on average versus 4,253 for ML-KEM-768, about a factor of three.",
+          "evidence": [
+            {
+              "chunk_id": "506e518273c49fa88835fa4fe9e35d0dd283b777c8eaa9960d34fc3928d06f31",
+              "page": 8,
+              "quote": "The matrix requires about $1 4 1 8$ uniformly random bytes on average (using rejection sampling) to generate all $a _ { i }$ for the ML-KEM prime $q \\, = \\, 3 3 2 9 ,$ whereas ML-KEM-768 requires $4 2 5 3$ bytes on average: a reduction by a factor of $k = 3 .$",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/098/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=8",
+              "source_page_url": "https://eprint.iacr.org/2026/098.pdf#page=8"
+            }
+          ]
+        },
+        {
+          "claim_id": "b45bc0d12369c8afed0689624ad7ba0f0b60eb9a3cbc22109be25165b5fbd119",
+          "paper_id": "2026/098",
+          "subject": "Structured Module Lattice-based Cryptography :: BRM-LWE",
+          "relation": "uses technique",
+          "object": "cyclotomic Ring-LWE block structure",
+          "attribution": "this paper",
+          "qualifiers": "For k = k0 + k1, with k0 the selected largest power of two and k1 the remainder, the top-left k0 × k0 block has shared Ring-LWE structure; all entries outside the block are uniformly random. Its product with the first k0 secret entries is a ring multiplication.",
+          "evidence": [
+            {
+              "chunk_id": "5b3e8185ac978621720e7fac6eb517e74c82282a9eb68ee3eafff3e9f58d3fb8",
+              "page": 13,
+              "quote": "writing k = k0 + k1 for integers k0, k1 where k0 is a power of two (and k1 does not have to be)",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/098/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=13",
+              "source_page_url": "https://eprint.iacr.org/2026/098.pdf#page=13"
+            },
+            {
+              "chunk_id": "5b3e8185ac978621720e7fac6eb517e74c82282a9eb68ee3eafff3e9f58d3fb8",
+              "page": 13,
+              "quote": "the k0 × k0 block on the top left hand side follows the structure as defined in (4) and all other elements are uniformly random.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/098/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=13",
+              "source_page_url": "https://eprint.iacr.org/2026/098.pdf#page=13"
+            },
+            {
+              "chunk_id": "5b3e8185ac978621720e7fac6eb517e74c82282a9eb68ee3eafff3e9f58d3fb8",
+              "page": 13,
+              "quote": "the multiplication of the k0 × k0 block on the top left hand with the first k0 entries of s corresponds precisely with multiplication in the ring Rq,k0n.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/098/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=13",
+              "source_page_url": "https://eprint.iacr.org/2026/098.pdf#page=13"
+            }
+          ]
+        }
+      ],
+      "supporting_claims": [
+        {
+          "claim_id": "5681c07504f08af791d2655a7f1e37c88ea8f47bffdde6becffc2348da54e35a",
+          "paper_id": "2026/098",
+          "subject": "Structured Module Lattice-based Cryptography :: RR-LWE",
+          "relation": "proposes",
+          "object": "Module-LWE replacement",
+          "attribution": "this paper",
+          "qualifiers": "The authors describe RR-LWE as a drop-in replacement with broad applications; an analogous Ring-LWR instance uses the same radical ring.",
+          "evidence": [
+            {
+              "chunk_id": "5b3e8185ac978621720e7fac6eb517e74c82282a9eb68ee3eafff3e9f58d3fb8",
+              "page": 13,
+              "quote": "In essence RR-LWE serves as a drop-in replacement for Module-LWE, so has a wide variety of applications. As mentioned before, Ring-LWR can be instantiated based on Sq,n,k in the same way.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/098/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=13",
+              "source_page_url": "https://eprint.iacr.org/2026/098.pdf#page=13"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:16277a89e599390577d8297c3950612904028e37d23b77ea0d605f1fb1c8f1ba",
+              "kind": "assertion",
+              "label": "Structured Module Lattice-based Cryptography :: RR-LWE argues security based on standard Ring-LWE and ideal-lattice hardness"
+            },
+            {
+              "id": "concept:e0ba936df0b2f8dd058b40b6442ec5919e44fba02b02d7d8a09437b413a8582d",
+              "kind": "paper_concept",
+              "label": "Structured Module Lattice-based Cryptography :: RR-LWE"
+            },
+            {
+              "id": "assertion:5681c07504f08af791d2655a7f1e37c88ea8f47bffdde6becffc2348da54e35a",
+              "kind": "assertion",
+              "label": "Structured Module Lattice-based Cryptography :: RR-LWE proposes Module-LWE replacement"
+            }
+          ]
+        },
+        {
+          "claim_id": "a65e483d4e886ae554dddf7f1762d5bd077a00eb687b3edd2b972c5ab4668102",
+          "paper_id": "2026/098",
+          "subject": "Structured Module Lattice-based Cryptography :: BRM-LWE",
+          "relation": "conjectures comparable hardness to",
+          "object": "Plain-LWE hardness at matrix size kn × kn",
+          "attribution": "this paper",
+          "qualifiers": "The authors conjecture, not prove, comparable hardness. Their argument assumes Ring-LWE and Module-LWE hardness and no attacks exploiting BRM structure without also affecting those problems; the decision model distinguishes structured noisy samples from uniform samples.",
+          "evidence": [
+            {
+              "chunk_id": "978adc9cf6466969c1221ed0e76092b87d72343ebf703d01fa019fd99151e2db",
+              "page": 16,
+              "quote": "Unless there are attacks that exploit the BRM-LWE structure, but do not affect Ring-LWE and Module-LWE, the security is equivalent.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/098/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=16",
+              "source_page_url": "https://eprint.iacr.org/2026/098.pdf#page=16"
+            },
+            {
+              "chunk_id": "978adc9cf6466969c1221ed0e76092b87d72343ebf703d01fa019fd99151e2db",
+              "page": 16,
+              "quote": "we conjecture that BRM-LWE is as hard to solve as Plain-LWE with matrix size kn × kn, as is the case for Ring-LWE and Module-LWE.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/098/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=16",
+              "source_page_url": "https://eprint.iacr.org/2026/098.pdf#page=16"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:b45bc0d12369c8afed0689624ad7ba0f0b60eb9a3cbc22109be25165b5fbd119",
+              "kind": "assertion",
+              "label": "Structured Module Lattice-based Cryptography :: BRM-LWE uses technique cyclotomic Ring-LWE block structure"
+            },
+            {
+              "id": "concept:41644260d37e8584b199fd7822913ea9035a933c9db1f00d71c792196ea114f7",
+              "kind": "paper_concept",
+              "label": "Structured Module Lattice-based Cryptography :: BRM-LWE"
+            },
+            {
+              "id": "assertion:a65e483d4e886ae554dddf7f1762d5bd077a00eb687b3edd2b972c5ab4668102",
+              "kind": "assertion",
+              "label": "Structured Module Lattice-based Cryptography :: BRM-LWE conjectures comparable hardness to Plain-LWE hardness at matrix size kn × kn"
+            }
+          ]
+        },
+        {
+          "claim_id": "8bd53cb5ee77401d01ba5465907e2da143b1c2ef837a9d9102cde900fa838199",
+          "paper_id": "2026/098",
+          "subject": "Structured Module Lattice-based Cryptography :: RR-LWE",
+          "relation": "supports",
+          "object": "secret and error distribution flexibility",
+          "attribution": "this paper",
+          "qualifiers": "The algebraic construction is independent of secret and error distributions; the authors give SMAUG-T-style sparse secrets and ML-DSA-style signatures as examples. This does not establish security for arbitrary distributions.",
+          "evidence": [
+            {
+              "chunk_id": "5b3e8185ac978621720e7fac6eb517e74c82282a9eb68ee3eafff3e9f58d3fb8",
+              "page": 13,
+              "quote": "Since RR-LWE is independent from the secret (and error) distributions, other variants can also benefit. For example, one can use a sparse secret key distribution as done by SMAUG-T [HCCSS24] in the Korean PQC standardization effort. Finally, it can also be used for signature schemes such as ML-DSA [MLS24].",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/098/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=13",
+              "source_page_url": "https://eprint.iacr.org/2026/098.pdf#page=13"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:16277a89e599390577d8297c3950612904028e37d23b77ea0d605f1fb1c8f1ba",
+              "kind": "assertion",
+              "label": "Structured Module Lattice-based Cryptography :: RR-LWE argues security based on standard Ring-LWE and ideal-lattice hardness"
+            },
+            {
+              "id": "concept:e0ba936df0b2f8dd058b40b6442ec5919e44fba02b02d7d8a09437b413a8582d",
+              "kind": "paper_concept",
+              "label": "Structured Module Lattice-based Cryptography :: RR-LWE"
+            },
+            {
+              "id": "assertion:8bd53cb5ee77401d01ba5465907e2da143b1c2ef837a9d9102cde900fa838199",
+              "kind": "assertion",
+              "label": "Structured Module Lattice-based Cryptography :: RR-LWE supports secret and error distribution flexibility"
+            }
+          ]
+        },
+        {
+          "claim_id": "15d8dd26bb19ac1c55fd9226dff5361182ea1b9b37ecbe2435b61d882fa1ff31",
+          "paper_id": "2026/098",
+          "subject": "Structured Module Lattice-based Cryptography :: BRM-LWE",
+          "relation": "reduces",
+          "object": "unstructured Module-LWE matrix sampling",
+          "attribution": "this paper",
+          "qualifiers": "In the example n = 128, k = 5 = 4 + 1, BRM-LWE samples 1,664 random Zq elements versus 3,200 for the unstructured matrix; this is an example, not a universal factor-of-two reduction.",
+          "evidence": [
+            {
+              "chunk_id": "722af56beb984f72a9c6490d52d9edc122fb092db642104e32aa05a94696f1ff",
+              "page": 14,
+              "quote": "consisting of $k ^ { 2 } n = 3 2 0 0$ random elements in $\\mathbf { Z } _ { q } ,$ compared to $4 \\cdot 2 5 6 = 1 0 2 4$ for $k = 2$ and $n =$ 256.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/098/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=14",
+              "source_page_url": "https://eprint.iacr.org/2026/098.pdf#page=14"
+            },
+            {
+              "chunk_id": "722af56beb984f72a9c6490d52d9edc122fb092db642104e32aa05a94696f1ff",
+              "page": 14,
+              "quote": "over the same ring, consisting of only $4 \\cdot 1 2 8 + 9 \\cdot 1 2 8 = 1 6 6 4$ random elements in $\\mathbf { Z } _ { q }$ (a reduction by almost a factor of two).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/098/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=14",
+              "source_page_url": "https://eprint.iacr.org/2026/098.pdf#page=14"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:b45bc0d12369c8afed0689624ad7ba0f0b60eb9a3cbc22109be25165b5fbd119",
+              "kind": "assertion",
+              "label": "Structured Module Lattice-based Cryptography :: BRM-LWE uses technique cyclotomic Ring-LWE block structure"
+            },
+            {
+              "id": "concept:41644260d37e8584b199fd7822913ea9035a933c9db1f00d71c792196ea114f7",
+              "kind": "paper_concept",
+              "label": "Structured Module Lattice-based Cryptography :: BRM-LWE"
+            },
+            {
+              "id": "assertion:15d8dd26bb19ac1c55fd9226dff5361182ea1b9b37ecbe2435b61d882fa1ff31",
+              "kind": "assertion",
+              "label": "Structured Module Lattice-based Cryptography :: BRM-LWE reduces unstructured Module-LWE matrix sampling"
+            }
+          ]
+        },
+        {
+          "claim_id": "b4669782dd2a50f57b81f76f282ff4d43f3df38630846bc05ed690322d404fbe",
+          "paper_id": "2026/098",
+          "subject": "Structured Module Lattice-based Cryptography :: BRM-LWE",
+          "relation": "applies",
+          "object": "Fujisaki–Okamoto transformation",
+          "attribution": "this paper",
+          "qualifiers": "The paper states that applicable PKE IND-CPA proofs transfer and Fujisaki–Okamoto variants yield IND-CCA2 KEMs. This is conditional on Decision BRM-LWE hardness for the selected secret/error distributions, the PKE proof, and the particular transform's requirements and oracle model; no specific random-oracle or standard-model theorem is supplied here.",
+          "evidence": [
+            {
+              "chunk_id": "978adc9cf6466969c1221ed0e76092b87d72343ebf703d01fa019fd99151e2db",
+              "page": 16,
+              "quote": "For secret distribution Ds and error distribution De over Rk qn, and for any algorithm A, the advantage of distinguishing (a, a · s + e) and (a, b) for uniformly random b ∈ Rk qn is negligible.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/098/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=16",
+              "source_page_url": "https://eprint.iacr.org/2026/098.pdf#page=16"
+            },
+            {
+              "chunk_id": "978adc9cf6466969c1221ed0e76092b87d72343ebf703d01fa019fd99151e2db",
+              "page": 16,
+              "quote": "Any proof demonstrating IND-CPA security of the PKE transfers without change. Similarly, any variant of a Fujisaki-Okamoto transformation to obtain an IND-CCA2 secure KEM equally applies.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/098/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=16",
+              "source_page_url": "https://eprint.iacr.org/2026/098.pdf#page=16"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:b45bc0d12369c8afed0689624ad7ba0f0b60eb9a3cbc22109be25165b5fbd119",
+              "kind": "assertion",
+              "label": "Structured Module Lattice-based Cryptography :: BRM-LWE uses technique cyclotomic Ring-LWE block structure"
+            },
+            {
+              "id": "concept:41644260d37e8584b199fd7822913ea9035a933c9db1f00d71c792196ea114f7",
+              "kind": "paper_concept",
+              "label": "Structured Module Lattice-based Cryptography :: BRM-LWE"
+            },
+            {
+              "id": "assertion:b4669782dd2a50f57b81f76f282ff4d43f3df38630846bc05ed690322d404fbe",
+              "kind": "assertion",
+              "label": "Structured Module Lattice-based Cryptography :: BRM-LWE applies Fujisaki–Okamoto transformation"
+            }
+          ]
+        },
+        {
+          "claim_id": "90f3d25123d060efcf3ea8e7d96df45b0474b5a30cbb36d422021519da30c200",
+          "paper_id": "2026/098",
+          "subject": "Structured Module Lattice-based Cryptography :: RR-LWE",
+          "relation": "analyzes",
+          "object": "coefficient-basis to canonical-embedding distortion",
+          "attribution": "this paper",
+          "qualifiers": "Numerical computations for k = 2,…,15 and varying n report minimum singular value √(nk) and maximum β√(nk), with β < 1.74, 2.08, 2.41, 2.57 and 2.79 for k = 2, 3, 5, 7 and 15 respectively; these are reported computations, not a general theorem.",
+          "evidence": [
+            {
+              "chunk_id": "1af044921d6cd481bbeae3cd80fb863243e6b4f02ffcd5aff7c810f50effcf39",
+              "page": 10,
+              "quote": "We have computed the singular values of the transformation L for k = 2, . . . , 15 and for varying n and we find that the smallest singular value is √ nk",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/098/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=10",
+              "source_page_url": "https://eprint.iacr.org/2026/098.pdf#page=10"
+            },
+            {
+              "chunk_id": "7b0c38b08ad830badb30f0a6631557756a7d717a2426b19c97b7defbb6e8429d",
+              "page": 11,
+              "quote": "the largest singular value is a small multiple β √ nk depending on k: for k = 2, β < 1.74, for k = 3, β < 2.08, for k = 5, β < 2.41, for k = 7, β < 2.57 and for k = 15, β < 2.79.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/098/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=11",
+              "source_page_url": "https://eprint.iacr.org/2026/098.pdf#page=11"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:16277a89e599390577d8297c3950612904028e37d23b77ea0d605f1fb1c8f1ba",
+              "kind": "assertion",
+              "label": "Structured Module Lattice-based Cryptography :: RR-LWE argues security based on standard Ring-LWE and ideal-lattice hardness"
+            },
+            {
+              "id": "concept:e0ba936df0b2f8dd058b40b6442ec5919e44fba02b02d7d8a09437b413a8582d",
+              "kind": "paper_concept",
+              "label": "Structured Module Lattice-based Cryptography :: RR-LWE"
+            },
+            {
+              "id": "assertion:90f3d25123d060efcf3ea8e7d96df45b0474b5a30cbb36d422021519da30c200",
+              "kind": "assertion",
+              "label": "Structured Module Lattice-based Cryptography :: RR-LWE analyzes coefficient-basis to canonical-embedding distortion"
+            }
+          ]
+        },
+        {
+          "claim_id": "0bbffbf2b72fd27b76aeee50b585e1ef5265da48f353f8984fa7d3931fb18301",
+          "paper_id": "2026/098",
+          "subject": "Structured Module Lattice-based Cryptography :: RR-LWE",
+          "relation": "estimates improvement over",
+          "object": "ML-KEM-512 core-SVP estimates and size comparison",
+          "attribution": "this paper",
+          "qualifiers": "For the example n = 128, k = 5, ℓ = 1 and q = 3329, estimated classical and quantum core-SVP costs are 145 and 132 bits, 28 and 26 bits above ML-KEM-512; secret key, public key and ciphertext are respectively 384, 192 and 96 bytes larger. These are lattice-estimator model-based estimates, conditional on the relevant Ring-LWE and lattice hardness assumptions, not IND-security proofs or unconditional concrete-security guarantees.",
+          "evidence": [
+            {
+              "chunk_id": "7b0c38b08ad830badb30f0a6631557756a7d717a2426b19c97b7defbb6e8429d",
+              "page": 11,
+              "quote": "we can select a parameter set with n = 128 and k = 5 which increases the classical and quantum core-SVP security compared to ML-KEM-512 by 28 and 26 bits, respectively.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/098/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=11",
+              "source_page_url": "https://eprint.iacr.org/2026/098.pdf#page=11"
+            },
+            {
+              "chunk_id": "7b0c38b08ad830badb30f0a6631557756a7d717a2426b19c97b7defbb6e8429d",
+              "page": 11,
+              "quote": "While the security increases for k = 5, this comes at the cost of an increased secret key (384 bytes), public key (192 bytes) and ciphertext (96 bytes) compared to ML-KEM-512.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/098/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=11",
+              "source_page_url": "https://eprint.iacr.org/2026/098.pdf#page=11"
+            },
+            {
+              "chunk_id": "53c219aa4c3c47350d17775ed03151600bb89df99c15f408a5efb389c9e18d0c",
+              "page": 12,
+              "quote": "<tr><td></td><td>128</td><td>5</td><td>1</td><td>3329</td><td>2</td><td>2</td><td>(10, 4)</td><td>2 −196</td><td>145</td><td>132</td><td>2016</td><td>992</td><td>864</td></tr>",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/098/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=12",
+              "source_page_url": "https://eprint.iacr.org/2026/098.pdf#page=12"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:16277a89e599390577d8297c3950612904028e37d23b77ea0d605f1fb1c8f1ba",
+              "kind": "assertion",
+              "label": "Structured Module Lattice-based Cryptography :: RR-LWE argues security based on standard Ring-LWE and ideal-lattice hardness"
+            },
+            {
+              "id": "concept:e0ba936df0b2f8dd058b40b6442ec5919e44fba02b02d7d8a09437b413a8582d",
+              "kind": "paper_concept",
+              "label": "Structured Module Lattice-based Cryptography :: RR-LWE"
+            },
+            {
+              "id": "assertion:0bbffbf2b72fd27b76aeee50b585e1ef5265da48f353f8984fa7d3931fb18301",
+              "kind": "assertion",
+              "label": "Structured Module Lattice-based Cryptography :: RR-LWE estimates improvement over ML-KEM-512 core-SVP estimates and size comparison"
+            }
+          ]
+        },
+        {
+          "claim_id": "8f41429782e45fd4eb97f755d094370cf9874a8a80c79d2f806aaf2820343467",
+          "paper_id": "2026/098",
+          "subject": "Structured Module Lattice-based Cryptography :: RR-LWE",
+          "relation": "uses technique",
+          "object": "partial shared-secret coefficient computation",
+          "attribution": "this paper",
+          "qualifiers": "In RR-LWE PKE, ℓ ∈ {1,…,k}, messages have nℓ bits, and the ciphertext component v transmits ℓn rather than kn coefficients.",
+          "evidence": [
+            {
+              "chunk_id": "1e5bda61c5ba35606c0e3dd141df8a4c2168ff37370949da859db7fa08ab029e",
+              "page": 9,
+              "quote": "the multiplications r · (a · s) and (r · a) · s can be simplified to compute only a partial result such as only a subset of its coefficients.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/098/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=9",
+              "source_page_url": "https://eprint.iacr.org/2026/098.pdf#page=9"
+            },
+            {
+              "chunk_id": "1e5bda61c5ba35606c0e3dd141df8a4c2168ff37370949da859db7fa08ab029e",
+              "page": 9,
+              "quote": "the ciphertext size is reduced compared to regular Ring-LWE since v is only a partial ring element, requiring only ℓn coefficients to be transmitted instead of the full kn.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/098/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=9",
+              "source_page_url": "https://eprint.iacr.org/2026/098.pdf#page=9"
+            },
+            {
+              "chunk_id": "1af044921d6cd481bbeae3cd80fb863243e6b4f02ffcd5aff7c810f50effcf39",
+              "page": 10,
+              "quote": "Input: pk = (t, ρ), ℓ ∈ {1, . . . , k}, m ∈ {0, 1} nℓ",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/098/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=10",
+              "source_page_url": "https://eprint.iacr.org/2026/098.pdf#page=10"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:16277a89e599390577d8297c3950612904028e37d23b77ea0d605f1fb1c8f1ba",
+              "kind": "assertion",
+              "label": "Structured Module Lattice-based Cryptography :: RR-LWE argues security based on standard Ring-LWE and ideal-lattice hardness"
+            },
+            {
+              "id": "concept:e0ba936df0b2f8dd058b40b6442ec5919e44fba02b02d7d8a09437b413a8582d",
+              "kind": "paper_concept",
+              "label": "Structured Module Lattice-based Cryptography :: RR-LWE"
+            },
+            {
+              "id": "assertion:8f41429782e45fd4eb97f755d094370cf9874a8a80c79d2f806aaf2820343467",
+              "kind": "assertion",
+              "label": "Structured Module Lattice-based Cryptography :: RR-LWE uses technique partial shared-secret coefficient computation"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

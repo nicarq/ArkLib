@@ -1,0 +1,13 @@
+{
+ "model": "independent uniform field coordinates",
+ "rings": 72,
+ "threshold": 8340848,
+ "upper": 8420000,
+ "mean_floor": 8376365,
+ "mean_ceiling": 8376366,
+ "variance_ceiling": 1064686573,
+ "excluded_upper_per_million": 267,
+ "tilted_mass_lower_per_million": 183393,
+ "lower_per_billion": 396297,
+ "lower_exponent": 12
+}

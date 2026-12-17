@@ -1,0 +1,4 @@
+Tensor factor (3276961054, 2745775019, 2772760058, 357318470)
+Root evaluation (1381651095, 2670434888, 2722301795, 2912405698)
+All three partials, D0/D1, both F/H layers, q1, S2, T2 and S3 matched.
+Perturbation preserved D2 and earlier outputs and changed B2. All 768 fixed coefficient classes passed.

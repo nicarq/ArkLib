@@ -1,0 +1,15 @@
+**Verdict:** The Hölder bookkeeping works. Whether the whole transfer is sound depends on five conditions, listed below, that you haven't stated yet.
+
+**Algebra (sound).** Write exp(tU) = ∏ₖ exp(t·wₖ·Vₖ), where Vₖ = Σ_{j avail in k} U_j/a_j + Eₖ/wₖ and a_j = Σ_{k: j avail} wₖ. The row-9 terms add back up to exactly U. Each Hölder factor then needs E[exp(tVₖ)]. The weights check out: 1 − .16 − .02 = .82 for positions in a pair's unavailable set, 1 − .02 = .98 for the rest, and the four 128-position faces cover all 512 positions once. So G(t/.82) and G(t/.98) are the right one-column parameters.
+
+**Hazards:**
+
+1. **Moment parameters on the other energies.** Each A3 or partial energy sits in one factor only, so its parameter becomes t/wₖ: 6.25t for each A3 pair, 3.6t for partials 8/10, and **50t for each partial-9 factor**. The bounds for those energies must hold at those parameters.
+2. **Near-uniform is not exact.** If mixing has total-variation error ε, the factor gains about ε·exp((t/wₖ)·sup Eₖ). At 50t this error term can dominate. You need ε·e^{50t·sup} to be negligible, or the mixing must be exact.
+3. **Column alignment.** U_j depends on a whole column. Both the index sets (i mod 10 = g plus the masks) and the faces must be unions of whole columns. Otherwise some U_j is partly reserved and neither "available" nor "omitted". Also check that the index sets really total 32 and are pairwise disjoint: the residue classes alone give 6+6+7+7 = 26.
+4. **Conditioning order.** In each factor, condition on the available columns plus everything outside row 9, then integrate the reserved columns or face. This is valid only if:
+   - the offsets of the other rows, the A3 seed, the rank certificate and the band are measurable with respect to that conditioning, so none of them depends on row 9 or on the T9 outputs being integrated;
+   - G(s) is uniform in the conditional shift.
+5. **Domination versus independence.** "Independent digit domination" only bounds monotone functionals, and exp of a centered energy is not monotone. The product over columns therefore needs either true conditional independence or a column-by-column (martingale-style) bound under the actual conditional law.
+
+**The single band** is fine if it depends only on the challenge and sits outside every factor, as the indicator 1 = ∏ 1^{wₖ}. If the band changed from factor to factor, or depended on row 9, the transfer would break.

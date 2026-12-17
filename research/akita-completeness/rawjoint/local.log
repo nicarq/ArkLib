@@ -1,0 +1,55 @@
+test_character (__main__.RawTrace.test_character) ... ok
+test_finite_moment_bound (__main__.RawTrace.test_finite_moment_bound) ... ok
+test_folded_record (__main__.RawTrace.test_folded_record) ... ok
+test_group_variances (__main__.RawTrace.test_group_variances) ... ok
+test_occupation (__main__.RawTrace.test_occupation) ... ok
+test_packing_and_weights (__main__.RawTrace.test_packing_and_weights) ... ok
+test_rank_split (__main__.RawTrace.test_rank_split) ... ok
+test_source (__main__.RawTrace.test_source) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.158s
+
+OK
+test_band_lines (__main__.Planes.test_band_lines) ... ok
+test_chord (__main__.Planes.test_chord) ... ok
+test_packing_bonus (__main__.Planes.test_packing_bonus) ... ok
+test_support_runs (__main__.Planes.test_support_runs) ... ok
+test_ten (__main__.Planes.test_ten) ... ok
+test_threshold_and_risk (__main__.Planes.test_threshold_and_risk) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.218s
+
+OK
+test_integer_law (__main__.Actual.test_integer_law) ... ok
+test_reached (__main__.Actual.test_reached) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.007s
+
+OK
+test_bounds (__main__.Selection.test_bounds) ... ok
+test_frequency_bounds (__main__.Selection.test_frequency_bounds) ... ok
+test_sum_and_product (__main__.Selection.test_sum_and_product) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.032s
+
+OK
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'AkitaRaw.productCos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaRaw.fourResidues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaRaw.largeTraceCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaRaw.largeTraceSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaRaw.quarticNonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaRaw.quarticCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaRaw.positivePart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaRaw.flatHigh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaRaw.firstRaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaRaw.responseSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaRaw.crossTangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaRaw.penaltyFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaRaw.combo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaRaw.conditionalRaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. Setup and mask counts, sign moments, three replays, two-plane envelopes and ten-row coefficients.

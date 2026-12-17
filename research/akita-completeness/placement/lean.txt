@@ -1,0 +1,8 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'AkitaPlacement.shiftSeparation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaPlacement.sumOfPivotBounds' depends on axioms: [propext, Quot.sound]
+'AkitaPlacement.packedProjection' depends on axioms: [propext, Quot.sound]
+'AkitaPlacement.recoverProjection' depends on axioms: [propext, Quot.sound]
+'AkitaPlacement.normZero' depends on axioms: [propext, Quot.sound]
+'AkitaPlacement.triangularCard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaPlacement.dualPairing' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,21 @@
+**Recommendation: skip the dual side and prove injectivity on the column side.** I didn't run the IACR search. The argument below is plain linear algebra, and I've stated the assumptions it needs.
+
+**Assumptions** (fix me if any are wrong):
+- Since q ≡ 5 mod 8, X^128+1 splits into two degree-64 factors. Each CRT field is therefore K = F_{q^64}, and |K| ≈ 2^2048.
+- Each big slot is a full R2048 element, so it gives 16 K-coordinates per CRT field.
+- A3 is uniform conditional on the affine setup leaf, and the honest witness does not depend on A3.
+
+**1. Why the dual side fails.** One CRT field has 8 × 32 × 16 = 4096 output coordinates. The witness has about 6 × 170 × 464 bits ≈ 7,400 K-dims of entropy (≈ 14,800 q-scalars). The images therefore lie in a small subvariety, so dual relations among them must exist. Counting the coefficient vectors y of a dual relation gives a union factor of |K|^{4096}, which nothing can beat. Exploiting small support only shrinks that factor and can't remove it.
+
+**2. The column-side argument.** You want no difference v = w − w′ ≠ 0 of admissible witnesses with A3·v ∈ U, where U is spanned by the T1 pivot coordinates and the leaf constraints.
+- Since the packed digits inject into each CRT field, v stays nonzero in K.
+- A3 is uniform, so A3·v is uniform on the coordinates U does not constrain. So Pr[A3·v ∈ U] ≤ |K|^{u−m}.
+- Take the union over all digit-difference vectors in the box. Balanced base-16 differences give about 31^{393,216} ≈ 2^{1.95M} choices. Mid and high digits are allowed arbitrarily, so the carries don't matter and no entropy model is needed.
+
+**3. Rows 0–3 alone suffice.** Those rows use slots 0..127, and T1 touches only 120..127 there. That leaves m − u ≥ (128 − 8) × 16 = 1920 K-coordinates ≈ 3.9M bits. The bound is about 2^{1.95M − 3.9M}, which is negligible.
+- The 56 T1 pivots, the 4500 scalars of D1/B1/A1, and CRT symmetry never enter, because those observations only shrink the witness set.
+- The 4500 scalars still matter if they involve A3 itself (see caveat).
+
+**Caveat:** if the leaf fixes A3·w_j for other vectors w_j, then A3·v is uniform only for v outside span{w_j}. Either use the coordinates the leaf leaves free, or show that the small-digit box meets span{w_j} only at 0. Over K, a rank argument does that cheaply: span{w_j} has dimension k against the box's 393,216 coordinates.
+
+**On your alternative:** putting all 56 impulses in one sparse root block, so only 2 late T1 rows remain, is unnecessary for rank. Keep it only if the quotient or compression-offset distribution needs it for a different reason.

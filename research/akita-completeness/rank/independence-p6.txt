@@ -1,0 +1,47 @@
+suffices to lower bound h̃(τ ω) − h̃(ω), which we do by expanding the Taylor
+series representation of h̃.
+
+Next, we consider cases where we can understand the entropy of t1 R1 + · · · +
+ts Rs , where t1 , . . . , ts are fixed polynomials and R1 , . . . , Rs are independent
+Bernoulli polynomials (i.e., their coefficients are sampled∑︁        independently). To
+make progress in this case, we write t1 R1 + · · · + ts Rs = i Ci X i and bound
+the entropy via a sum over roughly n/2 pairwise entropies H(Ci , Cj ). The
+formula for the joint distribution of Ci and Cj is not too difficult to obtain
+(and in fact has been obtained by prior work [PGS16]), and one can observe
+that the joint entropies H(Ci , Cj ) are small if for many of the tℓ ’s, many of
+its nonzero coefficients overlap     ∑︁τwith many nonzero coefficients of X j−i tℓ . If
+                                        −1
+t1 , . . . , ts are all of the form i=0 X    a·i+b where a ∈ Z∗n and b ∈ Zn (i.e., the
+nonzero coefficients form an arithmetic progression) we can show that the
+entropy bound will indeed be quite small.
+
+1.2    Future Directions
+We conclude the introduction with some directions that we leave open for
+future work.
+
+Concentration of noise weight. In this work, we provided an analysis
+of t(X)R(X) – the product of a fixed polynomial and an i.i.d. Bernoulli
+polynomial – and showed that it is “far” from the distribution of an i.i.d.
+Bernoulli polynomial. As discussed above, this has implications for code-based
+cryptosystems such as HQC, where in order to allow for successful decoding
+it is important that the weight of the noise t1 (X)R1 (X) + t2 (X)R2 (X) be
+tightly concentrated around its expected value. While such a concentration
+naturally follows if the coordinates were indeed independent, but as we
+showed here in some cases that does not hold. However, this does not itself
+disprove the assertion that the weight is concentrated, and indeed empirical
+evidence suggests that the weight is sufficiently concentrated. Additionally,
+prior work [Kaw24] already gave some concentration bounds (in this case, via
+Chebyshev’s inequality). We leave it as an open problem to provide further
+theoretical evidence for the concentration of this weight.
+
+Potential for worst-case to average-case reduction? For cryptographic
+purposes, it is of course vital that the hardness assumptions hold for average-
+case problems: namely, it is hard to solve some computational problem (such
+as the decoding problem) when the instances are sampled randomly. However,
+from a complexity-theoretic perspective we have a much firmer theory of the
+hardness of worst-case problems. That is, we have a more mature theory of
+which problems are hard when the instances for a given algorithm are chosen
+adversarially.
+
+                                          6
+

@@ -1,0 +1,79 @@
+{
+  "inclusion_ppm": 60453,
+  "results": {
+    "repeated": {
+      "lo": 933460065,
+      "hi": 936637193,
+      "second_moment": {
+        "gram": 588847428440960,
+        "part": 35686361260352,
+        "op": 6489219,
+        "suffix": 51908843012096,
+        "sign": 119747522721545,
+        "trace": 530765604720,
+        "total": 120278288326265
+      },
+      "stdev_ceiling": 10967146,
+      "u": 16,
+      "columns": 504,
+      "max_column": 49000,
+      "density_ppm": 1000355,
+      "histogram_exception_ppm": 57,
+      "max_reject_ppm": 232505,
+      "estimates": [
+        {
+          "cap": 996000000,
+          "first_excess_ppm": 33017,
+          "joint_success_lower_ppm": 956924
+        },
+        {
+          "cap": 1100000000,
+          "first_excess_ppm": 4489,
+          "joint_success_lower_ppm": 994095
+        },
+        {
+          "cap": 1122345803,
+          "first_excess_ppm": 3477,
+          "joint_success_lower_ppm": 995413
+        }
+      ]
+    },
+    "distinct": {
+      "lo": 934740055,
+      "hi": 938109321,
+      "second_moment": {
+        "gram": 587375619514816,
+        "part": 35686361260352,
+        "op": 6489219,
+        "suffix": 51908843012096,
+        "sign": 119516707593787,
+        "trace": 491449634000,
+        "total": 120008157227787
+      },
+      "stdev_ceiling": 10954824,
+      "u": 16,
+      "columns": 504,
+      "max_column": 49500,
+      "density_ppm": 1000369,
+      "histogram_exception_ppm": 57,
+      "max_reject_ppm": 236547,
+      "estimates": [
+        {
+          "cap": 996000000,
+          "first_excess_ppm": 34584,
+          "joint_success_lower_ppm": 954643
+        },
+        {
+          "cap": 1100000000,
+          "first_excess_ppm": 4560,
+          "joint_success_lower_ppm": 993970
+        },
+        {
+          "cap": 1122345803,
+          "first_excess_ppm": 3525,
+          "joint_success_lower_ppm": 995326
+        }
+      ]
+    }
+  }
+}

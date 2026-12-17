@@ -1,0 +1,208 @@
+{
+ "map": [
+  {
+   "A3": [
+    0,
+    1
+   ],
+   "T2": [
+    161
+   ],
+   "min_margin": 15872
+  },
+  {
+   "A3": [
+    2,
+    3
+   ],
+   "T2": [
+    160
+   ],
+   "min_margin": 44544
+  },
+  {
+   "A3": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "T2": [
+    160,
+    161
+   ],
+   "min_margin": 15872
+  },
+  {
+   "A3": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "T2": [
+    164,
+    165,
+    166,
+    167,
+    168,
+    169,
+    174,
+    175,
+    176,
+    177,
+    178,
+    179,
+    226,
+    227,
+    228,
+    229
+   ],
+   "min_margin": 269824
+  }
+ ],
+ "endpoint": [
+  0,
+  60,
+  124,
+  123,
+  123,
+  183
+ ],
+ "caps": {
+  "2": {
+   "param": [
+    1,
+    102,
+    414,
+    1800,
+    142000
+   ],
+   "tail_bits": 205
+  },
+  "4": {
+   "param": [
+    2,
+    202,
+    862,
+    1790,
+    140000
+   ],
+   "tail_bits": 206
+  },
+  "8": {
+   "param": [
+    4,
+    300,
+    2800,
+    1550,
+    190000
+   ],
+   "tail_bits": 206
+  }
+ },
+ "image": {
+  "limit": 3250000,
+  "uniform_bits": 201,
+  "ideal_bits": 179,
+  "branches": [
+   {
+    "partials": [],
+    "class_bits": 0,
+    "tilt": 427,
+    "inner_weight": 37,
+    "partial_weight": 0,
+    "excess": 470608,
+    "charged_bits": 201
+   }
+  ]
+ },
+ "joint": {
+  "limit": 3740000,
+  "uniform_bits": 196,
+  "ideal_bits": 174,
+  "branches": [
+   {
+    "partials": [
+     2,
+     2,
+     1
+    ],
+    "class_bits": 0,
+    "tilt": 428,
+    "inner_weight": 37,
+    "partial_weight": 19,
+    "excess": 613184,
+    "charged_bits": 197
+   },
+   {
+    "partials": [
+     8,
+     2,
+     1
+    ],
+    "class_bits": 60,
+    "tilt": 416,
+    "inner_weight": 36,
+    "partial_weight": 25,
+    "excess": 613184,
+    "charged_bits": 224
+   },
+   {
+    "partials": [
+     8,
+     8,
+     1
+    ],
+    "class_bits": 124,
+    "tilt": 412,
+    "inner_weight": 36,
+    "partial_weight": 31,
+    "excess": 613184,
+    "charged_bits": 264
+   },
+   {
+    "partials": [
+     8,
+     1
+    ],
+    "class_bits": 123,
+    "tilt": 372,
+    "inner_weight": 33,
+    "partial_weight": 29,
+    "excess": 384032,
+    "charged_bits": 198
+   },
+   {
+    "partials": [
+     2,
+     1
+    ],
+    "class_bits": 123,
+    "tilt": 396,
+    "inner_weight": 35,
+    "partial_weight": 19,
+    "excess": 384032,
+    "charged_bits": 224
+   },
+   {
+    "partials": [
+     1
+    ],
+    "class_bits": 183,
+    "tilt": 232,
+    "inner_weight": 29,
+    "partial_weight": 15,
+    "excess": 154880,
+    "charged_bits": 203
+   }
+  ]
+ },
+ "reference_mean_low": 11376288,
+ "reference_gap": 25440,
+ "remaining": 8860848
+}

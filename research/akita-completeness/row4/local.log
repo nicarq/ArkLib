@@ -1,0 +1,13 @@
+..............
+----------------------------------------------------------------------
+Ran 14 tests in 4.513s
+
+OK
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'AkitaFour.budget' depends on axioms: [propext, Quot.sound]
+'AkitaFour.flipRecovers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaFour.momentFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaFour.smallScore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaFour.tailPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaFour.responseCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. Opening addresses, projection counts, windows, ten-row comparison and finite lemmas.

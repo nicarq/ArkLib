@@ -1,0 +1,89 @@
+{
+  "repeated": {
+    "anchor_counts": [
+      80,
+      224,
+      136,
+      248,
+      192,
+      40
+    ],
+    "missing": [
+      224,
+      225,
+      226,
+      227,
+      228,
+      229,
+      230,
+      231
+    ],
+    "correlated_pairs": 40,
+    "rank_bits": 505,
+    "affine_bits": 74,
+    "raw_exception_ppm": 2804,
+    "planes_and_images_ppm": 129,
+    "partial_ppm": 1464,
+    "l4_energy": 24900000,
+    "conditional_retry_ppm": 3,
+    "between_l3_l4_lower_ppm": 995602
+  },
+  "distinct": {
+    "anchor_counts": [
+      80,
+      224,
+      136,
+      248,
+      192,
+      40
+    ],
+    "missing": [
+      224,
+      225,
+      226,
+      227,
+      228,
+      229,
+      230,
+      231
+    ],
+    "correlated_pairs": 0,
+    "rank_bits": 505,
+    "affine_bits": 74,
+    "raw_exception_ppm": 2761,
+    "planes_and_images_ppm": 129,
+    "partial_ppm": 1464,
+    "l4_energy": 24900000,
+    "conditional_retry_ppm": 3,
+    "between_l3_l4_lower_ppm": 995645
+  },
+  "sampled": {
+    "anchor_counts": [
+      80,
+      224,
+      136,
+      248,
+      192,
+      40
+    ],
+    "missing": [
+      224,
+      225,
+      226,
+      227,
+      228,
+      229,
+      230,
+      231
+    ],
+    "correlated_pairs": 0,
+    "rank_bits": 505,
+    "affine_bits": 74,
+    "raw_exception_ppm": 2875,
+    "planes_and_images_ppm": 129,
+    "partial_ppm": 1464,
+    "l4_energy": 24900000,
+    "conditional_retry_ppm": 3,
+    "between_l3_l4_lower_ppm": 995531
+  }
+}

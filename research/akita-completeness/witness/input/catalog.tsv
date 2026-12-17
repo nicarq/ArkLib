@@ -1,0 +1,1801 @@
+.cargo	
+.cargo/config.toml	306
+.config	
+.config/nextest.toml	573
+.github	
+.github/dependabot.yml	557
+.github/pull_request_template.md	1724
+.github/skills	
+.github/skills/ai-pr-review	
+.github/skills/ai-pr-review/LICENSE.cursor-team-kit	1063
+.github/skills/ai-pr-review/NOTICE.md	1469
+.github/skills/ai-pr-review/SKILL.md	30191
+.github/skills/ai-pr-review/references	
+.github/skills/ai-pr-review/references/automation.md	11140
+.github/skills/ai-pr-review/references/github-workflow.md	13077
+.github/skills/ai-pr-review/references/review-rubric.md	9069
+.github/workflows	
+.github/workflows/ai-review.yml	7073
+.github/workflows/ci.yml	14632
+.github/workflows/doc-blast-radius-comment.yml	2788
+.github/workflows/doc-guardrails.yml	1929
+.github/workflows/full-tests.yml	11255
+.github/workflows/fuzz.yml	2974
+.github/workflows/jolt-verifier-profile-smoke.yml	4452
+.github/workflows/nightly-full-tests.yml	2431
+.github/workflows/portability.yml	7913
+.github/workflows/profile-bench-comment.yml	3798
+.github/workflows/profile-bench.yml	31230
+.github/workflows/security.yml	1314
+.github/workflows/spec-review-request.yml	1645
+.github/workflows/spec-tracking.yml	5028
+.github/workflows/test-timing-comment.yml	10517
+.gitignore	283
+.gitmodules	135
+AGENTS.md	7557
+AUTHORS.md	541
+CONTRIBUTING.md	4340
+Cargo.lock	54220
+Cargo.toml	3680
+LICENSE-APACHE	10830
+LICENSE-MIT	1061
+README.md	7557
+SECURITY.md	1569
+STACK.md	15247
+artifacts	
+artifacts/schedule-catalog.tsv	147916
+artifacts/schedule-planner-cost.tsv	17455
+artifacts/schedules	
+artifacts/schedules/fp128_dense.aks	124570
+artifacts/schedules/fp128_dense_bounded.aks	32320
+artifacts/schedules/fp128_dense_multi_chunk.aks	12456
+artifacts/schedules/fp128_dense_multi_chunk_w8r3.aks	14438
+artifacts/schedules/fp128_dense_recursive.aks	58337
+artifacts/schedules/fp128_onehot.aks	329079
+artifacts/schedules/fp128_onehot_multi_chunk.aks	88393
+artifacts/schedules/fp128_onehot_multi_chunk_w2r2.aks	47476
+artifacts/schedules/fp128_onehot_multi_chunk_w2r3.aks	36163
+artifacts/schedules/fp128_onehot_multi_chunk_w4r2.aks	27783
+artifacts/schedules/fp128_onehot_multi_chunk_w4r3.aks	28058
+artifacts/schedules/fp128_onehot_multi_chunk_w8r3.aks	65514
+artifacts/schedules/fp128_onehot_recursive.aks	81846
+artifacts/schedules/fp128_onehot_recursive_multi_chunk_w2r3.aks	37168
+artifacts/schedules/fp128_onehot_recursive_multi_chunk_w4r3.aks	38664
+artifacts/schedules/fp128_onehot_recursive_multi_chunk_w8r2.aks	52593
+artifacts/schedules/fp128_onehot_recursive_multi_chunk_w8r3.aks	40126
+artifacts/schedules/fp32_dense.aks	57057
+artifacts/schedules/fp32_dense_recursive.aks	51395
+artifacts/schedules/fp32_onehot.aks	82182
+artifacts/schedules/fp64_dense.aks	92473
+artifacts/schedules/fp64_dense_recursive.aks	66607
+artifacts/schedules/fp64_onehot.aks	65054
+bench-data	
+bench-data/README.md	7212
+bench-data/field-microbench-meta.json	7711
+bench-data/field-microbench.csv	719471
+bench-data/field-microbench.md	29206
+bench-data/machines	
+bench-data/machines/avx2.json	2329
+bench-data/machines/avx512.json	2628
+bench-data/machines/neon.json	1457
+book	
+book/.gitignore	5
+book/README.md	2104
+book/book.toml	752
+book/mermaid-init.js	1262
+book/mermaid.min.js	2667011
+book/src	
+book/src/SUMMARY.md	4010
+book/src/foundations	
+book/src/foundations/eq-factored-sumcheck.md	7063
+book/src/foundations/extension-opening-reduction.md	19576
+book/src/foundations/field-arithmetic.md	9845
+book/src/foundations/foundations.md	11121
+book/src/foundations/gadget-decomposition.md	20979
+book/src/foundations/glossary.md	6209
+book/src/foundations/lattices-sis.md	8747
+book/src/foundations/multilinear-sumcheck.md	9712
+book/src/foundations/ntt-crt.md	15387
+book/src/foundations/pcs-and-binding.md	15170
+book/src/foundations/references.md	2583
+book/src/foundations/rings-and-fields.md	12982
+book/src/foundations/spec-index.md	6357
+book/src/how	
+book/src/how/architecture.md	19925
+book/src/how/commitment.md	14841
+book/src/how/configuration.md	21416
+book/src/how/how-it-works.md	10132
+book/src/how/optimizations.md	17507
+book/src/how/proving	
+book/src/how/proving/advanced-relation-layouts.md	31996
+book/src/how/proving/akita-fold-realizations.md	35187
+book/src/how/proving/akita-fold.md	27164
+book/src/how/proving/distributed-prover.md	18957
+book/src/how/proving/extension-opening-reduction.md	7896
+book/src/how/proving/field-ring-reduction.md	24346
+book/src/how/proving/fold-path.md	4645
+book/src/how/proving/opening-points-layout.md	7257
+book/src/how/proving/proving.md	12032
+book/src/how/proving/ring-relation-checking.md	21671
+book/src/how/proving/root-fold-ring-switch.md	14681
+book/src/how/proving/sumcheck-stages.md	33782
+book/src/how/recursion.md	19788
+book/src/how/security.md	25670
+book/src/how/setup-offloading.md	12758
+book/src/how/transcript.md	31739
+book/src/how/verification.md	17621
+book/src/how/verifying	
+book/src/how/verifying/distributed-relation-verifier.md	39713
+book/src/how/verifying/evaluation_trace.md	5223
+book/src/how/verifying/matrix_evaluation.md	14455
+book/src/how/verifying/setup_contribution.md	7009
+book/src/how/verifying/stage2.md	5344
+book/src/how/verifying/terminal.md	16144
+book/src/intro.md	16242
+book/src/introduction	
+book/src/introduction/built-for-production.md	9496
+book/src/introduction/reviewing-akita.md	9174
+book/src/introduction/why-lattices.md	7778
+book/src/roadmap	
+book/src/roadmap/compute-backends.md	369
+book/src/roadmap/roadmap.md	2540
+book/src/roadmap/zero-knowledge.md	2823
+book/src/usage	
+book/src/usage/arithmetic-benchmarks.md	4051
+book/src/usage/benchmark-reports.md	8810
+book/src/usage/commitment-api.md	8142
+book/src/usage/configuration.md	7551
+book/src/usage/feature-flags.md	10168
+book/src/usage/integration.md	4437
+book/src/usage/integrations.md	7550
+book/src/usage/jolt-recursion.md	7873
+book/src/usage/operating.md	2670
+book/src/usage/profiling.md	6210
+book/src/usage/proof-artifacts.md	4636
+book/src/usage/quickstart.md	6623
+book/src/usage/setup-runtime.md	8253
+book/src/usage/troubleshooting.md	7719
+book/src/usage/usage.md	5125
+book/src/usage/verifier-only.md	6723
+crates	
+crates/akita-algebra	
+crates/akita-algebra/Cargo.toml	1491
+crates/akita-algebra/benches	
+crates/akita-algebra/benches/crt_ntt_ops.rs	11685
+crates/akita-algebra/benches/eq_tables.rs	5537
+crates/akita-algebra/benches/offset_eq_window.rs	2652
+crates/akita-algebra/src	
+crates/akita-algebra/src/constant_time_tests.rs	5938
+crates/akita-algebra/src/eq_poly.rs	26078
+crates/akita-algebra/src/fft.rs	40672
+crates/akita-algebra/src/lib.rs	3092
+crates/akita-algebra/src/lift.rs	2452
+crates/akita-algebra/src/ntt	
+crates/akita-algebra/src/ntt/avx.rs	1212
+crates/akita-algebra/src/ntt/avx	
+crates/akita-algebra/src/ntt/avx/field_limbs.rs	5729
+crates/akita-algebra/src/ntt/avx/lanes.rs	13434
+crates/akita-algebra/src/ntt/avx/montgomery.rs	3165
+crates/akita-algebra/src/ntt/avx/pointwise.rs	14162
+crates/akita-algebra/src/ntt/avx/runtime.rs	2037
+crates/akita-algebra/src/ntt/avx/tests.rs	26862
+crates/akita-algebra/src/ntt/avx/transform.rs	33327
+crates/akita-algebra/src/ntt/avx/twiddles.rs	1883
+crates/akita-algebra/src/ntt/batched_four_point_policy.rs	954
+crates/akita-algebra/src/ntt/butterfly.rs	22049
+crates/akita-algebra/src/ntt/crt.rs	25918
+crates/akita-algebra/src/ntt/digit_validation.rs	4517
+crates/akita-algebra/src/ntt/field_limbs.rs	4691
+crates/akita-algebra/src/ntt/ifma52.rs	23781
+crates/akita-algebra/src/ntt/ifma52	
+crates/akita-algebra/src/ntt/ifma52/x86.rs	21026
+crates/akita-algebra/src/ntt/jolt.rs	7674
+crates/akita-algebra/src/ntt/lane_dif.rs	8807
+crates/akita-algebra/src/ntt/mod.rs	864
+crates/akita-algebra/src/ntt/montgomery.rs	784
+crates/akita-algebra/src/ntt/neon	
+crates/akita-algebra/src/ntt/neon/centered_tests.rs	8046
+crates/akita-algebra/src/ntt/neon/field_limbs.rs	5067
+crates/akita-algebra/src/ntt/neon/i16_kernels.rs	21026
+crates/akita-algebra/src/ntt/neon/i32_kernels.rs	37597
+crates/akita-algebra/src/ntt/neon/mod.rs	1830
+crates/akita-algebra/src/ntt/neon/tests.rs	18274
+crates/akita-algebra/src/ntt/neon/twiddles.rs	5599
+crates/akita-algebra/src/ntt/plan.rs	3275
+crates/akita-algebra/src/ntt/prime.rs	16375
+crates/akita-algebra/src/ntt/tables.rs	9540
+crates/akita-algebra/src/offset_eq.rs	54524
+crates/akita-algebra/src/offset_eq	
+crates/akita-algebra/src/offset_eq/amortization_tests.rs	586
+crates/akita-algebra/src/offset_eq/prepared_digits.rs	24775
+crates/akita-algebra/src/offset_eq/tensor_pair	
+crates/akita-algebra/src/offset_eq/tensor_pair/evaluate.rs	25922
+crates/akita-algebra/src/offset_eq/tensor_pair/evaluate	
+crates/akita-algebra/src/offset_eq/tensor_pair/evaluate/grouping.rs	3782
+crates/akita-algebra/src/offset_eq/tensor_pair/evaluate/grouping_tests.rs	1590
+crates/akita-algebra/src/offset_eq/tensor_pair/evaluate/shifted.rs	13236
+crates/akita-algebra/src/offset_eq/tensor_pair/evaluate/stream.rs	12362
+crates/akita-algebra/src/offset_eq/tensor_pair/evaluate/unit_intervals.rs	11986
+crates/akita-algebra/src/offset_eq/tensor_pair/evaluate/unit_intervals_tests.rs	6163
+crates/akita-algebra/src/offset_eq/tensor_pair/factored.rs	9160
+crates/akita-algebra/src/offset_eq/tensor_pair/materialize.rs	22260
+crates/akita-algebra/src/offset_eq/tensor_pair/materialize	
+crates/akita-algebra/src/offset_eq/tensor_pair/materialize/runs.rs	5142
+crates/akita-algebra/src/offset_eq/tensor_pair/materialize/runs	
+crates/akita-algebra/src/offset_eq/tensor_pair/materialize/runs/tests.rs	7507
+crates/akita-algebra/src/offset_eq/tensor_pair/materialize/separate.rs	6341
+crates/akita-algebra/src/offset_eq/tensor_pair/mod.rs	10782
+crates/akita-algebra/src/offset_eq/tests.rs	47966
+crates/akita-algebra/src/offset_eq/tests	
+crates/akita-algebra/src/offset_eq/tests/affine_bases.rs	6725
+crates/akita-algebra/src/offset_eq/tests/tensor_pair_batches.rs	14187
+crates/akita-algebra/src/offset_eq/weights.rs	4664
+crates/akita-algebra/src/poly.rs	5954
+crates/akita-algebra/src/ring	
+crates/akita-algebra/src/ring/crt_ntt_repr.rs	5248
+crates/akita-algebra/src/ring/crt_ntt_repr	
+crates/akita-algebra/src/ring/crt_ntt_repr/constant_time.rs	3017
+crates/akita-algebra/src/ring/crt_ntt_repr/convert.rs	24788
+crates/akita-algebra/src/ring/crt_ntt_repr/lut.rs	13260
+crates/akita-algebra/src/ring/crt_ntt_repr/mixed.rs	9816
+crates/akita-algebra/src/ring/crt_ntt_repr/ops.rs	27108
+crates/akita-algebra/src/ring/crt_ntt_repr/radix_sum.rs	4690
+crates/akita-algebra/src/ring/crt_ntt_repr/radix_sum_tests.rs	6574
+crates/akita-algebra/src/ring/crt_ntt_repr/tests.rs	24208
+crates/akita-algebra/src/ring/cyclotomic.rs	12055
+crates/akita-algebra/src/ring/cyclotomic	
+crates/akita-algebra/src/ring/cyclotomic/decomposition.rs	22873
+crates/akita-algebra/src/ring/cyclotomic/decomposition	
+crates/akita-algebra/src/ring/cyclotomic/decomposition/aarch64.rs	6090
+crates/akita-algebra/src/ring/cyclotomic/decomposition/constant_time.rs	3948
+crates/akita-algebra/src/ring/cyclotomic/decomposition/tests.rs	17613
+crates/akita-algebra/src/ring/cyclotomic/decomposition/x86.rs	7599
+crates/akita-algebra/src/ring/cyclotomic/inverse.rs	1788
+crates/akita-algebra/src/ring/cyclotomic/shift_windows.rs	5066
+crates/akita-algebra/src/ring/cyclotomic/tests.rs	14678
+crates/akita-algebra/src/ring/cyclotomic/traits.rs	6223
+crates/akita-algebra/src/ring/cyclotomic/wide.rs	3370
+crates/akita-algebra/src/ring/eval.rs	6365
+crates/akita-algebra/src/ring/ifma52.rs	26720
+crates/akita-algebra/src/ring/mod.rs	820
+crates/akita-algebra/src/ring/residue.rs	18713
+crates/akita-algebra/src/row_batch.rs	6005
+crates/akita-algebra/src/split_eq.rs	22391
+crates/akita-challenges	
+crates/akita-challenges/Cargo.toml	1481
+crates/akita-challenges/scripts	
+crates/akita-challenges/scripts/gen_indexed_preview.py	6053
+crates/akita-challenges/scripts/gen_op_norm_static_base.py	6560
+crates/akita-challenges/src	
+crates/akita-challenges/src/challenge.rs	12961
+crates/akita-challenges/src/challenges.rs	30701
+crates/akita-challenges/src/challenges	
+crates/akita-challenges/src/challenges/quartet_storage_tests.rs	3748
+crates/akita-challenges/src/challenges/sampled_evaluation_tests.rs	1834
+crates/akita-challenges/src/challenges/ternary.rs	4383
+crates/akita-challenges/src/checked_hint.rs	367794
+crates/akita-challenges/src/checked_hint	
+crates/akita-challenges/src/checked_hint/allocation_tests.rs	4500
+crates/akita-challenges/src/checked_hint/record_tests.rs	3696
+crates/akita-challenges/src/checked_hint/table_tests.rs	2298
+crates/akita-challenges/src/checked_hint/ternary.rs	4545
+crates/akita-challenges/src/checked_hint/ternary	
+crates/akita-challenges/src/checked_hint/ternary/tests.rs	8225
+crates/akita-challenges/src/checked_hints_tests.rs	5783
+crates/akita-challenges/src/config.rs	19220
+crates/akita-challenges/src/fold_draw.rs	13032
+crates/akita-challenges/src/lib.rs	2324
+crates/akita-challenges/src/sampler	
+crates/akita-challenges/src/sampler/constant_time.rs	9547
+crates/akita-challenges/src/sampler/indexed.rs	20241
+crates/akita-challenges/src/sampler/mod.rs	4116
+crates/akita-challenges/src/sampler/op_norm.rs	37776
+crates/akita-challenges/src/sampler/op_norm	
+crates/akita-challenges/src/sampler/op_norm/constant_time.rs	3317
+crates/akita-challenges/src/sampler/op_norm/static_base.rs	6027
+crates/akita-challenges/src/sampler/op_norm_accumulate.rs	12391
+crates/akita-challenges/src/sampler/position_sample.rs	10125
+crates/akita-challenges/src/sampler/signed_sparse.rs	3715
+crates/akita-challenges/src/sampler/stream.rs	37991
+crates/akita-challenges/src/sampler/stream	
+crates/akita-challenges/src/sampler/stream/checked_advice.rs	3974
+crates/akita-challenges/src/sampler/stream/hint_tests.rs	8551
+crates/akita-challenges/src/sampler/stream/tests.rs	16124
+crates/akita-challenges/src/sampler/xof.rs	10486
+crates/akita-challenges/testdata	
+crates/akita-challenges/testdata/checked_hint_codes.bin	32768
+crates/akita-challenges/testdata/checked_hint_message.bin	16384
+crates/akita-challenges/tests	
+crates/akita-challenges/tests/fixtures	
+crates/akita-challenges/tests/fixtures/indexed_preview.txt	55304
+crates/akita-challenges/tests/indexed_preview.rs	2680
+crates/akita-challenges/tests/sparse_challenge.rs	2713
+crates/akita-config	
+crates/akita-config/Cargo.toml	1822
+crates/akita-config/src	
+crates/akita-config/src/lib.rs	40317
+crates/akita-config/src/proof_optimized.rs	9049
+crates/akita-config/src/proof_optimized	
+crates/akita-config/src/proof_optimized/fp128.rs	11982
+crates/akita-config/src/proof_optimized/fp32.rs	1823
+crates/akita-config/src/proof_optimized/fp64.rs	1813
+crates/akita-config/src/recursive_commitment.rs	4410
+crates/akita-config/src/runtime_chunking_tests.rs	2220
+crates/akita-config/src/schedule_artifact_tests.rs	4063
+crates/akita-config/src/setup_prefix_slots.rs	2823
+crates/akita-config/src/setup_requirements.rs	8499
+crates/akita-config/src/test_support.rs	1654
+crates/akita-config/src/transcript_binding.rs	3099
+crates/akita-config/src/transcript_grinding_plan.rs	13854
+crates/akita-config/tests	
+crates/akita-config/tests/basis_envelope.rs	6389
+crates/akita-config/tests/bounded_dense_source.rs	9088
+crates/akita-config/tests/committed_b_scanning_bound.rs	8706
+crates/akita-config/tests/dense_inner_basis.rs	4425
+crates/akita-config/tests/trusted_schedule_artifact.rs	599
+crates/akita-config/tests/trusted_schedule_artifact	
+crates/akita-config/tests/trusted_schedule_artifact/binding.rs	7276
+crates/akita-config/tests/trusted_schedule_artifact/decoder.rs	9195
+crates/akita-config/tests/trusted_schedule_artifact/geometry.rs	4150
+crates/akita-config/tests/trusted_schedule_artifact/json_mutation.rs	7804
+crates/akita-config/tests/trusted_schedule_artifact/semantics.rs	8366
+crates/akita-config/tests/trusted_schedule_artifact/setup.rs	6822
+crates/akita-config/tests/trusted_schedule_artifact/support.rs	1014
+crates/akita-config/tests/trusted_schedule_artifact/verifier_view.rs	6109
+crates/akita-constant-time	
+crates/akita-constant-time/Cargo.toml	508
+crates/akita-constant-time/src	
+crates/akita-constant-time/src/dit.rs	4289
+crates/akita-constant-time/src/lib.rs	5597
+crates/akita-constant-time/src/tests.rs	7371
+crates/akita-cpu-backend	
+crates/akita-cpu-backend/Cargo.toml	3961
+crates/akita-cpu-backend/benches	
+crates/akita-cpu-backend/benches/coefficient_packing.rs	7178
+crates/akita-cpu-backend/benches/decompose_fold.rs	5487
+crates/akita-cpu-backend/benches/ntt_matvec.rs	16986
+crates/akita-cpu-backend/benches/quotient_kernels.rs	2135
+crates/akita-cpu-backend/benches/range_sumcheck_rounds.rs	6479
+crates/akita-cpu-backend/benches/root_kernels.rs	4419
+crates/akita-cpu-backend/benches/sumcheck_driver.rs	3467
+crates/akita-cpu-backend/benches/sumcheck_driver	
+crates/akita-cpu-backend/benches/sumcheck_driver/counts.rs	3974
+crates/akita-cpu-backend/benches/sumcheck_driver/field.rs	1861
+crates/akita-cpu-backend/benches/sumcheck_driver/instance.rs	5430
+crates/akita-cpu-backend/benches/sumcheck_driver_counts.rs	4035
+crates/akita-cpu-backend/src	
+crates/akita-cpu-backend/src/arithmetic	
+crates/akita-cpu-backend/src/arithmetic/backend.rs	7076
+crates/akita-cpu-backend/src/arithmetic/cache_tests.rs	10278
+crates/akita-cpu-backend/src/arithmetic/coefficient_packing.rs	34483
+crates/akita-cpu-backend/src/arithmetic/coefficient_packing_fold.rs	24137
+crates/akita-cpu-backend/src/arithmetic/coefficient_packing_fold_tests.rs	27108
+crates/akita-cpu-backend/src/arithmetic/commitment.rs	18105
+crates/akita-cpu-backend/src/arithmetic/commitment_stage.rs	20995
+crates/akita-cpu-backend/src/arithmetic/commitment_tests.rs	17947
+crates/akita-cpu-backend/src/arithmetic/compression.rs	2415
+crates/akita-cpu-backend/src/arithmetic/compression_cache.rs	11088
+crates/akita-cpu-backend/src/arithmetic/compression_stage.rs	10995
+crates/akita-cpu-backend/src/arithmetic/controls.rs	1157
+crates/akita-cpu-backend/src/arithmetic/cyclic_rows.rs	1095
+crates/akita-cpu-backend/src/arithmetic/digit_rows.rs	1486
+crates/akita-cpu-backend/src/arithmetic/exact_i16.rs	2142
+crates/akita-cpu-backend/src/arithmetic/exact_i16_tests.rs	6466
+crates/akita-cpu-backend/src/arithmetic/extension_opening_reduction.rs	14750
+crates/akita-cpu-backend/src/arithmetic/field_reduction.rs	3438
+crates/akita-cpu-backend/src/arithmetic/kernel_tests.rs	12877
+crates/akita-cpu-backend/src/arithmetic/mod.rs	1530
+crates/akita-cpu-backend/src/arithmetic/prepared.rs	15029
+crates/akita-cpu-backend/src/arithmetic/prepared_tests.rs	15261
+crates/akita-cpu-backend/src/arithmetic/requirements.rs	41365
+crates/akita-cpu-backend/src/arithmetic/ring_switch.rs	8842
+crates/akita-cpu-backend/src/arithmetic/ring_switch_relation.rs	410
+crates/akita-cpu-backend/src/arithmetic/stack.rs	1825
+crates/akita-cpu-backend/src/arithmetic/streamed_tests.rs	16947
+crates/akita-cpu-backend/src/cache.rs	1201
+crates/akita-cpu-backend/src/cache	
+crates/akita-cpu-backend/src/cache/tests.rs	2886
+crates/akita-cpu-backend/src/commitment	
+crates/akita-cpu-backend/src/commitment/api.rs	18116
+crates/akita-cpu-backend/src/commitment/builder.rs	6591
+crates/akita-cpu-backend/src/commitment/capabilities.rs	6462
+crates/akita-cpu-backend/src/commitment/executor.rs	55372
+crates/akita-cpu-backend/src/commitment/external.rs	13382
+crates/akita-cpu-backend/src/commitment/imported_outer.rs	3885
+crates/akita-cpu-backend/src/commitment/mod.rs	3621
+crates/akita-cpu-backend/src/commitment/outer_slices.rs	12233
+crates/akita-cpu-backend/src/commitment/plan.rs	13605
+crates/akita-cpu-backend/src/commitment/portable.rs	35992
+crates/akita-cpu-backend/src/commitment/prepared.rs	7360
+crates/akita-cpu-backend/src/commitment/registration.rs	10445
+crates/akita-cpu-backend/src/commitment/relation_compression.rs	7870
+crates/akita-cpu-backend/src/commitment/resources.rs	18926
+crates/akita-cpu-backend/src/commitment/setup_prefix.rs	9937
+crates/akita-cpu-backend/src/commitment/setup_prefix_tests.rs	3348
+crates/akita-cpu-backend/src/commitment/shared_inner.rs	12761
+crates/akita-cpu-backend/src/commitment/source.rs	25638
+crates/akita-cpu-backend/src/commitment/source	
+crates/akita-cpu-backend/src/commitment/source/builtins.rs	7323
+crates/akita-cpu-backend/src/commitment/source/compiler.rs	11461
+crates/akita-cpu-backend/src/commitment/source/tests.rs	18688
+crates/akita-cpu-backend/src/commitment/stages.rs	9850
+crates/akita-cpu-backend/src/commitment/state_policy.rs	40666
+crates/akita-cpu-backend/src/commitment/tests	
+crates/akita-cpu-backend/src/commitment/tests/api.rs	22357
+crates/akita-cpu-backend/src/commitment/tests/builder.rs	17114
+crates/akita-cpu-backend/src/commitment/tests/executor_binding.rs	9619
+crates/akita-cpu-backend/src/commitment/tests/executor_resources.rs	2714
+crates/akita-cpu-backend/src/commitment/tests/external_fusion.rs	10202
+crates/akita-cpu-backend/src/commitment/tests/fusion.rs	25433
+crates/akita-cpu-backend/src/commitment/tests/source_bounds.rs	972
+crates/akita-cpu-backend/src/commitment/tests/source_selection.rs	6981
+crates/akita-cpu-backend/src/kernels	
+crates/akita-cpu-backend/src/kernels/decompose_fold_avx.rs	13508
+crates/akita-cpu-backend/src/kernels/decompose_fold_neon.rs	14640
+crates/akita-cpu-backend/src/kernels/linear	
+crates/akita-cpu-backend/src/kernels/linear/block_parallel.rs	12462
+crates/akita-cpu-backend/src/kernels/linear/capacity.rs	9634
+crates/akita-cpu-backend/src/kernels/linear/chunked_matvec.rs	7077
+crates/akita-cpu-backend/src/kernels/linear/common.rs	6176
+crates/akita-cpu-backend/src/kernels/linear/compression.rs	705
+crates/akita-cpu-backend/src/kernels/linear/crt_matvec.rs	4819
+crates/akita-cpu-backend/src/kernels/linear/decompose.rs	4702
+crates/akita-cpu-backend/src/kernels/linear/digit_relation.rs	6527
+crates/akita-cpu-backend/src/kernels/linear/digits.rs	10962
+crates/akita-cpu-backend/src/kernels/linear/fused_quotients.rs	30385
+crates/akita-cpu-backend/src/kernels/linear/fused_quotients	
+crates/akita-cpu-backend/src/kernels/linear/fused_quotients/planning.rs	5309
+crates/akita-cpu-backend/src/kernels/linear/fused_quotients/tail.rs	6786
+crates/akita-cpu-backend/src/kernels/linear/mod.rs	2385
+crates/akita-cpu-backend/src/kernels/linear/ntt_matvec.rs	4694
+crates/akita-cpu-backend/src/kernels/linear/single_cyclic.rs	8822
+crates/akita-cpu-backend/src/kernels/linear/tests	
+crates/akita-cpu-backend/src/kernels/linear/tests/api.rs	4190
+crates/akita-cpu-backend/src/kernels/linear/tests/chunking.rs	2975
+crates/akita-cpu-backend/src/kernels/linear/tests/compression.rs	3905
+crates/akita-cpu-backend/src/kernels/linear/tests/crt_dense.rs	3349
+crates/akita-cpu-backend/src/kernels/linear/tests/digit_matvec.rs	36296
+crates/akita-cpu-backend/src/kernels/linear/tests/fused.rs	20675
+crates/akita-cpu-backend/src/kernels/linear/tests/mod.rs	10174
+crates/akita-cpu-backend/src/kernels/linear/tests/reduced_profiles.rs	5851
+crates/akita-cpu-backend/src/kernels/mod.rs	449
+crates/akita-cpu-backend/src/lib.rs	4906
+crates/akita-cpu-backend/src/opaque	
+crates/akita-cpu-backend/src/opaque/admission.rs	10163
+crates/akita-cpu-backend/src/opaque/backend.rs	10884
+crates/akita-cpu-backend/src/opaque/capabilities.rs	5203
+crates/akita-cpu-backend/src/opaque/compression.rs	26567
+crates/akita-cpu-backend/src/opaque/consumer_kernels.rs	2943
+crates/akita-cpu-backend/src/opaque/contracts.rs	3669
+crates/akita-cpu-backend/src/opaque/decompose_fold.rs	4339
+crates/akita-cpu-backend/src/opaque/eor.rs	20356
+crates/akita-cpu-backend/src/opaque/eor_plans.rs	2629
+crates/akita-cpu-backend/src/opaque/fold.rs	31886
+crates/akita-cpu-backend/src/opaque/fold_kernels.rs	4211
+crates/akita-cpu-backend/src/opaque/handles.rs	5422
+crates/akita-cpu-backend/src/opaque/kernel_tests.rs	15131
+crates/akita-cpu-backend/src/opaque/lifecycle.rs	15875
+crates/akita-cpu-backend/src/opaque/mod.rs	33432
+crates/akita-cpu-backend/src/opaque/opening_tests.rs	32748
+crates/akita-cpu-backend/src/opaque/openings.rs	11289
+crates/akita-cpu-backend/src/opaque/operation_plans.rs	14916
+crates/akita-cpu-backend/src/opaque/owned.rs	18694
+crates/akita-cpu-backend/src/opaque/owned_commit.rs	11995
+crates/akita-cpu-backend/src/opaque/owned_prefix.rs	15917
+crates/akita-cpu-backend/src/opaque/owned_prefix	
+crates/akita-cpu-backend/src/opaque/owned_prefix/cache_tests.rs	10069
+crates/akita-cpu-backend/src/opaque/owned_prefix/streaming.rs	12339
+crates/akita-cpu-backend/src/opaque/owned_prefix/streaming	
+crates/akita-cpu-backend/src/opaque/owned_prefix/streaming/products.rs	4280
+crates/akita-cpu-backend/src/opaque/owned_prefix/streaming/tests.rs	3964
+crates/akita-cpu-backend/src/opaque/plans.rs	576
+crates/akita-cpu-backend/src/opaque/prepared_opening.rs	1525
+crates/akita-cpu-backend/src/opaque/recursive	
+crates/akita-cpu-backend/src/opaque/recursive/commit.rs	12322
+crates/akita-cpu-backend/src/opaque/recursive/mod.rs	1046
+crates/akita-cpu-backend/src/opaque/recursive/opening	
+crates/akita-cpu-backend/src/opaque/recursive/opening/dense.rs	10068
+crates/akita-cpu-backend/src/opaque/recursive/opening/mod.rs	4696
+crates/akita-cpu-backend/src/opaque/recursive/opening/prover.rs	3380
+crates/akita-cpu-backend/src/opaque/recursive/opening/tables.rs	8044
+crates/akita-cpu-backend/src/opaque/recursive/opening/term.rs	994
+crates/akita-cpu-backend/src/opaque/recursive/relation_witness.rs	3498
+crates/akita-cpu-backend/src/opaque/recursive/witness.rs	1086
+crates/akita-cpu-backend/src/opaque/recursive/witness	
+crates/akita-cpu-backend/src/opaque/recursive/witness/coefficient_packing.rs	2304
+crates/akita-cpu-backend/src/opaque/recursive/witness/handles_and_relation.rs	13953
+crates/akita-cpu-backend/src/opaque/recursive/witness/opening_and_flat.rs	30419
+crates/akita-cpu-backend/src/opaque/recursive/witness/recursive_kernels.rs	10884
+crates/akita-cpu-backend/src/opaque/recursive/witness/stage_sessions.rs	17241
+crates/akita-cpu-backend/src/opaque/recursive/witness/tensor.rs	6002
+crates/akita-cpu-backend/src/opaque/recursive/witness/tests.rs	20552
+crates/akita-cpu-backend/src/opaque/relation_tests.rs	24123
+crates/akita-cpu-backend/src/opaque/relation_tests	
+crates/akita-cpu-backend/src/opaque/relation_tests/portable_compression.rs	14665
+crates/akita-cpu-backend/src/opaque/relation_weights.rs	21140
+crates/akita-cpu-backend/src/opaque/relation_weights	
+crates/akita-cpu-backend/src/opaque/relation_weights/compiler.rs	24515
+crates/akita-cpu-backend/src/opaque/relation_weights/lane_weights.rs	10959
+crates/akita-cpu-backend/src/opaque/relation_weights/lifted_sinks.rs	11162
+crates/akita-cpu-backend/src/opaque/relation_weights/reduced_dense.rs	17182
+crates/akita-cpu-backend/src/opaque/relation_weights/schedule.rs	9764
+crates/akita-cpu-backend/src/opaque/relation_weights/setup_columns.rs	11605
+crates/akita-cpu-backend/src/opaque/relation_weights/sinks.rs	6612
+crates/akita-cpu-backend/src/opaque/relation_weights/stage2.rs	21074
+crates/akita-cpu-backend/src/opaque/relation_weights_tests.rs	4271
+crates/akita-cpu-backend/src/opaque/source.rs	5875
+crates/akita-cpu-backend/src/opaque/standalone.rs	3534
+crates/akita-cpu-backend/src/opaque/sumcheck	
+crates/akita-cpu-backend/src/opaque/sumcheck/digit_range	
+crates/akita-cpu-backend/src/opaque/sumcheck/digit_range/class_indexed_product.rs	32952
+crates/akita-cpu-backend/src/opaque/sumcheck/digit_range/class_indexed_range_leaf.rs	27491
+crates/akita-cpu-backend/src/opaque/sumcheck/digit_range/class_indexed_state.rs	669
+crates/akita-cpu-backend/src/opaque/sumcheck/digit_range/compact_digit_source.rs	7494
+crates/akita-cpu-backend/src/opaque/sumcheck/digit_range/direct_range_leaf.rs	6496
+crates/akita-cpu-backend/src/opaque/sumcheck/digit_range/direct_range_leaf	
+crates/akita-cpu-backend/src/opaque/sumcheck/digit_range/direct_range_leaf/kernel_tests.rs	1607
+crates/akita-cpu-backend/src/opaque/sumcheck/digit_range/direct_range_leaf/live_prefix.rs	6572
+crates/akita-cpu-backend/src/opaque/sumcheck/digit_range/direct_range_leaf/octet_prefix.rs	25555
+crates/akita-cpu-backend/src/opaque/sumcheck/digit_range/direct_range_leaf/prefix_cache.rs	18241
+crates/akita-cpu-backend/src/opaque/sumcheck/digit_range/direct_range_leaf/prefix_cache	
+crates/akita-cpu-backend/src/opaque/sumcheck/digit_range/direct_range_leaf/prefix_cache/tests.rs	20994
+crates/akita-cpu-backend/src/opaque/sumcheck/digit_range/direct_range_leaf/reference_tests.rs	5583
+crates/akita-cpu-backend/src/opaque/sumcheck/digit_range/direct_range_leaf/rounds.rs	5504
+crates/akita-cpu-backend/src/opaque/sumcheck/digit_range/direct_range_leaf/state.rs	6147
+crates/akita-cpu-backend/src/opaque/sumcheck/digit_range/direct_range_leaf/tests.rs	18992
+crates/akita-cpu-backend/src/opaque/sumcheck/digit_range/exact_prefix.rs	13639
+crates/akita-cpu-backend/src/opaque/sumcheck/digit_range/mod.rs	5538
+crates/akita-cpu-backend/src/opaque/sumcheck/digit_range/range_class_tables.rs	21335
+crates/akita-cpu-backend/src/opaque/sumcheck/digit_range/range_poly.rs	7578
+crates/akita-cpu-backend/src/opaque/sumcheck/digit_range/round_accumulation.rs	12909
+crates/akita-cpu-backend/src/opaque/sumcheck/digit_range/session.rs	23660
+crates/akita-cpu-backend/src/opaque/sumcheck/digit_range/session	
+crates/akita-cpu-backend/src/opaque/sumcheck/digit_range/session/tests.rs	4134
+crates/akita-cpu-backend/src/opaque/sumcheck/digit_range/small_poly.rs	1649
+crates/akita-cpu-backend/src/opaque/sumcheck/mod.rs	4245
+crates/akita-cpu-backend/src/opaque/sumcheck/physical_l2_norm.rs	16062
+crates/akita-cpu-backend/src/opaque/sumcheck/prefix_lookup.rs	4511
+crates/akita-cpu-backend/src/opaque/sumcheck/relation_range_image	
+crates/akita-cpu-backend/src/opaque/sumcheck/relation_range_image/additional_terms.rs	20291
+crates/akita-cpu-backend/src/opaque/sumcheck/relation_range_image/additional_terms	
+crates/akita-cpu-backend/src/opaque/sumcheck/relation_range_image/additional_terms/tests.rs	11859
+crates/akita-cpu-backend/src/opaque/sumcheck/relation_range_image/coefficient_packing_terms.rs	18066
+crates/akita-cpu-backend/src/opaque/sumcheck/relation_range_image/coefficient_packing_terms_tests.rs	31536
+crates/akita-cpu-backend/src/opaque/sumcheck/relation_range_image/coefficient_prefix.rs	12518
+crates/akita-cpu-backend/src/opaque/sumcheck/relation_range_image/coefficient_round_fold.rs	6828
+crates/akita-cpu-backend/src/opaque/sumcheck/relation_range_image/dense_terms.rs	12135
+crates/akita-cpu-backend/src/opaque/sumcheck/relation_range_image/evaluation_trace.rs	36290
+crates/akita-cpu-backend/src/opaque/sumcheck/relation_range_image/evaluation_trace	
+crates/akita-cpu-backend/src/opaque/sumcheck/relation_range_image/evaluation_trace/tests.rs	23961
+crates/akita-cpu-backend/src/opaque/sumcheck/relation_range_image/lane_product.rs	11896
+crates/akita-cpu-backend/src/opaque/sumcheck/relation_range_image/lifecycle.rs	21025
+crates/akita-cpu-backend/src/opaque/sumcheck/relation_range_image/mod.rs	15420
+crates/akita-cpu-backend/src/opaque/sumcheck/relation_range_image/norm.rs	2785
+crates/akita-cpu-backend/src/opaque/sumcheck/relation_range_image/prefix_cache.rs	8844
+crates/akita-cpu-backend/src/opaque/sumcheck/relation_range_image/prefix_cache	
+crates/akita-cpu-backend/src/opaque/sumcheck/relation_range_image/prefix_cache/tests.rs	9114
+crates/akita-cpu-backend/src/opaque/sumcheck/relation_range_image/prepared_linear_lane.rs	5694
+crates/akita-cpu-backend/src/opaque/sumcheck/relation_range_image/quotient_prefix.rs	38144
+crates/akita-cpu-backend/src/opaque/sumcheck/relation_range_image/round_flow.rs	16447
+crates/akita-cpu-backend/src/opaque/sumcheck/relation_range_image/tests.rs	33210
+crates/akita-cpu-backend/src/opaque/sumcheck/relation_range_image/tests	
+crates/akita-cpu-backend/src/opaque/sumcheck/relation_range_image/tests/lane_product.rs	4296
+crates/akita-cpu-backend/src/opaque/sumcheck/relation_range_image/tests/reduced_dense.rs	4751
+crates/akita-cpu-backend/src/opaque/sumcheck/relation_range_image/tests/reference.rs	13371
+crates/akita-cpu-backend/src/opaque/sumcheck/relation_range_image/tests/trace_prefix.rs	10897
+crates/akita-cpu-backend/src/opaque/sumcheck/relation_range_image/weight_oracle.rs	2012
+crates/akita-cpu-backend/src/opaque/sumcheck/relation_range_image/wide_mass.rs	14977
+crates/akita-cpu-backend/src/opaque/sumcheck/setup_batch	
+crates/akita-cpu-backend/src/opaque/sumcheck/setup_batch/mod.rs	12504
+crates/akita-cpu-backend/src/opaque/sumcheck/setup_batch/tests.rs	6831
+crates/akita-cpu-backend/src/opaque/sumcheck/stage3	
+crates/akita-cpu-backend/src/opaque/sumcheck/stage3/accumulation.rs	3338
+crates/akita-cpu-backend/src/opaque/sumcheck/stage3/mod.rs	13291
+crates/akita-cpu-backend/src/opaque/sumcheck/stage3/product_table.rs	20290
+crates/akita-cpu-backend/src/opaque/sumcheck/stage3/session_tests.rs	6609
+crates/akita-cpu-backend/src/opaque/sumcheck/stage3/utils.rs	4484
+crates/akita-cpu-backend/src/opaque/transfer.rs	28545
+crates/akita-cpu-backend/src/opaque/transfer	
+crates/akita-cpu-backend/src/opaque/transfer/tests.rs	10482
+crates/akita-cpu-backend/src/opaque/witness_build.rs	1358
+crates/akita-cpu-backend/src/opaque/witness_build	
+crates/akita-cpu-backend/src/opaque/witness_build/alignment_gap_tests.rs	9115
+crates/akita-cpu-backend/src/opaque/witness_build/assembly.rs	16382
+crates/akita-cpu-backend/src/opaque/witness_build/coefficient_packing.rs	22453
+crates/akita-cpu-backend/src/opaque/witness_build/commitment_binding_tests.rs	1534
+crates/akita-cpu-backend/src/opaque/witness_build/commitment_material.rs	8005
+crates/akita-cpu-backend/src/opaque/witness_build/compression_emission.rs	2585
+crates/akita-cpu-backend/src/opaque/witness_build/compression_witness.rs	6306
+crates/akita-cpu-backend/src/opaque/witness_build/d_rows.rs	5331
+crates/akita-cpu-backend/src/opaque/witness_build/finalize.rs	35721
+crates/akita-cpu-backend/src/opaque/witness_build/prepared_openings.rs	9067
+crates/akita-cpu-backend/src/opaque/witness_build/relation_quotient.rs	36989
+crates/akita-cpu-backend/src/opaque/witness_build/relation_quotient	
+crates/akita-cpu-backend/src/opaque/witness_build/relation_quotient/tests.rs	7082
+crates/akita-cpu-backend/src/portable_witness.rs	8285
+crates/akita-cpu-backend/src/setup	
+crates/akita-cpu-backend/src/setup/mod.rs	133
+crates/akita-cpu-backend/src/setup/prover.rs	13953
+crates/akita-cpu-backend/src/setup/setup_prefix.rs	27690
+crates/akita-cpu-backend/src/sources	
+crates/akita-cpu-backend/src/sources/block_digits.rs	16399
+crates/akita-cpu-backend/src/sources/block_digits	
+crates/akita-cpu-backend/src/sources/block_digits/evaluate.rs	3190
+crates/akita-cpu-backend/src/sources/dense	
+crates/akita-cpu-backend/src/sources/dense/kernels.rs	9972
+crates/akita-cpu-backend/src/sources/dense/mod.rs	399
+crates/akita-cpu-backend/src/sources/dense/ops.rs	6302
+crates/akita-cpu-backend/src/sources/dense/poly.rs	15231
+crates/akita-cpu-backend/src/sources/dense/signed_block_tests.rs	18468
+crates/akita-cpu-backend/src/sources/dense/tests.rs	27045
+crates/akita-cpu-backend/src/sources/dense/views.rs	1956
+crates/akita-cpu-backend/src/sources/flat_blocks.rs	4542
+crates/akita-cpu-backend/src/sources/mod.rs	490
+crates/akita-cpu-backend/src/sources/onehot	
+crates/akita-cpu-backend/src/sources/onehot/column_sweep.rs	22899
+crates/akita-cpu-backend/src/sources/onehot/decompose_fold.rs	13314
+crates/akita-cpu-backend/src/sources/onehot/decompose_fold	
+crates/akita-cpu-backend/src/sources/onehot/decompose_fold/rotations.rs	17476
+crates/akita-cpu-backend/src/sources/onehot/entries.rs	662
+crates/akita-cpu-backend/src/sources/onehot/fold.rs	2009
+crates/akita-cpu-backend/src/sources/onehot/inner_ajtai.rs	2132
+crates/akita-cpu-backend/src/sources/onehot/mod.rs	2211
+crates/akita-cpu-backend/src/sources/onehot/ops.rs	23103
+crates/akita-cpu-backend/src/sources/onehot/poly.rs	13113
+crates/akita-cpu-backend/src/sources/onehot/test_helpers.rs	2678
+crates/akita-cpu-backend/src/sources/onehot/tests.rs	22901
+crates/akita-cpu-backend/src/sources/onehot/tests	
+crates/akita-cpu-backend/src/sources/onehot/tests/decompose_fold.rs	3416
+crates/akita-cpu-backend/src/sources/onehot/tests/layout_and_ownership.rs	9045
+crates/akita-cpu-backend/src/sources/onehot/tests/optimized_commit.rs	11092
+crates/akita-cpu-backend/src/sources/packed_digits	
+crates/akita-cpu-backend/src/sources/packed_digits/aarch64.rs	4318
+crates/akita-cpu-backend/src/sources/packed_digits/mod.rs	30496
+crates/akita-cpu-backend/src/sources/packed_digits/scalar.rs	3372
+crates/akita-cpu-backend/src/sources/packed_digits/tests.rs	17692
+crates/akita-cpu-backend/src/sources/packed_digits/x86_64.rs	1908
+crates/akita-cpu-backend/src/sources/poly.rs	13973
+crates/akita-cpu-backend/src/sources/poly_helpers	
+crates/akita-cpu-backend/src/sources/poly_helpers/decompose_fold_partitioned.rs	18940
+crates/akita-cpu-backend/src/sources/poly_helpers/fold_tests.rs	26326
+crates/akita-cpu-backend/src/sources/poly_helpers/mod.rs	16535
+crates/akita-cpu-backend/src/sources/poly_helpers/narrow_accum.rs	3808
+crates/akita-cpu-backend/src/sources/poly_helpers/rotated_accum.rs	2908
+crates/akita-cpu-backend/src/sources/poly_helpers/tests.rs	8383
+crates/akita-cpu-backend/src/sources/poly_helpers/windowed_accum.rs	24550
+crates/akita-cpu-backend/src/sources/signed_blocks.rs	21583
+crates/akita-cpu-backend/src/sources/signed_blocks	
+crates/akita-cpu-backend/src/sources/signed_blocks/kernels.rs	10155
+crates/akita-cpu-backend/src/sources/signed_blocks/owned.rs	10453
+crates/akita-cpu-backend/src/sources/sparse_ring	
+crates/akita-cpu-backend/src/sources/sparse_ring/mod.rs	1514
+crates/akita-cpu-backend/src/tests	
+crates/akita-cpu-backend/src/tests/commitment_contract_tests.rs	9939
+crates/akita-cpu-backend/src/tests/distributed_setup_ntt_tests.rs	4446
+crates/akita-cpu-backend/src/tests/extension_opening_reduction_tests.rs	3679
+crates/akita-cpu-backend/src/tests/external_commitment_backend_tests.rs	5612
+crates/akita-cpu-backend/src/tests/mod.rs	219
+crates/akita-cpu-backend/src/validation.rs	1208
+crates/akita-cpu-backend/tests	
+crates/akita-cpu-backend/tests/custom_source_aggregation.rs	792
+crates/akita-cpu-backend/tests/outer_setup_batch.rs	27362
+crates/akita-cpu-backend/tests/outer_setup_batch	
+crates/akita-cpu-backend/tests/outer_setup_batch/transcript_order.rs	3433
+crates/akita-cpu-backend/tests/setup_batch.rs	14531
+crates/akita-error	
+crates/akita-error/Cargo.toml	354
+crates/akita-error/src	
+crates/akita-error/src/checked.rs	6427
+crates/akita-error/src/lib.rs	2426
+crates/akita-error/src/narrowing.rs	1879
+crates/akita-params	
+crates/akita-params/Cargo.toml	1746
+crates/akita-params/src	
+crates/akita-params/src/commitment_slicing.rs	20921
+crates/akita-params/src/compression.rs	31290
+crates/akita-params/src/compression	
+crates/akita-params/src/compression/chain.rs	12745
+crates/akita-params/src/config.rs	7449
+crates/akita-params/src/descriptor_bytes.rs	2835
+crates/akita-params/src/dispatch	
+crates/akita-params/src/dispatch/mod.rs	14914
+crates/akita-params/src/dispatch/policy.rs	19786
+crates/akita-params/src/golomb_rice.rs	25927
+crates/akita-params/src/layout	
+crates/akita-params/src/layout/digit_math.rs	688
+crates/akita-params/src/layout/digit_range.rs	13948
+crates/akita-params/src/layout/digit_range	
+crates/akita-params/src/layout/digit_range/internal_tests.rs	2906
+crates/akita-params/src/layout/flat_matrix.rs	22072
+crates/akita-params/src/layout/geometry.rs	13114
+crates/akita-params/src/layout/mod.rs	3684
+crates/akita-params/src/layout/opening_layout.rs	12887
+crates/akita-params/src/layout/opening_point.rs	10582
+crates/akita-params/src/layout/params.rs	36962
+crates/akita-params/src/layout/params	
+crates/akita-params/src/layout/params/builder.rs	12763
+crates/akita-params/src/layout/params/commitment.rs	5935
+crates/akita-params/src/layout/params/descriptor.rs	5527
+crates/akita-params/src/layout/params/groups.rs	5154
+crates/akita-params/src/layout/params/internal_tests.rs	5876
+crates/akita-params/src/layout/params/own_group.rs	2433
+crates/akita-params/src/layout/params/precommitted.rs	22723
+crates/akita-params/src/layout/prefix.rs	3164
+crates/akita-params/src/layout/proof_size.rs	15626
+crates/akita-params/src/layout/relation_address.rs	13932
+crates/akita-params/src/layout/relation_layout.rs	9914
+crates/akita-params/src/layout/relation_rhs_layout.rs	16247
+crates/akita-params/src/layout/relation_rows.rs	17641
+crates/akita-params/src/layout/ring_dims.rs	11491
+crates/akita-params/src/layout/ring_dims_tests.rs	6858
+crates/akita-params/src/layout/setup_envelope.rs	21010
+crates/akita-params/src/layout/setup_prefix_commit_matrix.rs	6552
+crates/akita-params/src/layout/setup_prefix_helpers.rs	2790
+crates/akita-params/src/layout/setup_prefix_slots.rs	23582
+crates/akita-params/src/layout/setup_prefix_slots	
+crates/akita-params/src/layout/setup_prefix_slots/internal_tests.rs	10037
+crates/akita-params/src/layout/setup_projection.rs	13141
+crates/akita-params/src/layout/subring_packing_geometry.rs	13300
+crates/akita-params/src/layout/tail_segments.rs	10038
+crates/akita-params/src/layout/tail_segments	
+crates/akita-params/src/layout/tail_segments/internal_tests.rs	496
+crates/akita-params/src/lib.rs	6788
+crates/akita-params/src/proof_size.rs	9892
+crates/akita-params/src/ring_relation_mode.rs	7291
+crates/akita-params/src/schedule.rs	41042
+crates/akita-params/src/schedule	
+crates/akita-params/src/schedule/descriptor.rs	7948
+crates/akita-params/src/schedule/internal_tests.rs	3898
+crates/akita-params/src/schedule/profiles.rs	27233
+crates/akita-params/src/schedule/sis_occurrences.rs	9070
+crates/akita-params/src/schedule/sizing.rs	661
+crates/akita-params/src/schedule_selection.rs	6077
+crates/akita-params/src/setup_mode.rs	419
+crates/akita-params/src/signed_digit.rs	2390
+crates/akita-params/src/sis	
+crates/akita-params/src/sis/ajtai_key.rs	26360
+crates/akita-params/src/sis/ajtai_key	
+crates/akita-params/src/sis/ajtai_key/artifact_tests.rs	1237
+crates/akita-params/src/sis/ajtai_key/table.rs	11012
+crates/akita-params/src/sis/ajtai_key/table_tests.rs	6583
+crates/akita-params/src/sis/ajtai_key_tests.rs	4560
+crates/akita-params/src/sis/committed_source.rs	25295
+crates/akita-params/src/sis/compression.rs	5169
+crates/akita-params/src/sis/coverage.rs	15172
+crates/akita-params/src/sis/decomposition_digits.rs	29542
+crates/akita-params/src/sis/fold_linf_cap.rs	10076
+crates/akita-params/src/sis/generated_l2_sis_table	
+crates/akita-params/src/sis/generated_l2_sis_table/mod.rs	1340
+crates/akita-params/src/sis/generated_l2_sis_table/q128.rs	158306
+crates/akita-params/src/sis/generated_l2_sis_table/q32.rs	104321
+crates/akita-params/src/sis/generated_l2_sis_table/q64.rs	143460
+crates/akita-params/src/sis/generated_sis_table	
+crates/akita-params/src/sis/generated_sis_table/mod.rs	1833
+crates/akita-params/src/sis/generated_sis_table/policy_audit.csv	3660134
+crates/akita-params/src/sis/generated_sis_table/policy_review.txt	71415
+crates/akita-params/src/sis/generated_sis_table/q128.rs	108664
+crates/akita-params/src/sis/generated_sis_table/q32.rs	69586
+crates/akita-params/src/sis/generated_sis_table/q64.rs	137040
+crates/akita-params/src/sis/honest_fold_policy.rs	36669
+crates/akita-params/src/sis/l2_table.rs	3619
+crates/akita-params/src/sis/mod.rs	3901
+crates/akita-params/src/sis/norm_bound.rs	32026
+crates/akita-params/src/sis/onehot_source.rs	11577
+crates/akita-params/src/sis/physical_l2.rs	14979
+crates/akita-params/src/tail_golomb_rice_low_bits.rs	4185
+crates/akita-params/src/test_fixtures.rs	16365
+crates/akita-params/src/transcript_grinding.rs	35505
+crates/akita-params/src/transcript_grinding	
+crates/akita-params/src/transcript_grinding/challenge_order.rs	4575
+crates/akita-params/src/transcript_grinding/plan.rs	40325
+crates/akita-params/src/transcript_grinding/sink.rs	6103
+crates/akita-params/src/transcript_grinding/sink	
+crates/akita-params/src/transcript_grinding/sink/tests.rs	7932
+crates/akita-params/src/transcript_grinding/tests.rs	11066
+crates/akita-params/src/wire_limits.rs	1090
+crates/akita-params/src/witness.rs	48923
+crates/akita-params/src/witness	
+crates/akita-params/src/witness/chunk_partition.rs	14306
+crates/akita-params/src/witness/quotient_breakdown.rs	3499
+crates/akita-params/src/witness/scalar_len.rs	4143
+crates/akita-params/src/witness/tail.rs	21011
+crates/akita-params/src/witness_tests.rs	30937
+crates/akita-params/src/zk.rs	5369
+crates/akita-params/src/zk	
+crates/akita-params/src/zk/tests.rs	7762
+crates/akita-pcs	
+crates/akita-pcs/Cargo.toml	7063
+crates/akita-pcs/benches	
+crates/akita-pcs/benches/.gitkeep	0
+crates/akita-pcs/benches/akita_e2e.rs	20276
+crates/akita-pcs/benches/fft_smooth.rs	5819
+crates/akita-pcs/benches/field_arith.rs	706
+crates/akita-pcs/benches/field_arith	
+crates/akita-pcs/benches/field_arith/arithmetic.rs	21044
+crates/akita-pcs/benches/field_arith/base.rs	1728
+crates/akita-pcs/benches/field_arith/cases.rs	1531
+crates/akita-pcs/benches/field_arith/comparison.rs	1705
+crates/akita-pcs/benches/field_arith/data.rs	616
+crates/akita-pcs/benches/field_arith/ext2.rs	1741
+crates/akita-pcs/benches/field_arith/ext4.rs	1492
+crates/akita-pcs/benches/field_arith/kernel.rs	5416
+crates/akita-pcs/benches/field_arith/mod.rs	676
+crates/akita-pcs/benches/field_arith/parallel.rs	7151
+crates/akita-pcs/benches/field_arith/params.rs	1797
+crates/akita-pcs/benches/field_arith/plonky3.rs	29242
+crates/akita-pcs/benches/field_arith/wide.rs	4094
+crates/akita-pcs/benches/ring_ntt.rs	14361
+crates/akita-pcs/benches/setup_index_weight.rs	10985
+crates/akita-pcs/benches/support	
+crates/akita-pcs/benches/support/relation_phase_timing.rs	11642
+crates/akita-pcs/examples	
+crates/akita-pcs/examples/.gitkeep	0
+crates/akita-pcs/examples/profile	
+crates/akita-pcs/examples/profile/contract.rs	7466
+crates/akita-pcs/examples/profile/main.rs	6919
+crates/akita-pcs/examples/profile/modes.rs	23843
+crates/akita-pcs/examples/profile/monitor.rs	5032
+crates/akita-pcs/examples/profile/parallel.rs	5476
+crates/akita-pcs/examples/profile/report.rs	39787
+crates/akita-pcs/examples/profile/report	
+crates/akita-pcs/examples/profile/report/grinding.rs	5137
+crates/akita-pcs/examples/profile/trace_report.rs	14781
+crates/akita-pcs/examples/profile/verifier.rs	2745
+crates/akita-pcs/examples/profile/workload	
+crates/akita-pcs/examples/profile/workload/batched_onehot.rs	9658
+crates/akita-pcs/examples/profile/workload/cache.rs	395
+crates/akita-pcs/examples/profile/workload/claims.rs	1829
+crates/akita-pcs/examples/profile/workload/mod.rs	786
+crates/akita-pcs/examples/profile/workload/multi_group.rs	17067
+crates/akita-pcs/examples/profile/workload/profile_data.rs	4414
+crates/akita-pcs/examples/profile/workload/proof_size.rs	2701
+crates/akita-pcs/examples/profile/workload/single_group.rs	17129
+crates/akita-pcs/examples/profile/workloads.json	3530
+crates/akita-pcs/examples/quickstart.rs	3098
+crates/akita-pcs/examples/support	
+crates/akita-pcs/examples/support/workspace_schedules.rs	962
+crates/akita-pcs/src	
+crates/akita-pcs/src/lib.rs	3856
+crates/akita-pcs/src/scheme	
+crates/akita-pcs/src/scheme/mod.rs	9894
+crates/akita-pcs/src/scheme/tests	
+crates/akita-pcs/src/scheme/tests/batched.rs	3514
+crates/akita-pcs/src/scheme/tests/coefficient_packing.rs	15929
+crates/akita-pcs/src/scheme/tests/cross_mode.rs	8145
+crates/akita-pcs/src/scheme/tests/dense_group.rs	1471
+crates/akita-pcs/src/scheme/tests/diagnostics.rs	5057
+crates/akita-pcs/src/scheme/tests/layout.rs	433
+crates/akita-pcs/src/scheme/tests/mod.rs	12200
+crates/akita-pcs/src/scheme/tests/onehot.rs	17989
+crates/akita-pcs/src/scheme/tests/onehot	
+crates/akita-pcs/src/scheme/tests/onehot/multi_group.rs	16115
+crates/akita-pcs/src/scheme/tests/onehot/selective_l2.rs	3639
+crates/akita-pcs/src/scheme/tests/single.rs	11958
+crates/akita-pcs/tests	
+crates/akita-pcs/tests/akita_fp128_e2e.rs	33648
+crates/akita-pcs/tests/akita_fp128_e2e	
+crates/akita-pcs/tests/akita_fp128_e2e/heterogeneous.rs	45723
+crates/akita-pcs/tests/akita_small_field_e2e.rs	32269
+crates/akita-pcs/tests/akita_small_field_e2e	
+crates/akita-pcs/tests/akita_small_field_e2e/combined_recursive.rs	7177
+crates/akita-pcs/tests/akita_small_field_e2e/selective_l2.rs	9504
+crates/akita-pcs/tests/algebra	
+crates/akita-pcs/tests/algebra/cyclotomic.rs	6531
+crates/akita-pcs/tests/algebra/fields.rs	5614
+crates/akita-pcs/tests/algebra/fixtures.rs	2742
+crates/akita-pcs/tests/algebra/mod.rs	74
+crates/akita-pcs/tests/algebra/ntt_crt.rs	22660
+crates/akita-pcs/tests/algebra/serialization.rs	3872
+crates/akita-pcs/tests/backend_ownership.rs	15128
+crates/akita-pcs/tests/backend_ownership	
+crates/akita-pcs/tests/backend_ownership/signed_block_poly.rs	4766
+crates/akita-pcs/tests/checked_advice_e2e.rs	2710
+crates/akita-pcs/tests/common	
+crates/akita-pcs/tests/common/mod.rs	15084
+crates/akita-pcs/tests/common/mutations.rs	5358
+crates/akita-pcs/tests/common/opening_oracles.rs	3565
+crates/akita-pcs/tests/common/proof_size.rs	7080
+crates/akita-pcs/tests/common/recursive.rs	10963
+crates/akita-pcs/tests/distributed_setup_offload_e2e.rs	11039
+crates/akita-pcs/tests/dynamic_backends.rs	11785
+crates/akita-pcs/tests/dynamic_backends	
+crates/akita-pcs/tests/dynamic_backends/portable.rs	8667
+crates/akita-pcs/tests/dynamic_backends/private_cpu.rs	21101
+crates/akita-pcs/tests/embedded_transcript.rs	17785
+crates/akita-pcs/tests/fold_linf.rs	5118
+crates/akita-pcs/tests/integration.rs	720
+crates/akita-pcs/tests/matrix_drivers	
+crates/akita-pcs/tests/matrix_drivers/mod.rs	20399
+crates/akita-pcs/tests/primality.rs	2978
+crates/akita-pcs/tests/proof_stream_smoke.rs	6759
+crates/akita-pcs/tests/protocol_soundness.rs	13495
+crates/akita-pcs/tests/recursive_setup_e2e.rs	3870
+crates/akita-pcs/tests/runtime_catalogs.rs	7009
+crates/akita-pcs/tests/setup.rs	25364
+crates/akita-pcs/tests/small_field_drivers	
+crates/akita-pcs/tests/small_field_drivers/mod.rs	7971
+crates/akita-pcs/tests/small_field_drivers/reduced_eor.rs	2453
+crates/akita-pcs/tests/sumcheck_poly.rs	883
+crates/akita-pcs/tests/support	
+crates/akita-pcs/tests/support/cross_mode.rs	4275
+crates/akita-pcs/tests/support/mod.rs	4488
+crates/akita-pcs/tests/support/packing	
+crates/akita-pcs/tests/support/packing/geometry.rs	10127
+crates/akita-pcs/tests/support/packing/mod.rs	7095
+crates/akita-pcs/tests/support/packing/prefix.rs	5767
+crates/akita-pcs/tests/support/packing/root.rs	3757
+crates/akita-pcs/tests/support/packing/successor.rs	6618
+crates/akita-pcs/tests/support/packing/unsupported.rs	5538
+crates/akita-pcs/tests/transcript_hardening.rs	11835
+crates/akita-pcs/tests/transcript_hardening	
+crates/akita-pcs/tests/transcript_hardening/catalog_events.rs	21437
+crates/akita-pcs/tests/transcript_hardening_proptest.rs	4858
+crates/akita-planner	
+crates/akita-planner/Cargo.toml	2337
+crates/akita-planner/README.md	24699
+crates/akita-planner/examples	
+crates/akita-planner/examples/catalog_security.rs	9991
+crates/akita-planner/examples/compression_schedule_census.rs	11369
+crates/akita-planner/examples/mixed_dimension_search.rs	4423
+crates/akita-planner/src	
+crates/akita-planner/src/bin	
+crates/akita-planner/src/bin/catalog_policy_report.rs	9489
+crates/akita-planner/src/bin/catalog_snapshot.rs	16072
+crates/akita-planner/src/bin/gen_schedule_artifacts.rs	32510
+crates/akita-planner/src/bin/gen_schedule_artifacts_tests.rs	6597
+crates/akita-planner/src/bin/generation_output_path.rs	2468
+crates/akita-planner/src/bin/planner_cost_snapshot.rs	9160
+crates/akita-planner/src/diagnostics.rs	20465
+crates/akita-planner/src/emit	
+crates/akita-planner/src/emit/materialize.rs	15555
+crates/akita-planner/src/emit/mod.rs	7799
+crates/akita-planner/src/emit/publish.rs	13403
+crates/akita-planner/src/emit/render.rs	3002
+crates/akita-planner/src/generated_families.rs	31600
+crates/akita-planner/src/generated_families	
+crates/akita-planner/src/generated_families/tests.rs	4185
+crates/akita-planner/src/lib.rs	2345
+crates/akita-planner/src/planner.rs	30202
+crates/akita-planner/src/planner	
+crates/akita-planner/src/planner/root_layouts.rs	12732
+crates/akita-planner/src/planner/root_openings.rs	3541
+crates/akita-planner/src/policy.rs	2613
+crates/akita-planner/src/response_model.rs	36691
+crates/akita-planner/src/response_model_tests.rs	11830
+crates/akita-planner/src/schedule_params.rs	23195
+crates/akita-planner/src/schedule_params	
+crates/akita-planner/src/schedule_params/candidate.rs	9982
+crates/akita-planner/src/schedule_params/candidate	
+crates/akita-planner/src/schedule_params/candidate/opening.rs	7545
+crates/akita-planner/src/schedule_params/candidate/recursive.rs	32173
+crates/akita-planner/src/schedule_params/candidate/recursive	
+crates/akita-planner/src/schedule_params/candidate/recursive/frontier.rs	4658
+crates/akita-planner/src/schedule_params/candidate/recursive/level_search.rs	4670
+crates/akita-planner/src/schedule_params/candidate/recursive/oracle.rs	7949
+crates/akita-planner/src/schedule_params/candidate/recursive/split.rs	11211
+crates/akita-planner/src/schedule_params/candidate/recursive/tests.rs	17341
+crates/akita-planner/src/schedule_params/candidate/recursive/views.rs	7065
+crates/akita-planner/src/schedule_params/candidate/setup_prefix.rs	17474
+crates/akita-planner/src/schedule_params/objective.rs	9810
+crates/akita-planner/src/schedule_params/pareto.rs	2540
+crates/akita-planner/src/schedule_params/relation_transition.rs	6018
+crates/akita-planner/src/schedule_params/setup_score.rs	728
+crates/akita-planner/src/schedule_params/suffix_dp.rs	33038
+crates/akita-planner/src/schedule_params/suffix_dp	
+crates/akita-planner/src/schedule_params/suffix_dp/candidates.rs	34679
+crates/akita-planner/src/schedule_params/suffix_dp/frontier.rs	27047
+crates/akita-planner/src/schedule_params/suffix_dp/frontier	
+crates/akita-planner/src/schedule_params/suffix_dp/frontier/tests.rs	13858
+crates/akita-planner/src/schedule_params/suffix_dp/precommit_openings.rs	2611
+crates/akita-planner/src/schedule_params/suffix_dp/prune.rs	5204
+crates/akita-planner/src/schedule_params/suffix_dp/search.rs	16992
+crates/akita-planner/src/schedule_params/suffix_dp/source.rs	4342
+crates/akita-planner/src/schedule_params/suffix_dp/state.rs	19241
+crates/akita-planner/src/schedule_params/suffix_dp/terminal.rs	12806
+crates/akita-planner/src/test	
+crates/akita-planner/src/test/adapted_schedule.rs	26362
+crates/akita-planner/src/test/adaptive_dimensions.rs	1919
+crates/akita-planner/src/test/adaptive_search.rs	34590
+crates/akita-planner/src/test/adaptive_search	
+crates/akita-planner/src/test/adaptive_search/relation_cutover.rs	5057
+crates/akita-planner/src/test/adaptive_search/selective_l2.rs	1408
+crates/akita-planner/src/test/adaptive_search/setup_budget.rs	5704
+crates/akita-planner/src/test/chunk_ownership.rs	28167
+crates/akita-planner/src/test/host_scale_coverage.rs	6189
+crates/akita-planner/src/test/objective.rs	13172
+crates/akita-planner/src/test/planner_totality.rs	8706
+crates/akita-planner/src/test/precommit_openings.rs	3589
+crates/akita-planner/src/test/root_candidates.rs	4529
+crates/akita-planner/src/test/root_setup_accumulation.rs	5026
+crates/akita-planner/src/test/root_witness_ranking.rs	6931
+crates/akita-planner/src/test/schedule_params.rs	7503
+crates/akita-planner/src/test/schedule_params_candidate.rs	46702
+crates/akita-planner/src/test/schedule_params_candidate	
+crates/akita-planner/src/test/schedule_params_candidate/compression_source.rs	3426
+crates/akita-planner/src/test/schedule_params_candidate/shared_ab.rs	4312
+crates/akita-planner/src/test/setup_prefix_challenge_hook.rs	5256
+crates/akita-planner/src/test/suffix_dp.rs	26074
+crates/akita-planner/src/test/unpruned_search.rs	12550
+crates/akita-planner/src/test/unpruned_search	
+crates/akita-planner/src/test/unpruned_search/candidate.rs	18582
+crates/akita-planner/src/test/unpruned_search/frontier.rs	6118
+crates/akita-planner/src/test/unpruned_search/relation.rs	1736
+crates/akita-planner/src/test/unpruned_search/score.rs	4122
+crates/akita-planner/src/test/unpruned_search/suffix.rs	10023
+crates/akita-prover	
+crates/akita-prover/Cargo.toml	2723
+crates/akita-prover/src	
+crates/akita-prover/src/backend	
+crates/akita-prover/src/backend/admission.rs	1843
+crates/akita-prover/src/backend/context.rs	897
+crates/akita-prover/src/backend/handles.rs	4917
+crates/akita-prover/src/backend/identity.rs	1707
+crates/akita-prover/src/backend/messages.rs	7712
+crates/akita-prover/src/backend/metadata.rs	6309
+crates/akita-prover/src/backend/mod.rs	3860
+crates/akita-prover/src/backend/opening.rs	2630
+crates/akita-prover/src/backend/plans	
+crates/akita-prover/src/backend/plans/handoff.rs	4917
+crates/akita-prover/src/backend/plans/mod.rs	15900
+crates/akita-prover/src/backend/plans/relation.rs	6909
+crates/akita-prover/src/backend/scope.rs	1962
+crates/akita-prover/src/backend/setup_batch.rs	1716
+crates/akita-prover/src/backend/stage3.rs	2532
+crates/akita-prover/src/backend/traits.rs	8474
+crates/akita-prover/src/backend/transfer.rs	2925
+crates/akita-prover/src/error.rs	3281
+crates/akita-prover/src/lib.rs	2219
+crates/akita-prover/src/opening.rs	10404
+crates/akita-prover/src/protocol	
+crates/akita-prover/src/protocol/fold_grind.rs	26063
+crates/akita-prover/src/protocol/mod.rs	433
+crates/akita-prover/src/protocol/prove	
+crates/akita-prover/src/protocol/prove/execution.rs	16013
+crates/akita-prover/src/protocol/prove/fold	
+crates/akita-prover/src/protocol/prove/fold/mod.rs	33789
+crates/akita-prover/src/protocol/prove/fold/sumcheck.rs	33346
+crates/akita-prover/src/protocol/prove/fold_kernels.rs	7228
+crates/akita-prover/src/protocol/prove/mod.rs	2554
+crates/akita-prover/src/protocol/prove/opening_reduction.rs	7346
+crates/akita-prover/src/protocol/prove/registry.rs	15201
+crates/akita-prover/src/protocol/prove/root.rs	7662
+crates/akita-prover/src/protocol/prove/suffix.rs	24818
+crates/akita-prover/src/protocol/ring_relation.rs	20128
+crates/akita-prover/src/protocol/ring_relation_tests.rs	6285
+crates/akita-prover/src/protocol/ring_switch.rs	8523
+crates/akita-prover/src/setup.rs	2250
+crates/akita-prover/src/setup_batch	
+crates/akita-prover/src/setup_batch/mod.rs	1947
+crates/akita-prover/tests	
+crates/akita-prover/tests/dispatch_dim.rs	2464
+crates/akita-prover/tests/external_backend.rs	21871
+crates/akita-prover/tests/opaque_fold_backend.rs	858
+crates/akita-prover/tests/orchestration_dim.rs	2793
+crates/akita-prover/tests/sumcheck_public_composition.rs	614
+crates/akita-schedules	
+crates/akita-schedules/Cargo.toml	1267
+crates/akita-schedules/src	
+crates/akita-schedules/src/artifact.rs	35858
+crates/akita-schedules/src/artifact	
+crates/akita-schedules/src/artifact/verifier_view.rs	9527
+crates/akita-schedules/src/audit.rs	27959
+crates/akita-schedules/src/candidate.rs	11974
+crates/akita-schedules/src/lib.rs	1606
+crates/akita-schedules/src/policy_digest.rs	5061
+crates/akita-schedules/src/resolve.rs	8284
+crates/akita-schedules/src/runtime.rs	40658
+crates/akita-schedules/src/traversal.rs	4147
+crates/akita-serialization	
+crates/akita-serialization/Cargo.toml	733
+crates/akita-serialization/src	
+crates/akita-serialization/src/field_impls.rs	22523
+crates/akita-serialization/src/lib.rs	16933
+crates/akita-serialization/src/poly_impls.rs	7974
+crates/akita-setup	
+crates/akita-setup/Cargo.toml	1804
+crates/akita-setup/src	
+crates/akita-setup/src/lib.rs	19615
+crates/akita-setup/src/recursive_prefixes.rs	1752
+crates/akita-setup/src/tests	
+crates/akita-setup/src/tests/disk_persistence.rs	18939
+crates/akita-setup/src/tests/mod.rs	3980
+crates/akita-sis-estimator	
+crates/akita-sis-estimator/Cargo.toml	935
+crates/akita-sis-estimator/benches	
+crates/akita-sis-estimator/benches/fixed_infinity.rs	6626
+crates/akita-sis-estimator/benches/infinity_optimizer.rs	11952
+crates/akita-sis-estimator/examples	
+crates/akita-sis-estimator/examples/euclidean_width_table.rs	9367
+crates/akita-sis-estimator/examples/infinity_width_table.rs	27418
+crates/akita-sis-estimator/examples/mldsa_calibration.rs	3618
+crates/akita-sis-estimator/examples/sis_estimator_once.rs	10662
+crates/akita-sis-estimator/src	
+crates/akita-sis-estimator/src/akita.rs	7248
+crates/akita-sis-estimator/src/config.rs	12372
+crates/akita-sis-estimator/src/cost.rs	2487
+crates/akita-sis-estimator/src/error.rs	1127
+crates/akita-sis-estimator/src/euclidean.rs	11245
+crates/akita-sis-estimator/src/euclidean_width_table.rs	16911
+crates/akita-sis-estimator/src/lattice.rs	23204
+crates/akita-sis-estimator/src/lib.rs	4904
+crates/akita-sis-estimator/src/math.rs	4230
+crates/akita-sis-estimator/src/numeric.rs	4478
+crates/akita-sis-estimator/src/optimizer.rs	31222
+crates/akita-sis-estimator/src/params.rs	8108
+crates/akita-sis-estimator/src/probability.rs	2290
+crates/akita-sis-estimator/src/reduction	
+crates/akita-sis-estimator/src/reduction/adps16.rs	1353
+crates/akita-sis-estimator/src/reduction/bdgl16.rs	1630
+crates/akita-sis-estimator/src/reduction/delta.rs	2440
+crates/akita-sis-estimator/src/reduction/mod.rs	3304
+crates/akita-sis-estimator/src/reduction/short_vectors.rs	1389
+crates/akita-sis-estimator/src/schedule_security.rs	6038
+crates/akita-sis-estimator/src/simulator	
+crates/akita-sis-estimator/src/simulator/gsa.rs	2443
+crates/akita-sis-estimator/src/simulator/lgsa.rs	10703
+crates/akita-sis-estimator/src/simulator/mod.rs	1766
+crates/akita-sis-estimator/src/simulator/profile.rs	1454
+crates/akita-sis-estimator/src/simulator/zgsa.rs	5832
+crates/akita-sis-estimator/src/simulator/zgsa_tables.rs	1306
+crates/akita-sis-estimator/src/width_table.rs	42991
+crates/akita-sis-estimator/src/width_table	
+crates/akita-sis-estimator/src/width_table/boundary.rs	4790
+crates/akita-sis-estimator/src/width_table/tests.rs	10937
+crates/akita-sis-estimator/src/work_cache.rs	9809
+crates/akita-sis-estimator/tests	
+crates/akita-sis-estimator/tests/euclidean_width_goldens.rs	4584
+crates/akita-sis-estimator/tests/fixed_infinity_goldens.rs	7173
+crates/akita-sis-estimator/tests/infinity_optimizer_goldens.rs	7724
+crates/akita-sis-estimator/tests/numeric_extremes.rs	4972
+crates/akita-sis-estimator/tests/probability_boundaries.rs	3850
+crates/akita-sis-estimator/tests/search_mode_parity.rs	11303
+crates/akita-sis-estimator/tests/security_policy_models.rs	725
+crates/akita-sumcheck	
+crates/akita-sumcheck/Cargo.toml	1232
+crates/akita-sumcheck/src	
+crates/akita-sumcheck/src/accum.rs	519
+crates/akita-sumcheck/src/compact_fold.rs	3547
+crates/akita-sumcheck/src/lib.rs	1214
+crates/akita-sumcheck/src/proof_stream.rs	34883
+crates/akita-sumcheck/src/single.rs	444
+crates/akita-sumcheck/src/traits.rs	7703
+crates/akita-sumcheck/src/types.rs	5065
+crates/akita-transcript	
+crates/akita-transcript/Cargo.toml	1941
+crates/akita-transcript/README.md	1603
+crates/akita-transcript/src	
+crates/akita-transcript/src/grinding.rs	1333
+crates/akita-transcript/src/lib.rs	3329
+crates/akita-transcript/src/logging.rs	3779
+crates/akita-transcript/src/proof_stream.rs	33120
+crates/akita-transcript/src/proof_stream	
+crates/akita-transcript/src/proof_stream/atom_encoding_tests.rs	2251
+crates/akita-transcript/src/proof_stream/channel.rs	5471
+crates/akita-transcript/src/proof_stream/digest.rs	1943
+crates/akita-transcript/src/proof_stream/nonce.rs	5461
+crates/akita-transcript/src/proof_stream/private.rs	7344
+crates/akita-transcript/src/proof_stream/site.rs	1182
+crates/akita-transcript/src/proof_stream/tests.rs	22261
+crates/akita-types	
+crates/akita-types/Cargo.toml	2846
+crates/akita-types/benches	
+crates/akita-types/benches/golomb_rice.rs	3260
+crates/akita-types/src	
+crates/akita-types/src/eor_sites.rs	14666
+crates/akita-types/src/extension_opening_reduction.rs	6651
+crates/akita-types/src/field_reduction.rs	30415
+crates/akita-types/src/field_reduction	
+crates/akita-types/src/field_reduction/tests.rs	27987
+crates/akita-types/src/fold_sites.rs	11848
+crates/akita-types/src/instance_descriptor	
+crates/akita-types/src/instance_descriptor/mod.rs	27992
+crates/akita-types/src/instance_descriptor/tests.rs	16356
+crates/akita-types/src/instance_descriptor/transcript_grinding_binding.rs	3090
+crates/akita-types/src/l2_sites.rs	7757
+crates/akita-types/src/lib.rs	6459
+crates/akita-types/src/ntt_cache.rs	46358
+crates/akita-types/src/ntt_cache	
+crates/akita-types/src/ntt_cache/exact.rs	19267
+crates/akita-types/src/ntt_cache/limbs.rs	19867
+crates/akita-types/src/ntt_cache/prepared_artifact.rs	25024
+crates/akita-types/src/ntt_cache/tests.rs	17994
+crates/akita-types/src/opening_claims.rs	16500
+crates/akita-types/src/params_tests	
+crates/akita-types/src/params_tests/mod.rs	5903
+crates/akita-types/src/params_tests/params_precommitted_group_tests.rs	34457
+crates/akita-types/src/params_tests/params_relation_row_tests.rs	6713
+crates/akita-types/src/proof	
+crates/akita-types/src/proof/batch.rs	17133
+crates/akita-types/src/proof/batch	
+crates/akita-types/src/proof/batch/high_half_tests.rs	5257
+crates/akita-types/src/proof/batch/ring_multiplier.rs	13707
+crates/akita-types/src/proof/batch/subfield.rs	16363
+crates/akita-types/src/proof/coefficient_packing_relation.rs	34264
+crates/akita-types/src/proof/coefficient_packing_relation	
+crates/akita-types/src/proof/coefficient_packing_relation/expanded.rs	11577
+crates/akita-types/src/proof/coefficient_packing_relation/test_fixtures.rs	13905
+crates/akita-types/src/proof/coefficient_packing_relation_authority_tests.rs	5496
+crates/akita-types/src/proof/coefficient_packing_relation_multigroup_tests.rs	2180
+crates/akita-types/src/proof/coefficient_packing_relation_tests.rs	26829
+crates/akita-types/src/proof/commitment.rs	33779
+crates/akita-types/src/proof/compression_relation_weights.rs	37471
+crates/akita-types/src/proof/compression_relation_weights	
+crates/akita-types/src/proof/compression_relation_weights/crosscheck.rs	14312
+crates/akita-types/src/proof/compression_relation_weights/factored.rs	54582
+crates/akita-types/src/proof/compression_relation_weights/reduced.rs	30230
+crates/akita-types/src/proof/containers.rs	22431
+crates/akita-types/src/proof/fold_challenges.rs	3097
+crates/akita-types/src/proof/levels.rs	6943
+crates/akita-types/src/proof/mod.rs	4668
+crates/akita-types/src/proof/relation.rs	27882
+crates/akita-types/src/proof/relation_range_image.rs	44274
+crates/akita-types/src/proof/relation_tests.rs	12611
+crates/akita-types/src/proof/relation_weight_event.rs	2182
+crates/akita-types/src/proof/ring_relation.rs	19649
+crates/akita-types/src/proof/ring_relation	
+crates/akita-types/src/proof/ring_relation/challenge_validation.rs	1631
+crates/akita-types/src/proof/ring_relation/tests.rs	33048
+crates/akita-types/src/proof/ring_relation/tests	
+crates/akita-types/src/proof/ring_relation/tests/support.rs	418
+crates/akita-types/src/proof/scheme.rs	181
+crates/akita-types/src/proof/setup.rs	45752
+crates/akita-types/src/proof/setup	
+crates/akita-types/src/proof/setup/range.rs	7190
+crates/akita-types/src/proof/setup_prefix.rs	15265
+crates/akita-types/src/proof/setup_prefix_tests.rs	10055
+crates/akita-types/src/proof/shapes.rs	3097
+crates/akita-types/src/proof/stage1.rs	8570
+crates/akita-types/src/proof/tail_segments.rs	8794
+crates/akita-types/src/proof/tail_segments	
+crates/akita-types/src/proof/tail_segments/test_support.rs	1919
+crates/akita-types/src/proof/tail_segments/tests.rs	11876
+crates/akita-types/src/proof/tests.rs	3431
+crates/akita-types/src/proof/wire.rs	9222
+crates/akita-types/src/proof/witness_emission.rs	6594
+crates/akita-types/src/proof_size_tests.rs	30678
+crates/akita-types/src/schedule_tests.rs	52096
+crates/akita-types/src/schedule_tests	
+crates/akita-types/src/schedule_tests/descriptor.rs	1563
+crates/akita-types/src/schedule_tests/execution_admission.rs	14913
+crates/akita-types/src/schedule_tests/group_topology.rs	1655
+crates/akita-types/src/schedule_tests/relation_mode.rs	5357
+crates/akita-types/src/schedule_tests/sis_occurrences.rs	7110
+crates/akita-types/src/setup_claims	
+crates/akita-types/src/setup_claims/encoding.rs	3454
+crates/akita-types/src/setup_claims/mod.rs	12325
+crates/akita-types/src/setup_claims/query.rs	15619
+crates/akita-types/src/setup_claims/query	
+crates/akita-types/src/setup_claims/query/compilation.rs	8135
+crates/akita-types/src/setup_claims/transcript.rs	5250
+crates/akita-types/src/setup_claims/transport.rs	9233
+crates/akita-types/src/setup_claims/transport	
+crates/akita-types/src/setup_claims/transport/tests.rs	4601
+crates/akita-types/src/setup_claims/transport/tests	
+crates/akita-types/src/setup_claims/transport/tests/extension.rs	7248
+crates/akita-types/src/setup_contribution	
+crates/akita-types/src/setup_contribution/coefficient_functional.rs	6233
+crates/akita-types/src/setup_contribution/geometry.rs	1730
+crates/akita-types/src/setup_contribution/mod.rs	2739
+crates/akita-types/src/setup_contribution/plan	
+crates/akita-types/src/setup_contribution/plan/mod.rs	1588
+crates/akita-types/src/setup_contribution/plan/physical_b.rs	8413
+crates/akita-types/src/setup_contribution/plan/prepare.rs	24764
+crates/akita-types/src/setup_contribution/plan/setup_index_weight.rs	24426
+crates/akita-types/src/setup_contribution/plan/types.rs	25604
+crates/akita-types/src/setup_contribution/setup_index_weight.rs	29732
+crates/akita-types/src/setup_contribution/tests.rs	591
+crates/akita-types/src/setup_contribution/tests	
+crates/akita-types/src/setup_contribution/tests/prepare.rs	3231
+crates/akita-types/src/sis_compression_tests.rs	1965
+crates/akita-types/src/stage1_sites.rs	3939
+crates/akita-types/src/stage2_sites.rs	2395
+crates/akita-types/src/stage3_sites.rs	3959
+crates/akita-types/src/subring_coefficient_packing.rs	11917
+crates/akita-types/src/trace_weight	
+crates/akita-types/src/trace_weight/evaluation_trace.rs	13384
+crates/akita-types/src/trace_weight/mod.rs	290
+crates/akita-types/src/transcript_grinding.rs	358
+crates/akita-types/src/transcript_grinding	
+crates/akita-types/src/transcript_grinding/replay.rs	35318
+crates/akita-types/src/transcript_grinding/replay	
+crates/akita-types/src/transcript_grinding/replay/tests.rs	25224
+crates/akita-types/src/witness_scalar_len_tests.rs	31375
+crates/akita-verifier	
+crates/akita-verifier/Cargo.toml	3251
+crates/akita-verifier/benches	
+crates/akita-verifier/benches/evaluation_trace.rs	1880
+crates/akita-verifier/benches/relation_evaluator.rs	7617
+crates/akita-verifier/src	
+crates/akita-verifier/src/benchmark_support	
+crates/akita-verifier/src/benchmark_support/evaluation_trace.rs	4899
+crates/akita-verifier/src/benchmark_support/mod.rs	557
+crates/akita-verifier/src/benchmark_support/relation.rs	10934
+crates/akita-verifier/src/claims.rs	9838
+crates/akita-verifier/src/coefficient_packing_relation	
+crates/akita-verifier/src/coefficient_packing_relation/compact.rs	32957
+crates/akita-verifier/src/coefficient_packing_relation/mod.rs	1991
+crates/akita-verifier/src/coefficient_packing_relation/packed_direct.rs	8397
+crates/akita-verifier/src/coefficient_packing_relation/tests.rs	24221
+crates/akita-verifier/src/fold	
+crates/akita-verifier/src/fold/challenges.rs	1748
+crates/akita-verifier/src/fold/mod.rs	11940
+crates/akita-verifier/src/fold/relation_instance.rs	5738
+crates/akita-verifier/src/fold/root.rs	6736
+crates/akita-verifier/src/fold/suffix.rs	14713
+crates/akita-verifier/src/fold/terminal.rs	6770
+crates/akita-verifier/src/fold/verify.rs	13997
+crates/akita-verifier/src/lib.rs	2285
+crates/akita-verifier/src/prepared_cache.rs	14620
+crates/akita-verifier/src/relation	
+crates/akita-verifier/src/relation/evaluation.rs	20329
+crates/akita-verifier/src/relation/evaluation_trace.rs	35791
+crates/akita-verifier/src/relation/mod.rs	17312
+crates/akita-verifier/src/relation/prepared_point.rs	15946
+crates/akita-verifier/src/relation/tests.rs	21480
+crates/akita-verifier/src/setup_batch	
+crates/akita-verifier/src/setup_batch/mod.rs	4363
+crates/akita-verifier/src/setup_batch/outer.rs	10648
+crates/akita-verifier/src/setup_claims.rs	4148
+crates/akita-verifier/src/setup_contribution	
+crates/akita-verifier/src/setup_contribution/direct_scan.rs	11414
+crates/akita-verifier/src/setup_contribution/kernels.rs	7792
+crates/akita-verifier/src/setup_contribution/lb2.rs	5121
+crates/akita-verifier/src/setup_contribution/mod.rs	3092
+crates/akita-verifier/src/setup_contribution/scan	
+crates/akita-verifier/src/setup_contribution/scan/mod.rs	15143
+crates/akita-verifier/src/setup_contribution/scan/reduced.rs	12107
+crates/akita-verifier/src/setup_contribution/segments.rs	8828
+crates/akita-verifier/src/setup_contribution/structured.rs	30775
+crates/akita-verifier/src/setup_contribution/structured_reduced.rs	11918
+crates/akita-verifier/src/setup_contribution/test_oracle.rs	3488
+crates/akita-verifier/src/setup_contribution/test_oracle_weights.rs	18943
+crates/akita-verifier/src/setup_contribution/tests.rs	40196
+crates/akita-verifier/src/setup_contribution/tests	
+crates/akita-verifier/src/setup_contribution/tests/address_spans.rs	7532
+crates/akita-verifier/src/setup_contribution/tests/delayed_scan.rs	3284
+crates/akita-verifier/src/setup_contribution/tests/direct_evaluation_regressions.rs	2223
+crates/akita-verifier/src/setup_contribution/tests/fused_scan.rs	20859
+crates/akita-verifier/src/setup_contribution/tests/hiding_randomness.rs	23349
+crates/akita-verifier/src/setup_contribution/tests/packed_direct.rs	7236
+crates/akita-verifier/src/setup_contribution/tests/prepare.rs	7246
+crates/akita-verifier/src/setup_contribution/tests/reduced_shared.rs	4601
+crates/akita-verifier/src/setup_contribution/tests/span_evaluators.rs	35067
+crates/akita-verifier/src/stages	
+crates/akita-verifier/src/stages/mod.rs	272
+crates/akita-verifier/src/stages/opening_claims	
+crates/akita-verifier/src/stages/opening_claims/coefficient_packing.rs	4555
+crates/akita-verifier/src/stages/opening_claims/extension_claim.rs	19876
+crates/akita-verifier/src/stages/opening_claims/mod.rs	3666
+crates/akita-verifier/src/stages/opening_claims/single_field.rs	3163
+crates/akita-verifier/src/stages/opening_semantics.rs	4913
+crates/akita-verifier/src/stages/physical_l2_norm.rs	12721
+crates/akita-verifier/src/stages/relation_claim.rs	3494
+crates/akita-verifier/src/stages/ring_switch.rs	9341
+crates/akita-verifier/src/stages/stage1.rs	12691
+crates/akita-verifier/src/stages/stage2.rs	29379
+crates/akita-verifier/src/stages/stage2	
+crates/akita-verifier/src/stages/stage2/compressed_reduced_tests.rs	18274
+crates/akita-verifier/src/stages/stage3.rs	16403
+crates/akita-verifier/src/terminal	
+crates/akita-verifier/src/terminal/direct.rs	32770
+crates/akita-verifier/src/terminal/mod.rs	97
+crates/akita-verifier/src/terminal/ntt.rs	13815
+crates/akita-verifier/src/verifier.rs	16008
+crates/akita-verifier/tests	
+crates/akita-verifier/tests/mixed_d_rejections.rs	3001
+deny.toml	796
+docs	
+docs/ai-review.md	22021
+docs/branches.md	11784
+docs/ci-test-timing.md	1802
+docs/compute-backend-baselines.md	7294
+docs/compute-backend-inventory.md	13837
+docs/compute-backend-review-record.md	5814
+docs/compute-backends.md	5214
+docs/crate-graph.md	9700
+docs/crt-ntt-capacity-profile.md	8977
+docs/doc-blast-radius.json	6322
+docs/documentation.md	9674
+docs/quotient-free-tail-ring-relations-rollout.md	11118
+docs/security-posture.md	10284
+docs/soundness-audit.md	2015
+docs/verifier-contract.md	5704
+docs/verifier-panic-audit.md	8237
+fixtures	
+fixtures/jolt-field-cutover	
+fixtures/jolt-field-cutover/README.md	2481
+fixtures/jolt-field-cutover/fields.txt	673
+fixtures/jolt-field-cutover/malformed.txt	496
+fixtures/jolt-field-cutover/proof.hex	417
+fixtures/jolt-field-cutover/setup.hex	1246
+fixtures/jolt-field-cutover/transcript-keccak.txt	51
+fixtures/jolt-field-cutover/transcript.txt	51
+fuzz	
+fuzz/COVERAGE.md	18881
+fuzz/Cargo.lock	31569
+fuzz/Cargo.toml	6210
+fuzz/README.md	16188
+fuzz/campaign	
+fuzz/campaign/targets.toml	6552
+fuzz/devtool	
+fuzz/devtool/Cargo.toml	682
+fuzz/devtool/src	
+fuzz/devtool/src/main.rs	12543
+fuzz/fuzz_targets	
+fuzz/fuzz_targets/decompose.rs	99
+fuzz/fuzz_targets/field_arith.rs	95
+fuzz/fuzz_targets/fold_challenges.rs	100
+fuzz/fuzz_targets/fuzz_all.rs	1041
+fuzz/fuzz_targets/multilinear.rs	101
+fuzz/fuzz_targets/pcs_batch.rs	95
+fuzz/fuzz_targets/pcs_dense.rs	95
+fuzz/fuzz_targets/pcs_liveness.rs	98
+fuzz/fuzz_targets/pcs_onehot.rs	96
+fuzz/fuzz_targets/pcs_parallel.rs	98
+fuzz/fuzz_targets/pcs_recursive.rs	99
+fuzz/fuzz_targets/pcs_reject.rs	96
+fuzz/fuzz_targets/pcs_shared.rs	96
+fuzz/fuzz_targets/prover_boundary.rs	101
+fuzz/fuzz_targets/public_deserialize.rs	101
+fuzz/fuzz_targets/ring_ntt.rs	94
+fuzz/fuzz_targets/schedule_artifact.rs	98
+fuzz/fuzz_targets/serialization_vec.rs	110
+fuzz/fuzz_targets/sumcheck_rounds.rs	108
+fuzz/fuzz_targets/sumcheck_roundtrip.rs	98
+fuzz/fuzz_targets/terminal_cache.rs	109
+fuzz/fuzz_targets/transcript_labels.rs	110
+fuzz/fuzz_targets/transcript_roundtrip.rs	100
+fuzz/fuzz_targets/verifier_boundary.rs	103
+fuzz/regressions	
+fuzz/regressions/README.md	1323
+fuzz/regressions/public_deserialize	
+fuzz/regressions/public_deserialize/committed-group-noncanonical-coefficient-bound.bin	344
+fuzz/runner	
+fuzz/runner/Cargo.toml	498
+fuzz/runner/src	
+fuzz/runner/src/commands.rs	15754
+fuzz/runner/src/findings.rs	5819
+fuzz/runner/src/libfuzzer.rs	16579
+fuzz/runner/src/main.rs	13294
+fuzz/runner/src/prepare.rs	9820
+fuzz/runner/src/registry.rs	6185
+fuzz/runner/src/resources.rs	5251
+fuzz/runner/src/runner.rs	34799
+fuzz/runner/src/runner	
+fuzz/runner/src/runner/compaction.rs	8334
+fuzz/runner/src/runner/failures.rs	6002
+fuzz/runner/src/store.rs	11444
+fuzz/rust-toolchain.toml	250
+fuzz/src	
+fuzz/src/env.rs	1948
+fuzz/src/gen.rs	14301
+fuzz/src/input.rs	2753
+fuzz/src/lib.rs	470
+fuzz/src/liveness.rs	20403
+fuzz/src/oracle.rs	2093
+fuzz/src/pcs	
+fuzz/src/pcs/boundary.rs	25407
+fuzz/src/pcs/cache.rs	8598
+fuzz/src/pcs/family.rs	34617
+fuzz/src/pcs/import.rs	4193
+fuzz/src/pcs/mod.rs	3451
+fuzz/src/pcs/ops.rs	12096
+fuzz/src/pcs/parallel.rs	2238
+fuzz/src/pcs/registry.rs	7193
+fuzz/src/pcs/reject.rs	13171
+fuzz/src/pcs/shared.rs	6410
+fuzz/src/stats.rs	2341
+fuzz/src/targets	
+fuzz/src/targets/artifact.rs	4920
+fuzz/src/targets/boundary.rs	1737
+fuzz/src/targets/challenges.rs	9270
+fuzz/src/targets/decompose.rs	5713
+fuzz/src/targets/deserialize.rs	3146
+fuzz/src/targets/field.rs	11914
+fuzz/src/targets/legacy.rs	3446
+fuzz/src/targets/mod.rs	1952
+fuzz/src/targets/multilinear.rs	8758
+fuzz/src/targets/pcs.rs	4640
+fuzz/src/targets/ring.rs	13953
+fuzz/src/targets/sumcheck.rs	9793
+fuzz/src/targets/transcript.rs	7735
+hooks	
+hooks/pre-commit	1124
+profile	
+profile/akita-recursion	
+profile/akita-recursion/Cargo.lock	64635
+profile/akita-recursion/Cargo.toml	3319
+profile/akita-recursion/README.md	18486
+profile/akita-recursion/artifact	
+profile/akita-recursion/artifact/Cargo.toml	1651
+profile/akita-recursion/artifact/src	
+profile/akita-recursion/artifact/src/main.rs	32522
+profile/akita-recursion/glue	
+profile/akita-recursion/glue/Cargo.toml	1927
+profile/akita-recursion/glue/build.rs	111
+profile/akita-recursion/glue/src	
+profile/akita-recursion/glue/src/case.rs	3577
+profile/akita-recursion/glue/src/lib.rs	753
+profile/akita-recursion/glue/src/statement.rs	3428
+profile/akita-recursion/glue/src/wire	
+profile/akita-recursion/glue/src/wire/jolt_postcard_adapter.rs	3718
+profile/akita-recursion/glue/src/wire/mod.rs	29932
+profile/akita-recursion/glue/src/wire/tests.rs	17810
+profile/akita-recursion/glue/src/wire/trusted_fixed_width.rs	15278
+profile/akita-recursion/guest	
+profile/akita-recursion/guest/Cargo.toml	2566
+profile/akita-recursion/guest/build.rs	111
+profile/akita-recursion/guest/src	
+profile/akita-recursion/guest/src/integration.rs	5576
+profile/akita-recursion/guest/src/lib.rs	1262
+profile/akita-recursion/guest/src/main.rs	68
+profile/akita-recursion/host	
+profile/akita-recursion/host/Cargo.toml	1736
+profile/akita-recursion/host/src	
+profile/akita-recursion/host/src/main.rs	18335
+profile/akita-recursion/inline-parity	
+profile/akita-recursion/inline-parity/guest	
+profile/akita-recursion/inline-parity/guest/Cargo.toml	1267
+profile/akita-recursion/inline-parity/guest/src	
+profile/akita-recursion/inline-parity/guest/src/lib.rs	9336
+profile/akita-recursion/inline-parity/guest/src/main.rs	72
+profile/akita-recursion/inline-parity/host	
+profile/akita-recursion/inline-parity/host/Cargo.toml	1539
+profile/akita-recursion/inline-parity/host/src	
+profile/akita-recursion/inline-parity/host/src/main.rs	4691
+profile/akita-recursion/rust-toolchain.toml	179
+profile/akita-recursion/trusted_benchmark_build.rs	2857
+rust-toolchain.toml	104
+rustfmt.toml	112
+scripts	
+scripts/ai_review	
+scripts/ai_review/.gitignore	13
+scripts/ai_review/collect.py	10735
+scripts/ai_review/common.py	7176
+scripts/ai_review/model.py	10105
+scripts/ai_review/publish.py	17630
+scripts/ai_review/quota.py	1909
+scripts/ai_review/run.py	3111
+scripts/bench_ab.py	1482
+scripts/cargo_feature_exists.py	1581
+scripts/check-book-chapter-paths.sh	1110
+scripts/check-book-source-paths.sh	1233
+scripts/check-crate-deps.sh	5846
+scripts/check-doc-dead-symbols.sh	6608
+scripts/check-doc-guardrails.sh	773
+scripts/check-external-schedule-artifacts.sh	2401
+scripts/check-proof-stream-guardrails.sh	3501
+scripts/check-rust-file-lines.sh	6633
+scripts/check-rust-version.sh	2265
+scripts/check-shared-field-identity.sh	2546
+scripts/check-spec-references.sh	6802
+scripts/check_profile_ci_features.sh	6585
+scripts/check_profile_ci_linkage.sh	1247
+scripts/ci_test_timing_report.py	31301
+scripts/doc_blast_radius.py	4591
+scripts/field_microbench_collect.py	35842
+scripts/gen_crt_capacity_profile.py	10758
+scripts/gen_sis_table.py	18722
+scripts/generate-schedule-artifacts.sh	522
+scripts/install-hooks.sh	1080
+scripts/lattice_estimator_pin.py	3073
+scripts/operator_norm	
+scripts/operator_norm/README.md	1250
+scripts/operator_norm/d128	
+scripts/operator_norm/d128/README.md	2581
+scripts/operator_norm/d128/cert_d128_w31_gamma13.json	6748
+scripts/operator_norm/d128/check_cert.py	10681
+scripts/operator_norm/d128/make_cert.py	3590
+scripts/operator_norm/d128/moments_2305843009213666049.txt	739
+scripts/operator_norm/d128/moments_2305843009213673729.txt	732
+scripts/operator_norm/d128/moments_2305843009213675777.txt	741
+scripts/operator_norm/d128/moments_2305843009213682689.txt	737
+scripts/operator_norm/d128/moments_2305843009213683713.txt	741
+scripts/operator_norm/d128/moments_2305843009213687297.txt	737
+scripts/operator_norm/d128/moments_2305843009213689089.txt	735
+scripts/operator_norm/d128/moments_2305843009213689601.txt	742
+scripts/operator_norm/d128/moments_mod.cpp	4769
+scripts/operator_norm/d128/reconstruct_moments.py	1729
+scripts/operator_norm/d128/solve_dual.py	6520
+scripts/operator_norm/d128/validate_moment_generator.py	2600
+scripts/operator_norm/d64	
+scripts/operator_norm/d64/README.md	4659
+scripts/operator_norm/d64/cert_d64_a31_b11_gamma18.json	6147
+scripts/operator_norm/d64/check_cert.py	10990
+scripts/operator_norm/d64/moments_2305843009213663489.txt	739
+scripts/operator_norm/d64/moments_2305843009213666049.txt	737
+scripts/operator_norm/d64/moments_2305843009213673729.txt	739
+scripts/operator_norm/d64/moments_2305843009213675777.txt	734
+scripts/operator_norm/d64/moments_2305843009213682689.txt	741
+scripts/operator_norm/d64/moments_2305843009213683713.txt	741
+scripts/operator_norm/d64/moments_2305843009213687297.txt	738
+scripts/operator_norm/d64/moments_2305843009213689089.txt	741
+scripts/operator_norm/d64/moments_2305843009213689601.txt	741
+scripts/operator_norm/d64/moments_mod.cpp	7016
+scripts/operator_norm/d64/reconstruct_moments.py	1884
+scripts/operator_norm/d64/validate_moment_generator.py	3845
+scripts/profile_bench_collect.py	7704
+scripts/profile_bench_fold_details.py	40658
+scripts/profile_bench_format.py	1389
+scripts/profile_bench_merge_base_policy.py	10336
+scripts/profile_bench_report.py	156715
+scripts/profile_ci_features.py	3136
+scripts/profile_trace_spans.py	4154
+scripts/profile_workload_legacy	
+scripts/profile_workload_legacy/README.md	402
+scripts/profile_workload_legacy/k16.json	2748
+scripts/profile_workload_legacy/main.json	2828
+scripts/rename_block_chunk_naming.py	4244
+scripts/rust-file-line-cap-baseline.tsv	214
+scripts/serve-book.sh	532
+scripts/sis_golden	
+scripts/sis_golden/README.md	15752
+scripts/sis_golden/bench_infinity.py	7744
+scripts/sis_golden/check.py	4785
+scripts/sis_golden/check_fixed_infinity.py	5299
+scripts/sis_golden/check_infinity.py	7230
+scripts/sis_golden/compression_infinity_width_table.csv	1587
+scripts/sis_golden/fixed_infinity_golden.csv	1460
+scripts/sis_golden/fixed_infinity_golden_adps16_gsa_fixed.csv	1463
+scripts/sis_golden/fixed_infinity_golden_adps16_gsa_fixed_metadata.json	3809
+scripts/sis_golden/fixed_infinity_golden_adps16_zgsa_fixed.csv	1460
+scripts/sis_golden/fixed_infinity_golden_adps16_zgsa_fixed_metadata.json	3811
+scripts/sis_golden/fixed_infinity_golden_bdgl16_lgsa_fixed.csv	1462
+scripts/sis_golden/fixed_infinity_golden_bdgl16_lgsa_fixed_metadata.json	3811
+scripts/sis_golden/fixed_infinity_grid.py	1765
+scripts/sis_golden/fixed_infinity_metadata.json	3763
+scripts/sis_golden/golden.csv	4591
+scripts/sis_golden/grid.py	1059
+scripts/sis_golden/infinity_core.py	9780
+scripts/sis_golden/infinity_golden.csv	38051
+scripts/sis_golden/infinity_grid.py	1373
+scripts/sis_golden/infinity_metadata.json	51877
+scripts/sis_golden/infinity_profile.py	6995
+scripts/sis_golden/infinity_width_table_smoke.csv	2650
+scripts/sis_golden/metadata.json	2323
+scripts/sis_golden/probability_boundaries.csv	1076
+scripts/sis_golden/probability_oracle.csv	14257
+scripts/sis_golden/probability_oracle.py	5907
+scripts/sis_golden/probability_repetition_boundaries.csv	373
+scripts/sis_golden/refresh_fixed_infinity_golden.py	5499
+scripts/sis_golden/refresh_golden.py	3927
+scripts/sis_golden/refresh_infinity_golden.py	7432
+scripts/sis_golden/test_infinity_profile.py	2884
+scripts/stitch_generated_sis_table.py	9773
+scripts/test-check-rust-version.sh	1880
+scripts/test-rust-file-lines.sh	4474
+scripts/tests	
+scripts/tests/ai_review_support.py	5496
+scripts/tests/fixtures	
+scripts/tests/fixtures/sample-all-features.xml	323
+scripts/tests/fixtures/sample-non-zk.xml	332
+scripts/tests/test_ai_review.py	26890
+scripts/tests/test_ai_review_collection.py	13001
+scripts/tests/test_ai_review_context.py	7605
+scripts/tests/test_ai_review_discussion_summary.py	6379
+scripts/tests/test_ai_review_labels.py	17479
+scripts/tests/test_ai_review_publication.py	10844
+scripts/tests/test_ai_review_state.py	15153
+scripts/tests/test_ai_review_usefulness.py	6016
+scripts/tests/test_checked_arithmetic_ownership.py	3091
+scripts/tests/test_ci_test_timing_report.py	11311
+scripts/tests/test_doc_blast_radius.py	2123
+scripts/tests/test_lattice_estimator_pin.py	1181
+scripts/tests/test_operator_norm_certificates.py	1141
+scripts/tests/test_profile_baseline_policy.py	8762
+scripts/tests/test_profile_bench_report.py	101079
+scripts/tests/test_profile_bench_workflow.py	2131
+scripts/tests/test_profile_ci_features.py	1079
+scripts/tests/test_profile_followup_regressions.py	9911
+scripts/tests/test_profile_review_regressions.py	9407
+scripts/tests/test_sis_probability_oracle.py	621
+specs	
+specs/PRUNING.md	11366
+specs/SPEC_REVIEW.md	9257
+specs/TEMPLATE.md	4603
+specs/akita-compute-backend-metal.md	2818
+specs/akita-embedded-transcript.md	25018
+specs/archive	
+specs/archive/2026-Q2	
+specs/archive/2026-Q2/akita-sis-consolidation.md	24062
+specs/archive/2026-Q2/akita-zk-commitment-hiding.md	30353
+specs/archive/2026-Q2/akita-zk-sumcheck-hiding-plain.md	28153
+specs/archive/2026-Q2/akita-zk-v-hiding.md	11675
+specs/archive/2026-Q2/planner-config-consolidation.md	65764
+specs/archive/2026-Q2/planner-owns-schedule-expansion.md	25050
+specs/archive/2026-Q2/planner-refactor.md	10540
+specs/archive/2026-Q2/rust-file-line-cap.md	21813
+specs/archive/2026-Q2/sis-euclidean-estimator.md	20086
+specs/archive/2026-Q2/sis-infinity-estimator-implementation-plan.md	11331
+specs/archive/2026-Q2/tiered-commitment.md	59526
+specs/archive/2026-Q2/w-to-e-notation.md	17962
+specs/archive/2026-Q3	
+specs/archive/2026-Q3/akita-compute-backend-metal-cutover.md	37163
+specs/archive/2026-Q3/akita-field-refactor.md	8930
+specs/archive/2026-Q3/akita-pcs-crate-decomposition.md	79063
+specs/archive/2026-Q3/akita-polyops-cutover.md	79800
+specs/archive/2026-Q3/akita-zk-strip-for-audit.md	34212
+specs/archive/2026-Q3/avx-simd-port.md	20718
+specs/archive/2026-Q3/ci-test-timing.md	11216
+specs/archive/2026-Q3/commitment-compression-cutover.md	27033
+specs/archive/2026-Q3/commitment-slicing.md	31063
+specs/archive/2026-Q3/cross-repo-field-microbench.md	45362
+specs/archive/2026-Q3/crt-ntt-accumulation-safety.md	29964
+specs/archive/2026-Q3/digit-innermost-layout.md	34218
+specs/archive/2026-Q3/digit-range-pipeline-refactor.md	19613
+specs/archive/2026-Q3/distributed-setup-offloading.md	29106
+specs/archive/2026-Q3/eor-streamed-prover.md	38949
+specs/archive/2026-Q3/eor-sumcheck-prover-acceleration.md	16097
+specs/archive/2026-Q3/extension-field-opening-batching.md	60770
+specs/archive/2026-Q3/full-setup-prefix-compact-tail-weights.md	32564
+specs/archive/2026-Q3/group-local-opening-points.md	58678
+specs/archive/2026-Q3/homogeneous-commitment-groups.md	15103
+specs/archive/2026-Q3/modular-planner-and-precommit-roles.md	25590
+specs/archive/2026-Q3/multi-group-batching-legacy.md	60288
+specs/archive/2026-Q3/multi-group-batching.md	5800
+specs/archive/2026-Q3/planner-incidence-generalization.md	17743
+specs/archive/2026-Q3/pr375-prover-streaming-and-onehot-unification.md	60197
+specs/archive/2026-Q3/profile-bench-coverage-matrix.md	25121
+specs/archive/2026-Q3/protocol-core-eor-consolidation.md	15559
+specs/archive/2026-Q3/protocol-field-geometry-cutover.md	24200
+specs/archive/2026-Q3/relation-range-image-sumcheck.md	51815
+specs/archive/2026-Q3/remove-fp16.md	12116
+specs/archive/2026-Q3/runtime-schedule-boundary.md	19533
+specs/archive/2026-Q3/security-hardening.md	20487
+specs/archive/2026-Q3/setup-layout-repack.md	41754
+specs/archive/2026-Q3/setup-prefix-ladder.md	7609
+specs/archive/2026-Q3/setup-product-sumcheck.md	11583
+specs/archive/2026-Q3/tail-wire-encoding.md	30599
+specs/archive/2026-Q3/terminal-direct-ring-relations-cutover.md	6375
+specs/archive/2026-Q3/terminal-fold-cutover.md	23498
+specs/archive/2026-Q3/typed-schedule-topology-cutover.md	79865
+specs/archive/2026-Q3/weak-binding-norm-fix.md	41388
+specs/archive/README.md	5769
+specs/composable-commitment-execution.md	27096
+specs/dyadic-chunk-partition.md	9037
+specs/dynamic-backend-bridges.md	11648
+specs/evidence	
+specs/evidence/sis-nist-level3	
+specs/evidence/sis-nist-level3/README.md	9221
+specs/evidence/sis-nist-level3/base.tsv	127798
+specs/evidence/sis-nist-level3/catalog-security.tsv	21607
+specs/evidence/sis-nist-level3/comparison.tsv	255218
+specs/evidence/sis-nist-level3/head.tsv	131674
+specs/evidence/subring-coefficient-packing	
+specs/evidence/subring-coefficient-packing/README.md	3254
+specs/evidence/subring-coefficient-packing/base.tsv	53842
+specs/evidence/subring-coefficient-packing/comparison.tsv	139692
+specs/evidence/subring-coefficient-packing/head.tsv	87651
+specs/external-schedule-catalog-ownership.md	32548
+specs/external-setup-accumulation.md	13648
+specs/family-agnostic-cpu-backend.md	12107
+specs/flat-public-matrix-and-exact-ntt-cache.md	65987
+specs/fold-linf-rejection.md	8140
+specs/grinding-nonce-encoding.md	34553
+specs/guided-schedule-adaptation.md	14911
+specs/heterogeneous-group-source-contracts.md	29316
+specs/jolt-field-unification.md	29527
+specs/jolt-transcript-adoption.md	7915
+specs/large-digit-ntt-infrastructure.md	48292
+specs/opaque-chunk-aware-fold-response.md	46215
+specs/opaque-prover-consumer.md	40768
+specs/packed-accumulator-microbench.rs	5294
+specs/packed-sumcheck.md	30051
+specs/positional-word-aligned-transcript.md	10724
+specs/quotient-free-tail-ring-relations-implementation.md	40593
+specs/quotient-free-tail-ring-relations.md	33272
+specs/recompute-last-terminal-block.md	6420
+specs/role-native-projected-digit-layout.md	22627
+specs/runtime-ring-cutover.md	31609
+specs/selective-l2-fold-security-sizing.md	62758
+specs/setup-offloading-planner.md	61696
+specs/sis-nist-level3-policy.md	9982
+specs/sis-quantum128-scalar-n-table.md	36122
+specs/sparse-challenge-stream.md	39082
+specs/structured-e-term.md	10074
+specs/subring-coefficient-packing.md	73321
+specs/transcript-grinding.md	26806
+specs/verifier-setup-scan.md	14767
+third_party	
+third_party/lattice-estimator	
+typos.toml	187

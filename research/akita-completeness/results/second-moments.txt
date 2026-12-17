@@ -1,0 +1,2 @@
+d=128: all 111 moments agree with the shifted computation
+d=64: all 63 moments agree with the shifted computation

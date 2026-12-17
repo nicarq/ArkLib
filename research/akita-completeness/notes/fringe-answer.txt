@@ -1,0 +1,29 @@
+## Verifying the arithmetic
+
+A = 12 902 400 · 124 = 1 599 897 600 ✓ (124 = 4·31, so ‖Vc‖² = A is **deterministic**, which is what makes the argument work at all). D := A − S = 142 614 233.
+
+Since ‖V c + y‖² = A + ‖y‖² + 2⟨Vc,y⟩, passing needs 2⟨Vc,y⟩ ≤ −(D + ‖y‖²).
+
+Second moment: E⟨Vc,y⟩² = yᵀV Cov(c) Vᵀy ≤ (31.02821/128)·12 902 400·‖y‖² ≈ 3.1276·10⁶‖y‖². Chebyshev gives 4·3.1276e6·t/(D+t)², maximised at t = ‖y‖² = D, value 3.1276e6/D ≈ **0.0219 ≈ 1/45.6**. So "<1/40" is correct — but *only after optimising over ‖y‖²*; as literally written the bound omits the ‖y‖²/(D+‖y‖²)² factor. The worst case sits at ‖y‖ ≈ 11 942, which is inside the range three auxiliary blocks can realise, so you cannot escape by norm constraints.
+
+## Where it can fail
+
+1. **Adaptivity (the real gap).** Conditioning on y is legitimate only if y is measurable w.r.t. the frozen transcript. If the auxiliary blocks are chosen *after* c (or after partial leakage), y and c are dependent and the covariance bound says nothing. With 4096 adaptive trials a union bound over 1/40 is vacuous.
+2. **Sign halving.** P(one-sided) = ½P(|·|≥·) requires −c to be accepted with equal probability. "Centered weight-31" does not imply the acceptance predicate is sign-symmetric; this factor must be derived, not assumed.
+3. Chebyshev is tight only for two-point laws; it is a valid upper bound, so no failure here — but it is enormously lossy.
+
+## Strengthening
+
+The required deviation is √(D/3.1276e6) ≈ **6.75 σ**. So the whole game is replacing Chebyshev by concentration:
+
+- Hoeffding over the 124 nonzero terms needs ‖Vᵀy‖_∞, which can be as large as √12 902 400‖y‖ if y aligns with a column — then you gain nothing. So an ℓ∞ route needs an incoherence/flatness hypothesis on Vᵀy.
+- Better: exploit that each block's support is a uniform 31-subset of 128. Permutation/sampling-without-replacement concentration (Serfling, Bardenet–Maillard) or Hanson–Wright gives a variance proxy at the **ℓ₂** scale, hence exp(−Θ(22)) ≈ 10⁻¹⁰. Then 4096 trials cost only log 4096 ≈ 8.3, leaving ≈ 5·10⁻⁷. Conclusion: **4096 trials are cheap with exponential tails and fatal with Chebyshev.**
+- Free bonus: if entries are integral, parity of 2⟨Vc,y⟩ + ‖y‖² may buy an extra unit (D is odd).
+
+## What it leaves for honest reachability
+
+S/A = 0.91086, so the cap demands cancelling 8.9% of the energy. The argument only shows *generic* y cannot do this. Extra auxiliary blocks in the preceding L4 source, plus inner-image and evaluation constraints, make y a structured point of a lattice coset — exactly the non-random regime the bound excludes.
+
+## Rigorous strategy
+
+(i) Fix the filtration and prove y is frozen-measurable, else union-bound over the full admissible y-set, not over trials. (ii) Swap Chebyshev for permutation concentration. (iii) Treat the structured part deterministically: bound sup{−2⟨Vc,y⟩ − ‖y‖² : y ∈ Y} by a dual/SDP certificate, i.e. a distance lemma dist²(−Vc, cone Y) > D. (iv) Combine with a counting bound over the evaluation-constrained coset.

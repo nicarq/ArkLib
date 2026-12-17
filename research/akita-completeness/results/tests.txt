@@ -1,0 +1,12 @@
+test_distinct_sign_reversal (__main__.Verification.test_distinct_sign_reversal) ... ok
+test_each_strip_covers_right_edge (__main__.Verification.test_each_strip_covers_right_edge) ... ok
+test_known_bad_dual (__main__.Verification.test_known_bad_dual) ... ok
+test_no_alias_guard (__main__.Verification.test_no_alias_guard) ... ok
+test_production_fail_closed (__main__.Verification.test_production_fail_closed) ... ok
+test_small_exact_moments (__main__.Verification.test_small_exact_moments) ... ok
+test_table_perturbation (__main__.Verification.test_table_perturbation) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.871s
+
+OK

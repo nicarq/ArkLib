@@ -1,0 +1,12 @@
+**Short answer:** yes, the linear algebra gives joint rank. The open risks are which ring you do the rank argument over and how much randomness the kept slots actually carry.
+
+**Why the per-target test is enough.** Suppose each target i ∈ {1..4} has a low-slot vector vᵢ outside the span of all nine other blocks, including the other targets. Then v₁..v₄ are linearly independent modulo W = span(b0, b5..b9). If Σaᵢvᵢ ∈ W with some aₖ ≠ 0 (and aₖ invertible), then vₖ lies in the span of the others, which contradicts the assumption. The union bound needs no independence between the four events. So the reduction from per-target tests to joint rank is sound, as long as each event's pivots are fixed before its target challenge is sampled.
+
+**Hidden issues:**
+
+1. **Ring, not field.** Mod 16, "not in span" is not enough. A2-uniformity needs the restricted matrix to be surjective, which over ℤ/16 means full rank mod 2. Do the whole argument over 𝔽₂. Your C0-unit-mod-2 fact already points this way.
+2. **Entropy budget.** The probability that vᵢ lands in a fixed subspace is limited by the entropy of the kept slots mod 2, not by the 129 challenge bits. Eight slots, each one bit mod 2 at a given coordinate, may give only about 2⁻⁸ per event, or less after the ≤5 later pivots are removed. Count the 𝔽₂-rank of the map from challenge to slot vector. That count is your real margin.
+3. **Slot collisions.** gcd(6, 64) = 2, so 6r mod 64 hits only even slots, and r collides with r+32. Check that your "at most one coincidence" count covers these.
+4. **Digit convention.** Magnitude ≤ 62 rules out a third digit only if the two-digit signed decomposition matches the protocol's. Confirm that the low digit is exactly the residue mod 16 with no borrow.
+5. **Deleted reads.** Deleting B0 and the root reads makes the statement stronger, which is fine. Make sure the simulator still produces those values from the other outputs.
+6. **Adaptivity.** Pivot choice must not depend on the target's challenge. "Disjoint S1 rows" has to mean independent sampling, not just disjoint positions.

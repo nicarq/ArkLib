@@ -1,0 +1,67 @@
+{
+  "uniform": [
+    {
+      "energy": 38400,
+      "overflow_ppm": 139343,
+      "bits_4096": 11646
+    },
+    {
+      "energy": 40800,
+      "overflow_ppm": 272409,
+      "bits_4096": 7684
+    },
+    {
+      "energy": 43008,
+      "overflow_ppm": 479405,
+      "bits_4096": 4344
+    },
+    {
+      "energy": 45000,
+      "overflow_ppm": 767605,
+      "bits_4096": 1562
+    },
+    {
+      "energy": 46000,
+      "overflow_ppm": 960637,
+      "bits_4096": 237
+    },
+    {
+      "energy": 46500,
+      "overflow_ppm": 1000000,
+      "bits_4096": 0
+    },
+    {
+      "energy": 47000,
+      "overflow_ppm": 1000000,
+      "bits_4096": 0
+    },
+    {
+      "energy": 48000,
+      "overflow_ppm": 1000000,
+      "bits_4096": 0
+    }
+  ],
+  "mixed": [
+    {
+      "histogram": {
+        "43008": 384,
+        "50000": 128
+      },
+      "overflow_ppm": 912172
+    },
+    {
+      "histogram": {
+        "43008": 432,
+        "52000": 80
+      },
+      "overflow_ppm": 907418
+    },
+    {
+      "histogram": {
+        "38400": 480,
+        "56000": 32
+      },
+      "overflow_ppm": 532841
+    }
+  ]
+}

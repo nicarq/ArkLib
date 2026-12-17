@@ -1,0 +1,96 @@
+{
+  "hinge": [
+    {
+      "cap": 1,
+      "hinge_thresholds": [
+        null,
+        null
+      ],
+      "failure_upper": "0",
+      "tv_upper_ppb": 0,
+      "conservative_exhaustion_bits": null
+    },
+    {
+      "cap": 2,
+      "hinge_thresholds": [
+        492,
+        528
+      ],
+      "failure_upper": "33322622319607713026379927485451440832519596309242176715532027962959531/9173994463960286046443283581208347763186259956673124494950355357547691504353939232280074212440502746218496",
+      "tv_upper_ppb": 1,
+      "conservative_exhaustion_bits": 479232
+    },
+    {
+      "cap": 3,
+      "hinge_thresholds": [
+        492,
+        522
+      ],
+      "failure_upper": "129898694192134438432159757917647160772691995600556017940569802234813752251235718377949144749433/513743689981776018600823880547667474738430557573694971717219900022670724243820597007684155896668153788235776",
+      "tv_upper_ppb": 1,
+      "conservative_exhaustion_bits": 167936
+    },
+    {
+      "cap": 4,
+      "hinge_thresholds": [
+        488,
+        520
+      ],
+      "failure_upper": "56308310953995920721150237251777399498873449264064051907155538374423266772097327388133185461946314931/6880495847970214534832462685906260822389694967504843371212766518160768628265454424210055659330377059663872",
+      "tv_upper_ppb": 8184,
+      "conservative_exhaustion_bits": 65536
+    },
+    {
+      "cap": 5,
+      "hinge_thresholds": [
+        480,
+        510
+      ],
+      "failure_upper": "63858692693837396118815362901183934205566034093506031371020075466059566703174561260682310161162527563512445/2788894317043926958118758208687337720008623026828629846464908028694498217323597526613142560581912834850422784",
+      "tv_upper_ppb": 22897495,
+      "conservative_exhaustion_bits": 20480
+    },
+    {
+      "cap": 6,
+      "hinge_thresholds": [
+        468,
+        504
+      ],
+      "failure_upper": "23649152601872819527728139846534181672260815371482225571557403571239121444495149838792538687215882939337269309/12843592249544400465020597013691686868460763939342374292930497500566768106095514925192103897416703844705894400",
+      "tv_upper_ppb": 1000000000,
+      "conservative_exhaustion_bits": 0
+    }
+  ],
+  "examples": {
+    "zero": {
+      "admissible_low_sq_submean_millionths": 0,
+      "zero_probability_lower_ppm": 1000000,
+      "zero_probability_upper_ppm": 1000000,
+      "available_low_digits": 1
+    },
+    "ones": {
+      "admissible_low_sq_submean_millionths": 85922892,
+      "zero_probability_lower_ppm": 62591,
+      "zero_probability_upper_ppm": 62592,
+      "available_low_digits": 16
+    },
+    "twos": {
+      "admissible_low_sq_submean_millionths": 87999999,
+      "zero_probability_lower_ppm": 125000,
+      "zero_probability_upper_ppm": 125001,
+      "available_low_digits": 8
+    },
+    "fives": {
+      "admissible_low_sq_submean_millionths": 85990478,
+      "zero_probability_lower_ppm": 40624,
+      "zero_probability_upper_ppm": 64059,
+      "available_low_digits": 16
+    },
+    "ordered": {
+      "admissible_low_sq_submean_millionths": 85499999,
+      "zero_probability_lower_ppm": 31242,
+      "zero_probability_upper_ppm": 31251,
+      "available_low_digits": 32
+    }
+  }
+}

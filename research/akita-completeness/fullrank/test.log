@@ -1,0 +1,19 @@
+test_all_log_moments (__main__.Test.test_all_log_moments) ... ok
+test_class_mass (__main__.Test.test_class_mass) ... ok
+test_encoding_and_old_bounds (__main__.Test.test_encoding_and_old_bounds) ... ok
+test_every_tile (__main__.Test.test_every_tile) ... ok
+test_exhaustion_envelope (__main__.Test.test_exhaustion_envelope) ... ok
+test_face_directions (__main__.Test.test_face_directions) ... ok
+test_fiber_with_omitted_values (__main__.Test.test_fiber_with_omitted_values) ... ok
+test_large_support (__main__.Test.test_large_support) ... ok
+test_nearly_repeated_mask (__main__.Test.test_nearly_repeated_mask) ... ok
+test_packed_suffix (__main__.Test.test_packed_suffix) ... ok
+test_profile_and_windows (__main__.Test.test_profile_and_windows) ... ok
+test_quotient_image (__main__.Test.test_quotient_image) ... ok
+test_result (__main__.Test.test_result) ... ok
+test_two_triple_mass (__main__.Test.test_two_triple_mass) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 8.599s
+
+OK

@@ -1,0 +1,13 @@
+**Private opinion (≤360 words).** Catalog check: only Akita itself (ePrint 2026/1983, evaluation‑trace opening) surfaces; no prior treatment of this tail question.
+
+1. **Arbitrary fixed S is unattainable as stated.** ρ carries 9·128 = 1152 bits; one row's output is 16384 bits. Any ρ‑only argument (leftover hash, Weil/Schwartz–Zippel via ∂₉MLE) caps at per‑scalar distance ≈ 8/√Q ≈ 2⁻⁶¹ and gives nothing jointly. Worse, equal rows give identical outputs with probability 1. The only sound generic tool is Hölder across rows, E e^{λΣXᵢ} ≤ Πᵢ(E e^{12λXᵢ})^{1/12}, which costs a 12× weaker exponent — far beyond 5–15 bits. So the uniformity must come from S‑randomness, ρ only avoiding an exceptional set.
+
+2. **Your recursion is exactly right in the independent‑digit model, and only there.** Drop the unit Π(1−ρⱼ). For fixed ρ, per R‑coefficient the L² deviation is exactly
+η(ρ) = Σ_{a∈K*} Π_{x∈{0,1}⁹} |d̂(Tr(a·r^x))|²,
+with gⱼ(a)=gⱼ₋₁(a)·gⱼ₋₁(rⱼa). Convolution needs independent halves, which is why it fails for structured S.
+
+3. **What is exact.** dim_{F_q}K = 4, so for a 4‑point sub‑box {1,r₁,r₂,r₁r₂} (an F_q‑basis except w.p. ≈ 1/q — this must not count as failure) a ↦ (Tr(a t_x))_x is a bijection: levels ≤2 are exactly uniform. Beyond, η is the digit‑weighted weight enumerator of the 4‑dim code L_ρ = {(Tr(a r^x))_x} ⊂ F_q^{512}, i.e. a lattice of det q^{508}. "Close to uniform" ⇔ no nonzero codeword has ≳ 350 coordinates in |v| < q/33. Gaussian heuristic: det^{1/512} = q^{0.992} vs q^{0.842}, margin 2^{4.8}/coordinate; heuristic failure 2^{128}·C(512,350)(2/33)^{350} ≈ 2⁻⁸⁰⁰. Plenty of room — heuristically.
+
+4. **The rigorous obstacle.** For fixed a the 512 coordinates are only 4‑wise additively independent (polynomial tails). Exponential tails need multiplicative randomness: the exact identity E_{rⱼ}[ηⱼ | r_{<j}] = ηⱼ₋₁²/(Q−1). But ηⱼ ≈ Q·33^{−2ʲ} is huge for j ≤ 4 and crosses 1 only at j = 5, so chained Markov fails; concentration of η₃,η₄ is the multiplicative energy of additive boxes in F_{q⁴} — sum‑product territory. Count version: N₂ = |I|⁴−1 exactly, and splitting 9 = 5+4 with private generators r₆..r₉ (4 iid dilations) gives Pr[bad] ≤ N₅⁵/Q⁴, needing N₅ ≤ 2⁶² w.h.p. — itself an unproven 32‑coordinate count.
+
+5. **Recommendation.** Either (a) restate as a Rényi‑2 bound conditional on digit‑randomness and accept heuristic lattice‑minimum support; or (b) buy entropy: fresh ρ per row (or K of degree 8), which makes rows independent and reduces each to one 4‑dim‑code minimum — the cheapest path to a provable 2⁻²⁰⁰.

@@ -1,0 +1,141 @@
+# Akita completeness at the existing proof size
+
+Private research record, 15 December 2026. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
+
+## Fully occupied high row
+
+The [consecutive-block calculation](consecutive/argument.md) recovers the 25 high images lost by freezing the B0 reads of blocks 29–34. It preserves all 511 earlier product coefficients. The [Lean count](consecutive/Projection.lean) handles matrices depending on that observed product. All eight fully covered B0 windows and one fresh draw per window passed the conditional tests. On the [specified observation classes](consecutive/projection.md), full image rank and both nonce searches have joint probability at least 99.9037% under the earlier ideal assumptions. This covers the original failed consecutive example while leaving the aligned example and unconditional completeness open. The 73,231-byte proof profile is unchanged. [Replay and scope](consecutive/review.md).
+
+## Moving the sparse root
+
+The [placement result](moving/argument.md) allows six varying block labels, 56 signed digit locations and collisions across blocks. For the specified random placement and ideal point law, the mass of reaching $S_2$ with any of four designated rows missing is below 0.1118%. On early observation classes passing the [separate rank and energy conditions](moving/energy.md), full image rank and both L3 and L4 nonce searches succeed jointly with probability at least 99.8511%. The first estimate gives no bound on the frequency of all the other conditions. Four of eight initial draws passed, all eight passed after refining the certificate on those same inputs, and all four further draws passed the frozen method. Two deliberate placements still fail the certificate. The [verification record](moving/review.md) includes the original failures and 14 Lean lemmas. The 73,231-byte schedule is unchanged.
+
+## Nonzero early opening selectors
+
+The [new calculation](selectors/argument.md) uses fresh nonzero ordinary and tensor points on the 56-entry root. The [four-row estimate](selectors/openings.md#four-extra-active-s2-rows) bounds the joint probability of reaching S2 and missing any of the four newly active rows by less than $2^{-121}$ when the root point and relevant outgoing point are independent uniform draws. The [two-fold calculation](selectors/energy.md) gives at least 99.8727% joint L3 and L4 nonce success with full image rank on histories meeting its sufficient conditions. All eight additional [rank checks](selectors/samples/trials.jsonl) passed. The full test's frequency and the arbitrary-root case remain open. The 73,231-byte catalog size is unchanged. [Replay and limitations](selectors/review.md).
+
+## Live compression under an unedited setup
+
+The [live compression argument](denseb/argument.md) removes the deliberately cleared T1 coefficients and zero B1 products. The [corrections](denseb/rank.md) preserve the full early products on a shared setup, including their high halves. All eight additional setup and challenge draws passed the rank test for the fixed 56-entry root with zero opening selectors. On the resulting observation classes the [conditional bounds](denseb/energy.md) for full image rank, the selected raw score at most 1.3 billion and L3 and L4 nonce success together are at least 99.5183%. That score threshold is analytical. The 73,231-byte profile is unchanged. [Checks and limitations](denseb/review.md) distinguish the eight trials from the probability bounds. The later calculation above removes the zero-selector restriction on a class of histories.
+
+## Image rank and raw energy under the same setup
+
+[Two conditional families](law/argument.md) now have a [simultaneous calculation](law/rank.md) for all 96 L3 images after both compression outputs. One family has a repeated S2 row. On each, full rank and a selected raw score at most 1,122,345,803 have joint probability above 99.5%. The [separate two-fold budget](law/next.md) gives a lower bound above 99.3% for L3 and L4 nonce success together under the stated ideal sampler and covariance assumptions. The early choices are deliberately constrained. No typical-setup frequency or arbitrary-root guarantee follows. [Verification](law/review.md) covers the two setup lifts, a second implementation of the prefix, the sampling controls, ten finite Lean lemmas and the remaining limitations.
+
+## Joint L4 exhaustion without an L4 correlation test
+
+[The new calculation](fullrank/argument.md) uses a [retry bound](fullrank/retries.md) valid at any legal L4 input on this profile under the stated filtered sampler and covariance assumptions. At raw energy through 1.1 billion, the 56-entry family has a joint L4 exhaustion bound below $2^{-174}$ when the common image map has full rank, or below $2^{-170}$ with at most 21 units of omitted weight. These are bounds on paths that meet the new test. The probability of failing it and the arbitrary-root question remain open. [The verification record](fullrank/review.md) covers 285 cumulative tests, 12 new Lean lemmas and a separate [bias criterion](fullrank/directions.md) tested only on synthetic tables. The direct profile stays at 73,231 bytes.
+
+## Raw energy and nonce rejection
+
+The [selection and shared-endpoint analysis](coupling/argument.md) gives an exact rejection correction on a reached 14-entry prefix and a sign-pair identity that isolates simultaneous failure on the larger example. On the 56-entry family all twelve partial openings now enter the estimate with the earlier ten image rows. A second calculation charges a measured rank deficit for the six response-fed rows. At full rank with the L4 correlation test it gives 170 bits through raw energy 405,306,370 and 80 bits at 996 million. The general high-energy and rank questions remain open. The [reproduction record](coupling/review.md) covers 271 cumulative tests and 14 new supporting Lean results. The proof profile stays at 73,231 bytes.
+
+## Raw energy and the joint cost of both digit planes
+
+The [joint response estimate](rawjoint/argument.md) covers a combined 11,850,000 through raw energy 964,638,599 for the 56-entry family, with joint exceptional mass below $2^{-175}$. The [ten-row bound](rawjoint/joint.md) now includes both planes at $21960000+.000989 W$. The [earlier folds](rawjoint/raw.md) give more than 60.66% mass for the six-block example reaching L3 on first draws with the sign-averaged raw energy above 996 million for every support. The split between rejection and high selected energy remains open there. On a separate [reached prefix](rawjoint/selected.md) direct counting bounds the selected probability of exceeding 996 million between $2^{-72}$ and $2^{-35}$. The proof profile stays at 73,231 bytes. Rows 1 and 2, larger raw energies, general inputs and later folds remain open. [Reproduction](rawjoint/review.md).
+
+## The 850,000 high-plane target
+
+The [rounding estimate](high/argument.md) gives a high-plane ceiling of 849,905 on the 56-entry family when the selected raw weighted energy is at most 752,500,000, with joint exceptional mass below $2^{-182}$ in the ideal model. The [reverse implication](high/rounding.md#5-reverse-implication) gives the same bound for raw energy at least 996,000,000 and high energy at most 850,000. The mass of these ranges is unknown. A [separate honest prefix](high/controls.md) exceeds 850,000 with probability above $2^{-74}$ given that history, yet its two planes together fit easily. A broader class of overlapping rows has total L4 energy at most 24,120,960 outside a setup exception. The proof length stays at 73,231 bytes. [Verification and limits](high/review.md).
+
+## Ten rows including the opening commitment
+
+The [row 4 argument](row4/argument.md) now covers the whole low plane, 80 images and ten partials for the same fixed sparse family at 73,231 bytes. The ideal joint mass of L3 selection and exceeding 21,940,000 is below $2^{-175}$ under the stated hypotheses. The [rank proof](row4/rank.md) retains the opening commitment on the shared tape. The [concentration calculation](row4/concentration.md) also lowers the nine-row cutoff by 230,000 and the eight-row cutoff by 60,000. At the earlier high-plane allowance the ten-row estimate leaves 1,660,848 for rows 1 and 2, a deficit of 413,616 against the reference mean. The general honest-witness and full-budget questions remain open. [Reproduction and verification limits](row4/review.md).
+
+## Nine rows including earlier compression bits
+
+The [nine-row result](midrows/argument.md) adds S3 row 3 at the same 73,231 bytes. It bounds the joint ideal probability of selecting and exceeding 21,010,000 for the entire low response, 72 images and nine partials by $2^{-174}$ on the same restricted input family. The [shared setup argument](midrows/rank.md) treats four sliced products. The [carry estimate](midrows/carries.md) helps lower the eight-row cutoff to 19,750,000. The eight-row route leaves a smaller deficit at the reference high plane. Rows 1, 2 and 4, the joint energy target, arbitrary inputs and later folds remain open. [Checks and limits](midrows/review.md).
+
+## Eight rows with a correction to the six-row calculation
+
+The [eight-row proof](zrows/argument.md) covers rows 0 and 5 alongside 6–11 on the same restricted family. The ideal joint mass of selecting an L3 response and exceeding 19,830,000 for its low plane, 64 images and eight partials is below $2^{-174}$. The proof allows [dependence across digit planes and lane pairs](zrows/partials.md). A [correction to the row-8 seed estimate](zrows/energy.md) preserves the earlier six-row bit counts. The larger coverage leaves a tighter budget for the four other rows. Their joint estimate, general witnesses and the full completeness theorem remain open. [Checks](zrows/review.md) and [replay](zrows/replay.log).
+
+## Six rows including two from the earlier response
+
+The [six-row argument](seven/argument.md) covers rows 6–11 under [two placement tests](seven/setup.md) within the sparse family. It gives joint mass below $2^{-174}$ for selecting an L3 response with low-plane energy plus 48 images and six partials above 17,480,000. The two new ingredients are recovery of challenges from low response digits and compensation for overlapping slice observations. The [remaining six rows](seven/energy.md) are the three digit planes of a single earlier response. Their joint bound and coverage of arbitrary roots remain open. [Checks](seven/review.md) and [replay](seven/replay.log).
+
+## Four rows and the compression suffix
+
+The [four-row argument](nine/argument.md) adds row 11. It treats the second F encoding as a function of the first image. The joint event of L3 selection and excess above 15,260,000 for the low response, 32 images and four partials has ideal mass below $2^{-172}$ on the earlier sparse family. A [weaker sufficient input](nine/condition.md) only uses 240 of 256 fresh scalar coordinates in the specified placement. The [other eight rows](nine/eight.md), the exceptional histories for general honest roots and subsequent folds remain open. [Checks](nine/review.md) and [full replay](nine/replay.log).
+
+## Three-row result at the original proof size
+
+On the earlier honest family, the [joint estimate](trio/argument.md) for the selected low response plus 24 images and three partial openings exceeds 14,200,000 with ideal joint mass below $2^{-175}$. A [reference lower bound](trio/residual.md) rules out paying the remaining rows from a separate cutoff by simple uniform comparison. The same note gives a sufficient weighted moment condition for those rows. That condition and coverage of arbitrary honest roots remain open. [Checks](trio/review.md) and [full replay](trio/replay.log).
+
+## Images and partial openings at L4
+
+The [new analysis](images/argument.md) gives deterministic sparse bounds, a [smaller setup disclosure for row 9](images/rank.md), a [mean estimate and a mixing lemma for the shared endpoint](images/partial.md), and a conditional joint energy estimate covering the padded last row. On the stated classes the L4 exhaustion contribution is below $2^{-172}$. The distribution and probability of uncovered histories for general fixed roots remain open. [Checks and limitations](images/review.md) and [full replay](images/replay.log).
+
+## Single-row energy and L4 retries
+
+The [signed-shift argument](single/argument.md) reduces the single-row L3 low-plane threshold to 11,000,000 at ideal joint mass below $2^{-207}$. It also covers a different fresh row at each position. The [L4 calculation](single/admission.md) handles energies up to 24,950,000 under an explicit correlation test. On paths with the stated input law and residual conditions the L4 exhaustion contribution is below $2^{-173}$. The mass of uncovered paths for arbitrary roots remains open. See [proof limits](single/review.md), [bounds](single/bounds.json), [controls](single/fixtures.json) and the [full replay](single/replay.log).
+
+## Row 9 after setup reuse and compression
+
+[Images 162 through 225](placement/argument.md) fill all 512 positions. For the specified sparse roots, including rank-one inputs, the [new rank argument](placement/rank.md) and the two compression windows justify one independent reference input per position with all other rows handled as offsets. The joint event of selecting an L3 response with low-plane energy above 16,000,000 has ideal probability below $2^{-182}$ under the stated model. This leaves arbitrary roots and the complete L4 energy budget open. See [verification](placement/review.md), [counts](placement/bounds.json) and [replay](placement/replay.log).
+
+## Reducing the randomness required by the L3 and L4 proofs
+
+The [new support test](rank/support.md) needs no independent witness digits. It covers L3 and L4 together for any fixed legal input with at most four nonzero rows spanning at most 102 common positions, with exhaustion probability below $2^{-173}$. The L3 part alone covers up to three nonzero entries at every position even when all twelve rows are active. Both saved histories pass that L3 test. Their twelve active rows prevent using the simple L4 budget.
+
+The [dense calculation](rank/argument.md) reduces the earlier sufficient comparison from three complete rows of fresh digits to two, including arbitrary shifts and even effective masks. It also gives a one-input result under [structured repetition](rank/bands.md) and a separate [one- or two-row argument](rank/small.md). The equivalent image counts are 128 and 64, subject to placement and conditional distribution. No proof yet supplies these laws for all honest roots. See the [verification boundary](rank/review.md), [arithmetic](rank/bounds.json), [support table](rank/support_only.json) and [replay log](rank/replay.log).
+
+## Joint concentration across rows at L3 and L4
+
+The [fixed-source admission bound](joint/admission.md) allows arbitrary dependence among all twelve L3 rows. For example, if the squared energy at each position across the rows is at most 46,000, the conditional L3 exhaustion probability is below $2^{-237}$. The same bound covers some [mixed position energies](joint/admission.json).
+
+The [joint argument](joint/argument.md) replaces the earlier support-distance test by summing over the actual truncated challenge distribution. It allows three independent sources of digits per position under a joint comparison, specified copies and combinations in other rows, and up to three groups of T3 images with arbitrary dependence across groups. Given the remaining rank and energy conditions, the joint probability of selecting an L3 response in that class and exhausting L4 is below $2^{-172}$ even without a separate L3 admission estimate. This keeps the 73,231-byte schedule fixed.
+
+The [earlier transition](joint/rows.md) now gives a local joint law for 70 T2 images in a family of honest inputs. Three full rows would require 192 correctly placed T2 images still free after accounting for the other data. There is no proof of the required comparison for arbitrary roots. [What was checked](joint/review.md), [replay](joint/replay.log), [directed bounds](joint/tails.json), [four Lean lemmas](joint/Joint.lean).
+
+## Carrying randomness across folds
+
+The [local observation argument](carry/argument.md) now bounds the response overflows at L0, L1 and L2 for every valid source in the pinned single-group model. The multiplier for passing from one-draw paths to selected challenge values is at most 1.008048 through L2. For any fixed honest root and opening point independent of setup, the analysis bounds the packed digit energy of all 110 T1 images, including a deterministic allowance for the last row.
+
+The [next calculation](carry/next.md) bounds T2 digit energy on 9 of 30 blocks for every such root, 23 for the root that exposes the entire later setup under full disclosure, and 24 under a local tail rank condition. The applicable energy exceptions have joint mass below $2^{-184}$ in the ideal model. These separate block estimates leave open the joint bound on the selected L3 digits and T3. [Lean lemmas](carry/Local.lean), [arithmetic](carry/bounds.json), [covered blocks](carry/blocks.json), [limitations](carry/review.md) and [replay log](carry/replay.log).
+
+## Shared setup and compression
+
+The [new argument](compression/argument.md) handles reuse of the same setup for the L2 outer commitment, its binary compression and the L3 matrix. A [finite Lean proof](compression/Decouple.lean) allows independent resampling of the outer value in a specific joint distribution under a translation condition. The concrete sufficient conditions are proved on paper and checked numerically where indicated. The dense result still needs earlier rank, a challenge support test and a residual energy bound.
+
+[Two replayed histories](compression/examples.md) pass the translation test directly, including a history with repeated rows. Under the additional rank and zero-opening hypotheses the sparse bound covers up to 37 main entries with both F stages free. For each class described there the joint probability of reaching that class and exhausting L4 is below $2^{-170}$ in the ideal setup model. A particular family of $2^{768}$ low-admission setups with both F images nonzero has mass below $2^{-7167}$ in that model. Its small mass cannot settle the full question.
+
+The main obstruction is earlier exposure. A valid root can make the raw first matrix images reveal every later A2 coefficient. The local observation calculation above avoids that disclosure for individual blocks. [Arithmetic](compression/bounds.json), [reconstructions](compression/trace.json), [replay log](compression/replay.log).
+
+## Response digits after selection
+
+The [selection analysis](selection/selection.md) gives the exact one-candidate law for a chosen L3 scalar, a bound on the change after selecting the first passing nonce, and a test for zero selection bias. The test passes on both [reconstructed histories](selection/reached.json). A separate synthetic input shows that packed coefficient bounds alone permit large low-digit energy. Its reachability is open.
+
+The [new conditional L3 to L4 calculation](selection/transition.md) controls the selected low-digit energy and the next matrix images together. It requires enough fresh setup data, a check on the challenge supports and a residual-energy budget. Its applicability to arbitrary honest witnesses remains open. [Checks and research record](selection/review.md).
+
+## Current result at L4
+
+The [independent Rust replay](independent/README.md) reconstructs the [exceptional history](reachability/prefix.md) from one root and one shared ideal setup tape. The per-attempt chance of admission there is below **1.8318%**, compared with the conditional planner target of 2.5%. No actual XOF seed or serialized transcript was found. The uniform target and the average over histories in Theorem 10.9 are different statements.
+
+The [new joint bound](extension/notes.md) removes the right-inverse hypothesis of the [first sparse result](reachability/sparse.md) and covers 26 nonzero ring entries at any rank. It also covers signed monomials in all 5,904 slots at fixed support and shifts. For general dense inputs a separate test depends on how much setup information remains and how much energy the other digit planes use. For the stated classes the joint probability of reaching one of these histories and exhausting L4 is below $2^{-170}$ under the stated assumptions.
+
+A [second replay](extension/occupied.json) produces two identical nonzero rows and 344 fully occupied polynomials among 350 active positions. It exercises the two new arguments for dependent rows. [Research record](extension/review.md), [arithmetic](extension/results.json), [Lean lemmas](extension/Projection.lean) and [replay output](extension/replay.log).
+
+## Earlier findings
+
+1. [Filtered challenge covariance](proof.md). For a successful uniform draw on the specified fixed-point filtered shell, the excess in a one-sided quadratic-form bound is at most **0.187% at degree 64** and **0.091% at degree 128**, relative to the ideal isotropic second moment. The bounds concern the families (31,11) and (31,0), respectively. In particular, the first result does not apply to an unfiltered (31,10) stage. The key step is comparing the accepted set to an exactly symmetric larger set. [Annulus bound](annulus.md), [primary result](results/bounds.json), [second calculation](results/crosscheck.json), [Lean comparison](Covariance.lean), [verification record](notes/verification.md).
+2. [A conditional argument for the recursive witness](witness/analysis.md). Given a fixed physical input, one can bound energy variance using its Gram matrix, control the encoding event, account for first-pass selection, and bound the mean energy of the selected low and high digit planes using rotations and characters. We also bound the point mass of a prescribed low plane by a binary matrix rank. The two non-vacuous numerical examples are synthetic physical arrays at published dimensions. No measured witness was substituted for a theorem about all prefixes.
+3. [Why caps and digits alone cannot prove the desired induction](witness/obstruction.md). A constructed L4 response is in the image of a local challenge multiplication and fits the schedule. With auxiliary segments set to zero, its packed digits force every next challenge to exceed the L5 energy cap. The local example is checked exactly. The construction leaves out the earlier honest execution and the algebra that constrains the auxiliary segments. It does not refute Akita. [Exact result](witness/prefix.json), [Lean implications](witness/Transfer.lean), [review notes](notes/recursive-review.md).
+
+## What would settle the question
+
+The open question is the probability of the remaining dense histories, especially large response digit energy after selection and the loss of fresh setup coordinates. The proof needs the same accounting at all retry levels and a bound for the terminal payload. The [older L5 example](witness/obstruction.md) remains a conditional obstruction.
+
+## Reproduction
+
+Run from this directory with Python 3, Rust with rustc, Bash, shasum, diff, Lean 4.36.0 and an existing compatible Mathlib build. Replays read the saved public inputs, compare exact generated records and run the tests and Lean files. There is no network fetch. Set MATHLIB_PACKAGES to the Lake packages directory and LEAN_EXE to the Lean executable to override the local defaults in [lean-check.sh](lean-check.sh).
+
+    shasum -a 256 -c manifest.sha256
+    bash replay.sh
+    bash witness/replay.sh
+    bash reachability/replay.sh
+    bash carry/replay.sh
+
+[Covariance replay log](results/replay.log), [witness replay log](witness/results/replay.log) and [reachability replay log](reachability/replay.log) record the completed checks. The Lean files check the finite comparison, geometric cancellation and Gram implication. The analytical proof, the concrete enumerations and the relation to the sampler still require review outside Lean. The two covariance implementations share the mathematical argument. The grid correction and the unsuccessful coarse-mesh check are preserved in the verification record.
+
+[Public references](refs.md) include the preprint, IACR search leads, the Graphify result and the pinned Akita source revision. [Additional witness snapshots](witness/input/paths.txt) come from the same revision. The saved source snapshots are read as data. No Git metadata, push, PR, or message to the authors was created by this investigation.

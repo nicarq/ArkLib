@@ -1,0 +1,19 @@
+test_affine_translation (__main__.Ten.test_affine_translation) ... ok
+test_clipped (__main__.Ten.test_clipped) ... ok
+test_decimal (__main__.Ten.test_decimal) ... ok
+test_degenerate (__main__.Ten.test_degenerate) ... ok
+test_high_sources (__main__.Ten.test_high_sources) ... ok
+test_layout (__main__.Ten.test_layout) ... ok
+test_price (__main__.Ten.test_price) ... ok
+test_projection (__main__.Ten.test_projection) ... ok
+test_ratio_recovery (__main__.Ten.test_ratio_recovery) ... ok
+test_score (__main__.Ten.test_score) ... ok
+test_sources_for_five (__main__.Ten.test_sources_for_five) ... ok
+test_tiles (__main__.Ten.test_tiles) ... ok
+test_weights (__main__.Ten.test_weights) ... ok
+test_windows (__main__.Ten.test_windows) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 4.128s
+
+OK

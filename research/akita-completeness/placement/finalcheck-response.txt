@@ -1,0 +1,12 @@
+**Private opinion: the argument is sound as stated; I find no fatal flaw, only four conditions you must make explicit.**
+
+**Core step checks out.** On the residual fiber (all T2, S2, earlier data fixed) the digits δ_j are constants, so the B2 increment along w∈W is the F_q-linear map w ↦ Σ_j π(δ_j)w_j ∈ K. For a≠0, Tr(a·) kills it on W iff u=(aπ(δ_j))_j ∈ W^⊥ (codim d in F_q^{8192}). Since a is invertible and each block π: F_q^{128}→K has rank 64, the preimage in digit space F_q^{16384} has codimension exactly d. Echelon form: d distinct pivot digits, each determined by the others, at most one admissible value among 16 distinct residues (q prime > 16). So ≤16^{-d} per a, union q^64: 2^{2048−4d} ≤ 2^{-9728} for d=2944. CRT respects products, so per-component surjectivity gives joint uniformity on R. No K-structure on W is needed — correct.
+
+**Conditions to state:**
+
+1. **Digit uniformity.** Hex digits of a uniform element of [0,q) are not independent: given the other seven digits of the same element, the top digit can be restricted to 15 values (when low 28 bits ≥ 2^28−99). Bound becomes 15^{-d}; harmless, but write it.
+2. **The density comparison conditions the digits.** If "<2 density" is a pass/reject event, divide the failure bound by Pr[pass], or show the event is independent of the pivot digits.
+3. **B2 must be affine in the window slots** — digits must not themselves depend on slots [1296,1536) or [4096,4208). True if images 162..225 are functions of fixed data only; verify.
+4. **Complete reader list.** Replacement preserves the joint law only if *every* quantity reading the window slots (A2, A3·S3(y), and anything else) is constant on W. The counting (8192−2560−1920−768=2944) must be per CRT component, as you present it.
+
+Remark: the q^64 union is unnecessary — sequential rank increments give ≤C(d,63)·16^{-(d−63)} directly — but your bound is valid.

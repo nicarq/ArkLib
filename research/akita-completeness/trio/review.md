@@ -1,0 +1,20 @@
+# Verification and research inputs
+
+From this private research folder run
+
+    bash trio/replay.sh
+
+The [log](replay.log) includes 133 earlier tests, the earlier pinned Rust replay, [19 new tests](test_trio.py), exact regeneration of four certificates and [seven new Lean lemmas](Trio.lean). Lean 4.36.0 reported only subsets of propext, Classical.choice and Quot.sound. The finite collision identity, position weights, a Taylor-remainder implication and budget arithmetic are checked pieces. The joint probability proof, all conditional comparisons, schedule correspondence and completeness theorem are not fully mechanized.
+
+The new tests enumerate a translated hash over a small field and a scalar projection identity. The negative control makes the shift depend on the input and gets a constant. They check whole-column coverage, the excluded matrix windows, bounds on short differences, capped moment arithmetic, top digits and the independent reference model. The 64-digit decimal recomputation checks all 57 response-band exponents using the earlier certified single-mask moments. The exploration scripts select parameters only. [Image arithmetic](certificate.py), [response arithmetic](response.py), [reference lower bound](residual.py) and [conditional budgets](combined.py) use rational outward bounds.
+
+## Sources
+
+* [IACR Graphify](graph.json) returned [Akita, ePrint 2026/1983](https://opencryptology.org/2026/1983/text). The hash matches the [local PDF](../refs/akita.pdf). The proof uses the [packing](../refs/akita.pdf#page=23), [row-major shared tape](../refs/akita.pdf#page=32), [partial openings](../refs/akita.pdf#page=42), [challenge law](../refs/akita.pdf#page=44) and [average completeness objective](../refs/akita.pdf#page=73). The actual geometry comes from the [pinned profile](../witness/input/fp32_dense.aks) and [witness indexing](../independent/sources/akita-params/src/witness.rs#L337).
+* [A Gaussian Leftover Hash Lemma for Modules over Number Fields](https://eprint.iacr.org/2025/1852), [frozen page 2](http://192.168.1.112:8765/v1/papers/2025/1852/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=2) discusses Gaussian sources. The present inputs are small digit boxes. We prove the needed elementary collision bound directly. The [second Graphify search](moment-graph.json) found [tensor-train projections](https://eprint.iacr.org/2026/2146), [frozen page 4](http://192.168.1.112:8765/v1/papers/2026/2146/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=4). Their approximate-isometry question differs from controlling energy after balanced digit decomposition. No numerical guarantee is imported from either paper.
+
+## Claude consultations
+
+Each question explicitly invited Claude to use its IACR skill with Graphify. Fable 5.2 declined the initial [image](opinion.txt), [moment](variance-reply.txt) and [partial](endpoint-reply.txt) questions. Claude Opus provided the [budget check](budget-reply.txt), [shared-observation opinion](affine-reply.txt) and [weighted argument opinion](weighted-reply.txt). The shared-observation reply reported finding the Akita paper. None of the opinions is a proof of the result.
+
+The budget comment highlighted that the old allowance was below the uniform reference mean. A mean alone does not imply a typical outcome. The new [lower bound](residual.md) addresses the revised cutoff directly. The observation discussion flagged conditioning, the matrix units and the need to pay bad seeds only once. Linearity of expectation alone does not control an exponential tail. The final discussion verified the availability arithmetic and raised two distinctions. We assign each of four views one quarter of the same row-9 partial, so the tilt is 12.5 times the joint tilt. The comparison is a bound on each atom of a measure using an injection, not just an order on increasing statistics. The [proof](argument.md) gives the exact order of observations and shows which indicators must be dropped.
