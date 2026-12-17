@@ -186,4 +186,30 @@ theorem rowBudget (s : Fin 30 → ℝ) (hit : 21000^2 < ∑ i, s i) :
   rw [max_eq_right (by norm_num : (0 : ℝ) ≤ 13100000)] at h
   exact h
 
+theorem positivePair (x y t : ℝ) :
+    234 * (max 0 (x+y))^2 ≤
+      403 * (max 0 (x-t))^2 + 558 * (max 0 (y+t))^2 := by
+  let a := max 0 (x-t)
+  let b := max 0 (y+t)
+  have h : max 0 (x+y) ≤ a+b := by
+    refine max_le (add_nonneg (le_max_left _ _) (le_max_left _ _)) ?_
+    change x+y ≤ max 0 (x-t) + max 0 (y+t)
+    linarith [le_max_right 0 (x-t), le_max_right 0 (y+t)]
+  have hsq := pow_le_pow_left₀ (le_max_left 0 (x+y)) h 2
+  change 234 * (max 0 (x+y))^2 ≤ 403*a^2 + 558*b^2
+  nlinarith [sq_nonneg (13*a-18*b)]
+
+theorem separateBudgets {ι : Type*} [Fintype ι] (w x y t : ι → ℝ)
+    (hw : ∀ i, 0 ≤ w i)
+    (images : ∑ i, w i * (max 0 (x i - t i))^2 ≤ 18000^2)
+    (responses : ∑ i, w i * (max 0 (y i + t i))^2 ≤ 13000^2) :
+    ∑ i, w i * (max 0 (x i + y i))^2 ≤ 961000000 := by
+  have point (i : ι) : 234 * (w i * (max 0 (x i + y i))^2) ≤
+      403 * (w i * (max 0 (x i - t i))^2) + 558 * (w i * (max 0 (y i + t i))^2) := by
+    have h := mul_le_mul_of_nonneg_left (positivePair (x i) (y i) (t i)) (hw i)
+    linarith
+  have h := sum_le_sum (s := univ) fun i _ => point i
+  rw [sum_add_distrib, ← mul_sum, ← mul_sum, ← mul_sum] at h
+  linarith
+
 end AkitaOpenings

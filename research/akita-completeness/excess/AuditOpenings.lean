@@ -14,3 +14,6 @@ import Openings
 #print axioms AkitaOpenings.splitExcess
 #print axioms AkitaOpenings.scalarRange
 #print axioms AkitaOpenings.rowBudget
+
+#print axioms AkitaOpenings.positivePair
+#print axioms AkitaOpenings.separateBudgets

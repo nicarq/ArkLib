@@ -1,0 +1,24 @@
+[
+  {
+    "query": "Rigorous decryption failure upper bounds using negative dependence, Hölder or conditioning on reused randomness to avoid independent coefficient assumption",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "id": "2026/2869",
+    "title": "From Dependent Ciphertexts to Sharp Bounds for Polynomial Evaluation in BGV",
+    "source_url": "https://eprint.iacr.org/2026/2869",
+    "route": "matched_claim",
+    "pdf_sha256": "5ef9b5f52a7dee397785799a598c35b76f5ccef293158833295133882a532557",
+    "claim_id": "fcf823c82c978def507206eddfa6625c5b3cc327f6ec04911c9a44b74bef1c23",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2869/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=14"
+  },
+  {
+    "query": "How can one bound deviations for correlated random variables using a read-k family or a fractional cover and generalized Holder inequality?",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "id": "2025/1583",
+    "title": "Compact Lattice-Coded (Multi-Recipient) Kyber without CLT Independence Assumption",
+    "source_url": "https://eprint.iacr.org/2025/1583",
+    "route": "matched_claim",
+    "pdf_sha256": "574a7551358d4098c67c952937246cfc5726cf47c9112d28da46352dfe845f73",
+    "claim_id": "7f7387ae7e4c34aa405a00c3efaef06d9ee1e7c8429d9cba728dda1857fae1d6",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2025/1583/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=18"
+  }
+]

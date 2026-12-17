@@ -28,7 +28,7 @@ for src in Openings AuditOpenings; do
     }
 done
 diff -u "$here/axioms.log" AuditOpenings.out
-echo "Matched fourteen Lean axiom lists."
+echo "Matched sixteen Lean axiom lists."
 nice -n 14 python3 -B "$here/digit_bound.py" >spectrum.tsv
 diff -u "$here/spectrum.tsv" spectrum.tsv
 nice -n 14 python3 -B "$here/opening.py" >bounds.tsv
@@ -64,5 +64,5 @@ for source in *.source; do
 done
 nice -n 14 python3 -B "$here/histories.py" >results.tsv
 diff -u "$here/results.tsv" results.tsv
-cut -f1-10 results.tsv
-echo "Matched eleven histories, all selected minors and every constant coordinate."
+cut -f1-12 results.tsv
+echo "Matched eleven histories, all selected minors, constant coordinates and both separate budgets."

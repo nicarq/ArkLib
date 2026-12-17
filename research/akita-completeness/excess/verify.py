@@ -6,14 +6,14 @@ import re
 
 from opening import HERE,Q,BIAS,ideal_cell,prices,NOISE,RESIDUAL,JOINT
 from digit_bound import batches
-from histories import balanced
+from histories import balanced,separate_scores,split_score
 from prices import square_cdf
 
 def audit():
     source = (HERE/"Openings.lean").read_text()
     assert not re.search(r"\b(sorry|admit|axiom)\b",source)
     names = set(re.findall(r"^theorem (\w+)",source,re.M))
-    assert len(names)==14
+    assert len(names)==16
     for line in (HERE/"axioms.log").read_text().splitlines():
         name,ax = re.fullmatch(r"'AkitaOpenings\.(\w+)' depends on axioms: \[(.*)\]",line).groups()
         assert set(ax.split(", "))<={"propext","Quot.sound","Classical.choice"}
@@ -65,9 +65,22 @@ def moment_check():
     assert F(5,2)*RESIDUAL+F(5,3)*NOISE==JOINT
     assert isqrt(5*RESIDUAL//2)<23520
 
+def budget_checks():
+    assert 403*18000**2+558*13000**2==234*31000**2
+    assert 31000**2<5*RESIDUAL
+    for x,y,t in product((-9600,-250,0,250,13000,18000),repeat=3):
+        assert 234*max(0,x+y)**2<=403*max(0,x-t)**2+558*max(0,y+t)**2
+    for k in range(9):
+        a = [(7381*i+2003*k)%14337 for i in range(5904)] + [0]*240
+        counts = [2 if r<k else 1 for r in range(8)]
+        images,responses = separate_scores(a,counts)
+        inside,outside = split_score(a,counts)
+        assert 234*(5*inside+2*outside)<=403*images+558*responses
+
 if __name__=="__main__":
     audit()
     field()
     digit_checks()
     moment_check()
+    budget_checks()
     print("Checked the field, a dependent two-coordinate example, digit spectra and exact moments.")

@@ -12,3 +12,5 @@
 'AkitaOpenings.splitExcess' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AkitaOpenings.scalarRange' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AkitaOpenings.rowBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOpenings.positivePair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOpenings.separateBudgets' depends on axioms: [propext, Classical.choice, Quot.sound]

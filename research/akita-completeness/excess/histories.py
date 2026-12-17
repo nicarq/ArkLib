@@ -19,6 +19,23 @@ def split_score(values,counts):
     y = [max(0,x-BASE[kind(j)])**2 for j,x in enumerate(totals)]
     return sum(y[:240]),sum(y[240:])
 
+def separate_scores(values,counts):
+    low = {3*i for r,g in segments() if counts[r]>=2 for i in g}
+    images = responses = combined = 0
+    for j in range(512):
+        slots = range(3312+(j-3312)%512,5712,512)
+        x = sum(values[i]-IMAGE for i in slots if (i-3312)//80 not in ANY.plan.blocks)
+        y = sum(LOW if i in low else values[i] for i in range(j,3072,512))
+        y += values[3072+j] if j<240 else 0
+        y += len(slots)*IMAGE + (224 if 80<=j<272 else 0) - BASE[kind(j)]
+        weight = 5 if j<240 else 2
+        images += weight*max(0,x-250)**2
+        responses += weight*max(0,y+250)**2
+        combined += weight*max(0,x+y)**2
+    inside,outside = split_score(values,counts)
+    assert combined==5*inside+2*outside
+    return images,responses
+
 def balanced(x):
     for _ in range(8):
         a = (x+8)%16-8
@@ -107,7 +124,7 @@ if __name__=="__main__":
     import sys
     sys.path.insert(0,str(HERE.parent/"digits"))
     hashes = json.loads((HERE.parent/"reference/profiles.json").read_text())
-    print("case\tprojected\tconstant\tcapped\told_excess2\tnew_excess2\tfour_times_noise\tinside\toutside\tsplit_score\tsource_sha256\tbasis_sha256")
+    print("case\tprojected\tconstant\tcapped\told_excess2\tnew_excess2\tfour_times_noise\tinside\toutside\tsplit_score\timage_score\tresponse_score\tsource_sha256\tbasis_sha256")
     for case in CASES:
         digest,values = energy(case)
         assert digest==hashes[case]["sha256"]
@@ -122,4 +139,7 @@ if __name__=="__main__":
         assert inside+outside==new<=RESIDUAL
         assert split<=5*RESIDUAL
         assert 6*old<=3*split+5*noise//2
-        print(case,*ranks,old,new,noise,inside,outside,split,raw,proof,sep="\t",flush=True)
+        images,responses = separate_scores(values,counts)
+        assert images<=18000**2 and responses<=13000**2
+        assert 234*split<=403*images+558*responses<=234*961000000
+        print(case,*ranks,old,new,noise,inside,outside,split,images,responses,raw,proof,sep="\t",flush=True)

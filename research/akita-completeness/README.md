@@ -2,6 +2,10 @@
 
 Private research record, updated 17 December 2026. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## Current weighted assessment
+
+The [updated estimate](excess/progress.md) is 49 of 100 weighted points for the averaged completeness target at this size. The [separate image and response budgets](excess/separation.md) give two sufficient tail bounds to prove without requiring the two groups to be independent. The proof still needs both probabilities for arbitrary roots and the distribution after selection at L3.
+
 ## Partial openings at a shared point
 
 The [partial-opening calculation](excess/README.md) uses the one existing tensor endpoint to control all 240 L2 partial-opening cells, including on rank-deficient inputs. The new test prices these cells from the earlier input alone. For any fixed root and query in the ideal model, the probability of reaching L3 and exhausting its coefficient attempts is at most the probability of reaching a weighted column score above 980 million plus $2^{-20}$. All eleven saved histories pass. The frequency of large scores across honest histories remains open.

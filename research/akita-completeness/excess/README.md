@@ -1,6 +1,6 @@
 # L2 partial openings at one shared point
 
-[Proof and scope](argument.md) · [Exact bounds](bounds.tsv) · [Replayed examples](results.tsv) · [Lean audit](axioms.log) · [Graphify search](graph.json) · [Reproduction log](replay.log)
+[Weighted progress](progress.md) · [Separate image and response budgets](separation.md) · [Proof and scope](argument.md) · [Exact bounds](bounds.tsv) · [Replayed examples](results.tsv) · [Lean audit](axioms.log) · [Graphify search](graph.json) · [Reproduction log](replay.log)
 
 The [direct fp32 schedule](../witness/input/fp32_dense.aks) remains at [**73,231 bytes**](../refs/schedule-catalog.tsv#L94). No messages, challenges, nonces or parameters change. The analysis removes the realized energies of all 240 L2 partial-opening cells from the [general L3 column test](../columns/README.md). This is a bound on one failure event. The full recursive completeness question is open.
 
@@ -36,6 +36,6 @@ The new ingredient is a uniform bound on the excess from the shared point. For e
 
 All [eleven histories](results.tsv) pass both tests. The largest $V$ uses 27.35% of its budget. The left history shows a cost of conservatively pricing dependent coordinates. Its previous score was zero. These are algebraic checks on saved histories, with no statistical claim about other witnesses.
 
-The unresolved term is the probability of reaching a large $V$. It still includes the actual middle and high response digits, uncovered low digits, 210 setup images and the structural charges determined by the L2 input. In particular those charges can grow when many coordinates vary together. The next question is how often large **uncovered image and response** energies occupy the same columns, with the original setup reuse and first-passing nonce selection.
+The unresolved term is the probability of reaching a large $V$. It still includes the actual middle and high response digits, uncovered low digits, 210 setup images and the structural charges determined by the L2 input. In particular those charges can grow when many coordinates vary together. The [two-budget test](separation.md) permits separate probability bounds for image energy and the remaining response terms under the original setup and first-passing nonce selection. Neither tail probability has been bounded for all roots.
 
-Run `bash research/akita-completeness/excess/replay.sh` from the local ArkLib checkout with a populated Lake cache. It builds [fourteen Lean lemmas](Openings.lean), checks their axiom lists, recomputes the spectral and moment bounds, and verifies projection certificates and energies on the saved histories. The proof connecting these pieces is written mathematics. The entire result has yet to be checked in Lean.
+Run `bash research/akita-completeness/excess/replay.sh` from the local ArkLib checkout with a populated Lake cache. It builds [sixteen Lean lemmas](Openings.lean), checks their axiom lists, recomputes the spectral and moment bounds, and verifies projection certificates and energies on the saved histories. The proof connecting these pieces is written mathematics. The entire result has yet to be checked in Lean.
