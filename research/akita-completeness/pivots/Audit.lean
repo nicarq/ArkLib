@@ -1,0 +1,27 @@
+import Admission
+#print axioms AkitaPivots.Columns.shift
+#print axioms AkitaPivots.Columns.uniformImages
+#print axioms AkitaPivots.coordinates
+#print axioms AkitaPivots.gridCard
+#print axioms AkitaPivots.sliceCard
+#print axioms AkitaPivots.separator
+#print axioms AkitaPivots.jointDual
+#print axioms AkitaPivots.jointLift
+#print axioms AkitaPivots.splitLift
+#print axioms AkitaPivots.freshLaw
+#print axioms AkitaPivots.sumLoad
+#print axioms AkitaPivots.squareLoad
+#print axioms AkitaPivots.loadOnInput
+#print axioms AkitaPivots.compressionL2
+#print axioms AkitaPivots.compressionVariation
+#print axioms AkitaPivots.compressionEvent
+#print axioms AkitaPivots.zeroFiber
+#print axioms AkitaPivots.pairCollision
+#print axioms AkitaPivots.pairComparison
+#print axioms AkitaPivots.leakageCost
+#print axioms AkitaPivots.localAveragePower
+#print axioms AkitaPivots.momentComparison
+#print axioms AkitaPivots.productExpansion
+#print axioms AkitaPivots.productError
+#print axioms AkitaPivots.firstHitComparison
+#print axioms AkitaPivots.prefixCost

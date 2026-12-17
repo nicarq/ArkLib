@@ -1,0 +1,113 @@
+{
+  "method": "Graphify via iacr-search. Discovery only. The window argument is new work here.",
+  "queries": [
+    {
+      "query": "Which completeness proofs bound the probability of large folded witnesses across recursive lattice folding with a shared setup and dependent challenges?",
+      "snapshot": "f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+      "limit": 9,
+      "total_results": 55,
+      "ranking": {
+        "method": "bm25+denseon+graph",
+        "rrf_k": 60,
+        "candidates_per_method": 100,
+        "starting_claims": 50,
+        "reserved_graph_papers": 0
+      },
+      "shortlist": [
+        "2024/1964",
+        "2024/257",
+        "2026/1317",
+        "2025/1905",
+        "2024/336",
+        "2025/247",
+        "2026/551",
+        "2026/2853",
+        "2023/846"
+      ]
+    },
+    {
+      "query": "Akita completeness honest recursive witness distribution energy small challenge nonzero rank shared setup",
+      "snapshot": "f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+      "limit": 12,
+      "total_results": 34,
+      "ranking": {
+        "method": "bm25+denseon+graph",
+        "rrf_k": 60,
+        "candidates_per_method": 100,
+        "starting_claims": 50,
+        "reserved_graph_papers": 0
+      },
+      "shortlist": [
+        "2026/2067",
+        "2026/1983",
+        "2016/263",
+        "2026/2063",
+        "2024/1441",
+        "2024/281",
+        "2026/2052",
+        "2025/528",
+        "2025/006",
+        "2026/2481",
+        "2024/540",
+        "2021/030"
+      ]
+    },
+    {
+      "query": "finite field anti-concentration of independent coordinates on a proper subspace rank random matrix Odlyzko",
+      "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+      "limit": 8,
+      "total_results": 33,
+      "ranking": {
+        "method": "bm25+denseon+graph",
+        "rrf_k": 60,
+        "candidates_per_method": 100,
+        "starting_claims": 50,
+        "reserved_graph_papers": 0
+      },
+      "shortlist": [
+        "2026/972",
+        "2026/891",
+        "2026/398",
+        "2026/2995",
+        "2026/2712",
+        "2025/985",
+        "2026/1550",
+        "2025/486"
+      ]
+    }
+  ],
+  "source": {
+    "id": "2026/1983",
+    "title": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+    "pdf_sha256": "f35c9a3ae56b515789ab8ce90267d34f60785454ef0c75bfcf1470712278d5b5",
+    "source_url": "https://eprint.iacr.org/2026/1983",
+    "download_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+    "route": "matched_claim",
+    "evidence": [
+      {
+        "claim_id": "6397e8aa420522290786ed67b4b5909c4bfe3e70978294116d52d0e7a502210e",
+        "object": "scheduled Akita completeness",
+        "page": 73,
+        "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=73"
+      },
+      {
+        "claim_id": "c8256591f6f074aa5d3c735015d55465d7893ce53f7490b8669831b191a365bf",
+        "object": "conditional stage completeness",
+        "page": 171,
+        "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=171"
+      },
+      {
+        "claim_id": "f9d89f20d1febf98ff127be9ac49f119d9c71df384b5a26b9e8ec5cd1a5372fb",
+        "object": "shared setup views",
+        "page": 139,
+        "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=139"
+      },
+      {
+        "claim_id": "00c7be2b0dd212fc2e4f389cb5658b4fea670def2fec1d47a83c943a87e681fa",
+        "object": "honest response-stage nonce exhaustion",
+        "page": 72,
+        "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=72"
+      }
+    ]
+  }
+}

@@ -2,6 +2,10 @@
 
 Private research record, 15 December 2026. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## From setup to selected energy in six blocks
+
+The [six-block argument](pivots/README.md) covers arbitrary coefficients in six specified positions in each of six blocks. It bounds the joint probability of losing a set of 7–31 uniform second-fold images in the ideal experiment. The [compression argument](pivots/selection.md) uses some of those images to compare the actual B2 pair with an independent pair through nonce selection. In the largest case the error is below $2^{-32}$ for the probability of no hit in the first 32 attempts. This is a comparison error. The reference probability of no hit and the case of unrestricted root support remain open. [Verification](pivots/replay.log) covers 26 Lean theorems, exact probability comparisons and physical examples. The schedule-specific argument remains partly outside Lean.
+
 ## Reach-weighted costs and a signed witness
 
 The [new proof](reach/README.md) bounds the actual retry probability using a square and the conditional second moment of the last opening. It gives **99.9905% conditional success** for live rank and both nonce searches under either of two stated moment bounds. The six earlier cases and [one paired mixed-sign witness](reach/signed.tsv) pass the numerical checks. The paired witness holds the original setup and support fixed and changes 28 signs. The [progress assessment](reach/progress.md) separates this gain from what remains open. For each honest request, [equation (154)](refs/akita.txt#L4526) needs the probability of reaching each class and exhausting its attempts. The mass of omitted histories is unknown.

@@ -1,0 +1,20 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Verified eight pinned modules by SHA-256.
+Checked all 26 local theorems against the standard axiom list.
+Packing rank 128, both projections 64, repeated-row controls 63.
+Toy fibers 25 before extra exposure and 5 after it. Grid cap checked.
+Recreated the four mixed-sign inputs and checked the pinned paper.
+6082855039547259581 unconstrained terms out of 2^128, gate error below 2^-64.
+Single-row interpolation error below 0.0094.
+Small field, average TV 632/6561, reached mass 164/6561, conditional TV 164/243.
+Checked all 12 cases and the normalized moment bound.
+early < 2^-5800, rank < 2^-370, fixed point total < 2^-127
+252 support cases, 7 to 31 with all other T2 fixed
+signed T1 5 T2 31 extended 37 pivots 0/54 64/76 99/224 100/33 109/153
+B2 both outputs reconstructed, hidden S3 slots 24, pair-dependent slots 96
+dense T1 5 T2 31 extended 37 pivots 0/54 64/76 99/224 100/33 109/153
+one-coefficient T1 1 T2 7 extended 7 pivots 109/153
+left T1 4 T2 24 extended 30 pivots 0/90 64/78 99/246 109/153
+right T1 2 T2 14 extended 14 pivots 100/33 109/153
+76 big slots perturbed, earlier products preserved
+zero-partials T1 4 T2 25 extended 29 pivots 0/54 99/224 100/33 109/153
