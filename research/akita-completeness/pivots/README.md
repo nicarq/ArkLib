@@ -2,6 +2,8 @@
 
 The earlier [conditional estimate](../reach/README.md) used 164 retained images and additional numerical tests on individual histories. Here we bound the probability of losing a smaller set **over the setup**, separately for each root in the family below. This gives a lower bound on randomness that survives setup reuse. The full L3 and L4 energy and retry question remains open.
 
+The [corrected replay](../reference/README.md) decodes the root response in base 8. This supersedes the earlier 7–31 count. The high-output comparison still uses up to 19 images.
+
 ## Result
 
 Use the direct [fp32 30-variable layout](../refs/schedule-catalog.tsv#L94), one claim and one group. The proof stays at 73,231 bytes. Fix a nonzero honest coefficient table, independent of the ideal setup. Allow arbitrary field coefficients in positions 0 through 5 of blocks 800 through 805, each position a polynomial with 2,048 coefficients. Set the remaining entries to zero. This allows up to 73,728 nonzero field entries, including repeated blocks and blocks of deficient rank. The bounds hold separately for each such table. The exceptional set may depend on the table.
@@ -12,18 +14,18 @@ Write $T_2[b,a]$ for the image of witness row $b$ under matrix row $a$. Fix the 
 |---|---|
 | $L$ | Some block among 800, 801 and 802 is nonzero. |
 | $R$ | Block 805 is nonzero. |
-| $P$ | Some nonzero base-128 digit polynomial has index $k$ in 6–12 or 15–20 within a block, where $k=5h+d$ for position $h$ and digit $d$. |
+| $P$ | Some nonzero base-128 digit polynomial has index $k$ in 6–11 or 15–20 within a block, where $k=5h+d$ for position $h$ and digit $d$. |
 | $E$ | Some root partial opening is nonzero. |
 
 Except on joint mass **below $2^{-127}$**, the following number of images are jointly uniform in $R_{128}$ at the specified exposure, even after fixing every other $T_2$ image.
 
 $$
-N=7+5L+7R+6P(1+E).
+N=6+4L+6R+5P(1+E).
 $$
 
-Thus every nonempty support in the family gives at least seven. For $L=R=P=E=1$ the count is **31**. When only $E$ changes to zero it drops to **25**. If $P=0$, the exceptional mass is below $2^{-370}$. With a fresh uniform root point one can use the $E=1$ count while charging an additional $14/q^4$, keeping the total below $2^{-124}$. A fixed user-supplied point does not incur a random-point charge.
+Thus every nonempty support in the family gives at least six. For $L=R=P=E=1$ the count is **26**. When only $E$ changes to zero it drops to **21**. If $P=0$, the exceptional mass is below $2^{-370}$. With a fresh uniform root point one can use the $E=1$ count while charging an additional $14/q^4$, keeping the total below $2^{-124}$. A fixed user-supplied point does not incur a random-point charge.
 
-An optional variant leaves $T_2[29,0]$ and $T_2[29,6]$ unseen. Then one can keep $N+2L+2P(1+E)$ images, up to **37**, after fixing all remaining images. The two unseen images may depend on the retained ones. They require separate treatment in a later conditional moment argument.
+An optional variant leaves $T_2[29,6]$ unseen. Then one can keep $N+L+P(1+E)$ images, up to **29**, after fixing all remaining images. The unseen image may depend on the retained ones. It requires separate treatment in a later conditional moment argument.
 
 ## Through B2 and the first successful nonce
 
@@ -36,7 +38,7 @@ An optional variant leaves $T_2[29,0]$ and $T_2[29,6]$ unseen. Then one can keep
 | No accepted response in the first 32 proposals | $<2^{-32}$ |
 | Normalized raw score of the first success in that prefix, zero on no hit | $<2^{-31}$ |
 
-The smallest case has a one-proposal comparison below 0.0094. See [all cases](orders.tsv). These bounds measure the error of a distribution replacement. The reference rejection probability and the remaining energy terms still need proofs. The prefix only appears in the analysis. All 4,096 attempts remain available.
+The smallest case has a one-proposal comparison below 0.0094. See [all cases](orders.tsv). These bounds measure the error of a distribution replacement. The [rejection calculation](../reference/README.md) bounds both experiments on qualified classes. It leaves the average over earlier histories open. The prefix only appears in the analysis. All 4,096 attempts remain available.
 
 ## Experiment and limits
 

@@ -1,5 +1,7 @@
 # Aligned digits at the existing proof size
 
+**Historical calculations.** The earlier model encoded the root response with radix 128. The schedule uses radix 8. See the [correction and revised scope](../reference/README.md#correction-to-the-root-response) and [seven recomputed cases](../reference/recheck.tsv). Other affected numerical examples in this archive require separate verification.
+
 [Derivation](projection.md) · [Lean](Aligned.lean) · [Checks and limits](review.md)
 
 The [original aligned root](../moving/controls/aligned.root) now passes a conditional two-fold test. For histories meeting the conditions below in the direct ideal experiment, the probability of jointly obtaining the two compression outputs and **88 live image outputs at full rank** and succeeding at both L3 and L4 nonce searches is at least **99.9878%**. The probability is over the remaining random setup coordinates and later coins. It is conditional on the indicated observations, with no lower bound on their frequency.

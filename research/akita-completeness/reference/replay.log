@@ -1,0 +1,79 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Checked 17 Lean declarations and matched their axiom lists.
+Schedule fixed. Response radices and depths [(8, 6), (16, 3), (16, 3), (32, 2)]
+signed active 17
+dense active 19
+single active 13
+left active 15
+right active 14
+zero active 14
+constant projected rank 30
+constant projected rank 30
+constant active 30
+constant-shift active 30
+alternating projected rank 30
+alternating projected rank 30
+alternating active 30
+alternating-shift active 30
+field projected rank 30
+field projected rank 30
+field active 30
+field-shift active 30
+scatter6 active 27
+scatter56 active 30
+constant both projected minors have rank 30
+alternating both projected minors have rank 30
+field both projected minors have rank 30
+case	images	fixed_ppm	fixed_b32	fixed_b4096	col_ppm	col_norm32_ppm	col_b32	group_norm32_ppm	group_b32	joint	joint_ppm	joint_b32
+signed	142	14153	196	25161	14332	32778	157	15363	192	26	14249	196
+dense	154	55913	133	17042	56203	101439	105	58793	130	26	55605	133
+single	111	1741	293	37545	1771	5076	243	2009	286	6	1743	293
+left	119	4064	254	32534	4036	9955	212	4433	250	20	4004	254
+right	116	3433	261	33532	3314	8814	218	3691	258	12	3403	262
+zero	125	4992	244	31319	4958	12713	201	5362	241	21	4979	244
+scatter6	215	394816	42	5491	396441	640591	20	410531	41	-	-	-
+scatter56	206	740929	13	1771	737887	1000000	0	758115	12	-	-	-
+constant	180	763860	12	1591	774466	1000000	0	792708	10	-	-	-
+alternating	180	776378	11	1495	768103	1000000	0	786278	11	-	-	-
+field	180	775571	11	1501	773048	1000000	0	791222	10	-	-	-
+case	images	source	b128	b256	b512	b1024	b2048	b4096
+signed	26	windows	187	375	751	1503	3006	6012
+dense	26	windows	179	359	718	1437	2874	5747
+single	6	windows	190	380	761	1522	3045	6091
+left	20	windows	189	379	759	1519	3038	6076
+right	12	windows	190	380	760	1520	3040	6080
+zero	21	windows	189	379	758	1517	3035	6070
+constant	180	minors	37	74	145	274	479	492
+alternating	180	minors	38	77	150	285	502	592
+field	180	minors	37	75	146	276	484	447
+ceiling	worst_n	worst_m	norm32_ppm	bits_32
+35000	5	5	57114	132
+36000	5	5	78311	117
+37000	5	5	106078	103
+38000	5	5	141918	90
+39000	5	5	187841	77
+40000	5	5	246395	64
+41000	5	5	320082	52
+42000	5	5	411659	40
+42500	5	5	465359	35
+43000	5	5	525120	29
+44000	5	5	665104	18
+45000	5	5	835766	8
+45500	5	5	933911	3
+46000	5	5	1000000	0
+case	b32	b64	b128	b256	b512
+signed	45	86	86	86	86
+dense	43	86	86	86	86
+single	46	86	86	86	86
+left	46	86	86	86	86
+right	46	86	86	86	86
+zero	46	86	86	86	86
+scatter6	26	52	86	85	0
+scatter56	9	17	22	0	0
+constant	7	13	17	0	0
+alternating	7	14	19	0	0
+field	7	14	18	0	0
+case	joint	miss13_bits	first_moment_bits	second_moment_bits
+signed	26	79	50	49
+dense	26	54	49	48
+Checked rounded factors, square distribution, retry order, layout counterexample and all axiom lists.

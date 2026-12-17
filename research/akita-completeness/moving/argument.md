@@ -1,5 +1,7 @@
 # Moving the sparse root in Akita
 
+**Historical calculations.** The earlier model encoded the root response with radix 128. The schedule uses radix 8. See the [correction and revised scope](../reference/README.md#correction-to-the-root-response) and [seven recomputed cases](../reference/recheck.tsv). Other affected numerical examples in this archive require separate verification.
+
 [Activation proof](activation.md) · [Shared setup rank](rank.md) · [Joint energy bound](energy.md) · [Verification and limitations](review.md)
 
 The [previous construction](../selectors/argument.md) fixed six block numbers, chose the inner slot $k=43r$ and used positive signs throughout. The new argument reads the placement from the root. It permits coincident digit positions across blocks and multiple signed digits in one coefficient. It still uses 56 signed units in six blocks, 10 or 9 in each, at polynomial coefficient zero. The [fp32 dense direct schedule](../refs/schedule-catalog.tsv#L94) is unchanged at **73,231 bytes**. Every new check is for the analysis only.

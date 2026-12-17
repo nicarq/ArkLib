@@ -1,8 +1,8 @@
-signed T1 5 T2 31 extended 37 pivots 0/54 64/76 99/224 100/33 109/153
+signed T1 5 T2 26 extended 29 pivots 0/54 64/76 99/224 100/33 109/153
 B2 both outputs reconstructed, hidden S3 slots 24, pair-dependent slots 96
-dense T1 5 T2 31 extended 37 pivots 0/54 64/76 99/224 100/33 109/153
-one-coefficient T1 1 T2 7 extended 7 pivots 109/153
-left T1 4 T2 24 extended 30 pivots 0/90 64/78 99/246 109/153
-right T1 2 T2 14 extended 14 pivots 100/33 109/153
-76 big slots perturbed, earlier products preserved
-zero-partials T1 4 T2 25 extended 29 pivots 0/54 99/224 100/33 109/153
+dense T1 5 T2 26 extended 29 pivots 0/54 64/76 99/224 100/33 109/153
+one-coefficient T1 1 T2 6 extended 6 pivots 109/153
+left T1 4 T2 20 extended 23 pivots 0/90 64/78 99/246 109/153
+right T1 2 T2 12 extended 12 pivots 100/33 109/153
+61 big slots perturbed, earlier products preserved
+zero-partials T1 4 T2 21 extended 23 pivots 0/54 99/224 100/33 109/153

@@ -1,4 +1,4 @@
-#include "../moving/source.hpp"
+#include "model/moving/source.hpp"
 #include <map>
 
 struct Window {
@@ -19,7 +19,7 @@ vector<Window> loadWindows(){
         assert(row.eof()&&!w.columns.empty());
         result.push_back(w);
     }
-    assert(result.size()==37);
+    assert(result.size()==29);
     return result;
 }
 
@@ -81,7 +81,7 @@ void assemble(History& p,const P& tape,Input mode){
         accumulateProduct(aq,slice(p.setup,k,n),slice(z,k,n),-1);
     assert(zero(reduced(aq)));
     P response(6*z.size());
-    digits(response,0,z,128,6,n);
+    digits(response,0,z,8,6,n);
     append(0,response);
     P opening(11*p.e0.size());
     digits(opening,0,p.e0,8,11,256);
@@ -122,29 +122,29 @@ void inspect(const History& p,const vector<Window>& tests,const string& label,
     map<int,int> maps={{15,0},{23,64},{27,99},{28,100},{29,109}};
     int wanted=0,expanded=0;
     if(mode==Input::Single){
-        wanted=7;
-        expanded=7;
+        wanted=6;
+        expanded=6;
     }else if(mode==Input::Right){
         pivot[100]=33;
-        wanted=14;
-        expanded=14;
+        wanted=12;
+        expanded=12;
     }else if(mode==Input::Left){
         assert(opening);
         pivot[0]=90;
         pivot[64]=76;
         pivot[99]=246;
-        wanted=24;
-        expanded=30;
+        wanted=20;
+        expanded=23;
     }else{
         pivot[0]=54;
         pivot[99]=224;
         pivot[100]=33;
         if(opening)pivot[64]=76;
-        wanted=opening?31:25;
-        expanded=opening?37:29;
+        wanted=opening?26:21;
+        expanded=opening?29:23;
     }
     for(auto& [r,h]:pivot){
-        int end=r==0?h+3:r==64?85:r==109?185:h+1;
+        int end=r==0?h+6:r==64?85:r==109?185:h+1;
         while(h<end&&zero(entry(p,r,h)))h++;
         assert(h<end&&!zero(slice(p.T,r,2048)));
         for(int k=0;k<110;k++){
@@ -163,7 +163,6 @@ void inspect(const History& p,const vector<Window>& tests,const string& label,
     for(Z s:{ii,q-ii}){
         root=s;
         map<int,set<int>> eliminated;
-        eliminated[0].insert(29);
         eliminated[6].insert(29);
         for(const Window& w:tests){
             if(!pivot.count(maps.at(w.source)))continue;
@@ -179,7 +178,7 @@ void inspect(const History& p,const vector<Window>& tests,const string& label,
             assert(gone.insert(w.source).second);
             if(s==ii){
                 all++;
-                if(w.output!=0&&w.output!=6)core++;
+                if(w.output!=6)core++;
             }
         }
     }

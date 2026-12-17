@@ -1,5 +1,7 @@
 # Nonce selection and the two-fold energy bound
 
+**Historical calculations.** The earlier model encoded the root response with radix 128. The schedule uses radix 8. See the [correction and revised scope](../reference/README.md#correction-to-the-root-response) and [seven recomputed cases](../reference/recheck.tsv). Other affected numerical examples in this archive require separate verification.
+
 [Lean theorem](Integrated.lean#L85) · [Numerical inputs](prices.jsonl) · [Observation model](../aligned/projection.md) · [Reproduction](#reproduction)
 
 For the [aligned root](../moving/controls/aligned.root), the common conditional lower bound rises from [99.9878%](../aligned/argument.md) to **99.9893%**. The event requires full rank for both B2 outputs and the 88 live A3 images, plus success in both L3 and L4 nonce searches. The zero row stays in the encoding. The [30-variable fp32 dense profile](../refs/schedule-catalog.tsv#L94) stays at **73,231 bytes**. All changes are in the analysis.

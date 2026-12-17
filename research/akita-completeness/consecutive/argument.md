@@ -1,5 +1,7 @@
 # Consecutive blocks with a fully occupied high row
 
+**Historical calculations.** The earlier model encoded the root response with radix 128. The schedule uses radix 8. See the [correction and revised scope](../reference/README.md#correction-to-the-root-response) and [seven recomputed cases](../reference/recheck.tsv). Other affected numerical examples in this archive require separate verification.
+
 [Projection proof](projection.md) · [Original control](../moving/argument.md#two-reasons-the-general-claim-remains-open) · [Verification](review.md)
 
 The earlier certificate failed on consecutive blocks 29–34. The [same root, setup, points and first proposals](input.sha256) now pass both rank tests and the energy calculation. The conditional lower bound for full image rank and L3 and L4 nonce success on the original observation class is **99.9481%**. The [fp32 dense direct 30-variable schedule](../refs/schedule-catalog.tsv#L94) still specifies **73,231 bytes**. All changes are in private mathematical analysis and checking tools.

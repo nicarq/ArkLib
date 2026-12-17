@@ -1,5 +1,7 @@
 # Weighting Akita retry costs by the histories that reach them
 
+**Historical calculations.** The earlier model encoded the root response with radix 128. The schedule uses radix 8. See the [correction and revised scope](../reference/README.md#correction-to-the-root-response) and [seven recomputed cases](../reference/recheck.tsv). Other affected numerical examples in this archive require separate verification.
+
 [Progress assessment](progress.md) · [Two-level theorem](Average.lean#L63) · [Reach calculation](Reach.lean#L47) · [Six inputs](six.tsv) · [Paired sign test](signed.tsv)
 
 Under the conditions below, the common bound for failure of the live rank tests or either L3/L4 search improves from [107](../integrated/README.md) to **95 parts per million**. This gives at least **99.9905% conditional success** at the same [73,231-byte profile](../refs/schedule-catalog.tsv#L94). The rank tests concern the two B2 outputs and 88 live A3 images. The structural zero row stays in the proof. All constants below are analysis choices. No field, retry count, setup distribution or protocol step changed.

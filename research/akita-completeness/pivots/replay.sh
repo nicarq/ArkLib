@@ -35,7 +35,8 @@ diff -u "$here/axioms.log" Audit.out
 python3 -B "$here/verify.py"
 python3 -B "$here/pair_checks.py"
 python3 -B "$here/windows.py" > windows
-c++ -O3 -std=c++17 -Wall -Wextra -Werror "$here/exercise.cpp" -o exercise
+python3 -B "$here/../reference/model.py"
+c++ -I. -O3 -std=c++17 -Wall -Wextra -Werror "$here/exercise.cpp" -o exercise
 nice -n 13 ./exercise > fixtures.log
 diff -u "$here/fixtures.log" fixtures.log
 cat fixtures.log

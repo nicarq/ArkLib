@@ -1,0 +1,12 @@
+case	b32	b64	b128	b256	b512
+signed	45	86	86	86	86
+dense	43	86	86	86	86
+single	46	86	86	86	86
+left	46	86	86	86	86
+right	46	86	86	86	86
+zero	46	86	86	86	86
+scatter6	26	52	86	85	0
+scatter56	9	17	22	0	0
+constant	7	13	17	0	0
+alternating	7	14	19	0	0
+field	7	14	18	0	0

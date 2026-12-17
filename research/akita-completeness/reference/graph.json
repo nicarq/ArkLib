@@ -1,0 +1,205 @@
+{
+  "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+  "queries": {
+    "graph": {
+      "query": "Akita completeness probability nonce exhaustion admissible stages rejection folded witness distribution concentration sparse challenges",
+      "ids": [
+        "2026/1983",
+        "2024/1964",
+        "2026/2501",
+        "2026/2235",
+        "2019/642",
+        "2024/336",
+        "2011/065",
+        "2026/2898",
+        "2025/313",
+        "2022/223",
+        "2025/214",
+        "2026/2143"
+      ],
+      "engine": "graphify"
+    },
+    "related": {
+      "query": "How do recursive lattice folding proofs bound coefficient overflow with sparse challenges and dependent witness rows without assuming independent digits?",
+      "ids": [
+        "2024/540",
+        "2025/247",
+        "2026/1317",
+        "2020/737",
+        "2023/1880",
+        "2026/1983",
+        "2026/586",
+        "2024/1964",
+        "2025/1220",
+        "2020/1183"
+      ],
+      "engine": "graphify"
+    },
+    "ideas1": {
+      "query": "Which papers prove rigorous tail bounds on infinity norm of random signed sums and sparse challenge products for short lattice witnesses using moment generating functions?",
+      "ids": [
+        "2018/773",
+        "2025/2180",
+        "2026/1983",
+        "2024/1964",
+        "2026/2970",
+        "2026/156",
+        "2019/973",
+        "2021/1093",
+        "2026/398",
+        "2026/2321",
+        "2024/555",
+        "2026/2271"
+      ],
+      "engine": "graphify"
+    },
+    "ideas2": {
+      "query": "PikkuFold shortness guarantees honest folding coefficient overflow concentration without replacement",
+      "ids": [
+        "2026/1809",
+        "2026/2898",
+        "2026/2019",
+        "2026/2146",
+        "2026/2105",
+        "2026/1983",
+        "2024/354",
+        "2026/1317",
+        "2024/1461",
+        "2024/1220",
+        "2024/1606",
+        "2026/2680"
+      ],
+      "engine": "graphify"
+    },
+    "ideas3": {
+      "query": "lattice signatures sparse ternary challenges coefficient bound rejection probability exact convolution Kyber Dilithium signing failure",
+      "ids": [
+        "2026/2970",
+        "2026/1790",
+        "2024/2052",
+        "2023/1522",
+        "2024/130",
+        "2017/633",
+        "2024/551",
+        "2025/214",
+        "2024/1262",
+        "2023/1318",
+        "2019/445",
+        "2025/872"
+      ],
+      "engine": "graphify"
+    },
+    "ideas4": {
+      "query": "rigorous chosen witness completeness lattice folding norm concentration non heuristic LEASH LaBRADOR Module SIS JL LatticeFold+",
+      "ids": [
+        "2026/2898",
+        "2024/257",
+        "2026/721",
+        "2025/247",
+        "2022/1341",
+        "2024/1964",
+        "2026/2222",
+        "2026/1133",
+        "2025/313",
+        "2026/359",
+        "2025/1905",
+        "2026/1809"
+      ],
+      "engine": "graphify"
+    },
+    "broad": {
+      "query": "lattice folding completeness small witness rejection probability",
+      "ids": [
+        "2026/1809",
+        "2026/721",
+        "2026/1857",
+        "2026/359",
+        "2026/1317",
+        "2024/257",
+        "2026/2853",
+        "2025/247"
+      ],
+      "engine": "search"
+    }
+  },
+  "review": {
+    "2026/1983": {
+      "title": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+      "source_url": "https://eprint.iacr.org/2026/1983",
+      "pdf_sha256": "f35c9a3ae56b515789ab8ce90267d34f60785454ef0c75bfcf1470712278d5b5",
+      "route": "matched_claim",
+      "checked_pages": [
+        "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=73",
+        "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=171"
+      ],
+      "claim_ids": [
+        "c8256591f6f074aa5d3c735015d55465d7893ce53f7490b8669831b191a365bf",
+        "6397e8aa420522290786ed67b4b5909c4bfe3e70978294116d52d0e7a502210e"
+      ]
+    },
+    "2026/2898": {
+      "title": "LEASH: When LaBRADOR’s Guarantees Go Astray",
+      "source_url": "https://eprint.iacr.org/2026/2898",
+      "pdf_sha256": "a630b994a461750c2753d56ab0cbd466b0eded46051483f4f9d7ba296452e97d",
+      "route": "matched_claim",
+      "checked_pages": [],
+      "claim_ids": []
+    },
+    "2026/2970": {
+      "title": "Pretzel: Compact Lattice Signatures from Module-LWE and Module-SIS",
+      "source_url": "https://eprint.iacr.org/2026/2970",
+      "pdf_sha256": "b181671020d60fb891f52c6e90fd424b87f77a828e936a3418e707d3025a98d1",
+      "route": "matched_claim",
+      "checked_pages": [
+        "http://192.168.1.112:8765/v1/papers/2026/2970/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=62"
+      ],
+      "claim_ids": [
+        "a3e9643e7dc2b522a9d107b07282ad7666b65cf1bfddf61f580dec2140b6ac6e",
+        "5888188063de4228f32662f7670d889e3dadd2cc887a0f10b3bc4c5e397461d5"
+      ]
+    },
+    "2026/2321": {
+      "title": "Mechanized Proofs of ORAM Correctness, Security, and Failure Bounds",
+      "source_url": "https://eprint.iacr.org/2026/2321",
+      "pdf_sha256": "8143cabecafaddd725484efc7ba5a8bef96c42684f8e70f72bf12e6f2103e9ee",
+      "route": "matched_claim",
+      "checked_pages": [
+        "http://192.168.1.112:8765/v1/papers/2026/2321/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=24"
+      ],
+      "claim_ids": []
+    },
+    "2026/1809": {
+      "title": "PikkuFold: Efficient Folding in a Few Kilobytes",
+      "source_url": "https://eprint.iacr.org/2026/1809",
+      "pdf_sha256": "8cbfa85c60cca0955a9339983fff6f1109368de8fc2422c3e15a381940131350",
+      "route": "matched_claim",
+      "checked_pages": [
+        "http://192.168.1.112:8765/v1/papers/2026/1809/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=26"
+      ],
+      "claim_ids": [
+        "8f785bc2c4ae0f57770aae61d5017232dacb879387ac596bb047749222b84bc0"
+      ]
+    },
+    "2026/2146": {
+      "title": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections",
+      "source_url": "https://eprint.iacr.org/2026/2146",
+      "pdf_sha256": "7ab7fb91cc76514cd78692dc2b271e86033dbb10a3dbdee40c8e3c880fc52b93",
+      "route": "matched_claim",
+      "checked_pages": [
+        "http://192.168.1.112:8765/v1/papers/2026/2146/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=11"
+      ],
+      "claim_ids": [
+        "1ca0563cae50cae8d89c3ec89c68497f5b471634307cbb509f014e04a5812062",
+        "6f3317c7f226c4b49c973cdda0a47600696b865bf3b7b6830270011f2eaae29a"
+      ]
+    },
+    "2026/1790": {
+      "title": "Lithium: Making Iterative Rejection Sampling Practical for Compact Lattice Signatures",
+      "source_url": "https://eprint.iacr.org/2026/1790",
+      "pdf_sha256": "b3c47b254f6da78c58febbd1d8b2bd259ce4c2a8540bb706c72a6041a11365eb",
+      "route": "matched_claim",
+      "checked_pages": [],
+      "claim_ids": []
+    }
+  }
+}

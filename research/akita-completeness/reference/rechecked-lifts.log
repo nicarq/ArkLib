@@ -1,0 +1,42 @@
+high 5 root 983270775 cols 512 rank 13/17
+high 5 root 3311696422 cols 512 rank 13/17
+high 6 root 983270775 cols 480 rank 13/17
+high 6 root 3311696422 cols 480 rank 13/17
+high 7 root 983270775 cols 1024 rank 17/17
+high 7 root 3311696422 cols 1024 rank 17/17
+high 8 root 983270775 cols 1024 rank 17/17
+high 8 root 3311696422 cols 1024 rank 17/17
+high 9 root 983270775 cols 1024 rank 17/17
+high 9 root 3311696422 cols 1024 rank 17/17
+excluded 35 65 96 105 126 146 275 286
+fresh 77
+active 0 1 2 3 6 7 8 9 10 11 12 14 15 23 27 28 29
+B1 slice 2 rank 511 corrected target 0
+Tensor factor (3276961054, 2745775019, 2772760058, 357318470)
+Root evaluation (1160281400, 2046511446, 1641892340, 4186034292)
+All three partials, D0/D1, both F/H layers, q1, S2, T2 and S3 matched.
+All 768 fixed classes passed. The second B1 slice is zero.
+Row 1 uncorrected lifts affecting earlier product [0, 1, 2, 3, 6, 7, 8, 9, 10, 11, 12, 14, 15, 23, 27, 28, 29]
+Ring image targets 17 kernel columns [133, 134, 135, 136] ordinary rank 511
+Joint dimension 2687
+Tensor factor (3276961054, 2745775019, 2772760058, 357318470)
+Root evaluation (1160281400, 2046511446, 1641892340, 4186034292)
+All three partials, D0/D1, both F/H layers, q1, S2, T2 and S3 matched.
+All 768 fixed classes passed. The second B1 slice is zero.
+Matched all earlier observations. Only T2[0,1] changed by 1.
+Row 5 uncorrected lifts affecting earlier product [3, 6, 10, 27]
+Ring image targets 17 kernel columns [513, 514, 515, 516] ordinary rank 511
+Joint dimension 2687
+Tensor factor (3276961054, 2745775019, 2772760058, 357318470)
+Root evaluation (1160281400, 2046511446, 1641892340, 4186034292)
+All three partials, D0/D1, both F/H layers, q1, S2, T2 and S3 matched.
+All 768 fixed classes passed. The second B1 slice is zero.
+Matched all earlier observations. Only T2[0,5] changed by 1.
+Row 6 uncorrected lifts affecting earlier product [0, 1, 2, 3, 6, 7, 8, 9, 10, 11, 12, 14, 15, 23, 27, 28, 29]
+Ring image targets 17 kernel columns [7, 8, 9, 10] ordinary rank 511
+Joint dimension 2687
+Tensor factor (3276961054, 2745775019, 2772760058, 357318470)
+Root evaluation (1160281400, 2046511446, 1641892340, 4186034292)
+All three partials, D0/D1, both F/H layers, q1, S2, T2 and S3 matched.
+All 768 fixed classes passed. The second B1 slice is zero.
+Matched all earlier observations. Only T2[0,6] changed by 1.

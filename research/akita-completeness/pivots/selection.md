@@ -94,7 +94,7 @@ For the original [4,096 attempts](../joint/admission.md), put $p_t=\Pr_{\rm inde
 $$
 |\Delta F_{4096,r}|\le p_t+(2^r+1)(2^t-1)2^{-64}.
 $$
-The protocol still uses every scheduled attempt. A bound on $p_t$ is still needed. With independent trials at each ideal history, a proof that one-draw rejection is at most $\rho$ outside joint mass $\eta$ would give $p_t\le\eta+\rho^t$. The earlier numerical certificates for other observation classes do not supply that hypothesis here.
+The protocol still uses every scheduled attempt. The [joint-profile calculation](../reference/argument.md#7-transferring-the-selected-score) now bounds both tails at $t=13$ on qualifying classes. An estimate across arbitrary reached histories is still needed. With independent trials at each ideal history, a proof that one-draw rejection is at most $\rho$ outside joint mass $\eta$ would give $p_t\le\eta+\rho^t$. The earlier numerical certificates for other observation classes do not supply that hypothesis here.
 
 ## 6. Scope of the result
 

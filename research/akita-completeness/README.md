@@ -1,16 +1,26 @@
 # Akita completeness at the existing proof size
 
-Private research record, 15 December 2026. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
+Private research record, updated 16 December 2026. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
+
+## Rejection with the original proof size
+
+The [L3 bound](reference/README.md) applies to the real and reference compression pairs. An energy test works for arbitrary root support even when rows have deficient rank. Preserving earlier products by changing pairs of setup slots supplies six free matrix rows for a family with full support. On [three observed classes](reference/long.tsv), the projected ranks allow 180 independent images and the probability of exhausting 4,096 L3 attempts is at most $2^{-447}$. The outstanding term is the mass of uncovered histories for each honest root, together with the remaining later-level assumptions.
+
+**Correction.** The root response uses six base-8 digits. Use [these corrected records](reference/recheck.tsv) for the seven earlier aligned and mixed-sign cases. The prior physical tables based on base-128 responses and the earlier count of up to 31 images are superseded. Reproducing a historical hash does not validate the schedule. The old inputs remain frozen.
 
 ## From setup to selected energy in six blocks
 
-The [six-block argument](pivots/README.md) covers arbitrary coefficients in six specified positions in each of six blocks. It bounds the joint probability of losing a set of 7–31 uniform second-fold images in the ideal experiment. The [compression argument](pivots/selection.md) uses some of those images to compare the actual B2 pair with an independent pair through nonce selection. In the largest case the error is below $2^{-32}$ for the probability of no hit in the first 32 attempts. This is a comparison error. The reference probability of no hit and the case of unrestricted root support remain open. [Verification](pivots/replay.log) covers 26 Lean theorems, exact probability comparisons and physical examples. The schedule-specific argument remains partly outside Lean.
+The [six-block argument](pivots/README.md) covers arbitrary coefficients in six specified positions in each of six blocks. It bounds the joint probability of losing a set of 6–26 uniform second-fold images in the ideal experiment. The [compression argument](pivots/selection.md) uses some of those images to compare the actual B2 pair with an independent pair through nonce selection. In the largest case the error is below $2^{-32}$ for the probability of no hit in the first 32 attempts. This is a comparison error. The new calculation bounds the reference probability on qualified classes. Its average for arbitrary honest roots remains open. [Verification](pivots/replay.log) covers 26 Lean theorems, exact probability comparisons and physical examples. The schedule-specific argument remains partly outside Lean.
 
 ## Reach-weighted costs and a signed witness
 
-The [new proof](reach/README.md) bounds the actual retry probability using a square and the conditional second moment of the last opening. It gives **99.9905% conditional success** for live rank and both nonce searches under either of two stated moment bounds. The six earlier cases and [one paired mixed-sign witness](reach/signed.tsv) pass the numerical checks. The paired witness holds the original setup and support fixed and changes 28 signs. The [progress assessment](reach/progress.md) separates this gain from what remains open. For each honest request, [equation (154)](refs/akita.txt#L4526) needs the probability of reaching each class and exhausting its attempts. The mass of omitted histories is unknown.
+The [new proof](reach/README.md) bounds the actual retry probability using a square and the conditional second moment of the last opening. It gives **99.9905% conditional success** for live rank and both nonce searches under either of two stated moment bounds. The six earlier cases and [one paired mixed-sign witness](reference/recheck.tsv) pass the numerical checks. The paired witness holds the original setup and support fixed and changes 28 signs. The [progress assessment](reach/progress.md) separates this gain from what remains open. For each honest request, [equation (154)](refs/akita.txt#L4526) needs the probability of reaching each class and exhausting its attempts. The mass of omitted histories is unknown.
 
-## Shared nonce and energy after selection
+## Historical calculations
+
+All physical numbers below that depend on the old root response require rechecking before use. See the correction above.
+
+### Shared nonce and energy after selection
 
 [The integrated proof and six-case check](integrated/README.md) improve the previous conditional bound to **99.9893%** on qualifying observation classes at the same 73,231 bytes. The [Lean theorem](integrated/Integrated.lean#L85) carries the cost of the first successful nonce into the L4 energy estimate and permits arbitrary dependence between the rejection events for individual positions. The sixth setup exceeded 96 of the fixed column limits and the original variance limit. Its own exponential-moment calculation passed, and a [joint test of the mean and variance](integrated/Admission.lean#L75) proves enough margin. All six cases share one aligned root. Coverage for arbitrary honest roots and prefixes remains open.
 
@@ -147,6 +157,8 @@ The open question is the probability of the remaining dense histories, especiall
 Run from this directory with Python 3, Rust with rustc, Bash, shasum, diff, Lean 4.36.0 and an existing compatible Mathlib build. Replays read the saved public inputs, compare exact generated records and run the tests and Lean files. There is no network fetch. Set MATHLIB_PACKAGES to the Lake packages directory and LEAN_EXE to the Lean executable to override the local defaults in [lean-check.sh](lean-check.sh).
 
     shasum -a 256 -c manifest.sha256
+    bash reference/replay.sh
+    bash reference/recheck.sh
     bash aligned/replay.sh --quick
     bash replay.sh
     bash witness/replay.sh
