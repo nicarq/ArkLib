@@ -1,0 +1,43 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Matched all nine Lean axiom lists.
+Matched 59 tail estimates.
+joint 6 low 25 middle 32 overlap 1024 joint bits 20
+parity 6 low 25 middle 35 overlap 1024 joint bits 20
+window 6 low 25 middle 48 overlap 2048 joint bits 19
+rows 6 low 25 middle 52 overlap 2112 joint bits 20
+rows 2 low 25 middle 54 overlap 2112 joint bits 20
+Verified colex, digit, harmonic, packing, rank and probability comparisons.
+Schedule fixed. Response radices and depths [(8, 6), (16, 3), (16, 3), (32, 2)]
+signed active 17
+dense active 19
+single active 13
+left active 15
+right active 14
+zero active 14
+constant projected rank 30
+constant projected rank 30
+constant active 30
+constant-shift active 30
+alternating projected rank 30
+alternating projected rank 30
+alternating active 30
+alternating-shift active 30
+field projected rank 30
+field projected rank 30
+field active 30
+field-shift active 30
+scatter6 active 27
+scatter56 active 30
+case	min_rows	low_milli	middle_milli	sum_milli	overlap_milli	cov_milli	period15_rank_certificate
+signed	0	21426	9799	31225	210594	638	-
+dense	0	21501	14689	36191	316695	857	-
+single	0	20685	5571	26256	120758	5515	-
+left	0	21429	6826	28255	148905	2622	-
+right	0	21334	5532	26866	120737	2724	-
+zero	0	21469	8951	30420	194285	2106	-
+scatter6	3	21452	19387	40838	415795	-76	-
+scatter56	3	21505	21325	42830	460390	1799	-
+constant	7	21553	21518	43071	461981	-1799	8c0c4adefe78b38dab7be350ec2157695f3b465d997fef57bd5f6af5ad9d504a
+alternating	7	21527	21512	43039	462369	-715	31b4d9108f985a64cd5a2b6135343426587ab3a92b910a188de323a44c228011
+field	7	21515	21486	43000	463767	1514	546efe195ddbe3bc49f87e7f34167b6ea3a1d42eb217343b0d455e90bf010bcf
+Rechecked the eleven witness hashes and the three cyclic rank calculations.

@@ -1,0 +1,206 @@
+{
+  "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+  "queries": {
+    "round": {
+      "query": "joint distribution lattice rounding error carry dependent coefficients harmonic analysis characteristic function convolution moments tail",
+      "ids": [
+        "2025/1562",
+        "2017/997",
+        "2026/1968",
+        "2026/2192",
+        "2025/1036",
+        "2026/2613",
+        "2026/2575",
+        "2025/1350",
+        "2026/226",
+        "2024/155",
+        "2026/1958",
+        "2026/2250",
+        "2026/1048",
+        "2026/1924"
+      ]
+    },
+    "entropy": {
+      "query": "concentration tail bounds via concentration for Lipschitz functions of independent signs logarithmic Sobolev entropy method Rademacher chaos",
+      "ids": [
+        "2026/3338",
+        "2026/2146",
+        "2023/1602",
+        "2024/847",
+        "2024/200",
+        "2026/1196",
+        "2025/1514",
+        "2024/555",
+        "2026/2032",
+        "2026/1968",
+        "2026/1531",
+        "2026/2783"
+      ]
+    },
+    "moments": {
+      "query": "sharp high moments of dependent ring products Gaussian comparison smooth test function rounding lattice completeness",
+      "ids": [
+        "2025/1036",
+        "2016/782",
+        "2026/2869",
+        "2026/226",
+        "2017/285",
+        "2017/1226",
+        "2026/2420",
+        "2025/367",
+        "2025/1462",
+        "2025/1514",
+        "2026/1989",
+        "2025/1566",
+        "2025/2170",
+        "2026/2121"
+      ]
+    },
+    "fold": {
+      "query": "lattice folding witness distribution norm rejection completeness probability Akita balanced signed digit decomposition",
+      "ids": [
+        "2024/1964",
+        "2026/1983",
+        "2024/257",
+        "2024/1972",
+        "2026/242",
+        "2026/2011",
+        "2026/2898",
+        "2026/1317",
+        "2025/247",
+        "2024/540",
+        "2019/642",
+        "2026/2501",
+        "2026/721",
+        "2026/359"
+      ]
+    },
+    "modes": {
+      "query": "Fourier analysis of centered rounding errors correlated noise convolution modulo powers of two joint distribution",
+      "ids": [
+        "2026/1604",
+        "2025/1036",
+        "2025/1817",
+        "2023/535",
+        "2024/1741",
+        "2025/2259",
+        "2015/056",
+        "2026/1968",
+        "2023/783",
+        "2026/1022",
+        "2025/777",
+        "2023/402",
+        "2026/2448",
+        "2026/2250"
+      ]
+    },
+    "finner": {
+      "query": "Finner inequality generalized Holder read k variables product concentration dependence entropy bounds subset inputs",
+      "ids": [
+        "2025/783",
+        "2026/2032",
+        "2023/883",
+        "2026/311",
+        "2025/518",
+        "2026/2940",
+        "2023/1602",
+        "2026/2146",
+        "2024/1085",
+        "2025/1472",
+        "2026/1531",
+        "2026/1194",
+        "2026/2002",
+        "2023/699",
+        "2023/056",
+        "2026/2680",
+        "2026/439",
+        "2026/2454"
+      ]
+    },
+    "collision": {
+      "query": "exact characteristic function tail probability via moments pair collision concentration limited independence equal balls occupancy errors",
+      "ids": [
+        "2023/650",
+        "2026/1473",
+        "2026/2271",
+        "2026/1633",
+        "2026/1218",
+        "2025/402",
+        "2026/2321",
+        "2026/2867",
+        "2026/1924",
+        "2026/1048",
+        "2026/321",
+        "2026/2419",
+        "2026/1022",
+        "2025/2282",
+        "2025/1877",
+        "2025/911",
+        "2026/2032",
+        "2026/2082"
+      ]
+    },
+    "rigorous": {
+      "query": "proof of decryption correctness ring convolution dependent terms rigorous moments bound without independence",
+      "ids": [
+        "2024/1165",
+        "2024/853",
+        "2026/1141",
+        "2026/208",
+        "2026/1701",
+        "2024/2008",
+        "2026/021",
+        "2026/3342",
+        "2026/366",
+        "2026/1022",
+        "2026/1604",
+        "2026/2575",
+        "2026/1924",
+        "2025/1472",
+        "2023/1460",
+        "2024/721"
+      ]
+    },
+    "catalog": {
+      "query": "tail bounds discretization rounding inner products dependent distribution Chernoff",
+      "ids": [
+        "2018/188",
+        "2025/2180",
+        "2015/916",
+        "2026/1924",
+        "2026/2902",
+        "2016/405",
+        "2023/1288",
+        "2026/1719",
+        "2026/1968",
+        "2015/024"
+      ]
+    }
+  },
+  "sources": {
+    "2025/1036": {
+      "title": "A Critique on Average-Case Noise Analysis in RLWE-Based Homomorphic Encryption",
+      "route": "matched_claim",
+      "source_url": "https://eprint.iacr.org/2025/1036",
+      "pdf_sha256": "800d7a5a5433af68cb51139df624ee09a9184aeac7fe5150fc150234bdb8fcce",
+      "claim_id": "01dc92dbc8b1a03ebfb3c108e1502610c844705e7cbec5c1077898098beec469",
+      "pdf_page": 4
+    },
+    "2026/2146": {
+      "title": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections",
+      "route": "matched_claim",
+      "source_url": "https://eprint.iacr.org/2026/2146",
+      "pdf_sha256": "7ab7fb91cc76514cd78692dc2b271e86033dbb10a3dbdee40c8e3c880fc52b93",
+      "claim_id": "9ad7b69bbfab7674f946451b9704cf8c288c958dc56d64a855bffb0c4654f786",
+      "pdf_page": 4
+    },
+    "2026/2321": {
+      "title": "Mechanized Proofs of ORAM Correctness, Security, and Failure Bounds",
+      "route": "matched_claim",
+      "source_url": "https://eprint.iacr.org/2026/2321",
+      "pdf_sha256": "8143cabecafaddd725484efc7ba5a8bef96c42684f8e70f72bf12e6f2103e9ee",
+      "claim_id": "b40104d44f222fcbefde0ba91743f654ac555af33fdcdbeda1e77acc983e9726",
+      "pdf_page": 3
+    }
+  }
+}
