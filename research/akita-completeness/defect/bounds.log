@@ -1,0 +1,16 @@
+one component, one product below 2^-56
+two components, one through three products below 2^-127
+scale at least 2 arbitrary opening list below 2^-51
+scale at least 3 arbitrary opening list below 2^-84
+scale at least 4 arbitrary opening list below 2^-137
+scale at least 8 arbitrary opening list below 2^-217
+doubling with two independent images below 2^-139
+three clean chunks below 2^-1571, boundary with two extra planes below 2^-720
+energy 10 427000 207 95
+full image steps joint 136-image energy tail below 2^-89
+one component allowed joint 136-image energy tail below 2^-52
+scale at least four joint 136-image energy tail below 2^-89
+scale at least three joint 136-image energy tail below 2^-80
+scale at least two joint 136-image energy tail below 2^-48
+doubling with two independent images joint 136-image energy tail below 2^-89
+additional cost below one per billion, 64 and 114 ppm budgets unchanged

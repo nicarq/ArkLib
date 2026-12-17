@@ -1,0 +1,9 @@
+mixed 58 distinct early bands, root rank 7, later rank 1, full six-slot local rank
+root 599ab6bb2c0326a0f6800b4abbcbae0eb3fcdc061c8862b3858fbd3dc7c39220
+masks db1e87e950a768f7fe2ad9742804be4893b448ace267429ff2444d8dc9b9df0f
+50 recombined positions, 6400 binary bits
+550 individual residuals nonzero, every weighted residual zero
+carry 58 distinct early bands, root rank 7, later rank 1, full six-slot local rank
+root cd745a492905e17fba7851e9fbcfeff54746818d0eb6ad3a8fda28641e2387ca
+masks db1e87e950a768f7fe2ad9742804be4893b448ace267429ff2444d8dc9b9df0f
+14336 words recovered from carries, 12642 with modular wrap

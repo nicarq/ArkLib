@@ -2,6 +2,10 @@
 
 Private research record, updated 17 December 2026. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## When the later root images are dependent
+
+The [block 15 result and weighted assessment](defect/README.md) show how one independent later image can suffice for ten additional T2 outputs. The [carry calculation](defect/elimination.md#getting-another-direction-from-carries) handles doubling and unequal signed ratios with arbitrary fixed openings. The [output tests](defect/head.md) include a separate estimate for the first strip. The universal count is still 126 images. The new tests reach 136 for additional roots at the same proof size.
+
 ## Six occupied positions in the same response
 
 The [new estimates and weighted assessment](planes/README.md) cover additional roots with all six digit slots occupied. [Projecting to the relevant earlier images](planes/projection.md) lets us use a [one- or two-digit count](planes/counting.md). [Matched rows](planes/paired.md) or [independent later images](planes/later.md) give separate arguments at full local rank. The unrestricted guarantee is still 126 images. The new cases give 136 and leave the previous L3 allowances unchanged.

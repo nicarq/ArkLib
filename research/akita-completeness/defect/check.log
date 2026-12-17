@@ -1,0 +1,8 @@
+field 2 width 2 opening comparisons 24 largest list dimensions {1: [1, 1], 2: [3, 1]}
+field 3 width 3 opening comparisons 1404 largest list dimensions {1: [1, 1], 2: [3, 2], 3: [5, 2]}
+joint ordinary-product shift tests 19683
+62 ratio bounds and 26 wrapped balanced digit examples
+short pair recovery 18496 ordered pairs in each factor
+coprime signed scales with wrap 252
+affine spaces checked 1056 peak intersections [1, 3, 9, 27]
+whole chunks in the 40 strips {4: 4, 5: 36}

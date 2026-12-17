@@ -1,0 +1,68 @@
+[
+  {
+    "id": "2026/2775",
+    "title": "Quadratic Extractors",
+    "source_url": "https://eprint.iacr.org/2026/2775",
+    "pdf_sha256": "dc871fa2950acf6aa8acd2584c98e4d9d0284a523e8519a337724b7d0b7652b3",
+    "route": "matched_claim",
+    "query": "correlated linear sources tensor product random matrices entropy from rank expansion probability subspace sampler",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "f879e3d516708827160529e08253474ab4d75095fd178da2a5cb845b3be7b0f3",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2775/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=26"
+  },
+  {
+    "id": "2023/1962",
+    "title": "A Survey of Polynomial Multiplications for Lattice-Based Cryptosystems",
+    "source_url": "https://eprint.iacr.org/2023/1962",
+    "pdf_sha256": "294805550abbbc5ebc7384908e2bdccd634b0157057b12fee14b840396dcd592",
+    "route": "matched_claim",
+    "query": "polynomial multiplication nonzero linear functionals joint Hankel rank kernel monic gcd finite field probability",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "0a966ea13466067ffa736a143374239ab71be350e23f00007b9e9e67e3035aab",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2023/1962/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=30"
+  },
+  {
+    "id": "2023/696",
+    "title": "Universal Hashing Based on Field Multiplication and (Near-)MDS Matrices",
+    "source_url": "https://eprint.iacr.org/2023/696",
+    "pdf_sha256": "b8555bc93f4fe1d7ed7bf5bb6be6bacc3ed6a26bd01554800bad247b80c53b47",
+    "route": "matched_claim",
+    "query": "universal hashing rank deficiency probability of surjectivity structured block Toeplitz convolution matrix",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "c26c30f102c23667a8a39f1bbd1e53551eba9301c89d04a6bfd6288073c4af6a",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2023/696/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=18"
+  },
+  {
+    "id": "2026/2357",
+    "title": "Rare-Event Decorrelation for Linear Tests of Low-Complexity Pseudorandom Functions",
+    "source_url": "https://eprint.iacr.org/2026/2357",
+    "pdf_sha256": "e8a7e188275a9673dc3d4c26a28179dfbb3c864a83f399b80e429ec78e45322a",
+    "route": "matched_claim",
+    "query": "random matrix low rank loss argument projective classes of linear functionals union bound modulo scalar multiples",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "592821deec457f833c8f91355a337255a5b9da027ab7d7a278bdd012b541b7a7",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2357/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=18"
+  },
+  {
+    "id": "2026/895",
+    "title": "On the Properties of HighBits and LowBits Functions and their Applications",
+    "source_url": "https://eprint.iacr.org/2026/895",
+    "pdf_sha256": "5d7c1fab6b25a40a791cf378855a5fdb3d116294e8218f7c8144d353c17dfeb8",
+    "route": "matched_claim",
+    "query": "uniform modulo a power of two radix decomposition independent low bits modulo odd prime coefficients reconstruction carries",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "b6961c6bba8ab1a49526daed28586ca0255e25dd025bb39795bf81d624bf10a0",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/895/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=4"
+  },
+  {
+    "id": "2026/733",
+    "title": "Explicit Bounds on the Existence Probability of Random Multivariate Quadratic Systems over Finite Fields",
+    "source_url": "https://eprint.iacr.org/2026/733",
+    "pdf_sha256": "f9d720459ad3487ce30a56007a1e6add9c6bf021e31dc18e60d948daebd83b07",
+    "route": "matched_claim",
+    "query": "rank probability random subspace multiply annihilator projective line scalar representatives union bound matrix singularity",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "1ab5850a15196139032e33e2a6764fa157b3942f91eb30b6d3223bedef205a01",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/733/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=2"
+  }
+]

@@ -1,0 +1,13 @@
+mixed carry enabled True span 7 steps 7 {'boundary': 1, 'mixed': 9}
+carry carry enabled False span 7 steps 7 {'open': 10}
+carry carry enabled True span 8 steps 8 {'direct': 10}
+ratio 2/1 span 8 {'direct': 10}
+ratio -2/1 span 8 {'direct': 10}
+ratio 3/2 span 8 {'direct': 10}
+ratio -3/2 span 8 {'direct': 10}
+ratio -64/63 span 8 {'direct': 10}
+ratio -1/1 span 7 {'open': 10}
+later rank 1 linear steps 8 all ten direct
+later rank 2 linear steps 4 all ten direct
+later rank 3 linear steps 3 all ten direct
+constant later rows, uncovered signal, all ten stay open
