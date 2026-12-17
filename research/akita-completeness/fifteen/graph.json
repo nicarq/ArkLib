@@ -1,0 +1,46 @@
+[
+  {
+    "id": "2026/2775",
+    "title": "Quadratic Extractors",
+    "source_url": "https://eprint.iacr.org/2026/2775",
+    "pdf_sha256": "dc871fa2950acf6aa8acd2584c98e4d9d0284a523e8519a337724b7d0b7652b3",
+    "route": "matched_claim",
+    "query": "affine sources with affine side information rank of projections conditioning bilinear forms linear leakage large subspace",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "f879e3d516708827160529e08253474ab4d75095fd178da2a5cb845b3be7b0f3",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2775/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=26"
+  },
+  {
+    "id": "2025/1421",
+    "title": "Efficient randomized strong $2$-source non-malleable extractor for any linear min-entropy",
+    "source_url": "https://eprint.iacr.org/2025/1421",
+    "pdf_sha256": "5b6fe6be7f89ac5a1579262c352c12a4aac3f4064c28febfb7bf278203ad02fe",
+    "route": "matched_claim",
+    "query": "tensor product linear independence dimension counting bilinear image two source extractor additive characters",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "5e41b3af72db6f784ffd0f061f4a265ff1280a2572092df026da67b790803ee6",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2025/1421/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=22"
+  },
+  {
+    "id": "2026/2357",
+    "title": "Rare-Event Decorrelation for Linear Tests of Low-Complexity Pseudorandom Functions",
+    "source_url": "https://eprint.iacr.org/2026/2357",
+    "pdf_sha256": "e8a7e188275a9673dc3d4c26a28179dfbb3c864a83f399b80e429ec78e45322a",
+    "route": "matched_claim",
+    "query": "limited independence and short linear tests on small bias spaces conditional on linear observations of a random matrix",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "f3ba1de3fe62464bad311c20e5de5a23a5dc61cb7b9f628f60c5ce25dd99e7c0",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2357/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=23"
+  },
+  {
+    "id": "2026/537",
+    "title": "On Phase Decompositions with Applications to Digit Decomposition",
+    "source_url": "https://eprint.iacr.org/2026/537",
+    "pdf_sha256": "ddbd8ac719743501340fc288c8a61a09a190d8063806f5688f5f34f6a71b2c4c",
+    "route": "matched_claim",
+    "query": "rank of weighted digit decompositions signed random polynomials over finite fields entropy collisions counting subspaces",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "12cda9efffb21d04193adedfdad19ef4eb8495c0a2e8c2d4c83360dca371ba9e",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/537/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=11"
+  }
+]

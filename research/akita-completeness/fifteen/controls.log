@@ -1,0 +1,16 @@
+28 opening groups, 36 T1 groups, 32 T1 groups after removing F0
+T1 0 2448 allowed columns, 31 possible anchors
+placements 991 free, 33 with B0 [((7, 6), 1), ((8, 6), 16), ((8, 7), 16)]
+T1 1 2446 allowed columns, 33 possible anchors
+placements 992 free, 32 with B0 [((8, 6), 16), ((8, 7), 16)]
+T1 2 2446 allowed columns, 28 possible anchors
+placements 1000 free, 24 with B0 [((8, 6), 16), ((8, 7), 8)]
+T1 3 2443 allowed columns, 34 possible anchors
+placements 992 free, 32 with B0 [((8, 6), 16), ((8, 7), 16)]
+sparse 802 free 32 92 156 220 284 348 412 476 540 604
+sparse 11 58 104 151 197 244 337 663 free 32 92 156 220 284 348 412 476 540 604
+coincident B0 addresses with equal rows (14, 8, 7) and with unequal rows unresolved
+multiple B0 rows on distinct strips free free (14, 8, 7) (20, 8, 6) free free free (43, 8, 6) (49, 8, 7) free
+support controls for full tail, two bands, one band and proportional row
+scalar quotient cancels, nonscalar ordinary quotient can survive reduction
+adaptive line hits 21 of 25 points, fixed line 5 of 25

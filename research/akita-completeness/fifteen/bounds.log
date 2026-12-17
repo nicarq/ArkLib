@@ -1,0 +1,12 @@
+ordinary 4599 bits 0 margin 10 below 2^-2100
+ordinary 4599 bits 8192 margin 12 below 2^-78
+ordinary 6646 bits 0 margin 14 below 2^-2100
+ordinary 6646 bits 8192 margin 16 below 2^-78
+exception before selection below 2^-78
+plan, weight, added loss per trillion, covered images, remaining groups
+general 165/8411 2417060 136 20
+tail 5/187 3294148 250 5
+two 65/2931 2732329 250 5
+one 5/187 3294148 241 5
+energy 10 427000 207 95
+136 images above 5958000 jointly with reach and eligibility below 2^-77
