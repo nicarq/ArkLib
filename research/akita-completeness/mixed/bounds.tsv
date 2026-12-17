@@ -1,0 +1,12 @@
+mean_limit	order	uniform_bits	ideal_bits
+25	14	35	31
+26	14	41	36
+27	14	45	40
+28	14	49	43
+30	14	55	49
+32	14	59	53
+35	14	65	57
+38	14	69	61
+40	14	71	63
+order	norm_upper	cell_bits	penalty_bits	uniform_bits	ideal_bits	retry_bits	combined_bits
+10	30584910745	41	23	23	20	89	20

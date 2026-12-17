@@ -2,6 +2,10 @@
 
 Private research record, updated 17 December 2026. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## Mixed response digits
+
+The [mixed-digit analysis](mixed/README.md) bounds repeated patterns for every fixed input and controls a whole plane when the root supplies two active rows per class. It also bounds the expected square of the middle digit with its actual carry. The [new residual score](mixed/argument.md#return-to-rejection) removes the supported low cells and keeps the matrix images. All eleven replays pass. A general bound on the residual probability and a joint tail for the middle digits remain open.
+
 ## How often the L3 bound is exceeded
 
 The [residual calculation](exterior/README.md) removes 90 matrix images from the rejection test for every fixed root, or 240 with a tail rank check. It also removes all L2 binary compression outputs. With the 90-image test the joint probability of reaching L3 and exhausting the coefficient search is bounded by the probability of reaching a residual score above 0.740 plus $2^{-167}$ in the stated ideal model. The first probability is still unknown. A [separate estimate](exterior/argument.md#nearly-constant-raw-responses) controls nearly constant raw response positions under the actual selection rule.

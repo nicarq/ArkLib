@@ -1,0 +1,188 @@
+{
+  "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+  "queries": {
+    "lower": {
+      "query": "concentration and joint distribution of lower bits of rounded coefficients in ring lattice cryptography limited independence balanced digits",
+      "ids": [
+        "2024/960",
+        "2025/1562",
+        "2022/1751",
+        "2023/1602",
+        "2024/1243",
+        "2023/446",
+        "2026/098",
+        "2025/304",
+        "2025/018",
+        "2026/2250",
+        "2026/1924",
+        "2023/1493",
+        "2020/518",
+        "2025/253",
+        "2025/2284"
+      ]
+    },
+    "sparse": {
+      "query": "high probability correctness bounds dependent coefficients of negacyclic convolution sparse ternary vectors Hamming weight circulant random sums",
+      "ids": [
+        "2025/1644",
+        "2024/548",
+        "2025/2180",
+        "2024/2008",
+        "2026/2964",
+        "2023/1892",
+        "2024/270",
+        "2026/442",
+        "2025/686",
+        "2025/475",
+        "2026/2250",
+        "2026/2711",
+        "2026/2893",
+        "2023/1460",
+        "2024/281"
+      ]
+    },
+    "limited": {
+      "query": "bounded limited independence convolution coefficient Chernoff moment dependent error decoding failure without heuristic assumption",
+      "ids": [
+        "2026/1022",
+        "2023/479",
+        "2025/648",
+        "2025/018",
+        "2025/1382",
+        "2025/1043",
+        "2026/795",
+        "2025/1583",
+        "2026/2616",
+        "2024/1672",
+        "2025/2027",
+        "2026/2751",
+        "2026/2712"
+      ]
+    },
+    "correct": {
+      "query": "error correction failure probability correlated terms product of ternary polynomials rounding exact distribution Chernoff moment",
+      "ids": [
+        "2025/2259",
+        "2026/2250",
+        "2026/2751",
+        "2025/1786",
+        "2026/1924",
+        "2026/2712",
+        "2025/1382",
+        "2026/795",
+        "2023/1224",
+        "2025/1583",
+        "2024/1571",
+        "2025/802",
+        "2026/1022",
+        "2026/802",
+        "2026/2675"
+      ]
+    },
+    "adic": {
+      "query": "totally ramified prime 2 ideal (1-X) power-of-two cyclotomic ring 2-adic valuation coefficients powers of two modulus",
+      "ids": [
+        "2026/2249",
+        "2025/746",
+        "2020/1257",
+        "2026/2861",
+        "2016/782",
+        "2026/1608",
+        "2017/285",
+        "2023/1820",
+        "2026/226",
+        "2016/997",
+        "2025/253",
+        "2019/1271",
+        "2023/1839",
+        "2024/1289",
+        "2026/2078",
+        "2014/599",
+        "2026/1941"
+      ]
+    },
+    "ramification": {
+      "query": "nonzero short polynomials power of two cyclotomic ring small coefficients product divisibility ramification modulo powers of two rounding correctness",
+      "ids": [
+        "2017/523",
+        "2026/2972",
+        "2019/1200",
+        "2023/1298",
+        "2016/782",
+        "2024/281",
+        "2023/1576",
+        "2025/746",
+        "2025/2323",
+        "2025/1216",
+        "2023/800",
+        "2018/536",
+        "2024/1094",
+        "2023/1820",
+        "2020/1257"
+      ]
+    },
+    "entropy": {
+      "query": "min entropy projection modulo two digits product cyclotomic small ball statistical regularity ideal lattice modular rounding",
+      "ids": [
+        "2024/1695",
+        "2023/582",
+        "2013/293",
+        "2019/1436",
+        "2026/398",
+        "2024/1289",
+        "2026/1700",
+        "2017/1226",
+        "2023/1476",
+        "2020/1238",
+        "2026/1991",
+        "2025/415",
+        "2024/492",
+        "2024/1663",
+        "2024/281"
+      ]
+    },
+    "catalog": {
+      "query": "cyclotomic powers of two ramification short elements ring arithmetic",
+      "ids": [
+        "2019/1200",
+        "2017/748",
+        "2017/523",
+        "2017/142",
+        "2026/3149",
+        "2015/313",
+        "2016/957",
+        "2025/612",
+        "2026/2861",
+        "2019/973",
+        "2021/418",
+        "2021/1106"
+      ]
+    }
+  },
+  "sources": {
+    "2024/1243": {
+      "title": "Tailorable codes for lattice-based KEMs with applications to compact ML-KEM instantiations",
+      "route": "matched_claim",
+      "source_url": "https://eprint.iacr.org/2024/1243",
+      "pdf_sha256": "8bc0dde24ed0dd5ddb614051b6e8aab3c327034a6fb24f1e38d89a62c90b5395",
+      "claim_id": "9de9d3ce838513015e696590e764b328268f40e10fb93801974926b4fb35dc39",
+      "pdf_page": 14
+    },
+    "2025/2180": {
+      "title": "Weight of Polynomial Products Mod $(X^n+1)$-Application to the HQC Cryptosystem-",
+      "route": "matched_claim",
+      "source_url": "https://eprint.iacr.org/2025/2180",
+      "pdf_sha256": "c765aa6b45376c9121b1cf2388fbccde0ab010ff267bdc2b657edd8ce4ad204a",
+      "claim_id": "8bb1041cb7667fdb3f1ceb25e5d3eba51a7e4ed0af05e615a41291ca9b60a8d0",
+      "pdf_page": 2
+    },
+    "2026/2250": {
+      "title": "Decryption Failures in NGCC Lattice KEMs: Correlated Blocks, Omitted Compression Noise, and Failure Boosting under a Query Cap",
+      "route": "matched_claim",
+      "source_url": "https://eprint.iacr.org/2026/2250",
+      "pdf_sha256": "b569fb3c81494d3539b538b763150d93cd8a264cd8ca3c588b8096064bf31fd7",
+      "claim_id": "58c3e9dc108eed85c2a16d40cf9d1e8a13d9fe44ed01e2928346e6262a1ab713",
+      "pdf_page": 13
+    }
+  }
+}
