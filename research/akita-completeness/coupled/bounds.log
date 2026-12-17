@@ -1,0 +1,20 @@
+dimension 0 worst opposite cubed bound holds
+dimension 1 worst offset cubed bound holds
+dimension 2 worst offset cubed bound holds
+dimension 3 worst offset cubed bound holds
+dimension 4 worst offset cubed bound holds
+dimension 5 worst offset cubed bound holds
+dimension 6 worst injective cubed bound holds
+dimension 7 worst injective cubed bound holds
+dimension 8 worst injective cubed bound holds
+dimension 9 worst injective cubed bound holds
+dimension 10 worst injective cubed bound holds
+dimension 11 worst injective cubed bound holds
+69 positions with t 33 and opening dimension 4 rank loss under 2^-96
+69 positions with t 2 and opening dimension 256 rank loss under 2^-96
+64 positions with t 3 and opening dimension 4 rank loss under 2^-96
+66 positions with t 15 and opening dimension 4 rank loss under 2^-96
+66 positions and 256 constraints fail the estimate
+eight rank-one steps under 2^-188, up to rank three under 2^-124
+energy 10 427000 207 95
+joint block 15 tail under 2^-94, 136-image tail under 2^-89

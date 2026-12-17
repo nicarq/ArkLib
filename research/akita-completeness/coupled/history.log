@@ -1,0 +1,22 @@
+single 2621440 nonzero entries
+root bc273f15566ccbb1341b5b68a9e3bf9e130b76dd6e147d74f88e21b2b6109790
+masks 4490fb0229413610759587ec4be04e15d709f3c6083f6ec38b2dae319ed292fa
+one shared image at 69 positions, eight independent direction vectors
+opening ranks 1 to 4, sum of ordinary ranks 4088
+chain 2621440 nonzero entries
+root 3281efd42d07dbb2a280a963f60522cd776e1b6137af09bdfcf798fc05627fcd
+masks 4490fb0229413610759587ec4be04e15d709f3c6083f6ec38b2dae319ed292fa
+raw identities 565248, modular wraps 177123
+3083497 digit identities would fail under linear digit decomposition
+5520 pieces, opening rank 4, augmented rank 2052
+shifted 2621440 nonzero entries
+root c6cf41da6c2c34cd30f9efe3cf08277409cea7952f1f1bb5f89df85299e8eebc
+masks 4490fb0229413610759587ec4be04e15d709f3c6083f6ec38b2dae319ed292fa
+raw identities 565248, modular wraps 211771
+all 69 positions share setup entry 640
+5520 pieces, opening rank 4, augmented rank 2052
+rotating 2621440 nonzero entries
+root 952e928ed97da738513d5ac112151782bd9fcae1f7de2c1bee86be557aa69166
+masks 4490fb0229413610759587ec4be04e15d709f3c6083f6ec38b2dae319ed292fa
+one duplicate pair at each position, all 28 pairs occur two or three times
+5520 pieces, opening rank 4, augmented rank 2052

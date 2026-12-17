@@ -1,0 +1,20 @@
+#!/bin/bash
+set -euo pipefail
+umask 077
+ulimit -c 0
+export PYTHONDONTWRITEBYTECODE=1
+unset PYTHONOPTIMIZE
+here=$(cd "$(dirname "$0")" && pwd)
+work=$(mktemp -d "${TMPDIR:-/tmp}/akita-coupled.XXXXXXXX")
+trap 'rm -rf "$work"' EXIT
+cd "$work"
+bash "$here/check-lean.sh"
+for item in support digits bounds; do
+    nice -n 14 python3 -B "$here/$item.py" >"$item.log"
+    diff -u "$here/$item.log" "$item.log"
+    cat "$item.log"
+done
+bash "$here/history.sh" >history.log
+diff -u "$here/history.log" history.log
+cat history.log
+echo "Matched four dependent-band reconstructions, carries, support tests and bounds."

@@ -1,0 +1,7 @@
+offset counts [[7, 6, 5, 4, 5, 6, 7, 8], [8, 7, 6, 5, 4, 5, 6, 7]] two possible carries cost 52/64
+a fixed zero shift can hit with certainty
+fixed opposite shift forces ten sums on at least 4141575508 of 4294967197 inputs
+checked 368 primitive slopes and offsets
+adaptive grid -1 max probability 145/256
+adaptive grid 1 max probability 145/256
+centered lift tests at four small primes

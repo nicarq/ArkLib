@@ -1,0 +1,7 @@
+rotating duplicate pairs 28 minimum positions per linear test 66
+chain {'axis': 222, 'offset': 29, 'scale': 4}
+common setup coordinate recovered at each position, independent residual rank 4
+four sign pairs {'axis': 240, 'opposite': 15}
+69 different hyperplanes {'axis': 17526, 'scale': 69}
+rejected rank-one line, duplicate, zero, and one missing direction
+single-image low-plane rank at most 640 versus 2048 required

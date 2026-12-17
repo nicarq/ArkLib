@@ -2,7 +2,9 @@
 
 The [research log](akita-completeness/README.md) records attempts to justify honest witness bounds at the original proof size. The full completeness claim is open. This private working archive includes source snapshots, research correspondence with a model, machine-local paths, experimental data, failure cases, proofs and reproduction logs. Keep it local. Any future public contribution needs separate preparation and attribution.
 
-Start with the [new block 15 results](akita-completeness/residual/README.md). [Late setup positions](akita-completeness/residual/late.md) let the probability argument preserve the opening and reveal fewer root images. A separate [rank test](akita-completeness/residual/aligned.md) uses the alignment of two response rows. The tests cover additional roots at the same proof size. The universal count remains 126.
+Start with the [dependent compression results](akita-completeness/coupled/README.md). The [joint test](akita-completeness/coupled/pairs.md) accounts for carries, shared setup entries and duplicate pairs that change with position. The [second test](akita-completeness/coupled/shared.md) covers one random image used repeatedly with spanning coefficients. These extend the 136-image estimate to more roots at 73,231 bytes. The universal count remains 126.
+
+See the [earlier block 15 results](akita-completeness/residual/README.md). [Late setup positions](akita-completeness/residual/late.md) let the probability argument preserve the opening and reveal fewer root images. A separate [rank test](akita-completeness/residual/aligned.md) uses the alignment of two response rows. The tests cover additional roots at the same proof size. The universal count remains 126.
 
 See the [opposite-sign and identical-row results](akita-completeness/strips/README.md). The [sign estimate](akita-completeness/strips/sign.md) limits how many coordinates remain after eliminating fixed openings. [Interpolation across outputs](akita-completeness/strips/within.md) covers further cases, including inputs with five nonzero early images.
 
@@ -55,6 +57,7 @@ bash planes/replay.sh
 bash defect/replay.sh
 bash strips/replay.sh
 bash residual/replay.sh
+bash coupled/replay.sh
 ~~~
 
 The pivots replay downloads eight hash-checked Lean modules into a temporary directory. For an offline run, set AKITA_SOURCE_CACHE as described in the [reproduction guide](akita-completeness/reach/README.md#source-review-and-replay) and omit --fetch. The reference replay checks the L3 results and eleven physical inputs. The digits replay checks the joint estimates and cyclic ranks. The columns replay checks the signed tails and the squared excess of each history. The excess replay checks the shared-point bound, exact digit moments, and which partial-opening coordinates can vary. The retained replay checks the local rank criteria, the change of setup law and both block choices against the same eleven inputs. The shifts replay adds a rank-one input and an exact setup reuse case, checks the predicted active rows and verifies the opening charges. The recheck regenerates all seven earlier cases with the schedule’s base-8 root response.
