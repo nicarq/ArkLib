@@ -1,0 +1,16 @@
+images, type-one limit, blocks, twice tilt, fee 2 0 4 26 2337962551
+images, type-one limit, blocks, twice tilt, fee 2 2 2 14 4639852664
+images, type-one limit, blocks, twice tilt, fee 3 0 6 24 2720620627
+images, type-one limit, blocks, twice tilt, fee 3 3 2 12 5351691861
+images, type-one limit, blocks, twice tilt, fee 10 0 6 20 4867113460
+images, type-one limit, blocks, twice tilt, fee 10 2 1 12 6413978849
+images, type-one limit, blocks, twice tilt, fee 10 4 1 12 7315933957
+images, type-one limit, blocks, twice tilt, fee 10 8 1 10 8813104285
+type, price, worst step, last energy
+0 277703680 46151 101829
+1 721530448 52351 101614
+fixed, low, image, residual 177690425600 42000000000 97404360867 187740000000
+one rejection, ppm 986006
+low offset, tenth norm 5745600000 8165623392
+low, image and rank, opening, exhaustion per trillion 363940 52839 379825 1
+joint error per trillion 796604

@@ -2,6 +2,10 @@
 
 Private research record, updated 17 December 2026. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## Overlapping image columns and the remaining expectations
+
+The [new L3 bound](overlap/README.md) raises the residual cutoff for the 126 designated images to 3,000,000,000 with an additive error below 0.0000008 in the pinned ideal experiment. A [second reduction](overlap/marginals.md) separates the 174 remaining images into 21 bounded losses. For rank-one roots and roots with a spanning tail the open image tests reduce to six blocks, with nine actual images kept in the response test in the one-band case. The frequency of the residual events and the later folds remain open. The [weighted assessment](overlap/README.md#weighted-assessment) is 63/100. The proof still has 73,231 bytes.
+
 ## Response blocks with repeated setup
 
 The [response argument](foldlaw/README.md) reaches 126 of the 300 T2 images for each fixed honest root and query. The [repeated-draw bound](foldlaw/argument.md#repeated-draws-bound-one-proposal) uses extra masks only in a counting proof. The joint probability of reaching L3 with more than 5,531,000 energy on the 126 selected images is below $2^{-90}$ in the ideal experiment. The [weighted assessment](foldlaw/README.md#weighted-assessment) is 62/100. The 73,231-byte proof and the earlier 108-image guarantee are unchanged.

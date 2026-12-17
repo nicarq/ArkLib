@@ -2,7 +2,9 @@
 
 The [research log](akita-completeness/README.md) records attempts to justify honest witness bounds at the original proof size. The full completeness claim is open. This private working archive includes source snapshots, research correspondence with a model, machine-local paths, experimental data, failure cases, proofs and reproduction logs. Keep it local. Any future public contribution needs separate preparation and attribution.
 
-Start with the [126-image result and weighted assessment](akita-completeness/foldlaw/README.md) and the [response proof](akita-completeness/foldlaw/argument.md).
+Start with the [L3 column bound and weighted assessment](akita-completeness/overlap/README.md) and the [reduction to separate image losses](akita-completeness/overlap/marginals.md). The four-slot score applies to every fixed honest root in the pinned ideal experiment. The special rank-one and spanning-tail cases have a separate six-block bound.
+
+See also the [126-image result and weighted assessment](akita-completeness/foldlaw/README.md) and the [response proof](akita-completeness/foldlaw/argument.md).
 
 For the previous step, see the [weighted progress assessment](akita-completeness/frequency/progress.md) and [the image bounds for every fixed root](akita-completeness/frequency/README.md). The [rank argument](akita-completeness/frequency/argument.md) gives three more images in each of six blocks.
 
@@ -34,6 +36,7 @@ bash families/replay.sh
 bash frequency/check-lean.sh
 python3 -B frequency/verify.py | diff -u frequency/checks.log -
 bash foldlaw/replay.sh
+bash overlap/replay.sh
 ~~~
 
 The pivots replay downloads eight hash-checked Lean modules into a temporary directory. For an offline run, set AKITA_SOURCE_CACHE as described in the [reproduction guide](akita-completeness/reach/README.md#source-review-and-replay) and omit --fetch. The reference replay checks the L3 results and eleven physical inputs. The digits replay checks the joint estimates and cyclic ranks. The columns replay checks the signed tails and the squared excess of each history. The excess replay checks the shared-point bound, exact digit moments, and which partial-opening coordinates can vary. The retained replay checks the local rank criteria, the change of setup law and both block choices against the same eleven inputs. The shifts replay adds a rank-one input and an exact setup reuse case, checks the predicted active rows and verifies the opening charges. The recheck regenerates all seven earlier cases with the schedule’s base-8 root response.
