@@ -1,0 +1,46 @@
+[
+  {
+    "query": "moment bounds fourth moments of sums correlated Fourier linear forms spectral norm random sign rounding modulo hardness proofs",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "id": "2025/1220",
+    "title": "RoK and Roll – Verifier-Efficient Random Projection for $\\tilde{O}(\\lambda)$-size Lattice Arguments",
+    "source_url": "https://eprint.iacr.org/2025/1220",
+    "route": "matched_claim",
+    "pdf_sha256": "c0bf9bafcc1e4dc42941e6649041932e1dd263469a73a3ac2a1938830e3e9d83",
+    "claim_id": "bfe446bcbcb7214d7285689918044cdf70e58e1d59a2eb937ddb8f929d1c0b10",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2025/1220/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=21"
+  },
+  {
+    "query": "trigonometric polynomial majorant approximation interval indicator Fourier Beurling Selberg rounding function upper error smoothing",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "id": "2026/367",
+    "title": "High-Precision Functional Bootstrapping for CKKS from Fourier Extension",
+    "source_url": "https://eprint.iacr.org/2026/367",
+    "route": "matched_claim",
+    "pdf_sha256": "ee2384e0a8148a0678b3fdb0e0d14eb5f988f19750a94081a378e8fb82966e7a",
+    "claim_id": "97894ec1921b1526bd18486c951ae9a058a013ed619dcc4072ed23c3b596fc41",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/367/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=5"
+  },
+  {
+    "query": "trigonometric polynomial majorant approximation interval indicator Fourier Beurling Selberg rounding function upper error smoothing",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "id": "2024/1623",
+    "title": "General Functional Bootstrapping using CKKS",
+    "source_url": "https://eprint.iacr.org/2024/1623",
+    "route": "matched_claim",
+    "pdf_sha256": "72f3ce0a332d79b5c5a58f6dc9117b3de20aed8aab73b119c69f700a58f8c629",
+    "claim_id": "651ce9df3d70a93af06d74ba9e206d556407e2c0906a26c5d63624ca68bb8c44",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2024/1623/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=22"
+  },
+  {
+    "query": "trigonometric approximation low degree periodic functions Chebyshev minimax one sided rounding error Fourier",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "id": "2026/1026",
+    "title": "Sparse Hermite Interpolation Method for Discrete-CKKS Functional Bootstrapping",
+    "source_url": "https://eprint.iacr.org/2026/1026",
+    "route": "matched_claim",
+    "pdf_sha256": "bd5a98db11e94376fd7f4c1b3497392b68cdcee968bafb34c90eae4d410d6714",
+    "claim_id": "688e08b623c3ecbee7287cfd72582582877a38265a4c25ee8e3daf516f6096e7",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/1026/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=35"
+  }
+]

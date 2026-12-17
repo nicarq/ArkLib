@@ -1,0 +1,77 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Schedule fixed. Response radices and depths [(8, 6), (16, 3), (16, 3), (32, 2)]
+signed active 17
+dense active 19
+single active 13
+left active 15
+right active 14
+zero active 14
+constant projected rank 30
+constant projected rank 30
+constant active 30
+constant-shift active 30
+alternating projected rank 30
+alternating projected rank 30
+alternating active 30
+alternating-shift active 30
+field projected rank 30
+field projected rank 30
+field active 30
+field-shift active 30
+scatter6 active 27
+scatter56 active 30
+scatterRankOne active 17
+scatterEdge active 14
+Checked the 30 support layers, vertices, phase and moment constants, and even edge patterns.
+Checked both planes of scatter6.
+Checked both planes of dense.
+Checked both planes of scatter56.
+Checked both planes of field.
+Checked both planes of constant.
+Checked both planes of alternating.
+Checked the harmonic tables of scatter6.
+Checked the harmonic tables of dense.
+Checked the harmonic tables of field.
+Checked the harmonic tables of scatter56.
+Checked the harmonic tables of constant.
+Checked the harmonic tables of alternating.
+case	previous_ppm	selected_ppm	fixed	penalty	cap	raw	joint	split	shift
+signed	3448	2684	16245377738	1317085479	0	512	0	0	0
+dense	11351	6261	105915109771	2513444497	0	310	168	0	34
+single	933	403	382015060660	51056971	512	0	0	0	0
+left	2292	1856	183706261044	601351370	192	320	0	0	0
+right	1732	1122	415513682460	104857677	511	1	0	0	0
+zero	1944	1544	9722261899	767247195	30	482	0	0	0
+scatter6	26439	8670	276070212504	2013012704	0	0	0	0	512
+scatter56	22945	8171	336032861801	1409669997	0	0	0	22	490
+constant	24075	8551	338248004123	1456486219	0	0	0	512	0
+alternating	24759	8862	338836515804	1504279598	0	0	0	512	0
+field	24896	8925	338735587779	1515757446	0	0	0	512	0
+scatterRankOne	11361	7139	51899461130	3250014979	0	512	0	0	0
+scatterEdge	1640	1001	407551590637	101472911	512	0	0	0	0
+case	fixed	penalty	local_ppm	degree_six_ppm
+signed	15977302894	1318536256	2686	5999
+dense	102028192211	2541554133	6270	9722
+single	80779327965	593047588	1391	3957
+left	80586174692	891013722	2089	4640
+right	104989460769	679158103	1688	5195
+zero	5632574483	774391571	1545	9538
+scatter6	280685220103	1974634434	8676	9747
+scatter56	336768419587	1403720118	8171	8301
+constant	340679192503	1436455510	8555	8877
+alternating	345285906431	1449415375	8874	9570
+field	346315062016	1450840236	8939	9743
+scatterRankOne	51617114943	3252152900	7140	7518
+scatterEdge	72643490373	770944072	1774	3751
+Matched all local axiom lists.
+Checked both parity grids, residual transforms, cosine losses and all five support partitions.
+dense middle fourth-moment norm bounds 3320 9196
+scatter6 middle fourth-moment norm bounds 2039 3987
+scatter56 middle fourth-moment norm bounds 1860 1889
+constant middle fourth-moment norm bounds 1859 1859
+alternating middle fourth-moment norm bounds 1859 1859
+field middle fourth-moment norm bounds 1859 1859
+Checked both policies by rational tangents, all second traces and the degree-six expansion.
+Recomputed two fourth traces without rotation averaging.
+Confirmed one complete ordered lag sum, coherence and low distance tables.
+Matched both bounds for 13 prefixes and checked both sets of 6,656 prices.

@@ -2,6 +2,10 @@
 
 Private research record, updated 17 December 2026. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## Middle-digit moments and the earlier average
+
+The [harmonic calculation](harmonics/README.md) lowers the largest conditional upper bound for reaching L3 and exhausting its coefficient attempts from 2.6439% to 0.8925% on the same 13 earlier inputs. The [two-column criterion](harmonics/pairs.md) gives explicit sufficient mean and variance bounds for a 1% L3 estimate. Those moments over honest earlier histories remain open. A [separate polynomial bound](harmonics/averaging.md) reduces averaging over earlier histories to products of at most six column costs while keeping repeated indices and shared setup. Its largest value on the same inputs is 0.9747%. The honest earlier moments, later folds and other stops still need bounds. The proof size remains 73,231 bytes.
+
 ## Fourth moments at the existing proof size
 
 The [fourth-moment calculation](powers/README.md) lowers the largest conditional upper bound for reaching L3 and exhausting its coefficient attempts from 9.7111% to 2.6439% on the same 13 saved inputs. All 13 bounds improve. The [new argument](powers/argument.md) integrates the full L2 sampler and shared opening point while keeping repeated setup entries fixed. The remaining expectation over honest earlier prefixes and the later folds are open. The schedule remains at 73,231 bytes.
