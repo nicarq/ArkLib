@@ -2,6 +2,10 @@
 
 Private research record, updated 17 December 2026. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## All 300 T2 images on three dense inputs
+
+The [group calculation](families/README.md) averages over all 300 T2 images on three saved dense observations. The [setup directions](families/setup.md) give 289 independent representatives and eleven linked images. The [eighth-moment bound](families/argument.md) allows arbitrary dependence between the 64 groups, with an additive allowance for errors in the individual group laws. The largest conditional upper bound for reaching L3 and exhausting its coefficient attempts is 0.9047%. The distribution of earlier histories for arbitrary roots, L4 and other stops remain open. The 73,231-byte schedule is unchanged.
+
 ## How much shared setup must remain random
 
 The [conditional variance calculation](variance/README.md) averages over 111 to 215 of the 300 T2 images in each of 13 saved observations. The largest conditional upper bound for reaching L3 and exhausting its coefficient attempts is 0.9106%. The [two-direction argument](variance/projection.md) preserves the required pair laws with at most two hidden ring elements per active setup row. The [remaining bounds](variance/argument.md#what-remains-over-earlier-prefixes) concern the variation of earlier honest histories for an arbitrary fixed root. The schedule stays at 73,231 bytes.

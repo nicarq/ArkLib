@@ -1,0 +1,57 @@
+[
+  {
+    "id": "2023/330",
+    "title": "Perfect MPC over Layered Graphs",
+    "source_url": "https://eprint.iacr.org/2023/330",
+    "pdf_sha256": "520507f8a090cc3e8232ee1b23584be180b50c9e04ef08deb2fdcd0e4e910b7e",
+    "route": "matched_claim",
+    "query": "conditional sampling uniform random linear maps after adaptive linear leakage constraints, independent projections on a kernel of previous observations and rank",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "166def62fbec51276e2b606cf2d657ebcb17dc7d60035e1b518225687ecc4e61",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2023/330/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=11"
+  },
+  {
+    "id": "2026/2145",
+    "title": "Fully Anonymous Perfect Secret-Sharing",
+    "source_url": "https://eprint.iacr.org/2026/2145",
+    "pdf_sha256": "21598fe9ed8abb07c7f063d94420332dff1172b184fa48c9d22918c7c3c2e3c5",
+    "route": "matched_claim",
+    "query": "how can one prove concentration of a weighted sum with pairwise dependence using fractional covers or Efron Stein inequality and the law of total variance?",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "2b6292ea6b0486e566a9c89dc184ec5e69002209f5c56e7153067a3e27757804",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2145/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=17"
+  },
+  {
+    "id": "2026/2145",
+    "title": "Fully Anonymous Perfect Secret-Sharing",
+    "source_url": "https://eprint.iacr.org/2026/2145",
+    "pdf_sha256": "21598fe9ed8abb07c7f063d94420332dff1172b184fa48c9d22918c7c3c2e3c5",
+    "route": "matched_claim",
+    "query": "how can one prove concentration of a weighted sum with pairwise dependence using fractional covers or Efron Stein inequality and the law of total variance?",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "2b6292ea6b0486e566a9c89dc184ec5e69002209f5c56e7153067a3e27757804",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2145/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=18"
+  },
+  {
+    "id": "2024/338",
+    "title": "Tight Indistinguishability Bounds for the XOR of Independent Random Permutations by Fourier Analysis",
+    "source_url": "https://eprint.iacr.org/2024/338",
+    "pdf_sha256": "c747f4e576edc288181eef0015d68065d5e89867985c6df6d6b661ff3aa3fdfd",
+    "route": "matched_claim",
+    "query": "how can one prove concentration of a weighted sum with pairwise dependence using fractional covers or Efron Stein inequality and the law of total variance?",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "d6fb3104495031d5d0ee76ae56b0583896d7ea96300ec83ee032c6adb0aa058d",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2024/338/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=5"
+  },
+  {
+    "id": "2026/321",
+    "title": "Sliced Rényi Pufferfish Privacy: Tractable Privatization Mechanism and Private Learning with Gradient Clipping",
+    "source_url": "https://eprint.iacr.org/2026/321",
+    "pdf_sha256": "f104b8ba170f78edde0d616b1b569098833501a4f6a1ededf478c158a8ce30a7",
+    "route": "matched_claim",
+    "query": "maximal coupling of two finite probability distributions exactly total variation distance probability of disagreement and hybrid marginal coupling",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "805bafb9c3ff846065dbdc56457bed7ecc7b8c2282447d4d0b91ce81730fa3f9",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/321/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=36"
+  }
+]
