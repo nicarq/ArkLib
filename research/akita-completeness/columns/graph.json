@@ -1,0 +1,172 @@
+{
+  "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+  "queries": {
+    "tail": {
+      "query": "tight decryption failure probability of lattice convolution correlated coefficients conditioning on the norm using convex order or moment generating function",
+      "ids": [
+        "2026/2250",
+        "2026/1022",
+        "2026/1924",
+        "2026/1350",
+        "2024/732",
+        "2026/2964",
+        "2026/2970",
+        "2026/3249",
+        "2024/1979",
+        "2026/1642",
+        "2026/2321",
+        "2026/2891",
+        "2018/1089",
+        "2026/3274",
+        "2025/1583",
+        "2026/2357"
+      ]
+    },
+    "sign": {
+      "query": "how to bound tail for sums of independent Rademacher random variables sharper than Hoeffding using exponential tilting and local anti concentration",
+      "ids": [
+        "2026/311",
+        "2026/2032",
+        "2026/1719",
+        "2024/200",
+        "2026/2146",
+        "2023/1602",
+        "2026/398",
+        "2026/2117",
+        "2017/480",
+        "2026/1531",
+        "2026/3338",
+        "2026/1996",
+        "2026/321",
+        "2023/1460",
+        "2026/126",
+        "2026/1550"
+      ]
+    },
+    "sparse": {
+      "query": "random negacyclic convolution sparse weight signed vector lattice folding coefficient bound norm overflow completeness",
+      "ids": [
+        "2024/1964",
+        "2026/1809",
+        "2025/1905",
+        "2026/242",
+        "2026/1272",
+        "2026/2121",
+        "2024/257",
+        "2026/2964",
+        "2026/721",
+        "2026/2853",
+        "2025/1644",
+        "2025/1220",
+        "2020/518",
+        "2019/973",
+        "2023/604",
+        "2026/2500"
+      ]
+    },
+    "cond": {
+      "query": "correlated decryption failure probability error distribution grouped by weight and sum of squares conditioning on shared noise",
+      "ids": [
+        "2026/2250",
+        "2025/1382",
+        "2026/1924",
+        "2026/1350",
+        "2026/656",
+        "2026/1022",
+        "2026/1701",
+        "2025/2218",
+        "2026/795",
+        "2025/2259",
+        "2026/1098",
+        "2024/835",
+        "2025/648",
+        "2024/1741",
+        "2024/805",
+        "2026/2078"
+      ]
+    },
+    "tilt": {
+      "query": "sharp bounds for a sum of symmetric bounded random variables Berry Esseen exponential tilting saddle point lattice cryptography",
+      "ids": [
+        "2017/480",
+        "2025/1236",
+        "2022/1341",
+        "2019/1436",
+        "2015/483",
+        "2026/2180",
+        "2007/432",
+        "2015/1132",
+        "2026/1350",
+        "2024/1781",
+        "2025/986",
+        "2025/376",
+        "2026/2761",
+        "2025/613",
+        "2024/1495",
+        "2026/847"
+      ]
+    },
+    "occ": {
+      "query": "moment generating function for sampling without replacement fixed Hamming weight hypergeometric tail upper bound Chernoff concentration",
+      "ids": [
+        "2026/2712",
+        "2026/1719",
+        "2024/1020",
+        "2025/1583",
+        "2023/1755",
+        "2026/1134",
+        "2026/2680",
+        "2026/2436",
+        "2026/321",
+        "2026/2902",
+        "2024/548",
+        "2023/739",
+        "2025/2180",
+        "2026/311",
+        "2019/1287",
+        "2026/2287"
+      ]
+    },
+    "catalog": {
+      "query": "provable tight lattice decryption failure bounds signed summands concentration tail",
+      "ids": [
+        "2026/1924",
+        "2026/2250",
+        "2026/1022",
+        "2026/1350",
+        "2025/1997",
+        "2019/1392",
+        "2026/1658",
+        "2026/3104",
+        "2024/835",
+        "2026/3274"
+      ]
+    }
+  },
+  "sources": {
+    "2026/2032": {
+      "title": "Tight Constants in Talagrand's Boolean Convolution Inequality",
+      "route": "matched_claim",
+      "source_url": "https://eprint.iacr.org/2026/2032",
+      "pdf_sha256": "7abb65842994745018a34887b1af40f2157a0165022c5717e7e0713eae9d2fa7",
+      "claim_id": "cdad44573f885ce8cfd4f60048536f5d706049154b408d4526c06ee256a5368c",
+      "pdf_page": 39
+    },
+    "2022/1341": {
+      "title": "LaBRADOR: Compact Proofs for R1CS from Module-SIS",
+      "route": "matched_claim",
+      "source_url": "https://eprint.iacr.org/2022/1341",
+      "pdf_sha256": "87b99030c9cc11d922ebcb7cc475a5f44ccb20188ec18b1442c2d8f45412e581",
+      "claim_id": "c966ef8095d0f4592bcd34e463788b877ba62b5e85e292a3246e0323ba4f9610",
+      "pdf_page": 31
+    },
+    "2026/1924": {
+      "title": "Decryption-Failure Rate with Multidimensional Lattice Decoders: Unified Framework, Theory Refinement, and More Accurate Evaluation",
+      "route": "matched_claim",
+      "source_url": "https://eprint.iacr.org/2026/1924",
+      "pdf_sha256": "0d0a3090c3949b12b61965d67607bd956de10ca0d13f72e2a77e311af8b33a54",
+      "claim_id": "7a0c30f0aba18f79426edab2e51ee57eb128e07189f2b15d6d33bbaba07d6e2c",
+      "pdf_page": 10
+    }
+  }
+}

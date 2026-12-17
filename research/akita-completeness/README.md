@@ -2,6 +2,10 @@
 
 Private research record, updated 17 December 2026. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## Column energy and L3 rejection
+
+The [column calculation](columns/README.md) puts the rejection probability below 0.360800 at a common column energy limit of 46,000. At 51,500 the probability of exhausting 4,096 fresh attempts is below $2^{-50}$. Across honest histories it removes the supported low digits and 90 T2 images together. For every fixed root, the joint probability of reaching and exhausting L3 is at most the chance of reaching it with squared excess above one billion plus $2^{-21}$. All eleven replays are below a tenth of this cutoff. The distribution of the excess remains open.
+
 ## Joint concentration after the carry
 
 The [two-plane analysis](digits/README.md) bounds the low and middle energies and their overlap in one event. In the parity case the limits are 25, 35 and 1,024, with joint failure below $2^{-20}$ including selection and reaching L3. A [root-only criterion](digits/argument.md#root-only-guarantees) covers varying entries in a common source plane. Weaker estimates allow identical setup images or restrict the sum to supported positions. The full L3 rejection score and the uncovered part of arbitrary roots remain open.

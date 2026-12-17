@@ -1,0 +1,49 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Matched all twelve Lean axiom lists.
+signs.txt: OK
+scope	base0	at0	last0	base1	at1	last1	thresholds	image_charge_ppm	low_bits	image_bits	uniform_bits	proposal_ppm	retry_bits	joint_bits
+all	277627415	45851	89466	670375402	50051	93966	0=2244142557,16=2978634214,32=3481889584,64=4305899469	47327	24	27	24	907796	571	21
+tail	275916102	45301	80764	666095666	50301	85264	0=3019029560,16=3726851070,32=4227828196,48=4647206722,64=5057163591	161943	23	25	23	980225	118	20
+Checked Lean coverage, exact signed laws, sampling and both column inequalities.
+energy	previous_ppb	current_ppb
+38000	98075649	56346866
+43000	377241941	191214532
+46000	760181234	360799525
+50000	1750854367	762697226
+51000	2120535429	909442754
+51500	2332743560	991483779
+52000	2558463827	1077138577
+Schedule fixed. Response radices and depths [(8, 6), (16, 3), (16, 3), (32, 2)]
+signed active 17
+dense active 19
+single active 13
+left active 15
+right active 14
+zero active 14
+constant projected rank 30
+constant projected rank 30
+constant active 30
+constant-shift active 30
+alternating projected rank 30
+alternating projected rank 30
+alternating active 30
+alternating-shift active 30
+field projected rank 30
+field projected rank 30
+field active 30
+field-shift active 30
+scatter6 active 27
+scatter56 active 30
+case	old_ppm	new_ppm	low_cells	all_excess2	all_peak	tail_excess2	tail_peak
+signed	10858	7039	0	0	0	-	-
+dense	43137	24436	0	272484	522	-	-
+single	1324	998	0	0	0	-	-
+left	3091	2185	0	0	0	-	-
+right	2633	1854	0	0	0	-	-
+zero	3832	2633	0	0	0	-	-
+scatter6	306838	151264	1024	4592968	1310	990922	654
+scatter56	575793	274953	1024	56128920	1925	-	-
+constant	593479	282424	1024	87872956	2764	37147993	1581
+alternating	602829	286346	1024	90001405	2479	33934492	1961
+field	602817	286130	1024	77115153	2140	31200495	1623
+Matched eleven physical witness hashes, both residual tests and the scalar price table.
