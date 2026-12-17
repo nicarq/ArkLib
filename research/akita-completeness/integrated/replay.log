@@ -1,0 +1,19 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Verified five upstream modules by SHA-256 and staged the local retry lemma.
+Checked 42 local theorems. All use only standard Lean axioms.
+test_colex_threshold (__main__.Checks.test_colex_threshold) ... ok
+test_common_limits (__main__.Checks.test_common_limits) ... ok
+test_fail_closed_before_staging (__main__.Checks.test_fail_closed_before_staging) ... ok
+test_first_hit_and_exhaustion (__main__.Checks.test_first_hit_and_exhaustion) ... ok
+test_holdout (__main__.Checks.test_holdout) ... ok
+test_joint_bound (__main__.Checks.test_joint_bound) ... ok
+test_masses_and_log_mgf (__main__.Checks.test_masses_and_log_mgf) ... ok
+test_reject_bad_cap (__main__.Checks.test_reject_bad_cap) ... ok
+test_shared_nonce (__main__.Checks.test_shared_nonce) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.414s
+
+OK
+Recomputed all six scores and matched the frozen input and output hashes.
+Checked both tilts, the two-moment bound and the joint estimates.

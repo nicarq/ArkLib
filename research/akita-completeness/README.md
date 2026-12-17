@@ -2,6 +2,10 @@
 
 Private research record, 15 December 2026. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## Shared nonce and energy after selection
+
+[The integrated proof and six-case check](integrated/README.md) improve the previous conditional bound to **99.9893%** on qualifying observation classes at the same 73,231 bytes. The [Lean theorem](integrated/Integrated.lean#L85) carries the cost of the first successful nonce into the L4 energy estimate and permits arbitrary dependence between the rejection events for individual positions. The sixth setup exceeded 96 of the fixed column limits and the original variance limit. Its own exponential-moment calculation passed, and a [joint test of the mean and variance](integrated/Admission.lean#L75) proves enough margin. All six cases share one aligned root. Coverage for arbitrary honest roots and prefixes remains open.
+
 ## Aligned digits with a missing row
 
 The [aligned calculation](aligned/argument.md) handles the other deliberately failed sparse example. The row that must be zero contributes zero energy. By preserving the earlier products while varying the remaining setup, 164 independent images cover 496 of 512 response positions. The other 16 can be charged their maximum. Under the [specific observation, rank, moment and sampler conditions](aligned/projection.md) the common lower bound for live rank and both nonce searches is 99.9878%. The five records include the original calculation and four new setups on the same root. The [replay](aligned/review.md) and [survey of five Lean repositories](aligned/fragments/README.md) include new checks for finite retries and conditional exponential moments. This is a conditional two-fold result at 73,231 bytes. The original all-prefix question remains open.
