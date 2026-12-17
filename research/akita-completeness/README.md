@@ -2,6 +2,10 @@
 
 Private research record, 15 December 2026. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## Reach-weighted costs and a signed witness
+
+The [new proof](reach/README.md) bounds the actual retry probability using a square and the conditional second moment of the last opening. It gives **99.9905% conditional success** for live rank and both nonce searches under either of two stated moment bounds. The six earlier cases and [one paired mixed-sign witness](reach/signed.tsv) pass the numerical checks. The paired witness holds the original setup and support fixed and changes 28 signs. The [progress assessment](reach/progress.md) separates this gain from what remains open. For each honest request, [equation (154)](refs/akita.txt#L4526) needs the probability of reaching each class and exhausting its attempts. The mass of omitted histories is unknown.
+
 ## Shared nonce and energy after selection
 
 [The integrated proof and six-case check](integrated/README.md) improve the previous conditional bound to **99.9893%** on qualifying observation classes at the same 73,231 bytes. The [Lean theorem](integrated/Integrated.lean#L85) carries the cost of the first successful nonce into the L4 energy estimate and permits arbitrary dependence between the rejection events for individual positions. The sixth setup exceeded 96 of the fixed column limits and the original variance limit. Its own exponential-moment calculation passed, and a [joint test of the mean and variance](integrated/Admission.lean#L75) proves enough margin. All six cases share one aligned root. Coverage for arbitrary honest roots and prefixes remains open.
