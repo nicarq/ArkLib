@@ -2,6 +2,10 @@
 
 Private research record, updated 17 December 2026. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## Fewer observations of the shared setup
+
+The [result and weighted assessment](residual/README.md) give two new sufficient conditions for the 136-image bound. An [aligned two-row test](residual/aligned.md) treats dense roots with distinct columns, including a polynomial family. [Late setup variations](residual/late.md) address an example where fixing all the root images makes joint uniformity of the ten outputs impossible. The replacement also permits [identical compression bands](residual/late.md#dependent-rows-and-identical-bands). [Linear relations](residual/relations.md) cover the twelve-pattern example below. The universal count remains 126 at the original 73,231 bytes.
+
 ## Opposite signs and identical later rows
 
 The [new tests and weighted assessment](strips/README.md) cover the two previous controls at the original proof size. [Using opposite signs](strips/sign.md) bounds the number of field coordinates that survive after removing the openings. [Combining positions across rows](strips/within.md) covers inputs with identical later rows, including an example with eleven independent earlier matrix patterns. The [group search](strips/groups.log) also identifies a twelve-dimensional example it cannot cover. The universal count remains 126 images.

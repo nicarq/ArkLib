@@ -1,0 +1,6 @@
+active scalar entries 2621440 columns 2560 distinct rows 505
+root rank 505 tail rank 17 rank lost per component 488
+root bytes d79e5b3148a9983e75bebb667e5718e3c38e8d7a74d25170f64dde2a04b7c412
+rejected root mismatch
+rejected compression mismatch
+rejected response mismatch

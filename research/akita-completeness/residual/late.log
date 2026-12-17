@@ -1,0 +1,7 @@
+272 independent images, 2720 ten-plane pieces, big addresses 1034 through 1407
+first necessary root row 709 at digit 9, last 1023, ordinary degree range 0 through 510
+energy 10 427000 207 95
+scalar dimension charge 620 last codimension 53 rank failure under 2^-135, joint 136-image tail under 2^-89
+polynomial dimension charge 624 last codimension 49 rank failure under 2^-135, joint 136-image tail under 2^-89
+diagonal control fails the original ten row tests and meets all ten new tests
+two finite replacements matched on good inputs, retaining the changed slot breaks replacement

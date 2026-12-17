@@ -1,0 +1,9 @@
+local rows [32, 32, 24, 16, 24, 32, 32, 24, 16, 24] minimum quotient dimension 10
+rank 75 suffices at every offset, rank 74 does not imply the dimension inequality
+1024 distinct rows, 2560 distinct columns, scalar bytes d789f1b5573eaf9bbe81a019ba8f378126bd1d9c8872b83d070bcd4b7fcaaef3
+energy 10 427000 207 95
+stride 4 rank loss per factor 159 projected ranks at most [18, 18, 18, 18, 8, 8, 8, 8, 8, 8]
+ordinary cost 4599 regular cap 22 first cap 19 136-image tail below 2^-89
+stride 8 rank loss per factor 79 projected ranks at most [14, 14, 14, 14, 4, 4, 4, 4, 4, 4]
+ordinary cost 6646 regular cap 18 first cap 15 136-image tail below 2^-89
+rejected wider losses for polynomial case

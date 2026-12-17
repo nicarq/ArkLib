@@ -1,0 +1,123 @@
+[
+  {
+    "id": "2026/1552",
+    "title": "BORG: Extendable Distributed Vector Commitments from Reconfigurable Erasure Codes",
+    "source_url": "https://eprint.iacr.org/2026/1552",
+    "pdf_sha256": "9645aac44c00008ca186da10c1e8ff80ac7094ad1b92bd29d61ebba1ab02cb65",
+    "route": "matched_claim",
+    "query": "linear repair matrix regenerating codes interference alignment cancel helper equations exact repair common linear combinations",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "2845e9fa336d73634ccafb909e2338f4594d750d563bfe6559475354e8606b44",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/1552/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=15"
+  },
+  {
+    "id": "2023/1012",
+    "title": "Arithmetic Sketching",
+    "source_url": "https://eprint.iacr.org/2023/1012",
+    "pdf_sha256": "f55e6c597ec1dfdc3c9809409f9f25b4b4db91b3201a4c13f6df2ea939a3bb88",
+    "route": "matched_claim",
+    "query": "Which papers recover a symbol of a linear secret sharing scheme by recombining shares with the same linear form, dual codeword reconstruction?",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "ba6572c4c6b212d61cb00ce15b9fb70f9d656f9aa7a31dac615cb395b857a096",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2023/1012/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=40"
+  },
+  {
+    "id": "2026/2106",
+    "title": "Couplet: Multivariate Polynomial Commitments with Two-Group-Element Openings",
+    "source_url": "https://eprint.iacr.org/2026/2106",
+    "pdf_sha256": "c7883ef21ba4367d71abfbc95bb5260376f39405a70fd0217fb792b84de0b75c",
+    "route": "matched_claim",
+    "query": "How do proof systems exploit a shared evaluation point for many multilinear openings, partial evaluations, linearity?",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "8fe354015b1d49c88a5cf7c40150f679a22a5d7e3c0d455e6c9ba8a34a0e7ab9",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2106/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=6"
+  },
+  {
+    "id": "2025/1903",
+    "title": "Serval: Slack-Free ℓ2-Sound Polynomial Commitments from Lattices",
+    "source_url": "https://eprint.iacr.org/2025/1903",
+    "pdf_sha256": "f20f72fab858c4cbe00033e721349adc68528bc1250815a48a6d2df321b4cca4",
+    "route": "matched_claim",
+    "query": "homomorphic linear forms polynomial commitments linear combination batching proof single point opening evaluation folding lattices linearity",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "46b31a25dc493db355ae9badddacfc11936f90c70aa568306e7d5cfeafb0219e",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2025/1903/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=41"
+  },
+  {
+    "id": "2024/1293",
+    "title": "Greyhound: Fast Polynomial Commitments from Lattices",
+    "source_url": "https://eprint.iacr.org/2024/1293",
+    "pdf_sha256": "cec9aa888c5a26733b78d61e5002265b6bc44571d43d94fc4d70b70511ce1cf9",
+    "route": "matched_claim",
+    "query": "homomorphic linear forms polynomial commitments linear combination batching proof single point opening evaluation folding lattices linearity",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "c3ef47d145c6d9b3d93ace08aa43cbbc3b895b5c6ca03c54020678748c5cdfb5",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2024/1293/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=15"
+  },
+  {
+    "id": "2025/917",
+    "title": "Jagged Polynomial Commitments (or: How to Stack Multilinears)",
+    "source_url": "https://eprint.iacr.org/2025/917",
+    "pdf_sha256": "7b857f02028623ce54fb69fafed0216dafa1ef7c5f56351ed0444f0ceafee534",
+    "route": "matched_claim",
+    "query": "How do proof systems exploit a shared evaluation point for many multilinear openings, partial evaluations, linearity?",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "f4f36522981cc5ce23c0070fcc92167c032afbd41a11d2851bcae3b32c0a5a80",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2025/917/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=8"
+  },
+  {
+    "id": "2026/1983",
+    "title": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+    "source_url": "https://eprint.iacr.org/2026/1983",
+    "pdf_sha256": "f35c9a3ae56b515789ab8ce90267d34f60785454ef0c75bfcf1470712278d5b5",
+    "route": "matched_claim",
+    "query": "norm growth across folds witness folding completeness honest rejection lattice polynomial commitments Akita carry",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "93127771dea003ff147670d4d7be1da3eac708a396a1b401c0f2bc2c417d4390",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=60"
+  },
+  {
+    "id": "2025/1912",
+    "title": "Quasar: Sublinear Multi-Cast Commitment Mixing in Recursive Accumulation",
+    "source_url": "https://eprint.iacr.org/2025/1912",
+    "pdf_sha256": "e9b39282c70443ce3f0f912585213e7f097b9982c21a7b3469db38f3021f0aa2",
+    "route": "matched_claim",
+    "query": "polynomial identity testing rank matrix random independent evaluation Schwartz Zippel minors compression",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "37e97bc662bf495e7001a09eb181265f9ae29e9130135e6157d35d5f7afd768a",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2025/1912/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=8"
+  },
+  {
+    "id": "2023/1719",
+    "title": "MQ on my Mind: Post-Quantum Signatures from the Non-Structured Multivariate Quadratic Problem",
+    "source_url": "https://eprint.iacr.org/2023/1719",
+    "pdf_sha256": "88ed493fd2a24d8ce9d10591100b6ad06568faa64305f3dbac5ba88b96d6de8c",
+    "route": "matched_claim",
+    "query": "polynomial identity testing rank matrix random independent evaluation Schwartz Zippel minors compression",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "04f49182b9a63c329f1b6e2f4d8076ec60d5bfda9b35ebdd9811a3bf6ce048e0",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2023/1719/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=5"
+  },
+  {
+    "id": "2025/1852",
+    "title": "A Gaussian Leftover Hash Lemma for Modules over Number Fields",
+    "source_url": "https://eprint.iacr.org/2025/1852",
+    "pdf_sha256": "310fdac6a7ad3329e09020f26dca1ecc0ab0af4eff6374c948babd95449658db",
+    "route": "matched_claim",
+    "query": "random matrix rank random small entries leftover hash lemma bijective masking random subspace statistical hiding lattice",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "6404cae56bcb37e1e85a6cc8f806d6665004efefd09a15aac72d9b8b3fce7457",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2025/1852/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=16"
+  },
+  {
+    "id": "2022/1690",
+    "title": "LUNA: Quasi-Optimally Succinct Designated-Verifier Zero-Knowledge Arguments from Lattices",
+    "source_url": "https://eprint.iacr.org/2022/1690",
+    "pdf_sha256": "1064f0937de360ed1ab0de5123df1c2cf1fc43e93f8d2d92f9520fceca5014e0",
+    "route": "matched_claim",
+    "query": "random matrix rank random small entries leftover hash lemma bijective masking random subspace statistical hiding lattice",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "c54fde6e14bf82684155626383e6d5d96bf0c0257f47daf65ba9bcf17983ee35",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2022/1690/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=5"
+  }
+]

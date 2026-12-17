@@ -1,0 +1,19 @@
+27 positions 216 independent rows scalar and polynomial caps 7 none
+28 positions 224 independent rows scalar and polynomial caps 17 none
+29 positions 232 independent rows scalar and polynomial caps 27 none
+30 positions 240 independent rows scalar and polynomial caps 37 6
+31 positions 248 independent rows scalar and polynomial caps 47 16
+32 positions 256 independent rows scalar and polynomial caps 57 26
+33 positions 264 independent rows scalar and polynomial caps 67 36
+34 positions 272 independent rows scalar and polynomial caps 77 46
+24 positions per band cannot supply 2048 columns from ten planes
+seven missing positions per band leave 216 rows and last codimension 109 when t=0
+1 distinct nonzero bands, minimum retained positions at t=0 4 7
+2 distinct nonzero bands, minimum retained positions at t=0 8 11
+3 distinct nonzero bands, minimum retained positions at t=0 11 14
+4 distinct nonzero bands, minimum retained positions at t=0 14 17
+5 distinct nonzero bands, minimum retained positions at t=0 17 20
+6 distinct nonzero bands, minimum retained positions at t=0 20 23
+7 distinct nonzero bands, minimum retained positions at t=0 24 27
+8 distinct nonzero bands, minimum retained positions at t=0 27 30
+five equal nonzero bands and three zero bands, four independent rows, codimension 61

@@ -1,0 +1,11 @@
+twelve row rank 8 helper ranks [(5, 17), (5, 17), (5, 17), (5, 17), (5, 17), (5, 17), (5, 17), (5, 17)] outputs 10
+first residue tail differences span all root rows
+targets 42 late helpers used 195
+seven row rank 7 helper ranks [(59, 59), (59, 59), (59, 59), (59, 59), (59, 59), (59, 59), (59, 59), (59, 59)] outputs 10
+targets 10 late helpers used 590
+nine row rank 9 helper ranks [(69, 77), (69, 77), (69, 77), (69, 77), (69, 77), (69, 77), (69, 77), (69, 77)] outputs 10
+targets 42 late helpers used 2898
+ten row rank 10 helper ranks [(69, 86), (69, 86), (69, 86), (69, 86), (69, 86), (69, 86), (69, 86), (69, 86)] outputs 10
+targets 42 late helpers used 2898
+eleven row rank 11 helper ranks [(69, 88), (69, 88), (69, 87), (69, 87), (69, 85), (69, 85), (69, 87), (69, 88)] outputs 0
+wrong weights, wrong offsets and missing chunks rejected

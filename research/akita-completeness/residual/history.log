@@ -1,0 +1,38 @@
+occupied 2621440 nonzero entries
+root 292f8211b1b5c8c80324929d97d33264d901aba98732a33fad141c95d7f45d9f
+masks 4490fb0229413610759587ec4be04e15d709f3c6083f6ec38b2dae319ed292fa
+20 matched response positions, 13 nonzero
+1280 equal compression pieces, 20 packed input groups
+twelve 5605 nonzero entries
+root 89c043e91f75c7b31fe60712a975a0776ec71c7f582fb6e29c94e43cf78789fa
+masks 4490fb0229413610759587ec4be04e15d709f3c6083f6ec38b2dae319ed292fa
+40 nonzero translations, 3696 nonzero digit differences
+42 openings and 336 raw bands cancelled
+ten 10240 nonzero entries
+root e4770e7becdc53bf34f913039ae9ace166496ac952e0ac0ea4185f3cf155d927
+masks 4490fb0229413610759587ec4be04e15d709f3c6083f6ec38b2dae319ed292fa
+40 nonzero translations, 3696 nonzero digit differences
+42 openings and 336 raw bands cancelled
+seven 7168 nonzero entries
+root 3619606dc76f0b66096e4287cf3544632482508c341a0f29679b91f34b14d64f
+masks 4490fb0229413610759587ec4be04e15d709f3c6083f6ec38b2dae319ed292fa
+0 nonzero translations, 880 nonzero digit differences
+10 openings and 80 raw bands cancelled
+available and raw rank by residue [(92, 88), (92, 88), (92, 88), (93, 88), (90, 88), (91, 88), (93, 88), (93, 88)]
+surplus 32 opening pages 7 remaining relations 25
+40 targets and 2 extra equations, piece 319 determinant 2288215064
+eleven 11264 nonzero entries
+root bb8f1b643bd70e86d79f3be953f92943343d8159c97444cbc3872dab27368644
+masks 4490fb0229413610759587ec4be04e15d709f3c6083f6ec38b2dae319ed292fa
+sample and leading determinants are units on both factors
+42 nonzero translations, 3696 nonzero digit differences
+42 openings and 336 raw bands cancelled
+aligned 2621440 nonzero entries
+root 775987dd543c26d7d00397e83bed7b36b3aabfc11d36b3dc94470f930549d18d
+masks 4490fb0229413610759587ec4be04e15d709f3c6083f6ec38b2dae319ed292fa
+84 raw responses recovered from aligned digits, 16 packed groups, all ten projections
+late 2621440 nonzero entries
+root 77f110031f6ebf60b6dc63644cb86c5473f2bd065a8328df401024fe951078c4
+masks 4490fb0229413610759587ec4be04e15d709f3c6083f6ec38b2dae319ed292fa
+all 1023 root differences fixed, 2720 late pieces, rank 4 to 2052
+2048 independent coefficient directions modulo the ordinary opening
