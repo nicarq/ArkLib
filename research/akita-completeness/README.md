@@ -2,13 +2,17 @@
 
 Private research record, 15 December 2026. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## Aligned digits with a missing row
+
+The [aligned calculation](aligned/argument.md) handles the other deliberately failed sparse example. The row that must be zero contributes zero energy. By preserving the earlier products while varying the remaining setup, 164 independent images cover 496 of 512 response positions. The other 16 can be charged their maximum. Under the [specific observation, rank, moment and sampler conditions](aligned/projection.md) the common lower bound for live rank and both nonce searches is 99.9878%. The five records include the original calculation and four new setups on the same root. The [replay](aligned/review.md) and [survey of five Lean repositories](aligned/fragments/README.md) include new checks for finite retries and conditional exponential moments. This is a conditional two-fold result at 73,231 bytes. The original all-prefix question remains open.
+
 ## Fully occupied high row
 
-The [consecutive-block calculation](consecutive/argument.md) recovers the 25 high images lost by freezing the B0 reads of blocks 29–34. It preserves all 511 earlier product coefficients. The [Lean count](consecutive/Projection.lean) handles matrices depending on that observed product. All eight fully covered B0 windows and one fresh draw per window passed the conditional tests. On the [specified observation classes](consecutive/projection.md), full image rank and both nonce searches have joint probability at least 99.9037% under the earlier ideal assumptions. This covers the original failed consecutive example while leaving the aligned example and unconditional completeness open. The 73,231-byte proof profile is unchanged. [Replay and scope](consecutive/review.md).
+The [consecutive-block calculation](consecutive/argument.md) recovers the 25 high images lost by freezing the B0 reads of blocks 29–34. It preserves all 511 earlier product coefficients. The [Lean count](consecutive/Projection.lean) handles matrices depending on that observed product. All eight fully covered B0 windows and one fresh draw per window passed the conditional tests. On the [specified observation classes](consecutive/projection.md), full image rank and both nonce searches have joint probability at least 99.9037% under the earlier ideal assumptions. The aligned example is treated separately above. Unconditional completeness remains open. The 73,231-byte proof profile is unchanged. [Replay and scope](consecutive/review.md).
 
 ## Moving the sparse root
 
-The [placement result](moving/argument.md) allows six varying block labels, 56 signed digit locations and collisions across blocks. For the specified random placement and ideal point law, the mass of reaching $S_2$ with any of four designated rows missing is below 0.1118%. On early observation classes passing the [separate rank and energy conditions](moving/energy.md), full image rank and both L3 and L4 nonce searches succeed jointly with probability at least 99.8511%. The first estimate gives no bound on the frequency of all the other conditions. Four of eight initial draws passed, all eight passed after refining the certificate on those same inputs, and all four further draws passed the frozen method. Two deliberate placements still fail the certificate. The [verification record](moving/review.md) includes the original failures and 14 Lean lemmas. The 73,231-byte schedule is unchanged.
+The [placement result](moving/argument.md) allows six varying block labels, 56 signed digit locations and collisions across blocks. For the specified random placement and ideal point law, the mass of reaching $S_2$ with any of four designated rows missing is below 0.1118%. On early observation classes passing the [separate rank and energy conditions](moving/energy.md), full image rank and both L3 and L4 nonce searches succeed jointly with probability at least 99.8511%. The first estimate gives no bound on the frequency of all the other conditions. Four of eight initial draws passed, all eight passed after refining the certificate on those same inputs, and all four further draws passed the frozen method. Two deliberate placements failed this earlier certificate. Both now have separate analyses above. The [verification record](moving/review.md) includes the original failures and 14 Lean lemmas. The 73,231-byte schedule is unchanged.
 
 ## Nonzero early opening selectors
 
@@ -131,6 +135,7 @@ The open question is the probability of the remaining dense histories, especiall
 Run from this directory with Python 3, Rust with rustc, Bash, shasum, diff, Lean 4.36.0 and an existing compatible Mathlib build. Replays read the saved public inputs, compare exact generated records and run the tests and Lean files. There is no network fetch. Set MATHLIB_PACKAGES to the Lake packages directory and LEAN_EXE to the Lean executable to override the local defaults in [lean-check.sh](lean-check.sh).
 
     shasum -a 256 -c manifest.sha256
+    bash aligned/replay.sh --quick
     bash replay.sh
     bash witness/replay.sh
     bash reachability/replay.sh
@@ -138,4 +143,4 @@ Run from this directory with Python 3, Rust with rustc, Bash, shasum, diff, Lean
 
 [Covariance replay log](results/replay.log), [witness replay log](witness/results/replay.log) and [reachability replay log](reachability/replay.log) record the completed checks. The Lean files check the finite comparison, geometric cancellation and Gram implication. The analytical proof, the concrete enumerations and the relation to the sampler still require review outside Lean. The two covariance implementations share the mathematical argument. The grid correction and the unsuccessful coarse-mesh check are preserved in the verification record.
 
-[Public references](refs.md) include the preprint, IACR search leads, the Graphify result and the pinned Akita source revision. [Additional witness snapshots](witness/input/paths.txt) come from the same revision. The saved source snapshots are read as data. No Git metadata, push, PR, or message to the authors was created by this investigation.
+[Public references](refs.md) include the preprint, IACR search leads, the Graphify result and the pinned Akita source revision. [Additional witness snapshots](witness/input/paths.txt) come from the same revision. The saved source snapshots are read as data. The research archive is preserved on a private local branch. Nothing was pushed or sent to the authors.

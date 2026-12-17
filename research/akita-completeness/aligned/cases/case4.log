@@ -1,0 +1,76 @@
+high 5 root 983270775 cols 512 rank 13/17
+high 5 root 3311696422 cols 512 rank 13/17
+high 6 root 983270775 cols 480 rank 13/17
+high 6 root 3311696422 cols 480 rank 13/17
+high 7 root 983270775 cols 1024 rank 17/17
+high 7 root 3311696422 cols 1024 rank 17/17
+high 8 root 983270775 cols 1024 rank 17/17
+high 8 root 3311696422 cols 1024 rank 17/17
+high 9 root 983270775 cols 1024 rank 17/17
+high 9 root 3311696422 cols 1024 rank 17/17
+excluded 35 65 96 105 126 146 275 286
+fresh 77
+active 0 1 2 3 6 7 8 9 10 11 12 14 15 23 27 28 29
+row 0 root 983270775 columns 672 dimension 13 keep 13
+row 0 root 3311696422 columns 672 dimension 13 keep 13
+lost 0 9 12 14 28
+row 1 root 983270775 columns 880 dimension 17 keep 17
+row 1 root 3311696422 columns 880 dimension 17 keep 17
+lost 1
+row 2 root 983270775 columns 1024 dimension 17 keep 17
+row 2 root 3311696422 columns 1024 dimension 17 keep 17
+lost 2
+row 3 root 983270775 columns 976 dimension 15 keep 15
+row 3 root 3311696422 columns 976 dimension 15 keep 15
+lost 3 12 14
+row 4 root 983270775 columns 1024 dimension 17 keep 17
+row 4 root 3311696422 columns 1024 dimension 17 keep 17
+lost 4
+row 5 root 983270775 columns 1024 dimension 17 keep 17
+row 5 root 3311696422 columns 1024 dimension 17 keep 17
+lost 5
+row 6 root 983270775 columns 1024 dimension 17 keep 17
+row 6 root 3311696422 columns 1024 dimension 17 keep 17
+lost 6
+row 7 root 983270775 columns 1024 dimension 17 keep 17
+row 7 root 3311696422 columns 1024 dimension 17 keep 17
+lost 7
+row 8 root 983270775 columns 1024 dimension 17 keep 17
+row 8 root 3311696422 columns 1024 dimension 17 keep 17
+lost 8
+row 9 root 983270775 columns 1024 dimension 17 keep 17
+row 9 root 3311696422 columns 1024 dimension 17 keep 17
+lost 9
+joint 164
+A2 5 bucket 6 columns 1024 images 17 plus 17 minus 17 pivots 17
+null 513 added 128 rank 128
+null 514 added 128 rank 256
+null 515 added 128 rank 384
+null 516 added 126 rank 510
+null 517 added 1 rank 511
+joint 2687 setup_words 131072
+A2 6 bucket 6 columns 1024 images 17 plus 17 minus 17 pivots 17
+null 7 added 128 rank 128
+null 8 added 128 rank 256
+null 9 added 128 rank 384
+null 10 added 127 rank 511
+joint 2687 setup_words 131072
+group 6 protect 0 outer 0 width 464 maps 96 pair 2 fixed 6 moving 6 scalar 1022/1022 reserve 25 margin 92
+paid 5 0 510 511
+paid 6 0 510 511
+group 2 protect 0 outer 0 width 368 maps 16 pair 1 fixed 6 moving 6 scalar 511/511 reserve 22 margin 276
+paid 4 0 510 511
+group 1 protect 0 outer 0 width 416 maps 0 pair 0 fixed 6 moving 5 scalar 0/0 reserve 19 margin 84
+group 3 protect 0 outer 0 width 512 maps 0 pair 0 fixed 6 moving 5 scalar 0/0 reserve 19 margin 276
+group 5 protect 0 outer 0 width 512 maps 128 pair 0 fixed 6 moving 5 scalar 4095/4095 reserve 51 margin 276
+paid 7 0 4094 4095
+group 4 protect 0 outer 0 width 512 maps 0 pair 0 fixed 6 moving 5 scalar 0/0 reserve 19 margin 276
+released 100
+group 0 protect 1 outer 0 width 256 maps 65539 pair 0 fixed 7 moving 4 scalar 2558/2558 reserve 39 margin 444
+paid 0 0 254 255
+paid 1 0 254 255
+paid 16 0 2047 2048
+released 99
+group 7 protect 0 outer 0 width 512 maps 65536 pair 0 fixed 6 moving 5 scalar 2048/2048 reserve 35 margin 276
+paid 16 0 2047 2048
+remaining 0 pass 1

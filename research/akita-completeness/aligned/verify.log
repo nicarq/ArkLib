@@ -1,0 +1,13 @@
+test_decimal (__main__.Checks.test_decimal) ... ok
+test_envelope (__main__.Checks.test_envelope) ... ok
+test_histogram (__main__.Checks.test_histogram) ... ok
+test_positions (__main__.Checks.test_positions) ... ok
+test_rank (__main__.Checks.test_rank) ... ok
+test_schedule (__main__.Checks.test_schedule) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.177s
+
+OK
+Checked all four exact tail tables, the recorded cases and eight Lean declarations.
+Verified 51 lifts and replayed three one-image changes with the early observations fixed.

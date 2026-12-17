@@ -1,0 +1,31 @@
+high 5 root 983270775 cols 512 rank 13/17
+high 5 root 3311696422 cols 512 rank 13/17
+high 6 root 983270775 cols 480 rank 13/17
+high 6 root 3311696422 cols 480 rank 13/17
+high 7 root 983270775 cols 1024 rank 17/17
+high 7 root 3311696422 cols 1024 rank 17/17
+high 8 root 983270775 cols 1024 rank 17/17
+high 8 root 3311696422 cols 1024 rank 17/17
+high 9 root 983270775 cols 1024 rank 17/17
+high 9 root 3311696422 cols 1024 rank 17/17
+excluded 35 65 96 105 126 146 275 286
+fresh 77
+active 0 1 2 3 6 7 8 9 10 11 12 14 15 23 27 28 29
+pre 0 released 100
+group 0 protect 0 outer 0 width 288 maps 65667 pair 1 fixed 6 moving 6 scalar 0/6653 reserve 17 margin -32
+local: d2 omit 3 6 9 10 12 14 27 28 count 11 d2 omit 3 6 9 10 12 14 27 28 count 11 maps 0-255 1-255 7-4095 16-2048
+pre 1 group 1 protect 0 outer 0 width 416 maps 0 pair 1 fixed 6 moving 6 scalar 0/0 reserve 19 margin 84
+local: d0 omit 9 12 14 28 count 13 d0 omit 9 12 14 28 count 13 maps
+pre 1 group 2 protect 0 outer 0 width 368 maps 16 pair 1 fixed 6 moving 6 scalar 0/511 reserve 18 margin 276
+local: d0 omit 2 3 6 10 27 count 12 d0 omit 2 3 6 10 27 count 12 maps 4-511
+pre 1 group 3 protect 0 outer 0 width 512 maps 0 pair 1 fixed 6 moving 6 scalar 0/0 reserve 19 margin 276
+local: d0 omit 9 12 14 28 count 13 d0 omit 9 12 14 28 count 13 maps
+pre 1 group 4 protect 0 outer 0 width 512 maps 224 pair 3 fixed 6 moving 7 scalar 0/5114 reserve 19 margin 172
+local: d0 omit 3 6 10 27 count 13 d0 omit 3 6 10 27 count 13 maps 5-511 6-508 7-4095
+pre 1 group 5 protect 0 outer 0 width 512 maps 128 pair 2 fixed 6 moving 6 scalar 0/4095 reserve 19 margin 276
+local: d0 omit 9 12 14 28 count 13 d0 omit 9 12 14 28 count 13 maps 7-4095
+pre 1 group 6 protect 0 outer 0 width 464 maps 96 pair 2 fixed 6 moving 6 scalar 0/1022 reserve 17 margin 92
+local: d0 omit 3 6 10 12 14 27 count 11 d0 omit 3 6 10 12 14 27 count 11 maps 5-511 6-511
+pre 1 released 99
+group 7 protect 0 outer 0 width 512 maps 65664 pair 2 fixed 6 moving 6 scalar 0/6143 reserve 19 margin 276
+local: d0 omit 9 12 14 28 count 13 d0 omit 9 12 14 28 count 13 maps 7-4095 16-2048

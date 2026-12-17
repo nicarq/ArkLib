@@ -1,0 +1,1613 @@
+{
+  "query": "honest witness short response subgaussian tail for shared sparse masks conditioned on successful rejection sampling",
+  "page": 1,
+  "limit": 4,
+  "total_results": 89,
+  "next_page": 2,
+  "next_page_url": "http://192.168.1.112:8765/v1/graph/search?q=honest+witness+short+response+subgaussian+tail+for+shared+sparse+masks+conditioned+on+successful+rejection+sampling&limit=4&page=2&snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+  "snapshot": "f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+  "coverage": {
+    "cohort": "superneo-plus-recent-iacr-9000-v1",
+    "papers": 9001,
+    "claims": 261563,
+    "status": "research preview"
+  },
+  "ranking": {
+    "method": "bm25+denseon+graph",
+    "rrf_k": 60,
+    "candidates_per_method": 100,
+    "starting_claims": 50,
+    "reserved_graph_papers": 0
+  },
+  "results": [
+    {
+      "rank": 1,
+      "id": "2026/1991",
+      "title": "Towards Practical Iterative Rejection Sampling: A Compact and Efficient Signature over Module Lattices",
+      "pdf_sha256": "d003a511870d0134015242946e0f15378ab3e029e8df900b9d41d76fff35a0fe",
+      "source_url": "https://eprint.iacr.org/2026/1991",
+      "download_url": "http://192.168.1.112:8765/v1/papers/2026/1991/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+      "route": "matched_claim",
+      "score_type": "claim_rrf",
+      "score": 0.03252247488101534,
+      "path": [],
+      "claims": [
+        {
+          "claim_id": "b73c3e4b8ea297e40ed3db0ec94fe7b89a49b1e8dc5394542992d4cefe964c7e",
+          "paper_id": "2026/1991",
+          "subject": "Towards Practical Iterative Rejection Sampling: A Compact and Efficient Signature over Module Lattices",
+          "relation": "describes",
+          "object": "iterative rejection sampling",
+          "attribution": "this paper",
+          "qualifiers": "Gärtner's cited framework handles sparse-challenge signs one at a time; local transitions can abort and, conditioned on success and Gaussian input, exactly preserve the target Gaussian.",
+          "evidence": [
+            {
+              "chunk_id": "4e042bed6edd7f8d6d8e076f3623d133d16da39666b77a1807735c65ae5928fc",
+              "page": 2,
+              "quote": "Gärtner [11] introduced an iterative rejection-sampling framework for compact Fiat– Shamir lattice signatures.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1991/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=2",
+              "source_page_url": "https://eprint.iacr.org/2026/1991.pdf#page=2"
+            },
+            {
+              "chunk_id": "4e042bed6edd7f8d6d8e076f3623d133d16da39666b77a1807735c65ae5928fc",
+              "page": 2,
+              "quote": "with the remaining probability, the transition outputs ⊥ and the signing attempt is restarted. The functions fv and gv are designed to enforce an exact distribution-preservation property: conditioned on success, if the input state follows the target Gaussian distribution, then so does the output state.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1991/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=2",
+              "source_page_url": "https://eprint.iacr.org/2026/1991.pdf#page=2"
+            }
+          ]
+        },
+        {
+          "claim_id": "348a165c5d4ce8030f6f239bc220aef44d91f059c683d65e93c2138298b4e6f7",
+          "paper_id": "2026/1991",
+          "subject": "Towards Practical Iterative Rejection Sampling: A Compact and Efficient Signature over Module Lattices",
+          "relation": "eliminates",
+          "object": "secret-dependent rejection in SHUTTLE's iterative sampling loop",
+          "attribution": "this paper",
+          "qualifiers": "Outer norm and encoding checks can still cause restarts; the reported overall restart probability is approximately 2^-30 for the concrete sets, dominated by modeled encoding overflow.",
+          "evidence": [
+            {
+              "chunk_id": "246b4d841d310abed67b3296940aa12ae08a55d3a9b0772e0a274bd49e19d7b1",
+              "page": 1,
+              "quote": "relegating restarts solely to public bounds and encoding checks (occurring with negligible probability ≈ 2 −30)",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1991/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=1",
+              "source_page_url": "https://eprint.iacr.org/2026/1991.pdf#page=1"
+            },
+            {
+              "chunk_id": "132c7cb12bba8d67911a61f4ea621d4572db61953fa2a4f71c1bd579b8853f73",
+              "page": 20,
+              "quote": "norm checking and encoding remain part of its outer restart loop.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1991/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=20",
+              "source_page_url": "https://eprint.iacr.org/2026/1991.pdf#page=20"
+            }
+          ]
+        }
+      ],
+      "supporting_claims": [
+        {
+          "claim_id": "7a8760f56c22f64d22c2b5ade558f32c9cabd5f1d31b816511dd78d67d3bba7e",
+          "paper_id": "2026/1991",
+          "subject": "Towards Practical Iterative Rejection Sampling: A Compact and Efficient Signature over Module Lattices",
+          "relation": "uses technique",
+          "object": "HAETAE-style hint-based response compression",
+          "attribution": "this paper",
+          "qualifiers": "For z = (z1, z2), the signature includes z1 and hint h rather than the full response; the hint enables recovery of the challenge input.",
+          "evidence": [
+            {
+              "chunk_id": "ecfa7bc56bbd7c3dc9493586e32c293b924c726dcbba4a6692ee1878f0c92eba",
+              "page": 17,
+              "quote": "Our signing equation has a structure similar to that of HAETAE [3]. Hence, we use the same general hint-based compression strategy: the signer commits only",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1991/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=17",
+              "source_page_url": "https://eprint.iacr.org/2026/1991.pdf#page=17"
+            },
+            {
+              "chunk_id": "66bb50b728de302c0b37327f2fd2cf209169c3dcfa1962c19c24f7ec102ec569",
+              "page": 18,
+              "quote": "to the high-order information needed to derive the challenge, and includes a hint that allows the verifier to recover the same challenge input.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1991/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=18",
+              "source_page_url": "https://eprint.iacr.org/2026/1991.pdf#page=18"
+            },
+            {
+              "chunk_id": "66bb50b728de302c0b37327f2fd2cf209169c3dcfa1962c19c24f7ec102ec569",
+              "page": 18,
+              "quote": "Thus the signature contains z1 and h, instead of the full vector z.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1991/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=18",
+              "source_page_url": "https://eprint.iacr.org/2026/1991.pdf#page=18"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:b73c3e4b8ea297e40ed3db0ec94fe7b89a49b1e8dc5394542992d4cefe964c7e",
+              "kind": "assertion",
+              "label": "Towards Practical Iterative Rejection Sampling: A Compact and Efficient Signature over Module Lattices describes iterative rejection sampling"
+            },
+            {
+              "id": "concept:592500b107128eed49b1d697710647550affe56bfee45e71d818462521e775fe",
+              "kind": "paper_concept",
+              "label": "Towards Practical Iterative Rejection Sampling: A Compact and Efficient Signature over Module Lattices"
+            },
+            {
+              "id": "assertion:7a8760f56c22f64d22c2b5ade558f32c9cabd5f1d31b816511dd78d67d3bba7e",
+              "kind": "assertion",
+              "label": "Towards Practical Iterative Rejection Sampling: A Compact and Efficient Signature over Module Lattices uses technique HAETAE-style hint-based response compression"
+            }
+          ]
+        },
+        {
+          "claim_id": "d6f9f3d6e25537c1b2174ddbe88c9d7ab6957f84fc2dbb361af8dee6ab04602f",
+          "paper_id": "2026/1991",
+          "subject": "Towards Practical Iterative Rejection Sampling: A Compact and Efficient Signature over Module Lattices",
+          "relation": "reduces computational uniqueness to",
+          "object": "MSIS variant with bound 2Bv",
+          "attribution": "this paper",
+          "qualifiers": "For the compressed identification scheme's computational unique-response property, assuming hardness of that MSIS variant. Two distinct accepting responses for the same commitment and challenge reconstruct distinct vectors of norm at most Bv; canonical hint coefficients lie in [0, 2(q−1)), and out-of-range encodings fail to decode.",
+          "evidence": [
+            {
+              "chunk_id": "acb9afe11bb1363dd516492e9d6242eb3395f9ca0b9ccd664bb3753df46f8b5e",
+              "page": 47,
+              "quote": "By definition of the signature data structure, every decoded coefficient of h is the unique representative in [0, 2(q − 1)) ⊂ [0, 2q); an out-of-range encoding is not reduced modulo 2(q − 1), but fails to decode. Consequently, the above congruence implies ha = hb. It follows that two distinct accepting transcripts for the compressed CID scheme imply two distinct reconstructed vectors z ′ a and z ′ b , both of which have norm at most Bv. This directly yields a solution to the MSIS variant with bound 2Bv.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1991/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=47",
+              "source_page_url": "https://eprint.iacr.org/2026/1991.pdf#page=47"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:b73c3e4b8ea297e40ed3db0ec94fe7b89a49b1e8dc5394542992d4cefe964c7e",
+              "kind": "assertion",
+              "label": "Towards Practical Iterative Rejection Sampling: A Compact and Efficient Signature over Module Lattices describes iterative rejection sampling"
+            },
+            {
+              "id": "concept:592500b107128eed49b1d697710647550affe56bfee45e71d818462521e775fe",
+              "kind": "paper_concept",
+              "label": "Towards Practical Iterative Rejection Sampling: A Compact and Efficient Signature over Module Lattices"
+            },
+            {
+              "id": "assertion:d6f9f3d6e25537c1b2174ddbe88c9d7ab6957f84fc2dbb361af8dee6ab04602f",
+              "kind": "assertion",
+              "label": "Towards Practical Iterative Rejection Sampling: A Compact and Efficient Signature over Module Lattices reduces computational uniqueness to MSIS variant with bound 2Bv"
+            }
+          ]
+        },
+        {
+          "claim_id": "dfee6308e923ba4ea573cf28494df5d0e7344c05807424bd35cde3b6909f7620",
+          "paper_id": "2026/1991",
+          "subject": "Towards Practical Iterative Rejection Sampling: A Compact and Efficient Signature over Module Lattices",
+          "relation": "bounds",
+          "object": "logarithm approximation error bound",
+          "attribution": "this paper",
+          "qualifiers": "On non-tail inputs, for κb = 57, r ≥ 70 and κexp ≤ 2^20, the natural-logarithm error δlog is less than 2^-55, hence less than 2^-54.",
+          "evidence": [
+            {
+              "chunk_id": "53e9faf6f40935ffac930d38eff15a07fb5c4c59e5bd3e8df7cacdd5624f8c0f",
+              "page": 36,
+              "quote": "For κb = 57, r ≥ 70, and any κexp ≤ 2 20, this gives δlog < 2 −55 < 2 −54, as required by Theorem 3.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1991/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=36",
+              "source_page_url": "https://eprint.iacr.org/2026/1991.pdf#page=36"
+            },
+            {
+              "chunk_id": "6eeec0ba8e78f103f72978b0476d352645ef50de58bd4b04f167c5a8554fdd7d",
+              "page": 34,
+              "quote": "The collapsed tail is then handled exactly by the comparison logic, so the absolute-error bound below is required only on the non-tail bins.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1991/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=34",
+              "source_page_url": "https://eprint.iacr.org/2026/1991.pdf#page=34"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:b73c3e4b8ea297e40ed3db0ec94fe7b89a49b1e8dc5394542992d4cefe964c7e",
+              "kind": "assertion",
+              "label": "Towards Practical Iterative Rejection Sampling: A Compact and Efficient Signature over Module Lattices describes iterative rejection sampling"
+            },
+            {
+              "id": "concept:592500b107128eed49b1d697710647550affe56bfee45e71d818462521e775fe",
+              "kind": "paper_concept",
+              "label": "Towards Practical Iterative Rejection Sampling: A Compact and Efficient Signature over Module Lattices"
+            },
+            {
+              "id": "assertion:dfee6308e923ba4ea573cf28494df5d0e7344c05807424bd35cde3b6909f7620",
+              "kind": "assertion",
+              "label": "Towards Practical Iterative Rejection Sampling: A Compact and Efficient Signature over Module Lattices bounds logarithm approximation error bound"
+            }
+          ]
+        },
+        {
+          "claim_id": "0fbd08761c83aebaeef3fc8f10e74e8884d94a3186e7ade8befca57e097ba4d9",
+          "paper_id": "2026/1991",
+          "subject": "Towards Practical Iterative Rejection Sampling: A Compact and Efficient Signature over Module Lattices",
+          "relation": "bounds",
+          "object": "honest and simulated commitment min-entropy",
+          "attribution": "this paper",
+          "qualifiers": "Conservative worst-case lower bound greater than 254.93 bits for the implemented sampler across the 120-, 180- and 255-bit sets. Respective r values are 70, 82 and 99; α1 values 8, 8 and 16; Rényi orders 2λ are 240, 360 and 510; n = 256 and M1 ≤ 1 + 2^-66. Simulator analysis conditions on a fixed challenge.",
+          "evidence": [
+            {
+              "chunk_id": "93c3b949aada69d080fb31a1e02828f1c976e4840d7ca05431c9a44559fa1811",
+              "page": 46,
+              "quote": "For an ideal discrete-Gaussian mask, Lemma 7 applies with n = 256, A = α1, and the masking width r. For the implemented sampler, let P be the distribution of LSB(y ′ 0 ) and Q its ideal counterpart. By data processing, the sampler bound in Table 5 also bounds R2λ(P∥Q) and, in particular, satisfies M1 ≤ 1 + 2−66 .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1991/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=46",
+              "source_page_url": "https://eprint.iacr.org/2026/1991.pdf#page=46"
+            },
+            {
+              "chunk_id": "93c3b949aada69d080fb31a1e02828f1c976e4840d7ca05431c9a44559fa1811",
+              "page": 46,
+              "quote": "For the simulator, conditioning on a fixed challenge c changes the relevant low-bit vector from LSB(z0) to LSB(z0 − c), which is a permutation of its bit strings. Hence the same lower bound applies to the simulator commitment. Thus, in the worst case, both the honest and simulated commitments have min-entropy strictly greater than 254.93 bits under this conservative estimate.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1991/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=46",
+              "source_page_url": "https://eprint.iacr.org/2026/1991.pdf#page=46"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:b73c3e4b8ea297e40ed3db0ec94fe7b89a49b1e8dc5394542992d4cefe964c7e",
+              "kind": "assertion",
+              "label": "Towards Practical Iterative Rejection Sampling: A Compact and Efficient Signature over Module Lattices describes iterative rejection sampling"
+            },
+            {
+              "id": "concept:592500b107128eed49b1d697710647550affe56bfee45e71d818462521e775fe",
+              "kind": "paper_concept",
+              "label": "Towards Practical Iterative Rejection Sampling: A Compact and Efficient Signature over Module Lattices"
+            },
+            {
+              "id": "assertion:0fbd08761c83aebaeef3fc8f10e74e8884d94a3186e7ade8befca57e097ba4d9",
+              "kind": "assertion",
+              "label": "Towards Practical Iterative Rejection Sampling: A Compact and Efficient Signature over Module Lattices bounds honest and simulated commitment min-entropy"
+            }
+          ]
+        },
+        {
+          "claim_id": "fb1acd3fbdc442136d23c6a11a8fdea3d345f684aed55681798b188a0937f079",
+          "paper_id": "2026/1991",
+          "subject": "Towards Practical Iterative Rejection Sampling: A Compact and Efficient Signature over Module Lattices",
+          "relation": "bounds",
+          "object": "compressed identification-scheme Rényi-HVZK divergence factors",
+          "attribution": "this paper",
+          "qualifiers": "For the concrete parameter sets, data processing gives M1 ≤ 1 + 2^-66 and the iterative-sampler accounting gives M2 < 1 + 2^-66. These distributional bounds alone do not establish computational unforgeability; the ROM/QROM signature reductions additionally rely on decisional MLWE and BimodalSelfTargetMSIS hardness and their respective protocol hypotheses.",
+          "evidence": [
+            {
+              "chunk_id": "acb9afe11bb1363dd516492e9d6242eb3395f9ca0b9ccd664bb3753df46f8b5e",
+              "page": 47,
+              "quote": "By the data-processing inequality for Rényi divergence, Table 5 gives M1 ≤ 1+2−66 , while Table 6 gives the sharper concrete bounds on M2 < 1 + 2−66.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1991/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=47",
+              "source_page_url": "https://eprint.iacr.org/2026/1991.pdf#page=47"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:b73c3e4b8ea297e40ed3db0ec94fe7b89a49b1e8dc5394542992d4cefe964c7e",
+              "kind": "assertion",
+              "label": "Towards Practical Iterative Rejection Sampling: A Compact and Efficient Signature over Module Lattices describes iterative rejection sampling"
+            },
+            {
+              "id": "concept:592500b107128eed49b1d697710647550affe56bfee45e71d818462521e775fe",
+              "kind": "paper_concept",
+              "label": "Towards Practical Iterative Rejection Sampling: A Compact and Efficient Signature over Module Lattices"
+            },
+            {
+              "id": "assertion:fb1acd3fbdc442136d23c6a11a8fdea3d345f684aed55681798b188a0937f079",
+              "kind": "assertion",
+              "label": "Towards Practical Iterative Rejection Sampling: A Compact and Efficient Signature over Module Lattices bounds compressed identification-scheme Rényi-HVZK divergence factors"
+            }
+          ]
+        },
+        {
+          "claim_id": "1404bc8ea7ed4fbabb20e33c31090527f3c815faeb55baaddf5e02bcfe1a7274",
+          "paper_id": "2026/1991",
+          "subject": "Towards Practical Iterative Rejection Sampling: A Compact and Efficient Signature over Module Lattices",
+          "relation": "gives",
+          "object": "strong unforgeability reduction using a verifiable simulator",
+          "attribution": "this paper",
+          "qualifiers": "For bounded-rejection sUF-CMA in the ROM or QROM with classical signing queries, assuming order-a Rényi-HVZK for a > 1, (γ, β)-correctness, a β-verifiable simulator, min-entropy α for both honest and simulator commitments, UF-NMA security and computational unique response. SHUTTLE's UF-NMA component assumes decisional MLWE and BimodalSelfTargetMSIS hardness; computational uniqueness relies on an MSIS variant with bound 2Bv.",
+          "evidence": [
+            {
+              "chunk_id": "702fa02be5d9b248cdd6c8d46b9d250f2ce08d39ba29f790a90c6add50299ce3",
+              "page": 23,
+              "quote": "Therefore, we introduce a new notion, called a verifiable simulator. We prove that the simulator of our algorithm satisfies this property, and then carry out the analysis based on it.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1991/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=23",
+              "source_page_url": "https://eprint.iacr.org/2026/1991.pdf#page=23"
+            },
+            {
+              "chunk_id": "594f70cab93f092abed476678d2987a609c7ed6ee7706610ab9a13962d6f7251",
+              "page": 24,
+              "quote": "Σ = ((P1, P2),(V1, V2)) is an (M1, M2, TSim)-Rényi-HVZK of order a publiccoin identification protocol and (γ, β)-correct public-coin identification protocol, and that its zero-knowledge simulator is also β-verifiable and has min-entropy α, and that the commitment message of the prover has min-entropy α.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1991/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=24",
+              "source_page_url": "https://eprint.iacr.org/2026/1991.pdf#page=24"
+            },
+            {
+              "chunk_id": "594f70cab93f092abed476678d2987a609c7ed6ee7706610ab9a13962d6f7251",
+              "page": 24,
+              "quote": "There exist quantum adversaries B and C respectively against UF-NMA security of SIGB and the computational unique response property of Σ",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1991/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=24",
+              "source_page_url": "https://eprint.iacr.org/2026/1991.pdf#page=24"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:b73c3e4b8ea297e40ed3db0ec94fe7b89a49b1e8dc5394542992d4cefe964c7e",
+              "kind": "assertion",
+              "label": "Towards Practical Iterative Rejection Sampling: A Compact and Efficient Signature over Module Lattices describes iterative rejection sampling"
+            },
+            {
+              "id": "concept:592500b107128eed49b1d697710647550affe56bfee45e71d818462521e775fe",
+              "kind": "paper_concept",
+              "label": "Towards Practical Iterative Rejection Sampling: A Compact and Efficient Signature over Module Lattices"
+            },
+            {
+              "id": "assertion:1404bc8ea7ed4fbabb20e33c31090527f3c815faeb55baaddf5e02bcfe1a7274",
+              "kind": "assertion",
+              "label": "Towards Practical Iterative Rejection Sampling: A Compact and Efficient Signature over Module Lattices gives strong unforgeability reduction using a verifiable simulator"
+            }
+          ]
+        },
+        {
+          "claim_id": "0c4fb4ef0f8bdbb5c5dc23de76910c099663c5a804fed27b24c29a7d8f052532",
+          "paper_id": "2026/1991",
+          "subject": "Towards Practical Iterative Rejection Sampling: A Compact and Efficient Signature over Module Lattices",
+          "relation": "estimates",
+          "object": "signing-restart probability",
+          "attribution": "this paper",
+          "qualifiers": "Overall approximately 2^-30 for the reported sets, dominated by modeled encoding overflow. Ideal-target signature-norm restart bounds are below 2^-124.8, 2^-124.4 and 2^-81.6 for the 120-, 180- and 255-bit sets; pointwise sampler error can be included multiplicatively.",
+          "evidence": [
+            {
+              "chunk_id": "11dd369f8928d8e90b4b647dd34686a23788b8069fcf192bfe677c3052f460a6",
+              "page": 42,
+              "quote": "The calculation below concerns the ideal target distribution; the final pointwise sampler error can be included multiplicatively as explained at the end of this subsection.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1991/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=42",
+              "source_page_url": "https://eprint.iacr.org/2026/1991.pdf#page=42"
+            },
+            {
+              "chunk_id": "aab9b1917bdeb868de610212f18864a18fe8505b15566f8d79740e452a381c57",
+              "page": 43,
+              "quote": "The signature-norm restart probabilities are therefore below 2 −124.8 , 2 −124.4 , and 2 −81.6 for the 120-bit, 180-bit, and 255-bit parameter sets, respectively. Hence the reported parameter sets have overall signing-restart probability approximately 2 −30, dominated by the fixed-capacity encoding overflow.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1991/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=43",
+              "source_page_url": "https://eprint.iacr.org/2026/1991.pdf#page=43"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:b73c3e4b8ea297e40ed3db0ec94fe7b89a49b1e8dc5394542992d4cefe964c7e",
+              "kind": "assertion",
+              "label": "Towards Practical Iterative Rejection Sampling: A Compact and Efficient Signature over Module Lattices describes iterative rejection sampling"
+            },
+            {
+              "id": "concept:592500b107128eed49b1d697710647550affe56bfee45e71d818462521e775fe",
+              "kind": "paper_concept",
+              "label": "Towards Practical Iterative Rejection Sampling: A Compact and Efficient Signature over Module Lattices"
+            },
+            {
+              "id": "assertion:0c4fb4ef0f8bdbb5c5dc23de76910c099663c5a804fed27b24c29a7d8f052532",
+              "kind": "assertion",
+              "label": "Towards Practical Iterative Rejection Sampling: A Compact and Efficient Signature over Module Lattices estimates signing-restart probability"
+            }
+          ]
+        },
+        {
+          "claim_id": "685741d96ba17ba36d8bac31d20e99716c7e61035032359a9dec26ce26044869",
+          "paper_id": "2026/1991",
+          "subject": "Towards Practical Iterative Rejection Sampling: A Compact and Efficient Signature over Module Lattices",
+          "relation": "bounds",
+          "object": "concrete Rényi-accounting loss",
+          "attribution": "this paper",
+          "qualifiers": "In the bounded-rejection UF-CMA-to-UF-NMA reduction, for Q = BQS ≤ 2^64 transcript samples and ideal advantage 2^-λ, the first multiplicative term loses less than 1.41, 1.44 and 1.54 bits for the 120-, 180- and 255-bit sets. Additive min-entropy and restart terms are separate; overall security requires decisional MLWE and BimodalSelfTargetMSIS hardness in the relevant ROM or QROM model with classical signing queries.",
+          "evidence": [
+            {
+              "chunk_id": "c77b92209f4624647b09db85902f156ae20703957b3a4a49d8a823b4eaf61fcb",
+              "page": 39,
+              "quote": "To express the effect directly in the security reduction, let Q = BQS ≤ 2 64 be the total number of transcript samples in Theorem 5.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1991/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=39",
+              "source_page_url": "https://eprint.iacr.org/2026/1991.pdf#page=39"
+            },
+            {
+              "chunk_id": "efa5eb27f7ec49feac57313339d83da5358d5f74f14ef9f9d5dc30bd28e87221",
+              "page": 40,
+              "quote": "< 1.41, 1.44, 1.54 bits\n\nfor the 120-, 180-, and 255-bit parameter sets, respectively. Thus the concrete Rényi accounting remains below the stated three-bit budget for all three sets. The additive min-entropy and restart terms in the security theorem are separate from this distributional calculation.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1991/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=40",
+              "source_page_url": "https://eprint.iacr.org/2026/1991.pdf#page=40"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:b73c3e4b8ea297e40ed3db0ec94fe7b89a49b1e8dc5394542992d4cefe964c7e",
+              "kind": "assertion",
+              "label": "Towards Practical Iterative Rejection Sampling: A Compact and Efficient Signature over Module Lattices describes iterative rejection sampling"
+            },
+            {
+              "id": "concept:592500b107128eed49b1d697710647550affe56bfee45e71d818462521e775fe",
+              "kind": "paper_concept",
+              "label": "Towards Practical Iterative Rejection Sampling: A Compact and Efficient Signature over Module Lattices"
+            },
+            {
+              "id": "assertion:685741d96ba17ba36d8bac31d20e99716c7e61035032359a9dec26ce26044869",
+              "kind": "assertion",
+              "label": "Towards Practical Iterative Rejection Sampling: A Compact and Efficient Signature over Module Lattices bounds concrete Rényi-accounting loss"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "id": "2026/2970",
+      "title": "Pretzel: Compact Lattice Signatures from Module-LWE and Module-SIS",
+      "pdf_sha256": "b181671020d60fb891f52c6e90fd424b87f77a828e936a3418e707d3025a98d1",
+      "source_url": "https://eprint.iacr.org/2026/2970",
+      "download_url": "http://192.168.1.112:8765/v1/papers/2026/2970/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+      "route": "matched_claim",
+      "score_type": "claim_rrf",
+      "score": 0.02854251012145749,
+      "path": [],
+      "claims": [
+        {
+          "claim_id": "c1051d4e11aff2508c71770ef8c235864196d650b39138b6f6f016da7e9eda8f",
+          "paper_id": "2026/2970",
+          "subject": "Pretzel: Compact Lattice Signatures from Module-LWE and Module-SIS",
+          "relation": "adapts",
+          "object": "Gärtner's iterative rejection sampling",
+          "attribution": "this paper",
+          "qualifiers": "With a challenge independent of the initial mask, each successful update follows the appropriate secret-independent target distribution. For commitment-dependent signing challenges, conditional on a commitment with positive survival probability, the surviving response follows the challenge's target distribution restricted to that commitment.",
+          "evidence": [
+            {
+              "chunk_id": "a7cb876e0c2bdc9120e535ec70151094f9005aac4408e88977978ef9e43b6fdd",
+              "page": 5,
+              "quote": "At each step, the signer chooses between adding, subtracting, and restarting with carefully chosen probabilities, so that, for a challenge chosen independently of the mask, after each successful step the response follows a fixed distribution that does not depend on the secret",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2970/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=5",
+              "source_page_url": "https://eprint.iacr.org/2026/2970.pdf#page=5"
+            },
+            {
+              "chunk_id": "605b48e6dfee620e76b6c786b290e649492d9f29b702c3096ca246f912e90362",
+              "page": 7,
+              "quote": "Appendix A.1 proves that, given its commitment 𝑈, a surviving response is distributed as 𝐷𝑐 conditioned on Z𝑈, where 𝑐 is the challenge for 𝑈. This distribution depends on 𝑈 and 𝑐 but not on the secret key.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2970/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=7",
+              "source_page_url": "https://eprint.iacr.org/2026/2970.pdf#page=7"
+            }
+          ]
+        }
+      ],
+      "supporting_claims": [
+        {
+          "claim_id": "9c7478ba051e00c3a91d39304c06f17c203df1c6ded71c3815110183864cfd3a",
+          "paper_id": "2026/2970",
+          "subject": "Pretzel: Compact Lattice Signatures from Module-LWE and Module-SIS",
+          "relation": "proves conditional bound for",
+          "object": "coherent return-test EUF bound",
+          "attribution": "this paper",
+          "qualifiers": "For a postchallenge computation that accepts superposed challenges and has a clean inverse, the test achieves at least p² before recording rather than p³ and avoids rewinding. This alternative EUF bound assumes key and auxiliary Module-LWE hardness, honest keys, the QROM with classical signing, and the specified sampler and interface conditions; it extracts no kernel vector and has no SIS success term. It does not remove the programmed-point SIS term from SUF.",
+          "evidence": [
+            {
+              "chunk_id": "82fe5d5e94b59b97dbe548bae4401633b3c2ba5305ecab1cd7afcea416bf65dd",
+              "page": 10,
+              "quote": "If the forger’s computation after the challenge is reversible and accepts challenges in superposition (Corollary F.6), ordinary unforgeability avoids rewinding. We notice that one response suffices: the proof tests whether reversing that computation restores the uniform superposition of challenges, following Unruh and Dall’Agnol and Spooner [8,43] as used by Jackson, Miller, and Wang [25]. The test succeeds with probability at least 𝑝 2 before recording, so the bound depends on 𝑝 2 instead of 𝑝 3 .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2970/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=10",
+              "source_page_url": "https://eprint.iacr.org/2026/2970.pdf#page=10"
+            },
+            {
+              "chunk_id": "1a5759930993c809e73a11da8b4aceeab91d5a1cf7cb1b195ce0f8bd8b85cf51",
+              "page": 53,
+              "quote": "No short kernel vector is extracted, so the SIS success term and its oracle-simulation error do not appear.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2970/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=53",
+              "source_page_url": "https://eprint.iacr.org/2026/2970.pdf#page=53"
+            },
+            {
+              "chunk_id": "1a5759930993c809e73a11da8b4aceeab91d5a1cf7cb1b195ce0f8bd8b85cf51",
+              "page": 53,
+              "quote": "Corollary F.6 concerns EUF only. For SUF, a forgery at a programmed point has no fresh measured point, so its term 𝑃pair, including the SIS success 𝑠pair, is kept.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2970/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=53",
+              "source_page_url": "https://eprint.iacr.org/2026/2970.pdf#page=53"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:c1051d4e11aff2508c71770ef8c235864196d650b39138b6f6f016da7e9eda8f",
+              "kind": "assertion",
+              "label": "Pretzel: Compact Lattice Signatures from Module-LWE and Module-SIS adapts Gärtner's iterative rejection sampling"
+            },
+            {
+              "id": "concept:9396bdafb6abbce26c82a72e5368233e1ec79ed45f102da690d210ff7a211949",
+              "kind": "paper_concept",
+              "label": "Pretzel: Compact Lattice Signatures from Module-LWE and Module-SIS"
+            },
+            {
+              "id": "assertion:9c7478ba051e00c3a91d39304c06f17c203df1c6ded71c3815110183864cfd3a",
+              "kind": "assertion",
+              "label": "Pretzel: Compact Lattice Signatures from Module-LWE and Module-SIS proves conditional bound for coherent return-test EUF bound"
+            }
+          ]
+        },
+        {
+          "claim_id": "f77c64eff4f3727f8034b9cb79a91e6e5039f254d3cd80fc1c6ea06dc7ec3a55",
+          "paper_id": "2026/2970",
+          "subject": "Pretzel: Compact Lattice Signatures from Module-LWE and Module-SIS",
+          "relation": "uses technique",
+          "object": "Gärtner's dummy survival tests",
+          "attribution": "this paper",
+          "qualifiers": "For an accepted key and challenge of weight w ≤ 128 fixed independently of the initial D0 sample, processed in a fixed public order, 128 − w independent Bernoulli(λ) tests give surviving measure λ^128 D_c. The survival mass is independent of challenge and secret key.",
+          "evidence": [
+            {
+              "chunk_id": "bc40755c991362aaa48c446ebe8d3d690c0906e94c827efebead2839be6aa814",
+              "page": 17,
+              "quote": "For a challenge 𝑐 of weight 𝑤 fixed independently of the initial 𝐷0 sample, process its nonzero positions in any fixed public order.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2970/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=17",
+              "source_page_url": "https://eprint.iacr.org/2026/2970.pdf#page=17"
+            },
+            {
+              "chunk_id": "bc40755c991362aaa48c446ebe8d3d690c0906e94c827efebead2839be6aa814",
+              "page": 17,
+              "quote": "The surviving mass 𝜆 128 is independent of both the challenge and the secret key, and the distribution 𝐷𝑐 depends only on 𝑐.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2970/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=17",
+              "source_page_url": "https://eprint.iacr.org/2026/2970.pdf#page=17"
+            },
+            {
+              "chunk_id": "bc40755c991362aaa48c446ebe8d3d690c0906e94c827efebead2839be6aa814",
+              "page": 17,
+              "quote": "To make the survival probability independent of the challenge weight, the signer follows the transport steps of a weight-𝑤 challenge by 128 − 𝑤 independent Bernoulli(𝜆) tests and restarts if any fails.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2970/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=17",
+              "source_page_url": "https://eprint.iacr.org/2026/2970.pdf#page=17"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:c1051d4e11aff2508c71770ef8c235864196d650b39138b6f6f016da7e9eda8f",
+              "kind": "assertion",
+              "label": "Pretzel: Compact Lattice Signatures from Module-LWE and Module-SIS adapts Gärtner's iterative rejection sampling"
+            },
+            {
+              "id": "concept:9396bdafb6abbce26c82a72e5368233e1ec79ed45f102da690d210ff7a211949",
+              "kind": "paper_concept",
+              "label": "Pretzel: Compact Lattice Signatures from Module-LWE and Module-SIS"
+            },
+            {
+              "id": "assertion:f77c64eff4f3727f8034b9cb79a91e6e5039f254d3cd80fc1c6ea06dc7ec3a55",
+              "kind": "assertion",
+              "label": "Pretzel: Compact Lattice Signatures from Module-LWE and Module-SIS uses technique Gärtner's dummy survival tests"
+            }
+          ]
+        },
+        {
+          "claim_id": "ac3f9b79cc5620de969482ffbc53a4600ce5f93ddedd68634d00cde800e8a17d",
+          "paper_id": "2026/2970",
+          "subject": "Pretzel: Compact Lattice Signatures from Module-LWE and Module-SIS",
+          "relation": "proves conditional bound for",
+          "object": "accepted-response filtering",
+          "attribution": "this paper",
+          "qualifiers": "For a uniform 4 × 5 public block and accepted Pretzel-(4,4) lifts satisfying the public equation, coefficient and secant checks, with preparation and continuation denied the auxiliary sample's w given A and continuation reading no new response copy, p0 ≤ √κ(p1 + a+ + eR + eU). This is one-sided, not an absolute-gap bound. Its cryptographic implication assumes auxiliary Module-LWE hardness; finite oracle-simulation errors and tester costs are charged.",
+          "evidence": [
+            {
+              "chunk_id": "13a7caf25054067707ca4dd06303c19e1a3d35071d524ccabb33b84497894cea",
+              "page": 49,
+              "quote": "For the actual coefficient and secant bounds, the finite auxiliary tester constructed in the proof, with complete work 𝑊+, has an advantage 𝑎+ that satisfies\n\n𝑝0 ≤ √ 𝜅 (𝑝1 + 𝑎+ + 𝑒𝑅 + 𝑒𝑈).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2970/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=49",
+              "source_page_url": "https://eprint.iacr.org/2026/2970.pdf#page=49"
+            },
+            {
+              "chunk_id": "13a7caf25054067707ca4dd06303c19e1a3d35071d524ccabb33b84497894cea",
+              "page": 49,
+              "quote": "The argument gives only this one-sided bound; it does not bound |𝑝0 − 𝑝1| with the smaller coefficient.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2970/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=49",
+              "source_page_url": "https://eprint.iacr.org/2026/2970.pdf#page=49"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:c1051d4e11aff2508c71770ef8c235864196d650b39138b6f6f016da7e9eda8f",
+              "kind": "assertion",
+              "label": "Pretzel: Compact Lattice Signatures from Module-LWE and Module-SIS adapts Gärtner's iterative rejection sampling"
+            },
+            {
+              "id": "concept:9396bdafb6abbce26c82a72e5368233e1ec79ed45f102da690d210ff7a211949",
+              "kind": "paper_concept",
+              "label": "Pretzel: Compact Lattice Signatures from Module-LWE and Module-SIS"
+            },
+            {
+              "id": "assertion:ac3f9b79cc5620de969482ffbc53a4600ce5f93ddedd68634d00cde800e8a17d",
+              "kind": "assertion",
+              "label": "Pretzel: Compact Lattice Signatures from Module-LWE and Module-SIS proves conditional bound for accepted-response filtering"
+            }
+          ]
+        },
+        {
+          "claim_id": "57488bcbd164ecaced40753aca5acd7aee68c695271e7210500698e84b08430d",
+          "paper_id": "2026/2970",
+          "subject": "Pretzel: Compact Lattice Signatures from Module-LWE and Module-SIS",
+          "relation": "uses technique",
+          "object": "per-update restarts",
+          "attribution": "this paper",
+          "qualifiers": "Retaining Gärtner's restarts permits a narrower mask than SHUTTLE-180: corresponding continuous-Gaussian standard deviations are approximately 46 versus 82 for the 1024 transmitted coefficients excluding z0. Restart occurrence depends on the secret and must not be revealed; Pretzel-(4,4) averages about 1.21 attempts per signature.",
+          "evidence": [
+            {
+              "chunk_id": "54d1206b5d4e820d3f37c4b68c2e2a6084c3cf42c192d9598cc41c117f6ead50",
+              "page": 6,
+              "quote": "For the 1,024 transmitted coefficients excluding the first response polynomial, 𝑧0, Pretzel-(4,4) uses a narrower sampling distribution: its width, measured by the standard deviation of the corresponding continuous Gaussian, is about 46, compared with 82 for SHUTTLE-180.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2970/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=6",
+              "source_page_url": "https://eprint.iacr.org/2026/2970.pdf#page=6"
+            },
+            {
+              "chunk_id": "54d1206b5d4e820d3f37c4b68c2e2a6084c3cf42c192d9598cc41c117f6ead50",
+              "page": 6,
+              "quote": "First, as in Gärtner’s scheme, whether an update restarts depends on the secret, so an implementation must not reveal when restarts happen. Second, restarts cost signing time: Pretzel-(4,4) needs about 1.21 attempts per signature on average.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2970/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=6",
+              "source_page_url": "https://eprint.iacr.org/2026/2970.pdf#page=6"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:c1051d4e11aff2508c71770ef8c235864196d650b39138b6f6f016da7e9eda8f",
+              "kind": "assertion",
+              "label": "Pretzel: Compact Lattice Signatures from Module-LWE and Module-SIS adapts Gärtner's iterative rejection sampling"
+            },
+            {
+              "id": "concept:9396bdafb6abbce26c82a72e5368233e1ec79ed45f102da690d210ff7a211949",
+              "kind": "paper_concept",
+              "label": "Pretzel: Compact Lattice Signatures from Module-LWE and Module-SIS"
+            },
+            {
+              "id": "assertion:57488bcbd164ecaced40753aca5acd7aee68c695271e7210500698e84b08430d",
+              "kind": "assertion",
+              "label": "Pretzel: Compact Lattice Signatures from Module-LWE and Module-SIS uses technique per-update restarts"
+            }
+          ]
+        },
+        {
+          "claim_id": "d10766e137c01d66cfaba3145be19908bb715611cead44999765223d3d2a81ee",
+          "paper_id": "2026/2970",
+          "subject": "Pretzel: Compact Lattice Signatures from Module-LWE and Module-SIS",
+          "relation": "bounds",
+          "object": "Pretzel-(4,4) public-check retry bound",
+          "attribution": "this paper",
+          "qualifiers": "For a matrix satisfying the spread condition that no small combination of two rows has too many coefficients of the same size, every fixed dither and challenge and a fresh-randomness attempt give public-check failure probability below 0.293. A uniformly random matrix violates the condition with probability below 1.423 × 10^-37. These bound retries, not security.",
+          "evidence": [
+            {
+              "chunk_id": "372e0007fa23c64efbfd4007b6d89333dabe85af1086e243861dd4a6fb108f4c",
+              "page": 14,
+              "quote": "When no small combination of two rows of 𝐴0 has too many coefficients of the same size (the spread condition of Lemma D.3), each value that is rounded, and each pair of them, is close to uniform whatever the dither, so the rounding error behaves as it would for a random offset. For such a matrix and every fixed dither and challenge, an attempt with fresh randomness fails the public checks with probability below 0.293. A uniformly random matrix violates the spread condition with probability below 1.423 · 10−37. These bounds concern retries only: the security proof uses the same dither selection in every step and does not rely on them",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2970/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=14",
+              "source_page_url": "https://eprint.iacr.org/2026/2970.pdf#page=14"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:c1051d4e11aff2508c71770ef8c235864196d650b39138b6f6f016da7e9eda8f",
+              "kind": "assertion",
+              "label": "Pretzel: Compact Lattice Signatures from Module-LWE and Module-SIS adapts Gärtner's iterative rejection sampling"
+            },
+            {
+              "id": "concept:9396bdafb6abbce26c82a72e5368233e1ec79ed45f102da690d210ff7a211949",
+              "kind": "paper_concept",
+              "label": "Pretzel: Compact Lattice Signatures from Module-LWE and Module-SIS"
+            },
+            {
+              "id": "assertion:d10766e137c01d66cfaba3145be19908bb715611cead44999765223d3d2a81ee",
+              "kind": "assertion",
+              "label": "Pretzel: Compact Lattice Signatures from Module-LWE and Module-SIS bounds Pretzel-(4,4) public-check retry bound"
+            }
+          ]
+        },
+        {
+          "claim_id": "b0f248293fe5a084b6763eb5eeb5458f4e59d2cc87418bc829ba4347c14d5e23",
+          "paper_id": "2026/2970",
+          "subject": "Pretzel: Compact Lattice Signatures from Module-LWE and Module-SIS",
+          "relation": "bounds",
+          "object": "Pretzel-(4,4) ideal public-sampler success",
+          "attribution": "this paper",
+          "qualifiers": "For a matrix satisfying rank-four spread condition G, a fresh independent challenge and row succeed with mass greater than p4=λ^128(1−0.293); m fresh attempts all fail with probability at most (1−p4)^m. Exact-name replays are not fresh attempts; this is not an unconditional measured failure rate.",
+          "evidence": [
+            {
+              "chunk_id": "28e32aad0b22446bc5bee9dc906b492ff2e74fc09f8137c4e9f11e99f2311d43",
+              "page": 64,
+              "quote": "For a matrix satisfying 𝐺 of Lemma D.3, an ideal public-sampler attempt with a fresh independent challenge and row has successful mass greater than 𝑝4 = 𝜆 128 (1 − 0.293): the transport gate has mass 𝜆 128 and the complete public filter passes with probability above 1 − 0.293 for each challenge. For 𝑚 fresh attempts, induction on conditional failure probabilities bounds all-failure probability by (1 − 𝑝4) 𝑚.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2970/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=64",
+              "source_page_url": "https://eprint.iacr.org/2026/2970.pdf#page=64"
+            },
+            {
+              "chunk_id": "4026f6cdf8f0b31f4a1f496ecdb1825e80b1596e221ff3afe1b8f79384d9bdab",
+              "page": 65,
+              "quote": "This statement does not treat exact-name replays as fresh attempts.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2970/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=65",
+              "source_page_url": "https://eprint.iacr.org/2026/2970.pdf#page=65"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:c1051d4e11aff2508c71770ef8c235864196d650b39138b6f6f016da7e9eda8f",
+              "kind": "assertion",
+              "label": "Pretzel: Compact Lattice Signatures from Module-LWE and Module-SIS adapts Gärtner's iterative rejection sampling"
+            },
+            {
+              "id": "concept:9396bdafb6abbce26c82a72e5368233e1ec79ed45f102da690d210ff7a211949",
+              "kind": "paper_concept",
+              "label": "Pretzel: Compact Lattice Signatures from Module-LWE and Module-SIS"
+            },
+            {
+              "id": "assertion:b0f248293fe5a084b6763eb5eeb5458f4e59d2cc87418bc829ba4347c14d5e23",
+              "kind": "assertion",
+              "label": "Pretzel: Compact Lattice Signatures from Module-LWE and Module-SIS bounds Pretzel-(4,4) ideal public-sampler success"
+            }
+          ]
+        },
+        {
+          "claim_id": "eb84a07daf3b757f01657590ad9454d275f6d822777e200c2879f8d7e9aae67d",
+          "paper_id": "2026/2970",
+          "subject": "Pretzel: Compact Lattice Signatures from Module-LWE and Module-SIS",
+          "relation": "assumes",
+          "object": "Pretzel-(3,3) per-attempt sampling distance",
+          "attribution": "this paper",
+          "qualifiers": "Under ideal private tapes, correct primitives, the specified retained-state and reset interface and the shared-tail comparison, Assumption F.3 takes Dattempt<2^-169 including aborts. S signing calls contribute at most 512S Dattempt. This is not a security level; the ideal-XOF QROM forgery argument also needs key and auxiliary Module-LWE, extraction Module-SIS and implementation and extraction hypotheses.",
+          "evidence": [
+            {
+              "chunk_id": "6d4944a45d2131562cd84c4f7cb9cb935f304508d3b96f12c73b70143b0462ec",
+              "page": 90,
+              "quote": "We take 𝐷attempt < 2 −169 as the Pretzel-(3,3) assumed numerical bound of Assumption F.3, including the shared-tail comparison.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2970/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=90",
+              "source_page_url": "https://eprint.iacr.org/2026/2970.pdf#page=90"
+            },
+            {
+              "chunk_id": "6d4944a45d2131562cd84c4f7cb9cb935f304508d3b96f12c73b70143b0462ec",
+              "page": 90,
+              "quote": "At most 𝑆 signing calls make at most 512𝑆 attempts, which contribute at most 512𝑆𝐷attempt. This is one term of the forgery bound, not a security level.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2970/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=90",
+              "source_page_url": "https://eprint.iacr.org/2026/2970.pdf#page=90"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:c1051d4e11aff2508c71770ef8c235864196d650b39138b6f6f016da7e9eda8f",
+              "kind": "assertion",
+              "label": "Pretzel: Compact Lattice Signatures from Module-LWE and Module-SIS adapts Gärtner's iterative rejection sampling"
+            },
+            {
+              "id": "concept:9396bdafb6abbce26c82a72e5368233e1ec79ed45f102da690d210ff7a211949",
+              "kind": "paper_concept",
+              "label": "Pretzel: Compact Lattice Signatures from Module-LWE and Module-SIS"
+            },
+            {
+              "id": "assertion:eb84a07daf3b757f01657590ad9454d275f6d822777e200c2879f8d7e9aae67d",
+              "kind": "assertion",
+              "label": "Pretzel: Compact Lattice Signatures from Module-LWE and Module-SIS assumes Pretzel-(3,3) per-attempt sampling distance"
+            }
+          ]
+        },
+        {
+          "claim_id": "e9063e179aed161126055c1ed1e7b51e07c06f6ed4813e346cd17bccd1e9980e",
+          "paper_id": "2026/2970",
+          "subject": "Pretzel: Compact Lattice Signatures from Module-LWE and Module-SIS",
+          "relation": "proves security",
+          "object": "Pretzel-(3,3) conditional forgery bound",
+          "attribution": "this paper",
+          "qualifiers": "In the Section F.1 ideal-XOF QROM experiment, the reduction assumes key and auxiliary Module-LWE and extraction Module-SIS hardness, real-versus-simulated signing interfaces, explicit-label extraction, Lemma C.2 filter conditions and Dattempt<2^-169 including shared-tail comparison. The auxiliary matrix is uniform 3×4 or its adjoint, with CBD2 secret and CBD6 error; β²=4(1593²+3068²)=47,801,092<7681². Aborts and message collisions are charged; SUF retains the equal-challenge pair term.",
+          "evidence": [
+            {
+              "chunk_id": "7f03e6e6302b10ea020fe8405e7b8ec4443213d1c45cc482e8dce4f9e0950b13",
+              "page": 93,
+              "quote": "Conditional forgery bound for Pretzel-(3,3). In addition to the hypotheses of the comparison of real and simulated signing, assume the explicit-label extraction and conditions on the filter of Lemma C.2 of the Pretzel-(4,4) proof, specialized to these dimensions.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2970/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=93",
+              "source_page_url": "https://eprint.iacr.org/2026/2970.pdf#page=93"
+            },
+            {
+              "chunk_id": "7f03e6e6302b10ea020fe8405e7b8ec4443213d1c45cc482e8dce4f9e0950b13",
+              "page": 93,
+              "quote": "The auxiliary instance has a uniform 3 × 4 relation matrix, or its adjoint in the auxiliary convention, with CBD3 2 secret and CBD4 6 error. The extraction norm is bounded by 𝛽 2 = 4(15932 + 30682 ) = 47,801,092 < 76812 .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2970/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=93",
+              "source_page_url": "https://eprint.iacr.org/2026/2970.pdf#page=93"
+            },
+            {
+              "chunk_id": "af8b853a111cd6030b62998c51ba22ba91b8bc1f936ddc33dd8c1d21c642ce4c",
+              "page": 94,
+              "quote": "Use 𝑃pair = 0 for EUF. For SUF, keep 𝑃pair = 𝐾∗ (𝑠pair + 𝑎key,pair + 3𝛿𝑀), under the same condition on pairs of responses with equal challenges.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2970/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=94",
+              "source_page_url": "https://eprint.iacr.org/2026/2970.pdf#page=94"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:c1051d4e11aff2508c71770ef8c235864196d650b39138b6f6f016da7e9eda8f",
+              "kind": "assertion",
+              "label": "Pretzel: Compact Lattice Signatures from Module-LWE and Module-SIS adapts Gärtner's iterative rejection sampling"
+            },
+            {
+              "id": "concept:9396bdafb6abbce26c82a72e5368233e1ec79ed45f102da690d210ff7a211949",
+              "kind": "paper_concept",
+              "label": "Pretzel: Compact Lattice Signatures from Module-LWE and Module-SIS"
+            },
+            {
+              "id": "assertion:e9063e179aed161126055c1ed1e7b51e07c06f6ed4813e346cd17bccd1e9980e",
+              "kind": "assertion",
+              "label": "Pretzel: Compact Lattice Signatures from Module-LWE and Module-SIS proves security Pretzel-(3,3) conditional forgery bound"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "id": "2026/974",
+      "title": "LoTRS: Practical Post-Quantum Structured Threshold Ring Signatures from Lattices",
+      "pdf_sha256": "8caf12fc4226974cc7c579a394b06c2475c9ed3809689f5c426564f62ea5576b",
+      "source_url": "https://eprint.iacr.org/2026/974",
+      "download_url": "http://192.168.1.112:8765/v1/papers/2026/974/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+      "route": "matched_claim",
+      "score_type": "claim_rrf",
+      "score": 0.026050420168067225,
+      "path": [],
+      "claims": [
+        {
+          "claim_id": "5c6a07eb0dc679bc70e140e176e8ef6326c381aaf0b34936af2256934b5193c3",
+          "paper_id": "2026/974",
+          "subject": "LoTRS: Practical Post-Quantum Structured Threshold Ring Signatures from Lattices",
+          "relation": "uses technique",
+          "object": "shared Signbin rejection sampling",
+          "attribution": "this paper",
+          "qualifiers": "Rej(f1,xb1,φa,Ba) contributes one restart factor per session rather than per signer when honest signers share its output; the cited analysis requires ||xb1||≤Ba.",
+          "evidence": [
+            {
+              "chunk_id": "380f85c579df4751343bcac34017d2ccd9dabc0e2d96702031fcf27e16b5118a",
+              "page": 24,
+              "quote": "Within Trans and Sim, the procedure Signbin also perform the rejection sampling step Rej(f1, 𝑥b1, 𝜙𝑎, 𝐵𝑎). The same Lemma A.4 analysis applies provided ∥𝑥b1 ∥ ≤ 𝐵𝑎. Since Signbin has a shared output among all honest signers, this rejection event contributes a single restart factor per signing session (not per signer).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/974/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=24",
+              "source_page_url": "https://eprint.iacr.org/2026/974.pdf#page=24"
+            }
+          ]
+        }
+      ],
+      "supporting_claims": [
+        {
+          "claim_id": "85f887d17f6a338a1d59ced8d655aab3b03bb716c7e5752f3878dcf2c91e84bb",
+          "paper_id": "2026/974",
+          "subject": "LoTRS: Practical Post-Quantum Structured Threshold Ring Signatures from Lattices",
+          "relation": "claims extraction",
+          "object": "Signbin selector extraction",
+          "attribution": "this paper",
+          "qualifiers": "For N=β^κ, the authors claim extraction of a block-one-hot selector from three accepting forks with common first-round data and pairwise invertible challenge differences, except with negligible probability. The proof assumes augmented-commitment binding for the full relevant short-opening range, associated MSIS hardness and the specified modulus and norm conditions; it concerns the forked proof in the random-oracle unforgeability argument, not unconditional proof of knowledge.",
+          "evidence": [
+            {
+              "chunk_id": "d4143c10d35390855a65b718e8fe75914f3d6d9d9d160c0f91cffa01439c1c25",
+              "page": 13,
+              "quote": "Suppose an extractor is given three accepting forks of the Signbin proof with the same first-round data (𝐴 (1) bin, 𝐵(1) bin , w˜ 0 (1) , . . . , w˜ (1) 𝜅−1 ) and with distinct challenges 𝑥, 𝑥′ , 𝑥′′ ∈ 𝐶 whose pairwise differences are invertible.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/974/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=13",
+              "source_page_url": "https://eprint.iacr.org/2026/974.pdf#page=13"
+            },
+            {
+              "chunk_id": "7978cf074a8d8e7c60f3c1c52a9d42e835690eed9164d32aeb0d302a9cef5751",
+              "page": 27,
+              "quote": "We assume that Com_{G^{*}}$ i s $\\gamma_{\\mathrm{com}}^{*}$ b i n d i n g f o r a l l o p e n i n g s i n t h e n o r m$ range that occur in this proof.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/974/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=27",
+              "source_page_url": "https://eprint.iacr.org/2026/974.pdf#page=27"
+            },
+            {
+              "chunk_id": "b9dffae5c64a05473f221f94ade0c2c971432339c8db9892702e22b46fcb7fdb",
+              "page": 30,
+              "quote": "Together with 𝑏𝑗,𝑖 ∈ {0, 1}, this implies that in each block 𝑗 there is a unique ℓ𝑗 ∈ [0, 𝛽 − 1] such that 𝑏𝑗,ℓ𝑗 = 1 and 𝑏𝑗,𝑖 = 0 for 𝑖 ≠ ℓ𝑗",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/974/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=30",
+              "source_page_url": "https://eprint.iacr.org/2026/974.pdf#page=30"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:5c6a07eb0dc679bc70e140e176e8ef6326c381aaf0b34936af2256934b5193c3",
+              "kind": "assertion",
+              "label": "LoTRS: Practical Post-Quantum Structured Threshold Ring Signatures from Lattices uses technique shared Signbin rejection sampling"
+            },
+            {
+              "id": "concept:802804d6620d4c5b46f6c095420045efb46e90556d5138c3f9df1446526e96b0",
+              "kind": "paper_concept",
+              "label": "LoTRS: Practical Post-Quantum Structured Threshold Ring Signatures from Lattices"
+            },
+            {
+              "id": "assertion:85f887d17f6a338a1d59ced8d655aab3b03bb716c7e5752f3878dcf2c91e84bb",
+              "kind": "assertion",
+              "label": "LoTRS: Practical Post-Quantum Structured Threshold Ring Signatures from Lattices claims extraction Signbin selector extraction"
+            }
+          ]
+        },
+        {
+          "claim_id": "b9a93f4501b9952c2f6a24098782f12064dae8adc61e56b47307ffde88897e47",
+          "paper_id": "2026/974",
+          "subject": "LoTRS: Practical Post-Quantum Structured Threshold Ring Signatures from Lattices",
+          "relation": "describes cited construction",
+          "object": "Wu et al.'s rejection-free threshold ring signature RFTRS",
+          "attribution": "this paper",
+          "qualifiers": "The cited construction uses G+G Gaussian convolution in place of Stern-like techniques to remove rejection sampling and abort-and-restart repetition; reported signature size is approximately 1677N bytes.",
+          "evidence": [
+            {
+              "chunk_id": "b73feae98c67ba0227b455ec877e7d459f80374952d1770addc61376ccab6368",
+              "page": 2,
+              "quote": "Their main improvement is to replace Stern-like techniques with Gaussian convolution via the 𝐺 + 𝐺 identification protocol [12], which removes rejection-sampling and avoids abort-and-restart repetition.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/974/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=2",
+              "source_page_url": "https://eprint.iacr.org/2026/974.pdf#page=2"
+            },
+            {
+              "chunk_id": "b73feae98c67ba0227b455ec877e7d459f80374952d1770addc61376ccab6368",
+              "page": 2,
+              "quote": "The resulting RFTRS signature size is approximately 1677 · 𝑁 bytes.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/974/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=2",
+              "source_page_url": "https://eprint.iacr.org/2026/974.pdf#page=2"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:5c6a07eb0dc679bc70e140e176e8ef6326c381aaf0b34936af2256934b5193c3",
+              "kind": "assertion",
+              "label": "LoTRS: Practical Post-Quantum Structured Threshold Ring Signatures from Lattices uses technique shared Signbin rejection sampling"
+            },
+            {
+              "id": "concept:802804d6620d4c5b46f6c095420045efb46e90556d5138c3f9df1446526e96b0",
+              "kind": "paper_concept",
+              "label": "LoTRS: Practical Post-Quantum Structured Threshold Ring Signatures from Lattices"
+            },
+            {
+              "id": "assertion:b9a93f4501b9952c2f6a24098782f12064dae8adc61e56b47307ffde88897e47",
+              "kind": "assertion",
+              "label": "LoTRS: Practical Post-Quantum Structured Threshold Ring Signatures from Lattices describes cited construction Wu et al.'s rejection-free threshold ring signature RFTRS"
+            }
+          ]
+        },
+        {
+          "claim_id": "50291c0ebe2be31c3f29c7cdfa30080dca5e11134bd52c6dbc5dbfb3b0a28920",
+          "paper_id": "2026/974",
+          "subject": "LoTRS: Practical Post-Quantum Structured Threshold Ring Signatures from Lattices",
+          "relation": "uses technique",
+          "object": "shared Signbin proof",
+          "attribution": "this paper",
+          "qualifiers": "Honest signers must share the same column index, message, public-key table, high-bit aggregated commitments and session seed, including the same restart state; under identical inputs the proof is bit-identical and can be computed once per attempt.",
+          "evidence": [
+            {
+              "chunk_id": "cf2c5bdfa8c4490bc746e6347fc013974495d4eb0d7419e5da614dd8000db3fe",
+              "page": 9,
+              "quote": "Since all honest signers use the same inputs $( \\ell , \\mu , \\mathrm { P K } , ( \\tilde { \\mathbf { w } } _ { j } ^ { ( 1 ) } ) _ { j } , \\rho ) ,$ this transcript is identical for all of them.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/974/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=9",
+              "source_page_url": "https://eprint.iacr.org/2026/974.pdf#page=9"
+            },
+            {
+              "chunk_id": "09494de0e4092410fa35164d1fda807476a9773ead6271f0166c83ee188e39cb",
+              "page": 5,
+              "quote": "Because Signbin takes only common inputs and a shared seed 𝜌, every signer would derive bit-identical 𝜋; the protocol description gives each signer’s view as 𝜋𝑢, but a single shared 𝜋 is computed once and broadcast in any concrete deployment",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/974/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=5",
+              "source_page_url": "https://eprint.iacr.org/2026/974.pdf#page=5"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:5c6a07eb0dc679bc70e140e176e8ef6326c381aaf0b34936af2256934b5193c3",
+              "kind": "assertion",
+              "label": "LoTRS: Practical Post-Quantum Structured Threshold Ring Signatures from Lattices uses technique shared Signbin rejection sampling"
+            },
+            {
+              "id": "concept:802804d6620d4c5b46f6c095420045efb46e90556d5138c3f9df1446526e96b0",
+              "kind": "paper_concept",
+              "label": "LoTRS: Practical Post-Quantum Structured Threshold Ring Signatures from Lattices"
+            },
+            {
+              "id": "assertion:50291c0ebe2be31c3f29c7cdfa30080dca5e11134bd52c6dbc5dbfb3b0a28920",
+              "kind": "assertion",
+              "label": "LoTRS: Practical Post-Quantum Structured Threshold Ring Signatures from Lattices uses technique shared Signbin proof"
+            }
+          ]
+        },
+        {
+          "claim_id": "c502606391366f0ee65a17b33b7023e75caeed2db07a10bc30bebc3c18a19291",
+          "paper_id": "2026/974",
+          "subject": "LoTRS: Practical Post-Quantum Structured Threshold Ring Signatures from Lattices",
+          "relation": "uses technique",
+          "object": "Tree-Finder and Vandermonde-adjugate extraction",
+          "attribution": "this paper",
+          "qualifiers": "In the random-oracle selective key-only forgery reduction to parameterized MSIS and MLWE, the paper claims expected-time extraction of 2(κ+1) accepting transcripts: κ+1 with shared first-round data in each of two aggregation-coefficient branches, but not necessarily across branches. The stated tree success is at least 1/4 and conditional guessing and column agreement at least 1/(NTQk); expected time depends on forgery probability.",
+          "evidence": [
+            {
+              "chunk_id": "9cfc92a2d0f8bca489879af7c7811963f1d41fa0ce5d1da3c7b3d968443ff321",
+              "page": 4,
+              "quote": "it must obtain 2(𝜅+1) accepting transcripts with common prefix. As a consequence, the extractor is an expectedtime procedure, and its expected running time depends explicitly on the adversary’s forgery probability.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/974/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=4",
+              "source_page_url": "https://eprint.iacr.org/2026/974.pdf#page=4"
+            },
+            {
+              "chunk_id": "0ae28d18dfdf3667178e4a4eccf88f63b543af632b0885d56f00e19065267a18",
+              "page": 31,
+              "quote": "The two branches do not, however, share their first-round data: re-randomizing $\\alpha _ { \\hat { u } }$ changes every aggregated key $\\mathbf { \\tilde { t } } _ { i } ,$ hence the statement that the one-out-of-many subproof is about",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/974/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=31",
+              "source_page_url": "https://eprint.iacr.org/2026/974.pdf#page=31"
+            },
+            {
+              "chunk_id": "6a7d0e81e8e805b9c45619b35c716f6a36f78f91b0db7e55b564f4669e64ca00",
+              "page": 33,
+              "quote": "Combining, B obtains the (2, 𝜅 + 1)-tree with probability at least 1 4 , and conditioned on that the guessing event and the column agreement hold with probability at least 1/(𝑁𝑇𝑄𝑘 ).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/974/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=33",
+              "source_page_url": "https://eprint.iacr.org/2026/974.pdf#page=33"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:5c6a07eb0dc679bc70e140e176e8ef6326c381aaf0b34936af2256934b5193c3",
+              "kind": "assertion",
+              "label": "LoTRS: Practical Post-Quantum Structured Threshold Ring Signatures from Lattices uses technique shared Signbin rejection sampling"
+            },
+            {
+              "id": "concept:802804d6620d4c5b46f6c095420045efb46e90556d5138c3f9df1446526e96b0",
+              "kind": "paper_concept",
+              "label": "LoTRS: Practical Post-Quantum Structured Threshold Ring Signatures from Lattices"
+            },
+            {
+              "id": "assertion:c502606391366f0ee65a17b33b7023e75caeed2db07a10bc30bebc3c18a19291",
+              "kind": "assertion",
+              "label": "LoTRS: Practical Post-Quantum Structured Threshold Ring Signatures from Lattices uses technique Tree-Finder and Vandermonde-adjugate extraction"
+            }
+          ]
+        },
+        {
+          "claim_id": "7d2cb823482ee1875b799f33154b98b45d023983bf4d1159baebc9500cb32b01",
+          "paper_id": "2026/974",
+          "subject": "LoTRS: Practical Post-Quantum Structured Threshold Ring Signatures from Lattices",
+          "relation": "uses technique",
+          "object": "ephemeral shared signing-session seed",
+          "attribution": "this paper",
+          "qualifiers": "The described initialization privately distributes a 256-bit seed over authenticated confidential channels. Rejection restarts reuse it with an updated counter; a fresh independent seed is shared after a complete session abort.",
+          "evidence": [
+            {
+              "chunk_id": "0f7ca50758237f169871e6159ad7c4dbfa5dc3955bf300acf926755f6b79c249",
+              "page": 7,
+              "quote": "For simplicity, we describe the basic realization in which one designated co-signer samples $\\rho \\in \\{ 0 , 1 \\} ^ { 2 5 6 }$ and privately sends it to the other participating signers over authenticated confidential channels.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/974/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=7",
+              "source_page_url": "https://eprint.iacr.org/2026/974.pdf#page=7"
+            },
+            {
+              "chunk_id": "0f7ca50758237f169871e6159ad7c4dbfa5dc3955bf300acf926755f6b79c249",
+              "page": 7,
+              "quote": "Rejection-sampling restarts do not require a new \\rho;",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/974/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=7",
+              "source_page_url": "https://eprint.iacr.org/2026/974.pdf#page=7"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:5c6a07eb0dc679bc70e140e176e8ef6326c381aaf0b34936af2256934b5193c3",
+              "kind": "assertion",
+              "label": "LoTRS: Practical Post-Quantum Structured Threshold Ring Signatures from Lattices uses technique shared Signbin rejection sampling"
+            },
+            {
+              "id": "concept:802804d6620d4c5b46f6c095420045efb46e90556d5138c3f9df1446526e96b0",
+              "kind": "paper_concept",
+              "label": "LoTRS: Practical Post-Quantum Structured Threshold Ring Signatures from Lattices"
+            },
+            {
+              "id": "assertion:7d2cb823482ee1875b799f33154b98b45d023983bf4d1159baebc9500cb32b01",
+              "kind": "assertion",
+              "label": "LoTRS: Practical Post-Quantum Structured Threshold Ring Signatures from Lattices uses technique ephemeral shared signing-session seed"
+            }
+          ]
+        },
+        {
+          "claim_id": "d69812fef1e418bf19773666e9dcc6a8e910955c511a2030fa407286741b5351",
+          "paper_id": "2026/974",
+          "subject": "LoTRS: Practical Post-Quantum Structured Threshold Ring Signatures from Lattices",
+          "relation": "uses technique",
+          "object": "four signer-side norm checks",
+          "attribution": "this paper",
+          "qualifiers": "For f1, f0, g0 and g1, the signer restarts on bound violations. The paper states zero verifier-side failure from those checks on output transcripts and an additional signer-side restart probability at most εtot; this is not the overall failure probability.",
+          "evidence": [
+            {
+              "chunk_id": "870f19e09dbbeb297cb09e1f24d96b5fd4b1d7c7d963cf247c9f15b39471b462",
+              "page": 20,
+              "quote": "The signer explicitly checks these four bounds and restarts whenever any of the events above occurs. Hence, conditioned on a transcript being output, the verifier-side bad events associated with these bounds have probability $0 .$",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/974/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=20",
+              "source_page_url": "https://eprint.iacr.org/2026/974.pdf#page=20"
+            },
+            {
+              "chunk_id": "870f19e09dbbeb297cb09e1f24d96b5fd4b1d7c7d963cf247c9f15b39471b462",
+              "page": 20,
+              "quote": "We now choose tighter $h i g h - p r o b a b i l i t y$ bounds $\\mathrm { ~ f o r ~ ~ f _ { 1 } , f _ { 0 } , g _ { 0 } , g _ { 1 } , ~ }$",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/974/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=20",
+              "source_page_url": "https://eprint.iacr.org/2026/974.pdf#page=20"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:5c6a07eb0dc679bc70e140e176e8ef6326c381aaf0b34936af2256934b5193c3",
+              "kind": "assertion",
+              "label": "LoTRS: Practical Post-Quantum Structured Threshold Ring Signatures from Lattices uses technique shared Signbin rejection sampling"
+            },
+            {
+              "id": "concept:802804d6620d4c5b46f6c095420045efb46e90556d5138c3f9df1446526e96b0",
+              "kind": "paper_concept",
+              "label": "LoTRS: Practical Post-Quantum Structured Threshold Ring Signatures from Lattices"
+            },
+            {
+              "id": "assertion:d69812fef1e418bf19773666e9dcc6a8e910955c511a2030fa407286741b5351",
+              "kind": "assertion",
+              "label": "LoTRS: Practical Post-Quantum Structured Threshold Ring Signatures from Lattices uses technique four signer-side norm checks"
+            }
+          ]
+        },
+        {
+          "claim_id": "11e2ecfebb49e71c864ac332d78822421643842de0d07fd0525e7e8573b2099e",
+          "paper_id": "2026/974",
+          "subject": "LoTRS: Practical Post-Quantum Structured Threshold Ring Signatures from Lattices",
+          "relation": "claims",
+          "object": "Trans versus Sim second-round statistical distance",
+          "attribution": "this paper",
+          "qualifiers": "The paper states a bound of 3·2^(-100)/(2μ(φ)) + 2^(-Ω(d)) for fixed first-round output and fixed challenge, conditional on successful Signbin output, the stated regularity and rejection-shift bounds, and φ0=φ0′=φ. This is a component-level statistical claim, not complete scheme security.",
+          "evidence": [
+            {
+              "chunk_id": "380f85c579df4751343bcac34017d2ccd9dabc0e2d96702031fcf27e16b5118a",
+              "page": 24,
+              "quote": "Assume furthermore that both procedures use the same rejection parameter 𝜙, i.e. 𝜙0 = 𝜙0 ′ =: 𝜙, so that 𝜇(𝜙0) = 𝜇(𝜙0 ′ ) =: 𝜇(𝜙).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/974/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=24",
+              "source_page_url": "https://eprint.iacr.org/2026/974.pdf#page=24"
+            },
+            {
+              "chunk_id": "509dec5cb05c7b7367d500a07458e9122e3cbc1c3f8b7aa8ddbf2003dd452c41",
+              "page": 12,
+              "quote": "Claim 3. For any 𝑐 ∈ 𝐶 ′ and conditioned on any out1, the statistical distance between the distributions of out2 in Trans and Sim is at most 3 · 2 −100/2𝜇(𝜙) + 2 −Ω(𝑑) .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/974/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=12",
+              "source_page_url": "https://eprint.iacr.org/2026/974.pdf#page=12"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:5c6a07eb0dc679bc70e140e176e8ef6326c381aaf0b34936af2256934b5193c3",
+              "kind": "assertion",
+              "label": "LoTRS: Practical Post-Quantum Structured Threshold Ring Signatures from Lattices uses technique shared Signbin rejection sampling"
+            },
+            {
+              "id": "concept:802804d6620d4c5b46f6c095420045efb46e90556d5138c3f9df1446526e96b0",
+              "kind": "paper_concept",
+              "label": "LoTRS: Practical Post-Quantum Structured Threshold Ring Signatures from Lattices"
+            },
+            {
+              "id": "assertion:11e2ecfebb49e71c864ac332d78822421643842de0d07fd0525e7e8573b2099e",
+              "kind": "assertion",
+              "label": "LoTRS: Practical Post-Quantum Structured Threshold Ring Signatures from Lattices claims Trans versus Sim second-round statistical distance"
+            }
+          ]
+        },
+        {
+          "claim_id": "3e71e0703715a6acc8ffe565530843711ee1d87a94d99779ca12e742f6694dad",
+          "paper_id": "2026/974",
+          "subject": "LoTRS: Practical Post-Quantum Structured Threshold Ring Signatures from Lattices",
+          "relation": "describes cited construction",
+          "object": "Jeon et al.'s LastRings",
+          "attribution": "this paper",
+          "qualifiers": "The paper describes individual Falcon signatures combined with a succinct proof and separate LNP zero-knowledge layer; it reports 122 KB at N=100,T=50. The authors caution that joint size dependence appears to involve both N and T.",
+          "evidence": [
+            {
+              "chunk_id": "b73feae98c67ba0227b455ec877e7d459f80374952d1770addc61376ccab6368",
+              "page": 2,
+              "quote": "signers first produce individual NIST standardized Falcon [20] signatures, and the final TRS is obtained by giving a succinct argument of knowledge that 𝑇 valid signatures exist and correspond to members of the ring.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/974/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=2",
+              "source_page_url": "https://eprint.iacr.org/2026/974.pdf#page=2"
+            },
+            {
+              "chunk_id": "b73feae98c67ba0227b455ec877e7d459f80374952d1770addc61376ccab6368",
+              "page": 2,
+              "quote": "LastRings combines it with a separate lattice-based zero-knowledge layer,\n\nLNP [30], achieving logarithmic scaling in the ring size and reporting signatures of 122 KB for 𝑁 = 100 and 𝑇 = 𝑁/2.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/974/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=2",
+              "source_page_url": "https://eprint.iacr.org/2026/974.pdf#page=2"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:5c6a07eb0dc679bc70e140e176e8ef6326c381aaf0b34936af2256934b5193c3",
+              "kind": "assertion",
+              "label": "LoTRS: Practical Post-Quantum Structured Threshold Ring Signatures from Lattices uses technique shared Signbin rejection sampling"
+            },
+            {
+              "id": "concept:802804d6620d4c5b46f6c095420045efb46e90556d5138c3f9df1446526e96b0",
+              "kind": "paper_concept",
+              "label": "LoTRS: Practical Post-Quantum Structured Threshold Ring Signatures from Lattices"
+            },
+            {
+              "id": "assertion:3e71e0703715a6acc8ffe565530843711ee1d87a94d99779ca12e742f6694dad",
+              "kind": "assertion",
+              "label": "LoTRS: Practical Post-Quantum Structured Threshold Ring Signatures from Lattices describes cited construction Jeon et al.'s LastRings"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "id": "2026/1058",
+      "title": "Efficient MPC-Based Modulus Conversion for Threshold FHE Decryption",
+      "pdf_sha256": "6e88b5009ab6fd0d9cfd8e587cdd359dee0c152879f6c894b2cfc13b1c72e89e",
+      "source_url": "https://eprint.iacr.org/2026/1058",
+      "download_url": "http://192.168.1.112:8765/v1/papers/2026/1058/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+      "route": "matched_claim",
+      "score_type": "claim_rrf",
+      "score": 0.02571241401899771,
+      "path": [],
+      "claims": [
+        {
+          "claim_id": "6f4d3cbfb13c11d0cc921ef91a5b834c452aa037ad88c2a46b4aeb725e64cb43",
+          "paper_id": "2026/1058",
+          "subject": "Efficient MPC-Based Modulus Conversion for Threshold FHE Decryption",
+          "relation": "uses technique",
+          "object": "Rejection sampling for correlated masks",
+          "attribution": "this paper",
+          "qualifiers": "For non-power-of-two q with 2^(k−1) < q < 2^k, generate a k-bit double-shared candidate, securely test r < q using O(k) multiplications, and retry on rejection; the stated success probability is at least 1/2.",
+          "evidence": [
+            {
+              "chunk_id": "ce0072658d45169f6316fc3d2428ee2e502ce656788c1dbd16bd4bfef4d31d96",
+              "page": 32,
+              "quote": "If q is not a 2-power, we choose k such that 2 k−1 < q < 2 k",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1058/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=32",
+              "source_page_url": "https://eprint.iacr.org/2026/1058.pdf#page=32"
+            },
+            {
+              "chunk_id": "ce0072658d45169f6316fc3d2428ee2e502ce656788c1dbd16bd4bfef4d31d96",
+              "page": 32,
+              "quote": "Since q is public and we have the bits of r in the ABB, this is straightforward and will cost O(k) secure multiplications. If indeed r < q, we keep the pair, otherwise we discard and try again. Note that we will succeed with probability at least 1/2.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1058/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=32",
+              "source_page_url": "https://eprint.iacr.org/2026/1058.pdf#page=32"
+            }
+          ]
+        }
+      ],
+      "supporting_claims": [
+        {
+          "claim_id": "b512853789b15e66a479d780bc65e57260ae1a8b3468482e76ea6a5b80d1430b",
+          "paper_id": "2026/1058",
+          "subject": "Efficient MPC-Based Modulus Conversion for Threshold FHE Decryption",
+          "relation": "claims security",
+          "object": "πpair honest-majority and full-threshold variants",
+          "attribution": "this paper",
+          "qualifiers": "For a malicious adversary and n > 2t, the claimed security is with abort using checks on opened Shamir shares. A semi-honest variant allows t = n−1 corruptions using additive sharing and secure multiplication; its multiplication may use OT. Proposed local integer-share generation is computationally conditional on PRF security and subset-key setup, and the multiplication instantiation requires its own security assumptions.",
+          "evidence": [
+            {
+              "chunk_id": "aafab3b21002564786910109f96aa7586325ac2b6c21e45ebf808552c8b02890",
+              "page": 33,
+              "quote": "for honest majority, n > 2t, we can use the exact same protocol as for n > 3t. We will now only get security with abort.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1058/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=33",
+              "source_page_url": "https://eprint.iacr.org/2026/1058.pdf#page=33"
+            },
+            {
+              "chunk_id": "85acba25792123e8912a4029fc748e206aa7f9936946356938c44e4517b45ec0",
+              "page": 34,
+              "quote": "now assuming a semi-honest adversary corrupting t = n−1 players.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1058/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=34",
+              "source_page_url": "https://eprint.iacr.org/2026/1058.pdf#page=34"
+            },
+            {
+              "chunk_id": "ce0072658d45169f6316fc3d2428ee2e502ce656788c1dbd16bd4bfef4d31d96",
+              "page": 32,
+              "quote": "Sharings of form [u]Z can be generated locally with computational security, under a set-up assumption where each player in each subset A is given a key KA for a PRF ϕ.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1058/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=32",
+              "source_page_url": "https://eprint.iacr.org/2026/1058.pdf#page=32"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:6f4d3cbfb13c11d0cc921ef91a5b834c452aa037ad88c2a46b4aeb725e64cb43",
+              "kind": "assertion",
+              "label": "Efficient MPC-Based Modulus Conversion for Threshold FHE Decryption uses technique Rejection sampling for correlated masks"
+            },
+            {
+              "id": "concept:9c54977cb7e9837e921f1ded5ea1c20ec1c50cddd24f5248def6a41bf613ebee",
+              "kind": "paper_concept",
+              "label": "Efficient MPC-Based Modulus Conversion for Threshold FHE Decryption"
+            },
+            {
+              "id": "assertion:b512853789b15e66a479d780bc65e57260ae1a8b3468482e76ea6a5b80d1430b",
+              "kind": "assertion",
+              "label": "Efficient MPC-Based Modulus Conversion for Threshold FHE Decryption claims security πpair honest-majority and full-threshold variants"
+            }
+          ]
+        },
+        {
+          "claim_id": "2e20c285a8120b54848c0c371d3eac32c312ccda94ea9432c224ff1a69f14742",
+          "paper_id": "2026/1058",
+          "subject": "Efficient MPC-Based Modulus Conversion for Threshold FHE Decryption",
+          "relation": "claims security",
+          "object": "πpair double-shared-bit generation",
+          "attribution": "this paper",
+          "qualifiers": "The paper describes 3 rounds against a malicious adversary corrupting t < n/3 players, with prime Q of bit length κ + n. It calls the protocol statistically secure with ideal random integer shares, but its proposed local share generation has computational security conditional on PRF security and a setup distributing each subset's key to its members.",
+          "evidence": [
+            {
+              "chunk_id": "aafab3b21002564786910109f96aa7586325ac2b6c21e45ebf808552c8b02890",
+              "page": 33,
+              "quote": "This protcool works for a malicious adversary corrupting t < n/3 players.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1058/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=33",
+              "source_page_url": "https://eprint.iacr.org/2026/1058.pdf#page=33"
+            },
+            {
+              "chunk_id": "aafab3b21002564786910109f96aa7586325ac2b6c21e45ebf808552c8b02890",
+              "page": 33,
+              "quote": "For the following protocol to work, we will assume that the prime Q is of bit length κ + n.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1058/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=33",
+              "source_page_url": "https://eprint.iacr.org/2026/1058.pdf#page=33"
+            },
+            {
+              "chunk_id": "ce0072658d45169f6316fc3d2428ee2e502ce656788c1dbd16bd4bfef4d31d96",
+              "page": 32,
+              "quote": "Sharings of form [u]Z can be generated locally with computational security, under a set-up assumption where each player in each subset A is given a key KA for a PRF ϕ.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1058/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=32",
+              "source_page_url": "https://eprint.iacr.org/2026/1058.pdf#page=32"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:6f4d3cbfb13c11d0cc921ef91a5b834c452aa037ad88c2a46b4aeb725e64cb43",
+              "kind": "assertion",
+              "label": "Efficient MPC-Based Modulus Conversion for Threshold FHE Decryption uses technique Rejection sampling for correlated masks"
+            },
+            {
+              "id": "concept:9c54977cb7e9837e921f1ded5ea1c20ec1c50cddd24f5248def6a41bf613ebee",
+              "kind": "paper_concept",
+              "label": "Efficient MPC-Based Modulus Conversion for Threshold FHE Decryption"
+            },
+            {
+              "id": "assertion:2e20c285a8120b54848c0c371d3eac32c312ccda94ea9432c224ff1a69f14742",
+              "kind": "assertion",
+              "label": "Efficient MPC-Based Modulus Conversion for Threshold FHE Decryption claims security πpair double-shared-bit generation"
+            }
+          ]
+        },
+        {
+          "claim_id": "26d13afbec807031f0d69802f88c5a012de9a88c35eaf1964e249e07472e34dd",
+          "paper_id": "2026/1058",
+          "subject": "Efficient MPC-Based Modulus Conversion for Threshold FHE Decryption",
+          "relation": "uses technique",
+          "object": "Construction of correlated masks from double-shared bits",
+          "attribution": "this paper",
+          "qualifiers": "For q = 2^k, k double-shared bits can be combined with powers of two to obtain the same uniformly random r in Zq and its representation modulo Q. Simply adding independently contributed pairs is not generally sufficient because modular overflow can break cross-domain consistency.",
+          "evidence": [
+            {
+              "chunk_id": "7a1fe247fda37b5389a0fcf14656cdf984f52ac0ff4b01f9d1e986197cf62002",
+              "page": 31,
+              "quote": "One might think that, at least for semi-honest security, we could ask each party Pi to input [ri ]q, [ri ]Q for a random ri , and just add these pairs over all players, so we output P i [ri ]q, P i [ri ]Q. But this does not work in general, if the sum creates overflow modulo both q and Q, we will not get the same number modulo q and Q.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1058/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=31",
+              "source_page_url": "https://eprint.iacr.org/2026/1058.pdf#page=31"
+            },
+            {
+              "chunk_id": "7a1fe247fda37b5389a0fcf14656cdf984f52ac0ff4b01f9d1e986197cf62002",
+              "page": 31,
+              "quote": "in the most common case, where q = 2k , we can first generate k pairs ([bj ]q, [bj ]Q), j = 0 . . . k − 1",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1058/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=31",
+              "source_page_url": "https://eprint.iacr.org/2026/1058.pdf#page=31"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:6f4d3cbfb13c11d0cc921ef91a5b834c452aa037ad88c2a46b4aeb725e64cb43",
+              "kind": "assertion",
+              "label": "Efficient MPC-Based Modulus Conversion for Threshold FHE Decryption uses technique Rejection sampling for correlated masks"
+            },
+            {
+              "id": "concept:9c54977cb7e9837e921f1ded5ea1c20ec1c50cddd24f5248def6a41bf613ebee",
+              "kind": "paper_concept",
+              "label": "Efficient MPC-Based Modulus Conversion for Threshold FHE Decryption"
+            },
+            {
+              "id": "assertion:26d13afbec807031f0d69802f88c5a012de9a88c35eaf1964e249e07472e34dd",
+              "kind": "assertion",
+              "label": "Efficient MPC-Based Modulus Conversion for Threshold FHE Decryption uses technique Construction of correlated masks from double-shared bits"
+            }
+          ]
+        },
+        {
+          "claim_id": "3e94047a8e1837e10edbbc74697cb428a33b8b76d6f7b7a1f7e74c8a7916a56c",
+          "paper_id": "2026/1058",
+          "subject": "Efficient MPC-Based Modulus Conversion for Threshold FHE Decryption",
+          "relation": "proposes",
+          "object": "Honest-majority preprocessing for double-shared values",
+          "attribution": "this paper",
+          "qualifiers": "Tailored to a small number of parties and power-of-two q, using replicated integer sharing. The double-shared-bit pair protocol takes 3 rounds and opens one value; the introduction reports 3 rounds and log2(q) openings for preprocessing. Its malicious-security variants and their corruption thresholds and PRF setup are specified separately.",
+          "evidence": [
+            {
+              "chunk_id": "fac823abd19f008b9580076f2fb94aacba6033b31f898203238303255ed47e00",
+              "page": 8,
+              "quote": "We also propose a more efficient solution tailored for the honest majority setting, a small number of parties, and for q a 2-power.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1058/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=8",
+              "source_page_url": "https://eprint.iacr.org/2026/1058.pdf#page=8"
+            },
+            {
+              "chunk_id": "6c0c53d5adbcf4632d692e353b4d07b3660be1cf23195655c0c234aae5c0653a",
+              "page": 9,
+              "quote": "such pairs. It runs in 3 rounds and requires opening only a single value. For this, we use replicated secret-sharing over the integers",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1058/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=9",
+              "source_page_url": "https://eprint.iacr.org/2026/1058.pdf#page=9"
+            },
+            {
+              "chunk_id": "cf470d8bfdbe1f592685ff33f58c877b59c25cacc9c54dee1cfd1aa4ba708473",
+              "page": 3,
+              "quote": "In runs in 3 rounds and requires opening of log2 (q) values.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1058/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=3",
+              "source_page_url": "https://eprint.iacr.org/2026/1058.pdf#page=3"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:6f4d3cbfb13c11d0cc921ef91a5b834c452aa037ad88c2a46b4aeb725e64cb43",
+              "kind": "assertion",
+              "label": "Efficient MPC-Based Modulus Conversion for Threshold FHE Decryption uses technique Rejection sampling for correlated masks"
+            },
+            {
+              "id": "concept:9c54977cb7e9837e921f1ded5ea1c20ec1c50cddd24f5248def6a41bf613ebee",
+              "kind": "paper_concept",
+              "label": "Efficient MPC-Based Modulus Conversion for Threshold FHE Decryption"
+            },
+            {
+              "id": "assertion:3e94047a8e1837e10edbbc74697cb428a33b8b76d6f7b7a1f7e74c8a7916a56c",
+              "kind": "assertion",
+              "label": "Efficient MPC-Based Modulus Conversion for Threshold FHE Decryption proposes Honest-majority preprocessing for double-shared values"
+            }
+          ]
+        },
+        {
+          "claim_id": "539fb32d7332e68c8bc11be07e2a34cbc78019ce7ff131e177cad3a8190523c1",
+          "paper_id": "2026/1058",
+          "subject": "Efficient MPC-Based Modulus Conversion for Threshold FHE Decryption",
+          "relation": "proposes",
+          "object": "Generic dealer verification of double-shared bits",
+          "attribution": "this paper",
+          "qualifiers": "In the ideal ABB-hybrid model against a malicious adversary corrupting any number of players, κ random cross-domain checks compare either cj or b XOR cj according to challenge ej; a failing dealer is disqualified. The proof fixes dealer inputs before challenges are opened and assumes the Q-domain cj are bits. It argues overwhelming-probability detection of inconsistent dealer values; no computational hardness assumption is stated for this ideal-hybrid argument.",
+          "evidence": [
+            {
+              "chunk_id": "5c25398f4fc9e97393ed93b93a6dc7a537ad7bc37a738cfe2503c36843c3f5d9",
+              "page": 35,
+              "quote": "This protocol works in the ABB hybrid model, for a malicious adversary corrupting any number of players.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1058/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=35",
+              "source_page_url": "https://eprint.iacr.org/2026/1058.pdf#page=35"
+            },
+            {
+              "chunk_id": "85acba25792123e8912a4029fc748e206aa7f9936946356938c44e4517b45ec0",
+              "page": 34,
+              "quote": "a new auxiliary pair of bits [c]q, [c]Q is created, and then a random bit e is created and opened. If e = 0, both sharings [c]q, [c]Q are opened and we check that the values are bits and are equal. If e = 1, [b ⊕ c]q, [b ⊕ c]Q are computed and opened, and again it is verified that the values are bits and are equal.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1058/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=34",
+              "source_page_url": "https://eprint.iacr.org/2026/1058.pdf#page=34"
+            },
+            {
+              "chunk_id": "5c25398f4fc9e97393ed93b93a6dc7a537ad7bc37a738cfe2503c36843c3f5d9",
+              "page": 35,
+              "quote": "8. if any check fails, D is disqualified and his input values are ignored in any protocol calling this one.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1058/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=35",
+              "source_page_url": "https://eprint.iacr.org/2026/1058.pdf#page=35"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:6f4d3cbfb13c11d0cc921ef91a5b834c452aa037ad88c2a46b4aeb725e64cb43",
+              "kind": "assertion",
+              "label": "Efficient MPC-Based Modulus Conversion for Threshold FHE Decryption uses technique Rejection sampling for correlated masks"
+            },
+            {
+              "id": "concept:9c54977cb7e9837e921f1ded5ea1c20ec1c50cddd24f5248def6a41bf613ebee",
+              "kind": "paper_concept",
+              "label": "Efficient MPC-Based Modulus Conversion for Threshold FHE Decryption"
+            },
+            {
+              "id": "assertion:539fb32d7332e68c8bc11be07e2a34cbc78019ce7ff131e177cad3a8190523c1",
+              "kind": "assertion",
+              "label": "Efficient MPC-Based Modulus Conversion for Threshold FHE Decryption proposes Generic dealer verification of double-shared bits"
+            }
+          ]
+        },
+        {
+          "claim_id": "db0a0c3af5389320d8d8ee3eb13a167948d6f8f0ac14125d9cc4244f2659d174",
+          "paper_id": "2026/1058",
+          "subject": "Efficient MPC-Based Modulus Conversion for Threshold FHE Decryption",
+          "relation": "proposes",
+          "object": "Double-shared-bit preprocessing",
+          "attribution": "this paper",
+          "qualifiers": "Existing da-bit methods cover dishonest majority. The paper also gives a less efficient generic ABB-interface construction in which parties share and verify same-bit contributions across domains and combine them.",
+          "evidence": [
+            {
+              "chunk_id": "cf470d8bfdbe1f592685ff33f58c877b59c25cacc9c54dee1cfd1aa4ba708473",
+              "page": 3,
+              "quote": "The preprocessing we need can be done using known results, in particular this covers the case of dishonest majority.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1058/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=3",
+              "source_page_url": "https://eprint.iacr.org/2026/1058.pdf#page=3"
+            },
+            {
+              "chunk_id": "6c0c53d5adbcf4632d692e353b4d07b3660be1cf23195655c0c234aae5c0653a",
+              "page": 9,
+              "quote": "Finally, we show a generic, less efficient protocol for double-shared bits that uses only the standard ABB interface. In this solution, individual parties share the same bit in both domains, prove this was done correctly and then we combine the contributions from the parties.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1058/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=9",
+              "source_page_url": "https://eprint.iacr.org/2026/1058.pdf#page=9"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:6f4d3cbfb13c11d0cc921ef91a5b834c452aa037ad88c2a46b4aeb725e64cb43",
+              "kind": "assertion",
+              "label": "Efficient MPC-Based Modulus Conversion for Threshold FHE Decryption uses technique Rejection sampling for correlated masks"
+            },
+            {
+              "id": "concept:9c54977cb7e9837e921f1ded5ea1c20ec1c50cddd24f5248def6a41bf613ebee",
+              "kind": "paper_concept",
+              "label": "Efficient MPC-Based Modulus Conversion for Threshold FHE Decryption"
+            },
+            {
+              "id": "assertion:db0a0c3af5389320d8d8ee3eb13a167948d6f8f0ac14125d9cc4244f2659d174",
+              "kind": "assertion",
+              "label": "Efficient MPC-Based Modulus Conversion for Threshold FHE Decryption proposes Double-shared-bit preprocessing"
+            }
+          ]
+        },
+        {
+          "claim_id": "ee9cc795fa14d5ebc7a1246c472184900f06209e1463c100a2e75f4108b63138",
+          "paper_id": "2026/1058",
+          "subject": "Efficient MPC-Based Modulus Conversion for Threshold FHE Decryption",
+          "relation": "claims improvement",
+          "object": "General-Modulus-Conversion opening scheduling",
+          "attribution": "this paper",
+          "qualifiers": "The paper claims that combining the final opening with the prime subroutine's last opening adds one opening modulo Q and one correlated mask but no online round. The displayed sequential protocol computes the final masked value only after obtaining the prime subroutine's output, so the claimed scheduling is not established by the displayed steps.",
+          "evidence": [
+            {
+              "chunk_id": "44866d1caa3743cf0b5727e34dbe8443018398cd73a4aaaf3779e2dba1e467c7",
+              "page": 19,
+              "quote": "However, the final opening can be combined with the last opening used inside Prime-Modulus-Conversion, since the two opened values are independent masked values. With this scheduling, the general protocol has the same number of online rounds as the prime-target protocol, while adding only one extra opened value modulo Q and one extra correlated mask.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1058/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=19",
+              "source_page_url": "https://eprint.iacr.org/2026/1058.pdf#page=19"
+            },
+            {
+              "chunk_id": "44866d1caa3743cf0b5727e34dbe8443018398cd73a4aaaf3779e2dba1e467c7",
+              "page": 19,
+              "quote": "1. Run Prime-Modulus-Conversion(q, Q, β) on input [x]q to obtain [x]Q.\n2. Use FABB to compute [y]Q ← [x]Q + [R]Q.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1058/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=19",
+              "source_page_url": "https://eprint.iacr.org/2026/1058.pdf#page=19"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:6f4d3cbfb13c11d0cc921ef91a5b834c452aa037ad88c2a46b4aeb725e64cb43",
+              "kind": "assertion",
+              "label": "Efficient MPC-Based Modulus Conversion for Threshold FHE Decryption uses technique Rejection sampling for correlated masks"
+            },
+            {
+              "id": "concept:9c54977cb7e9837e921f1ded5ea1c20ec1c50cddd24f5248def6a41bf613ebee",
+              "kind": "paper_concept",
+              "label": "Efficient MPC-Based Modulus Conversion for Threshold FHE Decryption"
+            },
+            {
+              "id": "assertion:ee9cc795fa14d5ebc7a1246c472184900f06209e1463c100a2e75f4108b63138",
+              "kind": "assertion",
+              "label": "Efficient MPC-Based Modulus Conversion for Threshold FHE Decryption claims improvement General-Modulus-Conversion opening scheduling"
+            }
+          ]
+        },
+        {
+          "claim_id": "2c483342985a61e888b83c50843fb4c57d24f8fac4674df010974e4537fd62cb",
+          "paper_id": "2026/1058",
+          "subject": "Efficient MPC-Based Modulus Conversion for Threshold FHE Decryption",
+          "relation": "claims security",
+          "object": "General-Modulus-Conversion realization of FABB+Conv",
+          "attribution": "this paper",
+          "qualifiers": "Theorem 2 states realization in the ideal FABB({q,t,Q})-hybrid adversary model except with probability at most 2^−κ, for prime Q > 2^κ q; the subroutine's interpolation assumptions also apply. For integer β ≥ 2, valid inputs satisfy x < q − q/β; otherwise the ideal adversary receives x and chooses the output. The final mask R is uniform in ZQ. No computational hardness assumption is stated for this hybrid result.",
+          "evidence": [
+            {
+              "chunk_id": "44866d1caa3743cf0b5727e34dbe8443018398cd73a4aaaf3779e2dba1e467c7",
+              "page": 19,
+              "quote": "Theorem 2. Let Q be a prime modulus such that Q > 2 κ q. The protocol in Figure 6 General-Modulus-Conversion(q, t, β, κ) realizes FABB+Conv({q, t}, β) in the FABB({q, t, Q})-hybrid model, except with probability at most 2 −κ",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1058/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=19",
+              "source_page_url": "https://eprint.iacr.org/2026/1058.pdf#page=19"
+            },
+            {
+              "chunk_id": "658a787f9d0ee1b8f72a9dc6f4d361cd9c980d0478617070def3903c6980e673",
+              "page": 21,
+              "quote": "Since x < q and R is uniform in ZQ,",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1058/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=21",
+              "source_page_url": "https://eprint.iacr.org/2026/1058.pdf#page=21"
+            },
+            {
+              "chunk_id": "25f4db162a6661abc43e6dbedb475b941e9307c5eeb9ca97d4b08cf70eeda014",
+              "page": 11,
+              "quote": "– If x ≥ m1 − m1/β, send (cmd, x) to the adversary, wait for y ∈ Zm2 , and store (id2, m2, y).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1058/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=11",
+              "source_page_url": "https://eprint.iacr.org/2026/1058.pdf#page=11"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:6f4d3cbfb13c11d0cc921ef91a5b834c452aa037ad88c2a46b4aeb725e64cb43",
+              "kind": "assertion",
+              "label": "Efficient MPC-Based Modulus Conversion for Threshold FHE Decryption uses technique Rejection sampling for correlated masks"
+            },
+            {
+              "id": "concept:9c54977cb7e9837e921f1ded5ea1c20ec1c50cddd24f5248def6a41bf613ebee",
+              "kind": "paper_concept",
+              "label": "Efficient MPC-Based Modulus Conversion for Threshold FHE Decryption"
+            },
+            {
+              "id": "assertion:2c483342985a61e888b83c50843fb4c57d24f8fac4674df010974e4537fd62cb",
+              "kind": "assertion",
+              "label": "Efficient MPC-Based Modulus Conversion for Threshold FHE Decryption claims security General-Modulus-Conversion realization of FABB+Conv"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

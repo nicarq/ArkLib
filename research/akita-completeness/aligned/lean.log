@@ -1,0 +1,9 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'AkitaAligned.preserveScalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaAligned.jointCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaAligned.structuralZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaAligned.emptyRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaAligned.uncovered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaAligned.energyGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaAligned.squareBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaAligned.conditionalGuarantee' depends on axioms: [propext, Classical.choice, Quot.sound]

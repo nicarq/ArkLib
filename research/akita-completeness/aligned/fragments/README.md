@@ -1,0 +1,33 @@
+# Lean results for first-hit selection and shared randomness
+
+[Source revisions and SHA-256 hashes](sources.tsv) · [Aligned calculation](../projection.md)
+
+I checked the five requested repositories for general probability results that could reduce the remaining proof work. I looked at the relevant directories, declarations, dependencies and hypotheses. The two largest project trees exceeded the GitHub recursive listing limit. I also read the OpenAI probability, combinatorics, matrix signing and linear algebra subtrees. This is a targeted search. The external files were checked in a scratch directory. This archive includes links and check results, with no new build dependency on any of the five projects.
+
+## First choices
+
+1. **Carry exponential moments across observations.** [OpenAI, ConditionalMGFStep, line 34](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/Combinatorics/BalancedRyser/Probability/ConditionalMGFStep.lean#L34) bounds the exponential moment of the sum of a past score and a new increment. The past score must be measurable at the current history. One needs an almost-sure upper bound on the new conditional exponential moment, plus integrability. It does not require independent folds. The [source check](ConditionalMGFStep.log) passed on 4.36. The new local [Conditional.lean](Conditional.lean) handles a retained event measurable before the next draw and only needs the conditional bound there. A future success event cannot be silently put into this event.
+2. **Account for the first successful nonce.** [Anthropic, Retry, lines 29–47](https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/lattices/proof/QL/Prob/Sampling/Retry.lean#L29-L47) gives exact PMF masses for a fixed attempt law. In particular the probability assigned to an accepted value scales by a finite geometric sum. Their definitions use the QL and PaperDetails libraries. I inspected the source without compiling that stack. In the local [Retry.lean](Retry.lean), firstMass_exact treats a fixed law. finiteRetry and aggregateRetry also work with varying attempts if the required surviving mass and score inequalities hold. These local lemmas work directly over real sums. They use no imported project code.
+
+For each retained history h, take live(h,i) to be the probability of reaching attempt i after i failures. Take reward(h,i) to be the expected nonnegative score contributed by a first success at i, including the probability of reaching i. If the conditional failure and one-attempt score are bounded by r and M(h), the hypotheses of aggregateRetry hold. It gives
+$$
+ \sum_h w_h\sum_{i<n} \mathrm{reward}(h,i)\le
+ \frac{\sum_h w_h M(h)}{1-r}.
+$$
+The weights can include an earlier rank indicator and need not sum to one. The rejected mass stays visible. For the aligned envelope, $r=0.12$, so the first-hit cost is at most $25/22$ before the density correction. A separate argument is needed for the probability that the history fails the premise.
+
+## Further candidates
+
+| Fragment | Where it could help | Limitation |
+|---|---|---|
+| [DeepMind, finite Doob–Freedman](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Probability/Concentration/FiniteDoobFreedman.lean#L382) | Bound a score while revealing independent input coordinates. The [two-module check](freedman.log) passed. | It bounds the intersection with a predictable variance cutoff. We still need a bounded difference for each exposed coordinate and a cost for exceeding the variance cutoff. Treat the original independent coins as inputs. Accepted digits are dependent. |
+| [DeepMind, off-diagonal Hanson–Wright](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Probability/Concentration/Quadratic/HansonWrightBound.lean#L351) | Fix the witness and the supports of an unfiltered proposal. The remaining independent signs make the raw energy a quadratic form. Its diagonal is deterministic. | Source inspection only. Imports include TauCeti. The constant is 1/64. At a two-sided target of 0.0001 and unit sub-Gaussian scale, the exponent needs the smaller of the squared Frobenius-normalized deviation and the operator-normalized deviation to reach about 634. The required norms remain to be bounded. Operator filtering or successful nonce selection needs a separate change of measure. |
+| [OpenAI, sampling without replacement](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/Combinatorics/BalancedRyser/Probability/WithoutReplacementCoupling.lean#L269) | The [checked lemma](WithoutReplacementCoupling.log) bounds the second moment of one support-revelation step using a swap bound. | Assumes the uniform law on all fixed-size subsets. Here the pinned colex stream can use a proper initial segment. It needs an explicit comparison or an argument on each stratum. |
+| [DeepMind, finite probabilistic method](https://github.com/google-deepmind/formal-conjectures/blob/6537f5643b8b94e62f8688947a98c5509bf5a458/FormalConjecturesForMathlib/Probability/FiniteMethod.lean#L82) | [Checked](FiniteMethod.log). An average count of bad events below one proves the existence of an input with no bad events. | Useful for finding examples. It gives no usable high-probability bound by itself. |
+| [kzoacn, project scope](https://github.com/kzoacn/math/tree/2497f9b3a12b89fcedf0568245486fd770fc0ed3/lean) | Reviewed the top-level project descriptions and Lean file inventory for independent probability utilities. | No standalone result matching these distribution or concentration requirements surfaced. I did not evaluate the discrete-log algorithms. |
+
+## What ran
+
+The [retry audit](retry.log) covers five original lemmas. The [conditional audit](conditional.log) covers two. The quick replay checks these files with the archived Lean checker. Four selected external declarations also compiled without changes to their proofs. For the two OpenAI files and the formal-conjectures file I appended an axiom report to a scratch copy. For the finite Doob–Freedman result I built WeightedLocalLemma and FiniteDoobFreedman in their original module paths, then checked the declaration from a separate import. All reported only propext, Classical.choice and Quot.sound. These are individual checks using the local Mathlib cache. No complete external repository build was attempted.
+
+The next proof obligation is to bound the new score given the retained history for arbitrary honest roots. A sufficient proof must pay the mass of discarded histories and justify the law after selection. The above fragments provide the bookkeeping for those steps.

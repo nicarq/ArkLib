@@ -1,0 +1,1799 @@
+{
+  "query": "Akita recursive witness heuristic completeness aligned sparse blocks folding challenge rejection and coefficient packing",
+  "page": 1,
+  "limit": 4,
+  "total_results": 58,
+  "next_page": 2,
+  "next_page_url": "http://192.168.1.112:8765/v1/graph/search?q=Akita+recursive+witness+heuristic+completeness+aligned+sparse+blocks+folding+challenge+rejection+and+coefficient+packing&limit=4&page=2&snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+  "snapshot": "f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+  "coverage": {
+    "cohort": "superneo-plus-recent-iacr-9000-v1",
+    "papers": 9001,
+    "claims": 261563,
+    "status": "research preview"
+  },
+  "ranking": {
+    "method": "bm25+denseon+graph",
+    "rrf_k": 60,
+    "candidates_per_method": 100,
+    "starting_claims": 50,
+    "reserved_graph_papers": 0
+  },
+  "results": [
+    {
+      "rank": 1,
+      "id": "2026/1983",
+      "title": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+      "pdf_sha256": "f35c9a3ae56b515789ab8ce90267d34f60785454ef0c75bfcf1470712278d5b5",
+      "source_url": "https://eprint.iacr.org/2026/1983",
+      "download_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+      "route": "matched_claim",
+      "score_type": "claim_rrf",
+      "score": 0.03278688524590164,
+      "path": [],
+      "claims": [
+        {
+          "claim_id": "9b200c1f5f0de64077d92cf9f60e311a395932bc69364ef08e9706608fbdbf3b",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "uses technique",
+          "object": "direct coefficient packing with subring challenges",
+          "attribution": "this paper",
+          "qualifiers": "For large early witnesses, direct coefficient packing and subring-restricted folding challenges reduce the coordinates occupied by each block’s partial evaluation.",
+          "evidence": [
+            {
+              "chunk_id": "b5e50142569a547aeb85830b386c5c298ebb6c12de79964b5a552afba5fd7fe4",
+              "page": 8,
+              "quote": "to embed evaluation claims for the large early witnesses, we pack coefficients directly into the commitment ring and restrict folding challenges to a subring, allowing each block’s partial evaluation to occupy fewer coordinates.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=8",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=8"
+            }
+          ]
+        },
+        {
+          "claim_id": "ebc4017e97559c2422890a20ccca34708123af1892e0354401fa1d4c45e52041",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "proposes",
+          "object": "distributed response chunking",
+          "attribution": "this paper",
+          "qualifiers": "Machines hold consecutive blocks and compute and decompose local response chunks, avoiding global-response exchange but enlarging the recursive witness, proof and verifier workload. The schedule later switches to ordinary folding; the verifier rejects too many chunks.",
+          "evidence": [
+            {
+              "chunk_id": "46ada4a2228b8b2116f4b6023fb530cba751610dc3bde60c8e7f1ebf5ed7b10c",
+              "page": 9,
+              "quote": "let each machine, which we assume is holding some number of consecutive blocks, compute its own response chunk and decompose it, then modify the relation checks to recompose and sum up these chunks whenever needed. This avoids the exchange needed to form a global response, at the cost of a larger recursive witness, proof, and verifier workload.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=9",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=9"
+            },
+            {
+              "chunk_id": "46ada4a2228b8b2116f4b6023fb530cba751610dc3bde60c8e7f1ebf5ed7b10c",
+              "page": 9,
+              "quote": "We thus do response-chunking only until communication is cheap enough, then switch to a regular fold; the verifier explicitly rejects protocol parameters with too many chunks",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=9",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=9"
+            }
+          ]
+        },
+        {
+          "claim_id": "bf12d82e1fde4ce370848d257e76f961085a4007b1d19dbaae1b05755ddb0578",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "uses technique",
+          "object": "sparse filtered folding challenges",
+          "attribution": "this paper",
+          "qualifiers": "A fold with W challenge coordinates has coordinate-wise special-soundness error W/|C_acc|. Under the specified partial splitting, the difference-unit condition is 2c_max < q^{1/s_split}/√s_split. This is a local interactive extraction condition; full PCS knowledge soundness additionally assumes scheduled Module-SIS hardness and the classical random-oracle model against classical adversaries.",
+          "evidence": [
+            {
+              "chunk_id": "67ff26b3b2e096d42fb7a5c7fda4bce48ff63454465a8818ad2b8bc5cd5ce935",
+              "page": 23,
+              "quote": "A fold with W challenge coordinates has coordinate-wise specialsoundness error W/|Cacc|",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=23",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=23"
+            },
+            {
+              "chunk_id": "67ff26b3b2e096d42fb7a5c7fda4bce48ff63454465a8818ad2b8bc5cd5ce935",
+              "page": 23,
+              "quote": "Under the splitting (20), every nonzero such difference is therefore invertible once 2cmax < q1/ssplit/ √ssplit; the admitted challenge family must satisfy this condition at the selected modulus.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=23",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=23"
+            }
+          ]
+        },
+        {
+          "claim_id": "5113542b7c32bd77b45eed5454d3133920d6e9315ac2756a27802e23284b091e",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "defines",
+          "object": "supported witness shapes",
+          "attribution": "this paper",
+          "qualifiers": "Full-field values use gadget depth ⌈log_b q⌉; recursive witnesses use balanced digits in {−b/2,…,b/2−1} and a depth-1 identity source map; one-hot blocks have exactly one 1 and otherwise zeros, with a 1-of-2^κ guarantee.",
+          "evidence": [
+            {
+              "chunk_id": "686df451d2656e737304ac2f382bde9da30e8b82a6b9ef6e4c43ae2a3c6556ee",
+              "page": 30,
+              "quote": "1. Full-field. Arbitrary coefficients in Fq. The commitment digit-decomposes every coefficient (gadget depth δcom = ⌈logb q⌉).\n2. Small balanced digits. Coefficients already lie in the balanced alphabet {−b/2, . . . , b/2 − 1}. This is the shape of every recursive witness (Section 5.5). We use a depth-1 identity source map, with the packed-coefficient bound obtained after the selected packing.\n3. One-hot. The evaluation vector is a concatenation of blocks, each containing exactly one coefficient equal to 1 and zeros elsewhere (a 1-of-2κ guarantee).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=30",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=30"
+            }
+          ]
+        },
+        {
+          "claim_id": "93127771dea003ff147670d4d7be1da3eac708a396a1b401c0f2bc2c417d4390",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "uses technique",
+          "object": "recursive folding",
+          "attribution": "this paper",
+          "qualifiers": "A fold leaves one successor-witness claim regardless of its incoming group count; it can repeat when the successor commitment shape matches the next source shape. Switching to evaluation trace requires no bridge message.",
+          "evidence": [
+            {
+              "chunk_id": "f57e7418001a593f44b68f199a6a058bba9068ff56ae431c96c14d15d263dfb6",
+              "page": 60,
+              "quote": "The fold now leaves one claim about its successor witness, regardless of how many groups it received. We can repeat the same construction as long as that successor’s commitment shape agrees with the next fold’s source shape.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=60",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=60"
+            },
+            {
+              "chunk_id": "f57e7418001a593f44b68f199a6a058bba9068ff56ae431c96c14d15d263dfb6",
+              "page": 60,
+              "quote": "Both opening methods leave an ordinary base-field witness opening, and the receiving fold performs its own opening-method reduction. Switching to evaluation trace therefore needs no bridge message",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=60",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=60"
+            }
+          ]
+        },
+        {
+          "claim_id": "09072d10e7c775ce2f5be0dbd309e2d3f9ca7a070cde28abafddb6886ed9418f",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "requires",
+          "object": "direct-packing group compatibility",
+          "attribution": "this paper",
+          "qualifiers": "Requires k·d_car,g | d_A,g, an audited challenge family at d_car,g, and a coordinate permutation placing the position and low-coefficient axes among coordinates shared by every local projection. Otherwise claims need separate opening instances.",
+          "evidence": [
+            {
+              "chunk_id": "c29413cd8269a59da9a3aee5d1ccb94fd87a381cca75601ee2e4056cfbff3e91",
+              "page": 39,
+              "quote": "The descriptor is admissible only when kdcar,g | dA,g, an audited challenge family exists at dcar,g, and its scheduled coordinate permutation places the position and lowcoefficient axes among coordinates shared by every local projection. All claims of the group then use the same contraction Lg of Section 5.3; if no such common layout exists, the claims must be placed in separate opening instances.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=39",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=39"
+            }
+          ]
+        },
+        {
+          "claim_id": "a2d9f33401f4ae717ac83803b6c8854566b233170692ff1b7aa75c5e6c657303",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "proposes",
+          "object": "shared-challenge response-chunking protocol",
+          "attribution": "this paper",
+          "qualifiers": "Nchunk is 1 or a power of two at most 64 and counts ordered segments, not machines. All segments share one challenge vector and nonce; every response must pass. Admitted schedules use more than one chunk only in leading coefficient-packing folds on the coefficient-ℓ∞ route; later evaluation-trace folds may use selective Euclidean checks.",
+          "evidence": [
+            {
+              "chunk_id": "f74bcf220baab5ab434546a3802c9f3dc76f8ed61ceaca60885afc84876f2fd3",
+              "page": 107,
+              "quote": "The protocol fixes a number Nchunk of response chunks, equal to 1 or a power of two at most 64.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=107",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=107"
+            },
+            {
+              "chunk_id": "f74bcf220baab5ab434546a3802c9f3dc76f8ed61ceaca60885afc84876f2fd3",
+              "page": 107,
+              "quote": "All chunks use one fold-challenge vector and one grinding nonce, and the nonce is accepted only if every chunk’s response satisfies the scheduled bound.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=107",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=107"
+            },
+            {
+              "chunk_id": "f74bcf220baab5ab434546a3802c9f3dc76f8ed61ceaca60885afc84876f2fd3",
+              "page": 107,
+              "quote": "Our admitted schedules use Nchunk > 1 only in the leading coefficient-packing folds, where the source witness is largest, with the coefficient-ℓ∞ response route.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=107",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=107"
+            }
+          ]
+        },
+        {
+          "claim_id": "3080c6876a68fb7d50460d40a6f65f1ee8d270e652a22fefc615a1fb1a93f254",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "proposes",
+          "object": "aggregate relation and recursive commitment for response chunks",
+          "attribution": "this paper",
+          "qualifiers": "The relation constrains the sum, not each local fold identity. All chunks share one F and one H compression chain. Local contributions and a shared tail form the next commitment without one machine materializing the full witness; the verifier receives one payload and one opening claim.",
+          "evidence": [
+            {
+              "chunk_id": "87959bc36580a0177cb18e839d198b18ec00e1b6413f33aa970f4986a463cd1f",
+              "page": 108,
+              "quote": "These rows constrain only the sum of the retained responses, not the local fold identity of each chunk.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=108",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=108"
+            },
+            {
+              "chunk_id": "87959bc36580a0177cb18e839d198b18ec00e1b6413f33aa970f4986a463cd1f",
+              "page": 108,
+              "quote": "One F compression chain binds the stack u = (us)s∈[SB] and one H chain binds v; their intermediate digit vectors and public payloads are shared by all chunks.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=108",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=108"
+            },
+            {
+              "chunk_id": "052e58100d094422c2162acec4f3800e51f64d69110e31a252299ad3d865a714",
+              "page": 109,
+              "quote": "No machine materializes all of w′ : each supplies the contribution of its chunk unit to the target commitment, an aggregation machine supplies the shared tail, and the outer slices of the target commitment determine where these contributions are added.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=109",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=109"
+            }
+          ]
+        },
+        {
+          "claim_id": "6e7aead3ba13cb407c4f5929486bd18bea05a8e97215345079fbf3a463d41681",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "specifies",
+          "object": "fold challenge sampling",
+          "attribution": "this paper",
+          "qualifiers": "Packing folds sample from an audited d_car-dimensional subring family meeting the schedule’s Fiat–Shamir entropy target and having unit nonzero pairwise differences; trace folds use the full A ring. Each claim–block pair receives an independent draw.",
+          "evidence": [
+            {
+              "chunk_id": "9b13df1cc1649050894b90a3f497e87184bef1cadedec373868a1bff80c62f91",
+              "page": 33,
+              "quote": "At such a packing fold, the protocol samples each challenge from an audited family in the challenge subring of dimension dcar and embeds it into the A ring. The family must meet the schedule’s Fiat–Shamir entropy target, and every nonzero pairwise difference must be a unit in S",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=33",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=33"
+            },
+            {
+              "chunk_id": "9b13df1cc1649050894b90a3f497e87184bef1cadedec373868a1bff80c62f91",
+              "page": 33,
+              "quote": "An evaluation-trace fold instead samples its challenge in the full ring Rq,dA and has no challengesubring dimension. For either opening method, each claim–block pair receives an independent draw from the challenge family fixed for its level.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=33",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=33"
+            }
+          ]
+        },
+        {
+          "claim_id": "40079db25bd47147917b075386d727f5116915d34f6b4d878fce526a3956e73f",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "uses technique",
+          "object": "operator-norm challenge rejection and exact response norm",
+          "attribution": "this paper",
+          "qualifiers": "For the observed concrete tail witnesses, using both measures can often lower module rank by 1 or 2 relative to only a coefficient-wise ℓ∞ check.",
+          "evidence": [
+            {
+              "chunk_id": "b5e50142569a547aeb85830b386c5c298ebb6c12de79964b5a552afba5fd7fe4",
+              "page": 8,
+              "quote": "sum-checks that certify an exact bound on the response’s total squared norm, combined with possible operator-norm rejection sampling for the ring folding challenges.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=8",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=8"
+            },
+            {
+              "chunk_id": "b5e50142569a547aeb85830b386c5c298ebb6c12de79964b5a552afba5fd7fe4",
+              "page": 8,
+              "quote": "Adopting both these levers can often lower the module rank by 1 or 2, compared to only using the coefficient-wise L∞ norm check, for the concrete tail witnesses that we observe.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=8",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=8"
+            }
+          ]
+        },
+        {
+          "claim_id": "7a373cdc94cecf27df26e732bfa62d8cbac9dec695630523c1e8646341f3fedd",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "uses technique",
+          "object": "challenge subrings and relation-specific ring dimensions",
+          "attribution": "this paper",
+          "qualifiers": "At a packing fold the selected dimensions satisfy kdcar | dA. A smaller challenge subring can shorten partial evaluations; heavier challenges can enlarge responses and SIS collision bounds, while a larger A ring can reduce the required rank.",
+          "evidence": [
+            {
+              "chunk_id": "bd416ac3dd93ce47b31c9dabdbb9adf8f3aeaafa69010b47044bd4c3b1713039",
+              "page": 114,
+              "quote": "At a packing fold, a candidate first selects dcar and an audited challenge family at that dimension, then an A-ring dimension with kdcar | dA (Section 4.4).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=114",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=114"
+            },
+            {
+              "chunk_id": "bd416ac3dd93ce47b31c9dabdbb9adf8f3aeaafa69010b47044bd4c3b1713039",
+              "page": 114,
+              "quote": "A larger A ring can reduce the required A rank without changing the challenge family. A smaller challenge subring can shorten the partial evaluations, but a heavier challenge can enlarge the response and the SIS collision bound.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=114",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=114"
+            }
+          ]
+        },
+        {
+          "claim_id": "572e8c5720e7bdf4ece208b56da17f35cc297322ce797a2fa5ad2dcac7c22ca7",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "proposes",
+          "object": "coordinate-wise special-soundness extensions",
+          "attribution": "this paper",
+          "qualifiers": "Extends the framework to heterogeneous challenge-coordinate set sizes, coordinate-by-coordinate vector interpolation, and fixed-witness test stages without rewinding. These extraction tools do not depend on Akita’s algebra.",
+          "evidence": [
+            {
+              "chunk_id": "d7ddf959783b3ce181f3f1620ea931a46bf17360fc746d7b064f92e19bfb9f54",
+              "page": 74,
+              "quote": "The tools below do not use Akita’s algebra; they extend the coordinate-wise special-soundness (CWSS) framework of Section 3.8 in three steps: the coordinates of one challenge may come from sets of different sizes (Corollary 10.11); a vector challenge may be interpolated one coordinate at a time (Lemma 10.14); and a stage that only tests a witness already fixed by the transcript needs no rewinding, with each queried challenge address charged its own error in the extraction experiment of Definition 10.15 (Theorem 10.17).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=74",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=74"
+            }
+          ]
+        },
+        {
+          "claim_id": "05a29801936223ee18fef97ee6839130678ded440b9c770a6c152dbef3200d41",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "characterizes",
+          "object": "direct-packing partial evaluation",
+          "attribution": "this paper",
+          "qualifiers": "Each partial has k·d_car = d_A/h_car base-field coordinates, h_car times fewer than an A-ring element. Requires k·d_car to divide d_A and sufficiently many admissible subring challenges; extra nonzero challenge coefficients can enlarge the response bound and Module-SIS collision radius.",
+          "evidence": [
+            {
+              "chunk_id": "f1dd6d0fa25cc79050e949ed0bd3be35eb2ccd880da17e4cd1735191021df814",
+              "page": 17,
+              "quote": "It has kdcar = dA/hcar base-field coordinates, a factor hcar fewer than an A-ring element.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=17",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=17"
+            },
+            {
+              "chunk_id": "f1dd6d0fa25cc79050e949ed0bd3be35eb2ccd880da17e4cd1735191021df814",
+              "page": 17,
+              "quote": "In exchange, dA must be divisible by kdcar and the smaller challenge ring must still contain enough admissible challenges. If this needs more nonzero challenge coefficients, the response bound and the Module- SIS collision radius grow, offsetting part of the saving.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=17",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=17"
+            }
+          ]
+        },
+        {
+          "claim_id": "2c5dff5bc46e751bae8b796ac8550be19c1dedc269e20fdde1a500ade0b57617",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "proposes",
+          "object": "offline planner and independent validator",
+          "attribution": "this paper",
+          "qualifiers": "The planner searches complete recursive schedules for admitted input shapes, deriving successor witnesses and deferred setup obligations. The separate validator checks transitions and complete-schedule conditions but does not prove optimality; the opening binds the validated schedule before its first challenge.",
+          "evidence": [
+            {
+              "chunk_id": "46ada4a2228b8b2116f4b6023fb530cba751610dc3bde60c8e7f1ebf5ed7b10c",
+              "page": 9,
+              "quote": "Our planner searches exhaustively over complete recursive schedules; for each candidate fold, it derives the witness and any setup opening passed to its successor, then compares the cost of finishing the proof.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=9",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=9"
+            },
+            {
+              "chunk_id": "5d4580afbbdd0b07e9328da158de36667e62c516c6393a162d12d207d2f4ce20",
+              "page": 21,
+              "quote": "A separate validator checks the selected transitions and complete-schedule conditions; it neither repeats the search nor proves optimality. An opening binds that validated schedule before its first challenge.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=21",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=21"
+            }
+          ]
+        },
+        {
+          "claim_id": "6397e8aa420522290786ed67b4b5909c4bfe3e70978294116d52d0e7a502210e",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "proves",
+          "object": "scheduled Akita completeness",
+          "attribution": "this paper",
+          "qualifiers": "In the random-oracle model, for an admissible schedule fixed independently of expanded setup and before challenges, assuming the specified response-exhaustion bounds for every publicly admitted honest request, honest abort is bounded by the sum of response-exhaustion bounds, G_h(κ_h+m_max,h)/|E_h| for each nondegenerate evaluation-trace receiver, and (1−2^{-g_i})^{M_i} for each active proof-of-work site. Identity tensor reductions add no factor-rejection event.",
+          "evidence": [
+            {
+              "chunk_id": "611c9c9d86282ec69a1a59559f267d47d49b874f0f279c36c70ff069c88259c9",
+              "page": 73,
+              "quote": "Theorem 10.9 (Completeness of scheduled Akita). Fix an admissible schedule sch; by Section 9.3, it is fixed independently of the expanded setup and before the protocol challenges.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=73",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=73"
+            },
+            {
+              "chunk_id": "611c9c9d86282ec69a1a59559f267d47d49b874f0f279c36c70ff069c88259c9",
+              "page": 73,
+              "quote": "The honest-abort part of Theorem 5.1 therefore bounds its rejection probability by Gh(κh+mmax,h)/|Eh|. An identity tensor reduction has no such rejection event. At each active proof-of-work site, independent predicate outputs give exhaustion probability (1 − 2 −gi )Mi . A union bound over these sites, response stages, and nondegenerate receivers gives (155).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=73",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=73"
+            }
+          ]
+        },
+        {
+          "claim_id": "3ad5ff7bc6b1eb4161dc0b3099df84d19ffdd300ac03bf4ea4d5a0f8bb68a3f4",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "analyzes",
+          "object": "recursive prover and transcript scaling",
+          "attribution": "this paper",
+          "qualifiers": "In the analyzed constant-root construction, witness sizes form a geometric series beginning at N, including carried setup groups. Early folds contribute a constant number of logarithmic transcripts; in the direct suffix, sufficiently large witnesses contract to at most Nh^(3/4) and the sum of log Nh is O(log N).",
+          "evidence": [
+            {
+              "chunk_id": "874dadf236d8ea329158be9f70ca40b98227b335e1d20c72910e5155e4534efe",
+              "page": 147,
+              "quote": "The witness sizes at successive levels form a geometric series beginning at N. Summing the total source lengths, including carried setup groups, gives the prover bound.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=147",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=147"
+            },
+            {
+              "chunk_id": "874dadf236d8ea329158be9f70ca40b98227b335e1d20c72910e5155e4534efe",
+              "page": 147,
+              "quote": "The early folds add a constant number of logarithmic transcripts.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=147",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=147"
+            },
+            {
+              "chunk_id": "0dfd9579df260852dba979c94b6d4afc73aba322e760e3ec8a414b5b07b39082",
+              "page": 148,
+              "quote": "each balanced direct fold reduces Nh to at most N h 3/4 . Consequently P h log Nh = O(log N) over the suffix",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=148",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=148"
+            }
+          ]
+        },
+        {
+          "claim_id": "c8256591f6f074aa5d3c735015d55465d7893ce53f7490b8669831b191a365bf",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "proves",
+          "object": "conditional stage completeness",
+          "attribution": "this paper",
+          "qualifiers": "If every level-h response satisfies its history-conditional admission target and Σr(1−p_rsp,h,r)≤1−pacc,h, one nonce attempt succeeds with probability at least ah pacc,h and Ntry,h fresh random-oracle nonce attempts exhaust with probability at most (1−ah pacc,h)^Ntry,h. The bounded challenge sampler is also required; response independence is not.",
+          "evidence": [
+            {
+              "chunk_id": "f31e2934bdb95413d23c3c41a50aa964d4af36ac0c091689e4c3bd48f8eab542",
+              "page": 171,
+              "quote": "Proposition K.11 (From per-response model premises to stage completeness). Suppose (340) holds for every response at level h, with response targets satisfying (317).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=171",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=171"
+            },
+            {
+              "chunk_id": "f31e2934bdb95413d23c3c41a50aa964d4af36ac0c091689e4c3bd48f8eab542",
+              "page": 171,
+              "quote": "Consequently, one complete nonce attempt succeeds with conditional probability at least ahpacc,h, and allowing Ntry,h fresh nonce attempts makes the exhaustion probability at most (1 − ahpacc,h) Ntry,h .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=171",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=171"
+            }
+          ]
+        },
+        {
+          "claim_id": "b09ec8c59e0f18f50e87317d954449ba4ac56ea202bc3120c79936f7bcb5777d",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "uses technique",
+          "object": "exact sparse-challenge sampling",
+          "attribution": "this paper",
+          "qualifiers": "Partial Fisher–Yates shuffles use rejection sampling for exact uniform integers and one independent sign bit per one of s support positions. Noninteractive draws come from a domain-separated XOF stream.",
+          "evidence": [
+            {
+              "chunk_id": "d65f27b51999193b244a2b0bc8463d38cb99f7c5669301b51c1c4cef2ed600af",
+              "page": 175,
+              "quote": "The three-step challenge rule of Section 3.2 is uniform on C. It can be implemented with partial Fisher–Yates shuffles, using rejection sampling to draw each exact uniform integer from the required interval, followed by one independent sign bit for each of the s support positions.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=175",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=175"
+            },
+            {
+              "chunk_id": "d65f27b51999193b244a2b0bc8463d38cb99f7c5669301b51c1c4cef2ed600af",
+              "page": 175,
+              "quote": "In the noninteractive protocol these draws come from a domain-separated XOF stream.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=175",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=175"
+            }
+          ]
+        },
+        {
+          "claim_id": "bc0fe44b36e0b6d67de6cf06258daad3a84003d35ba727dd26d556f911975dda",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "limits",
+          "object": "setup offloading",
+          "attribution": "this paper",
+          "qualifiers": "Removes the setup scan but not evaluation of the B folding challenges.",
+          "evidence": [
+            {
+              "chunk_id": "d37ffc84bf5af8f6bcc10b92719a7a5dc628c5e12aa01eb30608814de9dc84d3",
+              "page": 14,
+              "quote": "Offloading removes the setup scan, but not the B-scale challenge evaluation.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=14",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=14"
+            }
+          ]
+        },
+        {
+          "claim_id": "bad26de3bb826b50e392f331791cd4b4f0dffa1b73d6ff196e992a764808dfba",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "uses technique",
+          "object": "later-fold response model",
+          "attribution": "this paper",
+          "qualifiers": "The Gaussian surrogate proposes tighter bounds but does not prove that actual integer responses follow it. Model-derived completeness requires the joint response-admission probability at every reachable honest prefix after successful challenge construction. Certified alternatives can replace modeled entries when their own hypotheses hold; enlarged bounds must be propagated and the schedule rechecked.",
+          "evidence": [
+            {
+              "chunk_id": "bd416ac3dd93ce47b31c9dabdbb9adf8f3aeaafa69010b47044bd4c3b1713039",
+              "page": 114,
+              "quote": "The model proposes bounds; it does not prove that the actual integer responses follow its Gaussian surrogate. A schedule using model-derived bounds therefore retains the history-conditional premise of (152): at every reachable honest prefix, all responses must pass jointly with the stated probability after successful challenge construction.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=114",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=114"
+            },
+            {
+              "chunk_id": "bd416ac3dd93ce47b31c9dabdbb9adf8f3aeaafa69010b47044bd4c3b1713039",
+              "page": 114,
+              "quote": "Certified alternatives, including Corollary K.9 and the digit squared-norm bound of (344), can replace modeled entries when their hypotheses hold.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=114",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=114"
+            }
+          ]
+        },
+        {
+          "claim_id": "392bab6edf25722bcf3ffd473416c673e5077e9cbe1da90a9e4446bfdd6df89a",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "proves security",
+          "object": "response-chunked fold extraction",
+          "attribution": "this paper",
+          "qualifiers": "For a nonterminal chunked fold with descendant-certified outgoing claim and a nested coordinate-wise fold family, extraction returns a weak opening of the unchunked source or a current-level collision. The A response-difference bound is the sum of certified chunk bounds, equal to NchunkΔcert_rsp for common alphabets and depths; B/D/F/H radii are unchanged. Computational security requires the corresponding scheduled Module-SIS hardness.",
+          "evidence": [
+            {
+              "chunk_id": "3d6fb40579694baf088e49e06ab2ee4e2b19e744338d8ae0d859ce9ac40125bf",
+              "page": 111,
+              "quote": "Theorem 11.2 (Extraction of a response-chunked fold). Fix a nonterminal response-chunked fold whose relation is (232), and suppose its outgoing claim is descendant-certified in the sense of Definition 10.30. From a nested coordinate-wise fold family, a deterministic extractor outputs either a weak opening of the underlying unchunked source relation or a current-level matrix collision.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=111",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=111"
+            },
+            {
+              "chunk_id": "3d6fb40579694baf088e49e06ab2ee4e2b19e744338d8ae0d859ce9ac40125bf",
+              "page": 111,
+              "quote": "which equals Nchunk∆cert rsp when all chunks use the same certified alphabet and digit depth. This aggregate bound is the response-difference parameter of the A binding argument.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=111",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=111"
+            },
+            {
+              "chunk_id": "3d6fb40579694baf088e49e06ab2ee4e2b19e744338d8ae0d859ce9ac40125bf",
+              "page": 111,
+              "quote": "All B, D, F, and H collision radii remain those of the ordinary fold.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=111",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=111"
+            }
+          ]
+        },
+        {
+          "claim_id": "53e9bdbd1aeb5dff5a23d3686270ec65a4ef4dc238598d8e5c893a9090f99d80",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "specifies",
+          "object": "setup-opening receiver",
+          "attribution": "this paper",
+          "qualifiers": "At an evaluation-trace receiver, setup and recursive-witness groups share a tensor reduction while retaining their own shapes and points. Fresh claim coefficients are sampled after the shared opening payload is fixed, with the first coefficient one. At most one setup opening is pending.",
+          "evidence": [
+            {
+              "chunk_id": "1109daa9cda55aa66da0d516e0de17b75bcdca854338efd6293f34b4bb2e576c",
+              "page": 63,
+              "quote": "The receiving fold checks Sh before producing any new setup claim for its successor, so at most one setup opening is pending at any time.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=63",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=63"
+            },
+            {
+              "chunk_id": "07911f0d4eb93475f8660c0be0bef2551210ce8366e34137a5273fc751b9c441",
+              "page": 64,
+              "quote": "At an evaluation-trace receiver, the setup and recursive-witness groups enter one shared tensor reduction under their own shapes and points, and the receiver samples fresh claim coefficients only after the shared opening payload is fixed, with the first coefficient equal to one.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=64",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=64"
+            }
+          ]
+        },
+        {
+          "claim_id": "33705c57809c9cac7bde5c19370cd2e498b64b07ad10263431f3cb832ab8f42f",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "identifies error in",
+          "object": "earlier PikkuFold backward-extraction recurrence",
+          "attribution": "this paper",
+          "qualifiers": "A challenge operator-norm factor was missing from the parameter notebook; PikkuFold’s authors revised the norm-growth analysis and parameters in pull requests 3 and 4.",
+          "evidence": [
+            {
+              "chunk_id": "26868858b556a81376ceaf475397cb56323de647828e96b086656d7fea307ed1",
+              "page": 163,
+              "quote": "We reported a missing challenge operator-norm factor in the backwardextraction recurrence used by an earlier PikkuFold parameter notebook. The authors fixed the issue by revising the norm-growth analysis and parameters in pull requests 3 and 4.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=163",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=163"
+            }
+          ]
+        },
+        {
+          "claim_id": "c7dbff351fcfda952aabe572f38be89cbef9ce91b15cffceb449f91aebcd1bd1",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "proves",
+          "object": "one-fold backward extraction",
+          "attribution": "this paper",
+          "qualifiers": "For an extraction-admissible nonterminal fold and a descendant-certified family of |Q|+1 coordinate-wise challenge children with prescribed unit differences, extraction returns weak openings or a short scheduled matrix collision. This is not standalone knowledge soundness for an unauthenticated outgoing opening; the full computational interpretation assumes scheduled Module-SIS hardness and a classical random-oracle adversary.",
+          "evidence": [
+            {
+              "chunk_id": "ae6a535e37d4209c6cf4a5c00ed389b201d48cea5fbaa9fdb6e24aacca4041ea",
+              "page": 88,
+              "quote": "Given a descendant-certified nested coordinate-wise fold family (Definition 10.30), a deterministic extractor returns either:\n\n(i) a weak opening of every incoming source group, satisfying the exact commitment, partial-evaluation, and public opening equations of Definition 10.22; or (ii) a short nonzero kernel vector for one matrix view in I(sch) at the current level.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=88",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=88"
+            },
+            {
+              "chunk_id": "a5dba1260fff557cd5c07a0f2636882eaffa5ffaba8a43c736b2c5718328e0e7",
+              "page": 89,
+              "quote": "The theorem is thus one step of the backward induction in Theorem 10.40, not a standalone knowledgesoundness claim for an unauthenticated outgoing opening.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=89",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=89"
+            }
+          ]
+        },
+        {
+          "claim_id": "9c40eda8c01485e922a936a16c84de0a31d9c4b481fbe60f59b2dafaa80f0a33",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "uses technique",
+          "object": "evaluation-trace opening",
+          "attribution": "this paper",
+          "qualifiers": "Applies tensor reduction first when extension degree k > 1; direct packing and evaluation trace both produce an ordinary recursive opening. The terminal uses evaluation trace, with identity tensor reduction when k = 1.",
+          "evidence": [
+            {
+              "chunk_id": "2c1f1c461144d106535d18d7b0c090410b85c8253814d96a21803312e49b7248",
+              "page": 29,
+              "quote": "The evaluationtrace method first applies, for k > 1, the tensor reduction of Section 3.7 and then the evaluation-trace relation. Both methods produce the same ordinary recursive opening. Section 9.3 assigns methods to nonterminal folds; the terminal uses evaluation trace, whose tensor reduction is the identity when k = 1.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=29",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=29"
+            }
+          ]
+        }
+      ],
+      "supporting_claims": [
+        {
+          "claim_id": "86eef3c9bd19de75b8a1fc46c79aed6e0018f2ac4d8218385b2461d210531094",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "characterizes",
+          "object": "distributed-proving cost and security scope",
+          "attribution": "this paper",
+          "qualifiers": "With equal response digit depths and excluding shared compression and quotient material, avoiding exchange adds (N_chunk−1)|ẑ| witness coordinates. The partition precedes challenges; one shared vector must make all chunks admissible. Binding uses the sum of certified envelopes and assumes scheduled Module-SIS hardness, under Akita’s classical random-oracle threat model. Workers and aggregator are one prover; security between them requires a separate multiparty protocol.",
+          "evidence": [
+            {
+              "chunk_id": "5d4580afbbdd0b07e9328da158de36667e62c516c6393a162d12d207d2f4ce20",
+              "page": 21,
+              "quote": "so avoiding the exchange adds (Nchunk − 1)|zˆ| coordinates. The relation checks the aggregate effect of these responses by linearity, and the schedule returns to a single response when carrying the extra digits costs more than consolidating them",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=21",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=21"
+            },
+            {
+              "chunk_id": "5d4580afbbdd0b07e9328da158de36667e62c516c6393a162d12d207d2f4ce20",
+              "page": 21,
+              "quote": "The partition is fixed before the challenges, all chunks share one challenge vector that must make every chunk response admissible, and binding uses the sum of their certified envelopes. We treat the workers and aggregator as one prover; security between those machines requires a separate multiparty protocol",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=21",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=21"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:9b200c1f5f0de64077d92cf9f60e311a395932bc69364ef08e9706608fbdbf3b",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme uses technique direct coefficient packing with subring challenges"
+            },
+            {
+              "id": "concept:b2e5aae5d4b4fd20fb9ffeab56c2ff8adfbc71cbb982cf880efb2edc4a0de3a6",
+              "kind": "paper_concept",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme"
+            },
+            {
+              "id": "assertion:86eef3c9bd19de75b8a1fc46c79aed6e0018f2ac4d8218385b2461d210531094",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme characterizes distributed-proving cost and security scope"
+            }
+          ]
+        },
+        {
+          "claim_id": "4c65d2fd3a9d76de37c0e4114ecad2fb95755eeee755140b4dbc906a98740602",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "limits",
+          "object": "response-chunking overhead",
+          "attribution": "this paper",
+          "qualifiers": "Assuming each chunk uses the unchunked response’s scheduled digit depth and excluding shared compression and ring-check witnesses, chunking adds (Nchunk−1)|ẑ| coordinates before the shared tail. It does not accelerate an isolated proof and can add sum-check rounds or another fold.",
+          "evidence": [
+            {
+              "chunk_id": "f74bcf220baab5ab434546a3802c9f3dc76f8ed61ceaca60885afc84876f2fd3",
+              "page": 107,
+              "quote": "so chunking adds (Nchunk − 1)|zˆ| coordinates before the shared tail.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=107",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=107"
+            },
+            {
+              "chunk_id": "8103d9451b2ba56e61b4c7409819b6df472d194c8e46b3d67a119be6e5ac0566",
+              "page": 110,
+              "quote": "Response chunking does not speed up an isolated Akita proof. The prover forms and decomposes Nchunk fullwidth responses, commits to the larger witness of (225), and runs the remaining recursion over that witness, which may add sum-check rounds or another fold.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=110",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=110"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:9b200c1f5f0de64077d92cf9f60e311a395932bc69364ef08e9706608fbdbf3b",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme uses technique direct coefficient packing with subring challenges"
+            },
+            {
+              "id": "concept:b2e5aae5d4b4fd20fb9ffeab56c2ff8adfbc71cbb982cf880efb2edc4a0de3a6",
+              "kind": "paper_concept",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme"
+            },
+            {
+              "id": "assertion:4c65d2fd3a9d76de37c0e4114ecad2fb95755eeee755140b4dbc906a98740602",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme limits response-chunking overhead"
+            }
+          ]
+        },
+        {
+          "claim_id": "1630f01a2c7749966e8ad40e446e1c44634683160624615face06954b83fd106",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "uses technique",
+          "object": "transcript proof-of-work",
+          "attribution": "this paper",
+          "qualifiers": "The merged Jolt backend uses it before selected algebraic challenges, separately from fold-response search. Its work bound is for the classical online random-oracle model, not QROM, and is not end-to-end security; full security additionally requires the applicable Module-SIS hardness and Jolt and Akita reductions and errors.",
+          "evidence": [
+            {
+              "chunk_id": "ed49f564e7a5e34b2c6fb69e6710f0e56064400e706c944bdd544d4196c37c74",
+              "page": 158,
+              "quote": "Transcript proof-of-work instead precedes selected algebraic challenge queries: the verifier checks a zero-bit predicate on one transcript output before drawing the protocol challenge from a separate output.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=158",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=158"
+            },
+            {
+              "chunk_id": "ed49f564e7a5e34b2c6fb69e6710f0e56064400e706c944bdd544d4196c37c74",
+              "page": 158,
+              "quote": "Section 10.1 gives the classical online random-oracle work bound for this mechanism. It is not a QROM theorem or a complete end-to-end security estimate, which must also account for the remaining Jolt and Akita errors and computational reductions.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=158",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=158"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:9b200c1f5f0de64077d92cf9f60e311a395932bc69364ef08e9706608fbdbf3b",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme uses technique direct coefficient packing with subring challenges"
+            },
+            {
+              "id": "concept:b2e5aae5d4b4fd20fb9ffeab56c2ff8adfbc71cbb982cf880efb2edc4a0de3a6",
+              "kind": "paper_concept",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme"
+            },
+            {
+              "id": "assertion:1630f01a2c7749966e8ad40e446e1c44634683160624615face06954b83fd106",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme uses technique transcript proof-of-work"
+            }
+          ]
+        },
+        {
+          "claim_id": "5ba190953da629fbe6cdc74e02bceb82e63761a67ae9b271d2060e49e402482e",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "limits",
+          "object": "zero-padding and extracted-vector guarantee",
+          "attribution": "this paper",
+          "qualifiers": "Honest commitment formation zero-extends, but an opening does not prove zero extension. Included final-block cells beyond declared length N remain in the decoded vector. A natural-domain interpretation needs a separate padding-image proof. The knowledge guarantee assumes scheduled Module-SIS hardness and applies to classical adversaries in the classical random-oracle model.",
+          "evidence": [
+            {
+              "chunk_id": "9d47b4c55608481d99c213cd1bf3a27ceaddde773f55e6e637e4639de825b558",
+              "page": 35,
+              "quote": "The zero extension in (41) specifies honest commitment formation; an Akita opening does not prove it.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=35",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=35"
+            },
+            {
+              "chunk_id": "9d47b4c55608481d99c213cd1bf3a27ceaddde773f55e6e637e4639de825b558",
+              "page": 35,
+              "quote": "Cells of an included final block remain part of this vector, even beyond the declared input length N.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=35",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=35"
+            },
+            {
+              "chunk_id": "9d47b4c55608481d99c213cd1bf3a27ceaddde773f55e6e637e4639de825b558",
+              "page": 35,
+              "quote": "the knowledge extractor is required only to return the decoded vector on the left. A statement that identifies it with a smaller natural-domain evaluation vector, or with several such vectors embedded into one common grid, must separately establish membership in the image of Padshape.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=35",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=35"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:9b200c1f5f0de64077d92cf9f60e311a395932bc69364ef08e9706608fbdbf3b",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme uses technique direct coefficient packing with subring challenges"
+            },
+            {
+              "id": "concept:b2e5aae5d4b4fd20fb9ffeab56c2ff8adfbc71cbb982cf880efb2edc4a0de3a6",
+              "kind": "paper_concept",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme"
+            },
+            {
+              "id": "assertion:5ba190953da629fbe6cdc74e02bceb82e63761a67ae9b271d2060e49e402482e",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme limits zero-padding and extracted-vector guarantee"
+            }
+          ]
+        },
+        {
+          "claim_id": "faf5ccb162970f0babf2cb6fc367f77ae15a1d70c5cdcacbba93991b745e4002",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "uses technique",
+          "object": "conditional challenge-answer sampling",
+          "attribution": "this paper",
+          "qualifiers": "The classical random-oracle extractor programs an ideal coordinate stream rather than a SHAKE-seed preimage. The implementation allows 4096 draws per coordinate; inner integer rejection is unlimited and terminates almost surely in the ideal model. Full Akita knowledge soundness also assumes scheduled Module-SIS hardness.",
+          "evidence": [
+            {
+              "chunk_id": "37a35b53f62faadf085365920971372306c0b11624c3c72d526fed3aa5a2b39a",
+              "page": 70,
+              "quote": "The extractor programs the ideal stream of the challenged coordinate, not a preimage of the SHAKE seed, and keeps all other inputs and answers.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=70",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=70"
+            },
+            {
+              "chunk_id": "37a35b53f62faadf085365920971372306c0b11624c3c72d526fed3aa5a2b39a",
+              "page": 70,
+              "quote": "The implementation’s draw limit is 4096 per coordinate; its inner integer rejection has no limit and terminates almost surely in the ideal model.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=70",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=70"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:9b200c1f5f0de64077d92cf9f60e311a395932bc69364ef08e9706608fbdbf3b",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme uses technique direct coefficient packing with subring challenges"
+            },
+            {
+              "id": "concept:b2e5aae5d4b4fd20fb9ffeab56c2ff8adfbc71cbb982cf880efb2edc4a0de3a6",
+              "kind": "paper_concept",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme"
+            },
+            {
+              "id": "assertion:faf5ccb162970f0babf2cb6fc367f77ae15a1d70c5cdcacbba93991b745e4002",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme uses technique conditional challenge-answer sampling"
+            }
+          ]
+        },
+        {
+          "claim_id": "b6892b5e7eb0a8deb8e101cb9716b6ed6ca2a691ff95f411d803221dd2731959",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "uses technique",
+          "object": "shared tensor reduction",
+          "attribution": "this paper",
+          "qualifiers": "At an evaluation-trace receiver of an offloaded edge, the recursive-witness and setup-prefix instances are reduced together without identifying their potentially distinct opening points.",
+          "evidence": [
+            {
+              "chunk_id": "182ce6b465cd9ccfaf556edf7ec2268f9afb592230df4322497b1849f814788a",
+              "page": 93,
+              "quote": "At level h + 1, the witness and setup prefix are two instances, each at its own point. At an evaluationtrace receiver, Lemma 10.28 first reduces them in one shared tensor reduction, which does not identify distinct incoming opening points.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=93",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=93"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:9b200c1f5f0de64077d92cf9f60e311a395932bc69364ef08e9706608fbdbf3b",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme uses technique direct coefficient packing with subring challenges"
+            },
+            {
+              "id": "concept:b2e5aae5d4b4fd20fb9ffeab56c2ff8adfbc71cbb982cf880efb2edc4a0de3a6",
+              "kind": "paper_concept",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme"
+            },
+            {
+              "id": "assertion:b6892b5e7eb0a8deb8e101cb9716b6ed6ca2a691ff95f411d803221dd2731959",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme uses technique shared tensor reduction"
+            }
+          ]
+        },
+        {
+          "claim_id": "adcfff0718084b52eb57874b1167a8f0a5d659a1858d53b16e184b5d8af42eb4",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "uses technique",
+          "object": "setup-product sum-check and quotient-free schedule restrictions",
+          "attribution": "this paper",
+          "qualifiers": "With quotient lifting, offloading may replace the A/B/D scan. Admissible schedules require quotient-free folds to scan directly and use quotient-free checking only after switching to evaluation trace, never at coefficient packing; these are schedule restrictions.",
+          "evidence": [
+            {
+              "chunk_id": "03c0ce7e3afecb31bd6ef4de877480c214133835e8bd7ecd1cc961c95d4cbf30",
+              "page": 140,
+              "quote": "With quotient lifting, verifier offloading (Section 9) may replace the A/B/D scan by the setup-product sum-check. The admissibility rules require quotient-free folds to use the direct scan; this is a restriction of the schedules, not of Lemma 7.3.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=140",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=140"
+            },
+            {
+              "chunk_id": "d8faf6c85b2919863009e568439fb4f57e94f9da2de19f5dcc0ab2c4ddaebf4d",
+              "page": 138,
+              "quote": "Admissible schedules use this route only after the switch to evaluation trace, never at a coefficient-packing fold (Definition 9.2).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=138",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=138"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:9b200c1f5f0de64077d92cf9f60e311a395932bc69364ef08e9706608fbdbf3b",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme uses technique direct coefficient packing with subring challenges"
+            },
+            {
+              "id": "concept:b2e5aae5d4b4fd20fb9ffeab56c2ff8adfbc71cbb982cf880efb2edc4a0de3a6",
+              "kind": "paper_concept",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme"
+            },
+            {
+              "id": "assertion:adcfff0718084b52eb57874b1167a8f0a5d659a1858d53b16e184b5d8af42eb4",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme uses technique setup-product sum-check and quotient-free schedule restrictions"
+            }
+          ]
+        },
+        {
+          "claim_id": "92646ef128045bf2df818d68d61c04034d674ce0078df693c21b9f2aae4dea0d",
+          "paper_id": "2026/1983",
+          "subject": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+          "relation": "proves",
+          "object": "terminal extraction certificate",
+          "attribution": "this paper",
+          "qualifiers": "Every admissible terminal has one incoming recursive-witness group and no pending setup opening. From the specified mixed accepting tree, extraction returns a descendant certificate or a short A-matrix collision; exact terminal equations add no field error, while challenge-related errors remain. The computational interpretation assumes hardness of the terminal A Module-SIS instance and the full Fiat–Shamir theorem uses the classical random-oracle model.",
+          "evidence": [
+            {
+              "chunk_id": "e7e9f8f353d9eb2c75a42e6a5ad93eae601c75308cf34bd2abfe8356e31d4e02",
+              "page": 87,
+              "quote": "Every admissible schedule ends in the evaluation-trace terminal of Section 8.2, which has exactly one incoming recursive-witness group and no pending setup opening.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=87",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=87"
+            },
+            {
+              "chunk_id": "e7e9f8f353d9eb2c75a42e6a5ad93eae601c75308cf34bd2abfe8356e31d4e02",
+              "page": 87,
+              "quote": "From the terminal’s mixed accepting tree, with a nested tensor-prefix tree and coordinate-wise fold siblings, a deterministic extractor returns a descendant certificate for its incoming openings or a short A-matrix collision. The exact terminal equations add no field error.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=87",
+              "source_page_url": "https://eprint.iacr.org/2026/1983.pdf#page=87"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:9b200c1f5f0de64077d92cf9f60e311a395932bc69364ef08e9706608fbdbf3b",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme uses technique direct coefficient packing with subring challenges"
+            },
+            {
+              "id": "concept:b2e5aae5d4b4fd20fb9ffeab56c2ff8adfbc71cbb982cf880efb2edc4a0de3a6",
+              "kind": "paper_concept",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme"
+            },
+            {
+              "id": "assertion:92646ef128045bf2df818d68d61c04034d674ce0078df693c21b9f2aae4dea0d",
+              "kind": "assertion",
+              "label": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme proves terminal extraction certificate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "id": "2026/2067",
+      "title": "Maltese: Succinct Polynomial Commitment from Lattices",
+      "pdf_sha256": "a345f54a7ab317b00664377ac89b41c149e83e5f71649fa1ad258b699f6c84c1",
+      "source_url": "https://eprint.iacr.org/2026/2067",
+      "download_url": "http://192.168.1.112:8765/v1/papers/2026/2067/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+      "route": "matched_claim",
+      "score_type": "claim_rrf",
+      "score": 0.024001072673639046,
+      "path": [],
+      "claims": [
+        {
+          "claim_id": "8a5ea01c3a6336f716d7712e77066a51f4cca4e7d3d7d24b9788e43fa8a85fb9",
+          "paper_id": "2026/2067",
+          "subject": "Akita",
+          "relation": "uses technique",
+          "object": "recursive folding",
+          "attribution": "this paper",
+          "qualifiers": "For fixed small K, folds N^(1/K) commitments of size N/N^(1/K), recurses on the smaller instance, and uses public setup generation work O(N/N^(1/K)); verifier time is not asymptotically polylogarithmic for small fixed K.",
+          "evidence": [
+            {
+              "chunk_id": "93939cce88bd300dfd72e20dbdb0f3ee9222734ef5c8a6edbe3bea88047c5aa7",
+              "page": 5,
+              "quote": "Akita folds N1/K commitments of size N/N1/K for a fixed small constant K, then provides techniques to recurse on the smaller instance of size N/N1/K. In Figure 1, we categorize Akita in the “non-succinct norm-fixing” category as the verifier does not achieve asymptotic polylogarithmic time, as K must be chosen to be small. Further, Akita relies on a public setup that takes work O(N/N1/K) to generate.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2026/2067/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=5",
+              "source_page_url": "https://eprint.iacr.org/2026/2067.pdf#page=5"
+            }
+          ]
+        }
+      ],
+      "supporting_claims": []
+    },
+    {
+      "rank": 3,
+      "id": "2024/1964",
+      "title": "Lova: Lattice-Based Folding Scheme from Unstructured Lattices",
+      "pdf_sha256": "4b7bb6388d6e969366f1acf8a78a47110bd5fa1047b4da8580f4ed8cd80de5d1",
+      "source_url": "https://eprint.iacr.org/2024/1964",
+      "download_url": "http://192.168.1.112:8765/v1/papers/2024/1964/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+      "route": "matched_claim",
+      "score_type": "claim_rrf",
+      "score": 0.0224009900990099,
+      "path": [],
+      "claims": [
+        {
+          "claim_id": "3332182e45c6dd0356d000be00ac2667e3386e48b8d83608a9f0ff6597a234bc",
+          "paper_id": "2024/1964",
+          "subject": "Lova: Lattice-Based Folding Scheme from Unstructured Lattices",
+          "relation": "proves completeness and public reducibility of",
+          "object": "Figure 2 folding reduction",
+          "attribution": "this paper",
+          "qualifiers": "Publicly reducible; perfectly complete when 2tk⌊b/2⌋√m ≤ β, with decomposition base b, decomposition length k and witness dimension m.",
+          "evidence": [
+            {
+              "chunk_id": "c8327771a619638b7380682d9a19f0b5b231f5bb95b2432b66c7e8d0f8ba4421",
+              "page": 13,
+              "quote": "Lemma 4 (Public Reducibility and Perfect Completeness). The protocol Π shown in Figure 2 satisfies public reducibility. Furthermore, if t ≤ β/(2k \u0004 2 b \u0005√ m), Π satisfies perfect completeness.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2024/1964/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=13",
+              "source_page_url": "https://eprint.iacr.org/2024/1964.pdf#page=13"
+            },
+            {
+              "chunk_id": "fb56e49500adbf7319a6a5a2d292d316d72840963b0362fd198130fcabd847bf",
+              "page": 18,
+              "quote": "2. For perfect completeness, 2tk \u0000\u0004 b 2 \u0005√ m \u0001 ≤ β;",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2024/1964/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=18",
+              "source_page_url": "https://eprint.iacr.org/2024/1964.pdf#page=18"
+            }
+          ]
+        },
+        {
+          "claim_id": "6712099f37db49defabe6e320fd049f705b5d0caa0f36ff3056e66225a7e49ad",
+          "paper_id": "2024/1964",
+          "subject": "Lova: Lattice-Based Folding Scheme from Unstructured Lattices",
+          "relation": "uses technique",
+          "object": "probabilistic folded-witness norm bounds",
+          "attribution": "this paper",
+          "qualifiers": "Reduce proof size in exchange for negligible completeness error κC instead of perfect completeness; the paper states that for μ = 128, t = 330 and k = 4, its bound is roughly one third of the worst-case bound.",
+          "evidence": [
+            {
+              "chunk_id": "04dadd08e45d83dda2ac2ec55a7c011a5e411c86c621c9eb2ecaf08e8ff3f4d0",
+              "page": 19,
+              "quote": "If one is willing to accept a negligibly small completeness error κC, we can leverage probabilistic upper bounds on the norm of folded witnesses to reduce proof sizes.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2024/1964/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=19",
+              "source_page_url": "https://eprint.iacr.org/2024/1964.pdf#page=19"
+            },
+            {
+              "chunk_id": "04dadd08e45d83dda2ac2ec55a7c011a5e411c86c621c9eb2ecaf08e8ff3f4d0",
+              "page": 19,
+              "quote": "Setting µ = 128, and for t = 330 and k = 4 as above, this bound is roughly a third of the worst-case bound.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2024/1964/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=19",
+              "source_page_url": "https://eprint.iacr.org/2024/1964.pdf#page=19"
+            }
+          ]
+        }
+      ],
+      "supporting_claims": [
+        {
+          "claim_id": "139fc83722f9b5adc428410ef4276ab2e39f489eedaae1c90c521ba3fac4f174",
+          "paper_id": "2024/1964",
+          "subject": "Lova: Lattice-Based Folding Scheme from Unstructured Lattices",
+          "relation": "uses technique",
+          "object": "decompose-and-fold",
+          "attribution": "this paper",
+          "qualifiers": "For two input witnesses of norm at most β, decompose each into k smaller witnesses and fold the resulting 2k witnesses; appropriate b and β keep the honest folded witness within β.",
+          "evidence": [
+            {
+              "chunk_id": "17cfb4dc70d23fbd73bdb9980add7332c7e22d703eb0bf6974b2dbfe2fa90ac8",
+              "page": 3,
+              "quote": "Intuitively, given a witness wi of norm at most β, where i ∈ {0, 1}, the prover starts by decomposing it (usually w.r.t. some decomposition base b) into many intermediate witnesses wi,1, . . . , wi,k, where each wi,j has much smaller norm than wi . Afterwards, the prover folds all the 2k intermediate witnesses (wi,j )i∈{0,1},j∈[k] into the final witness w∗ . By picking appropriate parameters b and β, one can ensure that norm of the folded witness w∗ is also bounded by β; thus no norm growth occurs when following the protocol honestly.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2024/1964/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=3",
+              "source_page_url": "https://eprint.iacr.org/2024/1964.pdf#page=3"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:3332182e45c6dd0356d000be00ac2667e3386e48b8d83608a9f0ff6597a234bc",
+              "kind": "assertion",
+              "label": "Lova: Lattice-Based Folding Scheme from Unstructured Lattices proves completeness and public reducibility of Figure 2 folding reduction"
+            },
+            {
+              "id": "concept:8dd537e7fdef5a9ef08dea4ef572b213a36646e9a6fb0aa260ba6eae6f99790b",
+              "kind": "paper_concept",
+              "label": "Lova: Lattice-Based Folding Scheme from Unstructured Lattices"
+            },
+            {
+              "id": "assertion:139fc83722f9b5adc428410ef4276ab2e39f489eedaae1c90c521ba3fac4f174",
+              "kind": "assertion",
+              "label": "Lova: Lattice-Based Folding Scheme from Unstructured Lattices uses technique decompose-and-fold"
+            }
+          ]
+        },
+        {
+          "claim_id": "c6d8ba460275ab758404c2a2d092c6739a289b53bde07665546cb9bff3555339",
+          "paper_id": "2024/1964",
+          "subject": "Lova: Lattice-Based Folding Scheme from Unstructured Lattices",
+          "relation": "proves properties of",
+          "object": "Figure 1 merging reduction",
+          "attribution": "this paper",
+          "qualifiers": "For two instances sharing A, the prover supplies both cross-Gram blocks. The interactive reduction is publicly reducible, perfectly complete and knowledge sound by parsing a valid output witness; no computational hardness assumption is stated for this merging step.",
+          "evidence": [
+            {
+              "chunk_id": "accac73f440516ac5ce0ac8a8da303d5676e940247268a585a3d817f5cd957f9",
+              "page": 12,
+              "quote": "Hence, we let the prover send $\\mathbf { S } _ { 1 } ^ { \\top } \\mathbf { S } _ { 2 }$ and $\\mathbf { S } _ { 2 } ^ { \\top } \\mathbf { S } _ { 1 }$ to the verifier.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2024/1964/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=12",
+              "source_page_url": "https://eprint.iacr.org/2024/1964.pdf#page=12"
+            },
+            {
+              "chunk_id": "accac73f440516ac5ce0ac8a8da303d5676e940247268a585a3d817f5cd957f9",
+              "page": 12,
+              "quote": "Lemma 3. The protocol shown in Figure 1 satisfies public reducibility, perfect completeness, and knowledge soundness.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2024/1964/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=12",
+              "source_page_url": "https://eprint.iacr.org/2024/1964.pdf#page=12"
+            },
+            {
+              "chunk_id": "c8327771a619638b7380682d9a19f0b5b231f5bb95b2432b66c7e8d0f8ba4421",
+              "page": 13,
+              "quote": "Knowledge soundness: Given (A,(T, D), S) ∈ Rq,β,2t, it is not hard to see that if we parse - S 1 S 2 \u0003 := S, then (A,(T1, D1), S¯ 1),(A,(T2, D2), S¯ 2) ∈ Rq,β,t .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2024/1964/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=13",
+              "source_page_url": "https://eprint.iacr.org/2024/1964.pdf#page=13"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:3332182e45c6dd0356d000be00ac2667e3386e48b8d83608a9f0ff6597a234bc",
+              "kind": "assertion",
+              "label": "Lova: Lattice-Based Folding Scheme from Unstructured Lattices proves completeness and public reducibility of Figure 2 folding reduction"
+            },
+            {
+              "id": "concept:8dd537e7fdef5a9ef08dea4ef572b213a36646e9a6fb0aa260ba6eae6f99790b",
+              "kind": "paper_concept",
+              "label": "Lova: Lattice-Based Folding Scheme from Unstructured Lattices"
+            },
+            {
+              "id": "assertion:c6d8ba460275ab758404c2a2d092c6739a289b53bde07665546cb9bff3555339",
+              "kind": "assertion",
+              "label": "Lova: Lattice-Based Folding Scheme from Unstructured Lattices proves properties of Figure 1 merging reduction"
+            }
+          ]
+        },
+        {
+          "claim_id": "1da1c2c6a7546701e9fd3659b335822c5079be3a715dfafe126731c3c939ec07",
+          "paper_id": "2024/1964",
+          "subject": "Lova: Lattice-Based Folding Scheme from Unstructured Lattices",
+          "relation": "does not readily provide",
+          "object": "support for relaxed R1CS relations",
+          "attribution": "this paper",
+          "qualifiers": "The additional cross-term folded witness norm depends on entries of R1CS matrices A, B, C, which need not be small; a lattice-based R1CS-type folding scheme is left for future work.",
+          "evidence": [
+            {
+              "chunk_id": "ad11c2ab7d5ce895714caaa11ca7f7d0e1065b1d3bf8ba4136b1501db63f47dd",
+              "page": 17,
+              "quote": "Unfortunately, unlike in Nova [KST22], we cannot easily modify our construction to support (relaxed) R1CS relations. The issue is that the norm of the (additional cross-term) folded witness now depends on the magnitude of entries in the R1CS matrices A, B, C, which we cannot assume is small in general. We leave a construction of a latticebased folding schemes for R1CS-type relations as future work.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2024/1964/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=17",
+              "source_page_url": "https://eprint.iacr.org/2024/1964.pdf#page=17"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:3332182e45c6dd0356d000be00ac2667e3386e48b8d83608a9f0ff6597a234bc",
+              "kind": "assertion",
+              "label": "Lova: Lattice-Based Folding Scheme from Unstructured Lattices proves completeness and public reducibility of Figure 2 folding reduction"
+            },
+            {
+              "id": "concept:8dd537e7fdef5a9ef08dea4ef572b213a36646e9a6fb0aa260ba6eae6f99790b",
+              "kind": "paper_concept",
+              "label": "Lova: Lattice-Based Folding Scheme from Unstructured Lattices"
+            },
+            {
+              "id": "assertion:1da1c2c6a7546701e9fd3659b335822c5079be3a715dfafe126731c3c939ec07",
+              "kind": "assertion",
+              "label": "Lova: Lattice-Based Folding Scheme from Unstructured Lattices does not readily provide support for relaxed R1CS relations"
+            }
+          ]
+        },
+        {
+          "claim_id": "608e524b9c6b39108787f77282808c6df3a0c6b6a1327bd61fd21e0a21f3a977",
+          "paper_id": "2024/1964",
+          "subject": "Lova: Lattice-Based Folding Scheme from Unstructured Lattices",
+          "relation": "uses technique",
+          "object": "ternary challenges",
+          "attribution": "this paper",
+          "qualifiers": "C = {−1,0,1}; for the interactive strawman and its coordinate-wise rewinding extractor, extracted norm is at most 2β′ and the stated soundness error is roughly (2/3)^t, larger than for binary challenges. Ternary challenges also enable the exact-norm probabilistic test; the final interactive exact-soundness argument additionally assumes SISn,m,q,(2kt+1)β.",
+          "evidence": [
+            {
+              "chunk_id": "be66d12d1d8c46cc032ad5344188cc8d04e77be51aedd14166e77b9c2ae66d34",
+              "page": 6,
+              "quote": "Namely, consider ternary challenges C = {−1, 0, 1} instead.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2024/1964/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=6",
+              "source_page_url": "https://eprint.iacr.org/2024/1964.pdf#page=6"
+            },
+            {
+              "chunk_id": "be66d12d1d8c46cc032ad5344188cc8d04e77be51aedd14166e77b9c2ae66d34",
+              "page": 6,
+              "quote": "Replicating the CWSS analysis with the improved extraction procedure to the strawman protocol, we reduce the extraction norm blowup of the strawman protocol to 2 · β ′ . We highlight that the new approach suffers from a larger soundness than in the binary challenge setting, which is now roughly ( 2 3 ) t .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2024/1964/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=6",
+              "source_page_url": "https://eprint.iacr.org/2024/1964.pdf#page=6"
+            },
+            {
+              "chunk_id": "9bb8517126c793e2af7d477c0a12b6aff3617dab572ff68bae5c21f2b773f8a3",
+              "page": 8,
+              "quote": "Choosing C to be ternary instead of the arguably more natural binary challenges, in hindsight, is what allows us to have soundness in this step.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2024/1964/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=8",
+              "source_page_url": "https://eprint.iacr.org/2024/1964.pdf#page=8"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:3332182e45c6dd0356d000be00ac2667e3386e48b8d83608a9f0ff6597a234bc",
+              "kind": "assertion",
+              "label": "Lova: Lattice-Based Folding Scheme from Unstructured Lattices proves completeness and public reducibility of Figure 2 folding reduction"
+            },
+            {
+              "id": "concept:8dd537e7fdef5a9ef08dea4ef572b213a36646e9a6fb0aa260ba6eae6f99790b",
+              "kind": "paper_concept",
+              "label": "Lova: Lattice-Based Folding Scheme from Unstructured Lattices"
+            },
+            {
+              "id": "assertion:608e524b9c6b39108787f77282808c6df3a0c6b6a1327bd61fd21e0a21f3a977",
+              "kind": "assertion",
+              "label": "Lova: Lattice-Based Folding Scheme from Unstructured Lattices uses technique ternary challenges"
+            }
+          ]
+        },
+        {
+          "claim_id": "e498aa3c74532fc14426da080d133191fab161b0998cd789e8d4b5ea46383e9b",
+          "paper_id": "2024/1964",
+          "subject": "Lova: Lattice-Based Folding Scheme from Unstructured Lattices",
+          "relation": "uses technique",
+          "object": "fresh-witness structure",
+          "attribution": "this paper",
+          "qualifiers": "In the IVC-type setting, the fresh witness repeats the same vector t times and is folded with a non-fresh witness; this structure reduces computation and proof size relative to the general PCD-type case of two full t-column witnesses.",
+          "evidence": [
+            {
+              "chunk_id": "67f82889d1fda6ba3b383929133546bfb0a1e754c3048e0e783e169484283323",
+              "page": 20,
+              "quote": "In general (what we call PCD-type settings), the prover folds two full witnesses, i.e., matrices with t columns. In IVC-type settings, the prover repeatedly folds a fresh witness (i.e., which consists of the same vector concatenated t times with itself) with a non-fresh witness. In this setting, the prover and the verifier can exploit this extra structure to reduce computation and proof size.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2024/1964/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=20",
+              "source_page_url": "https://eprint.iacr.org/2024/1964.pdf#page=20"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:3332182e45c6dd0356d000be00ac2667e3386e48b8d83608a9f0ff6597a234bc",
+              "kind": "assertion",
+              "label": "Lova: Lattice-Based Folding Scheme from Unstructured Lattices proves completeness and public reducibility of Figure 2 folding reduction"
+            },
+            {
+              "id": "concept:8dd537e7fdef5a9ef08dea4ef572b213a36646e9a6fb0aa260ba6eae6f99790b",
+              "kind": "paper_concept",
+              "label": "Lova: Lattice-Based Folding Scheme from Unstructured Lattices"
+            },
+            {
+              "id": "assertion:e498aa3c74532fc14426da080d133191fab161b0998cd789e8d4b5ea46383e9b",
+              "kind": "assertion",
+              "label": "Lova: Lattice-Based Folding Scheme from Unstructured Lattices uses technique fresh-witness structure"
+            }
+          ]
+        },
+        {
+          "claim_id": "14eac8b194313e8836ac4e0e9711d7a6a8271d6fd3135c84dbc7924da9ee25cd",
+          "paper_id": "2024/1964",
+          "subject": "Lova: Lattice-Based Folding Scheme from Unstructured Lattices",
+          "relation": "implements",
+          "object": "open-source implementation optimizations",
+          "attribution": "this paper",
+          "qualifiers": "Computes one instead of two matrices for Figure 1 and only lower triangular entries of symmetric matrices for Figure 2; uses additions and negations for ternary random linear combinations and parallelizes prover and verifier.",
+          "evidence": [
+            {
+              "chunk_id": "04dadd08e45d83dda2ac2ec55a7c011a5e411c86c621c9eb2ecaf08e8ff3f4d0",
+              "page": 19,
+              "quote": "We implement Lova and open-source our implementation6 . In our implementation, we translate several nice properties of Lova into hardware-friendly optimizations:",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2024/1964/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=19",
+              "source_page_url": "https://eprint.iacr.org/2024/1964.pdf#page=19"
+            },
+            {
+              "chunk_id": "04dadd08e45d83dda2ac2ec55a7c011a5e411c86c621c9eb2ecaf08e8ff3f4d0",
+              "page": 19,
+              "quote": "– We leverage symmetries to compute and send fewer matrix entries; in particular, our prover only computes one matrix instead of two for the protocol in Figure 1, and only computes the lower triangular part of symmetric matrices for the protocol in Figure 2.\n– Since our challenges are ternary, random linear combinations can be computed without any multiplications, using only negations, and additions.\n– We parallelize both the prover and verifier.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2024/1964/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=19",
+              "source_page_url": "https://eprint.iacr.org/2024/1964.pdf#page=19"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:3332182e45c6dd0356d000be00ac2667e3386e48b8d83608a9f0ff6597a234bc",
+              "kind": "assertion",
+              "label": "Lova: Lattice-Based Folding Scheme from Unstructured Lattices proves completeness and public reducibility of Figure 2 folding reduction"
+            },
+            {
+              "id": "concept:8dd537e7fdef5a9ef08dea4ef572b213a36646e9a6fb0aa260ba6eae6f99790b",
+              "kind": "paper_concept",
+              "label": "Lova: Lattice-Based Folding Scheme from Unstructured Lattices"
+            },
+            {
+              "id": "assertion:14eac8b194313e8836ac4e0e9711d7a6a8271d6fd3135c84dbc7924da9ee25cd",
+              "kind": "assertion",
+              "label": "Lova: Lattice-Based Folding Scheme from Unstructured Lattices implements open-source implementation optimizations"
+            }
+          ]
+        },
+        {
+          "claim_id": "d7008fd1a20f4f26738c57a4fa5efd0805b175c09e15c7a95948715d398b71ed",
+          "paper_id": "2024/1964",
+          "subject": "Lova: Lattice-Based Folding Scheme from Unstructured Lattices",
+          "relation": "proves security",
+          "object": "Figure 2 exact knowledge soundness",
+          "attribution": "this paper",
+          "qualifiers": "Interactive reduction against a malicious prover, under SISn,m,q,(2kt+1)β; the alternative rewinding extractor runs in expected poly(λ)/ϵ time. The proof combines relaxed extraction with a ternary-challenge polynomial test.",
+          "evidence": [
+            {
+              "chunk_id": "a9a2bb05506935a2fa208fe3b79d06742b2760e94fa1e687bf89a3a32d600089",
+              "page": 16,
+              "quote": "Lemma 6 (Exact Knowledge Soundness). Assuming SISn,m,q,(2kt+1)β, the protocol in Figure 2 satisfies knowledge soundness.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2024/1964/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=16",
+              "source_page_url": "https://eprint.iacr.org/2024/1964.pdf#page=16"
+            },
+            {
+              "chunk_id": "ad11c2ab7d5ce895714caaa11ca7f7d0e1065b1d3bf8ba4136b1501db63f47dd",
+              "page": 17,
+              "quote": "Furthermore, in such cases, we have that S ′ = SCwith probability at least 1 − κSIS.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2024/1964/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=17",
+              "source_page_url": "https://eprint.iacr.org/2024/1964.pdf#page=17"
+            },
+            {
+              "chunk_id": "a9a2bb05506935a2fa208fe3b79d06742b2760e94fa1e687bf89a3a32d600089",
+              "page": 16,
+              "quote": "We note that this alternative notion of knowledge soundness, where the extractor runs in expected poly(λ)/ϵ times, is equivalent to the notion adapted for a reduction of knowledge (see [Att23, Remark 2.4] for more discussion).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2024/1964/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=16",
+              "source_page_url": "https://eprint.iacr.org/2024/1964.pdf#page=16"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:3332182e45c6dd0356d000be00ac2667e3386e48b8d83608a9f0ff6597a234bc",
+              "kind": "assertion",
+              "label": "Lova: Lattice-Based Folding Scheme from Unstructured Lattices proves completeness and public reducibility of Figure 2 folding reduction"
+            },
+            {
+              "id": "concept:8dd537e7fdef5a9ef08dea4ef572b213a36646e9a6fb0aa260ba6eae6f99790b",
+              "kind": "paper_concept",
+              "label": "Lova: Lattice-Based Folding Scheme from Unstructured Lattices"
+            },
+            {
+              "id": "assertion:d7008fd1a20f4f26738c57a4fa5efd0805b175c09e15c7a95948715d398b71ed",
+              "kind": "assertion",
+              "label": "Lova: Lattice-Based Folding Scheme from Unstructured Lattices proves security Figure 2 exact knowledge soundness"
+            }
+          ]
+        },
+        {
+          "claim_id": "5142fb2adb3c6c1020615901cec620012c699c2e4d33ece2c63bd51c15336b48",
+          "paper_id": "2024/1964",
+          "subject": "Lova: Lattice-Based Folding Scheme from Unstructured Lattices",
+          "relation": "reports",
+          "object": "single-fold proof-size evaluation",
+          "attribution": "this paper",
+          "qualifiers": "For instance lengths 2^17, 2^18, 2^19 respectively: IVC sizes are 17.53, 18.36, 19.18 MB with perfect completeness and 16.62, 17.42, 18.24 MB with κC ≤ 2^−128; PCD sizes are 43.64, 45.51, 47.36 MB and 41.62, 43.43, 45.28 MB respectively.",
+          "evidence": [
+            {
+              "chunk_id": "67f82889d1fda6ba3b383929133546bfb0a1e754c3048e0e783e169484283323",
+              "page": 20,
+              "quote": "Table 2: Proof sizes and prover runtime for a single folding step. We consider IVC and PCD-type settings, and perfect completeness (worst-case bound analysis) and negligible completeness error (probabilistic bound analysis).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2024/1964/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=20",
+              "source_page_url": "https://eprint.iacr.org/2024/1964.pdf#page=20"
+            },
+            {
+              "chunk_id": "67f82889d1fda6ba3b383929133546bfb0a1e754c3048e0e783e169484283323",
+              "page": 20,
+              "quote": "<tr><td>Proof size (κC = 0) IVC</td><td>17.53 MB</td><td>18.36 MB</td><td>19.18 MB</td></tr>\n<tr><td>Proof size (κC ≤ 2 −128)</td><td>16.62 MB</td><td>17.42 MB</td><td>18.24 MB</td></tr>\n<tr><td>Proof size (κC = 0) PCD</td><td>43.64 MB</td><td>45.51 MB</td><td>47.36 MB</td></tr>\n<tr><td>Proof size (κC ≤ 2 −128)</td><td>41.62 MB</td><td>43.43 MB</td><td>45.28 MB</td></tr>",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2024/1964/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=20",
+              "source_page_url": "https://eprint.iacr.org/2024/1964.pdf#page=20"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:3332182e45c6dd0356d000be00ac2667e3386e48b8d83608a9f0ff6597a234bc",
+              "kind": "assertion",
+              "label": "Lova: Lattice-Based Folding Scheme from Unstructured Lattices proves completeness and public reducibility of Figure 2 folding reduction"
+            },
+            {
+              "id": "concept:8dd537e7fdef5a9ef08dea4ef572b213a36646e9a6fb0aa260ba6eae6f99790b",
+              "kind": "paper_concept",
+              "label": "Lova: Lattice-Based Folding Scheme from Unstructured Lattices"
+            },
+            {
+              "id": "assertion:5142fb2adb3c6c1020615901cec620012c699c2e4d33ece2c63bd51c15336b48",
+              "kind": "assertion",
+              "label": "Lova: Lattice-Based Folding Scheme from Unstructured Lattices reports single-fold proof-size evaluation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "id": "2025/1220",
+      "title": "RoK and Roll – Verifier-Efficient Random Projection for $\\tilde{O}(\\lambda)$-size Lattice Arguments",
+      "pdf_sha256": "c0bf9bafcc1e4dc42941e6649041932e1dd263469a73a3ac2a1938830e3e9d83",
+      "source_url": "https://eprint.iacr.org/2025/1220",
+      "download_url": "http://192.168.1.112:8765/v1/papers/2025/1220/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b",
+      "route": "matched_claim",
+      "score_type": "claim_rrf",
+      "score": 0.020536635706914344,
+      "path": [],
+      "claims": [
+        {
+          "claim_id": "421e5a163479c13040cdbff53f811804776810bf5b926dc3dd9576604e3a6259",
+          "paper_id": "2025/1220",
+          "subject": "RoK and Roll – Verifier-Efficient Random Projection for $\\tilde{O}(\\lambda)$-size Lattice Arguments",
+          "relation": "uses technique",
+          "object": "unstructured coefficient projection and folding",
+          "attribution": "this paper",
+          "qualifiers": "After structured compression, the coefficient projection is sent in plain, as in LaBRADOR. This loses tensor structure and costs verifier time linear in the current witness dimension, but poly(λ,log m) relative to original length m. Folding continues to constant witness length, then the witness is sent in the clear.",
+          "evidence": [
+            {
+              "chunk_id": "a2eb30135ef556091ac83472aaa03a52df8b6fb5a2762cc16ec16b5136e63e20",
+              "page": 7,
+              "quote": "a projection of the coefficient vector cf(w) ∈ Z q of the witness w is sent in plain. This comes at the cost of losing the mφ tensor structure of the relation, and therefore verifier runtime becomes linear in the witness dimension. Nevertheless, since in the current setting the witness size is (almost) independent of the original witness dimension m, the verifier runtime still remains poly(λ, log m).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1220/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=7",
+              "source_page_url": "https://eprint.iacr.org/2025/1220.pdf#page=7"
+            },
+            {
+              "chunk_id": "02be7b644a21be6d25841da1e5cbc124697ee0529ad172c3de9d6b66a5798f14",
+              "page": 8,
+              "quote": "The unstructured folding round is applied repeatedly until the witness length becomes constant. At that point, its description is solely determined by the ring element size, which is itself O(λ). The final witness is then sent in the clear.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1220/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=8",
+              "source_page_url": "https://eprint.iacr.org/2025/1220.pdf#page=8"
+            }
+          ]
+        }
+      ],
+      "supporting_claims": [
+        {
+          "claim_id": "b8c8315acaa1ff195c710573c1754adc26ef01715e38c9b14aae9b381d8a4afa",
+          "paper_id": "2025/1220",
+          "subject": "RoK and Roll – Verifier-Efficient Random Projection for $\\tilde{O}(\\lambda)$-size Lattice Arguments",
+          "relation": "uses technique",
+          "object": "structured projection and join",
+          "attribution": "this paper",
+          "qualifiers": "The two projection relations share auxiliary vector t; a structured verifier challenge compresses it to cᵀt, preserving tensor structure. Joining the projected and folded witnesses reduces length from m to m(nrp/mrp+1/d).",
+          "evidence": [
+            {
+              "chunk_id": "a2eb30135ef556091ac83472aaa03a52df8b6fb5a2762cc16ec16b5136e63e20",
+              "page": 7,
+              "quote": "where both statements crucially share the same auxiliary vector t, and F, Fare commitments keys.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1220/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=7",
+              "source_page_url": "https://eprint.iacr.org/2025/1220.pdf#page=7"
+            },
+            {
+              "chunk_id": "a2eb30135ef556091ac83472aaa03a52df8b6fb5a2762cc16ec16b5136e63e20",
+              "page": 7,
+              "quote": "rather than sending the full vector, the prover computes and outputs only c T t ∈ Rq. This allows the projection to be enforced using a single additional row. Due to the structure of c, the statement, even after batching, still maintains its tensor structure needed in Ξlin .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1220/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=7",
+              "source_page_url": "https://eprint.iacr.org/2025/1220.pdf#page=7"
+            },
+            {
+              "chunk_id": "a2eb30135ef556091ac83472aaa03a52df8b6fb5a2762cc16ec16b5136e63e20",
+              "page": 7,
+              "quote": "At the very end of the round, the projected witness we is horizontally concatenated with the the folded witness from Πfold via the Πjoin protocol. In particular, we reduced the witness size from m to m · (nrp/mrp + 1/d).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1220/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=7",
+              "source_page_url": "https://eprint.iacr.org/2025/1220.pdf#page=7"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:421e5a163479c13040cdbff53f811804776810bf5b926dc3dd9576604e3a6259",
+              "kind": "assertion",
+              "label": "RoK and Roll – Verifier-Efficient Random Projection for $\\tilde{O}(\\lambda)$-size Lattice Arguments uses technique unstructured coefficient projection and folding"
+            },
+            {
+              "id": "concept:78839ad44955074bc36570616941c2171e958750426315bc9c186695285e69bb",
+              "kind": "paper_concept",
+              "label": "RoK and Roll – Verifier-Efficient Random Projection for $\\tilde{O}(\\lambda)$-size Lattice Arguments"
+            },
+            {
+              "id": "assertion:b8c8315acaa1ff195c710573c1754adc26ef01715e38c9b14aae9b381d8a4afa",
+              "kind": "assertion",
+              "label": "RoK and Roll – Verifier-Efficient Random Projection for $\\tilde{O}(\\lambda)$-size Lattice Arguments uses technique structured projection and join"
+            }
+          ]
+        },
+        {
+          "claim_id": "23f9c7f38518fed2e35c84dfb50defa4e9002ccd40c87f748d9eebef8bd1ab26",
+          "paper_id": "2025/1220",
+          "subject": "RoK and Roll – Verifier-Efficient Random Projection for $\\tilde{O}(\\lambda)$-size Lattice Arguments",
+          "relation": "introduces",
+          "object": "structured random projection with a committed image",
+          "attribution": "this paper",
+          "qualifiers": "Recursively compresses the witness while approximately preserving its ℓ2 norm and tensor structure; the image is committed and adjoined to the relation, until intermediate dimension is poly(λ), independent of the original witness length.",
+          "evidence": [
+            {
+              "chunk_id": "f903ebe5ba68ec8d19593f17b0f4930d4e1663ec543d2c3a8719e20ffabb29e4",
+              "page": 1,
+              "quote": "Structured random projections: We introduce a new technique for structured random projections that allows us to reduce the witness dimensions while approximately preserving its ℓ2 norm and maintaining the desired tensor structure. In order to maintain succinct communication and verification, the projected image is further committed and adjoined to the original relation. This procedure is recursively repeated until dimension of the intermediate witness becomes poly(λ), i.e. independent of the original witness length.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1220/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=1",
+              "source_page_url": "https://eprint.iacr.org/2025/1220.pdf#page=1"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:421e5a163479c13040cdbff53f811804776810bf5b926dc3dd9576604e3a6259",
+              "kind": "assertion",
+              "label": "RoK and Roll – Verifier-Efficient Random Projection for $\\tilde{O}(\\lambda)$-size Lattice Arguments uses technique unstructured coefficient projection and folding"
+            },
+            {
+              "id": "concept:78839ad44955074bc36570616941c2171e958750426315bc9c186695285e69bb",
+              "kind": "paper_concept",
+              "label": "RoK and Roll – Verifier-Efficient Random Projection for $\\tilde{O}(\\lambda)$-size Lattice Arguments"
+            },
+            {
+              "id": "assertion:23f9c7f38518fed2e35c84dfb50defa4e9002ccd40c87f748d9eebef8bd1ab26",
+              "kind": "assertion",
+              "label": "RoK and Roll – Verifier-Efficient Random Projection for $\\tilde{O}(\\lambda)$-size Lattice Arguments introduces structured random projection with a committed image"
+            }
+          ]
+        },
+        {
+          "claim_id": "1b0aef2ef15b9f4330317ebd23497a205a614bcd47e967bf2e7667149746417e",
+          "paper_id": "2025/1220",
+          "subject": "RoK and Roll – Verifier-Efficient Random Projection for $\\tilde{O}(\\lambda)$-size Lattice Arguments",
+          "relation": "improves on",
+          "object": "RPS structured-loop per-round communication",
+          "attribution": "this paper",
+          "qualifiers": "Π⊗RP removes extraction slack, allowing exponentially many short folding challenges and r=O(1) witness columns rather than Ω(λ/log λ) columns with RPS's polynomial-size subtractive sets. One round communicates O(1) ring elements. The extraction guarantee is in the interactive black-box model and relies computationally on vSIS hardness against PPT adversaries.",
+          "evidence": [
+            {
+              "chunk_id": "7232808119b89b40d6d1debb9da98109041aeac09761f0cc81d5ef542e9626cf",
+              "page": 20,
+              "quote": "By using an exponential-size set CR, we can reduce the number r of columns of the witness to O(1) (compared to Ω(λ/ log(λ)) needed in [KLNO24] to compensate for the use of polynomial-size subtractive sets). Consequently, the communication cost of a single round decreases to O(1) ring elements.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1220/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=20",
+              "source_page_url": "https://eprint.iacr.org/2025/1220.pdf#page=20"
+            },
+            {
+              "chunk_id": "7232808119b89b40d6d1debb9da98109041aeac09761f0cc81d5ef542e9626cf",
+              "page": 20,
+              "quote": "we have added Π⊗RP to the sequence, which is used to “upgrade” (the guarantee of) the extracted witness satisfying a Ξlin relation with slack to one without slack.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1220/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=20",
+              "source_page_url": "https://eprint.iacr.org/2025/1220.pdf#page=20"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:421e5a163479c13040cdbff53f811804776810bf5b926dc3dd9576604e3a6259",
+              "kind": "assertion",
+              "label": "RoK and Roll – Verifier-Efficient Random Projection for $\\tilde{O}(\\lambda)$-size Lattice Arguments uses technique unstructured coefficient projection and folding"
+            },
+            {
+              "id": "concept:78839ad44955074bc36570616941c2171e958750426315bc9c186695285e69bb",
+              "kind": "paper_concept",
+              "label": "RoK and Roll – Verifier-Efficient Random Projection for $\\tilde{O}(\\lambda)$-size Lattice Arguments"
+            },
+            {
+              "id": "assertion:1b0aef2ef15b9f4330317ebd23497a205a614bcd47e967bf2e7667149746417e",
+              "kind": "assertion",
+              "label": "RoK and Roll – Verifier-Efficient Random Projection for $\\tilde{O}(\\lambda)$-size Lattice Arguments improves on RPS structured-loop per-round communication"
+            }
+          ]
+        },
+        {
+          "claim_id": "ac61f2a6a0136adec371833689efab29eddb053d84b88a77bcdd4cee7d4b1827",
+          "paper_id": "2025/1220",
+          "subject": "RoK and Roll – Verifier-Efficient Random Projection for $\\tilde{O}(\\lambda)$-size Lattice Arguments",
+          "relation": "identifies",
+          "object": "structured foldability limit",
+          "attribution": "this paper",
+          "qualifiers": "In the overview, after μ=O(log m) rounds the witness has Θ(λ) ring elements and F becomes unstructured. Sending that witness in the clear would cost Θ(λ²) bits under the overview's ring-size scaling.",
+          "evidence": [
+            {
+              "chunk_id": "a2eb30135ef556091ac83472aaa03a52df8b6fb5a2762cc16ec16b5136e63e20",
+              "page": 7,
+              "quote": "the resulting witness after µ = O(log m) rounds still consists of Θ(λ) R elements14. At this point, further folding is no longer possible using the structured variant of Πsplit, as the associated matrix F becomes unstructured due to the lack of structure of J ′ .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1220/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=7",
+              "source_page_url": "https://eprint.iacr.org/2025/1220.pdf#page=7"
+            },
+            {
+              "chunk_id": "a2eb30135ef556091ac83472aaa03a52df8b6fb5a2762cc16ec16b5136e63e20",
+              "page": 7,
+              "quote": "the total communication cost would be Θ(λ 2 ) bits (due to the size of the cyclotomic ring element) if the witness were sent in the clear after structured folding.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1220/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=7",
+              "source_page_url": "https://eprint.iacr.org/2025/1220.pdf#page=7"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:421e5a163479c13040cdbff53f811804776810bf5b926dc3dd9576604e3a6259",
+              "kind": "assertion",
+              "label": "RoK and Roll – Verifier-Efficient Random Projection for $\\tilde{O}(\\lambda)$-size Lattice Arguments uses technique unstructured coefficient projection and folding"
+            },
+            {
+              "id": "concept:78839ad44955074bc36570616941c2171e958750426315bc9c186695285e69bb",
+              "kind": "paper_concept",
+              "label": "RoK and Roll – Verifier-Efficient Random Projection for $\\tilde{O}(\\lambda)$-size Lattice Arguments"
+            },
+            {
+              "id": "assertion:ac61f2a6a0136adec371833689efab29eddb053d84b88a77bcdd4cee7d4b1827",
+              "kind": "assertion",
+              "label": "RoK and Roll – Verifier-Efficient Random Projection for $\\tilde{O}(\\lambda)$-size Lattice Arguments identifies structured foldability limit"
+            }
+          ]
+        },
+        {
+          "claim_id": "067c78553c390e36b23ef2eaeb070d56152746a4898c3f02aa6a7da4c7e41887",
+          "paper_id": "2025/1220",
+          "subject": "RoK and Roll – Verifier-Efficient Random Projection for $\\tilde{O}(\\lambda)$-size Lattice Arguments",
+          "relation": "proves",
+          "object": "ΠRP correctness and knowledge reduction",
+          "attribution": "this paper",
+          "qualifiers": "For 0<δ<1, nrp≥log₂(1/δ), β,β′<q, ϱ≥1, the specified cyclotomic tower and t0=nrp with arbitrary positive t1,…,tℓ, correctness error is δ and knowledge error κ≤δ+Σi(ti/q^ei)^ti+1. The interactive black-box extractor may output a bounded-norm SIS break instead of the original witness; eliminating that alternative computationally requires vSIS hardness against PPT adversaries.",
+          "evidence": [
+            {
+              "chunk_id": "468bb674d9ca67e0bfca9964c619b3a847314dce99591113d0449af857704ba5",
+              "page": 16,
+              "quote": "Theorem 2 (ΠRP). Let 0 < δ < 1, nrp ≥ log2 (1/δ), β, β′ < q and ϱ ≥ 1. Let R = Rℓ ⊃ Rℓ−1 ⊃ · · · ⊃ R1 ⊃ R0 = Z be a tower of rings of integers of cyclotomic fields where Ri is of conductor fi and degree φi = φ(fi). Denote Qi := Ri/qRi ∼= (Fq ei ) φi/ei where ei is the multiplicative order of q modulo fi (so eℓ ≥ eℓ−1 ≥ . . . ≥ e0 = 1). Set t0 := nrp and let t1, . . . , tℓ ∈ N be arbitrary (typically chosen such that (ti/qei ) ti+1 ≤ 2 −λ for every i ∈ [ℓ]).",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1220/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=16",
+              "source_page_url": "https://eprint.iacr.org/2025/1220.pdf#page=16"
+            },
+            {
+              "chunk_id": "468bb674d9ca67e0bfca9964c619b3a847314dce99591113d0449af857704ba5",
+              "page": 16,
+              "quote": "Then ΠRP is correct with a correctness error δ",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1220/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=16",
+              "source_page_url": "https://eprint.iacr.org/2025/1220.pdf#page=16"
+            },
+            {
+              "chunk_id": "021663c4ff7ac8bce0397337f9bd568c6cbe5350bce7a6ba5355777928ad50ea",
+              "page": 19,
+              "quote": "the extractor E succeeds with ϵ−κ probability, where κ ≤ δ+ P i∈[ℓ] (ti/qei ) ti+1 .",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1220/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=19",
+              "source_page_url": "https://eprint.iacr.org/2025/1220.pdf#page=19"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:421e5a163479c13040cdbff53f811804776810bf5b926dc3dd9576604e3a6259",
+              "kind": "assertion",
+              "label": "RoK and Roll – Verifier-Efficient Random Projection for $\\tilde{O}(\\lambda)$-size Lattice Arguments uses technique unstructured coefficient projection and folding"
+            },
+            {
+              "id": "concept:78839ad44955074bc36570616941c2171e958750426315bc9c186695285e69bb",
+              "kind": "paper_concept",
+              "label": "RoK and Roll – Verifier-Efficient Random Projection for $\\tilde{O}(\\lambda)$-size Lattice Arguments"
+            },
+            {
+              "id": "assertion:067c78553c390e36b23ef2eaeb070d56152746a4898c3f02aa6a7da4c7e41887",
+              "kind": "assertion",
+              "label": "RoK and Roll – Verifier-Efficient Random Projection for $\\tilde{O}(\\lambda)$-size Lattice Arguments proves ΠRP correctness and knowledge reduction"
+            }
+          ]
+        },
+        {
+          "claim_id": "66670486047b0183aa81beb47648fa7127583024ba55343fb84f3f09dd900c9e",
+          "paper_id": "2025/1220",
+          "subject": "RoK and Roll – Verifier-Efficient Random Projection for $\\tilde{O}(\\lambda)$-size Lattice Arguments",
+          "relation": "analyzes",
+          "object": "unstructured folding verifier cost",
+          "attribution": "this paper",
+          "qualifiers": "Forgetting H's structure costs O(n̂nm) ring operations. If m,n̂,n are all O(λ), it costs at most O(λ³) ring operations and is succinct relative to the original witness size.",
+          "evidence": [
+            {
+              "chunk_id": "7162c327ce3debb1b5ce7daf1e1fc02ea02a891a2189b1a221ffe64f52f97dd8",
+              "page": 27,
+              "quote": "Unstructured folding needs to forget the structure supported by H, and thus incurs a cost of $O ( \\hat { n } \\cdot n \\cdot m )$ ring operations. In general, this is not verifier-succinct because $m$ is unbounded. However, if we first rely on structured folding to reduce to $m \\in O ( \\lambda )$ and maintain $\\hat { n } , n \\in O ( \\lambda )$ as well, then verification needs at most $O ( \\lambda ^ { 3 } )$ ring operations, which is still verifier-succinct relative to the original witness size.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1220/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=27",
+              "source_page_url": "https://eprint.iacr.org/2025/1220.pdf#page=27"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:421e5a163479c13040cdbff53f811804776810bf5b926dc3dd9576604e3a6259",
+              "kind": "assertion",
+              "label": "RoK and Roll – Verifier-Efficient Random Projection for $\\tilde{O}(\\lambda)$-size Lattice Arguments uses technique unstructured coefficient projection and folding"
+            },
+            {
+              "id": "concept:78839ad44955074bc36570616941c2171e958750426315bc9c186695285e69bb",
+              "kind": "paper_concept",
+              "label": "RoK and Roll – Verifier-Efficient Random Projection for $\\tilde{O}(\\lambda)$-size Lattice Arguments"
+            },
+            {
+              "id": "assertion:66670486047b0183aa81beb47648fa7127583024ba55343fb84f3f09dd900c9e",
+              "kind": "assertion",
+              "label": "RoK and Roll – Verifier-Efficient Random Projection for $\\tilde{O}(\\lambda)$-size Lattice Arguments analyzes unstructured folding verifier cost"
+            }
+          ]
+        },
+        {
+          "claim_id": "ec9b57e7dc9c7f77005312adfa47ef4b126c39f8f0ec4ffe7acc41eeff9e86bf",
+          "paper_id": "2025/1220",
+          "subject": "RoK and Roll – Verifier-Efficient Random Projection for $\\tilde{O}(\\lambda)$-size Lattice Arguments",
+          "relation": "introduces",
+          "object": "gradual trace batching and lifting through cyclotomic ring towers",
+          "attribution": "this paper",
+          "qualifiers": "For trace-related statements, rather than immediate lifting to Rq; the overview assumes constant-degree extensions and growing subfield exponents ei+1≥d·ei. The stated trace-proof communication improves from Õ(λ²) to Õ(λ) bits. Negligible batching knowledge error depends on the field sizes and challenge counts, in the interactive black-box extraction model; composed computational security also assumes vSIS hardness against PPT adversaries.",
+          "evidence": [
+            {
+              "chunk_id": "02be7b644a21be6d25841da1e5cbc124697ee0529ad172c3de9d6b66a5798f14",
+              "page": 8,
+              "quote": "Instead of “lifting” the relation directly to Rq, we lift it to an intermediate extension ring Ri in the tower R = Rℓ ⊃ Rℓ−1 ⊃ · · · ⊃ R0 = Z. Assuming that each extension [Ri+1 : Ri ] has constant degree, sending the remaining coefficients to the lifted relation requires only O(λ) elements of Zq.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1220/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=8",
+              "source_page_url": "https://eprint.iacr.org/2025/1220.pdf#page=8"
+            },
+            {
+              "chunk_id": "02be7b644a21be6d25841da1e5cbc124697ee0529ad172c3de9d6b66a5798f14",
+              "page": 8,
+              "quote": "If, at each level, the cardinality of the subfield grows, i.e. ei+1 ≥ ei · d for some constant d, then the number of rows of Ci can be reduced by roughly the same factor.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1220/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=8",
+              "source_page_url": "https://eprint.iacr.org/2025/1220.pdf#page=8"
+            },
+            {
+              "chunk_id": "1c586e77f7df4aac8ef97910025135ca4ba755540c2cd325df1532684a1ed4d1",
+              "page": 3,
+              "quote": "we manage to reduce the communication complexity from O(λ 2 ), as in the prior works [BS23], to O(λ) bits.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1220/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=3",
+              "source_page_url": "https://eprint.iacr.org/2025/1220.pdf#page=3"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:421e5a163479c13040cdbff53f811804776810bf5b926dc3dd9576604e3a6259",
+              "kind": "assertion",
+              "label": "RoK and Roll – Verifier-Efficient Random Projection for $\\tilde{O}(\\lambda)$-size Lattice Arguments uses technique unstructured coefficient projection and folding"
+            },
+            {
+              "id": "concept:78839ad44955074bc36570616941c2171e958750426315bc9c186695285e69bb",
+              "kind": "paper_concept",
+              "label": "RoK and Roll – Verifier-Efficient Random Projection for $\\tilde{O}(\\lambda)$-size Lattice Arguments"
+            },
+            {
+              "id": "assertion:ec9b57e7dc9c7f77005312adfa47ef4b126c39f8f0ec4ffe7acc41eeff9e86bf",
+              "kind": "assertion",
+              "label": "RoK and Roll – Verifier-Efficient Random Projection for $\\tilde{O}(\\lambda)$-size Lattice Arguments introduces gradual trace batching and lifting through cyclotomic ring towers"
+            }
+          ]
+        },
+        {
+          "claim_id": "cd74210524fb3143e329005ae978d69605b0ad5367e560f6d2dc1851d328c3a8",
+          "paper_id": "2025/1220",
+          "subject": "RoK and Roll – Verifier-Efficient Random Projection for $\\tilde{O}(\\lambda)$-size Lattice Arguments",
+          "relation": "assumes",
+          "object": "vanishing short integer solution (vSIS) assumption",
+          "attribution": "this paper",
+          "qualifiers": "The adapted assumption rules out PPT adversaries finding a short nonzero kernel vector for a sampled structured matrix at the specified parameters. The structured-split extraction invokes vSIS for F at norm 2ϱβ′ and uses rewinding; it is not an unconditional uniqueness assertion.",
+          "evidence": [
+            {
+              "chunk_id": "ac579149a952e46db86bbe93379f0e11b157f6ae4c84b6333b45e86f5dbd13f8",
+              "page": 25,
+              "quote": "We state an equivalent formulation of the vanishing short integer solution (vSIS) assumption [CLM23], which has a simpler description and better aligns with the notation adopted in this work.",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1220/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=25",
+              "source_page_url": "https://eprint.iacr.org/2025/1220.pdf#page=25"
+            },
+            {
+              "chunk_id": "4127aec1851e3dd9b25877c4b504dcedcb5ea1f623d446f8c758cd7027559df5",
+              "page": 26,
+              "quote": "Under the vSIS assumption for F (and hence Fe) for norm 2ϱβ′ , we conclude that W(i) ℓ S ℓ S (i) ℓ − (j) W(j) ℓ S ℓ S (j) ℓ = 0 mod q",
+              "page_url": "http://192.168.1.112:8765/v1/papers/2025/1220/pdf?snapshot=f166a33b45060d8e559ddfd8740d26ccf5b6b12dbff6cecbe00c4bc0b897b23b#page=26",
+              "source_page_url": "https://eprint.iacr.org/2025/1220.pdf#page=26"
+            }
+          ],
+          "path": [
+            {
+              "id": "assertion:421e5a163479c13040cdbff53f811804776810bf5b926dc3dd9576604e3a6259",
+              "kind": "assertion",
+              "label": "RoK and Roll – Verifier-Efficient Random Projection for $\\tilde{O}(\\lambda)$-size Lattice Arguments uses technique unstructured coefficient projection and folding"
+            },
+            {
+              "id": "concept:78839ad44955074bc36570616941c2171e958750426315bc9c186695285e69bb",
+              "kind": "paper_concept",
+              "label": "RoK and Roll – Verifier-Efficient Random Projection for $\\tilde{O}(\\lambda)$-size Lattice Arguments"
+            },
+            {
+              "id": "assertion:cd74210524fb3143e329005ae978d69605b0ad5367e560f6d2dc1851d328c3a8",
+              "kind": "assertion",
+              "label": "RoK and Roll – Verifier-Efficient Random Projection for $\\tilde{O}(\\lambda)$-size Lattice Arguments assumes vanishing short integer solution (vSIS) assumption"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
