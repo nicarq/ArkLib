@@ -2,6 +2,10 @@
 
 Private research record, updated 17 December 2026. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## Partial openings at a shared point
+
+The [partial-opening calculation](excess/README.md) uses the one existing tensor endpoint to control all 240 L2 partial-opening cells, including on rank-deficient inputs. The new test prices these cells from the earlier input alone. For any fixed root and query in the ideal model, the probability of reaching L3 and exhausting its coefficient attempts is at most the probability of reaching a weighted column score above 980 million plus $2^{-20}$. All eleven saved histories pass. The frequency of large scores across honest histories remains open.
+
 ## Column energy and L3 rejection
 
 The [column calculation](columns/README.md) puts the rejection probability below 0.360800 at a common column energy limit of 46,000. At 51,500 the probability of exhausting 4,096 fresh attempts is below $2^{-50}$. Across honest histories it removes the supported low digits and 90 T2 images together. For every fixed root, the joint probability of reaching and exhausting L3 is at most the chance of reaching it with squared excess above one billion plus $2^{-21}$. All eleven replays are below a tenth of this cutoff. The distribution of the excess remains open.

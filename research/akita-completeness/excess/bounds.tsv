@@ -1,0 +1,2 @@
+bias_bits	grid_bits	fourier_bits	opening_bits	residual	noise	joint	proposal_ppm	retry_bits	prior_bits	combined_bits
+124	21	32	21	196000000	441000000	1225000000	973714	157	21	20

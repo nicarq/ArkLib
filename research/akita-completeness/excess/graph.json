@@ -1,0 +1,249 @@
+{
+  "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+  "queries": {
+    "mle": {
+      "query": "multilinear extensions random evaluation over extension fields sumcheck Schwartz Zippel small bias joint distribution extractor",
+      "ids": [
+        "2024/2038",
+        "2023/1342",
+        "2025/719",
+        "2022/458",
+        "2026/156",
+        "2026/551",
+        "2023/1784",
+        "2024/2067",
+        "2025/908",
+        "2026/564",
+        "2024/1016",
+        "2024/1046",
+        "2022/419",
+        "2021/1291"
+      ]
+    },
+    "open": {
+      "query": "lattice folding scheme how to bound the norm of partial openings after decomposing field elements low degree sumcheck",
+      "ids": [
+        "2024/257",
+        "2026/359",
+        "2025/1905",
+        "2026/2011",
+        "2025/294",
+        "2026/242",
+        "2024/1964",
+        "2025/2124",
+        "2026/1809",
+        "2025/367",
+        "2026/1317",
+        "2025/247",
+        "2026/551",
+        "2025/313",
+        "2026/2494",
+        "2026/1367"
+      ]
+    },
+    "bias": {
+      "query": "statistical distance between sparse projections of nonlinear polynomial maps random variables Fourier bias small bias spaces finite field",
+      "ids": [
+        "2026/1211",
+        "2026/2320",
+        "2024/339",
+        "2026/2454",
+        "2026/1102",
+        "2023/1705",
+        "2026/2712",
+        "2023/1471",
+        "2026/2334",
+        "2026/2146",
+        "2026/1126",
+        "2026/2357",
+        "2023/1254",
+        "2025/892",
+        "2025/2085"
+      ]
+    },
+    "limited": {
+      "query": "small bias to bounded independence moments Chernoff tail limited independence variables almost k wise independent hashing sum of squares",
+      "ids": [
+        "2026/622",
+        "2026/1777",
+        "2026/2419",
+        "2025/2282",
+        "2026/451",
+        "2026/1182",
+        "2023/701",
+        "2026/2602",
+        "2023/918",
+        "2026/2212",
+        "2023/343",
+        "2026/311",
+        "2014/478",
+        "2024/1795",
+        "2026/2092",
+        "2026/1719"
+      ]
+    },
+    "rank": {
+      "query": "concentration random coefficients multilinear polynomial generator rank deficient coefficient vectors finite field Fourier anti concentration",
+      "ids": [
+        "2026/1022",
+        "2026/2995",
+        "2026/1550",
+        "2025/1469",
+        "2026/2425",
+        "2026/2241",
+        "2026/733",
+        "2026/1211",
+        "2024/582",
+        "2026/1196",
+        "2026/2316",
+        "2025/2051",
+        "2026/156",
+        "2026/855",
+        "2026/924",
+        "2026/1769"
+      ]
+    },
+    "fold": {
+      "query": "lattice folding completeness norm bounds tensor product partial evaluation decomposition correlated coefficients moment bounds",
+      "ids": [
+        "2024/1964",
+        "2025/870",
+        "2026/2146",
+        "2026/359",
+        "2025/2158",
+        "2026/551",
+        "2024/1243",
+        "2024/257",
+        "2023/1880",
+        "2026/242",
+        "2026/1983",
+        "2025/1903",
+        "2025/294",
+        "2025/1562",
+        "2026/1317",
+        "2025/879"
+      ]
+    },
+    "ll": {
+      "query": "Fourier L1 norm of interval indicator additive characters bias bounds statistical distance prime field modular bit extraction segments",
+      "ids": [
+        "2025/536",
+        "2026/2025",
+        "2025/337",
+        "2026/2153",
+        "2026/1775",
+        "2024/377",
+        "2026/2092",
+        "2026/2902",
+        "2026/1903",
+        "2026/2334",
+        "2022/205",
+        "2026/821",
+        "2025/987",
+        "2026/964",
+        "2025/1644",
+        "2025/2111",
+        "2024/929",
+        "2026/3044",
+        "2026/3342",
+        "2026/939"
+      ]
+    },
+    "char": {
+      "query": "Fourier coefficient statistical bias uniform input linear test almost k wise distribution conditional expectation character sums over finite fields",
+      "ids": [
+        "2026/2940",
+        "2026/2025",
+        "2026/1182",
+        "2023/911",
+        "2026/2316",
+        "2025/1932",
+        "2026/733",
+        "2026/829",
+        "2025/2085",
+        "2025/1469",
+        "2024/1755",
+        "2025/955",
+        "2026/2092",
+        "2026/270",
+        "2025/2282",
+        "2026/1664",
+        "2026/2357",
+        "2024/1672"
+      ]
+    },
+    "catalog": {
+      "query": "polynomial extractor finite field small bias character sums affine sources",
+      "ids": [
+        "2011/582",
+        "2010/039",
+        "2019/1450",
+        "2019/560",
+        "2025/1421",
+        "2026/2775",
+        "2021/227",
+        "2014/192",
+        "2015/1094",
+        "2021/1476",
+        "2020/049",
+        "2025/1156"
+      ]
+    }
+  },
+  "sources": {
+    "2026/622": {
+      "title": "Locally Computable High Independence Hashing",
+      "route": "matched_claim",
+      "source_url": "https://eprint.iacr.org/2026/622",
+      "pdf_sha256": "4a54a528764b1ca6b481a7bd0555a25431296efee8a259e31479dedcf6ec9458",
+      "claim_id": "52cd6d65bcd8c396bb8c346ddd396a6a97e06be807aac0d8f79554cdbd2d89f2",
+      "page_url": "http://192.168.1.112:8765/v1/papers/2026/622/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=9",
+      "pdf_page": 9
+    },
+    "2023/1342": {
+      "title": "Modular Sumcheck Proofs with Applications to Machine Learning and Image Processing",
+      "route": "matched_claim",
+      "source_url": "https://eprint.iacr.org/2023/1342",
+      "pdf_sha256": "a5a5057c5df568072b55f035601af233c85c3b0ac4cb848ad6918d6dc93da7d4",
+      "claim_id": "002063f3a8f06e672a2f06651a6ca73b9ce5efaf1c34cfa63c63ab7e8d1c1914",
+      "page_url": "http://192.168.1.112:8765/v1/papers/2023/1342/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=6",
+      "pdf_page": 6
+    },
+    "2026/2454": {
+      "title": "Local Leakage Resilience of Shamir Secret Sharing: Below Half Threshold Rate",
+      "route": "matched_claim",
+      "source_url": "https://eprint.iacr.org/2026/2454",
+      "pdf_sha256": "8fb0777cedd909012cd7baf6aa62640a2f1288cb4847a9887a93228d0de2ebce",
+      "claim_id": "09cc9bea63556ef107651a0fe8fd7fc1c9e557ad3d0a0e9199ee059da4708056",
+      "page_url": "http://192.168.1.112:8765/v1/papers/2026/2454/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=29",
+      "pdf_page": 29
+    },
+    "2026/2011": {
+      "title": "Sonata: Certifying Canonical Openings in High-Arity Lattice Folding",
+      "route": "matched_claim",
+      "source_url": "https://eprint.iacr.org/2026/2011",
+      "pdf_sha256": "b0a5aed7423d0854d99d19001672d778e84d3ec88c69b66656fac055c3df7113",
+      "claim_id": "7a14197f8b83211174c20583e2fd48f52d990c478a503eb4453319ed7268d458",
+      "page_url": "http://192.168.1.112:8765/v1/papers/2026/2011/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=4",
+      "pdf_page": 4
+    },
+    "2026/1182": {
+      "title": "Fast Bounded-Independence Functions and Their Duals",
+      "route": "matched_claim",
+      "source_url": "https://eprint.iacr.org/2026/1182",
+      "pdf_sha256": "47cb90bd7ca2ae6544404d689b0e9e6c12bb531e136325396942963cd0918051",
+      "claim_id": "7a91bbb59bb09aee03109c16301ec8f1e0375e2fc389d9f5aa5696db88e03c7d",
+      "page_url": "http://192.168.1.112:8765/v1/papers/2026/1182/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=6",
+      "pdf_page": 6
+    },
+    "2026/2025": {
+      "title": "Optimal Amplification via Bias-Resilient Combiners",
+      "route": "matched_claim",
+      "source_url": "https://eprint.iacr.org/2026/2025",
+      "pdf_sha256": "73f729a00205129eb11c33838cb91aeda52c36a40f2e80c353c803835fd7ed8d",
+      "claim_id": "5d06810034567454557bc5bc9e6d23a852e951f0efb29066a577def93a3f599e",
+      "page_url": "http://192.168.1.112:8765/v1/papers/2026/2025/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=23",
+      "pdf_page": 23
+    }
+  }
+}
