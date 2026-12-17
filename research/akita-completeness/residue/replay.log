@@ -1,0 +1,54 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Matched 21 Lean axiom lists.
+Schedule fixed. Response radices and depths [(8, 6), (16, 3), (16, 3), (32, 2)]
+signed active 17
+dense active 19
+single active 13
+left active 15
+right active 14
+zero active 14
+constant projected rank 30
+constant projected rank 30
+constant active 30
+constant-shift active 30
+alternating projected rank 30
+alternating projected rank 30
+alternating active 30
+alternating-shift active 30
+field projected rank 30
+field projected rank 30
+field active 30
+field-shift active 30
+scatter6 active 27
+scatter56 active 30
+scatterRankOne active 17
+scatterEdge active 14
+case	point	middle	capped_low	fixed	penalty	proposal_ppm	selected_ppm
+signed	given	raw	18	14012330782	7779118479	15702	15781
+signed	averaged	raw	16	13776911870	8135219490	16413	16496
+dense	given	raw	0	53007848775	16696013439	36580	36764
+dense	averaged	raw	0	52833212479	17394906487	38097	38288
+single	given	raw	440	157704302619	2785119844	7919	7959
+single	averaged	raw	404	142651017114	3280174557	8943	8988
+left	given	raw	240	95951473485	4892510235	11833	11892
+left	averaged	raw	214	92503274605	5526124782	13255	13321
+right	given	raw	373	146692966720	3711067111	10231	10282
+right	averaged	raw	330	128279306991	4272119060	11209	11265
+zero	given	raw	116	22466581938	5243250125	10768	10822
+zero	averaged	raw	101	18483112505	5511706536	11227	11283
+scatter6	given	residue	0	117137198321	36314948899	92569	93034
+scatter6	averaged	residue	0	116858051917	37933222784	96625	97111
+scatter56	given	residue	0	204062477489	10190466375	33371	33538
+scatter56	averaged	residue	0	203815530901	11695998362	38270	38462
+constant	given	residue	0	206643107642	9996534154	33014	33180
+constant	averaged	residue	0	206476791734	11742957236	38761	38956
+alternating	given	residue	0	210365872345	10103357376	33783	33952
+alternating	averaged	residue	0	209487373362	11931658414	39779	39979
+field	given	residue	0	211315634884	10146244651	34034	34205
+field	averaged	residue	0	209965970718	11942088914	39877	40078
+scatterRankOne	given	raw	0	29870354654	16720198039	34866	35041
+scatterRankOne	averaged	raw	0	30691022542	17389026765	36322	36505
+scatterEdge	given	raw	379	146735173604	3510909899	9680	9729
+scatterEdge	averaged	raw	325	117825480760	4306109387	10996	11052
+Verified layer inclusions, trigonometric intervals, both digit spectra, point corrections, packing, prices and rounding.
+Matched 6,656 paired bounds and 26 conditional prices.

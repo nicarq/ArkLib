@@ -1,0 +1,46 @@
+[
+  {
+    "query": "multidimensional modular rounding errors joint moments dependence coefficient correlations lattice proofs Fourier series",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "id": "2020/517",
+    "title": "Practical Product Proofs for Lattice Commitments",
+    "source_url": "https://eprint.iacr.org/2020/517",
+    "route": "matched_claim",
+    "pdf_sha256": "54c5bfa3786626ea791588906078ad8e0725cb490db2492697b925a361016589",
+    "claim_id": "14754185e27f08d944bffbb70d5e843fa1941845c501db8af48308dfb8b409d6",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2020/517/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=9"
+  },
+  {
+    "query": "sampling without replacement Maclaurin inequality elementary symmetric polynomials moment generating functions negative association",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "id": "2024/338",
+    "title": "Tight Indistinguishability Bounds for the XOR of Independent Random Permutations by Fourier Analysis",
+    "source_url": "https://eprint.iacr.org/2024/338",
+    "route": "matched_claim",
+    "pdf_sha256": "c747f4e576edc288181eef0015d68065d5e89867985c6df6d6b661ff3aa3fdfd",
+    "claim_id": "a0a1091894de954b2eb09a40cf879aa66af431ae6010e75277f41862a0bbadbf",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2024/338/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=5"
+  },
+  {
+    "query": "distribution of rounded linear forms modulo a power of two joint Fourier coefficients limited independence randomness extraction",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "id": "2026/2357",
+    "title": "Rare-Event Decorrelation for Linear Tests of Low-Complexity Pseudorandom Functions",
+    "source_url": "https://eprint.iacr.org/2026/2357",
+    "route": "matched_claim",
+    "pdf_sha256": "e8a7e188275a9673dc3d4c26a28179dfbb3c864a83f399b80e429ec78e45322a",
+    "claim_id": "b438e2dd5756bec0f9790c96c8be923c70365ee064da7e6475aeb737ee406e2b",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2357/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=15"
+  },
+  {
+    "query": "multidimensional modular rounding errors joint moments dependence coefficient correlations lattice proofs Fourier series",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "id": "2025/1562",
+    "title": "Formally Verified Correctness Bounds for Lattice-Based Cryptography",
+    "source_url": "https://eprint.iacr.org/2025/1562",
+    "route": "matched_claim",
+    "pdf_sha256": "33b9e0eeeb278f50ebfaae5f3b18eb4d156317a2c55c3253abd3b6297da53e6d",
+    "claim_id": "96409b3b81f461fde3199516e59beb99821ae8420d3303199bbf296125834082",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2025/1562/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=10"
+  }
+]
