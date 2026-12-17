@@ -1,0 +1,43 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Matched twenty-eight Lean axiom lists.
+Schedule fixed. Response radices and depths [(8, 6), (16, 3), (16, 3), (32, 2)]
+signed active 17
+dense active 19
+single active 13
+left active 15
+right active 14
+zero active 14
+constant projected rank 30
+constant projected rank 30
+constant active 30
+constant-shift active 30
+alternating projected rank 30
+alternating projected rank 30
+alternating active 30
+alternating-shift active 30
+field projected rank 30
+field projected rank 30
+field active 30
+field-shift active 30
+scatter6 active 27
+scatter56 active 30
+scatterRankOne active 17
+scatterEdge active 14
+case	peak_pair	log_cost_millionths	max_raw	max_high	original	flat_998	shape	coupled	full_coupled	light_pairs	lower_raw_cap	moment_only
+signed	4	9343492	2273150	39	0	0	0	0	0	0	0	0
+dense	3	13870378	3495801	70	0	0	0	0	0	0	0	0
+single	52	6642741	1455907	19	0	0	0	0	0	230	0	0
+left	6	7081367	1744635	24	0	0	0	0	0	130	2	0
+right	4	7270964	1915828	25	0	0	0	0	0	231	1	0
+zero	420	7643359	1940956	30	0	0	0	0	0	0	0	0
+scatter6	321	24371895	5819492	122	1443605	79475008	31992768	17044189	7243785	0	0	8628609519
+scatter56	245	43541593	10803198	215	109249692	749210721	511652922	354281538	251287264	0	0	128384629402
+constant	248	68957351	20277381	352	139502865	792133039	735154411	504611420	369686035	0	0	347662242866
+alternating	246	69460981	17161995	305	118155434	803240592	749816338	497057478	357006444	0	0	360505751316
+field	243	70896722	17403146	299	149964305	819075596	773929966	527160415	361615181	0	0	367559844391
+scatterRankOne	428	13206207	3202723	62	0	0	0	0	0	0	0	0
+scatterEdge	4	6944889	1702935	21	0	0	0	0	0	179	0	0
+Field pair: trace 13995546 variance 1640381167600 Cantelli upper bound in ppm, rounded up 6558
+Verified all 4096 digit triples, first-passing cost and a concentrated control.
+Independent Schur bounds verified the highest log charge of each of 13 histories.
+Matched 6656 pair certificates and the mixed and full scores.

@@ -2,6 +2,10 @@
 
 Private research record, updated 17 December 2026. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## High response digits entering L3
+
+The [paired sign calculation](upper/README.md) removes the 1,024 observed high-digit cells from the L3 score by charging their energy in pairs. Using the neighboring middle digits keeps the mixed score under its cutoff on [all 13 saved histories](upper/results.tsv). The [remaining probability](upper/argument.md#what-remains-of-the-l3-test) depends on responses modulo 256 and the earlier source and setup. The added allowance is below $2.629\cdot10^{-9}$ for the entire selected L2 response. The probability of both large scores and the later L4 distribution remain open.
+
 ## Earlier observations and partial openings
 
 The [window argument](shifts/README.md) determines 104 of the 240 partial-opening charges without reading setup. It extends the low-digit estimate to all positions on every root with at least 929 nonzero blocks and on some roots with just eight. The [rank bound](shifts/argument.md#counting-eligible-t2-rows-by-local-rank) offers at least 231 of 300 T2 images for arbitrary rank-one placements. [Thirteen histories](shifts/results.tsv) include a repeated-column example and a single reused entry. The probability of large residual scores and the L4 law are open.

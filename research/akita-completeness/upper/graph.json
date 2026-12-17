@@ -1,0 +1,79 @@
+[
+  {
+    "query": "tight tail estimates polynomial multiplication moment generating function Chernoff bound dependencies module lattice",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "id": "2026/1983",
+    "title": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+    "source_url": "https://eprint.iacr.org/2026/1983",
+    "route": "matched_claim",
+    "pdf_sha256": "f35c9a3ae56b515789ab8ce90267d34f60785454ef0c75bfcf1470712278d5b5",
+    "claim_id": "a56680c8e24cff2dbb02585d05c4a618ec766ecab9f72a5afc09da7ef9e0678b",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=170"
+  },
+  {
+    "query": "Rademacher quadratic forms Hanson Wright bound subgaussian concentration Frobenius norm",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "id": "2026/2146",
+    "title": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections",
+    "source_url": "https://eprint.iacr.org/2026/2146",
+    "route": "matched_claim",
+    "pdf_sha256": "7ab7fb91cc76514cd78692dc2b271e86033dbb10a3dbdee40c8e3c880fc52b93",
+    "claim_id": "9ad7b69bbfab7674f946451b9704cf8c288c958dc56d64a855bffb0c4654f786",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2146/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=4"
+  },
+  {
+    "query": "quantized random projections modulo rounding correlated entries dithering Fourier moments dependence subgaussian lattice",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "id": "2026/2146",
+    "title": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections",
+    "source_url": "https://eprint.iacr.org/2026/2146",
+    "route": "matched_claim",
+    "pdf_sha256": "7ab7fb91cc76514cd78692dc2b271e86033dbb10a3dbdee40c8e3c880fc52b93",
+    "claim_id": "df50ae75add40e9ef5772a70cff09dca3b922a77e63b4b96c5f54daf2a084eba",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2146/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=27"
+  },
+  {
+    "query": "tight tail estimates polynomial multiplication moment generating function Chernoff bound dependencies module lattice",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "id": "2025/1583",
+    "title": "Compact Lattice-Coded (Multi-Recipient) Kyber without CLT Independence Assumption",
+    "source_url": "https://eprint.iacr.org/2025/1583",
+    "route": "matched_claim",
+    "pdf_sha256": "574a7551358d4098c67c952937246cfc5726cf47c9112d28da46352dfe845f73",
+    "claim_id": "7f7387ae7e4c34aa405a00c3efaef06d9ee1e7c8429d9cba728dda1857fae1d6",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2025/1583/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=18"
+  },
+  {
+    "query": "quantized random projections modulo rounding correlated entries dithering Fourier moments dependence subgaussian lattice",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "id": "2021/048",
+    "title": "Efficient Lattice Gadget Decomposition Algorithm with Bounded Uniform Distribution",
+    "source_url": "https://eprint.iacr.org/2021/048",
+    "route": "matched_claim",
+    "pdf_sha256": "f41a6919edceafe6a027085a99da195104bdac2acf66f81177ffd2ec6c4dc2d5",
+    "claim_id": "959fc6275f61849d8d3846e5c022c36e6314b56b6935e1a82803a1a1569eefe8",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2021/048/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=1"
+  },
+  {
+    "query": "subgaussian Rademacher norm concentration projections polynomial ring commitments without Gaussian heuristic",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "id": "2026/1196",
+    "title": "Grand Danois: Succinct Multilinear Polynomial Commitments over Lattices",
+    "source_url": "https://eprint.iacr.org/2026/1196",
+    "route": "matched_claim",
+    "pdf_sha256": "29cfa953889754a625764ff69c9072a0d1660af0542a98a990aafaa92583728c",
+    "claim_id": "3e22a80de5c46b1738b12cb01bcde4a583bae10e4dbcc3fa1541b8cdbb4a0058",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/1196/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=15"
+  },
+  {
+    "query": "tight tail estimates polynomial multiplication moment generating function Chernoff bound dependencies module lattice",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "id": "2026/1924",
+    "title": "Decryption-Failure Rate with Multidimensional Lattice Decoders: Unified Framework, Theory Refinement, and More Accurate Evaluation",
+    "source_url": "https://eprint.iacr.org/2026/1924",
+    "route": "matched_claim",
+    "pdf_sha256": "0d0a3090c3949b12b61965d67607bd956de10ca0d13f72e2a77e311af8b33a54",
+    "claim_id": "c7ce8018d1663426a1e03cbbd5164ee28cfe7fe1b36f2380c9bafb0601576459",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/1924/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=15"
+  }
+]
