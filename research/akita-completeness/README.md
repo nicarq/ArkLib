@@ -2,6 +2,10 @@
 
 Private research record, updated 17 December 2026. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## Fourth moments at the existing proof size
+
+The [fourth-moment calculation](powers/README.md) lowers the largest conditional upper bound for reaching L3 and exhausting its coefficient attempts from 9.7111% to 2.6439% on the same 13 saved inputs. All 13 bounds improve. The [new argument](powers/argument.md) integrates the full L2 sampler and shared opening point while keeping repeated setup entries fixed. The remaining expectation over honest earlier prefixes and the later folds are open. The schedule remains at 73,231 bytes.
+
 ## L3 coefficient exhaustion before the L2 nonce search
 
 The [conditional calculation](residue/README.md) integrates the entire support distribution, common signs, first-passing selection and the single shared partial-opening point. It leaves a function of the L2 input and its actual inner images under the reused setup. For the 13 archived prefixes the [upper bounds](residue/results.tsv) range from 0.8988% to 9.7111%. They cover reaching L3 and exhausting its coefficient attempts jointly. The average over earlier honest prefixes for an arbitrary fixed root and the later folds remain open. The original schedule stays at 73,231 bytes.

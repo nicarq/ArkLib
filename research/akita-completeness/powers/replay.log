@@ -1,0 +1,49 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Matched 14 Lean axiom lists.
+Schedule fixed. Response radices and depths [(8, 6), (16, 3), (16, 3), (32, 2)]
+signed active 17
+dense active 19
+single active 13
+left active 15
+right active 14
+zero active 14
+constant projected rank 30
+constant projected rank 30
+constant active 30
+constant-shift active 30
+alternating projected rank 30
+alternating projected rank 30
+alternating active 30
+alternating-shift active 30
+field projected rank 30
+field projected rank 30
+field active 30
+field-shift active 30
+scatter6 active 27
+scatter56 active 30
+scatterRankOne active 17
+scatterEdge active 14
+Checked the 30 support layers, vertices, phase and moment constants, and even edge patterns.
+Checked both planes of scatter6.
+Checked both planes of dense.
+Checked both planes of scatter56.
+Checked both planes of field.
+Checked both planes of constant.
+Checked both planes of alternating.
+case	previous_ppm	selected_ppm	fixed	penalty	cap	raw	joint	mixed	middle
+signed	16496	3448	20513673036	1677383521	0	512	0	0	0
+dense	38288	11351	92930264576	4703944015	0	406	82	0	24
+single	8988	933	385820253855	114699106	512	0	0	0	0
+left	13321	2292	123826469962	879165337	92	420	0	0	0
+right	11265	1732	214024624241	509059530	230	282	0	0	0
+zero	11283	1944	7065359079	971266812	0	512	0	0	0
+scatter6	97111	26439	169020814964	8955091333	0	0	0	91	421
+scatter56	38462	22945	282397278486	5183432264	0	0	0	0	512
+constant	38956	24075	286761563778	5334142965	0	0	0	0	512
+alternating	39979	24759	291771620369	5362270896	0	0	0	0	512
+field	40078	24896	291778420720	5391780760	0	0	0	0	512
+scatterRankOne	36505	11361	58171511360	5100882105	0	512	0	0	0
+scatterEdge	11052	1640	226410288800	461585865	245	267	0	0	0
+Checked every selected price step using rational tangents.
+Checked parity sums by independent enumeration of anchored subsets.
+Matched all 13 prefix bounds and 6,656 price certificates.

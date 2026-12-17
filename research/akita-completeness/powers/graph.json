@@ -1,0 +1,46 @@
+[
+  {
+    "query": "Covariance and fourth moments of negacyclic products subgaussian tail lattice proof completeness folding",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "id": "2024/1964",
+    "title": "Lova: Lattice-Based Folding Scheme from Unstructured Lattices",
+    "source_url": "https://eprint.iacr.org/2024/1964",
+    "route": "matched_claim",
+    "pdf_sha256": "4b7bb6388d6e969366f1acf8a78a47110bd5fa1047b4da8580f4ed8cd80de5d1",
+    "claim_id": "6712099f37db49defabe6e320fd049f705b5d0caa0f36ff3056e66225a7e49ad",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2024/1964/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=19"
+  },
+  {
+    "query": "Fourth moment bound for quadratic forms Rademacher random signs sampling without replacement Hanson Wright contraction",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "id": "2026/2146",
+    "title": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections",
+    "source_url": "https://eprint.iacr.org/2026/2146",
+    "route": "matched_claim",
+    "pdf_sha256": "7ab7fb91cc76514cd78692dc2b271e86033dbb10a3dbdee40c8e3c880fc52b93",
+    "claim_id": "df50ae75add40e9ef5772a70cff09dca3b922a77e63b4b96c5f54daf2a084eba",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2146/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=27"
+  },
+  {
+    "query": "Higher moments and concentration for sums of dependent errors under convolution with a random sparse polynomial, hot coefficients and rounding",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "id": "2025/1036",
+    "title": "A Critique on Average-Case Noise Analysis in RLWE-Based Homomorphic Encryption",
+    "source_url": "https://eprint.iacr.org/2025/1036",
+    "route": "matched_claim",
+    "pdf_sha256": "800d7a5a5433af68cb51139df624ee09a9184aeac7fe5150fc150234bdb8fcce",
+    "claim_id": "01dc92dbc8b1a03ebfb3c108e1502610c844705e7cbec5c1077898098beec469",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2025/1036/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=4"
+  },
+  {
+    "query": "Higher moments and concentration for sums of dependent errors under convolution with a random sparse polynomial, hot coefficients and rounding",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "id": "2026/1022",
+    "title": "Thorns in Polynomial Convolution: Correlation, Large Deviations, and Applications",
+    "source_url": "https://eprint.iacr.org/2026/1022",
+    "route": "matched_claim",
+    "pdf_sha256": "d1b5bc1809217de7b155a50b8c83a9c5c88d6750c2ba73865320f51c1adc6b27",
+    "claim_id": "09521768d68d96d91653a07d80eb5021620af947950a54aebf1ed0619d404919",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/1022/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=17"
+  }
+]
