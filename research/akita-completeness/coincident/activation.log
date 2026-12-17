@@ -1,0 +1,9 @@
+one monomial per stride 17 bits 21
+one monomial per stride 152 bits 80
+common nonzero stride 98 bits 21
+common nonzero stride 722 bits 80
+common nonzero stride 1024 bits 90
+arbitrary polynomial rows 715 bits 21 budget 29314 directions 29315
+arbitrary polynomial rows 870 bits 32 budget 35648 directions 35670
+energy 10 427000 207 95
+extra selection cost below 482 per billion, old 64 and 114 ppm allowances suffice

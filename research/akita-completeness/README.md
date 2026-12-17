@@ -2,6 +2,10 @@
 
 Private research record, updated 17 December 2026. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## Unequal setup reads and dense columns
+
+The [new result](coincident/README.md) handles the unequal entries in rows 14 and 142 and extends the block 15 estimates to two-row and dense input classes. For any column with 715 contributing root polynomials the [probability of using only the lowest digit](coincident/activation.md) on a passing L0 draw is at most $2^{-21}$. The [block application](coincident/readouts.md) also needs setup address conditions. The [weighted assessment](coincident/README.md#weighted-assessment) records the remaining obstacles.
+
 ## The opening and image boundary in block 15
 
 The [block 15 comparison](fifteen/README.md) covers ten more T2 images under [rank](fifteen/argument.md) or [support](fifteen/sparse.md) conditions. It includes the three repeated-input families and four single-row support classes for every row placement. Where the new conditions hold the special partitions have five remaining block losses. The earlier 126-image guarantee remains uniform over honest roots in the ideal experiment. See the [weighted assessment](fifteen/README.md#weighted-assessment).

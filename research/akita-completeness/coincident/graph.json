@@ -1,0 +1,68 @@
+[
+  {
+    "id": "2026/2404",
+    "title": "The Geometry of Collusion Leakage in Inner-Product Functional Encryption",
+    "source_url": "https://eprint.iacr.org/2026/2404",
+    "pdf_sha256": "33f3e72a27734905f8a05125e16b2a34d5a927666dde763d862da3618412e0b8",
+    "route": "matched_claim",
+    "query": "entropy of partial observations on a uniform affine space finite fields rank plus leakage average conditional min entropy",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "d81293694ed372371d0ba542172262ea0bb8555c28a947dc5de6c3d0a4dab2fc",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2404/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=5"
+  },
+  {
+    "id": "2025/1656",
+    "title": "Forgetful Encryption",
+    "source_url": "https://eprint.iacr.org/2025/1656",
+    "pdf_sha256": "27d1450326b04f2a7710e34f849c9a9553be8586d4b2a4e8fd8ba5c97cf79097",
+    "route": "matched_claim",
+    "query": "correlated variables leakage chain rule for average conditional min entropy counting bad events with short advice",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "7a13b7c1a12950e3229ac623f3a10f3502d377db25f939dedcae2419485a9039",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2025/1656/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=15"
+  },
+  {
+    "id": "2023/624",
+    "title": "HAETAE: Shorter Lattice-Based Fiat-Shamir Signatures",
+    "source_url": "https://eprint.iacr.org/2023/624",
+    "pdf_sha256": "e35b6f3ad19ab019410deb57b84075acb277dfeef93f9a940fc3ec9b7a733c5a",
+    "route": "matched_claim",
+    "query": "rounding of correlated field elements and digit decomposition carrying high and low bits uniform modular arithmetic",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "7f99ce5aa51e824d21220dc927dd317c20bd11b39ea4a8f7d9819c0c90aa1828",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2023/624/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=13"
+  },
+  {
+    "id": "2025/1126",
+    "title": "Leakage-Resilient Extractors against Number-on-Forehead Protocols",
+    "source_url": "https://eprint.iacr.org/2025/1126",
+    "pdf_sha256": "4452d66b26dafcf31188210cee2548b5cad579fe7a345329c5cb6bf8930bf67e",
+    "route": "matched_claim",
+    "query": "independence of the outputs of linear maps on affine sources leakage resilient extractor average min entropy",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "09baf7d3fed0957f0d20c531e107eaa45e3c3f736aa7595ce16aee78954b031c",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2025/1126/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=10"
+  },
+  {
+    "id": "2025/2012",
+    "title": "Head Start: Digit Extraction in TFHE from MSB to LSB",
+    "source_url": "https://eprint.iacr.org/2025/2012",
+    "pdf_sha256": "3086cc63916d5ef5385df49021888b3dcb6be30132f1733be07fceffba0eeb6d",
+    "route": "matched_claim",
+    "query": "noise flooding small multiplier correlated rounding digit extraction statistical distance random shifted intervals",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "9bc52d871c24f15c023b79c321361d9eed4694d8f651c5eea2cbc3d63e43e2d5",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2025/2012/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=7"
+  },
+  {
+    "id": "2026/2032",
+    "title": "Tight Constants in Talagrand's Boolean Convolution Inequality",
+    "source_url": "https://eprint.iacr.org/2026/2032",
+    "pdf_sha256": "7abb65842994745018a34887b1af40f2157a0165022c5717e7e0713eae9d2fa7",
+    "route": "matched_claim",
+    "query": "Littlewood Offord concentration probability atom sums of signed independent random variables additive combinatorics",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "cdad44573f885ce8cfd4f60048536f5d706049154b408d4526c06ee256a5368c",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2032/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=39"
+  }
+]

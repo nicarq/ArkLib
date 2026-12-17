@@ -1,0 +1,16 @@
+two reads across 64 consecutive pieces, bits per 256-word lane 192 192 192 198 204 210 214 214 210 204 198
+14 and 142 with unequal scalar rows, blocked row only below 2^-1550
+T1 0 columns 2448 anchors 31 free/split/short/shared 5204752 32832 64 112
+T1 1 columns 2446 anchors 33 free/split/short/shared 5204752 32896 0 112
+T1 2 columns 2446 anchors 28 free/split/short/shared 5212844 24832 0 84
+T1 3 columns 2443 anchors 34 free/split/short/shared 5204752 32896 0 112
+unordered root pairs per early image 523776
+all pairs and output rows across four early images 20951040
+arbitrary row count, T1 0 columns 2440 anchors 26 separated single columns 25
+arbitrary row count, T1 1 columns 2446 anchors 33 separated single columns 32
+arbitrary row count, T1 2 columns 2446 anchors 28 separated single columns 27
+arbitrary row count, T1 3 columns 2443 anchors 34 separated single columns 33
+one column, any nonempty row support 117
+energy 10 427000 207 95
+rank and activity below 2^-127, ten images above 427000 below 2^-94
+136 designated images above 5958000 below 2^-89
