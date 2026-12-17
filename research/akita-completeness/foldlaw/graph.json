@@ -1,0 +1,35 @@
+[
+  {
+    "id": "2025/1852",
+    "title": "A Gaussian Leftover Hash Lemma for Modules over Number Fields",
+    "source_url": "https://eprint.iacr.org/2025/1852",
+    "pdf_sha256": "310fdac6a7ad3329e09020f26dca1ecc0ab0af4eff6374c948babd95449658db",
+    "route": "matched_claim",
+    "query": "high rank random matrix over a finite field conditioned on leakage of linear projections, subspace designs, dimension expansion rank loss in blocks",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "6404cae56bcb37e1e85a6cc8f806d6665004efefd09a15aac72d9b8b3fce7457",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2025/1852/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=16"
+  },
+  {
+    "id": "2023/1079",
+    "title": "Foundations of Data Availability Sampling",
+    "source_url": "https://eprint.iacr.org/2023/1079",
+    "pdf_sha256": "9148a702ca509005de2ca5d889200c1cef086a1329833f70ccd467c51e6a2ac0",
+    "route": "matched_claim",
+    "query": "repeated challenge extraction from independent random linear combinations rank loss over finite fields for folded witnesses",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "55d8137eb59bb235c9852354db32cbd262453261490b990c43fee87580ce78ee",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2023/1079/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=31"
+  },
+  {
+    "id": "2026/2404",
+    "title": "The Geometry of Collusion Leakage in Inner-Product Functional Encryption",
+    "source_url": "https://eprint.iacr.org/2026/2404",
+    "pdf_sha256": "33f3e72a27734905f8a05125e16b2a34d5a927666dde763d862da3618412e0b8",
+    "route": "matched_claim",
+    "query": "chain rule for coordinate leakage of correlated blocks via rank and subspace evasive sets, block min entropy sampling",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "146093bfc84553cd5a2065bc1ae5aaa77a6584c30b54301d915afaef3748e4ba",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2404/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=5"
+  }
+]

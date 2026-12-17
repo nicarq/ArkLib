@@ -2,6 +2,10 @@
 
 Private research record, updated 17 December 2026. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## Response blocks with repeated setup
+
+The [response argument](foldlaw/README.md) reaches 126 of the 300 T2 images for each fixed honest root and query. The [repeated-draw bound](foldlaw/argument.md#repeated-draws-bound-one-proposal) uses extra masks only in a counting proof. The joint probability of reaching L3 with more than 5,531,000 energy on the 126 selected images is below $2^{-90}$ in the ideal experiment. The [weighted assessment](foldlaw/README.md#weighted-assessment) is 62/100. The 73,231-byte proof and the earlier 108-image guarantee are unchanged.
+
 ## Image energy for every fixed honest root
 
 A [rank and counting argument](frequency/argument.md) raises the universal minimum from 90 to 108 T2 images. For each root and query fixed independently of ideal setup, the probability of reaching L3 with combined energy above 4,899,000 on those images is below $2^{-192}$. The [image price tests](frequency/README.md) give a separate bound for both earlier cost plans. The other 192 images, the remaining response costs and the L4 distribution still need bounds. The [weighted assessment](frequency/progress.md) is 60/100 for the same 73,231-byte profile.

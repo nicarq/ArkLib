@@ -1,0 +1,7 @@
+'ResponseLaw.commonFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResponseLaw.remain' depends on axioms: [propext, Quot.sound]
+'ResponseLaw.rowTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResponseLaw.isolateColumn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResponseLaw.digitInjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResponseLaw.testCollision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResponseLaw.repeatedMass' depends on axioms: [propext, Classical.choice, Quot.sound]
