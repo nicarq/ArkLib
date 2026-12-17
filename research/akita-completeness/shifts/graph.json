@@ -1,0 +1,68 @@
+[
+  {
+    "query": "Which papers use the dimension of the kernel and pivots of a structured linear map to bound probability a vector with independent digits falls in a subspace?",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "id": "2023/1478",
+    "title": "Succinct Proofs and Linear Algebra",
+    "source_url": "https://eprint.iacr.org/2023/1478",
+    "route": "matched_claim",
+    "pdf_sha256": "c982283d6b36284ec04fb7cbd37632bd75cd0c4d6ab99c00cd94adb20775bc9e",
+    "claim_id": "c1ddcb3ee5c9ea34b2a5fc73ac27d16e8827f7806bc08cabeee9a2bcd43d718e",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2023/1478/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=19"
+  },
+  {
+    "query": "Bounding the probability that a random matrix over alphabets has low rank with independent coordinates using pivot columns and dimension of affine subspaces",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "id": "2026/2995",
+    "title": "Improved GGM Witness-Encryption Bypassing Rank Gap",
+    "source_url": "https://eprint.iacr.org/2026/2995",
+    "route": "matched_claim",
+    "pdf_sha256": "e4bf77f2fd71de3d990c4983423eed591290b4314dc0a886e6540c5028519a16",
+    "claim_id": "faa74b8fc037c073583bac924aef0ef89d5b772d5b56ce5a9c379e98d92c0c1d",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2995/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=17"
+  },
+  {
+    "query": "Which papers analyze probabilities by combining random matrix rank distance and min entropy of digit decompositions via leftover hash lemma in lattice commitments?",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "id": "2025/1080",
+    "title": "Leftover Hash Lemma(s) Over Cyclotomic Rings",
+    "source_url": "https://eprint.iacr.org/2025/1080",
+    "route": "matched_claim",
+    "pdf_sha256": "02cac559d3eff9030f4b1ea3b76b9f3394323f0426414e7c2fe4e1a565cffded",
+    "claim_id": "37a3002caf99648f1271ef2fd9393e7ca23272f982c1bf131ceb65432dd6dbd7",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2025/1080/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=5"
+  },
+  {
+    "query": "Bounding intersection of a low degree algebraic variety with a cartesian grid by degree times grid size to dimension via Bezout and Schwartz Zippel",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "id": "2026/2863",
+    "title": "Affine Combiners for Reed-Solomon Proximity Gaps",
+    "source_url": "https://eprint.iacr.org/2026/2863",
+    "route": "matched_claim",
+    "pdf_sha256": "8549b6ec07cb13bbaea6f871fd089ec877a05b63999d3c0b61d524a53d78096f",
+    "claim_id": "ac245b67ce42b6ff383d9f330bd2be48103566b10a6674a75328ae7d5dcd3092",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2863/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=41"
+  },
+  {
+    "query": "Anti-concentration for sums of independent signed shifts of polynomials, bounding the largest atom after a linear projection over a finite field",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "id": "2026/398",
+    "title": "Orthus: Practical Sublinear Batch-Verification of Lattice Relations from Standard Assumptions",
+    "source_url": "https://eprint.iacr.org/2026/398",
+    "route": "matched_claim",
+    "pdf_sha256": "64b1b3779121b8f56c456f19ee602d6f4ad5da88ea1335ae5db7274c9beb28a2",
+    "claim_id": "68e59ce3b8ab7a1196bb03204f111960e83b42a8ccc87b9e3bd7007d3a103c1c",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/398/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=47"
+  },
+  {
+    "query": "How do authors prove concentration for random cyclic convolution of a fixed vector with Rademacher coefficients using partial random circulant matrices or chaos?",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "id": "2026/2146",
+    "title": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections",
+    "source_url": "https://eprint.iacr.org/2026/2146",
+    "route": "matched_claim",
+    "pdf_sha256": "7ab7fb91cc76514cd78692dc2b271e86033dbb10a3dbdee40c8e3c880fc52b93",
+    "claim_id": "9ad7b69bbfab7674f946451b9704cf8c288c958dc56d64a855bffb0c4654f786",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2146/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=4"
+  }
+]

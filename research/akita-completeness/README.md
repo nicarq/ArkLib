@@ -2,6 +2,10 @@
 
 Private research record, updated 17 December 2026. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## Earlier observations and partial openings
+
+The [window argument](shifts/README.md) determines 104 of the 240 partial-opening charges without reading setup. It extends the low-digit estimate to all positions on every root with at least 929 nonzero blocks and on some roots with just eight. The [rank bound](shifts/argument.md#counting-eligible-t2-rows-by-local-rank) offers at least 231 of 300 T2 images for arbitrary rank-one placements. [Thirteen histories](shifts/results.tsv) include a repeated-column example and a single reused entry. The probability of large residual scores and the L4 law are open.
+
 ## Reused setup entries and L3
 
 The [local rank calculation](retained/README.md) prices 90 of 300 T2 images for every admitted root and as many as 240 when the relevant rows retain enough randomness. Allowing a choice of whole blocks after seeing their energies raises the sufficient cutoff for the earlier score from 980 million to 1.08 billion at the same additive allowance below $2^{-20}$. The [two tests](retained/choices.tsv) pass on all eleven recorded histories. We still need the probability of failing both tests for an arbitrary fixed root and the distribution passed to L4 after selection.
