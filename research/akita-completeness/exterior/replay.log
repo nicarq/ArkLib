@@ -1,0 +1,51 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+44000 606391960 479556205
+46000 960636446 760181234
+50000 2210474404 1750854367
+unrestricted 44000 mean profile 506043
+tail 44000 mean profile 510810
+Checked the rotations, hinge differences, cell law, rounding, residual envelope and Lean axioms.
+Schedule fixed. Response radices and depths [(8, 6), (16, 3), (16, 3), (32, 2)]
+signed active 17
+dense active 19
+single active 13
+left active 15
+right active 14
+zero active 14
+constant projected rank 30
+constant projected rank 30
+constant active 30
+constant-shift active 30
+alternating projected rank 30
+alternating projected rank 30
+alternating active 30
+alternating-shift active 30
+field projected rank 30
+field projected rank 30
+field active 30
+field-shift active 30
+scatter6 active 27
+scatter56 active 30
+scope	weights_and_thresholds	charge_ppm	cell_bits	uniform_bits	ideal_bits	retry_bits	sum_bits
+unrestricted	0=9857872355,16=14691613113,32=17212529413,64=20978149095	218808	206	186	167	241	167
+tail	0=6480270695,16=8853631973,32=10352006534,48=11616355792,64=12767688170	368146	49	36	32	41	32
+exceptions	patterns	joint_bits
+0	4096	106
+1	2146963456	87
+2	558281356742656	70
+3	96018999571281350656	52
+4	12287455927819610961350656	35
+5	1247867410356055769353041350656	19
+case	max_energy	over_46000	raw_ppm	residual90_ppm	residual240_ppm
+signed	36548	0	10858	136937	-
+dense	44706	0	43137	246265	-
+single	35001	0	1324	95315	-
+left	35899	0	3091	102976	-
+right	36457	0	2633	100727	-
+zero	36181	0	3832	104407	-
+scatter6	49976	53	306838	343812	449501
+scatter56	50588	80	575793	622648	-
+constant	51028	93	593479	664631	622166
+alternating	52063	89	602829	658794	617037
+field	52882	88	602817	659014	622732
+Matched all eleven input digests and both sets of residual calculations.

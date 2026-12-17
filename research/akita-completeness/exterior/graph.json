@@ -1,0 +1,167 @@
+{
+  "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+  "queries": {
+    "decomposition": {
+      "query": "lattice commitments rigorous completeness balanced decomposition digit norm concentration random linear images arbitrary fixed witness folded digits",
+      "ids": [
+        "2024/1964",
+        "2026/2898",
+        "2020/517",
+        "2026/1983",
+        "2026/1809",
+        "2024/257",
+        "2024/2026",
+        "2026/2500",
+        "2024/281",
+        "2026/1857",
+        "2023/366",
+        "2026/721"
+      ]
+    },
+    "sparse": {
+      "query": "Which lattice proof systems prove honest response shortness under sparse signed challenges via moment bounds for fixed secret vectors instead of a Gaussian heuristic?",
+      "ids": [
+        "2026/2948",
+        "2015/969",
+        "2026/1983",
+        "2026/2761",
+        "2026/2146",
+        "2018/773",
+        "2020/1448",
+        "2022/1155",
+        "1997/008",
+        "2022/284",
+        "2023/1158",
+        "2021/307"
+      ]
+    },
+    "regular": {
+      "query": "uniform marginal additive masking ring random matrix rank deficient outputs smoothness high probability over setup lattice commitment folding",
+      "ids": [
+        "2026/2011",
+        "2026/1983",
+        "2025/1905",
+        "2024/257",
+        "2020/517",
+        "2025/1205",
+        "2025/247",
+        "2026/155",
+        "2024/1960",
+        "2026/257",
+        "2025/294",
+        "2026/974"
+      ]
+    },
+    "convolution": {
+      "query": "random convolution of short ring elements balanced signed digits probability rounding modular Fourier distribution in lattice encryption correctness",
+      "ids": [
+        "2025/1562",
+        "2018/773",
+        "2026/2562",
+        "2019/1436",
+        "2019/973",
+        "2026/2121",
+        "2025/1216",
+        "2024/960",
+        "2026/1743",
+        "2023/1477",
+        "2025/1215",
+        "2026/226"
+      ]
+    },
+    "dependency": {
+      "query": "concentration for sums of dependent random variables via read-k families limited independence Holder inequalities failure probability tail bounds",
+      "ids": [
+        "2025/783",
+        "2026/2386",
+        "2024/200",
+        "2026/2146",
+        "2026/2032",
+        "2026/2680",
+        "2026/311",
+        "2026/1719",
+        "2023/1602",
+        "2026/1924",
+        "2026/3338",
+        "2026/1196"
+      ]
+    },
+    "s_round": {
+      "query": "rounding errors dependence tail probabilities lattice correctness ciphertext failure",
+      "ids": [
+        "2026/3104",
+        "2026/1924",
+        "2026/3274",
+        "2026/2250",
+        "2019/1392",
+        "2018/1172",
+        "2026/1658",
+        "2019/1469",
+        "2025/2259",
+        "2026/1022",
+        "2026/1350",
+        "2025/1997"
+      ]
+    }
+  },
+  "sources": {
+    "2024/1964": {
+      "title": "Lova: Lattice-Based Folding Scheme from Unstructured Lattices",
+      "source_url": "https://eprint.iacr.org/2024/1964",
+      "pdf_sha256": "4b7bb6388d6e969366f1acf8a78a47110bd5fa1047b4da8580f4ed8cd80de5d1",
+      "route": "matched_claim",
+      "pages": [
+        {
+          "claim_id": "6712099f37db49defabe6e320fd049f705b5d0caa0f36ff3056e66225a7e49ad",
+          "pdf_page": 19
+        }
+      ]
+    },
+    "2026/1983": {
+      "title": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+      "source_url": "https://eprint.iacr.org/2026/1983",
+      "pdf_sha256": "f35c9a3ae56b515789ab8ce90267d34f60785454ef0c75bfcf1470712278d5b5",
+      "route": "matched_claim",
+      "pages": [
+        {
+          "claim_id": "bad26de3bb826b50e392f331791cd4b4f0dffa1b73d6ff196e992a764808dfba",
+          "pdf_page": 114
+        },
+        {
+          "claim_id": "0594c10a15d4d146a07057ee4342d9c5f93849c16fbd2bd02515e641bdba8b59",
+          "pdf_page": 74
+        },
+        {
+          "claim_id": "00c7be2b0dd212fc2e4f389cb5658b4fea670def2fec1d47a83c943a87e681fa",
+          "pdf_page": 72
+        }
+      ]
+    },
+    "2026/2011": {
+      "title": "Sonata: Certifying Canonical Openings in High-Arity Lattice Folding",
+      "source_url": "https://eprint.iacr.org/2026/2011",
+      "pdf_sha256": "b0a5aed7423d0854d99d19001672d778e84d3ec88c69b66656fac055c3df7113",
+      "route": "matched_claim",
+      "pages": []
+    },
+    "2025/1562": {
+      "title": "Formally Verified Correctness Bounds for Lattice-Based Cryptography",
+      "source_url": "https://eprint.iacr.org/2025/1562",
+      "pdf_sha256": "33b9e0eeeb278f50ebfaae5f3b18eb4d156317a2c55c3253abd3b6297da53e6d",
+      "route": "matched_claim",
+      "pages": [
+        {
+          "claim_id": "6a47fce80d9b8fda497a81df903ee5882c26cf57ff7d92d98b0f45ff43e28f60",
+          "pdf_page": 11
+        }
+      ]
+    },
+    "2026/2146": {
+      "title": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections",
+      "source_url": "https://eprint.iacr.org/2026/2146",
+      "pdf_sha256": "7ab7fb91cc76514cd78692dc2b271e86033dbb10a3dbdee40c8e3c880fc52b93",
+      "route": "matched_claim",
+      "pages": []
+    }
+  }
+}
