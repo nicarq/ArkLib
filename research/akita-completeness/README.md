@@ -2,9 +2,13 @@
 
 Private research record, updated 17 December 2026. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## Reused setup entries and L3
+
+The [local rank calculation](retained/README.md) prices 90 of 300 T2 images for every admitted root and as many as 240 when the relevant rows retain enough randomness. Allowing a choice of whole blocks after seeing their energies raises the sufficient cutoff for the earlier score from 980 million to 1.08 billion at the same additive allowance below $2^{-20}$. The [two tests](retained/choices.tsv) pass on all eleven recorded histories. We still need the probability of failing both tests for an arbitrary fixed root and the distribution passed to L4 after selection.
+
 ## Current weighted assessment
 
-The [updated estimate](excess/progress.md) is 49 of 100 weighted points for the averaged completeness target at this size. The [separate image and response budgets](excess/separation.md) give two sufficient tail bounds to prove without requiring the two groups to be independent. The proof still needs both probabilities for arbitrary roots and the distribution after selection at L3.
+The [last estimate](excess/progress.md), made before the local rank calculation, was 49 of 100 weighted points for the averaged completeness target at this size. The [separate image and response budgets](excess/separation.md) give two sufficient tail bounds to prove without requiring the two groups to be independent. The proof still needs both probabilities for arbitrary roots and the distribution after selection at L3.
 
 ## Partial openings at a shared point
 

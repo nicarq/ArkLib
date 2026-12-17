@@ -1,0 +1,46 @@
+[
+  {
+    "query": "How do proofs use leftover randomness of a uniform linear map after revealing adaptive linear observations? rank of a restriction to a kernel",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "id": "2026/1627",
+    "title": "Adaptively CCA-Secure Threshold Decryption from Lattices with Polynomial Modulus",
+    "source_url": "https://eprint.iacr.org/2026/1627",
+    "route": "matched_claim",
+    "pdf_sha256": "896b6c03bc1abf04e924abf2fcd5b34413ab28d8cf0aa7b84e5969df48cdc357",
+    "claim_id": "ab37e1aedd4d7f94e180d2a90a87c9d7629a2bba72353985170c3128f08a65b1",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/1627/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=19"
+  },
+  {
+    "query": "Controlling concentration after linear leakage on finite fields via rank of the projection of a subspace and entropy of short inputs",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "id": "2026/2995",
+    "title": "Improved GGM Witness-Encryption Bypassing Rank Gap",
+    "source_url": "https://eprint.iacr.org/2026/2995",
+    "route": "matched_claim",
+    "pdf_sha256": "e4bf77f2fd71de3d990c4983423eed591290b4314dc0a886e6540c5028519a16",
+    "claim_id": "729b4b3859df76683196742d70e62a8710cc77647588642b58e90e36dfa15159",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2995/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=20"
+  },
+  {
+    "query": "Using subspace design or dimensional intersection with a linear code to get limited independence over finite fields after projection",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "id": "2025/2054",
+    "title": "Optimal Proximity Gaps for Subspace-Design Codes and (Random) Reed-Solomon Codes",
+    "source_url": "https://eprint.iacr.org/2025/2054",
+    "route": "matched_claim",
+    "pdf_sha256": "a8cd5d6672044e51ee2e81c12e32da793842fbab68ab0c6e56c7a58bb14ecc6b",
+    "claim_id": "47b392a72dbe51d6f0e0ef7e764c7506b22d0a039990155f2396e43c9e885599",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2025/2054/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=20"
+  },
+  {
+    "query": "Tradeoff between two product distributions with total variation bounded per independent sample, hockey stick divergence composition, likelihood ratio clipping",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "id": "2024/1009",
+    "title": "Improved Reductions from Noisy to Bounded and Probing Leakages via Hockey-Stick Divergences",
+    "source_url": "https://eprint.iacr.org/2024/1009",
+    "route": "matched_claim",
+    "pdf_sha256": "b939cee943e0b296c78ae37f039b456589967f6864fe0b6f7294969b92211491",
+    "claim_id": "9903d467afedc320aac57ed02770adb22ce7033940e115830a1c40e8f7a0a3ba",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2024/1009/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=6"
+  }
+]

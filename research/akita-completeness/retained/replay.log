@@ -1,0 +1,54 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Matched eighteen Lean axiom lists.
+plan	blocks	peak	joint	costs	fees	proposal_ppm	retry_bits	low_bits	image_bits	rank_bits	cutoff
+mixed	18	24216	1275000000	0/2=276366835,0/3=276674982,1/2=680042486,1/3=686496355	0=3381411170,16=4440639034,32=5133656357,48=5763624357,64=6373381062	982644	103	24	26	277	1080000000
+full	24	14997	701250000	0/3=274721189,0/4=274793733,1/3=674351048,1/4=674612251	0=4483876696,16=5498300154,32=6282761741,48=7029672858,64=7653863787	993115	40	23	25	277	150000000
+uniform_ppt	clip_ppt	ideal_ppt	opening_ppt	combined_ppt
+125490	9935	516499	379825	896324
+Checked rank increments, short coordinates, setup transfer, price steps and the pinned schedule.
+Schedule fixed. Response radices and depths [(8, 6), (16, 3), (16, 3), (32, 2)]
+signed active 17
+dense active 19
+single active 13
+left active 15
+right active 14
+zero active 14
+constant projected rank 30
+constant projected rank 30
+constant active 30
+constant-shift active 30
+alternating projected rank 30
+alternating projected rank 30
+alternating active 30
+alternating-shift active 30
+field projected rank 30
+field projected rank 30
+field active 30
+field-shift active 30
+scatter6 active 27
+scatter56 active 30
+case	base90	mixed_min	mixed_blocks	full_min	full_blocks
+signed	0	0	-	0	-
+dense	968000	0	-	0	-
+single	0	0	-	0	-
+left	23057005	0	-	0	-
+right	0	0	-	0	-
+zero	0	0	-	0	-
+scatter6	17965485	1443605	10,12,14,16,17,19,20,23,26	176448	0,1,3,4,10,12,16,19,20,23,26
+scatter56	172073330	109249692	10,11,12,13,14,16,17,18,19,21,22,23,24,26,27,28	61792084	0,1,3,4,5,10,11,12,13,14,17,18,19,20,21,22,23,24,25,26,27,28
+constant	243868331	139502865	10,11,12,13,14,16,17,18,19,20,21,22,23,24,25,26,27,28	86363311	0,1,2,3,4,5,10,11,12,13,14,16,17,18,19,20,21,22,23,24,25,26,27,28
+alternating	268006418	118155434	10,11,12,13,14,16,17,18,19,20,21,22,23,24,25,26,28	69366744	1,2,3,4,5,10,11,12,13,14,16,17,18,19,20,21,22,23,24,25,26,27,28
+field	253893965	149964305	10,11,12,14,16,17,18,20,21,22,23,24,25,26,27	69879127	0,1,2,3,4,5,10,11,12,14,16,17,18,20,21,22,23,24,25,27,28
+case	mixed_count	mixed_score	mixed_images	full_count	full_score	full_images	responses
+signed	176	0	60597429	234	0	33829449	0
+dense	176	1474245	123335587	234	151380	51184103	0
+single	176	0	37285600	234	0	40463208	412625
+left	176	18969255	55325662	234	15361325	48038338	27799035
+right	176	0	52217436	234	0	39674725	32097330
+zero	176	0	43406034	234	0	36371979	0
+scatter6	180	4280472	117317098	240	1518030	48220552	3315151
+scatter56	172	113019686	124129753	220	70167572	59186153	80918745
+constant	180	139502865	84571943	240	86363311	35214064	108218040
+alternating	180	120913482	93670938	240	69735198	29895650	111231993
+field	180	157374812	112291048	240	78030170	32852784	136016006
+Matched all eleven input hashes, both plans and every eligible image count.
