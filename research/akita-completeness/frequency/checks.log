@@ -1,0 +1,16 @@
+layout 23 82 81
+layout 24 210 208
+layout 25 210 208
+layout 26 210 209
+layout 27 211 209
+layout 28 211 209
+packed signs and shift checks 256
+rank minimum by d 9 2 6 4 3 3 3 3 4 4 4 4 5 5 6 6 7 7 7
+rank minimum by d 4 1 6 3 3 4 5 5 6 6 6
+rank minimum by d 2 0 6 3 4 6 6
+rank code exception below 2^-2030, list union below 2^-4085
+energy 10 445000 295 196
+energy 3 149000 533 200
+joint price test below 10001/10^12
+108 images, total cap 4899000, joint tail below 2^-192
+two-score additive term below 896324/10^12

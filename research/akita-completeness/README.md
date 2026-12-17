@@ -2,6 +2,10 @@
 
 Private research record, updated 17 December 2026. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## Image energy for every fixed honest root
+
+A [rank and counting argument](frequency/argument.md) raises the universal minimum from 90 to 108 T2 images. For each root and query fixed independently of ideal setup, the probability of reaching L3 with combined energy above 4,899,000 on those images is below $2^{-192}$. The [image price tests](frequency/README.md) give a separate bound for both earlier cost plans. The other 192 images, the remaining response costs and the L4 distribution still need bounds. The [weighted assessment](frequency/progress.md) is 60/100 for the same 73,231-byte profile.
+
 ## All 300 T2 images on three dense inputs
 
 The [group calculation](families/README.md) averages over all 300 T2 images on three saved dense observations. The [setup directions](families/setup.md) give 289 independent representatives and eleven linked images. The [eighth-moment bound](families/argument.md) allows arbitrary dependence between the 64 groups, with an additive allowance for errors in the individual group laws. The largest conditional upper bound for reaching L3 and exhausting its coefficient attempts is 0.9047%. The distribution of earlier histories for arbitrary roots, L4 and other stops remain open. The 73,231-byte schedule is unchanged.

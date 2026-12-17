@@ -1,0 +1,46 @@
+[
+  {
+    "id": "2026/1182",
+    "title": "Fast Bounded-Independence Functions and Their Duals",
+    "source_url": "https://eprint.iacr.org/2026/1182",
+    "pdf_sha256": "47cb90bd7ca2ae6544404d689b0e9e6c12bb531e136325396942963cd0918051",
+    "route": "matched_claim",
+    "query": "conditional anti-concentration of random linear forms with bounded independent signs over finite fields, rank test simple union of subspaces Schwartz Zippel",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "7a91bbb59bb09aee03109c16301ec8f1e0375e2fc389d9f5aa5696db88e03c7d",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/1182/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=15"
+  },
+  {
+    "id": "2026/1475",
+    "title": "Partial Derandomization for Leakage-Resilient Shamir's Secret Sharing over Composite Order Fields",
+    "source_url": "https://eprint.iacr.org/2026/1475",
+    "pdf_sha256": "874f3987c91f2119bd80c322cf5169d7a89e375b407be03ab49aefc564e3ac88",
+    "route": "matched_claim",
+    "query": "uniform marginal projection of random linear map on kernel after affine leakage, checking full rank for many subspaces in finite fields",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "5282c845549a0bf33ea066bcfec5268ad14caf8d5b9adc514ae2d541a43de1e7",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/1475/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=17"
+  },
+  {
+    "id": "2023/409",
+    "title": "Multi-Instance Randomness Extraction and Security against Bounded-Storage Mass Surveillance",
+    "source_url": "https://eprint.iacr.org/2023/409",
+    "pdf_sha256": "1f2d3a0583bfa63b56f98e88452c3f1adb9aa6941bf38003a5a245938eccb4c0",
+    "route": "matched_claim",
+    "query": "comparison of nonuniform digit decomposition with independent digits, min entropy via small ball probability under conditioning on earlier randomness",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "ca246ff952a8ce623d55f89277058e7ecb04864e640ab5a23edabbc5fd24726d",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2023/409/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=5"
+  },
+  {
+    "id": "2024/1964",
+    "title": "Lova: Lattice-Based Folding Scheme from Unstructured Lattices",
+    "source_url": "https://eprint.iacr.org/2024/1964",
+    "pdf_sha256": "4b7bb6388d6e969366f1acf8a78a47110bd5fa1047b4da8580f4ed8cd80de5d1",
+    "route": "matched_claim",
+    "query": "average over earlier openings lattice proof recursive folding, completeness bounds on digit squares, tails and compression of witness",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "6712099f37db49defabe6e320fd049f705b5d0caa0f36ff3056e66225a7e49ad",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2024/1964/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=19"
+  }
+]
