@@ -1,0 +1,12 @@
+bits 22 polynomials 728 capacity 29844 signs 29848 dimension 64 102 monomial 18 two digits 836
+bits 26 polynomials 781 capacity 32012 signs 32021 dimension 64 116 monomial 22 two digits 956
+energy 10 427000 207 95
+matched blocks, ten projections, joint 136-image energy tail below 2^-89
+tests 2 bits 22 added ppb below 482 energy tail below 2^-20
+tests 20 bits 26 added ppb below 301 energy tail below 2^-21
+tests 20 bits 28 added ppb below 76 energy tail below 2^-23
+tests 20 bits 41 added ppb below 1 energy tail below 2^-36
+tests 20 bits 128 added ppb below 1 energy tail below 2^-77
+rank five, bits 26 added ppb below 306 energy tail below 2^-21
+rank five, bits 28 added ppb below 81 energy tail below 2^-23
+block 15 stays within 64 and 114 ppm for the respective partitions

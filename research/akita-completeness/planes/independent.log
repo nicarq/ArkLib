@@ -1,0 +1,7 @@
+separately counted and covered 525825 odd and even splits
+canonical parity chains checked 31976
+exact signed distributions, including unequal magnitudes 12883
+rank and residue counterchecks passed
+direct convolution matched all 4097 coefficients of the comparison law
+reversed search over rank costs 728 29844
+reversed search over rank costs 781 32012

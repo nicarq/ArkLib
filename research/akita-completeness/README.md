@@ -2,6 +2,10 @@
 
 Private research record, updated 17 December 2026. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## Six occupied positions in the same response
+
+The [new estimates and weighted assessment](planes/README.md) cover additional roots with all six digit slots occupied. [Projecting to the relevant earlier images](planes/projection.md) lets us use a [one- or two-digit count](planes/counting.md). [Matched rows](planes/paired.md) or [independent later images](planes/later.md) give separate arguments at full local rank. The unrestricted guarantee is still 126 images. The new cases give 136 and leave the previous L3 allowances unchanged.
+
 ## Unequal setup reads and dense columns
 
 The [new result](coincident/README.md) handles the unequal entries in rows 14 and 142 and extends the block 15 estimates to two-row and dense input classes. For any column with 715 contributing root polynomials the [probability of using only the lowest digit](coincident/activation.md) on a passing L0 draw is at most $2^{-21}$. The [block application](coincident/readouts.md) also needs setup address conditions. The [weighted assessment](coincident/README.md#weighted-assessment) records the remaining obstacles.

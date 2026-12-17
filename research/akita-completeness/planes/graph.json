@@ -1,0 +1,79 @@
+[
+  {
+    "id": "2017/523",
+    "title": "Short, Invertible Elements in Partially Splitting Cyclotomic Rings and Applications to Lattice-Based Zero-Knowledge Proofs",
+    "source_url": "https://eprint.iacr.org/2017/523",
+    "pdf_sha256": "89ee17df1f81b7fee7070b3a51ef19d61f1380ea6aac56fc7c492819ff0c6e6b",
+    "route": "matched_claim",
+    "query": "cyclotomic ring ramification ideal 1+X mod 2 short coefficients product divisibility powers of two",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "7bf58008d294b39120710ed49e281a9e729b299b1c05097954faaf3b4fc5f407",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2017/523/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=5"
+  },
+  {
+    "id": "2019/1200",
+    "title": "A note on short invertible ring elements and applications to cyclotomic and trinomials number fields",
+    "source_url": "https://eprint.iacr.org/2019/1200",
+    "pdf_sha256": "fc57cd4cce91c3b827bc4814a30fcba6546e0fba80626a6bacf9db4ae4f10399",
+    "route": "matched_claim",
+    "query": "cyclotomic ring ramification ideal 1+X mod 2 short coefficients product divisibility powers of two",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "7987ad45832d398367a8f8a9dd1a6294c01a9baa54d71ae94ea44f4153d0ce70",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2019/1200/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=4"
+  },
+  {
+    "id": "2026/1022",
+    "title": "Thorns in Polynomial Convolution: Correlation, Large Deviations, and Applications",
+    "source_url": "https://eprint.iacr.org/2026/1022",
+    "pdf_sha256": "d1b5bc1809217de7b155a50b8c83a9c5c88d6750c2ba73865320f51c1adc6b27",
+    "route": "matched_claim",
+    "query": "bounded coefficient convolution distribution min entropy partial digits sum independent random polynomials",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "fa41229eb29542a10f97697321a4fe0c10f772c67ec9508df47cec40dd113474",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/1022/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=8"
+  },
+  {
+    "id": "2025/1036",
+    "title": "A Critique on Average-Case Noise Analysis in RLWE-Based Homomorphic Encryption",
+    "source_url": "https://eprint.iacr.org/2025/1036",
+    "pdf_sha256": "800d7a5a5433af68cb51139df624ee09a9184aeac7fe5150fc150234bdb8fcce",
+    "route": "matched_claim",
+    "query": "bounded coefficient convolution distribution min entropy partial digits sum independent random polynomials",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "9c3c54a4b618507ba6bdcaece9b873313f9782d09d8ffe747036d0b0492aaa8b",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2025/1036/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=4"
+  },
+  {
+    "id": "2026/398",
+    "title": "Orthus: Practical Sublinear Batch-Verification of Lattice Relations from Standard Assumptions",
+    "source_url": "https://eprint.iacr.org/2026/398",
+    "pdf_sha256": "64b1b3779121b8f56c456f19ee602d6f4ad5da88ea1335ae5db7274c9beb28a2",
+    "route": "matched_claim",
+    "query": "anti concentration rank over powers of two independent signed sums Fourier transform small ball probability",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "68e59ce3b8ab7a1196bb03204f111960e83b42a8ccc87b9e3bd7007d3a103c1c",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/398/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=47"
+  },
+  {
+    "id": "2023/850",
+    "title": "Revisiting the Constant-sum Winternitz One-time Signature with Applications to SPHINCS+ and XMSS",
+    "source_url": "https://eprint.iacr.org/2023/850",
+    "pdf_sha256": "9f1b44819fa22ddd7cee7967678ea2a02dc692a862a446b365bca560df52f8d7",
+    "route": "matched_claim",
+    "query": "symmetric chain decomposition Boolean lattice chains Sperner theorem signed sums antichain partial order",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "cdb87b41571c71d64008a16be3cd03c5dd0d81c50717341a22df4dc32023de22",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2023/850/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=9"
+  },
+  {
+    "id": "2026/2032",
+    "title": "Tight Constants in Talagrand's Boolean Convolution Inequality",
+    "source_url": "https://eprint.iacr.org/2026/2032",
+    "pdf_sha256": "7abb65842994745018a34887b1af40f2157a0165022c5717e7e0713eae9d2fa7",
+    "route": "matched_claim",
+    "query": "Littlewood Offord concentration inequality random signs Sperner maximal chain anticoncentration",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "cdad44573f885ce8cfd4f60048536f5d706049154b408d4526c06ee256a5368c",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2032/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=39"
+  }
+]

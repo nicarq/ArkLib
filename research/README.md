@@ -2,7 +2,9 @@
 
 The [research log](akita-completeness/README.md) records attempts to justify honest witness bounds at the original proof size. The full completeness claim is open. This private working archive includes source snapshots, research correspondence with a model, machine-local paths, experimental data, failure cases, proofs and reproduction logs. Keep it local. Any future public contribution needs separate preparation and attribution.
 
-Start with the [unequal-row result and weighted assessment](akita-completeness/coincident/README.md). The [dense-column estimate](akita-completeness/coincident/activation.md) controls one response digit event for arbitrary nonzero polynomials. Using that estimate for ten block 15 outputs still requires an address condition.
+Start with the [six-position result and weighted assessment](akita-completeness/planes/README.md). The [digit estimates](akita-completeness/planes/counting.md) permit two low digits to determine the response. [Matching addresses](akita-completeness/planes/paired.md) and [independent later images](akita-completeness/planes/later.md) also cover examples at full local rank. The three new classes retain the original proof size and require explicit root conditions.
+
+See the [unequal-row result and weighted assessment](akita-completeness/coincident/README.md). The [dense-column estimate](akita-completeness/coincident/activation.md) controls one response digit event for arbitrary nonzero polynomials. Using that estimate for ten block 15 outputs still requires an address condition.
 
 See the [block 15 result and weighted assessment](akita-completeness/fifteen/README.md). The [rank argument](akita-completeness/fifteen/argument.md) and [sparse cases](akita-completeness/fifteen/sparse.md) cover ten additional images under explicit conditions. The claim for every fixed honest input remains at 126 images.
 
@@ -43,6 +45,7 @@ bash foldlaw/replay.sh
 bash overlap/replay.sh
 bash fifteen/replay.sh
 bash coincident/replay.sh
+bash planes/replay.sh
 ~~~
 
 The pivots replay downloads eight hash-checked Lean modules into a temporary directory. For an offline run, set AKITA_SOURCE_CACHE as described in the [reproduction guide](akita-completeness/reach/README.md#source-review-and-replay) and omit --fetch. The reference replay checks the L3 results and eleven physical inputs. The digits replay checks the joint estimates and cyclic ranks. The columns replay checks the signed tails and the squared excess of each history. The excess replay checks the shared-point bound, exact digit moments, and which partial-opening coordinates can vary. The retained replay checks the local rank criteria, the change of setup law and both block choices against the same eleven inputs. The shifts replay adds a rank-one input and an exact setup reuse case, checks the predicted active rows and verifies the opening charges. The recheck regenerates all seven earlier cases with the schedule’s base-8 root response.

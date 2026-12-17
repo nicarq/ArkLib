@@ -1,0 +1,21 @@
+1024 admitted root rows, full rank 7, six occupied slots of rank 6
+local rank after exterior zeros 2 rank after truncation 2, first digit alone fails in every strip
+root cbfe0acb53eb3c150d69ac31adebb40b8d9f2be98e5751f36e50e5004a26bd97
+masks 0950478849b5b1a8b38a00c8c9665b6ab17007044a4fb61f93e7292eca8bd71f
+6 nonzero response planes, lane zero 49374
+all 5120 projected B0 pieces fixed under the ten respective variations
+each variation changes both T1 components and some unprojected T0 observations
+1024 admitted root rows, full rank 7, six occupied slots of rank 6
+local rank after exterior zeros 5 rank after truncation 2, first digit alone fails in every strip
+root 134e18bf5b961ead6df66b8bb2008dabdc441b96ab3c08da5b50166ff7254f5f
+masks 4490fb0229413610759587ec4be04e15d709f3c6083f6ec38b2dae319ed292fa
+3 nonzero response planes, lane zero 36
+all 5120 projected B0 pieces fixed under the ten respective variations
+each variation changes both T1 components and some unprojected T0 observations
+1024 admitted root rows, full rank 7, six occupied slots of rank 6
+local rank six even at one address, ten matching setup pairs
+root 7902e0d9ef6f75f8d1f8a8e2c820ad727cd47f8338f1d348500af6b86691e45f
+masks 0950478849b5b1a8b38a00c8c9665b6ab17007044a4fb61f93e7292eca8bd71f
+6 nonzero response planes, lane zero 49364
+ten paired changes preserve all ordinary B0 products and D0
+T0, S1, early T1, E1 and source fixed, all ten output rows change
