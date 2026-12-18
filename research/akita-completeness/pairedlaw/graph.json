@@ -1,0 +1,57 @@
+[
+  {
+    "id": "2026/1075",
+    "title": "Sharp Minimum-Distance Lower Tails for RAA Codes",
+    "source_url": "https://eprint.iacr.org/2026/1075",
+    "pdf_sha256": "6c3064c3bcc2b5b74b2f75ffdf0ea15eef30caf857fd05875bd09ca4c5149029",
+    "route": "matched_claim",
+    "query": "local independence of digits of correlated linear forms rank defect projections secret sharing minimum distance small support",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "5558f5a0f75372a25f08d62d6d0724898671b9c8435cd23626861f98d385e144",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/1075/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=8"
+  },
+  {
+    "id": "2025/2051",
+    "title": "All Polynomial Generators Preserve Distance with Mutual Correlated Agreement",
+    "source_url": "https://eprint.iacr.org/2025/2051",
+    "pdf_sha256": "23519c2d5d6541ee53e635b10c22d5f5964301b79a853d9394da267062e520a6",
+    "route": "matched_claim",
+    "query": "How does a rank deficient linear transformation preserve limited independence on subsets of its coordinates through dual distance?",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "3e28c0a5550b932427427f768994ea4d31da6fe7422e2a3fbaf6550edc38a427",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2025/2051/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=22"
+  },
+  {
+    "id": "2026/2304",
+    "title": "Gram Moments and Pairwise Mixing of AES",
+    "source_url": "https://eprint.iacr.org/2026/2304",
+    "pdf_sha256": "2ddaa2b243da81b8ec712d60f839f42e73ccd661f31acde0552361e55074c001",
+    "route": "matched_claim",
+    "query": "Hölder inequality character sums high Fourier moments additive energy symmetrization repeated Cauchy Schwarz",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "c06167fef074723d5d4e9270890f11fa07ed17f9944d06554c0dae5a03b16005",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2304/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=57"
+  },
+  {
+    "id": "2025/1756",
+    "title": "Are Neural Networks Collision Resistant?",
+    "source_url": "https://eprint.iacr.org/2025/1756",
+    "pdf_sha256": "3c707d804600705c9f24aba8e9a471426496e7fb34dacd3cfe4e39567ebe3487",
+    "route": "matched_claim",
+    "query": "positive definite kernels nonnegative Fourier coefficients expectation character average Cauchy Schwarz convolution",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "fb35caa26f7c1d27983302c3a73a0561775565582840fa949a356a5e8b738e1a",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2025/1756/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=34"
+  },
+  {
+    "id": "2024/2040",
+    "title": "Verified Foundations for Differential Privacy",
+    "source_url": "https://eprint.iacr.org/2024/2040",
+    "pdf_sha256": "207832a793fc7aa3b8538ad04b94981510d8350492acfd46328134ccae318ca3",
+    "route": "matched_claim",
+    "query": "Skellam distribution characteristic function independent Poisson variables Fourier cosine discrete probability",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "6df4117eb3631cadfda7e82b5261f9d923c05b7521665bca8b447865529a3022",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2024/2040/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=18"
+  }
+]

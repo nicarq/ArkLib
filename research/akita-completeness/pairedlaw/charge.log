@@ -1,0 +1,18 @@
+centers, widths, counts and exponent [(25150, 2000, 5, 4), (25400, 2000, 4, 4), (20600, 1900, 5, 4), (20350, 1900, 5, 4), (34900, 1900, 4, 4)]
+Rows in the five layouts, unused rows 57 [1, 2, 3]
+Projection width, active rows, joint ceiling ppm 64 7 7 9116
+Projection width, active rows, joint ceiling ppm 64 6 7 9971
+Projection width, active rows, joint ceiling ppm 64 6 6 10898
+Projection width, active rows, joint ceiling ppm 64 5 5 13671
+Projection width, active rows, joint ceiling ppm 64 4 4 18154
+Projection width, active rows, joint ceiling ppm 64 3 3 25890
+Projection width, active rows, joint ceiling ppm 64 0 0 156763
+One omitted early row by ceiling and number of choices [(9205, 1), (9265, 1), (9303, 14), (9317, 14), (9348, 14), (9353, 13)]
+Projection width, active rows, joint ceiling ppm 23 7 7 9577
+Projection width, active rows, joint ceiling ppm 23 6 7 10460
+Projection width, active rows, joint ceiling ppm 23 6 6 11417
+Projection width, active rows, joint ceiling ppm 23 5 5 14281
+Projection width, active rows, joint ceiling ppm 23 4 4 18910
+Projection width, active rows, joint ceiling ppm 23 3 3 26898
+Projection width, active rows, joint ceiling ppm 23 0 0 162004
+One omitted early row by ceiling and number of choices [(9667, 1), (9733, 1), (9771, 14), (9781, 14), (9817, 14), (9823, 13)]

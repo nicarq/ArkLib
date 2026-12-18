@@ -1,0 +1,14 @@
+maximum shared shifts, exceptional pair 32 63
+Actual site weights 6119/200 49/200 squared density ceiling 100460529/100000000
+Moment, set partitions and weighted terms 1 1 5
+Moment, set partitions and weighted terms 2 2 21
+Moment, set partitions and weighted terms 3 5 71
+Moment, set partitions and weighted terms 4 15 216
+Active rows on each side, four outer norms, first at 2 and 8/3, second at 2 7 7 319 597499 641993053 1155614576144 227 237 469156
+Active rows on each side, four outer norms, first at 2 and 8/3, second at 2 6 7 362 645771 762105053 1354315706338 268 278 503939
+Active rows on each side, four outer norms, first at 2 and 8/3, second at 2 6 6 404 697799 892231698 1581821604545 308 319 542203
+Active rows on each side, four outer norms, first at 2 and 8/3, second at 2 5 5 517 851506 1279301758 2312893954879 422 432 663378
+Active rows on each side, four outer norms, first at 2 and 8/3, second at 2 4 4 672 1096237 1905556639 3640914049324 579 589 870176
+Active rows on each side, four outer norms, first at 2 and 8/3, second at 2 3 3 886 1503949 2982127465 6241810409147 799 809 1234398
+Active rows on each side, four outer norms, first at 2 and 8/3, second at 2 0 0 2259 6330086 20273553315 73255973289676 2171 2181 5670352
+Direct kernel site comparisons 2112

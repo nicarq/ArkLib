@@ -1,0 +1,12 @@
+centers, widths, counts and exponent [(25150, 2000, 5, 4), (25400, 2000, 4, 4), (20600, 1900, 5, 4), (20350, 1900, 5, 4), (34900, 1900, 4, 4)]
+Full packets in tail rows [(42, 27)]
+Width, initial, missing, choices, min/max ppm, within 1 percent 64 57 0 1 9116 9116 1
+Width, initial, missing, choices, min/max ppm, within 1 percent 64 57 1 57 9205 9353 57
+Width, initial, missing, choices, min/max ppm, within 1 percent 64 57 2 1596 9353 9691 1596
+Width, initial, missing, choices, min/max ppm, within 1 percent 64 57 3 29260 9540 10192 29050
+Width, initial, missing, choices, min/max ppm, within 1 percent 64 27 3 2925 26580 36522 0
+Width, initial, missing, choices, min/max ppm, within 1 percent 23 57 0 1 9577 9577 1
+Width, initial, missing, choices, min/max ppm, within 1 percent 23 57 1 57 9667 9823 57
+Width, initial, missing, choices, min/max ppm, within 1 percent 23 57 2 1596 9823 10173 350
+Width, initial, missing, choices, min/max ppm, within 1 percent 23 57 3 29260 10016 10692 0
+Width, initial, missing, choices, min/max ppm, within 1 percent 23 27 3 2925 27601 37900 0

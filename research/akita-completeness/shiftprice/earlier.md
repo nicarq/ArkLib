@@ -46,11 +46,13 @@ Each comparison uses just one coordinate on the shared point. The bound survives
 
 For output column $j$ write $r=171(j-2)\bmod512$, $l=171(j-1)\bmod512$. The high pair reads cells $r,r+512$ of each block. Include blocks 0 through 14 and 29 in set $A$. Also include block 15 if $r<448$ and $l<448$. Set $B$ contains the other whole blocks. This choice leaves all [retained middle blocks](modes.md) in $B$.
 
-Use [the previous autocorrelation](../pairenergy/spectrum.md#autocorrelation-of-a-set-of-cells) $R$, physical energy $U$ and constants $\kappa=171/10^6$, $\xi=1465/10^6$. Write $a,b$ for upper bounds on $\|\kappa R(A)\|_8,\|\kappa R(B)\|_8$. The first fifteen blocks contribute eight cells per response plane and six openings. Block 29 contributes the [actual suffix cap](../pairenergy/spectrum.md#three-sets-in-the-physical-layout) $c_r$. There is one extra opening if $r<448$. With $o_A,o_B$ indicating its location and $y_h$ the corresponding middle-square limit, use
+Use [the previous autocorrelation](../pairenergy/spectrum.md#autocorrelation-of-a-set-of-cells) $R$, physical energy $U$ and constants $\kappa=171/10^6$, $\xi=1465/10^6$. Write $a,b$ for upper bounds on $\|\kappa R(A)\|_8,\|\kappa R(B)\|_8$. The first fifteen blocks contribute eight cells per response plane and six openings. Block 29 contributes the [actual suffix cap](../pairenergy/spectrum.md#three-sets-in-the-physical-layout) $c_r$. There is one extra opening if $r<448$. With $o_A,o_B$ indicating its location and $y_h$ the corresponding middle-square limit, first calculate the original allocations
 $$
- a=8\kappa[224(8(26+y_h+9)+(6+o_A)47)+c_r],
- \qquad b=\kappa[G+8\cdot224\cdot47\,o_B].
+ a_0=8\kappa[224(8(26+y_h+9)+(6+o_A)47)+c_r],
+ \qquad b_0=\kappa[G+8\cdot224\cdot47\,o_B].
 $$
+Use $a=a_0+9735\kappa o_A$ and $b=b_0-9735\kappa o_A$. When the extra opening belongs to $A$, the second cell in block 15 is an individually priced image that must move with it. The [check of the corrected allocation](../pairedlaw/kernel.md#correction-to-the-earlier-split) reproduces the original ceilings and shows that they remain sufficient in all affected cases.
+
 Here $R\le8U$ handles all cells except the T1 images. Use [the group spectrum bounds](../pairenergy/spectrum.md#an-upper-comparison-for-the-spectrum) for those images, on their own marginal at position $r$. For the unequal-column case use groups of sizes 10, 10 and 4. For the two examples use four groups of five and one of four. Include at most four other images separately. The common upper bound is $G=212560$. For equal columns use seven pairs, the [ten late images together](modes.md#ten-late-rows-even-after-the-early-products) and up to four singles, giving $G=7\cdot16390+68650+4\cdot9735=222320$. The high and middle comparisons need no joint uniformity with each other.
 
 As before set $d=\xi(U(A\cup B)-25\cdot14336-28\cdot6000)_+$. The 25 covers sixteen lower response cells, up to seven openings and two suffix cells. Only the eight high cells and positive image excesses remain. Therefore $\|d\|_8\le\xi(8\cdot224\cdot9+28\cdot175)\le30.81$. The program rounds $a,b$ up to hundredths at each position. [The mixed calculation](joint.md) uses all three bounds.

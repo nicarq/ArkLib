@@ -2,6 +2,10 @@
 
 Private research record, updated 18 December 2026. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## L3 without independent early pairs
+
+The [one-sided moment calculation](pairedlaw/README.md) removes all 35 early pair tests. A nonzero root column with all six digits in an early row suffices to mark it. With the half projection, the joint L3 bound is **0.9116%** with all 57 relevant rows marked and **0.9691%** with any two unmarked, subject to the stated compression charge. The [examples](pairedlaw/witness.md) meet that charge and force equal nonzero pairs in every layout. The [block 15 correction](pairedlaw/kernel.md#correction-to-the-earlier-split) preserves the earlier numerical ceilings. The schedule remains at 73,231 bytes. The general compression charge, unrestricted inputs and L4 remain open.
+
 ## L3 with two late products
 
 The [compression argument](lateonly/README.md) can use the last two products alone when the first five opening rows are cheap to preserve. A second route uses an entire early band. Both avoid the old requirement of 16 specified independent rows. The [panel examples](lateonly/panels.md) have old ranks at most 13 on every passing proposal. Their joint L3 exhaustion bound ranges from **0.6149% to 0.7329%** for any fixed ordinary query at 73,231 bytes. The all-input result and L4 remain open.
