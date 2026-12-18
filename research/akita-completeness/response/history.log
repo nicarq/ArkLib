@@ -1,0 +1,30 @@
+separate 2621440 nonzero entries
+root 03820d90d4ff551390f896123374b5d0d043021336ba2f7b7aa445a21b9eb447
+masks 4490fb0229413610759587ec4be04e15d709f3c6083f6ec38b2dae319ed292fa
+block 6 low and middle pairs 20480
+block 7 low and middle pairs 22528
+block 8 low and middle pairs 20480
+block 9 low and middle pairs 20480
+four response blocks energy 1546787
+block 29 energy by part 231690 80358 77232
+two 2621440 nonzero entries
+root 0856f9e9b086dcae90081f68ad0f1423c48d6d31bd6efed803cbf0723bdbd9a6
+masks 4490fb0229413610759587ec4be04e15d709f3c6083f6ec38b2dae319ed292fa
+T1 row 108 repeats row 97, conditional rank at most 2048
+block 6 low and middle pairs 20480
+block 7 low and middle pairs 22528
+block 8 low and middle pairs 20480
+block 9 low and middle pairs 20480
+four response blocks energy 1549574
+block 29 energy by part 232917 77753 76674
+repeat 2621440 nonzero entries
+root 78e581684bbd30f1cabef98876dfbfa33e7cfae0e7c562004b3f6b0eb2252113
+masks 4490fb0229413610759587ec4be04e15d709f3c6083f6ec38b2dae319ed292fa
+T1 row 108 repeats row 75, conditional rank at most 2048
+all repeated compression pieces match position 59
+block 6 low and middle pairs 20480
+block 7 low and middle pairs 22528
+block 8 low and middle pairs 20480
+block 9 low and middle pairs 20480
+four response blocks energy 1534293
+block 29 energy by part 227063 78326 79789

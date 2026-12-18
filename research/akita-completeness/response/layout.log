@@ -1,0 +1,9 @@
+block 6 T0 862 row 102 visible 139 148 count 10
+block 7 T0 864 row 102 visible 160 170 count 11
+block 8 T0 959 row 106 visible 182 191 count 10
+block 9 T0 961 row 106 visible 203 212 count 10
+four blocks, 40 possible active rows, list under 2^22493, total exception below 2^-123
+seven slots or charging the full paired dimension fails the worst-case list estimate
+block 29, complete T0 rows 990 1011 six late rows, list risk below 2^-10000
+first four, 112 and 124 optional columns, dimension 10729 binary bits 8192
+two conditional pairs, require at least 3007 of 3072 scalar dimensions, risk below 2^-126

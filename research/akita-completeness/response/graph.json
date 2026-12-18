@@ -1,0 +1,68 @@
+[
+  {
+    "id": "2026/2775",
+    "title": "Quadratic Extractors",
+    "source_url": "https://eprint.iacr.org/2026/2775",
+    "pdf_sha256": "dc871fa2950acf6aa8acd2584c98e4d9d0284a523e8519a337724b7d0b7652b3",
+    "route": "matched_claim",
+    "query": "independence after linear leakage from affine sources conditioned on linear observations rank",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "f879e3d516708827160529e08253474ab4d75095fd178da2a5cb845b3be7b0f3",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2775/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=26"
+  },
+  {
+    "id": "2026/2404",
+    "title": "The Geometry of Collusion Leakage in Inner-Product Functional Encryption",
+    "source_url": "https://eprint.iacr.org/2026/2404",
+    "pdf_sha256": "33f3e72a27734905f8a05125e16b2a34d5a927666dde763d862da3618412e0b8",
+    "route": "matched_claim",
+    "query": "conditional min entropy leakage joint independent linear forms over finite fields",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "d81293694ed372371d0ba542172262ea0bb8555c28a947dc5de6c3d0a4dab2fc",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2404/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=5"
+  },
+  {
+    "id": "2017/305",
+    "title": "A Zero Knowledge Sumcheck and its Applications",
+    "source_url": "https://eprint.iacr.org/2017/305",
+    "pdf_sha256": "d16a992e0dbe827814c8e6ef315aca75401d4123e803669cf2c3f9f018630ba1",
+    "route": "matched_claim",
+    "query": "k-wise independent random variables tail bounds polynomial majorants limited independence sums",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "a981bc592f300fca063ab998e03dbc64afa8134fadbc079e4d31dc232e5bd2fa",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2017/305/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=21"
+  },
+  {
+    "id": "2026/2357",
+    "title": "Rare-Event Decorrelation for Linear Tests of Low-Complexity Pseudorandom Functions",
+    "source_url": "https://eprint.iacr.org/2026/2357",
+    "pdf_sha256": "e8a7e188275a9673dc3d4c26a28179dfbb3c864a83f399b80e429ec78e45322a",
+    "route": "matched_claim",
+    "query": "k-wise independent random variables tail bounds polynomial majorants limited independence sums",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "b438e2dd5756bec0f9790c96c8be923c70365ee064da7e6475aeb737ee406e2b",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2357/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=15"
+  },
+  {
+    "id": "2025/1783",
+    "title": "Seedless Condensers for Efficiently Samplable Sources",
+    "source_url": "https://eprint.iacr.org/2025/1783",
+    "pdf_sha256": "63738c0f03fee86c2f18e373342c62cc8031477e619ce94bbe082401bb65f3e1",
+    "route": "matched_claim",
+    "query": "affine sources and correlated seeds linear maps rank condensers",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "36517753aceecfe0e1ace8f027cb6639354100ebdd9725fbaa3223f349fab0bd",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2025/1783/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=2"
+  },
+  {
+    "id": "2026/2617",
+    "title": "Mutual Correlated Agreement and List-Decoding: Improvements and Separations",
+    "source_url": "https://eprint.iacr.org/2026/2617",
+    "pdf_sha256": "1357b30057065b369e33d6d645011bacc48317d6f97c7900b2bb656670b7b91b",
+    "route": "matched_claim",
+    "query": "affine sources and correlated seeds linear maps rank condensers",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "95f41fe12f7028e51a878de2a90a9bf1f88447d75a4a1b6798b3e45c26ac8775",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2617/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=11"
+  }
+]

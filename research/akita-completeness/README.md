@@ -2,6 +2,10 @@
 
 Private research record, updated 18 December 2026. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## Response blocks and the last six images
+
+The [latest results and weighted assessment](response/README.md) lower the known additive allowance in the general L3 bound from 61 to 31 per million with the same 21 unknown losses. The [response proof](response/response.md) covers 40 images in blocks 6 through 9. The [last-block argument](response/boundary.md) adds six and gives a separate test for the remaining four. Under the [spanning and activity conditions](response/prices.md#the-spanning-class), 296 images are covered and the L3 bound leaves one score event plus two per million. The universal count remains 126. The original 73,231-byte proof and its protocol are unchanged.
+
 ## Two weights at full opening cost
 
 The [new results and weighted assessment](puncture/README.md) allow any fixed ordinary query independent of the setup and proposals. The [root tests](puncture/argument.md) use a pair of distinct nonzero weights or two independent helper images. The [five-class case](puncture/five.md) uses signs and doubling together. Joint uniformity on 48 coefficients per row gives both the [ten-image energy estimate](puncture/energy.md) and a [block 15 contribution below 43 per million](puncture/loss.md) in the general L3 rejection bound on these roots. Twenty block terms and a joint energy event remain. The count stays at 126 universally and 136 under the tests, at 73,231 bytes.
