@@ -1,0 +1,68 @@
+[
+  {
+    "id": "2026/2432",
+    "title": "Lattice Bingo: Asynchrony and One-Shot Adaptivity in Verifiable Secret Sharing via Erasure Code Commitments",
+    "source_url": "https://eprint.iacr.org/2026/2432",
+    "pdf_sha256": "334a086841939597d4ecd6e631dd13e54fe2b18554f88efc00f708366d010c88",
+    "route": "matched_claim",
+    "query": "limited independence random matrices row exposure rank concentration sources subspace evasive sets",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "91d1de041b1d6cc9e29d802c20b4cd413e211496e5c6cf039feb9bf2d76afcb2",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2432/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=15"
+  },
+  {
+    "id": "2026/1769",
+    "title": "Rank Measures and Exponential Lower Bounds for Multilinear Secret Sharing",
+    "source_url": "https://eprint.iacr.org/2026/1769",
+    "pdf_sha256": "43d0ad89090845bf04fc33812aedd8d26220d148beb67bc9433955a832b8ec66",
+    "route": "matched_claim",
+    "query": "algebraic rank certificate of block matrices unique matchings independent entries erasures rank",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "3783d72038258dff89ef2c294f17e3a96a9749c8a435777063a5837bac427f7d",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/1769/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=3"
+  },
+  {
+    "id": "2026/514",
+    "title": "Secure Multi-party Matrix Invertibility Testing over Small Finite Fields",
+    "source_url": "https://eprint.iacr.org/2026/514",
+    "pdf_sha256": "2ea0a05e0580a73e280142294243ab39148898613e2a47745f2d1622d3f62830",
+    "route": "matched_claim",
+    "query": "rank of random polynomial matrices over finite fields low degree polynomial determinant evaluation independence",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "b60de80a23b032ad035e083d5fc622506bad41cab42f1a70f856c2857014cca2",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/514/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=5"
+  },
+  {
+    "id": "2024/1053",
+    "title": "Stochastic Secret Sharing with $1$-Bit Shares and Applications to MPC",
+    "source_url": "https://eprint.iacr.org/2024/1053",
+    "pdf_sha256": "c39eeb930f7baeb99ab64c264e53d8346365d75a317828c024787a03decdd78d",
+    "route": "matched_claim",
+    "query": "linear subspace projections secret sharing randomness conditional min entropy independence coordinates",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "afafe23c1ed2bfdaab66660b9156211355878f4aace271d02e355f9eac56396b",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2024/1053/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=28"
+  },
+  {
+    "id": "2022/458",
+    "title": "Multilinear Schwartz-Zippel mod N with Applications to Succinct Arguments",
+    "source_url": "https://eprint.iacr.org/2022/458",
+    "pdf_sha256": "eed0cbb0d867b5b709fa43637865911a04f984f1cd123c1087f0cf160dfedb7b",
+    "route": "matched_claim",
+    "query": "multiplicity Schwartz Zippel random nonlinear evaluation independent variables matrix polynomials",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "f04047d20054f5655c360ed9412da535e60ef678fc69ff37f9404af5f2299f78",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2022/458/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=33"
+  },
+  {
+    "id": "2026/137",
+    "title": "Hensel-lifting black-box algorithms and fast trace computation for elliptic-curve endomorphisms",
+    "source_url": "https://eprint.iacr.org/2026/137",
+    "pdf_sha256": "2ab1be370357755ae4c18b1435ab60e92fb299987e111456f033dab21db1f111",
+    "route": "matched_claim",
+    "query": "finite ring lifting invertible matrices reductions modulo prime Hensel modules over powers of two",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "a84358cc84c01db0549ba055a06b4fb4034ecff41c9dc0fc849beb08f338ef7d",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/137/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=4"
+  }
+]

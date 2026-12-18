@@ -1,0 +1,6 @@
+centers, widths, counts and exponent [(25150, 2000, 5, 4), (25400, 2000, 4, 4), (20600, 1900, 5, 4), (20350, 1900, 5, 4), (34900, 1900, 4, 4)]
+Actual costs rounded up [1934520417, 866939792, 895619524, 858345219, 3541087230]
+Width, h, exact rational rounded per trillion, conservative 23 1 6513366015 6513366020
+Width, h, exact rational rounded per trillion, conservative 23 3 7232307675 7232307680
+Width, h, exact rational rounded per trillion, conservative 64 1 6148411462 6148411467
+Width, h, exact rational rounded per trillion, conservative 64 3 6844795425 6844795430

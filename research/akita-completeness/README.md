@@ -2,6 +2,10 @@
 
 Private research record, updated 18 December 2026. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## L3 with repeated early responses
+
+The [new rank calculation](earlyspan/README.md) uses 16 early rows for the compression estimate and tests smaller groups for the moments. It covers dense examples in which every root image is determined by the others. The upper bounds on reaching L3 and exhausting the 4,096 attempts range from **0.6149% to 0.7233%**, depending on the stated input tests. The [440 generated examples](earlyspan/family.md) have bounds of **0.6845%** or better using the actual image indices read by each correction. They span early ranks 24 through 60 in steps of three and root ranks 1,003 through 1,024. The schedule stays at 73,231 bytes. Unrestricted inputs and L4 remain open.
+
 ## L3 when repeated rows move
 
 The [local projection argument](freerows/README.md) covers any placement of up to 21 repeated rows with independent representatives and the stated activity, span, rank and slot conditions. It bounds reaching L3 and exhausting all 4,096 coefficient attempts by **0.9881%**. The bound is **0.9410%** with scalar repair or with the stronger local rank test. One rank-1,003 example has 1,024 distinct rows and 639 participating in linear dependencies. The calculation retains the 73,231-byte schedule. Arbitrary inputs and the L4 transfer remain open.

@@ -1,0 +1,22 @@
+Templates, reorder, ranks, copies, distinct rows in old test 24 0 22 3 19
+Templates, reorder, ranks, copies, distinct rows in old test 24 1 22 3 19
+Templates, reorder, ranks, copies, distinct rows in old test 27 0 22 1 16
+Templates, reorder, ranks, copies, distinct rows in old test 30 0 22 1 19
+Templates, reorder, ranks, copies, distinct rows in old test 33 0 22 1 22
+Templates, reorder, ranks, copies, distinct rows in old test 36 0 22 2 25
+Templates, reorder, ranks, copies, distinct rows in old test 39 0 22 1 28
+Templates, reorder, ranks, copies, distinct rows in old test 42 0 22 1 31
+Templates, reorder, ranks, copies, distinct rows in old test 45 0 22 1 32
+Templates, reorder, ranks, copies, distinct rows in old test 45 1 22 1 23
+Templates, reorder, ranks, copies, distinct rows in old test 48 0 22 2 32
+Templates, reorder, ranks, copies, distinct rows in old test 48 1 22 2 29
+Templates, reorder, ranks, copies, distinct rows in old test 51 0 22 1 32
+Templates, reorder, ranks, copies, distinct rows in old test 51 1 22 1 29
+Templates, reorder, ranks, copies, distinct rows in old test 54 0 22 1 32
+Templates, reorder, ranks, copies, distinct rows in old test 54 1 22 2 32
+Templates, reorder, ranks, copies, distinct rows in old test 57 0 22 1 32
+Templates, reorder, ranks, copies, distinct rows in old test 57 1 22 2 32
+Templates, reorder, ranks, copies, distinct rows in old test 60 0 22 1 32
+All 1024 rows different per column. All layouts split into runs of 6, 6 and 2 distinct labels.
+Additional cases include six changes of order and a column requiring polynomial repair.
+Layout zero reads all 32 terms of one relation. No pair of these input rows is equal.
