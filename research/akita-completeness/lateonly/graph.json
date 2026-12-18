@@ -1,0 +1,57 @@
+[
+  {
+    "id": "2026/2316",
+    "title": "Fast Linear Codes over Large Fields: Addition-Only and Small-Coefficient Encoders",
+    "source_url": "https://eprint.iacr.org/2026/2316",
+    "pdf_sha256": "9958591c3099e1100f39dc922f93744bf338a26687f3afbc45746cdb9ffb68b5",
+    "route": "matched_claim",
+    "query": "How do rank loss and shortened linear codes control erased projections with correlated symbols?",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "35f0338a50b8f68605947e1fe6607bb6b916bcd0998c27a4cc68a3146c1a843c",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2316/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=13"
+  },
+  {
+    "id": "2026/2617",
+    "title": "Mutual Correlated Agreement and List-Decoding: Improvements and Separations",
+    "source_url": "https://eprint.iacr.org/2026/2617",
+    "pdf_sha256": "1357b30057065b369e33d6d645011bacc48317d6f97c7900b2bb656670b7b91b",
+    "route": "matched_claim",
+    "query": "punctured linear codes dimension shortening erasures generalized Hamming weights codes share reconstruction",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "a4ca46e4c3dd79dcc6e9d4d56a659eb8845ebe200f65fb20bc0220dbb6156dce",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2617/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=54"
+  },
+  {
+    "id": "2026/1475",
+    "title": "Partial Derandomization for Leakage-Resilient Shamir's Secret Sharing over Composite Order Fields",
+    "source_url": "https://eprint.iacr.org/2026/1475",
+    "pdf_sha256": "874f3987c91f2119bd80c322cf5169d7a89e375b407be03ab49aefc564e3ac88",
+    "route": "matched_claim",
+    "query": "partial information linear maps wiretap II rank submatrix leakage entropy incremental rank",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "5282c845549a0bf33ea066bcfec5268ad14caf8d5b9adc514ae2d541a43de1e7",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/1475/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=16"
+  },
+  {
+    "id": "2014/370",
+    "title": "Compact VSS and Efficient Homomorphic UC Commitments",
+    "source_url": "https://eprint.iacr.org/2014/370",
+    "pdf_sha256": "a081a17b8fbfbbf79010b4a96a4f0112c9ae7f40c1556aba7d719c8d22d39496",
+    "route": "matched_claim",
+    "query": "conditional uniformity constrained linear spaces linear secret sharing quotient projection residual rank",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "3c1566e2d07641a593393ec8dc279e961fed52b2a8a80cdfea74d7268d8e4ed2",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2014/370/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=10"
+  },
+  {
+    "id": "2026/2146",
+    "title": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections",
+    "source_url": "https://eprint.iacr.org/2026/2146",
+    "pdf_sha256": "7ab7fb91cc76514cd78692dc2b271e86033dbb10a3dbdee40c8e3c880fc52b93",
+    "route": "matched_claim",
+    "query": "concentration low entropy conditional variance dependent random matrix rank special subsets",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "e5e94dbe52322f44b61ff911aeb50ac5b12d75596733871ca31651cac83fa29a",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2146/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=12"
+  }
+]

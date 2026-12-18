@@ -1,0 +1,23 @@
+Image counts by region 833 864 863 863
+All 22 ranks have at least 992 independent rows on [13,1013), combined deficit at most 16
+Combined deficit cap, unpaid late rows per sign, margin 16 0 15606
+Combined deficit cap, unpaid late rows per sign, margin 33 1 10738
+Combined deficit cap, unpaid late rows per sign, margin 42 2 280302
+block, minimum candidates and maximum forbidden residues 6 44 6
+block, minimum candidates and maximum forbidden residues 7 48 7
+block, minimum candidates and maximum forbidden residues 8 48 8
+block, minimum candidates and maximum forbidden residues 9 48 8
+B0, nine-slot collision, union of mask hits, powers below -382 -4100 -123
+mixed 240 5585 5 1 22757
+middle 256 5957 23 1 7416
+raw 224 5213 101 2 51700
+unused 32 744 11 32 2555869
+Late dual residual cost and margins 511 135178 137222 380905
+Late dual residual cost and margins 2558 53300 63532 299027
+Sole early dual cost, band threshold, sufficient total, worst margins 511 17 43 6328 11428
+Sole early dual cost, band threshold, sufficient total, worst margins 2558 21 51 22750 36038
+Products, scalar charge, direction limits for halves and windows 2 5368 8 10
+Products, scalar charge, direction limits for halves and windows 2 7415 6 8
+Products, scalar charge, direction limits for halves and windows 3 5368 16 18
+Products, scalar charge, direction limits for halves and windows 3 7415 14 16
+Mask exception below 2^-46. Combined selected exceptions below 2^-31. Proof 73231 bytes.

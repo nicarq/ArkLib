@@ -1,0 +1,4 @@
+Counts for layout multiplicities one to four 927744 81702336 20266560 322560
+Orders per root rank, ranks, labelled inputs 103219200 22 2270822400
+Both old 16-row tests fail. All 35 pairs have distinct labels.
+All 48 mask pairs isolated on both starts and five opening columns.

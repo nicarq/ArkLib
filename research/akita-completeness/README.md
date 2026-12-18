@@ -2,6 +2,10 @@
 
 Private research record, updated 18 December 2026. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## L3 with two late products
+
+The [compression argument](lateonly/README.md) can use the last two products alone when the first five opening rows are cheap to preserve. A second route uses an entire early band. Both avoid the old requirement of 16 specified independent rows. The [panel examples](lateonly/panels.md) have old ranks at most 13 on every passing proposal. Their joint L3 exhaustion bound ranges from **0.6149% to 0.7329%** for any fixed ordinary query at 73,231 bytes. The all-input result and L4 remain open.
+
 ## L3 with repeated early responses
 
 The [new rank calculation](earlyspan/README.md) uses 16 early rows for the compression estimate and tests smaller groups for the moments. It covers dense examples in which every root image is determined by the others. The upper bounds on reaching L3 and exhausting the 4,096 attempts range from **0.6149% to 0.7233%**, depending on the stated input tests. The [440 generated examples](earlyspan/family.md) have bounds of **0.6845%** or better using the actual image indices read by each correction. They span early ranks 24 through 60 in steps of three and root ranks 1,003 through 1,024. The schedule stays at 73,231 bytes. Unrestricted inputs and L4 remain open.
