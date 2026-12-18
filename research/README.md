@@ -2,7 +2,9 @@
 
 The [research log](akita-completeness/README.md) records attempts to justify honest witness bounds at the original proof size. The full completeness claim is open. This private working archive includes source snapshots, research correspondence with a model, machine-local paths, experimental data, failure cases, proofs and reproduction logs. Keep it local. Any future public contribution needs separate preparation and attribution.
 
-Start with [L3 for repeated rows](akita-completeness/eleven/README.md). An active sixteen-row template with any column period from 1 through 10 gives a joint bound of **0.9577%** on reaching L3 and exhausting all 4,096 proposals in the ideal shared setup. This includes a rank-one family with sixteen dependent row types. The proof stays at 73,231 bytes. The [two-product estimate](akita-completeness/eleven/compression.md) has weaker requirements than the [final comparisons](akita-completeness/eleven/correction.md). General inputs and the transfer through selection into L4 are open.
+Start with [L3 for nonperiodic columns](akita-completeness/sidelaw/README.md). Two explicit placements give joint bounds of **0.6058%** and **0.6514%** for reaching L3 and exhausting 4,096 proposals. The [input count](akita-completeness/sidelaw/counting.md) also covers most assignments on specified sets of coefficients of repeated templates. A fixed honest input can still be exceptional. The proof stays at 73,231 bytes. The unrestricted case and the accepted witness distribution through L4 are open.
+
+See [L3 for repeated rows](akita-completeness/eleven/README.md). An active sixteen-row template with any column period from 1 through 10 gives a joint bound of **0.9577%** on reaching L3 and exhausting all 4,096 proposals in the ideal shared setup. This includes a rank-one family with sixteen dependent row types. The proof stays at 73,231 bytes. The [two-product estimate](akita-completeness/eleven/compression.md) has weaker requirements than the [final comparisons](akita-completeness/eleven/correction.md). General inputs and the transfer through selection into L4 are open.
 
 See [the local L3 argument](akita-completeness/localspan/README.md). The [examples](akita-completeness/localspan/examples.md) include a rank-one input whose images are all determined by a single polynomial. For these examples the probability of reaching L3 and exhausting all 4,096 proposals is at most **0.8998%** on the ideal shared setup. The proof remains at 73,231 bytes. The result depends on the placement of the rows. Arbitrary inputs, the distribution after selection and L4 are still open.
 
@@ -72,7 +74,7 @@ See also [averaging all 300 images](akita-completeness/families/README.md), [the
 export MATHLIB_PACKAGES="$(git rev-parse --show-toplevel)/.lake/packages"
 cd research/akita-completeness
 shasum -a 256 --check --quiet manifest.sha256
-bash eleven/replay.sh
+bash sidelaw/replay.sh
 bash pivots/replay.sh --fetch
 bash reference/replay.sh
 bash reference/recheck.sh

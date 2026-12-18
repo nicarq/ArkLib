@@ -1,0 +1,57 @@
+[
+  {
+    "id": "2025/2054",
+    "title": "Optimal Proximity Gaps for Subspace-Design Codes and (Random) Reed-Solomon Codes",
+    "source_url": "https://eprint.iacr.org/2025/2054",
+    "pdf_sha256": "a8cd5d6672044e51ee2e81c12e32da793842fbab68ab0c6e56c7a58bb14ecc6b",
+    "route": "matched_claim",
+    "query": "Subspace designs that bound the sum of dimensions of intersections with a fixed subspace",
+    "snapshot": "dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6",
+    "claim_id": "47b392a72dbe51d6f0e0ef7e764c7506b22d0a039990155f2396e43c9e885599",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2025/2054/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=20"
+  },
+  {
+    "id": "2026/2316",
+    "title": "Fast Linear Codes over Large Fields: Addition-Only and Small-Coefficient Encoders",
+    "source_url": "https://eprint.iacr.org/2026/2316",
+    "pdf_sha256": "9958591c3099e1100f39dc922f93744bf338a26687f3afbc45746cdb9ffb68b5",
+    "route": "matched_claim",
+    "query": "Random binary matrices rank over large finite fields anti-concentration nonzero null vector rectangular probability",
+    "snapshot": "dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6",
+    "claim_id": "49b59093467825b10b09cbab543e49084b0d8a4173230c30d530f923ec0fa4c2",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2316/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=6"
+  },
+  {
+    "id": "2026/2316",
+    "title": "Fast Linear Codes over Large Fields: Addition-Only and Small-Coefficient Encoders",
+    "source_url": "https://eprint.iacr.org/2026/2316",
+    "pdf_sha256": "9958591c3099e1100f39dc922f93744bf338a26687f3afbc45746cdb9ffb68b5",
+    "route": "matched_claim",
+    "query": "Polynomial matrix convolutional codes minor recurrence sliding window Reed Solomon code ideals rank over extension fields",
+    "snapshot": "dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6",
+    "claim_id": "9a3afc0e4cbf3e3571d99314cbbad96d7fc945c42d11acbd78b89a1b8747085e",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2316/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=4"
+  },
+  {
+    "id": "2026/1182",
+    "title": "Fast Bounded-Independence Functions and Their Duals",
+    "source_url": "https://eprint.iacr.org/2026/1182",
+    "pdf_sha256": "47cb90bd7ca2ae6544404d689b0e9e6c12bb531e136325396942963cd0918051",
+    "route": "matched_claim",
+    "query": "How do random linear maps over finite fields retain uniformity when some correlated linear combinations are exposed?",
+    "snapshot": "dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6",
+    "claim_id": "7a91bbb59bb09aee03109c16301ec8f1e0375e2fc389d9f5aa5696db88e03c7d",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/1182/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=6"
+  },
+  {
+    "id": "2026/1809",
+    "title": "PikkuFold: Efficient Folding in a Few Kilobytes",
+    "source_url": "https://eprint.iacr.org/2026/1809",
+    "pdf_sha256": "8cbfa85c60cca0955a9339983fff6f1109368de8fc2422c3e15a381940131350",
+    "route": "matched_claim",
+    "query": "Limited independence and tail bounds for weighted sums of subgaussian random vectors in folding protocols",
+    "snapshot": "dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6",
+    "claim_id": "8f785bc2c4ae0f57770aae61d5017232dacb879387ac596bb047749222b84bc0",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/1809/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=26"
+  }
+]

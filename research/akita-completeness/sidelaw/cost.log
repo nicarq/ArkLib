@@ -1,0 +1,7 @@
+Late-only and early-active cases and certified bit margins 15 240 40940 280707
+Residual rank per field 13, scalar cost 31481 window bits 542. Half comparison fails.
+Retained addresses after two deletions 122 106 120 138 Hankel cutoff 34, TV bits 400
+Rank, comparison and transfer costs below 2^-45, within 2^-30.
+joint L3 upper bound per trillion and ppm 6057173873 6058
+Width, multiplicity, variable and total per trillion, ppm 23 1 6168133899 6513366020 6514
+Unchanged proof size 73231 bytes.

@@ -1,0 +1,12 @@
+Both solvers passed 30 degree checks, including 20 deficient systems.
+Covered every opening residue in each repair region and recovered all 18 impulses.
+repair 0 cycle space image 73 rank after reversal and transpose 3960 3960
+repair 1 cycle space image 72 rank after reversal and transpose 3960 3960
+repair 2 cycle space image 72 rank after reversal and transpose 3960 3960
+repair 3 cycle space image 72 rank after reversal and transpose 3960 3960
+moment 0 cycle space image 20 rank after reversal and transpose 294 294
+moment 4 cycle space image 20 rank after reversal and transpose 294 294
+moment 5 cycle space image 20 rank after reversal and transpose 294 294
+moment 6 cycle space image 20 rank after reversal and transpose 294 294
+moment 7 cycle space image 20 rank after reversal and transpose 294 294
+complete cycle space image 80 rank after reversal and transpose 2160 2160

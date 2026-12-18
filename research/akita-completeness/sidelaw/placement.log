@@ -1,0 +1,14 @@
+partial 1070 1090 400 8996c340cce6606e18c8f196b9bcdd20862d7e174a00f423079a84d84efdbdee
+complete 1287 1273 0 12d2786cfe463b7a8f9ed99b47a5de0b65af58be5a3186491e6f060888851b27
+Unused positions, rank before the three-periodic contribution 18
+repair 0 positions, equations, degree, rank, width 86 73 10 3960 3960
+repair 1 positions, equations, degree, rank, width 85 72 10 3960 3960
+repair 2 positions, equations, degree, rank, width 85 72 10 3960 3960
+repair 3 positions, equations, degree, rank, width 85 72 10 3960 3960
+moment 0 positions, equations, degree, rank, width 100 20 5 294 294
+moment 4 positions, equations, degree, rank, width 100 20 5 294 294
+moment 5 positions, equations, degree, rank, width 100 20 5 294 294
+moment 6 positions, equations, degree, rank, width 100 20 5 294 294
+moment 7 positions, equations, degree, rank, width 100 20 5 294 294
+complete positions, equations, degree, rank, width 126 80 7 2160 2160
+Constant selector control has zero rank.
