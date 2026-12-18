@@ -2,7 +2,7 @@
 
 The [research log](akita-completeness/README.md) records attempts to justify honest witness bounds at the original proof size. The full completeness claim is open. This private working archive includes source snapshots, research correspondence with a model, machine-local paths, experimental data, failure cases, proofs and reproduction logs. Keep it local. Any future public contribution needs separate preparation and attribution.
 
-Start with [two columns sharing the same randomness](akita-completeness/pairmass/README.md). Accounting for the common opening and the mixed terms leaves two mask covariance sums. Their weighted average and the probability of missing the history conditions are open. The calculation is conditional and changes no bytes.
+Start with [fourth-order low-row dependence](akita-completeness/fourrows/README.md). In the [shared-mask calculation](akita-completeness/pairmass/README.md), the low-row contribution is at most one part per million plus a weighted residual. Three of twelve blocks suffice per term. The remaining low cost fits the proposed allowance for several classes under explicit hypotheses. Its general bound, the first-harmonic square and the history conditions are open.
 
 See [joint failure of all six L3 tests](akita-completeness/exteriorlaw/README.md). The [matched models](akita-completeness/exteriorlaw/obstruction.md) show why even exact single-column distributions can leave this event unresolved. The [pair calculation](akita-completeness/exteriorlaw/pairs.md) gives two sufficient estimates to pursue for arbitrary inputs. The [family bound](akita-completeness/exteriorlaw/families.md) covers specific inputs at every rank. The probability of failing all tests is distinct from the probability of exhausting the search.
 

@@ -2,6 +2,10 @@
 
 Private research record, updated 18 December 2026. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## Fourth-order low-row dependence
+
+[One low cell per term](fourrows/README.md) is enough to bound the low part of the shared-mask covariance by one part per million plus a [weighted residual](fourrows/residual.md). This quantity enters the six-test estimate through a separate probability inequality. The estimate uses any three of [twelve candidate blocks](fourrows/projection.md#seven-more-blocks-before-the-setup-is-exposed) with separate local observations. For several classes, including examples at every rank, the remaining low cost fits the proposed allowance under the stated moment certificate. Bounding that residual for arbitrary roots, the first-harmonic square and earlier eligibility remains open. The proof still uses 73,231 bytes.
+
 ## Two columns under the same masks and point
 
 [The shared-randomness calculation](pairmass/README.md) reduces the L3 test question to two weighted covariance sums under one draw of 930 signs, plus the probability of missing the earlier history conditions. It accounts for the high digit, carried middle remainder, common point and cross terms with the squared first harmonic. The [signed calculation](pairmass/signed.md) alone improves the six conditional upper bounds to 1.2506% through 1.2861%. A [finite example](pairmass/signed.md#a-limitation-of-signed-covariance) shows why zero signed covariance would still be insufficient. The [remaining target](pairmass/README.md#remaining-probability-question) allows 206 ppm on the weighted average of the two normalized sums. Both the covariance and earlier eligibility obligations remain open for arbitrary fixed inputs. The protocol still uses 73,231 bytes.

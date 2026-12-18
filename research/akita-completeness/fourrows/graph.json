@@ -1,0 +1,24 @@
+[
+  {
+    "id": "2026/1797",
+    "title": "High-Precision Lewis Weights via Fourth-Moment Control and Local Bregman Acceleration",
+    "source_url": "https://eprint.iacr.org/2026/1797",
+    "pdf_sha256": "0c1cc617b54ced3f51ec15717ae15ec6f3dc0b631d11338424fb6dfab550dcbc",
+    "route": "matched_claim",
+    "query": "How to estimate the fourth moment of a weighted sum by a frame operator or Gram matrix?",
+    "snapshot": "dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6",
+    "claim_id": "9be3c6b3c87b5d8f728c429b8636110485d246510f75872e5c3258787b217b32",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/1797/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=2"
+  },
+  {
+    "id": "2026/1182",
+    "title": "Fast Bounded-Independence Functions and Their Duals",
+    "source_url": "https://eprint.iacr.org/2026/1182",
+    "pdf_sha256": "47cb90bd7ca2ae6544404d689b0e9e6c12bb531e136325396942963cd0918051",
+    "route": "matched_claim",
+    "query": "Concentration of random projections via dual distance of binary linear codes and limited independence",
+    "snapshot": "dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6",
+    "claim_id": "d68be0a4213214bbe2d03ca1e5c7ab06d73e26784830c15678c4abc9291859da",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/1182/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=12"
+  }
+]

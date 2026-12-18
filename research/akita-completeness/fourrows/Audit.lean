@@ -1,0 +1,34 @@
+import FourRows
+
+#print axioms AkitaFourRows.selectBlocks
+#print axioms AkitaFourRows.projectedSum
+#print axioms AkitaFourRows.averageLayers
+#print axioms AkitaFourRows.layerTangent
+#print axioms AkitaFourRows.upperExp
+#print axioms AkitaFourRows.centeredLow
+#print axioms AkitaFourRows.centeredProduct
+#print axioms AkitaFourRows.signPacking
+#print axioms AkitaFourRows.leadingCannotCoverBoth
+#print axioms AkitaFourRows.distinctPositions
+#print axioms AkitaFourRows.pricedPair
+#print axioms AkitaFourRows.arrowMinor
+#print axioms AkitaFourRows.covarianceCost
+#print axioms AkitaFourRows.integratedCost
+#print axioms AkitaFourRows.uncovered
+#print axioms AkitaFourRows.conditionedBudget
+#print axioms AkitaFourRows.coverageCount
+#print axioms AkitaFourRows.slopeChange
+#print axioms AkitaFourRows.absorbMiss
+#print axioms AkitaFourRows.nominalWeight
+#print axioms AkitaFourRows.phaseTest
+#print axioms AkitaFourRows.threeProducts
+#print axioms AkitaFourRows.oneEarly
+#print axioms AkitaFourRows.twoEarly
+#print axioms AkitaFourRows.mixtureFactors
+#print axioms AkitaFourRows.residualSplit
+#print axioms AkitaFourRows.residualMeans
+#print axioms AkitaFourRows.residualCap
+#print axioms AkitaFourRows.hybridWeight
+#print axioms AkitaFourRows.hybridBudget
+#print axioms AkitaFourRows.pricedAverage
+#print axioms AkitaFourRows.parityCharge

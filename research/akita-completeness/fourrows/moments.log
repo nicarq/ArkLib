@@ -1,0 +1,30 @@
+maximum weight, gap lower bound, price multiplier 16040559/20000000 1100/11063 17900/11063
+envelopes 809273472 436352 44928 34944
+p, tangent, ordinary parity, exceptional parity at scale 10^21 rounded up
+3 117025026 1766871838867 299544326660820
+4 682644 632454915519 138359656016893
+5 28515 423674203767 102210558510620
+6 3943 362969533899 90868551252684
+8 549 334169392283 85278422283923
+10 259 330031366685 84450559250376
+g, candidates, covariance, weighted covariance in parts per trillion
+3 3 78875 510264
+3 5 131458 850440
+4 5 1708 11048
+5 5 808 5222
+3 12 315497 2041054
+4 12 4099 26514
+5 12 1937 12531
+five-block estimates before residual cost, g, raw, weighted at scale 10^12
+3 145469 941081
+4 15384 99519
+5 14350 92830
+three of twelve before residual, raw and weighted at scale 10^12 152207 984674
+ones and zeros at least 28 in 1 blocks, bias at scale 10^9 3183
+ones and zeros at least 14 in 2 blocks, bias at scale 10^9 2053
+ones and zeros at least 10 in 3 blocks, bias at scale 10^9 1418
+g, conditional L3 test target in parts per trillion with five candidates
+3 3999372880
+4 3998007915
+5 3997998440
+including weighted exceptional-pair mass 1.8e-7 3999970259
