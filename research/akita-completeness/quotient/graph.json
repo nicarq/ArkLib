@@ -1,0 +1,90 @@
+[
+  {
+    "id": "2025/1080",
+    "title": "Leftover Hash Lemma(s) Over Cyclotomic Rings",
+    "source_url": "https://eprint.iacr.org/2025/1080",
+    "pdf_sha256": "02cac559d3eff9030f4b1ea3b76b9f3394323f0426414e7c2fe4e1a565cffded",
+    "route": "matched_claim",
+    "query": "how to bound statistical distance for correlated noisy linear maps subspace leakage leftover hash conditional randomness",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "d15fc56ac2b904d52278cc2361cc7067e08ddbe9d309020cd2e21021b3ea3093",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2025/1080/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=30"
+  },
+  {
+    "id": "2026/2316",
+    "title": "Fast Linear Codes over Large Fields: Addition-Only and Small-Coefficient Encoders",
+    "source_url": "https://eprint.iacr.org/2026/2316",
+    "pdf_sha256": "9958591c3099e1100f39dc922f93744bf338a26687f3afbc45746cdb9ffb68b5",
+    "route": "matched_claim",
+    "query": "random matrix over finite fields dependent columns anti concentration linear subspace polynomial rank independent blocks",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "49b59093467825b10b09cbab543e49084b0d8a4173230c30d530f923ec0fa4c2",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2316/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=6"
+  },
+  {
+    "id": "2025/2054",
+    "title": "Optimal Proximity Gaps for Subspace-Design Codes and (Random) Reed-Solomon Codes",
+    "source_url": "https://eprint.iacr.org/2025/2054",
+    "pdf_sha256": "a8cd5d6672044e51ee2e81c12e32da793842fbab68ab0c6e56c7a58bb14ecc6b",
+    "route": "matched_claim",
+    "query": "rank concentration subspace projection codes folded Wronskian sum of products of spaces of polynomials Reed Solomon Schur product",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "cd71b3a2909f5315480ddbd17e67a9456c6ba1a9cc21ff07f74d2643e6961c7d",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2025/2054/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=24"
+  },
+  {
+    "id": "2025/111",
+    "title": "On the structure of the Schur squares of Twisted Generalized Reed-Solomon codes and application to cryptanalysis",
+    "source_url": "https://eprint.iacr.org/2025/111",
+    "pdf_sha256": "fa31786da010f978a5864639f43989b85e709d338e83728971ca82e354424b05",
+    "route": "matched_claim",
+    "query": "rank concentration subspace projection codes folded Wronskian sum of products of spaces of polynomials Reed Solomon Schur product",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "91a0a02587bde3a41ff5cede39d83b25fa021d5043e287d4185dc8224dce256c",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2025/111/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=14"
+  },
+  {
+    "id": "2025/1712",
+    "title": "The Syndrome-Space Lens: A Complete Resolution of Proximity Gaps for Reed-Solomon Codes",
+    "source_url": "https://eprint.iacr.org/2025/1712",
+    "pdf_sha256": "0c1feee585b4e9c75bca248259e55c2f8171ea685d581b81c9b2e0ac7b111089",
+    "route": "matched_claim",
+    "query": "rank concentration subspace projection codes folded Wronskian sum of products of spaces of polynomials Reed Solomon Schur product",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "47b91ce94c13ff1fe65992c9b89d896de99832fd07a1e45b06175ae47a144f0d",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2025/1712/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=21"
+  },
+  {
+    "id": "2024/1695",
+    "title": "Discrete Gaussians Modulo Sub-Lattices: New Leftover Hash Lemmas for Discrete Gaussians",
+    "source_url": "https://eprint.iacr.org/2024/1695",
+    "pdf_sha256": "7b2f4e8fe5db7134cf870c74393f998d6e884d0ce126b5cec9845d933b831c95",
+    "route": "matched_claim",
+    "query": "module lattices conditional uniformity linear transformation ring vector modulo submodule smoothing",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "9cf8528f603f4ad732e6f941c4f16ad3c8cd72bc334c278f8210aee599eddc85",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2024/1695/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=3"
+  },
+  {
+    "id": "2024/909",
+    "title": "Approximate CRT-Based Gadget Decomposition and Application to TFHE Blind Rotation",
+    "source_url": "https://eprint.iacr.org/2024/909",
+    "pdf_sha256": "5047de57cb080f2ed419c58f257a6fdf6ee1973d5ef21c02925c901ad1d1f1ff",
+    "route": "matched_claim",
+    "query": "homomorphic gadget decomposition rounding signed digits carry propagation integer multiplication digits joint distribution",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "be0b8ed70dd006240c9e719cc89e928ef4354d00b1b2de914cae43e4cb916f31",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2024/909/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=3"
+  },
+  {
+    "id": "2003/235",
+    "title": "Fuzzy Extractors: How to Generate Strong Keys from Biometrics and Other Noisy Data",
+    "source_url": "https://eprint.iacr.org/2003/235",
+    "pdf_sha256": "c1b6cbd4a4205c6d8de93d61cc8cc0217bc2810fa1f46d470e24a99eb89e0e5c",
+    "route": "matched_claim",
+    "query": "how to bound statistical distance for correlated noisy linear maps subspace leakage leftover hash conditional randomness",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "49b2c0802dadb18768137372006a17e46ba16d57eedb676fde1db616823598d8",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2003/235/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=11"
+  }
+]

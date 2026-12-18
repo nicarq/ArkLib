@@ -1,6 +1,10 @@
 # Akita completeness at the existing proof size
 
-Private research record, updated 17 December 2026. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
+Private research record, updated 18 December 2026. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
+
+## Bounding the remaining compression combinations
+
+The [result and weighted assessment](quotient/README.md) extend the 136-image bound to additional roots with a single late direction. The [carry counts](quotient/words.md) bound the rank loss on one shared image. The [dimension calculation](quotient/argument.md) counts the combinations left after the available changes, including simultaneous changes in the opening. [Three signed weights](quotient/triples.md) suffice under the address and opening conditions. [Local band equalities](quotient/local.md) give additional rank-three cases. The universal count stays at 126 and the proof at 73,231 bytes.
 
 ## Shared images and changing compression relations
 

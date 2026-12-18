@@ -1,0 +1,11 @@
+24 non-opposite pairs below 3/40 and 56 triples below 59/100
+top coefficients 33 and 52, common degree at most 33, reduced modulus 394..510
+four losses under 2^-123, 2^-118, 2^-126, 2^-123, combined under 2^-118
+m,r,e,d 12 8 448 0 gain short full paired 1504 1087 15320 7868 under 2^-159
+m,r,e,d 12 8 0 None gain short full paired 1248 895 15128 7740 under 2^-927
+m,r,e,d 12 8 511 64 gain short full paired 1568 1151 15319 7868 under 2^-163
+m,r,e,d 14 4 448 0 gain short full paired 1504 1087 15324 7870 under 2^-143
+m,r,e,d 14 4 0 None gain short full paired 1248 895 15132 7742 under 2^-911
+insufficient opening, fifth local class and two-weight controls miss the target
+ten separate exceptions under 2^-114, block tail under 2^-94
+16384 binary shift spans compared with polynomial gcd, including repeated factors

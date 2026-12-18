@@ -1,0 +1,17 @@
+chunk rank loss under 2^-118 for all listed patterns and 2^-191 for signed
+m,k,p 10 0 0 gain short full paired 0 0 14839 7419 under 2^-2083
+m,k,p 12 8 1 gain short full paired 2303 1855 14584 7516 under 2^-3103
+m,k,p 12 7 1 gain short full paired 2047 1663 14840 7612 under 2^-2079
+m,k,p 12 6 1 gain short full paired 1791 1471 15096 7708 under 2^-1055
+m,k,p 12 7 0 gain short full paired 1792 1344 15095 7771 under 2^-1059
+m,k,p 12 4 3 gain short full paired 1789 1725 15098 7581 under 2^-1047
+weights 5 opening degree 0 gain short full paired 1791 1471 15096 7708 under 2^-1055
+weights 4 opening degree 32 gain short full paired 1567 1311 15320 7788 under 2^-159
+weights 4 opening degree 64 gain short full paired 1599 1343 15288 7772 under 2^-287
+weights 4 opening degree 192 gain short full paired 1727 1471 15160 7708 under 2^-799
+scalar weights 5 opening budget 448 gain short full paired 1535 1279 15289 7772 under 2^-283
+scalar weights 4 opening budget 448 gain short full paired 1535 1279 15289 7772 under 2^-283
+scalar weights 4 opening budget 0 gain short full paired 1279 1087 15097 7644 under 2^-1051
+unremoved, three-weight, insufficient opening and extra-column controls exceed the target
+energy 10 427000 207 95
+combined exceptions under 2^-118, joint block 15 tail under 2^-94, 136-image tail under 2^-89

@@ -1,0 +1,10 @@
+m,r,k 12 5 0 full paired 15291 7645 under 2^-259
+m,r,k 12 6 1 full paired 15291 7645 under 2^-259
+m,r,k 12 7 3 full paired 15290 7709 under 2^-259
+m,r,k 12 8 5 full paired 15289 7772 under 2^-259
+m,r,k 14 1 0 full paired 15295 7647 under 2^-259
+m,r,k 14 2 1 full paired 15295 7647 under 2^-259
+m,r,k 14 3 3 full paired 15294 7711 under 2^-259
+rank 3, eight global bands, three local bands, per-row budgets [14, 10, 10, 10, 0, 0, 0, 0, 0, 0]
+fourth local class fails the initial count and passes with 225 additional shifts
+fifth local class exceeds this estimate even with zero opening cost

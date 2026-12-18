@@ -1,0 +1,17 @@
+wrap (2, 1, 1, 0, 0, -1, -1, -2) length 536870900 excluded [8, 8, 8, 8] lifts 32
+wrap (1, 1, 1, 0, 0, -1, -1, -1) length 536870899 excluded [8, 8, 8, 8] lifts 32
+wrap (1, 1, 0, 0, 0, 0, -1, -1) length 357913933 excluded [8, 8, 8, 8] lifts 22
+wrap (1, 0, 0, 0, 0, 0, 0, -1) length 178956967 excluded [8, 7, 8, 8] lifts 11
+wrap (0, 0, 0, 0, 0, 0, 0, 0) length 1073741799 excluded [9, 8, 8, 8] lifts 64
+wrap (-1, 0, 0, 0, 0, 0, 0, 1) length 178956967 excluded [8, 7, 8, 8] lifts 11
+wrap (-1, -1, 0, 0, 0, 0, 1, 1) length 357913933 excluded [8, 8, 8, 8] lifts 22
+wrap (-1, -1, -1, 0, 0, 1, 1, 1) length 536870899 excluded [8, 8, 8, 8] lifts 32
+wrap (-2, -1, -1, 0, 0, 1, 1, 2) length 536870900 excluded [8, 8, 8, 8] lifts 32
+weights (-4, -3, -2, -1, 1, 2, 3, 4) max atom at most 2529924096/4294967197
+weights (1, 2, 3, 4, 5, 6, 7, 8) max atom at most 2416617280/4294967197
+weights (-4, -3, -2, -1, 1, 2, 3, 5) max atom at most 2585773120/4294967197
+weights (-1, 1, 2, 3, 4, 5, 6, 7) max atom at most 2626697920/4294967197
+weights (-1, -2, -3, 1, 2, 3, -5, 5) max atom at most 2986210660/4294967197
+weights (1, 2, 3, 4, 6, 8, 10, 12) max atom at most 3068143200/4294967197
+weights (1, 2, 4, 8, 16, 32, -1, -2) max atom at most 2822988064/4294967197
+zero or repeated coefficient permits a deterministic test

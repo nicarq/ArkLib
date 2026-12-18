@@ -1,0 +1,29 @@
+import QuotientChecks
+
+#print axioms CompressionQuotient.pairedDimension
+#print axioms CompressionQuotient.observedRank
+#print axioms CompressionQuotient.pairedAction
+#print axioms CompressionQuotient.shiftSpan
+#print axioms CompressionQuotient.mixedShift
+#print axioms CompressionQuotient.lateWidth
+#print axioms CompressionQuotient.shiftRoom
+#print axioms CompressionQuotient.charge
+#print axioms CompressionQuotient.forcedWords
+#print axioms CompressionQuotient.firstCoefficient
+#print axioms CompressionQuotient.leadingTest
+#print axioms CompressionQuotient.affineCarry
+#print axioms CompressionQuotient.openingCredit
+#print axioms CompressionQuotient.annihilatedChunk
+#print axioms CompressionQuotient.separateOpening
+#print axioms CompressionQuotient.independentShifts
+#print axioms CompressionQuotient.universalRankLoss
+#print axioms CompressionQuotient.scalarDegree
+#print axioms CompressionQuotient.scalarDimensions
+#print axioms CompressionQuotient.scalarEmpty
+#print axioms CompressionQuotient.radixSum
+#print axioms CompressionQuotient.constantOpening
+#print axioms CompressionQuotient.splitWeights
+#print axioms CompressionQuotient.stationaryShifts
+#print axioms CompressionQuotient.reducedDeterminant
+#print axioms CompressionQuotient.tripleDegree
+#print axioms CompressionQuotient.tripleBudget

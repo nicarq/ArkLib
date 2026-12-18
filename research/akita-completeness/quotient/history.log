@@ -1,0 +1,49 @@
+rank of all root rows 1 rank of later rows 1 distinct later weights 8
+line 2621440 nonzero entries
+root 6df55371a59ca628d4cb2028e171a46f2b4970b8fe01ca388cd12b3e5f9db2c1
+masks 4490fb0229413610759587ec4be04e15d709f3c6083f6ec38b2dae319ed292fa
+69 positions share one image, all 88 pieces recombine at the helper
+evaluated raw rank 1, digit rank 8, new directions modulo the raw span 7
+raw opening-kernel rank 511, shifts before opening credit 2303
+full and short opening ranks 256 192, total joint shifts 2559
+rank of all root rows 473 rank of later rows 1 distinct later weights 8
+dense 2621440 nonzero entries
+root 26378255b3a7d3e61967ef0ec349ba99e36407dc772399e3addc170b939e7333
+masks 4490fb0229413610759587ec4be04e15d709f3c6083f6ec38b2dae319ed292fa
+69 positions share one image, all 88 pieces recombine at the helper
+evaluated raw rank 1, digit rank 8, new directions modulo the raw span 7
+raw opening-kernel rank 511, shifts before opening credit 2303
+full and short opening ranks 448 384, total joint shifts 2751
+rank of all root rows 473 rank of later rows 1 distinct later weights 6
+six 2621440 nonzero entries
+root 3e765cf04f0d256406d599b0bb91f5ff5dbf8b03c573da243c733b09b48b066d
+masks 4490fb0229413610759587ec4be04e15d709f3c6083f6ec38b2dae319ed292fa
+69 positions share one image, all 88 pieces recombine at the helper
+evaluated raw rank 1, digit rank 6, new directions modulo the raw span 5
+raw opening-kernel rank 511, shifts before opening credit 1791
+full and short opening ranks 448 384, total joint shifts 2239
+rank of all root rows 473 rank of later rows 1 distinct later weights 5
+five 2621440 nonzero entries
+root cb035067bcb4a1998728e4483b9fe984b069a0264c7a4e5f5a07e9b23fcac674
+masks 4490fb0229413610759587ec4be04e15d709f3c6083f6ec38b2dae319ed292fa
+69 positions share one image, all 88 pieces recombine at the helper
+evaluated raw rank 1, digit rank 5, new directions modulo the raw span 4
+raw opening-kernel rank 511, shifts before opening credit 1535
+full and short opening ranks 448 384, total joint shifts 1983
+rank of all root rows 473 rank of later rows 1 distinct later weights 4
+four 2621440 nonzero entries
+root 32156e0ac73dd8797414d23a0b973186534f39d05b8d5fee2f0340730f9ad588
+masks 4490fb0229413610759587ec4be04e15d709f3c6083f6ec38b2dae319ed292fa
+69 positions share one image, all 88 pieces recombine at the helper
+evaluated raw rank 1, digit rank 4, new directions modulo the raw span 3
+raw opening-kernel rank 511, shifts before opening credit 1279
+full and short opening ranks 448 384, total joint shifts 1727
+rank of all root rows 473 rank of later rows 1 distinct later weights 3
+three 2621440 nonzero entries
+root 1fc8a8c2fc5c7b499aace80e8fcbfafd33a250ff164c4b98915b0985dd4c63e2
+masks 4490fb0229413610759587ec4be04e15d709f3c6083f6ec38b2dae319ed292fa
+three projected digit columns, shifts 256 256 225, exact rank 737
+69 positions share one image, all 88 pieces recombine at the helper
+evaluated raw rank 1, digit rank 3, new directions modulo the raw span 2
+raw opening-kernel rank 511, shifts before opening credit 1248
+full and short opening ranks 448 384, total joint shifts 1696
