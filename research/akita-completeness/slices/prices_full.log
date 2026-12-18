@@ -1,0 +1,42 @@
+band, checks, rounded mean, cutoff, endpoint 0 2349609 284064123 1798599205 25387999499
+price digest bcf6a371c12ae737855f32d1753b7c727136dc4d3857e6d2acc3dbfa89fce2ed
+band, checks, rounded mean, cutoff, endpoint 1 2039366 161567111 899288831 13044172542
+price digest 3a14e7609f3f78a49a8ef3ef83be34091d54cc1558fbf3afccdef9a30d9ff416
+band, checks, rounded mean, cutoff, endpoint 2 2481537 121922152 997552192 19264885389
+price digest a3f07238a1a9678b722f3dab0b50fbde8cb4887cb40380b11013f1970ad48917
+band, checks, rounded mean, cutoff, endpoint 3 2488707 116563162 966076681 18977323258
+price digest 047629950e32848cf36189079ad25e1ab49ed05f698f73b4041a10e8d2a127f1
+band, checks, rounded mean, cutoff, endpoint 4 1714765 1342943470 4520386428 31759254375
+price digest 4a86965f35f152a145fd9318da6187bfd92f0429d2edd87c3ec4d1f5cfaf2be7
+checked price inequalities 11073984
+discount 7000/23119
+plan, origin and ppm 126 376411938960 4467
+budget and ppm 126 400 5112
+budget and ppm 126 440 6465
+budget and ppm 126 470 7781
+budget and ppm 126 490 8860
+budget and ppm 126 500 9478
+moment plan, floor, sixth norm, share, ppm 126 0 99 89 9907
+moment plan, floor, sixth norm, share, ppm 126 1 66 85 9986
+plan, origin and ppm 296 376411938960 4480
+budget and ppm 296 400 5128
+budget and ppm 296 440 6490
+budget and ppm 296 470 7816
+budget and ppm 296 490 8907
+budget and ppm 296 500 9532
+moment plan, floor, sixth norm, share, ppm 296 0 92 81 9995
+moment plan, floor, sixth norm, share, ppm 296 1 58 73 9986
+plan, origin and ppm 300 376411938960 4482
+budget and ppm 300 400 5130
+budget and ppm 300 440 6494
+budget and ppm 300 470 7822
+budget and ppm 300 490 8914
+budget and ppm 300 500 9541
+moment plan, floor, sixth norm, share, ppm 300 0 91 80 9984
+moment plan, floor, sixth norm, share, ppm 300 1 57 72 9985
+sufficient undiscounted surcharge norm in billions 188
+plan, origin and ppm blind 502858443440 9779
+budget and ppm blind 503 9788
+budget and ppm blind 504 9857
+budget and ppm blind 505 9927
+budget and ppm blind 506 9997

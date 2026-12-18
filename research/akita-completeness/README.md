@@ -2,6 +2,10 @@
 
 Private research record, updated 18 December 2026. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## L3 at full cell energy and the parity distribution
+
+The [full energy result and weighted assessment](slices/README.md) remove the retained cutoff for all fixed inputs. The [general bound](slices/cost.md) leaves one unknown earlier probability plus 0.5112% at a budget of 400 billion. Under the spanning conditions the test can omit all T2 values by paying the maximum for the remaining four. The [parity bound](slices/collisions.md) controls one low-digit fourth moment over earlier honest draws for three classes. The full excess distribution and L4 remain open at 73,231 bytes.
+
 ## A prefix test without actual images on repeated inputs
 
 The [binary product argument and weighted assessment](unseen/README.md) give all 300 local image comparisons on three restricted classes, including the two examples where an earlier rank test fails identically. The [sixth-moment calculation](unseen/cost.md) also improves the bound for every fixed admitted input with the previous fallback, from 0.9546% to 0.9446% plus the same unknown prefix probability. The distribution of that excess and the L4 extension remain open.

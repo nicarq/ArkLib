@@ -1,0 +1,79 @@
+[
+  {
+    "id": "2026/2321",
+    "title": "Mechanized Proofs of ORAM Correctness, Security, and Failure Bounds",
+    "source_url": "https://eprint.iacr.org/2026/2321",
+    "pdf_sha256": "8143cabecafaddd725484efc7ba5a8bef96c42684f8e70f72bf12e6f2103e9ee",
+    "route": "matched_claim",
+    "query": "Which lattice proofs use hypergeometric interpolation or analytic moment generating functions to estimate the infinity norm of products of sparse polynomials?",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "b40104d44f222fcbefde0ba91743f654ac555af33fdcdbeda1e77acc983e9726",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2321/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=3"
+  },
+  {
+    "id": "2026/156",
+    "title": "Hachi: Efficient Lattice-Based Multilinear Polynomial Commitments over Extension Fields",
+    "source_url": "https://eprint.iacr.org/2026/156",
+    "pdf_sha256": "c7c98591c2576ecd8403d22e63861cb322d2995b0a88f0bc234f161afd5e6a15",
+    "route": "matched_claim",
+    "query": "Which lattice proofs use hypergeometric interpolation or analytic moment generating functions to estimate the infinity norm of products of sparse polynomials?",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "ba18eafa746497e4770be224969353e3aa8e9c5bc169a8f1c85de6d2d79909d2",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/156/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=13"
+  },
+  {
+    "id": "2026/1101",
+    "title": "Tail-Hammer: Optimized Statistics for Anonymous Committees and Applications",
+    "source_url": "https://eprint.iacr.org/2026/1101",
+    "pdf_sha256": "0048407ee39628baf872d73dc0823cecafa97ce6ba34f58eba12fb6eb234c6f5",
+    "route": "matched_claim",
+    "query": "How are failure probabilities from unbounded conditional costs handled using an optimized tail bound or moment truncation?",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "15a2b23df06bcdba0c6179aebecf472d31da34bcbde5562f00943ab8fa95ee39",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/1101/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=9"
+  },
+  {
+    "id": "2026/2456",
+    "title": "On the Expected Number of Iterations in ML-DSA Signing: A Complete Accounting of the Rejection Conditions",
+    "source_url": "https://eprint.iacr.org/2026/2456",
+    "pdf_sha256": "891d54daf979d2225905e1f34197c2c4dec8661c4e0ae8af0d00a7d8812af4d2",
+    "route": "matched_claim",
+    "query": "How do limited independence and bounded moment arguments control rejection sampling tails for honestly generated witnesses?",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "bd3308b2f7844cc5345c0215399ccf7c2aba548cbde023691b5c4d167e66a3cc",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2456/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=9"
+  },
+  {
+    "id": "2026/2456",
+    "title": "On the Expected Number of Iterations in ML-DSA Signing: A Complete Accounting of the Rejection Conditions",
+    "source_url": "https://eprint.iacr.org/2026/2456",
+    "pdf_sha256": "891d54daf979d2225905e1f34197c2c4dec8661c4e0ae8af0d00a7d8812af4d2",
+    "route": "matched_claim",
+    "query": "How do limited independence and bounded moment arguments control rejection sampling tails for honestly generated witnesses?",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "f19e028a30aa7bf117997898cdf0e02e04aad803ba5a43be0e80fb886a2be37a",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2456/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=11"
+  },
+  {
+    "id": "2026/1996",
+    "title": "One More A: Sharper Tails Without Scaling",
+    "source_url": "https://eprint.iacr.org/2026/1996",
+    "pdf_sha256": "934ef899a101e74543e8b77b4776afe78bb269664eab9b43e3542113b23eb88e",
+    "route": "matched_claim",
+    "query": "What sharp concentration bounds use negative dependence or sampling without replacement to bound the tails of signed fixed Hamming weight polynomials?",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "f9657c55f56e4ce7421127fca349c9c97747c0d80a5381b47594c4313db40a1e",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/1996/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=12"
+  },
+  {
+    "id": "2026/1983",
+    "title": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+    "source_url": "https://eprint.iacr.org/2026/1983",
+    "pdf_sha256": "f35c9a3ae56b515789ab8ce90267d34f60785454ef0c75bfcf1470712278d5b5",
+    "route": "matched_claim",
+    "query": "What sharp concentration bounds use negative dependence or sampling without replacement to bound the tails of signed fixed Hamming weight polynomials?",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "d9a5f93c07c8abb53e68a6ec617c8d173a29271a7b1b384870332bcf7babb117",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=165"
+  }
+]

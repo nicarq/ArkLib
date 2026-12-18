@@ -1,0 +1,35 @@
+separate minimum pair and quadruple weights 1192 800 checks 960511f0c3b4372442a74b713616f2ae8b8c1d507cd5692ee18aac0e338110f7
+separate fixed prefix cost and conditional ppm 377341491724 4389
+separate 126 prefix cost and excess 383764349116 7352410156
+separate 296 prefix cost and excess 377201672645 789733685
+separate blind prefix cost and excess 502858443440 0
+two minimum pair and quadruple weights 1108 728 checks b004dee73463f866491117a2a96a0a1bca34bfdeaa273b2a74dee4773cc3e0e0
+two fixed prefix cost and conditional ppm 377243747269 4382
+two 126 prefix cost and excess 384321365054 7909426094
+two 296 prefix cost and excess 376533997544 122058584
+two blind prefix cost and excess 502858443440 0
+two 300 prefix cost and excess 376411938960 0
+repeat minimum pair and quadruple weights 1176 792 checks 2855a411d6c58fdc2c1adc783c9ebb97585c4591c925f954740be6230860594f
+repeat fixed prefix cost and conditional ppm 373949754278 4311
+repeat 126 prefix cost and excess 380016292968 3604354008
+repeat 296 prefix cost and excess 377399251218 987312258
+repeat blind prefix cost and excess 502858443440 0
+repeat 300 prefix cost and excess 376411938960 0
+constant minimum pair and quadruple weights 1220 832 checks 32ba08ddc4a9f18898ab7fdd3e94518bf58040296025bfe748f90edd9c39f550
+constant fixed prefix cost and conditional ppm 372293512152 4283
+constant 126 prefix cost and excess 378937910725 2525971765
+constant 296 prefix cost and excess 376115027891 -296911069
+constant blind prefix cost and excess 503042937720 184494280
+constant 300 prefix cost and excess 376596433240 184494280
+alternating minimum pair and quadruple weights 1284 824 checks c6c6768fdfc0f418bdc0a54b477faaf50e9ad39f252d35f126f074135536f921
+alternating fixed prefix cost and conditional ppm 376720647579 4398
+alternating 126 prefix cost and excess 382367271133 5955332173
+alternating 296 prefix cost and excess 376335939057 -75999903
+alternating blind prefix cost and excess 503419807910 561364470
+alternating 300 prefix cost and excess 376973303430 561364470
+field minimum pair and quadruple weights 1272 864 checks cffc4c9a62934c2d5a984e82cb178919215216716ae8880c42296683d45a00b0
+field fixed prefix cost and conditional ppm 377859011481 4435
+field 126 prefix cost and excess 383548584370 7136645410
+field 296 prefix cost and excess 377985835477 1573896517
+field blind prefix cost and excess 504849682583 1991239143
+field 300 prefix cost and excess 378403178103 1991239143

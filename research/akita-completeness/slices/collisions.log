@@ -1,0 +1,13 @@
+binary packing ranks checked by direct cyclic multiplication 129
+ordered differences checked on lengths 4 through 12
+T1 initial row and full-rank blocks (68, (24, 25, 26, 27)) (69, (24, 25, 26, 28)) (70, (24, 26, 27, 28)) (71, (25, 26, 27, 28)) (72, (24, 25, 26, 27))
+paired repairs, whole words and unavailable rows checked
+small-mask orthogonality checks and negative controls for reused inputs
+common low-digit variation checked on seven odd moduli
+pre-transfer rank exceptions periodic <2^-4083, dense <2^-4083, bands <2^-249
+subset size, lower rank and count 2 [(32, 128), (48, 256), (64, 512), (72, 1024), (76, 2048), (78, 4096), (79, 8192), (80, 16384)]
+subset size, lower rank and count 4 [(16, 64), (32, 8064), (48, 64512), (56, 4096), (60, 8192), (62, 16384), (63, 32768), (64, 257024), (68, 32768), (70, 65536), (71, 131072), (72, 1136640), (74, 262144), (75, 524288), (76, 4632576), (77, 2097152), (78, 17653760), (79, 60473344), (80, 87392256)]
+blocks, rounded norm x 10^15, rounded risk x 10^26 2 359122184620581 928598651269913835125
+blocks, rounded norm x 10^15, rounded risk x 10^26 3 300035298847 648169041491174
+blocks, rounded norm x 10^15, rounded risk x 10^26 4 250904787 453274693
+blocks, rounded norm x 10^15, rounded risk x 10^26 5 209823 317

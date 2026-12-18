@@ -1,0 +1,29 @@
+import Slices
+
+#print axioms AkitaSlices.exchange
+#print axioms AkitaSlices.moveMass
+#print axioms AkitaSlices.hingeExpansion
+#print axioms AkitaSlices.hingeOrder
+#print axioms AkitaSlices.deletionChord
+#print axioms AkitaSlices.layerWeight
+#print axioms AkitaSlices.badPlacement
+#print axioms AkitaSlices.partialAverage
+#print axioms AkitaSlices.parityCenter
+#print axioms AkitaSlices.derivativeCount
+#print axioms AkitaSlices.blockExponent
+#print axioms AkitaSlices.fourth
+#print axioms AkitaSlices.takePositive
+#print axioms AkitaSlices.shifted
+#print axioms AkitaSlices.adjustedVariance
+#print axioms AkitaSlices.weightedPrice
+#print axioms AkitaSlices.floorDiscount
+#print axioms AkitaSlices.chargeCell
+#print axioms AkitaSlices.clipped
+#print axioms AkitaSlices.noImages
+#print axioms AkitaSlices.generalBudget
+#print axioms AkitaSlices.orthogonalCollision
+#print axioms AkitaSlices.flipCharacter
+#print axioms AkitaSlices.chargePair
+#print axioms AkitaSlices.parityReserve
+#print axioms AkitaSlices.transferredVariance
+#print axioms AkitaSlices.recoverShort
