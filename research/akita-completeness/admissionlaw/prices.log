@@ -1,0 +1,8 @@
+inner-law fourth moment per million 22797085
+universal {'limit': 25033103, 'coarse_ppb': 647542, 'orbit_slope_per_million': 150, 'second_center': 25029000}
+correlated {'pass_lower_ppm': 1976, 'exhaustion_upper_ppb': 302239}
+{'energy': 24900000, 'method': 'mean', 'pass_lower_1e12': 5131784258, 'exhaustion_upper_ppb': 1}
+{'energy': 24980000, 'method': 'mean', 'pass_lower_1e12': 1958874328, 'exhaustion_upper_ppb': 325087}
+{'energy': 25000000, 'method': 'orbit', 'pass_lower_1e12': 1791793192, 'exhaustion_upper_ppb': 645318}
+{'energy': 25033103, 'method': 'orbit', 'pass_lower_1e12': 1791598448, 'exhaustion_upper_ppb': 645834}
+{'energy': 25033104, 'method': 'mean', 'pass_lower_1e12': 0, 'exhaustion_upper_ppb': 1000000000}

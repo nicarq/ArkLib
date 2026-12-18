@@ -1,0 +1,37 @@
+import AdmissionLaw
+
+#print axioms AkitaAdmissionLaw.orthogonalSigns
+#print axioms AkitaAdmissionLaw.averagedGram
+#print axioms AkitaAdmissionLaw.orbitHit
+#print axioms AkitaAdmissionLaw.orbitMass
+#print axioms AkitaAdmissionLaw.symmetricHinge
+#print axioms AkitaAdmissionLaw.hingeExcess
+#print axioms AkitaAdmissionLaw.chordCap
+#print axioms AkitaAdmissionLaw.signPair
+#print axioms AkitaAdmissionLaw.fourthToFirst
+#print axioms AkitaAdmissionLaw.cutFirst
+#print axioms AkitaAdmissionLaw.lowerSide
+#print axioms AkitaAdmissionLaw.fourthBudget
+#print axioms AkitaAdmissionLaw.combineTests
+#print axioms AkitaAdmissionLaw.gateFloor
+#print axioms AkitaAdmissionLaw.squareStep
+#print axioms AkitaAdmissionLaw.exhaustion
+#print axioms AkitaAdmissionLaw.fixedInput
+#print axioms AkitaAdmissionLaw.tilted
+#print axioms AkitaAdmissionLaw.geomIdentity
+#print axioms AkitaAdmissionLaw.tangent
+#print axioms AkitaAdmissionLaw.chargeSelection
+#print axioms AkitaAdmissionLaw.jointLoss
+#print axioms AkitaAdmissionLaw.averageLoss
+#print axioms AkitaAdmissionLaw.gramTrace
+#print axioms AkitaAdmissionLaw.finiteFourth
+#print axioms AkitaAdmissionLaw.weightedCut
+#print axioms AkitaAdmissionLaw.weightedHinge
+#print axioms AkitaAdmissionLaw.averagedFloor
+#print axioms AkitaAdmissionLaw.hingeMonotone
+#print axioms AkitaAdmissionLaw.exchange
+#print axioms AkitaAdmissionLaw.rectangleBudget
+#print axioms AkitaAdmissionLaw.lightColumn
+#print axioms AkitaAdmissionLaw.rowCost
+#print axioms AkitaAdmissionLaw.adaptiveBudget
+#print axioms AkitaAdmissionLaw.partitionCost

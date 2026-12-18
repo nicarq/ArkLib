@@ -1,0 +1,82 @@
+{
+  "spread0": {
+    "energy": 24919398,
+    "method": "cantelli",
+    "pass_lower_1e12": 208277168920,
+    "exhaustion_upper_ppb": 1,
+    "diag": 56376175366144,
+    "cross": 283983333484544,
+    "sqrt_cross_floor": 16851805,
+    "region": false
+  },
+  "aligned0": {
+    "energy": 24919398,
+    "method": "cut",
+    "pass_lower_1e12": 4441450529,
+    "exhaustion_upper_ppb": 13,
+    "diag": 606581806026136576,
+    "cross": 2725403288242973696,
+    "sqrt_cross_floor": 1650879549,
+    "region": false
+  },
+  "spread28": {
+    "energy": 25038566,
+    "method": "cut",
+    "pass_lower_1e12": 2771116535,
+    "exhaustion_upper_ppb": 11580,
+    "diag": 56943935844352,
+    "cross": 287501014141952,
+    "sqrt_cross_floor": 16955854,
+    "region": true
+  },
+  "aligned28": {
+    "energy": 25038566,
+    "method": "cut",
+    "pass_lower_1e12": 4085217238,
+    "exhaustion_upper_ppb": 53,
+    "diag": 610929011206724608,
+    "cross": 2750910258871863296,
+    "sqrt_cross_floor": 1658586825,
+    "region": true
+  },
+  "spread150": {
+    "energy": 25557798,
+    "method": "mean",
+    "pass_lower_1e12": 0,
+    "exhaustion_upper_ppb": 1000000000,
+    "diag": 59680955183104,
+    "cross": 302283207032832,
+    "sqrt_cross_floor": 17386293,
+    "region": false
+  },
+  "aligned150": {
+    "energy": 25557798,
+    "method": "cut",
+    "pass_lower_1e12": 2726158604,
+    "exhaustion_upper_ppb": 13929,
+    "diag": 631343721591774208,
+    "cross": 2865887367863447552,
+    "sqrt_cross_floor": 1692893194,
+    "region": true
+  },
+  "replayed_projection": {
+    "energy": 30141300,
+    "method": "mean",
+    "pass_lower_1e12": 0,
+    "exhaustion_upper_ppb": 1000000000,
+    "diag": 237056455022848,
+    "cross": 284317310615040,
+    "sqrt_cross_floor": 16861711,
+    "region": false
+  },
+  "main_without_suffix": {
+    "energy": 31217903,
+    "method": "mean",
+    "pass_lower_1e12": 0,
+    "exhaustion_upper_ppb": 1000000000,
+    "diag": 234921053810432,
+    "cross": 288797246642432,
+    "sqrt_cross_floor": 16994035,
+    "region": false
+  }
+}

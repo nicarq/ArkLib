@@ -1,0 +1,57 @@
+[
+  {
+    "id": "2026/2964",
+    "title": "LatPRE: Compact Lattice-Based Proxy Re-Encryption with Security against Honest Re-Encryption Attacks",
+    "source_url": "https://eprint.iacr.org/2026/2964",
+    "pdf_sha256": "791785bf1af52aef3a6f84213a3542f398a9bf7e19c5874b81ec7d26e7d45c65",
+    "route": "matched_claim",
+    "query": "Signed permutation isotropy and ring automorphisms preserve the operator norm of challenges negacyclic rotation root of unity",
+    "snapshot": "dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6",
+    "claim_id": "d776b728438d2970dd15df263e7f961d863dedded6d8b1512bde458f73278982",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2964/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=9"
+  },
+  {
+    "id": "2025/1025",
+    "title": "Secure Noise Sampling for Differentially Private Collaborative Learning",
+    "source_url": "https://eprint.iacr.org/2025/1025",
+    "pdf_sha256": "ea7f3a14ddbff6214bad0a1550b2d42e2a81b9a4d01051e41841d6b0ac575d4f",
+    "route": "matched_claim",
+    "query": "Hadamard matrix of orthogonal signs averaging over sign patterns to preserve squared Euclidean norm",
+    "snapshot": "dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6",
+    "claim_id": "2022a06c6c223634253c79780a972bdc54ba99da8f66a61d699e95ff921c9d77",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2025/1025/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=34"
+  },
+  {
+    "id": "2026/398",
+    "title": "Orthus: Practical Sublinear Batch-Verification of Lattice Relations from Standard Assumptions",
+    "source_url": "https://eprint.iacr.org/2026/398",
+    "pdf_sha256": "64b1b3779121b8f56c456f19ee602d6f4ad5da88ea1335ae5db7274c9beb28a2",
+    "route": "matched_claim",
+    "query": "Fourth moment lower bound absolute first moment Paley Zygmund anti-concentration norm random projections",
+    "snapshot": "dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6",
+    "claim_id": "68e59ce3b8ab7a1196bb03204f111960e83b42a8ccc87b9e3bd7007d3a103c1c",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/398/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=47"
+  },
+  {
+    "id": "2026/2146",
+    "title": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections",
+    "source_url": "https://eprint.iacr.org/2026/2146",
+    "pdf_sha256": "7ab7fb91cc76514cd78692dc2b271e86033dbb10a3dbdee40c8e3c880fc52b93",
+    "route": "matched_claim",
+    "query": "Positive part tail comparison Rademacher weighted sums using convex order replacing bounded variables with endpoints",
+    "snapshot": "dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6",
+    "claim_id": "df50ae75add40e9ef5772a70cff09dca3b922a77e63b4b96c5f54daf2a084eba",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2146/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=27"
+  },
+  {
+    "id": "2026/2456",
+    "title": "On the Expected Number of Iterations in ML-DSA Signing: A Complete Accounting of the Rejection Conditions",
+    "source_url": "https://eprint.iacr.org/2026/2456",
+    "pdf_sha256": "891d54daf979d2225905e1f34197c2c4dec8661c4e0ae8af0d00a7d8812af4d2",
+    "route": "matched_claim",
+    "query": "High probability bounds for binomial Rademacher sums with fixed support sparse distribution convex order finite population",
+    "snapshot": "dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6",
+    "claim_id": "f19e028a30aa7bf117997898cdf0e02e04aad803ba5a43be0e80fb886a2be37a",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2456/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=11"
+  }
+]

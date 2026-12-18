@@ -1,0 +1,7 @@
+DP shell, carry-free seventh power, hinge and all binary offsets
+Full 98-bit colex prefix matched signed bit-order counting.
+128 odd frequencies, 127 integer differences, 64 Walsh products
+mixed orbit 1777558 2731162 3911488
+orbit with identical rows and masks 0 2558864 29024000
+three exact 256-sign cut checks, including zero lower-tail probability
+2^-170 threshold for the mean calculation 24314375, Lean ceiling in ppb 645836
