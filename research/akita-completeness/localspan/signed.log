@@ -1,0 +1,4 @@
+Four-plane windows by slot [(0, 0), (1, 0), (1, 5), (2, 2), (3, 0), (4, 0), (4, 4), (5, 1), (6, 0), (6, 6), (7, 3)]
+Disjoint moves per 4096 digit windows, ordinary and carry 1024 798
+Disjoint pairs per word at least 819986333 both signs and minors below 2^-71
+Revised comparison cost after selection below 2^-70, inside 2^-30

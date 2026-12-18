@@ -1,0 +1,9 @@
+Ranks 5 through 472. All 468 partitions keep all 640 matches and no singleton class.
+Rank, multiplicity range 5 204 205
+Rank, multiplicity range 10 2 203
+Rank, multiplicity range 11 93 94
+Rank, multiplicity range 128 2 73
+Rank, multiplicity range 461 2 13
+Rank, multiplicity range 472 2 11
+Ranks 461 through 1024. Distinct 4096 powers in both factors. Every exponent occurs on the tail.
+Together the constructions cover 1020 ranks.

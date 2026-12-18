@@ -2,6 +2,10 @@
 
 Private research record, updated 18 December 2026. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## L3 from the positions the prover reads
+
+The [local rank argument](localspan/README.md) gives examples at **every root rank from 1 to 1,024**. The [rank-one construction](localspan/examples.md#one-to-four-dimensions) uses a single setup image and its negative. Two different [carry patterns](localspan/signed.md) suffice to handle the dependence. Constant and alternating signs still fail this test. For the stated input conditions the joint probability of reaching L3 and exhausting its 4,096 proposals is at most **0.8998%** with all 57 marks and **0.9567%** with up to two missing. The earlier global rank condition alone with activity and tail span gives **3.6145%**. These bounds use the ideal experiment and the unchanged 73,231-byte schedule. General witnesses, the law after selection and L4 remain open.
+
 ## L3 without a separate compression test
 
 The [quotient argument](quotientmix/README.md) removes the additive compression failure term for all fixed inputs satisfying the root activity, tail span and combined rank deficit conditions. On the ideal shared setup the joint probability of reaching L3 and exhausting 4,096 proposals is at most **0.9116%** when all 57 relevant early rows are marked, **0.9691%** with up to two missing and **3.6522%** with only the root conditions. The [examples](quotientmix/README.md#a-family-missed-by-the-earlier-test-on-every-draw) fail every earlier correction threshold on every draw. The 73,231-byte proof stays fixed. The unrestricted root case and transport through L4 are open.

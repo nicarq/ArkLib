@@ -1,0 +1,112 @@
+[
+  {
+    "id": "2026/622",
+    "title": "Locally Computable High Independence Hashing",
+    "source_url": "https://eprint.iacr.org/2026/622",
+    "pdf_sha256": "4a54a528764b1ca6b481a7bd0555a25431296efee8a259e31479dedcf6ec9458",
+    "route": "matched_claim",
+    "query": "rank of random matrices with dependent rows from linear codes, information sets, limited independence and rank concentration",
+    "snapshot": "dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6",
+    "claim_id": "3485ec5686c8183627feed8ccb68afa2863a6e8b463976e80d6eb66b0622293d",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/622/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=10"
+  },
+  {
+    "id": "2026/2841",
+    "title": "SEC: One-Share Everywhere-Short Secret Sharing from Lossless Expanders",
+    "source_url": "https://eprint.iacr.org/2026/2841",
+    "pdf_sha256": "ccc0ab2197a1e2891c6ceeee2f0f337336696222b1c56571e1f6912fab42916c",
+    "route": "matched_claim",
+    "query": "lossless rank condensers preserving subspaces under projections, erasures and restrictions",
+    "snapshot": "dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6",
+    "claim_id": "56005ae8c18082db3f0da44815cc6bb336cb38f3df0351f76b203a10ea6bbc96",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2841/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=10"
+  },
+  {
+    "id": "2025/368",
+    "title": "Polynomial Secret Sharing Schemes and Algebraic Matroids",
+    "source_url": "https://eprint.iacr.org/2025/368",
+    "pdf_sha256": "f36aa562ff27b4f051d6c4e6514a49de236ab15420961eaa5d7d3e5ea806b887",
+    "route": "matched_claim",
+    "query": "how can one bound min entropy of a projection conditioned on linear observations using a matroid independent set or rank?",
+    "snapshot": "dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6",
+    "claim_id": "40bb3335ece5d6f604296a0f835dd27d166233bce57bc3a1ded5566597ac9680",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2025/368/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=42"
+  },
+  {
+    "id": "2026/1071",
+    "title": "Event Algebras and Applications to Cryptography",
+    "source_url": "https://eprint.iacr.org/2026/1071",
+    "pdf_sha256": "5a24babf53e88c9e7b49329300bbde276ebfd9e30eea37316486f3a5a95ab272",
+    "route": "matched_claim",
+    "query": "probability inequalities for limited independence using fractional covers, subadditivity and Shearer entropy",
+    "snapshot": "dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6",
+    "claim_id": "c9dfa2c526fbc290b8532f42cbf4f8b23f067532421a969ffe60cf95712b56ff",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/1071/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=37"
+  },
+  {
+    "id": "2023/246",
+    "title": "Fixing and Mechanizing the Security Proof of Fiat-Shamir with Aborts and Dilithium",
+    "source_url": "https://eprint.iacr.org/2023/246",
+    "pdf_sha256": "2fa5598eb8689831a7dd7ff88584132ec9da6172015d20e760a93707d4563e9a",
+    "route": "matched_claim",
+    "query": "bounds on the rank of a matrix modulo an arbitrary fixed subspace when entries have low entropy",
+    "snapshot": "dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6",
+    "claim_id": "33dc51c2045c32012dc48106f1c358e69bfd2764312899baf540ff413b3f4303",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2023/246/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=34"
+  },
+  {
+    "id": "2023/1124",
+    "title": "An Algebraic Approach to Circulant Column Parity Mixers",
+    "source_url": "https://eprint.iacr.org/2023/1124",
+    "pdf_sha256": "840dbdc9242ac64759cfa9269873e3cbeafc387363054a4b875dec5ecc95c28a",
+    "route": "matched_claim",
+    "query": "circulant rank of shifted vectors sparse generators and Vandermonde matrices row shifts",
+    "snapshot": "dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6",
+    "claim_id": "236fc81b7782d3135c126fae27deb9526c11eead71a5136064cbc6ad645c703d",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2023/1124/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=3"
+  },
+  {
+    "id": "2025/1761",
+    "title": "Automated Proof for Quadratic Functional Encryption: Finding Attacks and New Constructions",
+    "source_url": "https://eprint.iacr.org/2025/1761",
+    "pdf_sha256": "87e4c1910414da8df7c88c3bf3599c23f5ec7420243a6a8d04eeab6f9ecb8f11",
+    "route": "matched_claim",
+    "query": "Schwartz Zippel with dependent variables non uniform worst conditional min entropy",
+    "snapshot": "dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6",
+    "claim_id": "bee66e2d79e52733e2d00ff3da46ecbe2003b533fc253a4052d46e74617f324b",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2025/1761/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=26"
+  },
+  {
+    "id": "2026/2891",
+    "title": "Multiparty Computation with Minimal Overhead without Circuit Transformation",
+    "source_url": "https://eprint.iacr.org/2026/2891",
+    "pdf_sha256": "0986e900967265fd07745870dd86e05c764d65f4086af535ff11c6f87811af57",
+    "route": "matched_claim",
+    "query": "structured random Toeplitz matrix rank universal hashing cyclic block convolution rank random minors",
+    "snapshot": "dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6",
+    "claim_id": "189867b33abaddca7903c520cbcdf1d31151f0946a461e4d35cb18bc0d760826",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2891/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=12"
+  },
+  {
+    "id": "2023/1369",
+    "title": "Ramp hyper-invertible matrices and their applications to MPC protocols",
+    "source_url": "https://eprint.iacr.org/2023/1369",
+    "pdf_sha256": "5b2df4d003a76c2667b35ae5d543088d112750981c66ce19e7af8cc14f17cf88",
+    "route": "matched_claim",
+    "query": "superregular Toeplitz matrices maximum distance profile convolutional codes minors",
+    "snapshot": "dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6",
+    "claim_id": "c870a1e30e613a43916974097ac0c453619b52c33e0b50cc70f379c2e72d63f0",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2023/1369/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=12"
+  },
+  {
+    "id": "2025/008",
+    "title": "A Survey of Interactive Verifiable Computing: Utilizing Randomness in Low-Degree Polynomials",
+    "source_url": "https://eprint.iacr.org/2025/008",
+    "pdf_sha256": "998cc1510c67f5a3f40cdecc79c96858216795d0bd4a99f79a3cd418983ef193",
+    "route": "matched_claim",
+    "query": "finite field Schwartz Zippel lemma polynomial zero probability over correlated random variables",
+    "snapshot": "dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6",
+    "claim_id": "87b6a3f5b39f79738fabecc6a34dbde2cad39c918afc68aa12dbb1a18e12280a",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2025/008/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=14"
+  }
+]

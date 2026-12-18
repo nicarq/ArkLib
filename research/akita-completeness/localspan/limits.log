@@ -1,0 +1,14 @@
+Qualifying periods for unrestricted columns 50 11 13 14 15 17 18 19 21 22 23 25 26 27 28 29 30 31 33 34 35 36 37 38 39 41 42 43 44 45 46 47 49 50 51 52 53 54 55 57 58 59 60 61 62 63 65 66 67 68 69
+Short window periods up to eleven with initial rank at most nine 5 7 9 11
+Consecutive window, distinct image indices, total degree per sign 108 461 75
+Auxiliary residues, independent images, upper loss exponent [77, 78, 79] 24 -206
+Block, anchor, row, first, last, count 6 862 102 139 148 10
+Block, anchor, row, first, last, count 7 864 102 160 170 11
+Block, anchor, row, first, last, count 8 959 106 182 191 10
+Block, anchor, row, first, last, count 9 961 106 203 212 10
+Maximum rows for one comparison 57 two-mask collision below 2^-14365
+Previous inputs. Unused gain 20, margin 393174
+Omissions, unused rank, four minimum gaps 1 20 40 24 38 36
+Omissions, unused rank, four minimum gaps 2 32 44 28 42 28
+Full output. Hankel rank cap 39, margin 544 one variation below 2^-160
+Unsigned comparison costs after selection below 2^-119. Proof 73231 bytes.

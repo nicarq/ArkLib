@@ -1,0 +1,8 @@
+centers, widths, counts and exponent [(25150, 2000, 5, 4), (25400, 2000, 4, 4), (20600, 1900, 5, 4), (20350, 1900, 5, 4), (34900, 1900, 4, 4)]
+Per side, unrounded arithmetic ceiling per trillion, ppm 0 155289620104 155290
+Per side, unrounded arithmetic ceiling per trillion, ppm 7 8997560100 8998
+Width, initial, missing, choices, min/max ppm, within 1 percent 128 57 0 1 8998 8998 1
+Width, initial, missing, choices, min/max ppm, within 1 percent 128 57 1 57 9086 9232 57
+Width, initial, missing, choices, min/max ppm, within 1 percent 128 57 2 1596 9232 9567 1596
+Width, initial, missing, choices, min/max ppm, within 1 percent 128 57 3 29260 9417 10063 29135
+Width, initial, missing, choices, min/max ppm, within 1 percent 128 27 3 2925 26302 36145 0
