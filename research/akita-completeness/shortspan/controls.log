@@ -1,0 +1,4 @@
+overlaps by nonzero lag [(32, 32), (64, 32), (96, 32)]
+direct digit sums including the coincident frequency-64 case
+pointwise frequency-four loss fails, five-column dependence, binary packing collision
+exhaustive setup-dependent offsets, sum of kernel sizes 6016

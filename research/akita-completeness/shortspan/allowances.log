@@ -1,0 +1,25 @@
+trace limit, combined input energy, high center 58701704127368 531243 1074
+harmonic second and fourth bounds 327840 318615718912
+capacities 79418482938740 79418482938740 77309988534490 77309988534490 77309988534490
+band, checks, rounded mean, cutoff, endpoint 0 2336703 323539956 1949991528 26271009168
+price digest c6691f608c17827d98354a8be78260048e2e3c254a9e358de07dcb69bec9d040
+band, checks, rounded mean, cutoff, endpoint 1 2029043 189819679 997468331 13674480990
+price digest bcc1c3a82ac51d107571aa0a64615766b113991bcd2402d56a4e9ecc1b1bb3ee
+band, checks, rounded mean, cutoff, endpoint 2 2468631 144830468 1100352540 20014970312
+price digest 516218a3256e55dbd18a99ebb8ee2cdd431209a9c6a058c1dbc59840cbf68f0d
+band, checks, rounded mean, cutoff, endpoint 3 2475801 138823778 1066530635 19720491891
+price digest 106d603f80353bbfdc6e487e5a08397cfbff3b4fd51e0caa57d7184b33f90253
+band, checks, rounded mean, cutoff, endpoint 4 1811113 773805362 2960083418 24965559662
+price digest 26f4f5f93fa9762453a77e92928038caebf450b3c1a809e7712dd0de71410875
+price checks 11121291
+baseline 496724611008
+images, budget, excess, risk per trillion, ppm 300 496724611008 0 8814124015 8815
+images, budget, excess, risk per trillion, ppm 296 496724611008 0 8802345387 8803
+images, budget, excess, risk per trillion, ppm 296 500000000000 3275388992 9003298487 9004
+images, budget, excess, risk per trillion, ppm 296 510000000000 13275388992 9659503230 9660
+images, budget, excess, risk per trillion, ppm 296 514000000000 17275388992 9941686359 9942
+images, budget, excess, risk per trillion, ppm 126 496724611008 0 8730790000 8731
+images, budget, excess, risk per trillion, ppm 126 500000000000 3275388992 8928019276 8929
+images, budget, excess, risk per trillion, ppm 126 510000000000 13275388992 9571063636 9572
+images, budget, excess, risk per trillion, ppm 126 514000000000 17275388992 9847092091 9848
+negative control, 296 images at 515 billion, ppm 10015

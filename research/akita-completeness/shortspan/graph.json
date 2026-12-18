@@ -1,0 +1,79 @@
+[
+  {
+    "id": "2026/1182",
+    "title": "Fast Bounded-Independence Functions and Their Duals",
+    "source_url": "https://eprint.iacr.org/2026/1182",
+    "pdf_sha256": "47cb90bd7ca2ae6544404d689b0e9e6c12bb531e136325396942963cd0918051",
+    "route": "matched_claim",
+    "query": "four-wise independence linear codes dual distance random projections moment bounds",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "db76baf3ac1ee3531b300b3917d5a4cda9e6ef851273a2b7ee9eefe89e92e802",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/1182/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=17"
+  },
+  {
+    "id": "2026/622",
+    "title": "Locally Computable High Independence Hashing",
+    "source_url": "https://eprint.iacr.org/2026/622",
+    "pdf_sha256": "4a54a528764b1ca6b481a7bd0555a25431296efee8a259e31479dedcf6ec9458",
+    "route": "matched_claim",
+    "query": "affine sampler k-wise independent small bias sets fourth moment Fourier bounded independence",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "52cd6d65bcd8c396bb8c346ddd396a6a97e06be807aac0d8f79554cdbd2d89f2",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/622/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=9"
+  },
+  {
+    "id": "2026/3216",
+    "title": "Exact weight enumerators of binary linear codes in polynomial space",
+    "source_url": "https://eprint.iacr.org/2026/3216",
+    "pdf_sha256": "ccd6024ea96e381c850f9a29fd046ebbfbf90290109da0ee1ff0a448a297fdc3",
+    "route": "matched_claim",
+    "query": "rank random binary circulant matrices cyclic codes Hamming weight polynomial multiplicity",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "0e4cb37d9e00fccba3d42154b8230f4cf8f141e63de539e39a2fbdda6a7f00bd",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/3216/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=2"
+  },
+  {
+    "id": "2023/1124",
+    "title": "An Algebraic Approach to Circulant Column Parity Mixers",
+    "source_url": "https://eprint.iacr.org/2023/1124",
+    "pdf_sha256": "840dbdc9242ac64759cfa9269873e3cbeafc387363054a4b875dec5ecc95c28a",
+    "route": "matched_claim",
+    "query": "rank random binary circulant matrices cyclic codes Hamming weight polynomial multiplicity",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "236fc81b7782d3135c126fae27deb9526c11eead71a5136064cbc6ad645c703d",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2023/1124/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=3"
+  },
+  {
+    "id": "2024/503",
+    "title": "Weakly Super-Invertible Matrices and Constant Communication Dishonest Majority MPC",
+    "source_url": "https://eprint.iacr.org/2024/503",
+    "pdf_sha256": "33e71273ad1ff7e8986e875deb2cba1d747bcb0ce54d81b221ac85df37e8e948",
+    "route": "matched_claim",
+    "query": "independence sparse coordinates invertible submatrices orthogonal arrays",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "d8a6b22884b9ecea801c2e48016f44922d5fa44cfae9e6438c269140cf5064a0",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2024/503/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=41"
+  },
+  {
+    "id": "2026/156",
+    "title": "Hachi: Efficient Lattice-Based Multilinear Polynomial Commitments over Extension Fields",
+    "source_url": "https://eprint.iacr.org/2026/156",
+    "pdf_sha256": "c7c98591c2576ecd8403d22e63861cb322d2995b0a88f0bc234f161afd5e6a15",
+    "route": "matched_claim",
+    "query": "multilinear polynomial evaluation low degree character sums affine combinations",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "2bb030e8f5a3b9a4d775c9d655b01b23e3c68e9063e27beaee117be9d5158b59",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/156/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=21"
+  },
+  {
+    "id": "2026/2454",
+    "title": "Local Leakage Resilience of Shamir Secret Sharing: Below Half Threshold Rate",
+    "source_url": "https://eprint.iacr.org/2026/2454",
+    "pdf_sha256": "8fb0777cedd909012cd7baf6aa62640a2f1288cb4847a9887a93228d0de2ebce",
+    "route": "matched_claim",
+    "query": "read k families Finner inequality generalized Hölder inequality products dependent random variables",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "48193848bea116c5b32927fbc5ceb578297c4a8024c87fb76b6cc7644e9197b7",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2454/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=25"
+  }
+]

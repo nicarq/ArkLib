@@ -2,6 +2,10 @@
 
 Private research record, updated 18 December 2026. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## Two rotation tests before the L2 search
+
+The [rotation bounds and weighted assessment](shortspan/README.md) reduce the remaining L3 event on the 300-image classes to one trace ceiling and one signed pair floor. The [opening estimate](shortspan/openings.md) uses four coordinates at a time. The [frequency estimate](shortspan/modes.md) counts repeated input digits. The [L3 bound](shortspan/cost.md) is 0.8815% plus the unknown probability of reaching L2 with either test failing. The rank-56 example needs four additional image prices. Seven fixed reconstructions pass both rotation tests. The extension to all honest inputs and L4 remains open at 73,231 bytes.
+
 ## Low and carried middle digits on the same proposal
 
 The [joint moment estimate and weighted assessment](characters/README.md) remove the low-digit estimates from the remaining test on several classes, including a [dense rank-56 input](characters/rows.md#a-dense-rank-56-family-member). The [mixed moment exception](characters/law.md) costs less than 0.42 parts per million over all columns. The [per-column method](characters/cost.md#combining-both-bounds-for-an-arbitrary-fixed-root) keeps the earlier general allowance and uses new estimates where a local rank test succeeds. All seven example prefixes pass the remaining limits. The probability of exceeding those limits and the L4 extension remain open. The proof stays at 73,231 bytes.
