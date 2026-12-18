@@ -1,0 +1,12 @@
+distinct rows, rank in each factor, combined deficit 1024 1003 42
+dependent 2621440 nonzero entries
+root c4db7749c9d2154899887b202c9a18d217c27dad6e45fa1404eb1f38579afbdc
+masks 4490fb0229413610759587ec4be04e15d709f3c6083f6ec38b2dae319ed292fa
+sign 983270775, start 18, 60 nonzero leading minors
+sign 983270775, start 132, 60 nonzero leading minors
+sign 3311696422, start 18, 60 nonzero leading minors
+sign 3311696422, start 132, 60 nonzero leading minors
+21 relations over 2048 coefficients, 11264 T0 slots, nonzero openings
+512 T1 input slots, 40960 bits, shifted offset fails
+four block 29 outputs, 32 packed energy identities
+polynomial variant, root unchanged, nonzero high response change

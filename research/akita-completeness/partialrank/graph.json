@@ -1,0 +1,90 @@
+[
+  {
+    "id": "2026/1182",
+    "title": "Fast Bounded-Independence Functions and Their Duals",
+    "source_url": "https://eprint.iacr.org/2026/1182",
+    "pdf_sha256": "47cb90bd7ca2ae6544404d689b0e9e6c12bb531e136325396942963cd0918051",
+    "route": "matched_claim",
+    "query": "random self reduction local correction polynomial low degree subspaces bounded independence",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "d68be0a4213214bbe2d03ca1e5c7ab06d73e26784830c15678c4abc9291859da",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/1182/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=12"
+  },
+  {
+    "id": "2024/816",
+    "title": "Zero-knowledge IOPs Approaching Witness Length",
+    "source_url": "https://eprint.iacr.org/2024/816",
+    "pdf_sha256": "164b762ce037f524a1227c98a0bda8add15d9afa10ccfbbd1b58789809de2eef",
+    "route": "matched_claim",
+    "query": "tensor code erasure pattern full rank Hall matching row and column sets",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "c5cb37629e45addd88d99daf169d32df998d12e9ce83afae42f0c62964f0a839",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2024/816/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=30"
+  },
+  {
+    "id": "2026/2212",
+    "title": "Hidden-Bits Generators with Succinct CRS and Openings",
+    "source_url": "https://eprint.iacr.org/2026/2212",
+    "pdf_sha256": "9ac442a9a1ae9a7d3b5e3f2fba0ed87c21362a756f3ca7c8f7ef5d2537186c4c",
+    "route": "matched_claim",
+    "query": "t-wise independent random variables high moments concentration tail random quadratic forms",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "338585cdec319311422f61f9f114e9a2ef939e4e284e3040ed611cf419f3ab88",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2212/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=10"
+  },
+  {
+    "id": "2024/685",
+    "title": "Committing AVID with Partial Retrieval and Optimal Storage",
+    "source_url": "https://eprint.iacr.org/2024/685",
+    "pdf_sha256": "a4574f78e1d6b8365a4a4a44ceff53f7639c6b2a3098dbff4bad46461bb2150c",
+    "route": "matched_claim",
+    "query": "linear erasure codes rank condition punctured Reed Solomon MDS independent any subset coordinates reconstruction",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "93e986d7364f6e5234cf1a2898650a86174c9b4a59d1041bc9058769752a681c",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2024/685/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=5"
+  },
+  {
+    "id": "2026/2404",
+    "title": "The Geometry of Collusion Leakage in Inner-Product Functional Encryption",
+    "source_url": "https://eprint.iacr.org/2026/2404",
+    "pdf_sha256": "33f3e72a27734905f8a05125e16b2a34d5a927666dde763d862da3618412e0b8",
+    "route": "matched_claim",
+    "query": "affine source entropy locally sampled projections leakage linear observations uniform conditional rank",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "d81293694ed372371d0ba542172262ea0bb8555c28a947dc5de6c3d0a4dab2fc",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2404/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=5"
+  },
+  {
+    "id": "2026/2995",
+    "title": "Improved GGM Witness-Encryption Bypassing Rank Gap",
+    "source_url": "https://eprint.iacr.org/2026/2995",
+    "pdf_sha256": "e4bf77f2fd71de3d990c4983423eed591290b4314dc0a886e6540c5028519a16",
+    "route": "matched_claim",
+    "query": "randomness extractors local affine sources low rank linear functions conditional min entropy leakage",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "faa74b8fc037c073583bac924aef0ef89d5b772d5b56ce5a9c379e98d92c0c1d",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2995/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=17"
+  },
+  {
+    "id": "2026/2067",
+    "title": "Maltese: Succinct Polynomial Commitment from Lattices",
+    "source_url": "https://eprint.iacr.org/2026/2067",
+    "pdf_sha256": "a345f54a7ab317b00664377ac89b41c149e83e5f71649fa1ad258b699f6c84c1",
+    "route": "matched_claim",
+    "query": "lattice polynomial commitment witness compression short norm preservation sum of products folds",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "fdbaf247da5aef6939ea57e9cee5f687ae9fa6c90560a22aaa0e9199bcf8cb8a",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2067/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=5"
+  },
+  {
+    "id": "2022/458",
+    "title": "Multilinear Schwartz-Zippel mod N with Applications to Succinct Arguments",
+    "source_url": "https://eprint.iacr.org/2022/458",
+    "pdf_sha256": "eed0cbb0d867b5b709fa43637865911a04f984f1cd123c1087f0cf160dfedb7b",
+    "route": "matched_claim",
+    "query": "low degree polynomial nonvanishing on product grid Schwartz Zippel individual degrees affine polynomials",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "2b9bbf20fe1e32289887b712c8e96b3eacc5fc2222b8935529cd31a8061b6974",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2022/458/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=8"
+  }
+]

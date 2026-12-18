@@ -1,0 +1,32 @@
+tag sizes, modified rows, candidate minima, entropy rows per band 180 384 9 13 18 9
+tag sizes, modified rows, candidate minima, entropy rows per band 385 512 12 25 18 12
+tag sizes, modified rows, candidate minima, entropy rows per band 513 640 15 27 18 12
+tag sizes, modified rows, candidate minima, entropy rows per band 641 768 18 28 18 15
+tag sizes, modified rows, candidate minima, entropy rows per band 769 896 21 29 18 17
+tag sizes, modified rows, candidate minima, entropy rows per band 897 1024 24 30 18 17
+two minors and tagged rows, powers of two below -45 -37
+block, minimum candidates and maximum forbidden residues 6 44 6
+block, minimum candidates and maximum forbidden residues 7 48 7
+block, minimum candidates and maximum forbidden residues 8 48 8
+block, minimum candidates and maximum forbidden residues 9 48 8
+B0, nine-slot collision, union of mask hits, powers below -382 -4100 -123
+mixed 240 5585 5 1 22757
+middle 256 5957 23 1 7416
+entropy 224 5213 101 2 51700
+invisible 32 744 11 32 2555869
+full-0 203 4724 100 3 408560
+half-0 203 4724 68 2 206836
+full-1 201 4677 100 3 372464
+half-1 201 4677 68 2 182772
+full-2 201 4677 100 3 372464
+half-2 201 4677 68 2 182772
+full-3 201 4677 100 3 372464
+half-3 201 4677 68 2 182772
+late tests, mixed tuple upper bound, position types 12 5358577 5
+B1 reductions, A0 and D0 cost, three support margins 3 511 36874 38918 184297
+B1 reductions, A0 and D0 cost, three support margins 4 511 28682 30726 176106
+B1 reductions, A0 and D0 cost, three support margins 4 2558 45108 55340 290836
+binary exponents below, full and half -1548 -772
+CRT-only tail, exact and relaxed early rank, half exponents below -4869 -773
+lost mass after selection below 2^-30
+failed controls with deficit 43, eight slots, and a further unpaid T1 row

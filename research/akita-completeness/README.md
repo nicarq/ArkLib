@@ -2,6 +2,10 @@
 
 Private research record, updated 18 December 2026. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## L3 with dependent setup images
+
+The [rank argument](partialrank/README.md) allows 42 missing directions across the two field factors, in arbitrary positions, under the stated activity, tail and mask hypotheses. The joint bound on reaching L3 and exhausting its coefficient search is **0.6058%** with scalar repair, **0.6149%** with the weaker CRT repair, and **0.6845%** in the three-product case. A [rank-1,003 example](partialrank/README.md#two-related-examples) has 1,024 distinct rows and no individual image free given the rest. For inputs meeting only the common hypotheses, one [early mask event](partialrank/rows.md#what-is-needed-of-the-early-rows) remains to be bounded. The proof size stays at 73,231 bytes. Arbitrary roots and L4 remain open.
+
 ## L3 on nonperiodic roots at the original proof size
 
 The [nonperiodic calculation](freeimage/README.md) bounds the probability of reaching L3 and exhausting its coefficient attempts by **0.6748%** on the specified inputs. Examples cover ranks 181 through 1,024 under the stated structure and placement hypotheses. The [local projection](freeimage/copies.md) covers an input where every setup image is repeated. The proof stays at 73,231 bytes. The full distribution argument remains outside Lean, and arbitrary roots and L4 remain open.

@@ -1,0 +1,32 @@
+reciprocal fourth power, both intervals and failed 900 control
+centers, widths, counts and exponent [(25150, 2000, 5, 4), (25400, 2000, 4, 4), (20600, 1900, 5, 4), (20350, 1900, 5, 4), (34900, 1900, 4, 4)]
+band, checks, rounded mean, cutoff, endpoint 0 2338137 335484289 2052707436 27067979852
+price digest f9212fbb3cc918d3c9aa050261e35edb2f8c1cf3c46b940f277a214ac34ce240
+band, checks, rounded mean, cutoff, endpoint 1 2029043 192184808 1055631513 14266349191
+price digest 3865e336f9ad24f3babc15866ed25654b5e41618bd4cb3bdb6651c259a38f5bc
+band, checks, rounded mean, cutoff, endpoint 2 2468631 148580248 1171254625 20761941522
+price digest 4ec13029b00eaa71597a8992a082ab9e09dd815fbaed42e2ac6773707f2b68d7
+band, checks, rounded mean, cutoff, endpoint 3 2475801 142027910 1135303001 20460142530
+price digest 348df2dc44f78b6c1ba2885cc907797093ac4d9683d9134b45e0756497010571
+band, checks, rounded mean, cutoff, endpoint 4 1811113 822449833 3140137538 25897842250
+price digest 3f5e6060c8838d6243a23a78dec77fb1504589ff811881fc242da813ed1efaf4
+price inequalities 11122725
+middle multiplicity and norm ceilings 1 229 394847 244131010 443453798701
+middle multiplicity and norm ceilings 3 265 452854 326391269 582031571788
+half grid, count coefficients, mean and row moment ceilings 7169 349066598 1 8 200632629357168920 39216755182088957050703824 133929880627148400828572705175245728 85081855181443098347669427475338495223076344 180270305591524227034799745771246594634176029504331296
+halves, early multiplicity, baseline and reciprocal per billion False 3 511903766800 1052659524
+first 32 columns fourth norm 1934520417
+variable, tail, reserves per trillion 6601427106 145293036 445916
+joint L3 upper bound per trillion and ppm 6747166056 6748
+halves, early multiplicity, baseline and reciprocal per billion False 1 511903766800 1052659524
+first 32 columns fourth norm 1934520417
+variable, tail, reserves per trillion 5911434923 145293036 445916
+joint L3 upper bound per trillion and ppm 6057173873 6058
+halves, early multiplicity, baseline and reciprocal per billion True 1 512338400688 1056369600
+first 32 columns fourth norm 2004922673
+variable, tail, reserves per trillion 5967987656 179978195 445612
+joint L3 upper bound per trillion and ppm 6148411462 6149
+halves, early multiplicity, baseline and reciprocal per billion True 3 512338400688 1056369600
+first 32 columns fourth norm 2004922673
+variable, tail, reserves per trillion 6664371620 179978195 445612
+joint L3 upper bound per trillion and ppm 6844795425 6845
