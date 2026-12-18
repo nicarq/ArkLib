@@ -1,0 +1,8 @@
+period, paths, longest repair 1 80 3
+period, paths, longest repair 2 80 3
+period, paths, longest repair 4 80 3
+period, paths, longest repair 8 80 5
+middle dimensions, one and both 33792 67584 seed 16384
+last dimensions, one and both 6905 8953
+rank losses below powers of two -4083 -39000 -522 combined -521
+negative controls: reversed order, adjacent pairing, rank 511, full cost on one sign

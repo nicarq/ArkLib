@@ -1,0 +1,33 @@
+plan, budget, extra room, ppm 126 470000000000 5261402320 7787
+plan, budget, extra room, ppm 126 480000000000 15261402320 8304
+plan, budget, extra room, ppm 126 490000000000 25261402320 8869
+plan, budget, extra room, ppm 126 500000000000 35261402320 9488
+plan, budget, extra room, ppm 126 505000000000 40261402320 9821
+plan, fallback, sixth norm, share percent, total ppm 126 0 36900000000 73 9999
+plan, fallback, sixth norm, share percent, total ppm 126 1 27300000000 70 10000
+plan, budget, extra room, ppm 296 470000000000 5261402320 7838
+plan, budget, extra room, ppm 296 480000000000 15261402320 8363
+plan, budget, extra room, ppm 296 490000000000 25261402320 8936
+plan, budget, extra room, ppm 296 500000000000 35261402320 9567
+plan, budget, extra room, ppm 296 505000000000 40261402320 9906
+plan, fallback, sixth norm, share percent, total ppm 296 0 32400000000 57 9994
+plan, fallback, sixth norm, share percent, total ppm 296 1 19400000000 48 10000
+plan, budget, extra room, ppm 300 470000000000 5261402320 7847
+plan, budget, extra room, ppm 300 480000000000 15261402320 8372
+plan, budget, extra room, ppm 300 490000000000 25261402320 8947
+plan, budget, extra room, ppm 300 500000000000 35261402320 9580
+plan, budget, extra room, ppm 300 505000000000 40261402320 9920
+plan, fallback, sixth norm, share percent, total ppm 300 0 32800000000 56 9993
+plan, fallback, sixth norm, share percent, total ppm 300 1 20200000000 47 9995
+plan, fallback budget, ppm 126 490000000000 9446
+plan, fallback budget, ppm 296 480000000000 9384
+plan, fallback budget, ppm 300 480000000000 9421
+plan, simpler fallback norm, weight, ppm 126 27000000000 70 9985
+plan, simpler fallback norm, weight, ppm 296 19000000000 48 9979
+plan, simpler fallback norm, weight, ppm 300 20000000000 47 9984
+constant without image data 464888884374
+alternating without image data 465214176360
+field without image data 466542300270
+two without image data 464738597680
+repeat without image data 464738597680
+plan 300 at 467 billion, ppm 7698

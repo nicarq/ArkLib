@@ -1,0 +1,13 @@
+two minor sizes 6 period in rows 11
+two paths 80 max residual rows 1
+repeat minor sizes 6 6 11 period in rows 33
+repeat paths 80 max residual rows 2
+two final dimensions 6392 7416 joint local loss below 2^-505 in each case
+two 2621440 nonzero entries
+root 0856f9e9b086dcae90081f68ad0f1423c48d6d31bd6efed803cbf0723bdbd9a6
+masks 4490fb0229413610759587ec4be04e15d709f3c6083f6ec38b2dae319ed292fa
+two checked 8720 column identities and T1[108] = T1[97]
+repeat 2621440 nonzero entries
+root 78e581684bbd30f1cabef98876dfbfa33e7cfae0e7c562004b3f6b0eb2252113
+masks 4490fb0229413610759587ec4be04e15d709f3c6083f6ec38b2dae319ed292fa
+repeat checked 8680 column identities and T1[108] = T1[75]

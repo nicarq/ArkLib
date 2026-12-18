@@ -1,0 +1,79 @@
+[
+  {
+    "id": "2025/1080",
+    "title": "Leftover Hash Lemma(s) Over Cyclotomic Rings",
+    "source_url": "https://eprint.iacr.org/2025/1080",
+    "pdf_sha256": "02cac559d3eff9030f4b1ea3b76b9f3394323f0426414e7c2fe4e1a565cffded",
+    "route": "matched_claim",
+    "query": "What rank and projection lemmas give uniform linear combinations after adaptive exposures of random matrices?",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "623406fc9ab90b695e5849bfa3d39d120097d088545e0454573d62a7a5e37371",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2025/1080/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=26"
+  },
+  {
+    "id": "2022/1608",
+    "title": "Ligero: Lightweight Sublinear Arguments Without a Trusted Setup",
+    "source_url": "https://eprint.iacr.org/2022/1608",
+    "pdf_sha256": "d74b8406685d6cd2f3f33f9e7c445882ea754d37cf31a766bf1eda8b6d5853b0",
+    "route": "matched_claim",
+    "query": "What affine extractor arguments preserve uniformity in the presence of short nonlinear leakage of a random vector?",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "26eaba4d6eed8ffcfd49b2a9dcdd98cfa1b1cb7e9c1acf5557944d0fb6e1274b",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2022/1608/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=23"
+  },
+  {
+    "id": "2024/1053",
+    "title": "Stochastic Secret Sharing with $1$-Bit Shares and Applications to MPC",
+    "source_url": "https://eprint.iacr.org/2024/1053",
+    "pdf_sha256": "c39eeb930f7baeb99ab64c264e53d8346365d75a317828c024787a03decdd78d",
+    "route": "matched_claim",
+    "query": "What affine extractor arguments preserve uniformity in the presence of short nonlinear leakage of a random vector?",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "afafe23c1ed2bfdaab66660b9156211355878f4aace271d02e355f9eac56396b",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2024/1053/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=28"
+  },
+  {
+    "id": "2026/2715",
+    "title": "A Constant-Rate Compiler for Continual Memory Leakage",
+    "source_url": "https://eprint.iacr.org/2026/2715",
+    "pdf_sha256": "514700d3ba4fde83cf097cce485623808abe8b35c237831956e6b8b682b2040d",
+    "route": "matched_claim",
+    "query": "Bounding bad fibers in a joint distribution by a rank deficiency over a subspace for adaptively chosen leakage functions",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "dfdcc13e7f4a85ae9ef9162984438a9f61eb9044f73d78b61e6c2de9294a41aa",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2715/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=50"
+  },
+  {
+    "id": "2026/1196",
+    "title": "Grand Danois: Succinct Multilinear Polynomial Commitments over Lattices",
+    "source_url": "https://eprint.iacr.org/2026/1196",
+    "pdf_sha256": "29cfa953889754a625764ff69c9072a0d1660af0542a98a990aafaa92583728c",
+    "route": "matched_claim",
+    "query": "Treating signed rotation sums with low entropy residual digits in folding commitments quantitative concentration",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "68c0be8d44b041e4947d971d4ae49b4bd3625c47f7918d15011ee84f3cc9ce8b",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/1196/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=5"
+  },
+  {
+    "id": "2026/1196",
+    "title": "Grand Danois: Succinct Multilinear Polynomial Commitments over Lattices",
+    "source_url": "https://eprint.iacr.org/2026/1196",
+    "pdf_sha256": "29cfa953889754a625764ff69c9072a0d1660af0542a98a990aafaa92583728c",
+    "route": "matched_claim",
+    "query": "Treating signed rotation sums with low entropy residual digits in folding commitments quantitative concentration",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "3e22a80de5c46b1738b12cb01bcde4a583bae10e4dbcc3fa1541b8cdbb4a0058",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/1196/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=15"
+  },
+  {
+    "id": "2026/2000",
+    "title": "Information-Theoretic Hiding in Quantum Marginal Fibers",
+    "source_url": "https://eprint.iacr.org/2026/2000",
+    "pdf_sha256": "224bd0024d44754649031a249c84d1db7c23d5ea49b3fa1aede45c21821b39cd",
+    "route": "matched_claim",
+    "query": "Bounding bad fibers in a joint distribution by a rank deficiency over a subspace for adaptively chosen leakage functions",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "0863059081cf2c6b8cdfe96b44447f418b95c939fe9d5cd8e8a807c3cdb6a7ec",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2000/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=6"
+  }
+]

@@ -2,7 +2,9 @@
 
 The [research log](akita-completeness/README.md) records attempts to justify honest witness bounds at the original proof size. The full completeness claim is open. This private working archive includes source snapshots, research correspondence with a model, machine-local paths, experimental data, failure cases, proofs and reproduction logs. Keep it local. Any future public contribution needs separate preparation and attribution.
 
-Start with the [preselection result](akita-completeness/score/README.md). The [general estimate](akita-completeness/score/argument.md) leaves one event before the L2 nonce search plus 0.9546%. Its probability is unknown. The [extension for exceptional columns](akita-completeness/score/exceptions.md) gives two sufficient local moment targets. Six reference prefixes have conditional bounds at most 0.7574% with the same 73,231-byte proof.
+Start with the [binary product result](akita-completeness/unseen/README.md). The [new argument](akita-completeness/unseen/argument.md) covers all 300 images on three restricted classes, including two examples that failed the previous rank test. For arbitrary fixed inputs the [revised estimate](akita-completeness/unseen/cost.md) gives an earlier prefix event plus 0.9446%. The probability of that event remains unknown.
+
+See the earlier [preselection result](akita-completeness/score/README.md). The [general estimate](akita-completeness/score/argument.md) leaves one event before the L2 nonce search plus 0.9546%. Its probability is unknown. The [extension for exceptional columns](akita-completeness/score/exceptions.md) gives two sufficient local moment targets. Six reference prefixes have conditional bounds at most 0.7574% with the same 73,231-byte proof.
 
 See the [response and final-block results](akita-completeness/response/README.md). The [general L3 calculation](akita-completeness/response/prices.md) lowers the additive allowance from 61 to 31 per million. The [four response blocks](akita-completeness/response/response.md) and [six later images](akita-completeness/response/boundary.md) bring the comparison to 296 images under explicit root conditions. The remaining score probability is open at 73,231 bytes.
 
@@ -71,6 +73,7 @@ bash puncture/replay.sh
 bash response/replay.sh
 bash score/replay.sh
 bash score/flexible.sh
+bash unseen/replay.sh
 ~~~
 
 The pivots replay downloads eight hash-checked Lean modules into a temporary directory. For an offline run, set AKITA_SOURCE_CACHE as described in the [reproduction guide](akita-completeness/reach/README.md#source-review-and-replay) and omit --fetch. The reference replay checks the L3 results and eleven physical inputs. The digits replay checks the joint estimates and cyclic ranks. The columns replay checks the signed tails and the squared excess of each history. The excess replay checks the shared-point bound, exact digit moments, and which partial-opening coordinates can vary. The retained replay checks the local rank criteria, the change of setup law and both block choices against the same eleven inputs. The shifts replay adds a rank-one input and an exact setup reuse case, checks the predicted active rows and verifies the opening charges. The recheck regenerates all seven earlier cases with the schedule’s base-8 root response.
