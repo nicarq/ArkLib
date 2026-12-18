@@ -1,0 +1,76 @@
+reciprocal fourth power, both intervals and failed 900 control
+trace ceiling, energy, high center and second norm 58701704127368 531243 1074 64
+price rows [(25200, 1287, 5, 15), (25400, 1287, 4, 15), (20600, 1183, 5, 20), (20350, 1183, 5, 20), (34900, 1183, 4, 20)]
+band, checks, rounded mean, cutoff, endpoint 0 2336703 302926911 1887084605 26010501561
+price digest 7acae42f96fee1fc3fbf12a4026a11a75c3450f8680d8c858c19b3dae496b46d
+band, checks, rounded mean, cutoff, endpoint 1 2029043 173026145 951911883 13463972718
+price digest b4e5b7dbd00622e639e163d9b2dfdd9f188fe47d76c65d69da551e772151c41d
+band, checks, rounded mean, cutoff, endpoint 2 2468631 132864986 1059062502 19804264894
+price digest 8cd630e3835a8c34b3518ef07e0118b017f07605fe15b22cb09630f118676468
+band, checks, rounded mean, cutoff, endpoint 3 2475801 127090110 1026020459 19511238314
+price digest 351184f3c55fbb97ba78f138fe6ff41e50b687023e9f08ad893d50f85599c523
+band, checks, rounded mean, cutoff, endpoint 4 1811113 737859064 2878012502 24702428729
+price digest e185c22520acc3c27a619595da695c59236c8cc368eaad759eb7c0bf9b5a1757
+price inequalities 11121291
+conditional fallback and minimum norm in billionths 69988715 148605794
+baseline, uniform rate and reciprocal in billionths 459897987184 1080011286 1025346549
+variable second norms in billionths 148605795 148605795 177458604 177458604 177458604
+base, large price, variable, other in trillionths 8069995904 16037911 1410996479 1444984
+joint L3 allowance per trillion and ppm 9498475277 9499
+reciprocal fourth power, both intervals and failed 900 control
+trace ceiling, energy, high center and second norm 44943492222520 464838 977 56
+price rows [(25100, 1273, 5, 15), (25300, 1273, 4, 15), (20500, 1167, 5, 20), (20250, 1167, 5, 20), (34850, 1167, 4, 20)]
+band, checks, rounded mean, cutoff, endpoint 0 2339571 296060019 1859369649 25840381308
+price digest d1548d25021d0d9e7c62d19c974eb3a659822a27c4ba4b969e4326b4fc25ba3c
+band, checks, rounded mean, cutoff, endpoint 1 2031337 168336685 934312256 13344946110
+price digest d225427ad63dc16a984791f0c9c22ba68652ae1ad91398d70c59534e07055a56
+band, checks, rounded mean, cutoff, endpoint 2 2471499 129074207 1040376666 19658603765
+price digest 6df8f247aeeba88c5923f3206b83c9e091c9d1a9fba43682f7b6eb444f4d442a
+band, checks, rounded mean, cutoff, endpoint 3 2478669 123424911 1007799990 19366875414
+price digest 077263789caf69284a3ce850f2a8b2af9e121f24ba593fe477a36e832e8f3f29
+band, checks, rounded mean, cutoff, endpoint 4 1812260 728027675 2851983991 24593798067
+price digest 17d63d2390834e99dc268454257e97dc0c8911bda15e72ca81e496a81e775640
+price inequalities 11133336
+conditional fallback and minimum norm in billionths 69469388 146947441
+baseline, uniform rate and reciprocal in billionths 448651587360 1080530613 1022477947
+variable second norms in billionths 146947442 146947442 175689633 175689633 175689633
+base, large price, variable, other in trillionths 7516416092 11008926 1301270625 1444984
+joint L3 allowance per trillion and ppm 8830140626 8831
+reciprocal fourth power, both intervals and failed 900 control
+trace ceiling, energy, high center and second norm 33019708571648 398432 880 48
+price rows [(25000, 1259, 5, 15), (25200, 1259, 4, 15), (20400, 1151, 5, 20), (20150, 1151, 5, 20), (34750, 1151, 4, 20)]
+band, checks, rounded mean, cutoff, endpoint 0 2342439 289365017 1832102572 25671888467
+price digest bcefaaaf939bcdb0004df8a10f82845cedd69ad65a8f19dcf6839bbc35395715
+band, checks, rounded mean, cutoff, endpoint 1 2033631 163789974 917066157 13226463990
+price digest 63654da3e841dd41e29e60170baa476789e112039115d8e9686497157747e75f
+band, checks, rounded mean, cutoff, endpoint 2 2474367 125416020 1022122699 19513758288
+price digest f7a641ef50a0e82224acf38762099b748b4cc75f3efcb42ddf5a180889cd6dd3
+band, checks, rounded mean, cutoff, endpoint 3 2481537 119889652 989962212 19223534077
+price digest 946591ba72dc8f40237bd321806f395e8a9cd14016ff83104a320443f90271ce
+band, checks, rounded mean, cutoff, endpoint 4 1814554 713351884 2811051802 24412563702
+price digest ef165279e588192cf0237008622e43d64eb4b5e8204f91cf7a05c5e8a350f714
+price inequalities 11146528
+conditional fallback and minimum norm in billionths 68800398 145225440
+baseline, uniform rate and reciprocal in billionths 437263679120 1081199603 1019970203
+variable second norms in billionths 145225441 145225441 173788376 173788376 173788376
+base, large price, variable, other in trillionths 7006482839 7575398 1200110174 1444984
+joint L3 allowance per trillion and ppm 8215613393 8216
+reciprocal fourth power, both intervals and failed 900 control
+trace ceiling, energy, high center and second norm 27745727341448 365229 831 44
+price rows [(24950, 1253, 5, 15), (25150, 1253, 4, 15), (20350, 1143, 5, 20), (20100, 1143, 5, 20), (34700, 1143, 4, 20)]
+band, checks, rounded mean, cutoff, endpoint 0 2343873 286222992 1819102975 25589873412
+price digest 58468c1bf44bd6fe51007b20ecc4bf6023594054e1aeabfde796180edfd39c9e
+band, checks, rounded mean, cutoff, endpoint 1 2034778 161678120 908907535 13169571533
+price digest 9f0f257078b7a8bcc8e5e354b7598429cfd3e4d6287c20c582fad53be90dcdf6
+band, checks, rounded mean, cutoff, endpoint 2 2475801 123634944 1013106100 19442442577
+price digest c0b283cb0fd61cf495c6f9a52f54f2fc5e7c8f48d27a652debf947a9764b9476
+band, checks, rounded mean, cutoff, endpoint 3 2482971 118169038 981171047 19152772486
+price digest bf44eceb0cb66207f397a4cc5a2eec387a272c0d87011a095b589dd48903d2c2
+band, checks, rounded mean, cutoff, endpoint 4 1815701 706149208 2790994806 24323405322
+price digest 390d75feecf5826b0edd257c303616b63352c5287a6fb9e8c56cccaabb1be469
+price inequalities 11153124
+conditional fallback and minimum norm in billionths 70218719 144099206
+baseline, uniform rate and reciprocal in billionths 431816854688 1079781282 1018891379
+variable second norms in billionths 144099207 144099207 172787695 172787695 172787695
+base, large price, variable, other in trillionths 6767378082 6349265 1153692654 1444984
+joint L3 allowance per trillion and ppm 7928864984 7929

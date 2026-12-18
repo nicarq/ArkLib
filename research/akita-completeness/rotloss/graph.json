@@ -1,0 +1,101 @@
+[
+  {
+    "id": "2026/2898",
+    "title": "LEASH: When LaBRADOR’s Guarantees Go Astray",
+    "source_url": "https://eprint.iacr.org/2026/2898",
+    "pdf_sha256": "a630b994a461750c2753d56ab0cbd466b0eded46051483f4f9d7ba296452e97d",
+    "route": "matched_claim",
+    "query": "lattice proofs concentration random convolution norm squared negacyclic subgaussian tail",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "822e65b771565a5350668d47afbff34096e47f2dce40b00689076e321827f4d4",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2898/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=6"
+  },
+  {
+    "id": "2026/2898",
+    "title": "LEASH: When LaBRADOR’s Guarantees Go Astray",
+    "source_url": "https://eprint.iacr.org/2026/2898",
+    "pdf_sha256": "a630b994a461750c2753d56ab0cbd466b0eded46051483f4f9d7ba296452e97d",
+    "route": "matched_claim",
+    "query": "lattice proofs concentration random convolution norm squared negacyclic subgaussian tail",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "1dff3457b1618e671bc9538af890e8c2f8f430d5d5fe4ad01eb28bf94cbde837",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2898/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=5"
+  },
+  {
+    "id": "2026/802",
+    "title": "A Primer on Dependency in Polynomial Product: Identify, Exploit, and Trim",
+    "source_url": "https://eprint.iacr.org/2026/802",
+    "pdf_sha256": "490e56620c4281497e5ee2d9fa6564e62592b6e126b274b7a9ce099b576a8f17",
+    "route": "matched_claim",
+    "query": "lattice proofs concentration random convolution norm squared negacyclic subgaussian tail",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "6c156bb61ef3d09a382c9706cf3503af2681406469038c61a743b4b623222bcb",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/802/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=9"
+  },
+  {
+    "id": "2026/802",
+    "title": "A Primer on Dependency in Polynomial Product: Identify, Exploit, and Trim",
+    "source_url": "https://eprint.iacr.org/2026/802",
+    "pdf_sha256": "490e56620c4281497e5ee2d9fa6564e62592b6e126b274b7a9ce099b576a8f17",
+    "route": "matched_claim",
+    "query": "lattice proofs concentration random convolution norm squared negacyclic subgaussian tail",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "3a8fdf387b6cc846daae826a6dbe7d43fee8034ecd88d4f2e49603cc39ef55da",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/802/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=5"
+  },
+  {
+    "id": "2026/1022",
+    "title": "Thorns in Polynomial Convolution: Correlation, Large Deviations, and Applications",
+    "source_url": "https://eprint.iacr.org/2026/1022",
+    "pdf_sha256": "d1b5bc1809217de7b155a50b8c83a9c5c88d6750c2ba73865320f51c1adc6b27",
+    "route": "matched_claim",
+    "query": "lattice proofs concentration random convolution norm squared negacyclic subgaussian tail",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "09521768d68d96d91653a07d80eb5021620af947950a54aebf1ed0619d404919",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/1022/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=17"
+  },
+  {
+    "id": "2026/1719",
+    "title": "Matrix Hoeffding and Bernstein Bounds with Sharp Constants for Markov Chains",
+    "source_url": "https://eprint.iacr.org/2026/1719",
+    "pdf_sha256": "e05d179829999044e445abf7eb3db4c0524a4b6b002e79c67a3ec24704ff60b1",
+    "route": "matched_claim",
+    "query": "concentration from limited independence moment bounds tail bounds Chernoff Schmidt",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "27740ea0a441a74b5c909e77567295991a26e9af9f2e4333674e884634f4fa64",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/1719/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=3"
+  },
+  {
+    "id": "2026/2964",
+    "title": "LatPRE: Compact Lattice-Based Proxy Re-Encryption with Security against Honest Re-Encryption Attacks",
+    "source_url": "https://eprint.iacr.org/2026/2964",
+    "pdf_sha256": "791785bf1af52aef3a6f84213a3542f398a9bf7e19c5874b81ec7d26e7d45c65",
+    "route": "matched_claim",
+    "query": "lattice proofs concentration random convolution norm squared negacyclic subgaussian tail",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "d776b728438d2970dd15df263e7f961d863dedded6d8b1512bde458f73278982",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2964/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=9"
+  },
+  {
+    "id": "2026/2146",
+    "title": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections",
+    "source_url": "https://eprint.iacr.org/2026/2146",
+    "pdf_sha256": "7ab7fb91cc76514cd78692dc2b271e86033dbb10a3dbdee40c8e3c880fc52b93",
+    "route": "matched_claim",
+    "query": "concentration for read k families Finner dependent variables bounded differences",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "9ad7b69bbfab7674f946451b9704cf8c288c958dc56d64a855bffb0c4654f786",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2146/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=4"
+  },
+  {
+    "id": "2026/2680",
+    "title": "(Balanced) Boolean Functions on 375 Variables with Nonlinearity Exceeding the Patterson-Wiedemann Direct-Sum Bound",
+    "source_url": "https://eprint.iacr.org/2026/2680",
+    "pdf_sha256": "f3b351d3f539bfdea0ffabc62af462e23c592492ce14f38129565a659968a286",
+    "route": "matched_claim",
+    "query": "concentration central moment bounded independence sampling without replacement",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "0e50fa1e053c2f2f7724f68da8783f835a041165fb18b0012dc7428d6e059d15",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2680/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=16"
+  }
+]

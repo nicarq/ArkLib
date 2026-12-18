@@ -2,7 +2,9 @@
 
 The [research log](akita-completeness/README.md) records attempts to justify honest witness bounds at the original proof size. The full completeness claim is open. This private working archive includes source snapshots, research correspondence with a model, machine-local paths, experimental data, failure cases, proofs and reproduction logs. Keep it local. Any future public contribution needs separate preparation and attribution.
 
-Start with the [two rotation tests](akita-completeness/shortspan/README.md). The [L3 calculation](akita-completeness/shortspan/cost.md) gives 0.8815% plus the probability of reaching L2 with either test failing on the 300-image classes. All seven example prefixes pass both tests. The probability under honest draws and the extension to all inputs and L4 remain open at 73,231 bytes.
+Start with the [average over earlier honest draws](akita-completeness/rotloss/README.md). The [L3 bound](akita-completeness/rotloss/prices.md) leaves one trace event on the covered periodic, repeated-band and two-type inputs. Its fixed allowance is 0.9499% at the original trace ceiling. The trace probability, all-root extension and L4 remain open at 73,231 bytes.
+
+See the earlier [two rotation tests](akita-completeness/shortspan/README.md). The [L3 calculation](akita-completeness/shortspan/cost.md) gives 0.8815% plus the probability of reaching L2 with either test failing on the 300-image classes. All seven example prefixes pass both tests. The probability under honest draws and the extension to all inputs and L4 remain open at 73,231 bytes.
 
 See the earlier [joint low and middle digit estimates](akita-completeness/characters/README.md). The [mixed moment argument](akita-completeness/characters/law.md) costs less than 0.42 parts per million across 512 columns on the covered inputs. The [per-column calculation](akita-completeness/characters/cost.md) keeps the general L3 allowance. All seven examples pass the remaining tests, whose distribution and L4 extension are open.
 
@@ -86,6 +88,8 @@ bash characters/replay.sh
 bash characters/replay-cases.sh
 bash shortspan/replay.sh
 bash shortspan/replay-cases.sh
+bash rotloss/replay.sh
+bash rotloss/replay-cases.sh
 ~~~
 
 The pivots replay downloads eight hash-checked Lean modules into a temporary directory. For an offline run, set AKITA_SOURCE_CACHE as described in the [reproduction guide](akita-completeness/reach/README.md#source-review-and-replay) and omit --fetch. The reference replay checks the L3 results and eleven physical inputs. The digits replay checks the joint estimates and cyclic ranks. The columns replay checks the signed tails and the squared excess of each history. The excess replay checks the shared-point bound, exact digit moments, and which partial-opening coordinates can vary. The retained replay checks the local rank criteria, the change of setup law and both block choices against the same eleven inputs. The shifts replay adds a rank-one input and an exact setup reuse case, checks the predicted active rows and verifies the opening charges. The recheck regenerates all seven earlier cases with the schedule’s base-8 root response.

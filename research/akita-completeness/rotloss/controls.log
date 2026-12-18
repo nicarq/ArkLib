@@ -1,0 +1,4 @@
+two adjacent residues, rotation tests modulo 331 18200
+rank drops at -63 and 4161, full rank at 1
+site enumeration, direct digit sums and repeated-input control
+all 512 multiplicity checks, early 6 and late 2 per occurrence

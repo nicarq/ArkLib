@@ -1,0 +1,5 @@
+column pairs, distinct early/late placements 512 5
+early multiplicity by cell at seven blocks 3
+ten separate late residues with six free early pivot types
+rank loss before first-passing transfer below 2^-40
+one extra late row repeats a pivot residue [0, 4, 8, 1, 5, 9, 2, 6, 10, 3, 7, 0]
