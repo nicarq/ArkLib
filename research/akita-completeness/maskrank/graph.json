@@ -1,0 +1,101 @@
+[
+  {
+    "id": "2026/2316",
+    "title": "Fast Linear Codes over Large Fields: Addition-Only and Small-Coefficient Encoders",
+    "source_url": "https://eprint.iacr.org/2026/2316",
+    "pdf_sha256": "9958591c3099e1100f39dc922f93744bf338a26687f3afbc45746cdb9ffb68b5",
+    "route": "matched_claim",
+    "query": "anti-concentration of linear combinations with independent signs over finite fields random matrices rank small ball probabilities",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "49b59093467825b10b09cbab543e49084b0d8a4173230c30d530f923ec0fa4c2",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2316/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=6"
+  },
+  {
+    "id": "2026/208",
+    "title": "eVer: Universal and Automated Verification of Side-Channel Security for Additive, Inner Product, Polynomial and General Code-Based Masking",
+    "source_url": "https://eprint.iacr.org/2026/208",
+    "pdf_sha256": "f73da4e57a0c213201ba42aa3fe2dab30f0f5e55c99635f41892c073ad6ec448",
+    "route": "matched_claim",
+    "query": "bounded independence of row projections and universal hashing using random signs over finite rings",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "1c1ca42f75febc459ef341b977022abe6e24ff6ba7f0ea7af3591bdc781c85e7",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/208/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=2"
+  },
+  {
+    "id": "2025/639",
+    "title": "Cryptomania v.s. Minicrypt in a Quantum World",
+    "source_url": "https://eprint.iacr.org/2025/639",
+    "pdf_sha256": "85f5875b761fdc5608291f8776bdf603c87bf8461f3766383771b3d90a4b1b16",
+    "route": "matched_claim",
+    "query": "multilinear polynomial anti concentration many disjoint monomials random polynomial zero probability on boolean cube",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "c4fdde481b41071180a7c054e9b4bf9423c899356369e579171c65496702deef",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2025/639/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=7"
+  },
+  {
+    "id": "2023/1124",
+    "title": "An Algebraic Approach to Circulant Column Parity Mixers",
+    "source_url": "https://eprint.iacr.org/2023/1124",
+    "pdf_sha256": "840dbdc9242ac64759cfa9269873e3cbeafc387363054a4b875dec5ecc95c28a",
+    "route": "matched_claim",
+    "query": "random convolution matrices cyclic codes obstructions full rank small ball circulant invertible",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "1670fda7710b8327f3d1c7fb3ce459fee4f7a32159e63dbb90705621b0c729a3",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2023/1124/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=17"
+  },
+  {
+    "id": "2025/2014",
+    "title": "Multi-Splitting Forking Based Modular Security of Signatures in Multivariate Quadratic Setting",
+    "source_url": "https://eprint.iacr.org/2025/2014",
+    "pdf_sha256": "5fe94f7c8d8c9687f96b00bf573160d80d329a3975e5cc9bde198d33403f2d7b",
+    "route": "matched_claim",
+    "query": "probability of intersection of structured subspaces split support signs concentration of quadratic forms",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "cebc72a62842e14ac44186f2603967d8b38e236f674829bf5bab9973800de252",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2025/2014/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=15"
+  },
+  {
+    "id": "2026/398",
+    "title": "Orthus: Practical Sublinear Batch-Verification of Lattice Relations from Standard Assumptions",
+    "source_url": "https://eprint.iacr.org/2026/398",
+    "pdf_sha256": "64b1b3779121b8f56c456f19ee602d6f4ad5da88ea1335ae5db7274c9beb28a2",
+    "route": "matched_claim",
+    "query": "small bias sets independent bits random linear mappings additive character Weil anti concentration",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "68e59ce3b8ab7a1196bb03204f111960e83b42a8ccc87b9e3bd7007d3a103c1c",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/398/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=47"
+  },
+  {
+    "id": "2026/2032",
+    "title": "Tight Constants in Talagrand's Boolean Convolution Inequality",
+    "source_url": "https://eprint.iacr.org/2026/2032",
+    "pdf_sha256": "7abb65842994745018a34887b1af40f2157a0165022c5717e7e0713eae9d2fa7",
+    "route": "matched_claim",
+    "query": "Littlewood Offord maximum atom independent sums of uniform random variables Fourier inversion and Holder inequality anti-concentration",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "cdad44573f885ce8cfd4f60048536f5d706049154b408d4526c06ee256a5368c",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2032/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=39"
+  },
+  {
+    "id": "2024/1695",
+    "title": "Discrete Gaussians Modulo Sub-Lattices: New Leftover Hash Lemmas for Discrete Gaussians",
+    "source_url": "https://eprint.iacr.org/2024/1695",
+    "pdf_sha256": "7b2f4e8fe5db7134cf870c74393f998d6e884d0ce126b5cec9845d933b831c95",
+    "route": "matched_claim",
+    "query": "convolution min entropy discrete uniform interval maximum probability concentration functions via Fourier moment",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "9cf8528f603f4ad732e6f941c4f16ad3c8cd72bc334c278f8210aee599eddc85",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2024/1695/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=3"
+  },
+  {
+    "id": "2024/929",
+    "title": "Combining Outputs of a Random Permutation: New Constructions and Tight Security Bounds by Fourier Analysis",
+    "source_url": "https://eprint.iacr.org/2024/929",
+    "pdf_sha256": "970336056911ed330b73208fcfa94fc735703292e8d5fac408356d18fd20f678",
+    "route": "matched_claim",
+    "query": "upper bounds on peak probability sum of independent uniform distributions using powered Fourier transform on finite abelian groups",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "3a4af3683750a01fb0a29ec060887b9cf49ab1bbe6dbcd180b916a511333ccf6",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2024/929/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=7"
+  }
+]

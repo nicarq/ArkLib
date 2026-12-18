@@ -1,0 +1,8 @@
+Tail scalar unit columns after subtracting column 1408 1019
+Distinct entries in every column 1024
+Upper bound on the combined rank deficit 10
+All 120 prescribed groups have affine prefixes and four disjoint diagonal lanes.
+Binary kernel size before and after the diagonal change 8 1
+One coefficient, distinct summary pairs and largest fiber 341 31
+Rectangular and exact summary count give all-minor bounds 2^-53 and 2^-93.
+Without separated diagonal lanes the two summaries can collide.

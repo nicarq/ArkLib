@@ -1,0 +1,12 @@
+root entries, L0 mask bits, proof bytes 1073741824 131072 73231
+alphabet, upper probability exponent and central coefficient digest 128 -11 5662ad1b62204a0ae72ceaa21148b86ce72451b14dd4bbb370b76028f58d2392
+alphabet, upper probability exponent and central coefficient digest 16 -8 8379b93961f61f89f339f2a98b582b3be1869fdb10c0a10475de361c5481ce1d
+output, minimum columns, one-row and all-row bit margins 0 33 33 165
+output, minimum columns, one-row and all-row bit margins 1 30 25 149
+output, minimum columns, one-row and all-row bit margins 2 30 28 152
+output, minimum columns, one-row and all-row bit margins 3 30 26 154
+early exceptions, small set, whole space, all masks -1500 -305010 -174010
+discarding the gain from repeated differences fails the all-mask union
+free and fixed entries 268058 1073473766
+tail exception after union, small set and whole space -487 -1019893
+combined exception ceilings, small set, whole space, all masks -486 -305000 -174000

@@ -2,6 +2,10 @@
 
 Private research record, updated 18 December 2026. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## More inputs with a bound at L3
+
+The [five-mask test](maskrank/fixed.md) applies to a fixed table with all 1,024 entries distinct in each column. For that example the probability of reaching L3 and exhausting its coefficient attempts is at most **0.6058%**. A [separate counting argument](maskrank/counting.md) gives **0.6149%** outside at most a $2^{-486}$ fraction of completions when a specified 268,058 entries vary and every other entry is fixed arbitrarily. A [full-rank example](maskrank/README.md#a-full-rank-input-missed-by-the-test) misses the early test for every mask. The worst case and L4 remain open at 73,231 bytes.
+
 ## L3 with dependent setup images
 
 The [rank argument](partialrank/README.md) allows 42 missing directions across the two field factors, in arbitrary positions, under the stated activity, tail and mask hypotheses. The joint bound on reaching L3 and exhausting its coefficient search is **0.6058%** with scalar repair, **0.6149%** with the weaker CRT repair, and **0.6845%** in the three-product case. A [rank-1,003 example](partialrank/README.md#two-related-examples) has 1,024 distinct rows and no individual image free given the rest. For inputs meeting only the common hypotheses, one [early mask event](partialrank/rows.md#what-is-needed-of-the-early-rows) remains to be bounded. The proof size stays at 73,231 bytes. Arbitrary roots and L4 remain open.

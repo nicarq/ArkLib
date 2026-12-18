@@ -1,0 +1,12 @@
+268058 coefficients generated, zero exterior
+Tail rank 1024 in both factors on columns 1410..2433
+L0 response passes, maximum absolute coefficient 5400
+Rank 60 on the first 60 retained slots for all four outputs, sign 983270775
+Rank 60 on the first 60 retained slots for all four outputs, sign 3311696422
+L0 response passes, maximum absolute coefficient 2
+Full tail rank with active column 45, yet rows 11..26 all vanish
+Affine example, L0 maximum absolute coefficient 139
+Affine example, sign 983270775, start 18, 60 leading minors pass
+Affine example, sign 983270775, start 132, 60 leading minors pass
+Affine example, sign 3311696422, start 18, 60 leading minors pass
+Affine example, sign 3311696422, start 132, 60 leading minors pass
