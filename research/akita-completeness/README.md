@@ -2,6 +2,10 @@
 
 Private research record, updated 18 December 2026. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## Reached L3 pass floors and eight L4 images for every fixed request
+
+The [new calculation](historymass/README.md) bounds the energy of all eight T3 images of row 9 below 1,029,572 except on joint reached mass below $2^{-64}$, including arbitrary rank-deficient roots. [Six tests](historymass/columns.md) omit 126 T2 image prices and give L3 pass floors between 2% and 60%. The reached probability of assigning a floor that is too high is below $2^{-32}$. [Single low digits](historymass/digits.md) have a separate bound before nonce selection. We still need to estimate how often no test applies and how often a passing raw proposal exceeds the [remaining L4 energy budget](historymass/README.md#what-remains). The schedule stays at 73,231 bytes.
+
 ## Joint L3 and L4 failure and arbitrary L4 inputs
 
 For every fixed legal L4 input of energy at most 25,033,103, the [symmetry argument](admissionlaw/README.md) bounds conditional exhaustion by **0.0646%** under fresh ideal attempts. The [preselection calculation](admissionlaw/prefix.md) covers four arbitrary rows on 103 columns with joint L3 and L4 exhaustion below $2^{-179}$. A [shared setup calculation](admissionlaw/adaptive.md) allows adaptive monomial supports, including full occupation. The [first-success calculation](admissionlaw/selection.md) gives explicit targets for the remaining raw proposal cost. Its value and the general L3 residual remain open. See the [revised weighted assessment](admissionlaw/progress.md). The direct fp32 profile remains 73,231 bytes.
@@ -349,7 +353,7 @@ The open question is the probability of the remaining dense histories, especiall
 Run from this directory with Python 3, Rust with rustc, Bash, shasum, diff, Lean 4.36.0 and an existing compatible Mathlib build. Replays read the saved public inputs, compare exact generated records and run the tests and Lean files. There is no network fetch. Set MATHLIB_PACKAGES to the Lake packages directory and LEAN_EXE to the Lean executable to override the local defaults in [lean-check.sh](lean-check.sh).
 
     shasum -a 256 -c manifest.sha256
-    bash admissionlaw/replay.sh
+    bash historymass/replay.sh
     bash reference/replay.sh
     bash reference/recheck.sh
     bash aligned/replay.sh --quick

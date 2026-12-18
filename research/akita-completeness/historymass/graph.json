@@ -1,0 +1,57 @@
+[
+  {
+    "id": "2025/1080",
+    "title": "Leftover Hash Lemma(s) Over Cyclotomic Rings",
+    "source_url": "https://eprint.iacr.org/2025/1080",
+    "pdf_sha256": "02cac559d3eff9030f4b1ea3b76b9f3394323f0426414e7c2fe4e1a565cffded",
+    "route": "matched_claim",
+    "query": "Polynomial multiplication over a cyclotomic ring with coefficients depending on public randomness. leftover hash lemma for correlated inputs",
+    "snapshot": "dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6",
+    "claim_id": "07a3414f6e2471f82360cf7002a3c64779c13ab870d9d1b034eb2e5a5ef61e12",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2025/1080/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=5"
+  },
+  {
+    "id": "2022/1371",
+    "title": "On the Security of KOS",
+    "source_url": "https://eprint.iacr.org/2022/1371",
+    "pdf_sha256": "a7f443f0430b0eca181d2701942ae723693f853377373ae0bb89b803252d87d6",
+    "route": "matched_claim",
+    "query": "counting low-rank matrices by choosing a subset of basis rows linear combinations in coding theory",
+    "snapshot": "dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6",
+    "claim_id": "a442c1c3d847d45888723ec794f1304883055667e2d657d2ef29feaa7c159363",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2022/1371/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=18"
+  },
+  {
+    "id": "2025/1421",
+    "title": "Efficient randomized strong $2$-source non-malleable extractor for any linear min-entropy",
+    "source_url": "https://eprint.iacr.org/2025/1421",
+    "pdf_sha256": "5b6fe6be7f89ac5a1579262c352c12a4aac3f4064c28febfb7bf278203ad02fe",
+    "route": "matched_claim",
+    "query": "sequential extraction from correlated high entropy sources via a seeded random linear map conditional min-entropy",
+    "snapshot": "dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6",
+    "claim_id": "11fa3dc193c1b65efab459aa8a7954c0c26fa469f3294801578ddbf3aed50e29",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2025/1421/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=17"
+  },
+  {
+    "id": "2025/1656",
+    "title": "Forgetful Encryption",
+    "source_url": "https://eprint.iacr.org/2025/1656",
+    "pdf_sha256": "27d1450326b04f2a7710e34f849c9a9553be8586d4b2a4e8fd8ba5c97cf79097",
+    "route": "matched_claim",
+    "query": "chain rules for min entropy conditional on correlated transcripts average min entropy and leakage",
+    "snapshot": "dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6",
+    "claim_id": "7a13b7c1a12950e3229ac623f3a10f3502d377db25f939dedcae2419485a9039",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2025/1656/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=15"
+  },
+  {
+    "id": "2026/1075",
+    "title": "Sharp Minimum-Distance Lower Tails for RAA Codes",
+    "source_url": "https://eprint.iacr.org/2026/1075",
+    "pdf_sha256": "6c3064c3bcc2b5b74b2f75ffdf0ea15eef30caf857fd05875bd09ca4c5149029",
+    "route": "matched_claim",
+    "query": "Bounds for quadratic forms of sparse random vectors using decoupling, trace moments and upper tails for dependent sampling",
+    "snapshot": "dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6",
+    "claim_id": "5558f5a0f75372a25f08d62d6d0724898671b9c8435cd23626861f98d385e144",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/1075/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=8"
+  }
+]

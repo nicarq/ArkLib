@@ -1,0 +1,17 @@
+center minimum_pass maximum_selection moment_bits
+46000 3/5 5/3 48
+47500 1/2 2 42
+49000 33/100 100/33 45
+50000 1/5 5 49
+51000 2/25 25/2 40
+51500 1/50 50 33
+rank plus six moment bounds, retries and images together below 2^-32
+maximum residual energy 24003103
+illustrative raw mass ceilings per billion for one tier, exterior loss 0.004
+46000 3212399
+47500 2676999
+49000 1766819
+50000 1070799
+51000 428319
+51500 107079
+illustrative loss, ppm rounded up 9647

@@ -2,7 +2,9 @@
 
 The [research log](akita-completeness/README.md) records attempts to justify honest witness bounds at the original proof size. The full completeness claim is open. This private working archive includes source snapshots, research correspondence with a model, machine-local paths, experimental data, failure cases, proofs and reproduction logs. Keep it local. Any future public contribution needs separate preparation and attribution.
 
-Start with [L3 selection and L4 retries](akita-completeness/admissionlaw/README.md). For any fixed legal L4 input of energy at most 25,033,103 the conditional exhaustion bound is **0.0646%** in the ideal model. Some L3 input classes admit much stronger bounds on both searches at once. The [weighted assessment](akita-completeness/admissionlaw/progress.md) lists the outstanding obligations for arbitrary roots. The proof remains at 73,231 bytes.
+Start with [reached L3 and L4 probabilities](akita-completeness/historymass/README.md). For every fixed honest request in the ideal model, eight L4 image energies sum to less than 1,029,572 except on reached mass below $2^{-64}$. [Six tests](akita-completeness/historymass/columns.md) give L3 pass floors of 2% through 60%. The probability of missing all tests and the [remaining L4 energy tail](akita-completeness/historymass/README.md#what-remains) are open. The proof stays at 73,231 bytes.
+
+See [L3 selection and L4 retries](akita-completeness/admissionlaw/README.md). For any fixed legal L4 input of energy at most 25,033,103 the conditional exhaustion bound is **0.0646%** in the ideal model. Some L3 input classes admit much stronger bounds on both searches at once. The [weighted assessment](akita-completeness/admissionlaw/progress.md) lists the outstanding obligations for arbitrary roots. The proof remains at 73,231 bytes.
 
 See [L3 for nonperiodic columns](akita-completeness/sidelaw/README.md). Two explicit placements give joint bounds of **0.6058%** and **0.6514%** for reaching L3 and exhausting 4,096 proposals. The [input count](akita-completeness/sidelaw/counting.md) also covers most assignments on specified sets of coefficients of repeated templates. A fixed honest input can still be exceptional. The proof stays at 73,231 bytes. The unrestricted case and the accepted witness distribution through L4 are open.
 
@@ -76,7 +78,7 @@ See also [averaging all 300 images](akita-completeness/families/README.md), [the
 export MATHLIB_PACKAGES="$(git rev-parse --show-toplevel)/.lake/packages"
 cd research/akita-completeness
 shasum -a 256 --check --quiet manifest.sha256
-bash admissionlaw/replay.sh
+bash historymass/replay.sh
 bash pivots/replay.sh --fetch
 bash reference/replay.sh
 bash reference/recheck.sh

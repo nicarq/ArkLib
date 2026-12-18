@@ -1,0 +1,4 @@
+fixed earlier rows 4 through 60, 64 T2 images, 512 packed positions
+image counts by A2 output 6 6 7 7 7 7 6 6 6 6
+sum of inverse sizes below 2^-8191 across the two cases and 49 rank pairs
+order 192 mean L1 discrepancy at most 2^-1023
