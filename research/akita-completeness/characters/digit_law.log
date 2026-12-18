@@ -1,0 +1,17 @@
+mass ceilings in millionths 42500001 68750618
+independent low energy moments 314704 8241600 296808632440
+low, middle, ordinary and parity norm bounds x10^12 1 0 1 1
+degree, rounded error norm x10^20, threshold, rounded risk x10^15 1 1 1/10000000000000000 1
+low, middle, ordinary and parity norm bounds x10^12 1 1 1 1
+low, middle, ordinary and parity norm bounds x10^12 2 0 1 1
+degree, rounded error norm x10^20, threshold, rounded risk x10^15 2 60063 1/100000000 1848
+low, middle, ordinary and parity norm bounds x10^12 1 2 1 3053
+low, middle, ordinary and parity norm bounds x10^12 2 1 1 498262
+low, middle, ordinary and parity norm bounds x10^12 3 0 1 1
+degree, rounded error norm x10^20, threshold, rounded risk x10^15 3 150394197692902 1 1158098
+low, middle, ordinary and parity norm bounds x10^12 1 3 3 94358261
+low, middle, ordinary and parity norm bounds x10^12 2 2 781277907437788 3945748707997990
+low, middle, ordinary and parity norm bounds x10^12 3 1 1354127751341 252260270
+low, middle, ordinary and parity norm bounds x10^12 4 0 210950523423 6425904292
+degree, rounded error norm x10^20, threshold, rounded risk x10^15 4 2836779496652187093460891 1000000000 412034834
+joint exception including rank and first success x10^15 414847558

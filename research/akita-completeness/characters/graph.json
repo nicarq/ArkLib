@@ -1,0 +1,90 @@
+[
+  {
+    "id": "2026/2230",
+    "title": "Indistinguishability of Sum of Permutations: A Fourier Analytic Route to Classical and Quantum Security",
+    "source_url": "https://eprint.iacr.org/2026/2230",
+    "pdf_sha256": "e49a1c46886a1d63c19f0396387b4c5b9d50ff4a235a393a7cbd5eb7b8603cb7",
+    "route": "matched_claim",
+    "query": "How do proofs use Fourier characters and the collision probability of a linear image modulo a power of two?",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "5566e57e26f7ed5098f7b7de032570b0031ffcf4c497f60a9ef0b170e2960e98",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2230/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=5"
+  },
+  {
+    "id": "2026/1182",
+    "title": "Fast Bounded-Independence Functions and Their Duals",
+    "source_url": "https://eprint.iacr.org/2026/1182",
+    "pdf_sha256": "47cb90bd7ca2ae6544404d689b0e9e6c12bb531e136325396942963cd0918051",
+    "route": "matched_claim",
+    "query": "How does a Fourier argument for limited independence use the squared bias of linear combinations over a finite group?",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "7a91bbb59bb09aee03109c16301ec8f1e0375e2fc389d9f5aa5696db88e03c7d",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/1182/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=6"
+  },
+  {
+    "id": "2026/2025",
+    "title": "Optimal Amplification via Bias-Resilient Combiners",
+    "source_url": "https://eprint.iacr.org/2026/2025",
+    "pdf_sha256": "73f729a00205129eb11c33838cb91aeda52c36a40f2e80c353c803835fd7ed8d",
+    "route": "matched_claim",
+    "query": "How does a Fourier argument for limited independence use the squared bias of linear combinations over a finite group?",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "ccc8b5b9211fa6f9a2d9437a2359d44479bf3667517b7184aafd07f1d6c569e8",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2025/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=7"
+  },
+  {
+    "id": "2026/2146",
+    "title": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections",
+    "source_url": "https://eprint.iacr.org/2026/2146",
+    "pdf_sha256": "7ab7fb91cc76514cd78692dc2b271e86033dbb10a3dbdee40c8e3c880fc52b93",
+    "route": "matched_claim",
+    "query": "How is the distribution of the sum of Rademacher random variables controlled by products of cosines and dissociated sets?",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "9ad7b69bbfab7674f946451b9704cf8c288c958dc56d64a855bffb0c4654f786",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2146/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=4"
+  },
+  {
+    "id": "2026/2146",
+    "title": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections",
+    "source_url": "https://eprint.iacr.org/2026/2146",
+    "pdf_sha256": "7ab7fb91cc76514cd78692dc2b271e86033dbb10a3dbdee40c8e3c880fc52b93",
+    "route": "matched_claim",
+    "query": "How is the distribution of the sum of Rademacher random variables controlled by products of cosines and dissociated sets?",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "df50ae75add40e9ef5772a70cff09dca3b922a77e63b4b96c5f54daf2a084eba",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2146/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=27"
+  },
+  {
+    "id": "2017/523",
+    "title": "Short, Invertible Elements in Partially Splitting Cyclotomic Rings and Applications to Lattice-Based Zero-Knowledge Proofs",
+    "source_url": "https://eprint.iacr.org/2017/523",
+    "pdf_sha256": "89ee17df1f81b7fee7070b3a51ef19d61f1380ea6aac56fc7c492819ff0c6e6b",
+    "route": "matched_claim",
+    "query": "How do proofs over cyclotomic rings use the valuation of a polynomial at X+1 modulo two to count lifts and kernels?",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "7bf58008d294b39120710ed49e281a9e729b299b1c05097954faaf3b4fc5f407",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2017/523/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=5"
+  },
+  {
+    "id": "2025/247",
+    "title": "LatticeFold+: Faster, Simpler, Shorter Lattice-Based Folding for Succinct Proof Systems",
+    "source_url": "https://eprint.iacr.org/2025/247",
+    "pdf_sha256": "48f40d28f42978236d7fcaa335022d124df76061ef48ccbd400127e7eb130ea1",
+    "route": "matched_claim",
+    "query": "Which lattice proof systems analyze the norm of low and high balanced digits after a shared random challenge?",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "106d723f3e8680fd02e13bfc56a4eae712f1bf509acb568b798382a92763d8f8",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2025/247/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=5"
+  },
+  {
+    "id": "2026/1809",
+    "title": "PikkuFold: Efficient Folding in a Few Kilobytes",
+    "source_url": "https://eprint.iacr.org/2026/1809",
+    "pdf_sha256": "8cbfa85c60cca0955a9339983fff6f1109368de8fc2422c3e15a381940131350",
+    "route": "matched_claim",
+    "query": "Which papers bound the probability of rejection using an exact distribution of products of sparse challenge polynomials?",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "a3e2f4c3d05db3b8c3ee6b85ffca11a697c7c2968557f7eccb37bcc0fdbaa1b4",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/1809/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=38"
+  }
+]

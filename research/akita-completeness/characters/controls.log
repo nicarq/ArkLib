@@ -1,0 +1,4 @@
+packing checks, all half-turn translations, three repeated-root kernels
+ordered support differences matched by enumeration on 4, 8 and 12 sites
+60 parity coefficients checked against all 65536 four-digit vectors
+negative controls for cancelling two modulo four and reusing a hidden digit
