@@ -1,0 +1,14 @@
+cluster root dacaf147d04e2eaa868c87e6ec16f2546ea612d3dc15c8d81bdec02cee91c1f5
+paired root 7e37783be15ba506435aead3f5a9fbc1bbef1c0ded55411329b770f3d924cba5
+overlap root cbbdb33389b668281c87f8c359fcdce0aba1add36a62aa3705c07729fe1eacb5
+circuits root 6d4c78615e00e15255c9d151a84e6c1946717ad1a00ced8cb8a2f0939573bb70
+Twelve projected minors and the protected columns pass
+cluster recombined low cells 2880, merged anchors 1, minimum joint weight 527
+Twelve projected minors and the protected columns pass
+Rows 66 and 77 agree on all 203 repair slots and differ on 20 targets
+paired recombined low cells 2880, merged anchors 133, minimum joint weight 527
+Twelve projected minors and the protected columns pass
+overlap recombined low cells 2880, merged anchors 147, minimum joint weight 527
+Twelve projected minors and the protected columns pass
+All 21 image sums reconstructed across 639 participating rows
+circuits recombined low cells 2880, merged anchors 0, minimum joint weight 527

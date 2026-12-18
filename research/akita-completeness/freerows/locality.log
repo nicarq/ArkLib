@@ -1,0 +1,7 @@
+Distinct input rows, rows in circuits, rank 1024 639 1003
+Repair, images, minimum omitted in any circuit 0 833 4
+Repair, images, minimum omitted in any circuit 1 864 3
+Repair, images, minimum omitted in any circuit 2 863 3
+Repair, images, minimum omitted in any circuit 3 863 3
+Low layouts, largest read, minimum omitted 32 516 13
+Full circuit fails the projection test. Dropping any one term restores independence.

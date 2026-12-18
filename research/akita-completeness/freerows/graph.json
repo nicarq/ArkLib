@@ -1,0 +1,79 @@
+[
+  {
+    "id": "2025/1851",
+    "title": "Locally Recoverable Data Availability Sampling with Derived Group Commitments",
+    "source_url": "https://eprint.iacr.org/2025/1851",
+    "pdf_sha256": "d84f829dfc2c338df3057de2459aa6945bd5ae6d4a55f7cfb93fcbd16448cd8f",
+    "route": "matched_claim",
+    "query": "linear codes locally recoverable erasures information sets puncturing shortening low weight dual support generalized Hamming weights",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "26d2e4cb2bdfe02f4169f784497e95122ac3310265a6302cc70eba8bf34a63f5",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2025/1851/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=35"
+  },
+  {
+    "id": "2023/805",
+    "title": "New Bounds on the Local Leakage Resilience of Shamir's Secret Sharing Scheme",
+    "source_url": "https://eprint.iacr.org/2023/805",
+    "pdf_sha256": "e0aeab1d72cb154fb39158c28de05b72846e07b6bcca509a33d72abe28ddeb23",
+    "route": "matched_claim",
+    "query": "anti concentration dependent random variables linear forms high rank subspaces resilience under erasures Fourier characters ",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "fd1f0a5b781ca71c1170f0c00848bc430373b93f57178642f22b214b9387b018",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2023/805/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=6"
+  },
+  {
+    "id": "2026/1182",
+    "title": "Fast Bounded-Independence Functions and Their Duals",
+    "source_url": "https://eprint.iacr.org/2026/1182",
+    "pdf_sha256": "47cb90bd7ca2ae6544404d689b0e9e6c12bb531e136325396942963cd0918051",
+    "route": "matched_claim",
+    "query": "matroid basis exchange locally independent projections random linear codes t-wise independent functions expansion",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "5b544a98c42a8076fce77d94fe7f7198d950012bba53c5f9b08be4ccd3f1e091",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/1182/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=16"
+  },
+  {
+    "id": "2023/1478",
+    "title": "Succinct Proofs and Linear Algebra",
+    "source_url": "https://eprint.iacr.org/2023/1478",
+    "pdf_sha256": "c982283d6b36284ec04fb7cbd37632bd75cd0c4d6ab99c00cd94adb20775bc9e",
+    "route": "matched_claim",
+    "query": "probability random matrix structured rows rank deficiency limited independence block sources",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "63de675f81de402be79f1b4aca0a32c0488b99c6d65f2a77e0b49a2022c09e77",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2023/1478/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=2"
+  },
+  {
+    "id": "2026/654",
+    "title": "Tighter Bounds for the Oblivious Bit-Fixing Inner Product Extractor on Biased Seeds",
+    "source_url": "https://eprint.iacr.org/2026/654",
+    "pdf_sha256": "85b3bfec4da67edaf15175126f7b5dee8c5ff5c70038684bb8e8732cdac90cd0",
+    "route": "matched_claim",
+    "query": "extractors affine sources local dependency low weight constraints non oblivious symbol fixing",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "c5b9cdb21bcbb6ec749183d06163e950da5ba68116cce6cb474830ef4ada35c1",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/654/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=15"
+  },
+  {
+    "id": "2024/083",
+    "title": "Layout Graphs, Random Walks and the t-wise Independence of SPN Block Ciphers",
+    "source_url": "https://eprint.iacr.org/2024/083",
+    "pdf_sha256": "660e7b32c483da5c906a42b2a952e239b2678d04ff0c2cb7fb0c58d1f51a4555",
+    "route": "matched_claim",
+    "query": "mixing small-bias distributions linear tests over powers of two character sums random walks ",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "1f9eedca7ad4d4101a84914639310988a8afdba83d990b4a8bb46d0ffc2ca27c",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2024/083/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=6"
+  },
+  {
+    "id": "2025/1258",
+    "title": "Multi-Source Randomness Extraction and Generation in the Random-Oracle Model",
+    "source_url": "https://eprint.iacr.org/2025/1258",
+    "pdf_sha256": "f9bac573d19c10e782dbfe6c6c130e0a62a730c2170ad3423938117e084a98fc",
+    "route": "matched_claim",
+    "query": "robust randomness extraction independent sources adversarially correlated tampered blocks",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "d6db04a1e2bec86f4f355a3e4ab242a279044627717c0b7516f950dd89316e34",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2025/1258/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=33"
+  }
+]

@@ -2,6 +2,10 @@
 
 Private research record, updated 18 December 2026. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## L3 when repeated rows move
+
+The [local projection argument](freerows/README.md) covers any placement of up to 21 repeated rows with independent representatives and the stated activity, span, rank and slot conditions. It bounds reaching L3 and exhausting all 4,096 coefficient attempts by **0.9881%**. The bound is **0.9410%** with scalar repair or with the stronger local rank test. One rank-1,003 example has 1,024 distinct rows and 639 participating in linear dependencies. The calculation retains the 73,231-byte schedule. Arbitrary inputs and the L4 transfer remain open.
+
 ## L3 when early products vanish
 
 The [zero-row calculation](zerorows/README.md) bounds the joint event of reaching L3 and exhausting all 4,096 coefficient attempts by **0.8966%** on the previously uncovered identity example. The estimate is **0.9410%** on a larger family of ranks 1,003 through 1,024. It uses [low digits from L1](zerorows/mixing.md) and repairs only the columns affected by each variation. A [sufficient test](zerorows/ranks.md#a-broader-sufficient-test) allows arbitrary dependencies among 22 exterior rows under the stated rank, activity and placement hypotheses. Proof length stays at 73,231 bytes. The all-root statement and L4 remain open.

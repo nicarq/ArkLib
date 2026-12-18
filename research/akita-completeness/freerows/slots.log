@@ -1,0 +1,4 @@
+Low columns, complete layouts 180 32
+cluster singletons, maximum loss by region, combined anchors 1002 [1, 1, 1, 1] 1
+paired singletons, maximum loss by region, combined anchors 982 [19, 16, 16, 17] 133
+overlap singletons, maximum loss by region, combined anchors 982 [1, 1, 1, 1] 147

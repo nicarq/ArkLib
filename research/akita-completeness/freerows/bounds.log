@@ -1,0 +1,12 @@
+mixed minimum, margin 5585 22757
+middle minimum, margin 5957 44280
+raw minimum, margin 5213 51700
+unused minimum, margin 744 2555869
+Margins after sorting, repeats and hidden rows 605 141
+Global density alone fails. Two losses above ten would consume at least 22 copies.
+Balanced low range -613566756 460175067 common top digits -1,0,1. Contraction 91/100.
+Offset support exception below 2^-47. Sixteen slots fail the same estimate.
+Words, lanes, comparison factor 54272 96 1.003
+Dual margins, scalar and CRT [36874, 38918, 184297, 53300, 63532, 299027]
+384 restricted projections of 23 coordinates. Restored exception below 2^-32.
+With eight unpaid rows the 64-coordinate CRT count fails, as does the 24-coordinate union budget.
