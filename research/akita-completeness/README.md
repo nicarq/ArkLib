@@ -2,9 +2,13 @@
 
 Private research record, updated 18 December 2026. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## L3 exhaustion below 1% on the covered families
+
+The [new calculation](shiftprice/README.md) bounds the joint event of reaching L3 and exhausting the coefficient attempts by **0.9235%** across the stated periodic family, including the rank and four active-row conditions. The bound is **0.6925%** or less when two columns differ and **0.6720%** for the two earlier examples under their respective hypotheses. The [argument](shiftprice/joint.md) keeps the original 73,231-byte schedule. Arbitrary roots, L4 and end-to-end completeness remain open.
+
 ## Bounding L3 exhaustion without assuming a trace cutoff
 
-The [new argument and weighted assessment](pairenergy/README.md) give an upper bound of 3.8279% on reaching L3 and exhausting the coefficient attempts for the earlier narrow classes. The [periodic argument](pairenergy/periodic.md) removes the active-column restriction under the existing rank and anchor conditions, with a bound of 4.1659% for unequal columns and 5.8427% in general. The [tighter estimate](pairenergy/prices.md) on the narrow classes gives 0.9320% plus the probability of reaching L2 with a large score on the L1 response and opening digits alone. That probability, arbitrary inputs and L4 remain open. The proof stays at 73,231 bytes.
+The [previous argument and weighted assessment](pairenergy/README.md) give an upper bound of 3.8279% on reaching L3 and exhausting the coefficient attempts for the earlier narrow classes. The [periodic argument](pairenergy/periodic.md) removes the active-column restriction under the existing rank and anchor conditions, with a bound of 4.1659% for unequal columns and 5.8427% in general. The [tighter estimate](pairenergy/prices.md) on the narrow classes gives 0.9320% plus the probability of reaching L2 with a large score on the L1 response and opening digits alone. That probability, arbitrary inputs and L4 remain open. The proof stays at 73,231 bytes.
 
 ## Averaging the middle digit over honest histories
 

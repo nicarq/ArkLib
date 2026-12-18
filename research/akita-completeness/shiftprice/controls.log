@@ -1,0 +1,5 @@
+digit slot counts reconstructed from native groups
+both parity grids and nonzero cross-block variance
+coarser arithmetic, wide, rows, ppm False 11 6804
+coarser arithmetic, wide, rows, ppm False 3 6995
+coarser arithmetic, wide, rows, ppm True 11 9363

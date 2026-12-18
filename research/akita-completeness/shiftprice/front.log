@@ -1,0 +1,18 @@
+period, columns, min and max usable rows 1 256 11 12
+period, columns, min and max usable rows 2 256 11 12
+period, columns, min and max usable rows 4 256 11 12
+period, columns, min and max usable rows 8 256 3 8
+direct proof bytes 73231
+low mass and eighth norm in thousandths 64001 26000
+rows, charged modes, middle square norm 3 56 52
+rows, charged modes, middle square norm 11 56 48
+opening and high square norms 47 9
+rows, wide, opening, A, B, shift 3 False 0 8473/25 727/20 3081/100
+rows, wide, opening, A, B, shift 3 False 1 8833/25 727/20 3081/100
+rows, wide, opening, A, B, shift 3 False 2 8473/25 1269/25 3081/100
+rows, wide, opening, A, B, shift 11 False 0 32911/100 727/20 3081/100
+rows, wide, opening, A, B, shift 11 False 1 8588/25 727/20 3081/100
+rows, wide, opening, A, B, shift 11 False 2 32911/100 1269/25 3081/100
+rows, wide, opening, A, B, shift 11 True 0 32911/100 1901/50 3081/100
+rows, wide, opening, A, B, shift 11 True 1 8588/25 1901/50 3081/100
+rows, wide, opening, A, B, shift 11 True 2 32911/100 2621/50 3081/100

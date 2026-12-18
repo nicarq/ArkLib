@@ -1,0 +1,5 @@
+mixed errors rounded up at 1, 2, 4 1 1 28679
+opening group, suffix and multiplicity [((0, 224), 64), ((1, 224), 16), ((1, 14336), 91), ((1, 14560), 261), ((1, 28672), 16), ((2, 14336), 13), ((2, 14560), 43), ((2, 28672), 8)]
+profile, usable rows, maximum mean bound, second, fourth 3 11 246 1300899 8075800893240
+profile, usable rows, maximum mean bound, second, fourth 3 3 246 1316536 8343822772806
+profile, usable rows, maximum mean bound, second, fourth 7 11 263 1394717 11274861368299

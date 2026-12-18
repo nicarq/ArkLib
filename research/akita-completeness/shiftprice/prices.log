@@ -1,0 +1,21 @@
+reciprocal fourth power, both intervals and failed 900 control
+centers, widths, counts and exponent [(25150, 2000, 5, 4), (25400, 2000, 4, 4), (20600, 1900, 5, 4), (20350, 1900, 5, 4), (34900, 1900, 4, 4)]
+band, checks, rounded mean, cutoff, endpoint 0 2338137 335484289 2052707436 27067979852
+price digest f9212fbb3cc918d3c9aa050261e35edb2f8c1cf3c46b940f277a214ac34ce240
+band, checks, rounded mean, cutoff, endpoint 1 2029043 192184808 1055631513 14266349191
+price digest 3865e336f9ad24f3babc15866ed25654b5e41618bd4cb3bdb6651c259a38f5bc
+band, checks, rounded mean, cutoff, endpoint 2 2468631 148580248 1171254625 20761941522
+price digest 4ec13029b00eaa71597a8992a082ab9e09dd815fbaed42e2ac6773707f2b68d7
+band, checks, rounded mean, cutoff, endpoint 3 2475801 142027910 1135303001 20460142530
+price digest 348df2dc44f78b6c1ba2885cc907797093ac4d9683d9134b45e0756497010571
+band, checks, rounded mean, cutoff, endpoint 4 1811113 822449833 3140137538 25897842250
+price digest 3f5e6060c8838d6243a23a78dec77fb1504589ff811881fc242da813ed1efaf4
+price inequalities 11122725
+baseline, reciprocal per billion 511903766800 1050687772
+column fourth norms 1934520417 866939792 895619524 858345219 3541087230
+profile, rows, penalty, reciprocal tail, exceptions per trillion 3 11 6589061876 129374501 616187
+joint L3 allowance per trillion and ppm 6719052563 6720
+profile, rows, penalty, reciprocal tail, exceptions per trillion 3 3 6794057888 129374501 616187
+joint L3 allowance per trillion and ppm 6924048575 6925
+profile, rows, penalty, reciprocal tail, exceptions per trillion 7 11 9105130730 129374501 444984
+joint L3 allowance per trillion and ppm 9234950214 9235

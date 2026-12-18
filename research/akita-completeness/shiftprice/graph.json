@@ -1,0 +1,79 @@
+[
+  {
+    "id": "2017/480",
+    "title": "Sharper Bounds in Lattice-Based Cryptography using the Rényi Divergence",
+    "source_url": "https://eprint.iacr.org/2017/480",
+    "pdf_sha256": "7cd3243150ee9bc7e38ac5460e1d2d2d9a48de035ebabe95fdb06e37f5ef5421",
+    "route": "matched_claim",
+    "query": "sharp probability bounds for tails of Rademacher sums with bounded coefficients Stein exponential tilting cryptography lattice",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "e45e56fb6cf4cfcba36668205734f8f72c150e4aca5bf147bd8daf72afdb523f",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2017/480/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=16"
+  },
+  {
+    "id": "2026/269",
+    "title": "Exact Error Analysis for Blind Rotation in Fully Homomorphic Encryption",
+    "source_url": "https://eprint.iacr.org/2026/269",
+    "pdf_sha256": "7ba1c6f3af31e03142c4d97125b3b5986c0cd0d505c973a0e629eb08ae33194f",
+    "route": "matched_claim",
+    "query": "negacyclic spectral tail moment bounds for dependent rounding and random coefficients blind rotation gadget decomposition",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "b0bb4047f75ea18abc3b1dacf6d8a406d6306b82ae08af2eb9efc7c04282d1e5",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/269/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=66"
+  },
+  {
+    "id": "2026/2898",
+    "title": "LEASH: When LaBRADOR’s Guarantees Go Astray",
+    "source_url": "https://eprint.iacr.org/2026/2898",
+    "pdf_sha256": "a630b994a461750c2753d56ab0cbd466b0eded46051483f4f9d7ba296452e97d",
+    "route": "matched_claim",
+    "query": "folding lattice commitments tightening norm growth expected response rejection tail probabilities LaBRADOR witness",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "822e65b771565a5350668d47afbff34096e47f2dce40b00689076e321827f4d4",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2898/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=6"
+  },
+  {
+    "id": "2026/1983",
+    "title": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+    "source_url": "https://eprint.iacr.org/2026/1983",
+    "pdf_sha256": "f35c9a3ae56b515789ab8ce90267d34f60785454ef0c75bfcf1470712278d5b5",
+    "route": "matched_claim",
+    "query": "How to bound correlated tails from high moments of sampled without replacement quadratic forms transform",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "d9a5f93c07c8abb53e68a6ec617c8d173a29271a7b1b384870332bcf7babb117",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=165"
+  },
+  {
+    "id": "2026/2066",
+    "title": "Optimizing HAETAE and SMAUG-T on Cortex-M4 for Resource-Constrained IoT Devices",
+    "source_url": "https://eprint.iacr.org/2026/2066",
+    "pdf_sha256": "f90113d486b9c3062d28861d8a3f6ef3ee3fa85f0a8804082d3e4cd3911bc087",
+    "route": "matched_claim",
+    "query": "Rademacher quadratic forms fourth moment autocorrelation spectral decomposition Gaussian comparison random circulants",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "ae6de0b5967d38d7b2a9f0701c9c96a7a0de067f1d67fd1464aeb5657c31fce9",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2066/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=2"
+  },
+  {
+    "id": "2026/721",
+    "title": "Improving LatticeFold+ with ℓ2-norm Checks",
+    "source_url": "https://eprint.iacr.org/2026/721",
+    "pdf_sha256": "0e7603af730f88783f98087dea09ebbd52850f6877530004842d0ca45193844b",
+    "route": "matched_claim",
+    "query": "bounding overflow of decomposed witness without assuming independent rounding errors lattice folding parameters",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "f8daa275a34e4f42708f1a634b5117a3feb0440822cc9c80e24be73e9c832c48",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/721/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=10"
+  },
+  {
+    "id": "2026/1350",
+    "title": "Refined Evaluation Methods of Decryption Failure Rate in Lattice-Based Public-Key Encryption with Message Encoding",
+    "source_url": "https://eprint.iacr.org/2026/1350",
+    "pdf_sha256": "89a76849e6e90d2e6d45dffd889216cb4515b85a08a2f18d5ace30f2db1b19a8",
+    "route": "matched_claim",
+    "query": "moments of reweighted random sums mixture conditional central limit correction saddlepoint Chernoff convex tails",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "0f9b4c948de1912cba302a14460ada51976b704521a201950656c247adf8c523",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/1350/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=21"
+  }
+]

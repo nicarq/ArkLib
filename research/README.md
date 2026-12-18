@@ -2,7 +2,9 @@
 
 The [research log](akita-completeness/README.md) records attempts to justify honest witness bounds at the original proof size. The full completeness claim is open. This private working archive includes source snapshots, research correspondence with a model, machine-local paths, experimental data, failure cases, proofs and reproduction logs. Keep it local. Any future public contribution needs separate preparation and attribution.
 
-Start with the [L3 probability bounds](akita-completeness/pairenergy/README.md). At 73,231 bytes the [calculation](akita-completeness/pairenergy/prices.md) bounds the joint exhaustion event by 3.8279% on the earlier narrow classes, 4.1659% for periodic inputs with unequal columns and 5.8427% across the stated periodic family. The 1% diagnostic, arbitrary roots and L4 remain open.
+Start with the [L3 exhaustion calculation](akita-completeness/shiftprice/README.md). The [joint bound](akita-completeness/shiftprice/joint.md) is at most 0.9235% across the specified periodic family and at most 0.6925% on the unequal-column cases. The two concrete examples give 0.6720%. The direct proof remains 73,231 bytes. The result uses the ideal shared setup and the stated rank and active-row conditions. Arbitrary roots and L4 remain open.
+
+See the [previous L3 probability bounds](akita-completeness/pairenergy/README.md). At 73,231 bytes the [calculation](akita-completeness/pairenergy/prices.md) bounds the joint exhaustion event by 3.8279% on the earlier narrow classes, 4.1659% for periodic inputs with unequal columns and 5.8427% across the stated periodic family. That calculation left the 1% diagnostic open.
 
 See the [previous calculation for the middle digit](akita-completeness/rotloss/README.md). The [L3 bound](akita-completeness/rotloss/prices.md) leaves one trace event on the covered periodic, repeated-band and two-type inputs. Its fixed allowance is 0.9499% at the original trace ceiling. The trace probability, all-root extension and L4 remain open at 73,231 bytes.
 
