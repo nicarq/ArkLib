@@ -1,0 +1,6 @@
+separate equal pairs [] opening ppb 2452 remaining ppm 233
+two equal pairs [(17, 20), (18, 21)] opening ppb 7423 remaining ppm 231
+repeat equal pairs [(16, 19), (17, 20), (18, 21)] opening ppb 9894 remaining ppm 246
+constant equal pairs [] opening ppb 2424 remaining ppm 249
+alternating equal pairs [] opening ppb 2427 remaining ppm 244
+field equal pairs [] opening ppb 2441 remaining ppm 231

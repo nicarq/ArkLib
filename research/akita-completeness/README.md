@@ -2,6 +2,10 @@
 
 Private research record, updated 18 December 2026. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## Two columns under the same masks and point
+
+[The shared-randomness calculation](pairmass/README.md) reduces the L3 test question to two weighted covariance sums under one draw of 930 signs, plus the probability of missing the earlier history conditions. It accounts for the high digit, carried middle remainder, common point and cross terms with the squared first harmonic. The [signed calculation](pairmass/signed.md) alone improves the six conditional upper bounds to 1.2506% through 1.2861%. A [finite example](pairmass/signed.md#a-limitation-of-signed-covariance) shows why zero signed covariance would still be insufficient. The [remaining target](pairmass/README.md#remaining-probability-question) allows 206 ppm on the weighted average of the two normalized sums. Both the covariance and earlier eligibility obligations remain open for arbitrary fixed inputs. The protocol still uses 73,231 bytes.
+
 ## How often all six L3 tests fail
 
 [Two finite models](exteriorlaw/obstruction.md) agree on the full distribution of each column given all images. The probability of missing every L3 test can still be above 0.4410% in one and below 0.0032% in the other. These models isolate a gap in the available information. Neither has been shown reachable by an honest prover. The [new reduction](exteriorlaw/pairs.md#an-integrated-target) gives a sufficient 0.4% target in terms of earlier histories and two columns sharing the same draw. Both estimates remain open for arbitrary inputs. The [family calculation](exteriorlaw/families.md) bounds the reached probability below 4.0002% under the stronger hypotheses and a prespecified choice of images. This is a failure of the sufficient tests, which can occur on successful proofs.

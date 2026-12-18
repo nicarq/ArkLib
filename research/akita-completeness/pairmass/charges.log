@@ -1,0 +1,18 @@
+separate diagonal 349441 284168 31617 906 spectral 957236480 30175915 cross 1 37 1 openings 3840 3840 1
+lag digest 0a93a49a5d66c20e7cc0abe5b98032ee91939ead8fd60dd80bcb117b0c53dfef
+separate slope RMS ppb, signed variance ppm, remaining norm ppm 82071 561 6319
+two diagonal 349441 284211 31617 907 spectral 921968640 30153130 cross 1 95 5 openings 3840 3584 2
+lag digest ce2f2c5b4a805d5bf6770793e468ad52c82824fad9e94bed62e1de90350f603b
+two slope RMS ppb, signed variance ppm, remaining norm ppm 82887 575 6039
+repeat diagonal 349441 284191 31617 953 spectral 977258240 30244025 cross 1 68 4 openings 3840 3456 2
+lag digest 5d88337b774742735fbffb1baea88d4b2848b9112bd3c1bce87ab02de513f956
+repeat slope RMS ppb, signed variance ppm, remaining norm ppm 81221 552 6521
+constant diagonal 349441 284147 31617 1002 spectral 1006164480 32149880 cross 1 18 1 openings 3840 3840 1
+lag digest 2d2a4188c89bb61c214f95b3576123f506ffbf00ea17355ce1df34bb134a2ad4
+constant slope RMS ppb, signed variance ppm, remaining norm ppm 80564 541 6754
+alternating diagonal 349441 284140 31617 1011 spectral 1035142400 31738035 cross 1 11 1 openings 3840 3840 1
+lag digest 83f93055856e543e04eac40a7d07bb3b6a8adaf0f7685232a680e7e351eb91bc
+alternating slope RMS ppb, signed variance ppm, remaining norm ppm 82857 572 6092
+field diagonal 349441 284140 31617 1041 spectral 1030776320 32078585 cross 1 10 1 openings 3840 3840 1
+lag digest f25193b43f44a695ecf144cff33e1980ed30ca14298b6046f04e3fbb0ed2e6a8
+field slope RMS ppb, signed variance ppm, remaining norm ppm 82249 564 6268

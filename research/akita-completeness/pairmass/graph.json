@@ -1,0 +1,57 @@
+[
+  {
+    "id": "2026/2146",
+    "title": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections",
+    "source_url": "https://eprint.iacr.org/2026/2146",
+    "pdf_sha256": "7ab7fb91cc76514cd78692dc2b271e86033dbb10a3dbdee40c8e3c880fc52b93",
+    "route": "matched_claim",
+    "query": "Proving pairwise concentration and variance for random negacyclic convolutions with shared signs via Hanson Wright",
+    "snapshot": "dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6",
+    "claim_id": "e5e94dbe52322f44b61ff911aeb50ac5b12d75596733871ca31651cac83fa29a",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2146/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=12"
+  },
+  {
+    "id": "2026/2869",
+    "title": "From Dependent Ciphertexts to Sharp Bounds for Polynomial Evaluation in BGV",
+    "source_url": "https://eprint.iacr.org/2026/2869",
+    "pdf_sha256": "5ef9b5f52a7dee397785799a598c35b76f5ccef293158833295133882a532557",
+    "route": "matched_claim",
+    "query": "How to bound variance of a sum of correlated nonlinear functions using Efron Stein inequality conditional on shared randomness?",
+    "snapshot": "dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6",
+    "claim_id": "fcf823c82c978def507206eddfa6625c5b3cc327f6ec04911c9a44b74bef1c23",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2869/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=14"
+  },
+  {
+    "id": "2025/1036",
+    "title": "A Critique on Average-Case Noise Analysis in RLWE-Based Homomorphic Encryption",
+    "source_url": "https://eprint.iacr.org/2025/1036",
+    "pdf_sha256": "800d7a5a5433af68cb51139df624ee09a9184aeac7fe5150fc150234bdb8fcce",
+    "route": "matched_claim",
+    "query": "Concentration for limited independence using polynomial approximation for threshold functions restricted fourth moments",
+    "snapshot": "dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6",
+    "claim_id": "01dc92dbc8b1a03ebfb3c108e1502610c844705e7cbec5c1077898098beec469",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2025/1036/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=4"
+  },
+  {
+    "id": "2026/2456",
+    "title": "On the Expected Number of Iterations in ML-DSA Signing: A Complete Accounting of the Rejection Conditions",
+    "source_url": "https://eprint.iacr.org/2026/2456",
+    "pdf_sha256": "891d54daf979d2225905e1f34197c2c4dec8661c4e0ae8af0d00a7d8812af4d2",
+    "route": "matched_claim",
+    "query": "How to bound joint tails using conditional independence of two entries of a matrix product with reused noise?",
+    "snapshot": "dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6",
+    "claim_id": "bd3308b2f7844cc5345c0215399ccf7c2aba548cbde023691b5c4d167e66a3cc",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2456/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=9"
+  },
+  {
+    "id": "2026/802",
+    "title": "A Primer on Dependency in Polynomial Product: Identify, Exploit, and Trim",
+    "source_url": "https://eprint.iacr.org/2026/802",
+    "pdf_sha256": "490e56620c4281497e5ee2d9fa6564e62592b6e126b274b7a9ce099b576a8f17",
+    "route": "matched_claim",
+    "query": "Concentration for limited independence using polynomial approximation for threshold functions restricted fourth moments",
+    "snapshot": "dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6",
+    "claim_id": "09b51488d1c073859a897863a45752c44de782edf3d412bb2b34dabf4d182111",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/802/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=1"
+  }
+]
