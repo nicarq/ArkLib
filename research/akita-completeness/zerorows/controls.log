@@ -1,0 +1,8 @@
+Kernel dimensions over F2 for all 255 filters [(0, 128), (1, 64), (2, 32), (3, 16), (4, 8), (5, 4), (6, 2), (7, 1)]
+The first colex support fails the weight test for the adjacent sum.
+Reusing a digit collapses a difference. Reducing via q can also change its residue.
+Native-address scan, matched low cells on each side [(2, 96), (3, 416)]
+Zero rows by high position on the sparse example [(7, 128), (9, 384)]
+Coarser independent charge in ppm 0 9454
+Coarser independent charge in ppm 7 9014
+IACR Graphify records 9

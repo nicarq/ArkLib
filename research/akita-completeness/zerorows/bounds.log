@@ -1,0 +1,14 @@
+mixed bits, margin 5585 1399013
+middle bits, margin 5957 1420536
+raw bits, margin 5213 707832
+unused bits, margin 744 3932125
+repair-0 bits, margin 4724 582648
+repair-1 bits, margin 4677 570616
+repair-2 bits, margin 4677 570616
+repair-3 bits, margin 4677 570616
+Zero local deficit. Charging 42 missing global directions fails the same count.
+Three reductions, margins 53300 63532 299027
+Seven unpaid rows, half failure below 2^-773. An eighth row exceeds the budget.
+Support exception below 2^-41, vectors of weight below eight 100224990433
+Lane excess below 2^-22, grid words, second norm factor 18944 1.003
+Loss after first-passing transfer below 2^-40, previous allowance 2^-30

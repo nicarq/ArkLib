@@ -1,0 +1,6 @@
+Profile bytes, independent T1 layouts, matched counts 73231 5 [(10, 96), (11, 416)]
+T1 selected rows and other halves [((34, 38, 42, 46, 50, 54, 70, 74, 78, 82, 86, 90, 94, 98, 102, 106), (30, 58)), ((35, 39, 43, 47, 51, 55, 71, 75, 79, 83, 87, 91, 95, 99, 103, 107), (31, 59)), ((36, 40, 44, 48, 52, 56, 68, 72, 76, 80, 84, 88, 92, 96, 100, 104), ()), ((36, 40, 44, 48, 52, 56, 72, 76, 80, 84, 88, 92, 96, 100, 104, 108), (32, 60)), ((37, 41, 45, 49, 53, 57, 69, 73, 77, 81, 85, 89, 93, 97, 101, 105), ())]
+Suffix excluded, eleven separate native groups per low cell
+Independent late indices 11 1012 unused 22
+Tag ranks 1003 through 1024, arbitrary columns before and after the tags 550 48
+Two repair windows, three independent 8 by 8 minors each, last singleton at slot 14592

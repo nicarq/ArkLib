@@ -1,0 +1,2 @@
+Column restrictions [('last', 1), ('mask', 384), ('untested', 1207), ('upper', 152), ('zero', 816)]
+All 22 constructions meet the broader test, rank gain over the exterior 1002.

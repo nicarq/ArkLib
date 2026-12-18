@@ -2,6 +2,10 @@
 
 Private research record, updated 18 December 2026. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## L3 when early products vanish
+
+The [zero-row calculation](zerorows/README.md) bounds the joint event of reaching L3 and exhausting all 4,096 coefficient attempts by **0.8966%** on the previously uncovered identity example. The estimate is **0.9410%** on a larger family of ranks 1,003 through 1,024. It uses [low digits from L1](zerorows/mixing.md) and repairs only the columns affected by each variation. A [sufficient test](zerorows/ranks.md#a-broader-sufficient-test) allows arbitrary dependencies among 22 exterior rows under the stated rank, activity and placement hypotheses. Proof length stays at 73,231 bytes. The all-root statement and L4 remain open.
+
 ## More inputs with a bound at L3
 
 The [five-mask test](maskrank/fixed.md) applies to a fixed table with all 1,024 entries distinct in each column. For that example the probability of reaching L3 and exhausting its coefficient attempts is at most **0.6058%**. A [separate counting argument](maskrank/counting.md) gives **0.6149%** outside at most a $2^{-486}$ fraction of completions when a specified 268,058 entries vary and every other entry is fixed arbitrarily. A [full-rank example](maskrank/README.md#a-full-rank-input-missed-by-the-test) misses the early test for every mask. The worst case and L4 remain open at 73,231 bytes.
