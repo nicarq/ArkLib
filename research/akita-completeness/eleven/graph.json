@@ -1,0 +1,35 @@
+[
+  {
+    "id": "2025/038",
+    "title": "Cauchyproofs: Batch-Updatable Vector Commitment with Easy Aggregation and Application to Stateless Blockchains",
+    "source_url": "https://eprint.iacr.org/2025/038",
+    "pdf_sha256": "5485b969546e05e11b49cf9fb3006a2040575365ca485ff774cc45b4edaf0866",
+    "route": "matched_claim",
+    "query": "cyclic shifts generate a subspace rank circulant matrix via Fourier support and linear recurrence with small period",
+    "snapshot": "dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6",
+    "claim_id": "8ef60ffbea79197384915589b4af12b92f859575e45d4192a59a57d61d9c464d",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2025/038/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=12"
+  },
+  {
+    "id": "2026/1102",
+    "title": "Finite-Field Arithmetic in CKKS",
+    "source_url": "https://eprint.iacr.org/2026/1102",
+    "pdf_sha256": "aec7ea90deb5b6c628de10c17745e9b71eda7cd16e6f621f3a8b8a0ef7b884af",
+    "route": "matched_claim",
+    "query": "cyclic codes BCH Vandermonde rank consecutive columns Fourier coefficient roots",
+    "snapshot": "dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6",
+    "claim_id": "277c2a8f0a61c8e7757a8869c75b864842501969119463a13e776e3791173221",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/1102/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=11"
+  },
+  {
+    "id": "2026/2086",
+    "title": "Dynamic Participant Updates to Access and Adversary Structures for Ideal Secret Sharing Schemes Based on Linear Codes",
+    "source_url": "https://eprint.iacr.org/2026/2086",
+    "pdf_sha256": "5d96159e244a04730fa064c2e2721fbe805f79c3cff906b95c9d2607f9f025f7",
+    "route": "matched_claim",
+    "query": "secret sharing reconstructing a linear form with dual code support and restricting to punctured columns",
+    "snapshot": "dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6",
+    "claim_id": "b93733043b1b476f530215204777622bea54636494fd345161583a553e2654fe",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2086/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=15"
+  }
+]

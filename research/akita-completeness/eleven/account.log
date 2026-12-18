@@ -1,0 +1,16 @@
+All sixteen orbits. Missing-mode probability below 2^-1384.
+Late pair 0 87 margin over 500
+Early pair 85 120 margin over 500
+Joint dual support checks 1815
+Cut after rank sum 84. Worst margin per thousand, rank 14518867 85
+Without unused directions both bounds fail at 85.
+Earlier cost, extra rows lost per field, width, guaranteed bits 0 0 128 522
+Earlier cost, extra rows lost per field, width, guaranteed bits 0 2 64 1283
+Earlier cost, extra rows lost per field, width, guaranteed bits 2047 1 64 1284
+Earlier cost, extra rows lost per field, width, guaranteed bits 0 3 23 542
+Earlier cost, extra rows lost per field, width, guaranteed bits 2047 2 23 543
+Comparison costs fit the existing 2^-30 reserve.
+Width and ppm with zero, one or two unmarked 128 8998 9232 9567
+Width and ppm with zero, one or two unmarked 64 9116 9353 9691
+Width and ppm with zero, one or two unmarked 23 9577 9823 10173
+Unchanged proof size 73231 bytes.

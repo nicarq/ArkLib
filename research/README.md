@@ -2,7 +2,9 @@
 
 The [research log](akita-completeness/README.md) records attempts to justify honest witness bounds at the original proof size. The full completeness claim is open. This private working archive includes source snapshots, research correspondence with a model, machine-local paths, experimental data, failure cases, proofs and reproduction logs. Keep it local. Any future public contribution needs separate preparation and attribution.
 
-Start with [the local L3 argument](akita-completeness/localspan/README.md). The [examples](akita-completeness/localspan/examples.md) include a rank-one input whose images are all determined by a single polynomial. For these examples the probability of reaching L3 and exhausting all 4,096 proposals is at most **0.8998%** on the ideal shared setup. The proof remains at 73,231 bytes. The result depends on the placement of the rows. Arbitrary inputs, the distribution after selection and L4 are still open.
+Start with [L3 for repeated rows](akita-completeness/eleven/README.md). An active sixteen-row template with any column period from 1 through 10 gives a joint bound of **0.9577%** on reaching L3 and exhausting all 4,096 proposals in the ideal shared setup. This includes a rank-one family with sixteen dependent row types. The proof stays at 73,231 bytes. The [two-product estimate](akita-completeness/eleven/compression.md) has weaker requirements than the [final comparisons](akita-completeness/eleven/correction.md). General inputs and the transfer through selection into L4 are open.
+
+See [the local L3 argument](akita-completeness/localspan/README.md). The [examples](akita-completeness/localspan/examples.md) include a rank-one input whose images are all determined by a single polynomial. For these examples the probability of reaching L3 and exhausting all 4,096 proposals is at most **0.8998%** on the ideal shared setup. The proof remains at 73,231 bytes. The result depends on the placement of the rows. Arbitrary inputs, the distribution after selection and L4 are still open.
 
 See [L3 without a separate compression test](akita-completeness/quotientmix/README.md). The proof uses quotient digits already present in the 73,231-byte schedule. For the stated root activity, tail span and rank conditions it gives a joint L3 exhaustion bound of **3.6522%**. Marking all 57 relevant early rows improves the bound to **0.9116%**, even on a family where the earlier test fails on every draw. The full proof is a written argument with supporting Lean theorems and numerical checks. Unrestricted inputs and L4 remain open.
 
@@ -70,7 +72,7 @@ See also [averaging all 300 images](akita-completeness/families/README.md), [the
 export MATHLIB_PACKAGES="$(git rev-parse --show-toplevel)/.lake/packages"
 cd research/akita-completeness
 shasum -a 256 --check --quiet manifest.sha256
-bash localspan/replay.sh
+bash eleven/replay.sh
 bash pivots/replay.sh --fetch
 bash reference/replay.sh
 bash reference/recheck.sh

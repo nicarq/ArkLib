@@ -1,0 +1,14 @@
+Row period, free column classes, tail classes 1 1360 612
+Row period, free column classes, tail classes 2 1360 612
+Row period, free column classes, tail classes 4 1360 612
+Row period, free column classes, tail classes 8 900 405
+All five periods preserve the two ordinary products under the 704-address shift.
+Period, zero loss periods, one, two 1 [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 23] [] []
+Period, zero loss periods, one, two 2 [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 23] [] []
+Period, zero loss periods, one, two 4 [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 23] [] []
+Period, zero loss periods, one, two 8 [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12] [] [13]
+Period 16, column period and initial losses 1 0 20 20 0
+Period 16, column period and initial losses 3 0 20 20 1
+Period 16, column period and initial losses 5 0 20 20 3
+Target, shift tests (orbit, step, possible differences, holes) 1 [(5, 22, 3, 35), (5, 66, 3, 32), (1, 22, 3, 29), (1, 66, 3, 26), (9, 66, 3, 23), (1, 44, 2, 21), (1, 110, 2, 19), (6, 22, 3, 17), (6, 66, 3, 14), (0, 22, 3, 11), (0, 66, 3, 8), (0, 132, 3, 5), (10, 66, 3, 2), (0, 110, 2, 0)]
+Target, shift tests (orbit, step, possible differences, holes) 2 [(5, 22, 3, 37), (5, 66, 3, 34), (1, 22, 3, 31), (1, 66, 3, 28), (1, 110, 3, 25), (9, 66, 3, 22), (1, 44, 2, 20), (6, 22, 3, 18), (6, 66, 3, 15), (0, 22, 3, 12), (0, 66, 3, 9), (0, 110, 3, 6), (0, 132, 3, 3), (10, 66, 3, 0)]
