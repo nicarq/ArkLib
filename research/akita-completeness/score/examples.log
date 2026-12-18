@@ -1,0 +1,45 @@
+separate source 37db9510535483294f626fb1f08bbaf61d8482cbb48617597d820a9690d592c0
+separate basis a4de582e3797f2938e952ed06f6c9d1cbd5501f89794dcc9a0bbddc09ffb9cb8
+separate images 97e5d554899733d16448bbd92e3987887c08d27a4515422ab66179a6ec1e2b2d
+separate bounds b3558ce9dcaab11433fbdfbcd7a9d22818aedd10bc7d0b5538df7332cc902765
+separate par 533e60bfdafa3c7fa0ef305d94f50ac36da64f7d87e4fdab3f5669482081c722
+separate trace be4611aa4f2e1e192ea519e09ad6b2f4518a0e12b416f3c9a63c98fd2ed5e142
+separate harm b33ff4800ce343e5b65ee8ffb72e39fe23fae4afc3e8b4844ba38aceae7177e7
+separate trip 29d49ddd7400178d1f5d4cc8ab694b922def014865be3e2c4bf9f65773cba88b
+separate mid 368ca19dde15d186f4615125c765a7deadaacacf9aa1ebf69e94874114be739b
+separate band, columns and joint maxima 0 80 24909 31617 1211
+separate band, columns and joint maxima 1 160 25136 31617 1211
+separate band, columns and joint maxima 2 32 20319 31617 1094
+separate band, columns and joint maxima 3 240 20099 31617 1093
+separate previous harmonic policy, fixed, penalty and conditional ppm 338039735353 1492742245 8753
+separate maximum cell, actual, worst 126, fixed 296, conditional ppm 6198 465904955489 473454326885 465651538963 7536
+two source 24bcd0380435d15c5162d293c2fe11b5d03b520c1290e1ea02037c388747f7c9
+two basis c2dc2f8fc62641d4ad7bc0246662797db8292d23e6d142c45b35892e01dac073
+two images 6e5da6c2781ac77902f34952b8381cc67e6d3a12243f6313c428aff465dd67f2
+two bounds 4a60096bcb9211de69ca61f0294eff59c357b1a7336cc38bc84a20bfc6b32277
+two par bfe6f90236687f6eec39b683e08366f930464a1a04e120bebca83427fd7c60a5
+two trace 2942f7b1e5cafef57c503c3a371130f1eb524103bd237898aa7ae16e6d5579b1
+two harm 5418c8779ed251b21c121cbe9dd92c977d6985d1003df3732292dfa21293ce0c
+two trip 2f798a6f67a78ac8ec0821e5bdea3227637d0405e516d5196d4448ab18e921ad
+two mid a52556d419541348c155c7fc2d90c548de80de738729dbe3cd9a87270a2aef43
+two band, columns and joint maxima 0 80 24905 31617 1211
+two band, columns and joint maxima 1 160 25129 31617 1211
+two band, columns and joint maxima 2 32 20314 31617 1093
+two band, columns and joint maxima 3 240 20094 31617 1093
+two previous harmonic policy, fixed, penalty and conditional ppm 338129659989 1491047422 8748
+two maximum cell, actual, worst 126, fixed 296, conditional ppm 6187 465777823660 474110469528 464876645476 7530
+repeat source 29b2baa6e76b7f279346522d094e9f10f8ef0284c8047b9baab14e4783ecfd1a
+repeat basis a4de582e3797f2938e952ed06f6c9d1cbd5501f89794dcc9a0bbddc09ffb9cb8
+repeat images 41230423a986e557cdd2cecc22d25fc9ec893eb87ef4dd915f5b862a84f47dc3
+repeat bounds fde438dc9b8fdeabaf2d6d3b339774b036b0d67dc36a3b35338a6f68a3e03fc7
+repeat par c163e4a557427f018e0c9962b38d8bbfb6b4d4cf7fb304bde7a3f6f129513abe
+repeat trace 16f828f2920889e437a5341139cdd4d4126135ad3affdcfda824ede878009a2d
+repeat harm 49325f7b7dfd97e7976bd156391d92dbe16154083c498f9251ef0cabe074e900
+repeat trip 88a51613f62137540243474bb7e8f607dea4cc142b09e1058f7013ee9572f712
+repeat mid e1c097ffb3d6610f938f984a858e2586e6f4e3d47b5e835456bf6ef0516f6a52
+repeat band, columns and joint maxima 0 80 24913 31617 1212
+repeat band, columns and joint maxima 1 160 25139 31617 1213
+repeat band, columns and joint maxima 2 32 20318 31617 1094
+repeat band, columns and joint maxima 3 240 20095 31617 1095
+repeat previous harmonic policy, fixed, penalty and conditional ppm 338577764230 1458138689 8577
+repeat maximum cell, actual, worst 126, fixed 296, conditional ppm 6177 461815306851 469008134616 465874202491 7346

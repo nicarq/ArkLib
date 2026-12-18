@@ -1,0 +1,79 @@
+[
+  {
+    "id": "2026/2970",
+    "title": "Pretzel: Compact Lattice Signatures from Module-LWE and Module-SIS",
+    "source_url": "https://eprint.iacr.org/2026/2970",
+    "pdf_sha256": "b181671020d60fb891f52c6e90fd424b87f77a828e936a3418e707d3025a98d1",
+    "route": "matched_claim",
+    "query": "conditional concentration of weighted squared norms lattice proofs inner products dependent rounding error digits",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "4b1f86011d1ded1eff7d44d1fab17b03b86dbaeaa298bc231d6dd9a3f8f06690",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2970/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=16"
+  },
+  {
+    "id": "2026/1983",
+    "title": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+    "source_url": "https://eprint.iacr.org/2026/1983",
+    "pdf_sha256": "f35c9a3ae56b515789ab8ce90267d34f60785454ef0c75bfcf1470712278d5b5",
+    "route": "matched_claim",
+    "query": "conditional moments of sparse signed polynomial convolution tail norms rotated coordinates lattice commitments rejection",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "a56680c8e24cff2dbb02585d05c4a618ec766ecab9f72a5afc09da7ef9e0678b",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=170"
+  },
+  {
+    "id": "2025/1036",
+    "title": "A Critique on Average-Case Noise Analysis in RLWE-Based Homomorphic Encryption",
+    "source_url": "https://eprint.iacr.org/2025/1036",
+    "pdf_sha256": "800d7a5a5433af68cb51139df624ee09a9184aeac7fe5150fc150234bdb8fcce",
+    "route": "matched_claim",
+    "query": "moments of random projection squared norms fourth moment negacyclic convolution centered digits",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "01dc92dbc8b1a03ebfb3c108e1502610c844705e7cbec5c1077898098beec469",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2025/1036/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=4"
+  },
+  {
+    "id": "2026/1797",
+    "title": "High-Precision Lewis Weights via Fourth-Moment Control and Local Bregman Acceleration",
+    "source_url": "https://eprint.iacr.org/2026/1797",
+    "pdf_sha256": "0c1cc617b54ced3f51ec15717ae15ec6f3dc0b631d11338424fb6dfab550dcbc",
+    "route": "matched_claim",
+    "query": "moments of random projection squared norms fourth moment negacyclic convolution centered digits",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "9be3c6b3c87b5d8f728c429b8636110485d246510f75872e5c3258787b217b32",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/1797/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=2"
+  },
+  {
+    "id": "2026/2898",
+    "title": "LEASH: When LaBRADOR’s Guarantees Go Astray",
+    "source_url": "https://eprint.iacr.org/2026/2898",
+    "pdf_sha256": "a630b994a461750c2753d56ab0cbd466b0eded46051483f4f9d7ba296452e97d",
+    "route": "matched_claim",
+    "query": "zero knowledge lattice folding special norm bounds honest prover challenge concentration carry digit decomposition",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "822e65b771565a5350668d47afbff34096e47f2dce40b00689076e321827f4d4",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2898/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=6"
+  },
+  {
+    "id": "2026/2898",
+    "title": "LEASH: When LaBRADOR’s Guarantees Go Astray",
+    "source_url": "https://eprint.iacr.org/2026/2898",
+    "pdf_sha256": "a630b994a461750c2753d56ab0cbd466b0eded46051483f4f9d7ba296452e97d",
+    "route": "matched_claim",
+    "query": "zero knowledge lattice folding special norm bounds honest prover challenge concentration carry digit decomposition",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "d9007738e668f1f8781a48993d5e95951eb8065974ef7741fa6db4fd49b458b5",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2898/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=14"
+  },
+  {
+    "id": "2025/2180",
+    "title": "Weight of Polynomial Products Mod $(X^n+1)$-Application to the HQC Cryptosystem-",
+    "source_url": "https://eprint.iacr.org/2025/2180",
+    "pdf_sha256": "c765aa6b45376c9121b1cf2388fbccde0ab010ff267bdc2b657edd8ce4ad204a",
+    "route": "matched_claim",
+    "query": "mean excess tail bounds switch from moment bounds to polynomial majorant rare events finite support",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "4c1d5051076f8a6c601f4163cb0a01ac8adf2d60b3546da4f083af09a67bbd0d",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2025/2180/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=3"
+  }
+]

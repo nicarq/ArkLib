@@ -1,0 +1,26 @@
+band, width, minimum, mean ceiling, maximum, digest 0 5 7195143 342800825 2011206902 7996b115e9ca9543303cffd4bcc316334d142e4db8caa7884d93c19375598145
+band, width, minimum, mean ceiling, maximum, digest 1 4 8076100 200020985 1044785819 f117184f51bd9628f1a3e847efe1e71621c4110af0b2eff82a30033ac6a3442a
+band, width, minimum, mean ceiling, maximum, digest 2 5 3810074 152476038 1148203284 43a25f7a514420a0901d229850b3c53da26a4f729b2ee60edc049d6b381e3fec
+band, width, minimum, mean ceiling, maximum, digest 3 5 3762718 146007226 1113573330 aa7510d61d118586c633ddc629784a795c84e3593aacd8baf906aaf16de4d0e3
+all cells at rounded means 464738597680
+images, number of parts, possible type lists 126 23 39
+budget, center, dispersion, joint upper ppm 470000000000 7733 64 7828
+budget, center, dispersion, joint upper ppm 480000000000 8245 73 8351
+budget, center, dispersion, joint upper ppm 490000000000 8803 85 8923
+budget, center, dispersion, joint upper ppm 500000000000 9416 98 9552
+with fallback, budget, center, dispersion, joint upper ppm 470000000000 9000 110 9147
+with fallback, budget, center, dispersion, joint upper ppm 480000000000 9000 166 9203
+with fallback, budget, center, dispersion, joint upper ppm 490000000000 9000 508 9546
+images, number of parts, possible type lists 296 30 30
+budget, center, dispersion, joint upper ppm 470000000000 7733 196 7960
+budget, center, dispersion, joint upper ppm 480000000000 8245 226 8505
+budget, center, dispersion, joint upper ppm 490000000000 8803 264 9103
+budget, center, dispersion, joint upper ppm 500000000000 9416 311 9765
+with fallback, budget, center, dispersion, joint upper ppm 470000000000 9000 327 9365
+with fallback, budget, center, dispersion, joint upper ppm 480000000000 9000 489 9527
+with fallback, budget, center, dispersion, joint upper ppm 490000000000 9000 1468 10510
+all actual, budget and conditional upper ppm 470000000000 7733
+all actual, budget and conditional upper ppm 480000000000 8245
+all actual, budget and conditional upper ppm 490000000000 8803
+all actual, budget and conditional upper ppm 500000000000 9416
+all actual, budget and conditional upper ppm 505000000000 9745

@@ -2,9 +2,13 @@
 
 Private research record, updated 18 December 2026. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## The L3 test before L2 nonce selection
+
+The [new results and weighted assessment](score/README.md) move the remaining test to a prefix before the L2 search, with a [separate charge for exceptional columns](score/exceptions.md). The [general result](score/argument.md) bounds joint L3 exhaustion by 0.9546% plus the probability of missing both prefix tests. That probability is open. The largest conditional upper bound on six reconstructed examples fell from 0.8925% to 0.7574%. The direct proof stays at 73,231 bytes.
+
 ## Response blocks and the last six images
 
-The [latest results and weighted assessment](response/README.md) lower the known additive allowance in the general L3 bound from 61 to 31 per million with the same 21 unknown losses. The [response proof](response/response.md) covers 40 images in blocks 6 through 9. The [last-block argument](response/boundary.md) adds six and gives a separate test for the remaining four. Under the [spanning and activity conditions](response/prices.md#the-spanning-class), 296 images are covered and the L3 bound leaves one score event plus two per million. The universal count remains 126. The original 73,231-byte proof and its protocol are unchanged.
+The [response results and weighted assessment](response/README.md) lower the known additive allowance in the general L3 bound from 61 to 31 per million with the same 21 unknown losses. The [response proof](response/response.md) covers 40 images in blocks 6 through 9. The [last-block argument](response/boundary.md) adds six and gives a separate test for the remaining four. Under the [spanning and activity conditions](response/prices.md#the-spanning-class), 296 images are covered and the L3 bound leaves one score event plus two per million. The universal count remains 126. The original 73,231-byte proof and its protocol are unchanged.
 
 ## Two weights at full opening cost
 
