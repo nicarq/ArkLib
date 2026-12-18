@@ -1,0 +1,145 @@
+[
+  {
+    "id": "2020/1527",
+    "title": "Zero-Knowledge IOPs with Linear-Time Prover and Polylogarithmic-Time Verifier",
+    "source_url": "https://eprint.iacr.org/2020/1527",
+    "pdf_sha256": "279027a97921685e8e3dcb41a268ade6df5127dc495e066f6904d9f086bcc7de",
+    "route": "matched_claim",
+    "query": "projection onto information set of a linear code uniform distribution puncturing dependent coordinates",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "63d066dcc7647456b9577696d1938a0fdd8595b9ec97dde65ac40cd14bd3f027",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2020/1527/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=47"
+  },
+  {
+    "id": "2026/622",
+    "title": "Locally Computable High Independence Hashing",
+    "source_url": "https://eprint.iacr.org/2026/622",
+    "pdf_sha256": "4a54a528764b1ca6b481a7bd0555a25431296efee8a259e31479dedcf6ec9458",
+    "route": "matched_claim",
+    "query": "limited independence concentration tail sums of bounded random variables high moments k-wise independent",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "52cd6d65bcd8c396bb8c346ddd396a6a97e06be807aac0d8f79554cdbd2d89f2",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/622/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=9"
+  },
+  {
+    "id": "2026/1182",
+    "title": "Fast Bounded-Independence Functions and Their Duals",
+    "source_url": "https://eprint.iacr.org/2026/1182",
+    "pdf_sha256": "47cb90bd7ca2ae6544404d689b0e9e6c12bb531e136325396942963cd0918051",
+    "route": "matched_claim",
+    "query": "rank deficiency random matrix expected size of kernel finite fields random linear maps",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "7a91bbb59bb09aee03109c16301ec8f1e0375e2fc389d9f5aa5696db88e03c7d",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/1182/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=6"
+  },
+  {
+    "id": "2025/1220",
+    "title": "RoK and Roll – Verifier-Efficient Random Projection for $\\tilde{O}(\\lambda)$-size Lattice Arguments",
+    "source_url": "https://eprint.iacr.org/2025/1220",
+    "pdf_sha256": "c0bf9bafcc1e4dc42941e6649041932e1dd263469a73a3ac2a1938830e3e9d83",
+    "route": "matched_claim",
+    "query": "concentration Euclidean norm small coefficients ring folding lattice arguments projection",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "bfe446bcbcb7214d7285689918044cdf70e58e1d59a2eb937ddb8f929d1c0b10",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2025/1220/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=21"
+  },
+  {
+    "id": "2026/1753",
+    "title": "Linear Distance for Fixed-Row-Weight Expand--Accumulate Codes over Arbitrary Fields",
+    "source_url": "https://eprint.iacr.org/2026/1753",
+    "pdf_sha256": "b3845e63fb54a1fd25e41080549cbaf8dd2720e90a98ee3c1cb019b4b821d35a",
+    "route": "matched_claim",
+    "query": "anti-concentration vector sums uniform affine spaces finite fields linear code dual distance",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "f6dba565e8b043006b06136bf7b12697222503acbe0f9dd355407b5ae09f8359",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/1753/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=6"
+  },
+  {
+    "id": "2026/2712",
+    "title": "Concrete Minimum Distance Bounds of Accumulate Codes over any Fixed Finite Field",
+    "source_url": "https://eprint.iacr.org/2026/2712",
+    "pdf_sha256": "38c1c87efb9dbc8c4c5c70db12be9fdc83a287b088f90a7b2f06ae6549b30b1f",
+    "route": "matched_claim",
+    "query": "small bias sets weight distribution limited independence Chernoff bounds",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "f7daae3616f1f1629cc421ead6fb11b8a31c88fecf758bf42b8d457826125988",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2712/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=24"
+  },
+  {
+    "id": "2026/1719",
+    "title": "Matrix Hoeffding and Bernstein Bounds with Sharp Constants for Markov Chains",
+    "source_url": "https://eprint.iacr.org/2026/1719",
+    "pdf_sha256": "e05d179829999044e445abf7eb3db4c0524a4b6b002e79c67a3ec24704ff60b1",
+    "route": "matched_claim",
+    "query": "small bias sets weight distribution limited independence Chernoff bounds",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "27740ea0a441a74b5c909e77567295991a26e9af9f2e4333674e884634f4fa64",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/1719/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=3"
+  },
+  {
+    "id": "2026/721",
+    "title": "Improving LatticeFold+ with ℓ2-norm Checks",
+    "source_url": "https://eprint.iacr.org/2026/721",
+    "pdf_sha256": "0e7603af730f88783f98087dea09ebbd52850f6877530004842d0ca45193844b",
+    "route": "matched_claim",
+    "query": "concentration Euclidean norm small coefficients ring folding lattice arguments projection",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "ec51ff3498baf389bc221140abd589dada78e7ad625da7446cd8cb1f9db3fb6f",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/721/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=7"
+  },
+  {
+    "id": "2026/1983",
+    "title": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+    "source_url": "https://eprint.iacr.org/2026/1983",
+    "pdf_sha256": "f35c9a3ae56b515789ab8ce90267d34f60785454ef0c75bfcf1470712278d5b5",
+    "route": "matched_claim",
+    "query": "polynomial approximation of exponential moments under limited independence Chernoff concentration majorant",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "a56680c8e24cff2dbb02585d05c4a618ec766ecab9f72a5afc09da7ef9e0678b",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=170"
+  },
+  {
+    "id": "2026/802",
+    "title": "A Primer on Dependency in Polynomial Product: Identify, Exploit, and Trim",
+    "source_url": "https://eprint.iacr.org/2026/802",
+    "pdf_sha256": "490e56620c4281497e5ee2d9fa6564e62592b6e126b274b7a9ce099b576a8f17",
+    "route": "matched_claim",
+    "query": "polynomial approximation of exponential moments under limited independence Chernoff concentration majorant",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "09b51488d1c073859a897863a45752c44de782edf3d412bb2b34dabf4d182111",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/802/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=1"
+  },
+  {
+    "id": "2026/1022",
+    "title": "Thorns in Polynomial Convolution: Correlation, Large Deviations, and Applications",
+    "source_url": "https://eprint.iacr.org/2026/1022",
+    "pdf_sha256": "d1b5bc1809217de7b155a50b8c83a9c5c88d6750c2ba73865320f51c1adc6b27",
+    "route": "matched_claim",
+    "query": "polynomial approximation of exponential moments under limited independence Chernoff concentration majorant",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "fa41229eb29542a10f97697321a4fe0c10f772c67ec9508df47cec40dd113474",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/1022/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=8"
+  },
+  {
+    "id": "2026/2321",
+    "title": "Mechanized Proofs of ORAM Correctness, Security, and Failure Bounds",
+    "source_url": "https://eprint.iacr.org/2026/2321",
+    "pdf_sha256": "8143cabecafaddd725484efc7ba5a8bef96c42684f8e70f72bf12e6f2103e9ee",
+    "route": "matched_claim",
+    "query": "correlation bounds and moment generating function for sums of dependent random variables limited independence",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "b40104d44f222fcbefde0ba91743f654ac555af33fdcdbeda1e77acc983e9726",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2321/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=3"
+  },
+  {
+    "id": "2026/2146",
+    "title": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections",
+    "source_url": "https://eprint.iacr.org/2026/2146",
+    "pdf_sha256": "7ab7fb91cc76514cd78692dc2b271e86033dbb10a3dbdee40c8e3c880fc52b93",
+    "route": "matched_claim",
+    "query": "polynomial majorant moments nonnegative low degree concentration subgaussian Rademacher sums",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "df50ae75add40e9ef5772a70cff09dca3b922a77e63b4b96c5f54daf2a084eba",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2146/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=27"
+  }
+]

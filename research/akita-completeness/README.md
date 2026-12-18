@@ -2,6 +2,10 @@
 
 Private research record, updated 18 December 2026. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## Two weights at full opening cost
+
+The [new results and weighted assessment](puncture/README.md) allow any fixed ordinary query independent of the setup and proposals. The [root tests](puncture/argument.md) use a pair of distinct nonzero weights or two independent helper images. The [five-class case](puncture/five.md) uses signs and doubling together. Joint uniformity on 48 coefficients per row gives both the [ten-image energy estimate](puncture/energy.md) and a [block 15 contribution below 43 per million](puncture/loss.md) in the general L3 rejection bound on these roots. Twenty block terms and a joint energy event remain. The count stays at 126 universally and 136 under the tests, at 73,231 bytes.
+
 ## Bounding the remaining compression combinations
 
 The [result and weighted assessment](quotient/README.md) extend the 136-image bound to additional roots with a single late direction. The [carry counts](quotient/words.md) bound the rank loss on one shared image. The [dimension calculation](quotient/argument.md) counts the combinations left after the available changes, including simultaneous changes in the opening. [Three signed weights](quotient/triples.md) suffice under the address and opening conditions. [Local band equalities](quotient/local.md) give additional rank-three cases. The universal count stays at 126 and the proof at 73,231 bytes.

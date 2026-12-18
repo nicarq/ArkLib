@@ -1,0 +1,16 @@
+one pair, normalized degrees at least 250 and 192, loss under 2^-400
+independent pair, kernel dimension at most eight except below 2^-190
+five classes, raw (506, 440) sign (480, 416) doubling (471, 407) exception under 2^-159
+m,r,e 10 8 511 dimensions 14839 7419 risk below 2^-130
+m,r,e 12 6 511 dimensions 15865 7932 risk below 2^-130
+m,r,e 14 2 511 dimensions 15869 7934 risk below 2^-130
+m,r,e 12 7 511 dimensions 15870 7996 risk below 2^-130
+m,r,e 14 3 511 dimensions 15874 7998 risk below 2^-130
+m,r,e 12 8 511 dimensions 15933 8059 risk below 2^-130
+m,r,e 14 4 511 dimensions 15937 8061 risk below 2^-130
+m,r,e 12 8 511 dimensions 15871 8063 risk below 2^-130
+m,r,e 14 4 511 dimensions 15875 8065 risk below 2^-130
+m,r,e 14 5 511 dimensions 15945 8069 risk below 2^-130
+full-output, missing short space, equal weights and sixth class controls fail
+ten-row exceptions below 2^-126 including the five-class test
+joint with reach, ten-image tail under 2^-94, 136-image tail under 2^-89

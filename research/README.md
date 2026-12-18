@@ -2,7 +2,9 @@
 
 The [research log](akita-completeness/README.md) records attempts to justify honest witness bounds at the original proof size. The full completeness claim is open. This private working archive includes source snapshots, research correspondence with a model, machine-local paths, experimental data, failure cases, proofs and reproduction logs. Keep it local. Any future public contribution needs separate preparation and attribution.
 
-Start with the [result for rank-deficient roots](akita-completeness/quotient/README.md). The [count of remaining compression combinations](akita-completeness/quotient/argument.md) permits one fixed direction at every late position. The [three-weight case](akita-completeness/quotient/triples.md) uses an additional 225 shifts. The [local tests](akita-completeness/quotient/local.md) cover more rank-three roots. These are sufficient conditions for 136 images at 73,231 bytes. The universal guarantee remains 126.
+Start with [the two-weight result](akita-completeness/puncture/README.md). The [root tests](akita-completeness/puncture/argument.md) allow arbitrary fixed ordinary openings independent of the random tape and proposals. The [rejection calculation](akita-completeness/puncture/loss.md) bounds block 15 by 43 per million under these tests. The universal guarantee remains 126 images and the proof stays at 73,231 bytes.
+
+See the [result for rank-deficient roots](akita-completeness/quotient/README.md). The [count of remaining compression combinations](akita-completeness/quotient/argument.md) permits one fixed direction at every late position. The [three-weight case](akita-completeness/quotient/triples.md) uses an additional 225 shifts. The [local tests](akita-completeness/quotient/local.md) cover more rank-three roots. These are sufficient conditions for 136 images at 73,231 bytes. The universal guarantee remains 126.
 
 See the [dependent compression results](akita-completeness/coupled/README.md). The [joint test](akita-completeness/coupled/pairs.md) accounts for carries, shared setup entries and duplicate pairs that change with position. The [second test](akita-completeness/coupled/shared.md) covers one random image used repeatedly with spanning coefficients. These extend the 136-image estimate to more roots at 73,231 bytes. The universal count remains 126.
 
@@ -61,6 +63,7 @@ bash strips/replay.sh
 bash residual/replay.sh
 bash coupled/replay.sh
 bash quotient/replay.sh
+bash puncture/replay.sh
 ~~~
 
 The pivots replay downloads eight hash-checked Lean modules into a temporary directory. For an offline run, set AKITA_SOURCE_CACHE as described in the [reproduction guide](akita-completeness/reach/README.md#source-review-and-replay) and omit --fetch. The reference replay checks the L3 results and eleven physical inputs. The digits replay checks the joint estimates and cyclic ranks. The columns replay checks the signed tails and the squared excess of each history. The excess replay checks the shared-point bound, exact digit moments, and which partial-opening coordinates can vary. The retained replay checks the local rank criteria, the change of setup law and both block choices against the same eleven inputs. The shifts replay adds a rank-one input and an exact setup reuse case, checks the predicted active rows and verifies the opening charges. The recheck regenerates all seven earlier cases with the schedule’s base-8 root response.

@@ -1,0 +1,8 @@
+14337 integer energies, majorant at least one, exponential covered through 7166
+direct grid distribution agrees on the degree-six cost and both escape moments
+grid cost below 1.1544 per cell, union beyond 7166 below 6183 per billion
+actual 7616 cutoff, joint with reach below 9.2 per billion
+general 165/8411 block 15 expected loss below 43 per million, allowance 104
+tail 5/187 block 15 expected loss below 56 per million, allowance 166
+two 65/2931 block 15 expected loss below 48 per million, allowance 158
+one 5/187 block 15 expected loss below 56 per million, allowance 166

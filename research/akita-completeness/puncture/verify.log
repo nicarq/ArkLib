@@ -1,0 +1,14 @@
+formal logarithmic derivative reproduces every coefficient through degree 48
+plane 0 sum -2147483579 sum of squares 92341794651
+plane 1 sum -2147483114 sum of squares 92341793668
+plane 2 sum -2147482856 sum of squares 92341790528
+plane 3 sum -2147482856 sum of squares 92341790528
+plane 4 sum -2147482856 sum of squares 92341790528
+plane 5 sum -2147482856 sum of squares 92341790528
+plane 6 sum -2147482856 sum of squares 92341790528
+plane 7 sum -2147482856 sum of squares 92341790528
+independent words have nonzero digit cross moment, total norm identity holds
+70 small ratios, 16 carry states, adaptive doubled-digit count 6
+centered doubling intervals [1073741799, 2147483599, 1073741799] grid copies 1 2 1
+fixed pivot 48/64, selecting after the signs 52/64, union required
+two rows, nine projections and nine mixed moments, higher moment and duplicate controls fail

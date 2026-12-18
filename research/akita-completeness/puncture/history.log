@@ -1,0 +1,36 @@
+opposite point digest 9b2ee2df78ea9e3c471e42b303b1b8b151e208dfd8a7bfb953999dbaf6eb7c01
+opposite 2617205 nonzero entries
+root 91b1f4da74e85f6689fd989d525557b7274ac99daf62a5bff32526ad6d00dcd9
+masks 4490fb0229413610759587ec4be04e15d709f3c6083f6ec38b2dae319ed292fa
+nonzero openings 1024, late 552, block energy 381214
+multiplier length 256, witnessed helper dimension 1022
+multiplier length 192, witnessed helper dimension 894
+partial point digest fa8d7c4baf974b1f179ea1cd42e4973acbb82c64098ea4e18742a5b60e8f6d4a
+partial 2617205 nonzero entries
+root 0c15bbfe24c52257020e4662375bd6b2123bdfbb2ace96eb9d5fdecc31377fed
+masks 4490fb0229413610759587ec4be04e15d709f3c6083f6ec38b2dae319ed292fa
+nonzero openings 177, late 0, block energy 378051
+multiplier length 256, witnessed helper dimension 1022
+multiplier length 192, witnessed helper dimension 894
+zero point digest 0d6e38a6b8537b9292d4caa0f5774cb0734525b07fa5ef333dee386b4389e8ec
+zero 2617205 nonzero entries
+root 0c15bbfe24c52257020e4662375bd6b2123bdfbb2ace96eb9d5fdecc31377fed
+masks 4490fb0229413610759587ec4be04e15d709f3c6083f6ec38b2dae319ed292fa
+nonzero openings 0, late 0, block energy 384762
+multiplier length 256, witnessed helper dimension 1022
+multiplier length 192, witnessed helper dimension 894
+independent point digest 9b2ee2df78ea9e3c471e42b303b1b8b151e208dfd8a7bfb953999dbaf6eb7c01
+independent 2617205 nonzero entries
+root e80489bffa550d7a219139661fd1aeb8ebca370f4c63f436dc009d488aa77d57
+masks 4490fb0229413610759587ec4be04e15d709f3c6083f6ec38b2dae319ed292fa
+nonzero openings 1024, late 552, block energy 387423
+multiplier length 256, witnessed helper dimension 1022
+multiplier length 192, witnessed helper dimension 768
+five classes on positions 3 and 59, eight global bands
+five point digest 9b2ee2df78ea9e3c471e42b303b1b8b151e208dfd8a7bfb953999dbaf6eb7c01
+five 2621440 nonzero entries
+root 2dcbc1973e4065654d09c730de438f9ee2509417e610c653511bc4978a39fcc2
+masks 4490fb0229413610759587ec4be04e15d709f3c6083f6ec38b2dae319ed292fa
+nonzero openings 1024, late 552, block energy 389284
+three projected bands, multiplier length 256, rank 1533
+three projected bands, multiplier length 192, rank 1341
