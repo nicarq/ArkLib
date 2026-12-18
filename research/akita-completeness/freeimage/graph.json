@@ -1,0 +1,90 @@
+[
+  {
+    "id": "2026/1196",
+    "title": "Grand Danois: Succinct Multilinear Polynomial Commitments over Lattices",
+    "source_url": "https://eprint.iacr.org/2026/1196",
+    "pdf_sha256": "29cfa953889754a625764ff69c9072a0d1660af0542a98a990aafaa92583728c",
+    "route": "matched_claim",
+    "query": "surjective projections random submatrices independent rows conditioning on linear observations rank in lattice commitments",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "d849cb6009f3ca93455cd4d8b52736c9b4a9e643aac2016f575fc642d33647f6",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/1196/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=5"
+  },
+  {
+    "id": "2026/551",
+    "title": "Succinct Verification of Lattice-Based Compressed $\\Sigma$-Protocols via Delegated Proofs of Correct Folding of Cryptographically Generated Public Parameters",
+    "source_url": "https://eprint.iacr.org/2026/551",
+    "pdf_sha256": "797f40b60482b4e7dc8ab6ba991ce90dd664ccb64efdabcd198f334dfaa2df65",
+    "route": "matched_claim",
+    "query": "folding lattice witnesses proof of completeness soundness conditional moments multilinear openings rank deficient",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "539edcf302e4b54cc0bf11d258f0c2b7f1137fb615b93fd8ed428972ddf47963",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/551/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=16"
+  },
+  {
+    "id": "2026/2775",
+    "title": "Quadratic Extractors",
+    "source_url": "https://eprint.iacr.org/2026/2775",
+    "pdf_sha256": "dc871fa2950acf6aa8acd2584c98e4d9d0284a523e8519a337724b7d0b7652b3",
+    "route": "matched_claim",
+    "query": "linear seeded randomness extractors projection of independent source symbols affine subspaces rank zero Fourier bias cryptographic proof",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "f879e3d516708827160529e08253474ab4d75095fd178da2a5cb845b3be7b0f3",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2775/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=26"
+  },
+  {
+    "id": "2026/2995",
+    "title": "Improved GGM Witness-Encryption Bypassing Rank Gap",
+    "source_url": "https://eprint.iacr.org/2026/2995",
+    "pdf_sha256": "e4bf77f2fd71de3d990c4983423eed591290b4314dc0a886e6540c5028519a16",
+    "route": "matched_claim",
+    "query": "linear algebra finite field polynomial rank full minor random diagonal determinant Schwartz Zippel entropy",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "013522e72c3ad3c5aa9b737e56251e103e15a2f132c406b08bba4f0fca2eb902",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2995/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=49"
+  },
+  {
+    "id": "2025/294",
+    "title": "Neo: Lattice-based folding scheme for CCS over small fields and pay-per-bit commitments",
+    "source_url": "https://eprint.iacr.org/2025/294",
+    "pdf_sha256": "aea289d8f2b4bde87e9539ff4cd4dcf14a1262f05ff3de24347e00ae99c6b5c0",
+    "route": "matched_claim",
+    "query": "lattice commitments structured ring evaluation random projections preserve norm convolution folding Ajtai decomposition carries",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "9e34120536bb72f899d190d15f34beba520f1c50ef55f6ed12da434d170e8d81",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2025/294/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=8"
+  },
+  {
+    "id": "2024/338",
+    "title": "Tight Indistinguishability Bounds for the XOR of Independent Random Permutations by Fourier Analysis",
+    "source_url": "https://eprint.iacr.org/2024/338",
+    "pdf_sha256": "c747f4e576edc288181eef0015d68065d5e89867985c6df6d6b661ff3aa3fdfd",
+    "route": "matched_claim",
+    "query": "weighted bounds on correlated sums negative dependence large deviation stochastic domination sampling without replacement",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "7ae5183f0af835ce377ce98efd56ffd0263feef90c22133e3bb6052ea92fc522",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2024/338/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=14"
+  },
+  {
+    "id": "2026/2891",
+    "title": "Multiparty Computation with Minimal Overhead without Circuit Transformation",
+    "source_url": "https://eprint.iacr.org/2026/2891",
+    "pdf_sha256": "0986e900967265fd07745870dd86e05c764d65f4086af535ff11c6f87811af57",
+    "route": "matched_claim",
+    "query": "rank loss probability of random Toeplitz and circulant submatrices projections over finite fields coding",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "189867b33abaddca7903c520cbcdf1d31151f0946a461e4d35cb18bc0d760826",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2891/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=12"
+  },
+  {
+    "id": "2025/1562",
+    "title": "Formally Verified Correctness Bounds for Lattice-Based Cryptography",
+    "source_url": "https://eprint.iacr.org/2025/1562",
+    "pdf_sha256": "33b9e0eeeb278f50ebfaae5f3b18eb4d156317a2c55c3253abd3b6297da53e6d",
+    "route": "matched_claim",
+    "query": "formal verification of correctness estimates failure probability bounds for lattice schemes without independence assumptions",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "5a76da07e1fa319f03dcb3255451eabd3cc6bdaefc4287876cbd9966bc6d9b88",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2025/1562/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=3"
+  }
+]

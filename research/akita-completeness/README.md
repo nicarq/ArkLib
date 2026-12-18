@@ -2,6 +2,10 @@
 
 Private research record, updated 18 December 2026. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## L3 on nonperiodic roots at the original proof size
+
+The [nonperiodic calculation](freeimage/README.md) bounds the probability of reaching L3 and exhausting its coefficient attempts by **0.6748%** on the specified inputs. Examples cover ranks 181 through 1,024 under the stated structure and placement hypotheses. The [local projection](freeimage/copies.md) covers an input where every setup image is repeated. The proof stays at 73,231 bytes. The full distribution argument remains outside Lean, and arbitrary roots and L4 remain open.
+
 ## L3 exhaustion below 1% on the covered families
 
 The [new calculation](shiftprice/README.md) bounds the joint event of reaching L3 and exhausting the coefficient attempts by **0.9235%** across the stated periodic family, including the rank and four active-row conditions. The bound is **0.6925%** or less when two columns differ and **0.6720%** for the two earlier examples under their respective hypotheses. The [argument](shiftprice/joint.md) keeps the original 73,231-byte schedule. Arbitrary roots, L4 and end-to-end completeness remain open.

@@ -1,0 +1,16 @@
+'AkitaFreeImage.privateBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaFreeImage.independentChanges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaFreeImage.distinctPivots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaFreeImage.oneBadDiagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaFreeImage.oneRawLayer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaFreeImage.twoMasks' does not depend on any axioms
+'AkitaFreeImage.liftUnit' depends on axioms: [propext, Quot.sound]
+'AkitaFreeImage.masksShort' depends on axioms: [propext, Quot.sound]
+'AkitaFreeImage.degreePivots' depends on axioms: [propext, Quot.sound]
+'AkitaFreeImage.hankelOverlap' depends on axioms: [propext, Quot.sound]
+'AkitaFreeImage.nativeLayer' depends on axioms: [propext, Quot.sound]
+'AkitaFreeImage.noSharedGroup' depends on axioms: [propext, Quot.sound]
+'AkitaFreeImage.pressure' depends on axioms: [propext, Quot.sound]
+'AkitaFreeImage.listGap' does not depend on any axioms
+'AkitaFreeImage.pairsRare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaFreeImage.rootsShort' depends on axioms: [propext, Classical.choice, Quot.sound]

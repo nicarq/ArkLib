@@ -1,0 +1,5 @@
+pair degree checks 352
+radix-eight short input tests with degree four 24576
+toy Hankel ranks 0 through 4 1 8 72 648 1458
+B1 support masks, common active, disjoint, one factor 37 12 14
+cross-check using coarser moment ceilings, ppm 6833

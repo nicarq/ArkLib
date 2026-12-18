@@ -1,0 +1,15 @@
+column pairs, distinct early/late placements 512 5
+early multiplicity by cell at seven blocks 3
+ten separate late residues with six free early pivot types
+seed size, maximum early pivots, Hall margins 180 12 [0, 0, 0, 0]
+seed size, maximum early pivots, Hall margins 256 27 [8, 7, 13, 0]
+failed controls, extra pivot and concentrated rows
+mixed selections, distinct tuples, minimum slots 7680 86 22
+T0 slots, selected native groups used by two rows 11264 0
+tag sizes, modified rows, candidate minima, entropy rows per band 180 384 9 13 18 9
+tag sizes, modified rows, candidate minima, entropy rows per band 385 512 12 25 18 12
+tag sizes, modified rows, candidate minima, entropy rows per band 513 640 15 27 18 12
+tag sizes, modified rows, candidate minima, entropy rows per band 641 768 18 28 18 15
+tag sizes, modified rows, candidate minima, entropy rows per band 769 896 21 29 18 17
+tag sizes, modified rows, candidate minima, entropy rows per band 897 1024 24 30 18 17
+tag counts, distinct attained ranks, proof bytes 845 844 73231

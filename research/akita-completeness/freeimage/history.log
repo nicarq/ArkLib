@@ -1,0 +1,26 @@
+tagged 2621440 nonzero entries
+root ef8bc528a603d06dadfdb856ed73d452735d1bd1f315adffb4f8a221291de7ff
+masks 4490fb0229413610759587ec4be04e15d709f3c6083f6ec38b2dae319ed292fa
+180 tags, 1024 T0 images, 11264 native layers, nonzero opening and D0
+408 B1 source slots, 40960 binary coefficients and offset control
+separate 2621440 nonzero entries
+root 03820d90d4ff551390f896123374b5d0d043021336ba2f7b7aa445a21b9eb447
+masks 4490fb0229413610759587ec4be04e15d709f3c6083f6ec38b2dae319ed292fa
+1024 tags, 1024 T0 images, 11264 native layers, nonzero opening and D0
+408 B1 source slots, 40960 binary coefficients and offset control
+disjoint mask and image rows, rank, unrestricted entries 180 385 130356
+separated 2621440 nonzero entries
+root d93ac335c3506b7c562ec222e635957ddd52654958e6dc70a2801cae0b7f5925
+masks 4490fb0229413610759587ec4be04e15d709f3c6083f6ec38b2dae319ed292fa
+180 tags, 1024 T0 images, 11264 native layers, nonzero opening and D0
+408 B1 source slots, 40960 binary coefficients and offset control
+visible indices, local low slots, minimum candidates 824 157 22
+copies, invisible positions, spare positions 180 197 17
+old low certificate fails on 77, 88 and 99 with the reduced address set
+rank, visible increment, global increment, globally unique images 181 180 0 0
+copies 2621440 nonzero entries
+root a9258908a0269f46e6d4b0499fafee5d1ef0fa0c72cf9f3087e8fbe183a782c0
+masks 4490fb0229413610759587ec4be04e15d709f3c6083f6ec38b2dae319ed292fa
+843 repeated T0 images after the first of each type
+180 tags, 1024 T0 images, 11264 native layers, nonzero opening and D0
+408 B1 source slots, 40960 binary coefficients and offset control

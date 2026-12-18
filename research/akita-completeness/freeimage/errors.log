@@ -1,0 +1,12 @@
+two-mask labels and upper loss exponent 62736 -37
+late and mixed exponents, tuple ceiling -503 -483 5358577
+compression layer count and upper loss exponent 640 -382
+modified rows, entropy count, B1 exponents 9 9 -36886 -38930 -118788
+modified rows, entropy count, B1 exponents 12 12 -208912 -210956 -462840
+modified rows, entropy count, B1 exponents 15 12 -184336 -186380 -413688
+modified rows, entropy count, B1 exponents 18 15 -356362 -358406 -757739
+modified rows, entropy count, B1 exponents 21 17 -462854 -464898 -970723
+modified rows, entropy count, B1 exponents 24 17 -438278 -440322 -921571
+scalar observations, both and single budgets, list exponent 5368 15608 10488 -1547
+new failures after selection below 2^-30
+failed controls with six auxiliary residues, eight entropy rows, six unpreserved rows
