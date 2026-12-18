@@ -1,0 +1,8 @@
+Common omission. Minimum bits per 256, span, cases with density factor, margin 5585 107 2808 168436
+Unrevealed columns [129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 151, 152, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194]
+Output, available, retained, W, gap, largest rank without positive margin, bits 0 138 130 98 32 28 31904
+Output, available, retained, W, gap, largest rank without positive margin, bits 1 122 114 98 16 61 160
+Output, available, retained, W, gap, largest rank without positive margin, bits 2 136 128 98 30 30 27936
+Output, available, retained, W, gap, largest rank without positive margin, bits 3 154 146 110 36 25 39840
+One half below 2^-128. Eight below 2^-125. Full projection and naive mode count fail.
+Selected rank, thinning, comparison and marked-row costs below 2^-119. Proof 73231 bytes.

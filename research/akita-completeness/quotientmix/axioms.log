@@ -1,0 +1,17 @@
+'AkitaQuotientMix.universalEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaQuotientMix.affineExpansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaQuotientMix.adaptiveModes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaQuotientMix.averageLeakage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaQuotientMix.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaQuotientMix.restrictedPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaQuotientMix.commonDeletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaQuotientMix.tvSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaQuotientMix.goodRestriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaQuotientMix.commonWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaQuotientMix.quotientDual' depends on axioms: [propext]
+'AkitaQuotientMix.pairProjection' depends on axioms: [propext, Quot.sound]
+'AkitaQuotientMix.rankBudget' depends on axioms: [propext, Quot.sound]
+'AkitaQuotientMix.priorRankInsufficient' does not depend on any axioms
+'AkitaQuotientMix.signBudget' depends on axioms: [propext, Quot.sound]
+'AkitaQuotientMix.smallVariation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaQuotientMix.observationCost' does not depend on any axioms

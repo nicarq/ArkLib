@@ -2,6 +2,10 @@
 
 Private research record, updated 18 December 2026. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## L3 without a separate compression test
+
+The [quotient argument](quotientmix/README.md) removes the additive compression failure term for all fixed inputs satisfying the root activity, tail span and combined rank deficit conditions. On the ideal shared setup the joint probability of reaching L3 and exhausting 4,096 proposals is at most **0.9116%** when all 57 relevant early rows are marked, **0.9691%** with up to two missing and **3.6522%** with only the root conditions. The [examples](quotientmix/README.md#a-family-missed-by-the-earlier-test-on-every-draw) fail every earlier correction threshold on every draw. The 73,231-byte proof stays fixed. The unrestricted root case and transport through L4 are open.
+
 ## L3 without independent early pairs
 
 The [one-sided moment calculation](pairedlaw/README.md) removes all 35 early pair tests. A nonzero root column with all six digits in an early row suffices to mark it. With the half projection, the joint L3 bound is **0.9116%** with all 57 relevant rows marked and **0.9691%** with any two unmarked, subject to the stated compression charge. The [examples](pairedlaw/witness.md) meet that charge and force equal nonzero pairs in every layout. The [block 15 correction](pairedlaw/kernel.md#correction-to-the-earlier-split) preserves the earlier numerical ceilings. The schedule remains at 73,231 bytes. The general compression charge, unrestricted inputs and L4 remain open.

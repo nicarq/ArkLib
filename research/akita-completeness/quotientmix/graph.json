@@ -1,0 +1,57 @@
+[
+  {
+    "id": "2025/1080",
+    "title": "Leftover Hash Lemma(s) Over Cyclotomic Rings",
+    "source_url": "https://eprint.iacr.org/2025/1080",
+    "pdf_sha256": "02cac559d3eff9030f4b1ea3b76b9f3394323f0426414e7c2fe4e1a565cffded",
+    "route": "matched_claim",
+    "query": "leftover hash lemma using uniform ring products with affine shift partial entropy polynomial convolution quotient",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "78b6a3a0d7a4b6a619a9c54c378d89d53f069589bc76fe28e7ffce0333213b85",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2025/1080/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=7"
+  },
+  {
+    "id": "2023/1901",
+    "title": "Middle-Products of Skew Polynomials and Learning with Errors",
+    "source_url": "https://eprint.iacr.org/2023/1901",
+    "pdf_sha256": "80cc0ac339dae8312d93a61b8f3388dabbee408412e396cfb4201235e78ac8a7",
+    "route": "matched_claim",
+    "query": "How to prove uniformity of the middle coefficients of a polynomial product when conditioning on the others?",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "773fa83ef8c25b2615ed44d3822326171474217bd432a4d33d7e81dadeee7102",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2023/1901/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=13"
+  },
+  {
+    "id": "2023/171",
+    "title": "On Differential Privacy and Adaptive Data Analysis with Bounded Space",
+    "source_url": "https://eprint.iacr.org/2023/171",
+    "pdf_sha256": "7fc707c75a2b9a10eb59523323b8930e52aabbc558b346085e6eb47d1d4f3285",
+    "route": "matched_claim",
+    "query": "entropy loss from leakage in leftover hash lemma with dependent inputs and side information universal hash",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "11af2b384d9d9463770bacc9d3210838f6519ca6833277ae1f358322c7073edb",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2023/171/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=34"
+  },
+  {
+    "id": "2026/2775",
+    "title": "Quadratic Extractors",
+    "source_url": "https://eprint.iacr.org/2026/2775",
+    "pdf_sha256": "dc871fa2950acf6aa8acd2584c98e4d9d0284a523e8519a337724b7d0b7652b3",
+    "route": "matched_claim",
+    "query": "conditional Fourier extractor for high-rate affine sources cyclic convolution rank loss",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "f879e3d516708827160529e08253474ab4d75095fd178da2a5cb845b3be7b0f3",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2775/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=26"
+  },
+  {
+    "id": "2025/1314",
+    "title": "THF: Designing Low-Latency Tweakable Block Ciphers",
+    "source_url": "https://eprint.iacr.org/2025/1314",
+    "pdf_sha256": "1ff6f25a11b18c4034b9e5fff6b144182b9bb37ff26adb068b1eb5214278971d",
+    "route": "matched_claim",
+    "query": "universal hashing with negacyclic convolution random matrix rank high product moments Toeplitz almost uniform",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "160c482b9f7dbcd9d5f61625b137e85a98155709971886cb3f3a80002c29994d",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2025/1314/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=18"
+  }
+]

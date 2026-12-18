@@ -1,0 +1,9 @@
+Hankel size, field, exact counts by rank 3 5 [1, 24, 600, 2500]
+Hankel size, field, exact counts by rank 4 3 [1, 8, 72, 648, 1458]
+Hankel size, field, exact counts by rank 5 2 [1, 3, 12, 48, 192, 256]
+Separated leading and trailing pivot pairs 775
+Rows, pairs of binary matrices, no common deletion 3 4096 2788
+Rows, pairs of binary matrices, no common deletion 4 65536 65536
+Fixed and adaptive mean TV, squared bound 4/125 84/625 9/25
+All 36 character energies match. Worst coset checked for each of 125 seeds.
+Overlap cost 12/65
