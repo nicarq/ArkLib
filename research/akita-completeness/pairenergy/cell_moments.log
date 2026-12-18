@@ -1,0 +1,14 @@
+cells, log terms, eighth norm ceiling 1 18 9735
+cells, log terms, eighth norm ceiling 2 18 16390
+cells, log terms, eighth norm ceiling 4 18 29500
+cells, log terms, eighth norm ceiling 5 18 36030
+cells, log terms, eighth norm ceiling 10 18 68650
+cells, log terms, eighth norm ceiling 12 18 81700
+one cell, centered above 6000, eighth norm ceiling 175
+nonconstant and all periodic spectrum ceilings 205740 229060
+block 29, pair ceilings and counts [(224, 80), (14336, 104), (14560, 304), (28672, 24)]
+image spectrum ceiling 212560 scaled 37
+scaled image excess and suffix ceilings 8 27
+direct proof bytes 73231
+response square ceilings 59 59 9 front energy 327936
+raw second norm ceiling 525 excess 31

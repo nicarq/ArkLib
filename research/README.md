@@ -2,7 +2,9 @@
 
 The [research log](akita-completeness/README.md) records attempts to justify honest witness bounds at the original proof size. The full completeness claim is open. This private working archive includes source snapshots, research correspondence with a model, machine-local paths, experimental data, failure cases, proofs and reproduction logs. Keep it local. Any future public contribution needs separate preparation and attribution.
 
-Start with the [average over earlier honest draws](akita-completeness/rotloss/README.md). The [L3 bound](akita-completeness/rotloss/prices.md) leaves one trace event on the covered periodic, repeated-band and two-type inputs. Its fixed allowance is 0.9499% at the original trace ceiling. The trace probability, all-root extension and L4 remain open at 73,231 bytes.
+Start with the [L3 probability bounds](akita-completeness/pairenergy/README.md). At 73,231 bytes the [calculation](akita-completeness/pairenergy/prices.md) bounds the joint exhaustion event by 3.8279% on the earlier narrow classes, 4.1659% for periodic inputs with unequal columns and 5.8427% across the stated periodic family. The 1% diagnostic, arbitrary roots and L4 remain open.
+
+See the [previous calculation for the middle digit](akita-completeness/rotloss/README.md). The [L3 bound](akita-completeness/rotloss/prices.md) leaves one trace event on the covered periodic, repeated-band and two-type inputs. Its fixed allowance is 0.9499% at the original trace ceiling. The trace probability, all-root extension and L4 remain open at 73,231 bytes.
 
 See the earlier [two rotation tests](akita-completeness/shortspan/README.md). The [L3 calculation](akita-completeness/shortspan/cost.md) gives 0.8815% plus the probability of reaching L2 with either test failing on the 300-image classes. All seven example prefixes pass both tests. The probability under honest draws and the extension to all inputs and L4 remain open at 73,231 bytes.
 

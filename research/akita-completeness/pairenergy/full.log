@@ -1,0 +1,28 @@
+reciprocal fourth power, both intervals and failed 900 control
+plan, high center, capacity rate full 1070 5/4
+price rows [(25150, 1287, 5, 4), (25400, 1287, 4, 4), (20600, 1183, 5, 4), (20350, 1183, 5, 4), (34900, 1183, 4, 4)]
+band, checks, rounded mean, cutoff, endpoint 0 2338137 319245182 1967780805 26512802306
+price digest aa5929f250b7689c2833c0b42d312f6c3598431cc54f1ef9f1af90e2961958a2
+band, checks, rounded mean, cutoff, endpoint 1 2029043 183485967 1006380370 13873502714
+price digest f3ed0a9c9ab9034435dec91fc2923e9c5ea723f6c37e3e54c6b33c082911d999
+band, checks, rounded mean, cutoff, endpoint 2 2468631 146348258 1141030347 20446663357
+price digest 93692f72fcff98a641def012f7d8dfc1cfe4a166a7a14ebfd3a7447e97436238
+band, checks, rounded mean, cutoff, endpoint 3 2475801 139985132 1105995542 20147929348
+price digest c7db8c0321654f211e35b9c52592ff05d85e63d4000d788d0be6fced0b4063d7
+band, checks, rounded mean, cutoff, endpoint 4 1811113 801554324 3063814897 25504231192
+price digest 2bb0924d1d8907724781688d8c6a3b83e159c03b5e1b0f9124299d0c915ce765
+price inequalities 11122725
+mean, reciprocal per billion 495861533632 1039858555
+column fourth norms 1841048699 826276358 878321569 842111652 3450364641
+harmonic ceilings 117 244000 67
+front threshold, second, half fourth, Young parameters 0 556 541 560 560
+base, large, variable, other per trillion 19684784550 63941412 18528300110 1444984
+joint L3 allowance per trillion and ppm 38278471055 38279
+harmonic ceilings 148 804000 67
+front threshold, second, half fourth, Young parameters 0 556 541 540 510
+base, large, variable, other per trillion 18373834894 63941412 23219157904 1616187
+joint L3 allowance per trillion and ppm 41658550395 41659
+harmonic ceilings 250 4500000 143
+front threshold, second, half fourth, Young parameters 0 559 544 500 420
+base, large, variable, other per trillion 16307404399 63941412 42053653564 1444984
+joint L3 allowance per trillion and ppm 58426444358 58427

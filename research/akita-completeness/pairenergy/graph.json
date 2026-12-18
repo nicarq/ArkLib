@@ -1,0 +1,101 @@
+[
+  {
+    "id": "2026/1924",
+    "title": "Decryption-Failure Rate with Multidimensional Lattice Decoders: Unified Framework, Theory Refinement, and More Accurate Evaluation",
+    "source_url": "https://eprint.iacr.org/2026/1924",
+    "pdf_sha256": "0d0a3090c3949b12b61965d67607bd956de10ca0d13f72e2a77e311af8b33a54",
+    "route": "matched_claim",
+    "query": "How are fourth moments of canonical embeddings bounded for random negacyclic products and balanced digits?",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "c100c831dfe3a15a337594ce4b67fdfe8bffcb8cca06107d8c6390d2c62d4d4d",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/1924/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=14"
+  },
+  {
+    "id": "2025/2180",
+    "title": "Weight of Polynomial Products Mod $(X^n+1)$-Application to the HQC Cryptosystem-",
+    "source_url": "https://eprint.iacr.org/2025/2180",
+    "pdf_sha256": "c765aa6b45376c9121b1cf2388fbccde0ab010ff267bdc2b657edd8ce4ad204a",
+    "route": "matched_claim",
+    "query": "Hanson Wright inequalities Euclidean norms and tail bounds for sums of dependent ring products without independence",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "4c1d5051076f8a6c601f4163cb0a01ac8adf2d60b3546da4f083af09a67bbd0d",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2025/2180/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=3"
+  },
+  {
+    "id": "2026/269",
+    "title": "Exact Error Analysis for Blind Rotation in Fully Homomorphic Encryption",
+    "source_url": "https://eprint.iacr.org/2026/269",
+    "pdf_sha256": "7ba1c6f3af31e03142c4d97125b3b5986c0cd0d505c973a0e629eb08ae33194f",
+    "route": "matched_claim",
+    "query": "balancing digit decomposition second moments tight bounds for rounded coefficients of module lattice proofs",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "0ff580db95edcc624e526e21aee8e60b52326f9423c1d424309050460f30ff0e",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/269/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=29"
+  },
+  {
+    "id": "2026/1983",
+    "title": "Akita: A High-Performance Lattice-Based Polynomial Commitment Scheme",
+    "source_url": "https://eprint.iacr.org/2026/1983",
+    "pdf_sha256": "f35c9a3ae56b515789ab8ce90267d34f60785454ef0c75bfcf1470712278d5b5",
+    "route": "matched_claim",
+    "query": "How to bound tails of quadratic forms with correlated coefficients using projection on few directions Chernoff moments lattice",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "a56680c8e24cff2dbb02585d05c4a618ec766ecab9f72a5afc09da7ef9e0678b",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=170"
+  },
+  {
+    "id": "2022/1341",
+    "title": "LaBRADOR: Compact Proofs for R1CS from Module-SIS",
+    "source_url": "https://eprint.iacr.org/2022/1341",
+    "pdf_sha256": "87b99030c9cc11d922ebcb7cc475a5f44ccb20188ec18b1442c2d8f45412e581",
+    "route": "matched_claim",
+    "query": "Proof size lattice folding analysis honest witnesses growth through decomposition Akita LaBRADOR norm estimates",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "33c5d86b9e37df5936344d9016bab50b1881d9bc47a0df9851d31f42571c9cbd",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2022/1341/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=16"
+  },
+  {
+    "id": "2026/1809",
+    "title": "PikkuFold: Efficient Folding in a Few Kilobytes",
+    "source_url": "https://eprint.iacr.org/2026/1809",
+    "pdf_sha256": "8cbfa85c60cca0955a9339983fff6f1109368de8fc2422c3e15a381940131350",
+    "route": "matched_claim",
+    "query": "Bounding the canonical embedding operator norm using a fourth power spectral average lattice folding",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "268870a3405fcd27151860372a3b9f9a7b47c15d9dabf1c1730ceee7c46586b7",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/1809/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=37"
+  },
+  {
+    "id": "2025/1036",
+    "title": "A Critique on Average-Case Noise Analysis in RLWE-Based Homomorphic Encryption",
+    "source_url": "https://eprint.iacr.org/2025/1036",
+    "pdf_sha256": "800d7a5a5433af68cb51139df624ee09a9184aeac7fe5150fc150234bdb8fcce",
+    "route": "matched_claim",
+    "query": "convex order domination uniform bounded variables by Gaussian tail positive moments of linear forms",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "3c626a08c9636288c163e566b8be142c1fa30fa530c86729c1f05c046b2ed1a0",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2025/1036/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=6"
+  },
+  {
+    "id": "2019/1200",
+    "title": "A note on short invertible ring elements and applications to cyclotomic and trinomials number fields",
+    "source_url": "https://eprint.iacr.org/2019/1200",
+    "pdf_sha256": "fc57cd4cce91c3b827bc4814a30fcba6546e0fba80626a6bacf9db4ae4f10399",
+    "route": "matched_claim",
+    "query": "algebraic norm divisibility resultant short polynomial nonvanishing cyclotomic small coefficients packing lattice commitments",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "7987ad45832d398367a8f8a9dd1a6294c01a9baa54d71ae94ea44f4153d0ce70",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2019/1200/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=4"
+  },
+  {
+    "id": "2024/730",
+    "title": "New Solutions to Delsarte's Dual Linear Programs",
+    "source_url": "https://eprint.iacr.org/2024/730",
+    "pdf_sha256": "9413b667ffda3945eec21ef2a28125c045119402ce1009e1fa54fa87838752c1",
+    "route": "matched_claim",
+    "query": "anticorrelation sums of independent signs Littlewood Offord distance Hamming ball packing concentration",
+    "snapshot": "48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a",
+    "claim_id": "b586e9f0fbd18267d06b2defd29716a11a676f2791758bb4a30ab3b2cf0b7adf",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2024/730/pdf?snapshot=48a87efae5e1e8cfb7eb0dc9ef74c38e97abd518bbc26a20898d22c976525b1a#page=14"
+  }
+]

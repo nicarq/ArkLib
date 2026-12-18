@@ -1,0 +1,40 @@
+reciprocal fourth power, both intervals and failed 900 control
+plan, high center, capacity rate front 785 6/5
+price rows [(24900, 1333, 5, 15), (25100, 1333, 4, 15), (20300, 1235, 5, 20), (20050, 1235, 5, 20), (34650, 1235, 4, 20)]
+band, checks, rounded mean, cutoff, endpoint 0 2345307 292380307 1835596380 25634919628
+price digest d356bfcdeb336efcabcaf9664d44215513e44c0b10f27253347516cfee11d4b6
+band, checks, rounded mean, cutoff, endpoint 1 2035925 166819030 921835093 13213578046
+price digest 65bd599b059478e6f523d9f1ce04ea01f56b9db5e0ff350a2f238bc7b1683196
+band, checks, rounded mean, cutoff, endpoint 2 2477235 128757978 1029686440 19506301235
+price digest ccabaeeb42d8cd7e3069a5049c0111eba8daa2edaff9d61398c16ba16a473b5c
+band, checks, rounded mean, cutoff, endpoint 3 2484405 123190492 997469901 19216518482
+price digest fcf9cdcc0f94a61c842460aad745e1974222dd8a226a51359dc3f04a82f4a0bc
+band, checks, rounded mean, cutoff, endpoint 4 1816848 721041410 2822525664 24403283093
+price digest 77d3dcdf205dda6f76a693da6f82a93b9228806257c1f2f6fdb1a8e4f354abb2
+price inequalities 11159720
+mean, reciprocal per billion 445351517360 1021359947
+column fourth norms 1688794659 749963793 773361142 741290127 3111199898
+harmonic ceilings 117 244000 67
+front threshold, second, half fourth, Young parameters 20 92 88 112 98
+base, large, variable, other per trillion 7090415544 9374437 2217926360 1444984
+joint L3 allowance per trillion and ppm 9319161324 9320
+harmonic ceilings 117 244000 67
+front threshold, second, half fourth, Young parameters 24 96 92 116 102
+base, large, variable, other per trillion 7144134127 9374437 2304738304 1444984
+joint L3 allowance per trillion and ppm 9459691851 9460
+harmonic ceilings 117 244000 67
+front threshold, second, half fourth, Young parameters 30 102 98 122 108
+base, large, variable, other per trillion 7225857781 9374437 2439077052 1444984
+joint L3 allowance per trillion and ppm 9675754253 9676
+harmonic ceilings 117 244000 67
+front threshold, second, half fourth, Young parameters 35 107 103 127 113
+base, large, variable, other per trillion 7295019152 9374437 2554851741 1444984
+joint L3 allowance per trillion and ppm 9860690313 9861
+harmonic ceilings 117 244000 67
+front threshold, second, half fourth, Young parameters 38 110 106 130 116
+base, large, variable, other per trillion 7336981059 9374437 2626007101 1444984
+joint L3 allowance per trillion and ppm 9973807580 9974
+harmonic ceilings 117 244000 67
+front threshold, second, half fourth, Young parameters 40 112 108 132 118
+base, large, variable, other per trillion 7365150421 9374437 2674155028 1444984
+joint L3 allowance per trillion and ppm 10050124870 10051
