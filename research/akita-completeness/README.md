@@ -2,6 +2,10 @@
 
 Private research record, updated 18 December 2026. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## How often all six L3 tests fail
+
+[Two finite models](exteriorlaw/obstruction.md) agree on the full distribution of each column given all images. The probability of missing every L3 test can still be above 0.4410% in one and below 0.0032% in the other. These models isolate a gap in the available information. Neither has been shown reachable by an honest prover. The [new reduction](exteriorlaw/pairs.md#an-integrated-target) gives a sufficient 0.4% target in terms of earlier histories and two columns sharing the same draw. Both estimates remain open for arbitrary inputs. The [family calculation](exteriorlaw/families.md) bounds the reached probability below 4.0002% under the stronger hypotheses and a prespecified choice of images. This is a failure of the sufficient tests, which can occur on successful proofs.
+
 ## Reached L3 pass floors and eight L4 images for every fixed request
 
 The [new calculation](historymass/README.md) bounds the energy of all eight T3 images of row 9 below 1,029,572 except on joint reached mass below $2^{-64}$, including arbitrary rank-deficient roots. [Six tests](historymass/columns.md) omit 126 T2 image prices and give L3 pass floors between 2% and 60%. The reached probability of assigning a floor that is too high is below $2^{-32}$. [Single low digits](historymass/digits.md) have a separate bound before nonce selection. We still need to estimate how often no test applies and how often a passing raw proposal exceeds the [remaining L4 energy budget](historymass/README.md#what-remains). The schedule stays at 73,231 bytes.

@@ -1,0 +1,6 @@
+excess, probability, fourth moment 6100 11/2500 6092170040000
+affine lower sum/threshold ppm floor 1065258
+variance loss and invalid-word loss ppm ceilings 18563 514
+joint failure ppm floor 4316
+all designs excess, probability, fourth moment 6800 1/200 10690688000000
+mean margin sum, joint failure ppm floor 281856 4410

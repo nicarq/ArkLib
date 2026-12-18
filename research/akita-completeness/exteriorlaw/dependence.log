@@ -1,0 +1,7 @@
+prefix base/limit mean/limit diagonal/limit^2 ceilings ppm, tolerated cross/limit^2 floor ppm
+separate 241045 360593 496 1132
+two 243001 362816 494 1121
+repeat 238373 356866 493 1153
+constant 237651 355927 497 1154
+alternating 243437 363726 499 1112
+field 242875 363322 502 1111

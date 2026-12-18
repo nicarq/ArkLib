@@ -1,0 +1,57 @@
+[
+  {
+    "id": "2026/2775",
+    "title": "Quadratic Extractors",
+    "source_url": "https://eprint.iacr.org/2026/2775",
+    "pdf_sha256": "dc871fa2950acf6aa8acd2584c98e4d9d0284a523e8519a337724b7d0b7652b3",
+    "route": "matched_claim",
+    "query": "Random linear maps of dependent sources, strong seeded extractors with correlations between source and randomness, deficient ranks",
+    "snapshot": "dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6",
+    "claim_id": "f879e3d516708827160529e08253474ab4d75095fd178da2a5cb845b3be7b0f3",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2775/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=26"
+  },
+  {
+    "id": "2026/1182",
+    "title": "Fast Bounded-Independence Functions and Their Duals",
+    "source_url": "https://eprint.iacr.org/2026/1182",
+    "pdf_sha256": "47cb90bd7ca2ae6544404d689b0e9e6c12bb531e136325396942963cd0918051",
+    "route": "matched_claim",
+    "query": "Proving concentration of nonlinear functions of linear codes via high wise independent coordinates dual distance and polynomial evaluation",
+    "snapshot": "dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6",
+    "claim_id": "90242b1121d02673be058df68ffca040d61111f3ae21f147bcb2053d272af496",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/1182/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=26"
+  },
+  {
+    "id": "2025/1562",
+    "title": "Formally Verified Correctness Bounds for Lattice-Based Cryptography",
+    "source_url": "https://eprint.iacr.org/2025/1562",
+    "pdf_sha256": "33b9e0eeeb278f50ebfaae5f3b18eb4d156317a2c55c3253abd3b6297da53e6d",
+    "route": "matched_claim",
+    "query": "How can we bound the rank and entropy of a random matrix times an input depending on the same matrix in lattice cryptography?",
+    "snapshot": "dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6",
+    "claim_id": "a45832c4cc424d210b639ed64ac99137cfe39b5cc15de0fac1b46e696d7bd3ff",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2025/1562/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=2"
+  },
+  {
+    "id": "2026/537",
+    "title": "On Phase Decompositions with Applications to Digit Decomposition",
+    "source_url": "https://eprint.iacr.org/2026/537",
+    "pdf_sha256": "ddbd8ac719743501340fc288c8a61a09a190d8063806f5688f5f34f6a71b2c4c",
+    "route": "matched_claim",
+    "query": "Statistical properties of gadget inverse digit distributions and randomized rounding, residual entropy of joint digits",
+    "snapshot": "dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6",
+    "claim_id": "5126cab4998cf0e481b24bffb669a5aeebd583a4d9636edf5bbccf83d0bd6948",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/537/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=14"
+  },
+  {
+    "id": "2026/2011",
+    "title": "Sonata: Certifying Canonical Openings in High-Arity Lattice Folding",
+    "source_url": "https://eprint.iacr.org/2026/2011",
+    "pdf_sha256": "b0a5aed7423d0854d99d19001672d778e84d3ec88c69b66656fac055c3df7113",
+    "route": "matched_claim",
+    "query": "How do lattice recursive proofs guarantee completeness for honest witnesses after folding norms of challenge and opening?",
+    "snapshot": "dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6",
+    "claim_id": "f7389d01ce2fa1ae84fad00e9ee69f1db1595c1fa459eb99318c62e1703e151c",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2011/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=17"
+  }
+]
