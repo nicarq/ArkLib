@@ -1,0 +1,47 @@
+[
+  {
+    "id": "2023/769",
+    "title": "Brakedown's expander code",
+    "source_url": "https://eprint.iacr.org/2023/769",
+    "pdf_sha256": "d56bcc01f298280169001a318cbea2ba97bcfd68d245b84db05025a269643d67",
+    "route": "matched_claim",
+    "query": "Unique neighbor expander every nonempty set has a right vertex adjacent exactly once systematic code erasures",
+    "snapshot": "dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6",
+    "claim_id": "2f7ac16217415128dcd5956a94c7dbcd734584d2613fd33fbfe3b2f1fa32cca3",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2023/769/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=14",
+    "continuation": "http://192.168.1.112:8765/v1/papers/2023/769/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=15"
+  },
+  {
+    "id": "2022/764",
+    "title": "Efficient Proofs of Retrievability using Expander Codes",
+    "source_url": "https://eprint.iacr.org/2022/764",
+    "pdf_sha256": "c67ff9b236b3f88d024b948ca844fd331297d63b575f52241dc38dd54a48988b",
+    "route": "matched_claim",
+    "query": "Unique neighbor expander every nonempty set has a right vertex adjacent exactly once systematic code erasures",
+    "snapshot": "dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6",
+    "claim_id": "48889c19944f7b4da2e8de119b9c6f1e8107f068d5f3c3587df44d13963d7e15",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2022/764/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=18"
+  },
+  {
+    "id": "2026/2617",
+    "title": "Mutual Correlated Agreement and List-Decoding: Improvements and Separations",
+    "source_url": "https://eprint.iacr.org/2026/2617",
+    "pdf_sha256": "1357b30057065b369e33d6d645011bacc48317d6f97c7900b2bb656670b7b91b",
+    "route": "matched_claim",
+    "query": "How can one bound fourth moments of correlated random variables by splitting off a degenerate kernel or conditional centering?",
+    "snapshot": "dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6",
+    "claim_id": "95f41fe12f7028e51a878de2a90a9bf1f88447d75a4a1b6798b3e45c26ac8775",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/2617/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=11"
+  },
+  {
+    "id": "2023/1478",
+    "title": "Succinct Proofs and Linear Algebra",
+    "source_url": "https://eprint.iacr.org/2023/1478",
+    "pdf_sha256": "c982283d6b36284ec04fb7cbd37632bd75cd0c4d6ab99c00cd94adb20775bc9e",
+    "route": "matched_claim",
+    "query": "Random linear projections of dependent rows, when does a single coordinate remain uniform given the others?",
+    "snapshot": "dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6",
+    "claim_id": "ef60cd2308cb5e1ef151b9b0b9dcfc78872342b7fba65a4232b63ecb5efed1c9",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2023/1478/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=17"
+  }
+]

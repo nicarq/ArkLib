@@ -1,0 +1,7 @@
+68 image indices 59 84 110 135 160 186 211 237 262
+76 image indices 245 270 296 321 347 372 398 423 448
+84 image indices 431 456 482 507 533 558 584 609 635
+92 image indices 617 643 668 694 719 744 770 795 821
+100 image indices 803 829 854 880 905 931 956 982 1007
+private-slot exception below 2^-498, one shared nine-row test below 2^-507
+nine separated images and arbitrary coefficients below 2^-10235

@@ -1,0 +1,4 @@
+spectrum and activity checks, upper bound at 18 active blocks 3042333198508032/3885565
+ordered support counts matched brute force at all 7 nontrivial weights and 7 lags
+frequency tests on the truncated colex law with signs [('cycle', 24576), ('half', 4096), ('ordinary', 1376256), ('parity', 2048), ('single', 28672)]
+12 exact grid and collision comparisons with signed offsets, 65536 inputs each

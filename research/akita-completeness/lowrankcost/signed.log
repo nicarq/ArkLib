@@ -1,0 +1,10 @@
+singleton order four 11427496187873794971505763895333265342464 below 2^-124
+double odd, order eight or higher, all seven cycle lengths below 2^-123
+124 other lags, support cost below 2^-95 and at least eight independent sign equations
+top pair at lag 32 sign -1 count 4184173779251833154763213806422212061691904 below 2^-116
+top pair at lag 32 sign 1 count 4184173779251833154763213806422212061691904 below 2^-116
+top pair at lag 64 sign -1 count 3043414861775911640584935801378386095290449920 below 2^-106
+top pair at lag 64 sign 1 count 3043414861775911640584935801378386095290449920 below 2^-106
+top pair at lag 96 sign -1 count 4184173779251833154763213806422212061691904 below 2^-116
+top pair at lag 96 sign 1 count 4184173779251833154763213806422212061691904 below 2^-116
+parity doubling checked at every shift of all 256 binary words of length eight
