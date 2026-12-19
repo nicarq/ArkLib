@@ -1,0 +1,36 @@
+[
+  {
+    "id": "2026/3225",
+    "title": "On Unbounded Cover-Free Families: Generalizations, New Constructions, Bounds, Implementations and Applications",
+    "source_url": "https://eprint.iacr.org/2026/3225",
+    "pdf_sha256": "990327c679aa94ec15f6b7895d634e7f888b404e3b6398492a08d57d6997eebf",
+    "route": "matched_claim",
+    "query": "Cover free family perfect hash functions codes isolate one index from a small subset using evaluation maps",
+    "snapshot": "dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6",
+    "claim_id": "6169b461d1bd6ba2848c089309cc65602cad890b39ddba97e1e414e27409820e",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/3225/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=23",
+    "construction_page": "http://192.168.1.112:8765/v1/papers/2026/3225/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=5"
+  },
+  {
+    "id": "2025/2054",
+    "title": "Optimal Proximity Gaps for Subspace-Design Codes and (Random) Reed-Solomon Codes",
+    "source_url": "https://eprint.iacr.org/2025/2054",
+    "pdf_sha256": "a8cd5d6672044e51ee2e81c12e32da793842fbab68ab0c6e56c7a58bb14ecc6b",
+    "route": "matched_claim",
+    "query": "What bounds on the common zero set of shifted polynomials use list recovery or subspace designs?",
+    "snapshot": "dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6",
+    "claim_id": "47b392a72dbe51d6f0e0ef7e764c7506b22d0a039990155f2396e43c9e885599",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2025/2054/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=20"
+  },
+  {
+    "id": "2023/409",
+    "title": "Multi-Instance Randomness Extraction and Security against Bounded-Storage Mass Surveillance",
+    "source_url": "https://eprint.iacr.org/2023/409",
+    "pdf_sha256": "1f2d3a0583bfa63b56f98e88452c3f1adb9aa6941bf38003a5a245938eccb4c0",
+    "route": "matched_claim",
+    "query": "Can a distribution of random encodings keep many symbols unpredictable given partial information by a min entropy chain rule?",
+    "snapshot": "dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6",
+    "claim_id": "ca246ff952a8ce623d55f89277058e7ecb04864e640ab5a23edabbc5fd24726d",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2023/409/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=5"
+  }
+]

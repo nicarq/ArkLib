@@ -2,6 +2,10 @@
 
 Private research record. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## Simultaneous failure in twelve blocks
+
+[The twelve-block calculation](blockcover/README.md) separates lack of randomness from failure of the energy tests. The zero witness has no cancellation and passes all six tests. For nonconstant products the simultaneous projection exception is below $2^{-2033}$ at combined rank at least 1,895, with separate coverage for a [rank-three family](blockcover/windows.md#a-rank-three-family). [Partial projections](blockcover/profile.md) can be combined under arbitrary dependence. The [remaining pair estimate](blockcover/pairs.md) uses 70 classes for a sufficient test before observing the setup. Its frequency on arbitrary roots, the signed leading-square estimate, eligibility and the L4 tail remain open. The schedule still uses 73,231 bytes.
+
 ## Low-row dependence with inactive blocks
 
 [One partially free block per term](lowrankcost/README.md) now suffices. Every low cell that passes the stated distance tests has at least one active candidate. The [parity contribution](lowrankcost/residual.md) fits even for identical parity patterns across columns. The other terms can lose up to 48 bits of the local digit grid under the displayed price estimate. A [sparse family](lowrankcost/sparse.md) also has a bound before the eligibility filter. For general fixed requests the new residual, the square of the leading harmonic, eligibility and the L4 tail remain open. The schedule stays at 73,231 bytes.

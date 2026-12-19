@@ -1,0 +1,12 @@
+order 4 allowed bits plus cycle cost 53 73 83 85 82 singleton missing words 26 36 41 42 41
+order 8 allowed bits plus cycle cost 54 78 94 105 113 singleton missing words 18 26 31 35 37
+order 16 allowed bits plus cycle cost 54 78 94 105 113 singleton missing words 13 19 23 26 28
+moment factor 87783/10000 residual event probability per term below 2^-21
+extra weak-block price in parts per trillion 59
+six-test ceiling in parts per trillion if remaining conditions hold 3999983233
+direct loss order, blocks, tilt, charged bits, event ppb 8 8 5/4 44 647
+direct loss order, blocks, tilt, charged bits, event ppb 8 10 1 53 657
+direct loss order, blocks, tilt, charged bits, event ppb 8 12 1 60 565
+direct loss order, blocks, tilt, charged bits, event ppb 16 8 5/2 71 454
+direct loss order, blocks, tilt, charged bits, event ppb 16 10 5/2 91 552
+direct loss order, blocks, tilt, charged bits, event ppb 16 12 9/4 106 473

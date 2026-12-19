@@ -1,0 +1,30 @@
+import BlockCover
+
+#print axioms AkitaBlockCover.dependencyIncrement
+#print axioms AkitaBlockCover.localDeficit
+#print axioms AkitaBlockCover.countedFiber
+#print axioms AkitaBlockCover.throughPivots
+#print axioms AkitaBlockCover.conditionedBudget
+#print axioms AkitaBlockCover.headOverlap
+#print axioms AkitaBlockCover.localLoss
+#print axioms AkitaBlockCover.fourRows
+#print axioms AkitaBlockCover.fewRows
+#print axioms AkitaBlockCover.ternaryMargin
+#print axioms AkitaBlockCover.oneCoincidence
+#print axioms AkitaBlockCover.isolate
+#print axioms AkitaBlockCover.halfTurns
+#print axioms AkitaBlockCover.kernelCount
+#print axioms AkitaBlockCover.cumulativeCover
+#print axioms AkitaBlockCover.momentPrice
+#print axioms AkitaBlockCover.allFive
+#print axioms AkitaBlockCover.tailFromMass
+#print axioms AkitaBlockCover.chargeFromMass
+#print axioms AkitaBlockCover.responseCaps
+#print axioms AkitaBlockCover.directFloor
+#print axioms AkitaBlockCover.earlyOnly
+#print axioms AkitaBlockCover.varianceSum
+#print axioms AkitaBlockCover.pairCost
+#print axioms AkitaBlockCover.residualCap
+#print axioms AkitaBlockCover.initialPairPrice
+#print axioms AkitaBlockCover.initialUnionPrice
+#print axioms AkitaBlockCover.priceBudget

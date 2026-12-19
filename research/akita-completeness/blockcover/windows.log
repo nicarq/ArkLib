@@ -1,0 +1,7 @@
+rows 1 marked sets 9 min complete 111 max overlap 0 max union 121 min deficit on failure 202
+rows 2 marked sets 72 min complete 111 max overlap 97 max union 242 min deficit on failure 177
+rows 3 marked sets 252 min complete 111 max overlap 97 max union 363 min deficit on failure 154
+rows 4 marked sets 504 min complete 111 max overlap 97 max union 484 min deficit on failure 153
+root images read 58 1012 955
+one-bit dimension margin, joint exception below 2^-2033
+fourteen-bit margin, joint exception below 2^-28657
