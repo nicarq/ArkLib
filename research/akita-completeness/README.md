@@ -2,6 +2,10 @@
 
 Private research record. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## Direct L3 exhaustion
+
+[Pricing one physical column](directl3/README.md) bypasses simultaneous failure of six sufficient tests. The six conditional bounds are now 0.3458% to 0.3578%. For an arbitrary fixed request the [shared-setup bound](directl3/images.md) gives 0.3942% plus the mass of exceeding the earlier price budget. A different [first-moment target](directl3/marginal.md#charging-only-the-remaining-histories) charges only histories missed by the direct test. Neither remaining distribution estimate nor the L4 energy claim is proved in general. The direct fp32 proof stays at 73,231 bytes.
+
 ## Simultaneous failure in twelve blocks
 
 [The twelve-block calculation](blockcover/README.md) separates lack of randomness from failure of the energy tests. The zero witness has no cancellation and passes all six tests. For nonconstant products the simultaneous projection exception is below $2^{-2033}$ at combined rank at least 1,895, with separate coverage for a [rank-three family](blockcover/windows.md#a-rank-three-family). [Partial projections](blockcover/profile.md) can be combined under arbitrary dependence. The [remaining pair estimate](blockcover/pairs.md) uses 70 classes for a sufficient test before observing the setup. Its frequency on arbitrary roots, the signed leading-square estimate, eligibility and the L4 tail remain open. The schedule still uses 73,231 bytes.

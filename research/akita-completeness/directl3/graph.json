@@ -1,0 +1,35 @@
+[
+  {
+    "id": "2024/1964",
+    "title": "Lova: Lattice-Based Folding Scheme from Unstructured Lattices",
+    "source_url": "https://eprint.iacr.org/2024/1964",
+    "pdf_sha256": "4b7bb6388d6e969366f1acf8a78a47110bd5fa1047b4da8580f4ed8cd80de5d1",
+    "route": "matched_claim",
+    "query": "average case correctness of bounded norm witness folding integer decomposition moments",
+    "snapshot": "dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6",
+    "claim_id": "6712099f37db49defabe6e320fd049f705b5d0caa0f36ff3056e66225a7e49ad",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2024/1964/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=19"
+  },
+  {
+    "id": "2019/642",
+    "title": "Algebraic Techniques for Short(er) Exact Lattice-Based Zero-Knowledge Proofs",
+    "source_url": "https://eprint.iacr.org/2019/642",
+    "pdf_sha256": "897b3bb65ada5a7d416abc7abb3567844563ef9be18776c4421357537cbffa54",
+    "route": "matched_claim",
+    "query": "How do lattice proof systems bound honest prover abort probability by moment estimates for a fixed witness?",
+    "snapshot": "dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6",
+    "claim_id": "48797076f12757400dc884d8e20e93a6dd2b77e3ab16a12468161cb6c7b9dcfb",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2019/642/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=15"
+  },
+  {
+    "id": "2026/721",
+    "title": "Improving LatticeFold+ with ℓ2-norm Checks",
+    "source_url": "https://eprint.iacr.org/2026/721",
+    "pdf_sha256": "0e7603af730f88783f98087dea09ebbd52850f6877530004842d0ca45193844b",
+    "route": "matched_claim",
+    "query": "average case correctness of bounded norm witness folding integer decomposition moments",
+    "snapshot": "dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6",
+    "claim_id": "f8daa275a34e4f42708f1a634b5117a3feb0440822cc9c80e24be73e9c832c48",
+    "page_url": "http://192.168.1.112:8765/v1/papers/2026/721/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=10"
+  }
+]

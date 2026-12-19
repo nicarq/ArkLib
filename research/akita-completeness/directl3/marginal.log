@@ -1,0 +1,17 @@
+initial thresholds in ppm for rejection and exhaustion 1413 1492
+direct complement 49/50 1355 63 upper ppb 3998286
+direct complement 1 1430 67 upper ppb 3999535
+allowance 399/640 integral thresholds in ppm 1419 1498
+prefix charge_ppb nominal_bad_ppm actual_bad_ppm actual_exhaustion_ppm
+separate 1358895 3898 3831 3627
+separate by band, ppb of total 381797 393142 69764 514194
+two 1375844 3951 3879 3673
+two by band, ppb of total 417379 371350 73599 513517
+repeat 1349300 3866 3804 3602
+repeat by band, ppb of total 400380 374120 72907 501895
+constant 1335367 3816 3764 3565
+constant by band, ppb of total 369181 381679 71445 513063
+alternating 1395828 3987 3935 3726
+alternating by band, ppb of total 418654 397663 69750 509762
+field 1386887 3958 3910 3702
+field by band, ppb of total 401492 403416 66662 515318

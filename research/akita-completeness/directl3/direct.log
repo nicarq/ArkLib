@@ -1,0 +1,15 @@
+affine prices 722 intervals 1407900
+unconditional ceilings in parts per billion if the respective hypotheses hold 3819096 3997074
+prefix mean mean_square_deviation max_center intercept_ppm score_ppm exhaustion_ppm
+separate 44830 3527515 50350 577751 950115 3536
+separate second harmonic digest 36008c2c4a5b433602f38ed70d400aaf033acc61a228b422ec203ce0b86a7628
+two 44820 3638907 51550 577862 950158 3536
+two second harmonic digest 08bbc7319eb5256346dde269469b75d3ffda196e51ed7fee5bb46d08f6ca734c
+repeat 44771 3713658 51450 572836 942868 3471
+repeat second harmonic digest 40b7f1b82e82c8205d0058603d42b10082e10ef14b5327e93bd037419995068f
+constant 44773 3598218 50100 571975 941401 3458
+constant second harmonic digest 1ff421fa3f3c33b43f3c505378fca96d3ff9e27b1ac14a8450ce3b0c017e40c3
+alternating 44819 3849727 51050 579772 952892 3561
+alternating second harmonic digest 7e5186015af9c646dbaf89ae63858473ae2ca8883367f0d2fd991120097dc902
+field 44838 3765713 50550 580719 954747 3578
+field second harmonic digest efee536c837c1a0bea346c1f9470d7a4a8820e9e4e0b4f263078ab65baff92b7
