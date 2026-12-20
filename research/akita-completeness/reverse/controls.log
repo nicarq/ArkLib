@@ -1,0 +1,10 @@
+both digit-pair counts agree with repeated convolution
+block 23 observed 82 missing 6 ten pivots 28 min savings 979
+block 24 observed 210 missing 6 ten pivots 68 min savings 44
+block 25 observed 210 missing 6 ten pivots 68 min savings 44
+block 26 observed 210 missing 6 ten pivots 67 min savings 44
+block 27 observed 211 missing 17 ten pivots 60 min savings 44
+block 28 observed 211 missing 17 ten pivots 61 min savings 44
+64 coordinate rows expose band 4 in block 23, without using low positions
+F7 fourth moment 163 matched exactly, fixed bad 7/49 vs adaptive 49/49
+F3 affine lines with fixed/varying interior 9 108

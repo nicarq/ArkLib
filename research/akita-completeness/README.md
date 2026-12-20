@@ -2,6 +2,10 @@
 
 Private research record. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## Twelve-word laws on the shared setup
+
+The [six T1 windows](reverse/README.md) account for 36 of the 160 residual L3 images. For every fixed root the new tests cover zero rank after the first observation and several cases with strong setup reuse. When the relevant T0 rows avoid the first 256 setup entries, all 36 positions pass the comparison outside the counted exceptions. The [remaining event](reverse/README.md#what-follows) for general roots, the other 124 positions and the response cost remain open. The [source review](reverse/sources.md) covers the latest five repository revisions checked for this calculation.
+
 ## L3 failure with dependent words
 
 The [new L3 comparison](general/README.md) lowers the number of words in each image test from 32 to 12. Two independent relations among those small projections per image still leave 20,009 parts per billion for the remaining costs under the stated hypotheses. Proving how often the shared setup supplies these comparisons, and controlling the response cost on the same law, remain open for arbitrary honest inputs.

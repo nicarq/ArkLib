@@ -1,0 +1,10 @@
+k 16 one digit pairs 5181241160064611531897369560287267312 saved bits per word 48
+k 128 one digit pairs 971783589025412342911404157436108153442086683251389142034282622498907721532796530754412778846173341204243123872338089879070299965042805990951143342613871138807418021444643250511042126674398740303065494779456320659880216023919880027042686241777044660573222481460372304480187476636490882701792154565065781744 saved bits per word 60
+short tuples 3833 minimum margin in 1024-bit units and case (24, 2, 3, 3, 2)
+large tuples 28 minimum margin in 1024-bit units and case (96, 8, 8, 14)
+fifteen tuples 62 minimum margin in 1024-bit units and case (72, 7, 8, 14, 1, 1)
+reverse union 72 bits of overhead, bad mass < 2^-4016
+forward frequencies 439 bits, saved per comparison 3645
+fully revealed products excluded after a failed forward budget for high or full slices
+new reached exceptions on earlier good event < 2^-3600, with weighted error < 2^-161
+TV per 12-word projection outside exceptions <= 2^-65

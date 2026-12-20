@@ -1,0 +1,62 @@
+{
+  "snapshot": "dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6",
+  "coverage": {
+    "cohort": "superneo-plus-recent-iacr-12000-v1",
+    "papers": 12001,
+    "claims": 344782,
+    "status": "research preview"
+  },
+  "ranking": {
+    "method": "bm25+denseon+graph",
+    "rrf_k": 60,
+    "candidates_per_method": 100,
+    "starting_claims": 50,
+    "reserved_graph_papers": 0
+  },
+  "read": [
+    {
+      "rank": 2,
+      "id": "2026/1182",
+      "route": "matched_claim",
+      "title": "Fast Bounded-Independence Functions and Their Duals",
+      "source_url": "https://eprint.iacr.org/2026/1182",
+      "pdf_sha256": "47cb90bd7ca2ae6544404d689b0e9e6c12bb531e136325396942963cd0918051",
+      "query": "linear codes dual distance low weight relations t wise independence puncturing entropy subspaces",
+      "claim_id": "d68be0a4213214bbe2d03ca1e5c7ab06d73e26784830c15678c4abc9291859da",
+      "page_url": "http://192.168.1.112:8765/v1/papers/2026/1182/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=12"
+    },
+    {
+      "rank": 1,
+      "id": "2026/2357",
+      "route": "matched_claim",
+      "title": "Rare-Event Decorrelation for Linear Tests of Low-Complexity Pseudorandom Functions",
+      "source_url": "https://eprint.iacr.org/2026/2357",
+      "pdf_sha256": "e8a7e188275a9673dc3d4c26a28179dfbb3c864a83f399b80e429ec78e45322a",
+      "query": "conditional uniform distribution adaptive observations affine fibers independent projections linear maps",
+      "claim_id": "2a612db002109e0a0b277f1a8747efb65f7f1ebd4b3ba3de5ef9d29d9a095289",
+      "page_url": "http://192.168.1.112:8765/v1/papers/2026/2357/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=30"
+    },
+    {
+      "rank": 1,
+      "id": "2026/2775",
+      "route": "matched_claim",
+      "title": "Quadratic Extractors",
+      "source_url": "https://eprint.iacr.org/2026/2775",
+      "pdf_sha256": "dc871fa2950acf6aa8acd2584c98e4d9d0284a523e8519a337724b7d0b7652b3",
+      "query": "quadratic extractors small bias independent blocks finite field differencing collision probability",
+      "claim_id": "6b74b2cd109652df90645276de8036a2632be0bcb4aeb02b7d1c0c7e078d3516",
+      "page_url": "http://192.168.1.112:8765/v1/papers/2026/2775/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=8"
+    },
+    {
+      "rank": 4,
+      "id": "2026/1075",
+      "route": "matched_claim",
+      "title": "Sharp Minimum-Distance Lower Tails for RAA Codes",
+      "source_url": "https://eprint.iacr.org/2026/1075",
+      "pdf_sha256": "6c3064c3bcc2b5b74b2f75ffdf0ea15eef30caf857fd05875bd09ca4c5149029",
+      "query": "concentration of bounded independence moment code weight distribution random linear maps small support",
+      "claim_id": "26a01b454b1695108b589c3d339d776964c59aa0148a5e4c582c970ebdebccff",
+      "page_url": "http://192.168.1.112:8765/v1/papers/2026/1075/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=4"
+    }
+  ]
+}
