@@ -2,7 +2,20 @@
 
 Keep the [fixed honest request and shared setup](../reverse/README.md#tests-before-observing-the-target). Each of the 36 positions in blocks 23–28 has earlier interior ranks $f,g$ after observing the local T0 labels z. Write $a=\max(f,g)$. After the active multiplier entries K are also observed, denote the two whole-product ranks by $(s,t)$. Match f with s, and g with t. For each sign let P span L, the T0 observation space, and the product rows. Write m for the largest number of live interiors whose addresses have full projection from $P\cap Z_K$ on **both** signs. We have $m\ge a$ by [the sibling comparison](../projections/groups.md#every-basis-and-every-extension).
 
-Under [the joint charge](../interiors/price.md), a remaining two-sign miss requires a low band and one of the following conditions, up to exchanging signs. These are necessary conditions. The probabilities of the surviving cases are still open.
+**All two-sign cases now have a comparison** outside the exceptions in [the joint charge](../interiors/price.md). A low rank can occur. What the argument excludes is a missed comparison on the indicated observations after all tests have been applied.
+
+## Counting through the final column
+
+[Starting rank at least five](../interiors/starting.md) and [high bands](../lateone/circuits.md) have earlier comparisons. Every other two-sign case has a sign of rank one or two. This includes $(3,1)$ up to exchange. If a line on this sign moves fewer than three whole products use the [one-sign line comparisons](../interiors/quotients.md#nonmonomial-triples-on-one-sign). Otherwise use two sweeps.
+
+1. [The exterior sweep](../lateone/exterior.md) counts T0 labels with at least one slot outside the 64-column band. Their rank exceeds the exterior column rank by at most the surviving sign rank minus one.
+2. [The interior sweep](../lateone/dense.md) counts all labels left. For a row that can vary alone, [two changes](sibling.md) give a known space containing it, or a comparison. Modulo these spaces each remaining row depends on the others. A new independent label forces distinct column pivots, including extra pivots where several earlier labels still overlap. A miss needs more independent labels than its pivots allow. The proof works even at $m=a$.
+
+[Thirteen Lean checks](../lateone/dense_axioms.log) cover the integer argument under the stated component and run hypotheses. Two independent calculations check the physical grid and the bound for every phase. No observation is made on a new setup. Tests requiring the raw law omit subsequent selection conditions before averaging.
+
+## Earlier reductions
+
+Before the two sweeps, the following restrictions held up to exchanging signs.
 
 | Ranks $(s,t)$ | What remains necessary | Main comparisons |
 |---|---|---|
@@ -31,13 +44,14 @@ For $(1,1)$ and $m>a$ the following tests reduce the count further.
 * [Seven projected interiors](extra_cases/seven.md) fail on a single tested rank-one sign with at least three interior movers and earlier rank below seven. The two calculations agree on 7,389,360 profiles.
 * With [six projected interiors](extra_cases/six.md) the earlier ranks must both be at least three. [Earlier rank five](extra_cases/five/rankfive.md) fails by the [rank growth test](extra_cases/five/growth.md) and the [opposite sign](extra_cases/five/opposite.md). Thus each earlier rank is three or four. When there is an endpoint gain, both earlier ranks must be four and the endpoint-only intersections have dimension eight on both signs. With no gain both supported dimensions are below 56.
 
-This still permits $m=3,4,5$ and some $m=6$ configurations. These tests give necessary conditions on any miss. Their [additional charges](../interiors/price.md) concern exceptions to the comparisons.
+These tests alone still permit $m=3,4,5$ and some $m=6$ configurations. The two sweeps above cover all of them. Their [additional charges](../interiors/price.md) concern exceptions to the comparisons.
 
 ## Reproduction
 
 Run from the research directory with Python 3.10 or later, C++17, Lean 4.36.0 and the ArkLib Mathlib packages. The scripts build temporary executables and compare both the main and control outputs with the recorded counts.
 
 ~~~sh
+bash lateone/check_dense.sh
 bash lateone/check_higher.sh
 bash lateone/check_threepair.sh
 bash lateone/check_retained.sh

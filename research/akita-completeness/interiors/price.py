@@ -41,7 +41,11 @@ def report():
     assert six < 2**52 and earlier_five < 2**57
     extensions = different + seven + six + earlier_five
     assert extensions * F(251, 250) * powers(137, 3645) < powers(69)
-    assert powers(66, 64, 62, 86, 64, 96, 84, 69) < powers(60)
+    outside = 24 * 4 * 512**2 * 4 * 2 * 512 * 11 * 8
+    inside = 36 * 512 * 4 * 128 * 2 * 64 * 512 * 11 * 8
+    assert outside * F(251, 250) * powers(137) < powers(92)
+    assert inside * F(251, 250) * powers(137) < powers(90)
+    assert powers(66, 64, 62, 86, 64, 96, 84, 69, 92, 90) < powers(60)
     restricted = 48 * 10 * F(251, 250)
     charges = {
         "previous comparisons": old * selected,

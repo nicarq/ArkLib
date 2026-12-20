@@ -1,0 +1,13 @@
+'AkitaDense.spacing' does not depend on any axioms
+'AkitaDense.fixedLast' does not depend on any axioms
+'AkitaDense.complete' depends on axioms: [propext, Quot.sound]
+'AkitaDense.needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaDense.shortComponent' depends on axioms: [propext, Quot.sound]
+'AkitaDense.shortSum' depends on axioms: [propext, Quot.sound]
+'AkitaDense.smallBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaDense.smallImpossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaDense.runCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaDense.wideBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaDense.longBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaDense.longImpossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaDense.excluded' depends on axioms: [propext, Classical.choice, Quot.sound]

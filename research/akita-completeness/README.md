@@ -2,6 +2,12 @@
 
 Private research record. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## All ranks in the six T1 windows
+
+All 36 residual positions in blocks 23–28 now have [honest comparisons](twolive/README.md) under the stated setup and the earlier price allowances. This includes rank zero with six through nine live rows and the cases where only correlated interiors move. [The final count](lateone/dense.md) uses the starts of the eleven-slot labels. In the closest case a miss needs at least 34 independent arrivals, but the window allows at most 33.
+
+The [joint L3 bound](interiors/price.md) is **0.003899826 plus three remaining costs**. These are the missed charges at 20 positions in blocks 15 and 29, the excesses at 104 other positions and the expected response charge. They have **100,174 parts per billion** in total under the 0.004 diagnostic. The result applies to each fixed admitted request and ordinary query in the honest ideal experiment. It does not establish that the remaining costs fit. The [73,231-byte schedule](refs/schedule-catalog.tsv#L94) is unchanged. The sections below record earlier estimates with their original hypotheses.
+
 ## Two signs moving together
 
 For [the 36 late T1 positions](twolive/README.md), every remaining two-sign miss must use a low band. Each earlier interior rank must strictly exceed its rank after the active target entries are exposed. The only possible surviving ranks are $(1,1)$, $(2,1)$ and $(2,2)$ up to exchange. With ranks $(1,1)$ each sign must move at least three interiors and the largest fully projected set has size three through six, strictly larger than both earlier interior ranks. At size six both earlier ranks must be three or four. [The joint charge](interiors/price.md) still leaves **100,174 parts per billion** for the unresolved costs under the 0.004 diagnostic. The honest setup and 73,231-byte plan are unchanged.
