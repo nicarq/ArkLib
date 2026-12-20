@@ -1,0 +1,7 @@
+'AkitaPaired.two_kernel_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaPaired.commutator' depends on axioms: [propext, Quot.sound]
+'AkitaPaired.same_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaPaired.inverse_action' depends on axioms: [propext, Quot.sound]
+'AkitaPaired.paired_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaPaired.binary_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaPaired.transformed_rows' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,15 @@
+paired quartic in ppb 3855149
+general cubic and quartic in ppb 26725967 7375975
+direct k 6100 terms 14584 28223 317255 sum 360062
+direct k 469000 terms 551 1649 31007 sum 33206
+direct center and point 76 parallel 2425237 10972107
+direct paired per mille 15 4 ppb 3092805
+direct general per mille 27 8 ppb 3165797
+direct fallback per mille 53 55 ppb 3744542
+common parallel ppm with extra .002 quartic 72067
+response k 6100 terms 14835 28732 322435 sum 366001
+response k 469000 terms 561 1679 31513 sum 33752
+response center and point 77 parallel 2468975 11151250
+response paired per mille 15 4 ppb 625404
+response general per mille 27 8 ppb 699637
+response fallback per mille 53 55 ppb 1287939

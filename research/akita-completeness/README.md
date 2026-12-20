@@ -2,9 +2,15 @@
 
 Private research record. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## All digit lanes on the listed periods
+
+For [all nonzero common rows on twenty digit periods](pairedlanes/README.md) and every ordinary query, the original expected response charge is at most **0.000625404**. The joint L3 exhaustion bound is **0.003092805**, including the response. Both bounds hold on sixteen of those periods with either sign on each of sixteen repeating rows. There is no lane-rank condition. The [rank obstruction](pairedlanes/readings.md) confines the exceptional fourth-order terms to weight 507/307,328. The opening calculation also [allows distinct root rows](pairedlanes/README.md#a-comparison-for-varying-rows) when the stated activity and other comparisons hold. The plan remains 73,231 bytes.
+
+For the earlier [unit in the span](oneextension/README.md#the-span-condition), the [full-mass calculation](pairedlanes/pricing.md#unit-in-the-span) improves the two estimates to **0.000244444** and **0.002718061**.
+
 ## One unpaired lane in a periodic input
 
-For identical nonzero digit rows at [twenty periods](oneextension/README.md), one lane with a zero partner suffices for all ordinary queries. The original expected response charge is at most **265,058 parts per billion** and joint L3 exhaustion at most **0.003957371**. On the sixteen listed periods with signs repeating every sixteen rows, the bounds are **274,412** and **0.003966253**. The [span test](oneextension/README.md#the-span-condition) also includes some rows with paired entries only. [Lean checks the comparison of sorted frequencies](oneextension/SortedCap.lean).
+For identical nonzero digit rows at [twenty periods](oneextension/README.md), one nonzero lane with a zero partner suffices for all ordinary queries. The original expected response charge is at most **265,058 parts per billion** and joint L3 exhaustion at most **0.003957371**. On the sixteen listed periods with signs repeating every sixteen rows, the bounds are **274,412** and **0.003966253**. The [span test](oneextension/README.md#the-span-condition) also includes some rows with paired entries only. [Lean checks the comparison of sorted frequencies](oneextension/SortedCap.lean).
 
 ## The original response with only a short interval of active columns
 
