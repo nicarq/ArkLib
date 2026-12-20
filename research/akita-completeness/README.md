@@ -2,6 +2,10 @@
 
 Private research record. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## A combined response comparison for any fixed input
+
+For [the original expected response charge](mixedcost/README.md), **1,895 parts per billion** cover both high cells, individually qualified low cells at five active slots and projected openings. This uses 80% of the credit. The [stronger replacement](mixedcost/guard.md) absorbs 805 units of remaining deviation at floor-average image energy at most 4,816. It leaves the pass, pooled cap and actual image multiplier in the remaining expectation. The joint L3 diagnostic leaves 98,279 parts per billion for that expectation and the two remaining image terms. Their sum is open.
+
 ## All ranks in the six T1 windows
 
 All 36 residual positions in blocks 23–28 now have [honest comparisons](twolive/README.md) under the stated setup and the earlier price allowances. This includes rank zero with six through nine live rows and the cases where only correlated interiors move. [The final count](lateone/dense.md) uses the starts of the eleven-slot labels. In the closest case a miss needs at least 34 independent arrivals, but the window allows at most 33.

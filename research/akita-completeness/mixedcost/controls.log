@@ -1,0 +1,18 @@
+cycle, trace and rotation identities checked
+independent next-bit, convolution and toy slot checks passed
+all 512 layouts and 4096 balanced triples checked, intercept decrease rejected
+every upper-mean inequality and normalized error ceiling checked 481 1230
+independent spectral cumulant and site-power controls 24 48
+independent reverse-price scan, band, positive transitions 0 15188898
+independent reverse-price scan, band, positive transitions 1 15393800
+independent reverse-price scan, band, positive transitions 2 15332823
+independent reverse-price scan, band, positive transitions 3 15331720
+slots, guard, credit, integrated ppb 4 0 4/5 30013.590864 30014
+slots, guard, credit, integrated ppb 4 100 9/10 54839.620543 54840
+slots, guard, credit, integrated ppb 5 0 4/5 1894.298561 1895
+slots, guard, credit, integrated ppb 5 100 9/10 6573.171018 6574
+slots, guard, credit, integrated ppb 5 150 9/10 45928.795547 45929
+slots, guard, credit, integrated ppb 5 200 1 40389.408686 40390
+slots, guard, credit, integrated ppb 6 0 4/5 1482.554729 1483
+slots, guard, credit, integrated ppb 8 0 4/5 1465.503729 1466
+slots, guard, credit, integrated ppb -1 0 4/5 1463.589532 1464
