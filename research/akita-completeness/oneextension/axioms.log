@@ -1,0 +1,4 @@
+'AkitaOpening.comparison_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOpening.row_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOpening.rectangles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOpening.sorted_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]

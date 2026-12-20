@@ -1,0 +1,4 @@
+pairs even False splits, response, joint 0 261736 3954426 1 265058 3957371 4 274412 3966253
+pairs even True splits, response, joint 0 209993 3902683 1 212690 3905542 4 220214 3914162
+triple even False splits, response, joint 0 97324 3790014 1 98641 3792666 4 102121 3800656
+triple even True splits, response, joint 0 87443 3780133 1 88635 3782763 4 91751 3790689

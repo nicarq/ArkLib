@@ -2,6 +2,10 @@
 
 Private research record. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## One unpaired lane in a periodic input
+
+For identical nonzero digit rows at [twenty periods](oneextension/README.md), one lane with a zero partner suffices for all ordinary queries. The original expected response charge is at most **265,058 parts per billion** and joint L3 exhaustion at most **0.003957371**. On the sixteen listed periods with signs repeating every sixteen rows, the bounds are **274,412** and **0.003966253**. The [span test](oneextension/README.md#the-span-condition) also includes some rows with paired entries only. [Lean checks the comparison of sorted frequencies](oneextension/SortedCap.lean).
+
 ## The original response with only a short interval of active columns
 
 For [signed copies with support in any 27 consecutive digit columns](sparsecost/README.md), the original expected response charge is at most **0.002973777**. The direct joint L3 exhaustion bound is **0.003306394**, including the response. This covers every ordinary query and all 256 sign patterns repeated after eight rows, with no lane-rank condition. The four earlier low cells [share the same setup](sparsecost/sources.md). The [empty-block comparison](sparsecost/pricing.md) allows a single occupied column anywhere in the input.
