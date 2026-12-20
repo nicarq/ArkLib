@@ -1,0 +1,52 @@
+mode 0 first 5716 exact anchors 4 no survivor
+mode 1 first 16092 exact anchors 12 no survivor
+mode 2 first 5927 exact anchors 172 no survivor
+tail 0 28 3 25 401 18 14
+tail 0 28 3 25 401 20 14
+tail 0 28 3 25 401 24 14
+tail 0 28 0 25 401 18 14
+tail 0 28 0 25 401 20 14
+tail 0 28 0 25 401 24 14
+tail 0 27 3 25 50 34 14
+tail 0 27 3 25 50 66 14
+tail 0 27 3 25 50 130 14
+tail 0 27 3 26 152 130 14
+tail 0 27 3 26 153 130 14
+tail 0 27 3 25 306 34 14
+tail 0 27 3 25 306 66 14
+tail 0 27 3 25 306 130 14
+tail 0 27 2 25 50 34 14
+tail 0 27 2 25 306 34 14
+tail 0 27 1 25 50 34 14
+tail 0 27 1 25 306 34 14
+tail 0 27 0 25 50 34 14
+tail 0 27 0 25 50 66 14
+tail 0 27 0 26 152 130 14
+tail 0 27 0 26 153 130 14
+tail 0 27 0 25 306 34 14
+tail 0 27 0 25 306 66 14
+mode 0 tested 880704 first 45192 anchors 284 tails 24
+tail 1 28 2 19 144 18 9
+tail 1 28 2 19 144 130 9
+tail 1 28 2 19 144 20 9
+tail 1 28 2 19 144 132 9
+tail 1 28 2 19 144 24 9
+tail 1 28 2 19 144 136 9
+tail 1 28 2 19 144 48 9
+tail 1 28 2 19 144 80 9
+tail 1 28 2 19 144 144 9
+tail 1 28 2 19 144 160 9
+tail 1 28 2 19 144 192 9
+tail 1 28 1 19 144 18 9
+tail 1 28 1 19 144 130 9
+tail 1 28 1 19 144 20 9
+tail 1 28 1 19 144 132 9
+tail 1 28 1 19 144 24 9
+tail 1 28 1 19 144 136 9
+tail 1 28 1 19 144 48 9
+tail 1 28 1 19 144 80 9
+tail 1 28 1 19 144 144 9
+tail 1 28 1 19 144 160 9
+tail 1 28 1 19 144 192 9
+mode 1 tested 244800 first 36880 anchors 1317 tails 22
+mode 2 tested 233280 first 14750 anchors 1516 tails 0

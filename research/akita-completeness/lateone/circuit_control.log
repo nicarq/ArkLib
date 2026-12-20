@@ -1,0 +1,4 @@
+physical column reconstructions 720
+direct support partitions {'singleton': 91764, 'separated': 14364, 'two independent': 1281, 'endpoint': 5}
+normalized systems over three elements {1: 6327, 3: 203112, 9: 308880}
+matched-edge costs 102

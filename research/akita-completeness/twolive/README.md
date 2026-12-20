@@ -1,0 +1,37 @@
+# Two surviving signs in the six windows
+
+Keep the [fixed honest request and shared setup](../reverse/README.md#tests-before-observing-the-target). Each of the 36 positions in blocks 23–28 has earlier interior ranks $f,g$ after observing the local T0 labels z. Write $a=\max(f,g)$. After the active multiplier entries K are also observed, denote the two whole-product ranks by $(s,t)$. Match f with s, and g with t. For each sign let P span L, the T0 observation space, and the product rows. Write m for the largest number of live interiors whose addresses have full projection from $P\cap Z_K$ on **both** signs. We have $m\ge a$ by [the sibling comparison](../projections/groups.md#every-basis-and-every-extension).
+
+Under [the joint charge](../interiors/price.md), a remaining two-sign miss requires a low band and one of the following conditions, up to exchanging signs. These are necessary conditions. The probabilities of the surviving cases are still open.
+
+| Ranks $(s,t)$ | What remains necessary | Main comparisons |
+|---|---|---|
+| $(1,1)$ | $f,g\ge2$ and $m>a$ | [Minimum projections](minimum.md), [marked rows](marked.md), [two moving interiors](twoedge.md), [earlier rank one](doubles.md) |
+| $(2,1)$ | $f\ge3$, $g\ge2$ | [The retained rank](../lateone/retained.md) and [the smaller sign](../lateone/smaller.md) |
+| $(2,2)$ | $f,g\ge3$ | [The retained rank](../lateone/retained.md) |
+
+The [high-band argument](../lateone/circuits.md) works even when the multiplier of one varying row relative to another depends on z. The [three-pair count](../lateone/threepair.md) covers $(3,1)$ in the low bands. All starting ranks of at least five have the [earlier comparison](../interiors/starting.md). [Zero rank](../projections/README.md) and [a single surviving sign](../lateone/README.md) are covered separately.
+
+## When only a basis projects fully
+
+First take $(1,1)$ and $m=a$. Each sign needs at least three interior movers, or two with both endpoints. If both move the same two, use [the joint endpoint estimate](../interiors/two.md). The remaining sets have at least three distinct movers in their union.
+
+1. [The basis and endpoint argument](minimum.md) excludes $a=1$ and requires a four-position endpoint extension. [The anchor count](positive.md) excludes a positive endpoint increment on a sign of rank a.
+2. At zero increment on the chosen sign, [the same count](shallow.md) forces at least three marked coloops. The low-mark cases use [three common interiors](cohort.md) or [two interior movers](twoedge.md). The latter uses the smaller observation only when there are no duplicate interior classes.
+3. With three or more marked coloops, duplicate interior classes are stationary on both signs. [The opposite-sign test](marked.md) and its [two-mover extension](twoedge.md#three-or-more-marked-coloops) exclude the remaining cases. Each uses the rank on the sign being tested. The final layouts fail because of the cuts of the eleven-slot labels.
+4. For $m>a$ with an earlier rank one, use [the pair count](doubles.md) at $m=2$ and [the count for three or more](../lateone/smaller.md#three-or-more-projected-interiors) otherwise.
+
+The proofs use [the weighted path for a pair](projective.md). A separate [two-lift calculation](sibling.md) shows why an interior with no companions must stop moving even when only one earlier sign can vary it. Its fourth-power inequality is proved in [Lean](TwoChanges.lean). The geometric arguments and scalar estimates use written proofs and executable checks.
+
+## Reproduction
+
+Run from the research directory with Python 3, C++17, Lean 4.36.0 and the ArkLib Mathlib packages. The scripts build temporary executables and compare both the main and control outputs with the recorded counts.
+
+~~~sh
+bash lateone/check_higher.sh
+bash lateone/check_threepair.sh
+bash lateone/check_retained.sh
+bash twolive/check.sh
+~~~
+
+The $s=t=1$ counts include 52,297,056 trials with two moving interiors on the tested sign, plus 517,378,512 using at least three. The retained-rank check covers 8,552 class patterns and expands 184,296 live masks after its initial tests. The setup law, selection rule and [73,231-byte plan](../refs/schedule-catalog.tsv#L94) are unchanged.

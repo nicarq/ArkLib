@@ -1,0 +1,9 @@
+local 0 shared 0 tests 27048 26544 26040 26712 hits 0
+local 0 shared 4 tests 418320 410760 403200 413280 hits 0
+local 0 shared 6 tests 29064 28392 27888 28560 hits 0
+local 2 shared 0 tests 425880 415800 408240 418320 hits 0
+local 2 shared 4 tests 438480 428400 420840 430920 hits 0
+local 4 shared 0 tests 443520 433440 425880 435960 hits 0
+local 6 shared 0 tests 30744 30072 29568 30240 hits 0
+total 7112112
+Four-slot control passed

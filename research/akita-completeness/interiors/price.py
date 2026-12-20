@@ -29,7 +29,10 @@ def report():
     assert 2 * 1024 * (2**32 - 100) + 14 < 2**43
     tests = 6 * 4 * 6**9 * 9 * 4 * 128**2 * 4
     assert tests < 2**50 and tests * F(251, 250) * powers(137) < powers(86)
-    assert powers(66, 64, 62, 86) < powers(60)
+    orientations = 6 * 4 * 512 * 128 * 36**2 * 4 * 9 * 1024
+    assert orientations < 2**47
+    assert 16 * 2**47 * F(251, 250) * powers(137, 3645) < powers(84)
+    assert powers(66, 64, 62, 86, 64, 96, 84) < powers(60)
     restricted = 48 * 10 * F(251, 250)
     charges = {
         "previous comparisons": old * selected,

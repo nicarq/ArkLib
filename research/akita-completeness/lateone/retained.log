@@ -1,0 +1,4 @@
+class patterns 8552
+mode 0 tested 38586624 first 31293 masks 130980 rounds 133852 depth 128108 2872 0 survived 0
+mode 1 tested 37970880 first 1418 masks 2547 rounds 2547 depth 2547 0 0 survived 0
+mode 2 tested 37149888 first 22361 masks 50769 rounds 53073 depth 48465 2304 0 survived 0
