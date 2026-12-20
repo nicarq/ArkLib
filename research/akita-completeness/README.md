@@ -2,6 +2,10 @@
 
 Private research record. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## An actual response expectation
+
+For [the signed root with four shifts and the zero query](middlecost/openings.md#exact-input), the [pooled response bound](jointcost/README.md) is **2,515 parts per billion** with no residual response expectation. The proof combines [the carried middle digits](middlecost/middle.md), [the energy of the earlier inputs](earlierenergy/earlier.md) and [a four-coordinate opening test](jointcost/normals.md) on one proposal. The resulting L3 estimate for this example leaves 97,659 parts per billion for the remaining image terms under the 0.004 diagnostic. Other roots and queries still need a response bound.
+
 ## When at most one sign moves in the six windows
 
 In each of the 36 positions in blocks 23–28, [rank zero](projections/README.md) is covered even with six through nine live products. If only one sign still moves after target exposure, the same holds at [rank one](lateone/README.md) and [all higher ranks](lateone/multibasis.md). The [interior comparisons](interiors/README.md) also cover every starting rank of at least five. These results concern the fixed honest request and the shared ideal setup.

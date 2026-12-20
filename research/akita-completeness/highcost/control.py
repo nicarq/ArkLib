@@ -6,6 +6,7 @@ from math import comb, factorial
 import combined as co
 import sharper as sh
 from geometry import source
+
 from high import (
     DENSITY,
     FIX,
@@ -113,19 +114,19 @@ def layout(rows):
     )
 
 
-def walls(i):
+def walls(i, limit=WALLEND):
     m = M[i]
     price = [m * (p - 1) for p in P[i]]
     baseline = 19264 + FIX[i] + m - 1
-    result = [(0, 1)] * (WALLEND + 1)
+    result = [(0, 1)] * (limit + 1)
     step = 0
     for l, c in enumerate(C):
         x = 50 * l - 49 - baseline
-        start = max(0, -((WALLEND - x) // m))
+        start = max(0, -((limit - x) // m))
         end = bisect_left(price, (5 * c + 2) // 3)
         for j in range(start, end):
             k = x - m * j
-            assert 0 < k <= WALLEND
+            assert 0 < k <= limit
             a, b = result[k]
             v = price[j]
             n = 5 * c - 3 * v
@@ -133,7 +134,7 @@ def walls(i):
                 result[k] = (n, v)
             step += 1
     a, b = 0, 1
-    for k, (c, d) in enumerate(wall(i)):
+    for k, (c, d) in enumerate(wall(i, limit)):
         u, v = result[k]
         if b * u > a * v:
             a, b = u, v

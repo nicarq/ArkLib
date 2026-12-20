@@ -1,0 +1,4 @@
+first and last active column, pivot maximum, first late pivot, pieces 5 2542 153 160 536870902
+physical rotations, singleton shifts, partners, shifts per partner 128 32 3 32
+joint low and middle layout [('0', 128), ('E', 128), ('columns', 512), ('extra', 256), ('used', 24576)]
+periodic group sizes and number of columns 6 6 512

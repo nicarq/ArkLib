@@ -12,10 +12,9 @@ if not __debug__:
     raise RuntimeError("Run with assertions enabled.")
 ROOT = Path(__file__).resolve().parents[1]
 path[:0] = [str(ROOT / "reference"), str(ROOT / "residue")]
+from geometry import source
 from prices import square_cdf
 from verify import GRID, cos_bound
-
-from geometry import source
 
 C, P, columns = json.loads(Path(argv[1]).read_text())
 raw = json.dumps([C, P]).encode()
@@ -169,14 +168,14 @@ def source_bounds():
 
 
 @cache
-def wall(i):
+def wall(i, limit=WALLEND):
     m = M[i]
-    b = [(0, 1)] * (WALLEND + 1)
+    b = [(0, 1)] * (limit + 1)
     for x, p in enumerate(P[i]):
         w = m * (p - 1)
         center = 19264 + FIX[i] + m * (x + 1) - 1
         lo = bisect_right(C, 3 * w // 5)
-        hi = min(len(C), (WALLEND + 49 + center) // 50 + 1)
+        hi = min(len(C), (limit + 49 + center) // 50 + 1)
         for l in range(lo, hi):
             k = 50 * l - 49 - center
             a, v = 5 * C[l] - 3 * w, 5 * w

@@ -1,0 +1,16 @@
+lower half pairs and distinct high rows, columns 52 26 512
+independent Gaussian recurrence, parity distribution and log inequalities 39 449 481
+independent reverse-price scan, band, positive transitions 0 18696242
+tariff band, jumps, budgets at 296 800 1557 0 14585 1757.3276 1608.4278 1232.0562
+band, lower budgets, perturbed budgets rejected 0 20 20
+independent reverse-price scan, band, positive transitions 1 19749617
+tariff band, jumps, budgets at 296 800 1557 1 24325 1737.1531 1638.7125 1301.8949
+band, lower budgets, perturbed budgets rejected 1 20 20
+independent reverse-price scan, band, positive transitions 2 19156401
+tariff band, jumps, budgets at 296 800 1557 2 14620 1641.0054 1500.6991 1126.1946
+band, lower budgets, perturbed budgets rejected 2 20 20
+independent reverse-price scan, band, positive transitions 3 19170841
+tariff band, jumps, budgets at 296 800 1557 3 14620 1640.8709 1498.338 1124.1524
+band, lower budgets, perturbed budgets rejected 3 20 20
+parity fourth power, least binary rank, norm, union bits 129400 16 19 64
+prefix checks, distinct rows by band, fee without projection 16354 17 2509

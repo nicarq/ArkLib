@@ -1,0 +1,6 @@
+joint sparse roots, all positional odds, duplicate multiplier 60 8 64 4096 16777216 6488064 970299 882333258 637206111 970299
+ranks and maximal logical counts 128 64 64 2 2 3
+block 14 target digits, words, distinct entries 44 32 5632
+cube determinants [1, 1, 1, 2]
+tests per projection 43222702476224638233216000 5607841201271899321801104000 725711688852528960288000000
+selected exception per 10^15, response ppb 426788 6

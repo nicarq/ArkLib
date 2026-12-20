@@ -1,0 +1,40 @@
+13 joint blocks, low count, projected 0 False
+guard, fees at .4 .6 .8 .9 1 0 1 1 1 1 1
+guard, fees at .4 .6 .8 .9 1 300 1 1 1 1 1
+guard, fees at .4 .6 .8 .9 1 600 2 1 1 1 1
+guard, fees at .4 .6 .8 .9 1 700 5 1 1 1 1
+guard, fees at .4 .6 .8 .9 1 800 15 1 1 1 1
+guard, fees at .4 .6 .8 .9 1 900 49 2 1 1 1
+guard, fees at .4 .6 .8 .9 1 1000 154 7 1 1 1
+guard, fees at .4 .6 .8 .9 1 1100 511 22 3 1 1
+guard, fees at .4 .6 .8 .9 1 1200 1889 86 9 4 2
+13 joint blocks, low count, projected 0 True
+guard, fees at .4 .6 .8 .9 1 0 1 1 1 1 1
+guard, fees at .4 .6 .8 .9 1 300 1 1 1 1 1
+guard, fees at .4 .6 .8 .9 1 600 7 1 1 1 1
+guard, fees at .4 .6 .8 .9 1 700 21 1 1 1 1
+guard, fees at .4 .6 .8 .9 1 800 70 2 1 1 1
+guard, fees at .4 .6 .8 .9 1 900 237 6 1 1 1
+guard, fees at .4 .6 .8 .9 1 1000 869 20 2 1 1
+guard, fees at .4 .6 .8 .9 1 1100 3379 77 6 2 1
+guard, fees at .4 .6 .8 .9 1 1200 14208 312 22 8 3
+13 joint blocks, low count, projected 2 False
+guard, fees at .4 .6 .8 .9 1 0 14 1 1 1 1
+guard, fees at .4 .6 .8 .9 1 300 848 7 1 1 1
+guard, fees at .4 .6 .8 .9 1 600 137219 659 23 6 2
+guard, fees at .4 .6 .8 .9 1 700 1149441 3717 113 30 9
+guard, fees at .4 .6 .8 .9 1 800 11511964 26129 653 160 50
+guard, fees at .4 .6 .8 .9 1 900 - 216485 4379 1028 283
+guard, fees at .4 .6 .8 .9 1 1000 - 2562483 37197 7530 2117
+guard, fees at .4 .6 .8 .9 1 1100 - 33474951 400551 73189 17401
+guard, fees at .4 .6 .8 .9 1 1200 - - 6129034 952966 198193
+13 joint blocks, low count, projected 2 True
+guard, fees at .4 .6 .8 .9 1 0 111 1 1 1 1
+guard, fees at .4 .6 .8 .9 1 300 2781 14 1 1 1
+guard, fees at .4 .6 .8 .9 1 600 735030 1520 39 10 3
+guard, fees at .4 .6 .8 .9 1 700 6837669 9612 204 48 14
+guard, fees at .4 .6 .8 .9 1 800 500059150 75446 1243 273 76
+guard, fees at .4 .6 .8 .9 1 900 - 745528 9117 1832 469
+guard, fees at .4 .6 .8 .9 1 1000 - 9556927 83784 14847 3580
+guard, fees at .4 .6 .8 .9 1 1100 - - 1049298 159387 32559
+guard, fees at .4 .6 .8 .9 1 1200 - - 17286484 2349363 413406
