@@ -2,6 +2,12 @@
 
 Private research record. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## When at most one sign moves in the six windows
+
+In each of the 36 positions in blocks 23–28, [rank zero](projections/README.md) is covered even with six through nine live products. If only one sign still moves after target exposure, the same holds at [rank one](lateone/README.md) and [all higher ranks](lateone/multibasis.md). The [interior comparisons](interiors/README.md) also cover every starting rank of at least five. These results concern the fixed honest request and the shared ideal setup.
+
+The [joint estimate](interiors/price.md) leaves **100,174 parts per billion** under the 0.004 diagnostic. It still charges uncovered cases where both signs move, 20 other positions tested separately, excesses from 104 positions and the pooled response. The plan uses 73,231 bytes. The entries below record earlier stages with their own budgets.
+
 ## The two high digits of the response
 
 [The high-digit bound](highcost/high.md) removes both high cells from the expected response price for any fixed admitted root and ordinary query. With one fifth of the response allowance left for the residual, this costs at most 419 parts per billion, or 440 if projected openings are also removed. The residual includes the carried middle pair, low cells still charged, unremoved openings and the actual image prices. These are alternative bounds on the same expectation. The proof still uses 73,231 bytes.

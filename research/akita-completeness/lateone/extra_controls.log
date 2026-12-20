@@ -1,0 +1,4 @@
+independent rank profiles 16378
+verified unique exterior fragments 27970
+critical layout direct enumerations {'trials': 2237, 'delete anchor': 660, 'raise exterior': 2223, 'stationary': 123, 'remove stationary': 120}
+one-sign comparisons below 2^-81 after early selection

@@ -1,0 +1,13 @@
+top-plane test cost after selection below 2^-109
+loss at least 7 profiles 3053
+moving 3 possible ranks [14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+moving 4 possible ranks [14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
+moving 5 possible ranks [14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
+moving 6 possible ranks [14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34]
+moving 7 possible ranks [14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36]
+loss at least 10 profiles 75
+moving 6 possible ranks [21, 22, 24]
+moving 7 possible ranks [21, 22, 23, 24, 25, 26, 32, 33, 35]
+loss at least 11 profiles 10
+moving 7 possible ranks [22, 23, 25, 26]
+loss at least 12 profiles 0

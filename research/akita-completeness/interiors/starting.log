@@ -1,0 +1,7 @@
+aligned pair mean bits 98
+interior and endpoint mean bits 184
+one endpoint mean bits 246
+one whole interior mean bits 493
+integer profiles {'singleton': 151, 'independent': 80, 'long line': 47, 'endpoint pair': 23, 'pairs and triple': 1}
+four classes over F3 {'other isolated': 1404, 'isolated': 468, 'any pair': 936}
+mixed second moments 600 strict low-only drops 598

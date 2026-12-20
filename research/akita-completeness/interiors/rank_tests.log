@@ -1,0 +1,18 @@
+cyclic choices 203468233239075840
+order 6 words 840 count bits 121 mean bits 104
+order 7 words 1629 count bits 61 mean bits 104
+order 6 words 1024 count bits 61 mean bits 128
+order 7 words 2048 count bits 7 mean bits 132
+conditional B8 <= 3147954053/1000000000000 mean bits 99
+conditional B8 <= 19/5000 mean bits 96
+conditional B8 <= 1/250 mean bits 95
+graph 6 2 {'isolated': 1, 'mixed': 4440}
+graph 7 1 {'isolated': 1, 'mixed': 41202}
+graph 7 2 {'isolated': 253, 'mixed': 40950}
+rank four degree 2 cyclic runs {1: 1821, 0: 1658, 2: 121}
+rank three degree 2 cyclic runs {1: 2004, 2: 300}
+rank four degree 4 cyclic runs {1: 1790, 0: 1664, 2: 145, 3: 1}
+rank three degree 4 cyclic runs {2: 559, 1: 2424, 3: 17}
+smooth and drop 1000
+two blocks 2000
+coset checks 800 compatible 156

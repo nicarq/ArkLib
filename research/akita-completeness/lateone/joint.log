@@ -1,0 +1,11 @@
+live 3 {}
+live 4 {}
+live 5 {'tried': 10248}
+live 6 {'tried': 105168}
+live 7 {'tried': 335544, 'base': 4318, ('exterior', 1): 14, ('exterior', 2): 2}
+Two moving interiors with two moving endpoints
+live 3 {}
+live 4 {}
+live 5 {'tried': 2520}
+live 6 {'tried': 58800}
+live 7 {'tried': 230328, 'base': 406, ('exterior', 3): 1, ('exterior', 1): 1}

@@ -1,0 +1,4 @@
+distances [(1, 84), (2, 84), (3, 96), (4, 84), (5, 84)] adjacent tests [((-1, 1), 4), ((-1, 2), 966), ((1, 1), 4), ((1, 2), 966)]
+possible ordered-by-index pairs with cut lengths one and two [(26, 1, 5)]
+single mismatch bits 173 rank split bits 621 881
+trial factor 15199648392019968 charge ceil in 2^-80 27759

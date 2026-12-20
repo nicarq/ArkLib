@@ -1,0 +1,5 @@
+boundary slot projection cost below 2^-570
+result 8 1 Counter({'layouts': 480, 0: 1, 1: 1})
+result 8 2 Counter({'layouts': 4536, 0: 453, 1: 453})
+result 9 2 Counter({0: 7691, 1: 7691, 'layouts': 1584})
+every one-dependency case excluded

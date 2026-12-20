@@ -1,0 +1,6 @@
+full post rank 0 with bases 2 after union 2 at least four exceptional coloops
+full post rank 2 with bases 13 after union 11 at least four exceptional coloops
+full post rank 3 with bases 13 after union 13 at least four exceptional coloops
+six equalities 2 extra trials, none with three possible anchors
+fixed interior {'initial': 7344, 'fixed initial': 62, ('fixed last', 4): 1, ('fixed last', 5): 25}
+minimum rank four 10 triples 30 failed pairs

@@ -1,0 +1,5 @@
+block 23 {'anchor profiles': 6}
+gain 14 {'tested': 16086, 'one anchor': 15294, 'bridges': 30} largest rank by moving count {}
+gain 7 {'tested': 28963, 'one anchor': 14095, 'bridges': 6326, 'alternating': 6319} largest rank by moving count {3: 23, 4: 24, 5: 24, 6: 34, 7: 36}
+additional checks {'pair partitions': 422, 'pair tests': 15546, 'independent packings': 235902}
+additional one-sign projection cost after early selection below 2^-104

@@ -1,0 +1,5 @@
+roots 983270775 983270775 states 961 peak 256
+roots 983270775 3311696422 states 961 peak 256
+roots 3311696422 983270775 states 961 peak 256
+roots 3311696422 3311696422 states 961 peak 256
+pairing, grid comparison and sign split verified

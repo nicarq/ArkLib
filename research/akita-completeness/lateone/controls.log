@@ -1,0 +1,4 @@
+all masks and addresses [82, 210, 210, 210, 211, 211]
+independent crossing enumerations 864 detected perturbations [790, 141, 252]
+coarse rank profiles 3090
+raw tests below 2^49, new projection error after selection below 2^-88

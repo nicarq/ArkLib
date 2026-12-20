@@ -1,0 +1,7 @@
+moving 3 minimum distance 3 minimum rank gap 3
+moving 4 minimum distance 4 minimum rank gap 3
+moving 5 minimum distance 5 minimum rank gap 3
+moving 6 minimum distance 5 minimum rank gap 3
+moving 7 minimum distance 5 minimum rank gap 2
+binary paths {'one or neither': 28953, 'both': 233184, 'no known vertex': 7}
+two-stage projection price after early selection below 2^-66

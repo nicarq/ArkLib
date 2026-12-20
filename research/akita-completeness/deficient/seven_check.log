@@ -1,0 +1,6 @@
+endpoints 0 {'preliminary': 256, 'statuses': 941, 'pruned': 97, 'packed': 2} last cases 2
+endpoints 1 {'preliminary': 401, 'statuses': 286, 'pruned': 3} last cases 0
+endpoints 2 {'preliminary': 114} last cases 0
+fixed rows [3, 4, 7] varying rows [1, 2, 5, 6] label bounds [6, 7, 6, 7]
+fixed rows [1, 4, 5] varying rows [2, 3, 6, 7] label bounds [7, 6, 7, 6]
+no seven-row case survives

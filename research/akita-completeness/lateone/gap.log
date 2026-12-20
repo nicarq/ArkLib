@@ -1,0 +1,2 @@
+rank 3 {'profiles': 1988, 'larger': 459, ('mode', 0): 31, 'no joint maximum': 31}
+rank 4 {'profiles': 2616, 'larger': 929, ('mode', 0): 135, 'no joint maximum': 120, ('mode', 1): 31, ('remaining anchor counts', 0): 14, 'exterior profiles': 15, 'shapes': 703, 'fixed exclusions': 16, ('remaining anchor counts', 1): 1, 'shaped frozen extensions': 12}

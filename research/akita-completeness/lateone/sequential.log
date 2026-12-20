@@ -1,0 +1,2 @@
+ordered physical paths by smaller width [(1, 84), (2, 84), (3, 96), (4, 84), (5, 84)]
+binary vector paths {'allowed': 4680, 'excluded': 126392} boundary checks {'excluded by two-label start': 107520, 'zero only at short end': 217}

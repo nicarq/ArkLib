@@ -1,0 +1,5 @@
+band 0 per sign upper rounded up to 1e-6 12732788
+band 1 per sign upper rounded up to 1e-6 10793292
+band 2 per sign upper rounded up to 1e-6 22410250
+band 3 per sign upper rounded up to 1e-6 23053264
+two signs combined below 48, 2^-40 bias costs below 2^-31

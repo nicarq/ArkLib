@@ -1,0 +1,9 @@
+order 4 words 600 mean bits 232
+order 4 words 425 mean bits 166
+order 6 words 850 mean bits 107
+interior splits {'aligned': 209, 'two monomials': 7607, 'equal levels': 976, 'unequal levels': 2656}
+joint sections 640 by degree and level {(2, 1): 64, (4, 1): 64, (4, 2): 64, (8, 1): 64, (8, 2): 64, (8, 4): 64, (16, 1): 64, (16, 2): 64, (16, 4): 64, (16, 8): 64}
+joint endpoint ranks 2 through 4
+joint endpoint ranks 4 through 8
+joint endpoint ranks 8 through 16
+joint endpoint ranks 16 through 32

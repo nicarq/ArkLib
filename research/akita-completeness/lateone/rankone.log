@@ -1,0 +1,10 @@
+live 1 {}
+live 2 {}
+live 3 {}
+live 4 {'tested': 5376}
+live 5 {'tested': 27888}
+live 6 {'tested': 78120, 'anchor': 13}
+live 7 {'tested': 119304, 'anchor': 1118}
+live 8 {'tested': 106944, 'anchor': 4506, 'frozen': 91}
+live 9 {'tested': 45624, 'anchor': 6173, 'frozen': 1515, 'moving': 26}
+High bands excluded. Low bands require both interior ranks at least two.

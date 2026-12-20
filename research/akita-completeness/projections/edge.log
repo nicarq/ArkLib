@@ -1,0 +1,6 @@
+shape (511, 27, 0, 7, 29, 0)
+shape (511, 27, 3, 8, 34, 1)
+shape (511, 28, 0, 6, 28, 0)
+shape (511, 28, 0, 6, 32, 1)
+shape (511, 28, 0, 9, 35, 1)
+2 3 {'profiles': 8628, 'start': 350, 'fixed': 8, 'survive': 5, 'shapes': 182, 'shape_basis': 13}

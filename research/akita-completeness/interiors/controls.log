@@ -1,0 +1,13 @@
+order 3 2 4 1 direct hits 13113 upper hits 17736
+order 3 2 4 3 direct hits 7609 upper hits 23440
+order 3 3 2 2 direct hits 1081 upper hits 5017
+order 3 4 2 3 direct hits 10961 upper hits 40720
+order 3 5 2 2 direct hits 98593 upper hits 158281
+order 3 full count upper 4310388124879127346294362976003323888 denominator 340282335546587192593912249342462902481
+order 3 words 192 choices 15453380468930 mean bits 139
+order 4 words 512 choices 180 mean bits 147
+order 5 words 1024 choices 14 mean bits 165
+monomial or short chart 2 16 label bits 65620 union saving 27541
+monomial or short chart 3 16 label bits 131240 union saving 11073
+monomial or short chart 2 32 label bits 95166 union saving 1579
+terminal core sizes {'single': 1, 'small': 3, 'general': 10, 'endpoint': 1}

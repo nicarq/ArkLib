@@ -1,0 +1,5 @@
+padding verified on all ordered four-cell counts up to four
+edge conditioning and arbitrary difference tests 7 2 3
+edge conditioning and arbitrary difference tests 13 4 2
+scalar collision cost 151433094110118565210860419777/1267650541788944849504435175424
+128 words below 2^-98, 256 below 2^-196, total below 2^-34

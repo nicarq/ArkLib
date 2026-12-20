@@ -1,0 +1,11 @@
+varying 6 0 1537 1745 0 []
+varying 6 1 9193 1685 17 [(14, 1, 0, 1, 0), (15, 1, 0, 1, 0)]
+varying 6 2 18532 561 0 []
+fixed 6 1 0 0 0 []
+fixed 6 2 17 0 0 []
+fixed 7 1 1 0 0 []
+fixed 7 2 58 0 0 []
+fixed 8 1 2 0 0 []
+fixed 8 2 150 0 0 []
+fixed 9 2 438 60 0 []
+all six-row and fixed-interior cases excluded

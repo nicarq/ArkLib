@@ -1,0 +1,7 @@
+three groups on 128 words or four on 256 words give 100 and 50 bits
+rows 8 endpoints 1 {}
+rows 8 endpoints 2 {'layouts': 336}
+rank six 28 0 16 66 possible deletions [2, 5, 6]
+rank six 28 3 16 66 possible deletions [2, 5, 6]
+rows 9 endpoints 2 {'layouts': 672, 'ordinary': 152, 'interior first': 30, 'rank six': 2}
+all full interior projections excluded
