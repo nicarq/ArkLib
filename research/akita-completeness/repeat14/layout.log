@@ -1,0 +1,3 @@
+shift 0 source split exact, both directions nonzero, mixed identity exact
+shift 256 source split exact, both directions nonzero, mixed identity exact
+shift 1 fails the source split

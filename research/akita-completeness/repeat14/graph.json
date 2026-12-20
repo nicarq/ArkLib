@@ -1,0 +1,51 @@
+{
+  "snapshot": "dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6",
+  "coverage": {
+    "cohort": "superneo-plus-recent-iacr-12000-v1",
+    "papers": 12001,
+    "claims": 344782,
+    "status": "research preview"
+  },
+  "ranking": {
+    "method": "bm25+denseon+graph",
+    "rrf_k": 60,
+    "candidates_per_method": 100,
+    "starting_claims": 50,
+    "reserved_graph_papers": 0
+  },
+  "read": [
+    {
+      "rank": 3,
+      "id": "2026/2775",
+      "route": "matched_claim",
+      "title": "Quadratic Extractors",
+      "source_url": "https://eprint.iacr.org/2026/2775",
+      "pdf_sha256": "dc871fa2950acf6aa8acd2584c98e4d9d0284a523e8519a337724b7d0b7652b3",
+      "query": "Two source inner product extractor Cauchy Schwarz collision probability finite field independent side information XOR lemma",
+      "claim_id": "6b74b2cd109652df90645276de8036a2632be0bcb4aeb02b7d1c0c7e078d3516",
+      "page_url": "http://192.168.1.112:8765/v1/papers/2026/2775/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=8"
+    },
+    {
+      "rank": 5,
+      "id": "2026/654",
+      "route": "matched_claim",
+      "title": "Tighter Bounds for the Oblivious Bit-Fixing Inner Product Extractor on Biased Seeds",
+      "source_url": "https://eprint.iacr.org/2026/654",
+      "pdf_sha256": "85b3bfec4da67edaf15175126f7b5dee8c5ff5c70038684bb8e8732cdac90cd0",
+      "query": "Exponential sums bilinear inner product random variable bias Cauchy-Schwarz sources additive characters",
+      "claim_id": "cb4c7151360558a1ea809f795eaba203b108039e92cba75c506fc17292661f52",
+      "page_url": "http://192.168.1.112:8765/v1/papers/2026/654/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=25"
+    },
+    {
+      "rank": 6,
+      "id": "2025/1126",
+      "route": "matched_claim",
+      "title": "Leakage-Resilient Extractors against Number-on-Forehead Protocols",
+      "source_url": "https://eprint.iacr.org/2025/1126",
+      "pdf_sha256": "4452d66b26dafcf31188210cee2548b5cad579fe7a345329c5cb6bf8930bf67e",
+      "query": "linear seeded extractor conditional on arbitrary leakage Reed Solomon code dependencies correlation",
+      "claim_id": "26273b51d651ebc13669b02b660c5ba9c3f5daffaf6bf8832f95a2c0e312ffc2",
+      "page_url": "http://192.168.1.112:8765/v1/papers/2025/1126/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=6"
+    }
+  ]
+}

@@ -2,6 +2,10 @@
 
 Private research record. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## Repeated setup images
+
+The [repeated-image comparison](repeat14/README.md) covers the period-300 example, arbitrary repetitions and scalar mixtures, and a broader class of polynomial matrices. It bounds the contribution of block 14 to the trial estimate by 17 parts per billion. General polynomial mixing and the remaining score distribution are open. The [weighted roadmap](repeat14/progress.md) identifies the main missing probability estimates.
+
 ## Block 14 with dependent images
 
 The [new comparison](freshrow/README.md) removes the cap on exposed rank. One opening row with 18 images left after two projections suffices for a 17 parts per billion upper bound on reaching L2 with a large block-14 score. A second argument treats relations spread across many rows. For arbitrary fixed requests the bound still charges the probability of dependence among at most eight output words, along with the remaining L3 score. The full completeness claim is open.
