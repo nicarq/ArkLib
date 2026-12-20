@@ -42,7 +42,7 @@ This rank concerns two lists of lane polynomials modulo 19. The rank of the whol
 
 Use the selected image cost from [the residue proof](../signedcopies/tail29.md#joint-l3-cost) or [the cyclic proof](../cyclic29/README.md#from-increments-to-prices) below $4\cdot10^{-12}$. If either weak opening block 12 or 13 has zero source, all its raw E1 values vanish by recomposition. The early pair test gives a nonzero row in each block. Some Boolean lane and position therefore make a scalar partial nonzero. That scalar polynomial vanishes with probability at most $12/q^4$ before selection. These two costs plus the [uniform half-zero omission](../signed/credit.md#a-price-covering-every-assignment) fit the remaining $10^{-12}$. The reserve conversion still rounds to 3,704,842 ppb after all $5\cdot10^{-12}$ are added. As in [the structural zero convention](../fullcost/README.md), any other identically zero group may use zero centered upper deviation.
 
-For periods 36 and 40 the [cyclic comparison](../cyclic29/README.md) gives two separate half laws for one output of block 29. Applying the displayed prices directly would require a whole law there. The split costs need a separate calculation.
+For periods 36 and 40 the [cyclic comparison](../cyclic29/README.md) gives two separate half laws for one output of block 29. Applying the displayed prices directly would require a whole law there. The [split calculation](../splitprice/README.md#repeated-rows-at-all-twenty-periods) instead bounds the response by 271,307 ppb and the joint probability by 0.003963555 for rank six or higher. It also lowers the joint bound for the first eighteen periods to 0.003960610.
 
 ## Verification
 

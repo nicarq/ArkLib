@@ -1,0 +1,17 @@
+bytes, price steps, cell limit, probability grid 73231 2851 14336 481
+whole, previous 509242680720 509958579976
+split, center, weights 0 509242679597 21115484786
+price and losses in 10^-15, baseline ppb 3692689549111 5033 3692690
+split, center, weights 1 509364681215 21278812213
+price and losses in 10^-15, baseline ppb 3695277520494 5045 3695278
+credit and image norms in ppm 219395 205367
+multiplier in ppm, extra D and joint tails in ppb 1010414 240 1
+tariff band, jumps, budgets at 296 800 1557 0 14585 1757.3276 1608.4278 1232.0562
+cell corrections in ppb, pairs then triples, general then even 356 270 63 41
+joint ppb with 292500 3988135
+split, center, weights 4 509730686069 21768794494
+price and losses in 10^-15, baseline ppb 3703076187714 5108 3703077
+credit and image norms in ppm 227616 213524
+multiplier in ppm, extra D and joint tails in ppb 1040720 580 2
+cell corrections in ppb, pairs then triples, general then even 1438 1090 253 167
+joint ppb with 292500 3997017

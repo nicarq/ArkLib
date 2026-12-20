@@ -2,6 +2,12 @@
 
 Private research record. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## The original response at twenty digit periods
+
+For identical nonzero rows at [all twenty periods with the rank-six input condition](splitprice/README.md#repeated-rows-at-all-twenty-periods), the expected response charge is at most **271,307 parts per billion** and joint L3 exhaustion at most **0.003963555**. At eighteen of these periods the respective bounds are **267,920** and **0.003960610**. These hold for every ordinary query on the 73,231-byte schedule.
+
+For other fixed inputs satisfying the same image comparisons at each passing L0 mask, [the three baselines](splitprice/README.md) are 0.003692690, 0.003695278 and 0.003703077 for zero, one and four split outputs. Each still needs the original expected response charge. The split comparisons use no joint law of the halves.
+
 ## All sign patterns of period dividing 16
 
 For [signed copies repeating every 16 rows](signedcopies/sixteen.md) outputs 0–3 of block 29 admit separate half comparisons when the digit columns have period 1 through 19, 32, 64 or 128. They also hold for support in at most 27 consecutive columns starting at or above 256. The [enumeration](signedcopies/sixteen.log) covers all signs, using negation symmetry. The block 29 selected loss is below $2^{-90}$.
