@@ -2,6 +2,10 @@
 
 Private research record. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## The two high digits of the response
+
+[The high-digit bound](highcost/high.md) removes both high cells from the expected response price for any fixed admitted root and ordinary query. With one fifth of the response allowance left for the residual, this costs at most 419 parts per billion, or 440 if projected openings are also removed. The residual includes the carried middle pair, low cells still charged, unremoved openings and the actual image prices. These are alternative bounds on the same expectation. The proof still uses 73,231 bytes.
+
 ## What the response actually costs
 
 [One shared opening point](pointcost/all_openings.md) gives a nine-outcome upper comparison for all 240 opening prices, with an exceptional prefix probability below 0.204 parts per billion. [A stronger test](pointcost/projected_slots.md) uses a single active slot. [The low-digit comparison](lowcost/low_charge.md) averages the low cells of qualifying columns on the same setup and mask law. For example, a guard increment of 600 with eight active slots and one fifth of the response allowance costs at most 14 parts per billion in addition to the remaining pooled expectation. The latter is still open for arbitrary roots. Both comparisons preserve the 73,231-byte plan.

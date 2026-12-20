@@ -1,0 +1,20 @@
+branch, order, moment, raw error upward at 1e-10, bound -1 1 0 1923 21/100000000
+branch, order, moment, raw error upward at 1e-10, bound -1 2 157352 113688206 3/250
+branch, order, moment, raw error upward at 1e-10, bound -1 4 74125360508 125680938071353 26000
+branch, clip, ppb for degree 5,8 -1 8000 66 1
+branch, clip, ppb for degree 5,8 -1 9000 22 1
+branch, clip, ppb for degree 5,8 -1 10000 8 1
+branch, clip, ppb for degree 5,8 -1 12000 2 1
+branch, clip, ppb for degree 5,8 -1 14000 1 1
+branch, clip, ppb for degree 5,8 -1 15000 1 1
+branch, clip, ppb for degree 5,8 -1 18000 1 1
+branch, order, moment, raw error upward at 1e-10, bound 8 1 0 2070 21/100000000
+branch, order, moment, raw error upward at 1e-10, bound 8 2 157352 115099184 3/250
+branch, order, moment, raw error upward at 1e-10, bound 8 4 74125360508 259232151045912 26000
+branch, clip, ppb for degree 5,8 8 8000 153 36432
+branch, clip, ppb for degree 5,8 8 9000 50 5230
+branch, clip, ppb for degree 5,8 8 10000 19 950
+branch, clip, ppb for degree 5,8 8 12000 4 53
+branch, clip, ppb for degree 5,8 8 14000 1 5
+branch, clip, ppb for degree 5,8 8 15000 1 2
+branch, clip, ppb for degree 5,8 8 18000 1 1

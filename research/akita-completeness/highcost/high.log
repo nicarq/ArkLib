@@ -1,0 +1,32 @@
+bytes, price steps, cell limit, probability grid 73231 2851 14336 481
+single packed frequency cap, spectral cap 817667 103000
+root rows, F, high, T1 maxima [0] 9 4 2
+root rows, F, high, T1 maxima [512] 9 4 1
+root rows, F, high, T1 maxima [11, 58, 104, 151] 11 5 4
+root rows, F, high, T1 maxima [11, 58, 104, 151, 197, 244, 337, 663] 11 5 6
+prefix mass and reached conditional R, U, scalar bounds 1 9381 4871 32043/10000
+prefix mass and reached conditional R, U, scalar bounds 13/128 12130 5670 56761/10000
+prefix mass and reached conditional R, U, scalar bounds 5/512 13830 6045 50557/5000
+prefix mass and reached conditional R, U, scalar bounds 15/16384 15446 6355 36839/2500
+prefix mass and reached conditional R, U, scalar bounds 11/131072 17071 6680 24339/1250
+prefix mass and reached conditional R, U, scalar bounds 7/8388608 20339 7353 286967/10000
+prefix mass and reached conditional R, U, scalar bounds 1/1073741824 25610 8472 52899/1250
+prefix mass and reached conditional R, U, scalar bounds 1/1152921504606846976 43488 13065 838769/10000
+band onset, normalized secant endpoints 0 3322 (Fraction(9212827, 10000), Fraction(6160281, 10000))
+band onset, normalized secant endpoints 1 3650 (Fraction(2312017, 2500), Fraction(3254737, 5000))
+band onset, normalized secant endpoints 2 3174 (Fraction(108282, 125), Fraction(5630973, 10000))
+band onset, normalized secant endpoints 3 3173 (Fraction(432463, 500), Fraction(2810381, 5000))
+F,H,T,slots,guard and ppb at 10% through 100% 25 8 28 110 0 332705588 136982994 15709098 782660 72990 10036 1836 419 112 34
+F,H,T,slots,guard and ppb at 10% through 100% 25 8 28 110 100 413683830 215409375 65159619 4175668 430358 62695 12011 2819 774 243
+F,H,T,slots,guard and ppb at 10% through 100% 25 8 28 110 200 512348761 314074305 138554346 25722045 2569454 406347 81467 19923 5637 1808
+F,H,T,slots,guard and ppb at 10% through 100% 25 8 28 110 300 633691919 435417463 243479031 105506389 16729208 2658616 571035 146453 42847 14157
+F,H,T,slots,guard and ppb at 10% through 100% 11 5 6 12 800 1 1 1 1 1 1 1 1 1 1
+F,H,T,slots,guard and ppb at 10% through 100% 11 5 6 12 1000 1 1 1 1 1 1 1 1 1 1
+F,H,T,slots,guard and ppb at 10% through 100% 11 5 6 12 1200 1 1 1 1 1 1 1 1 1 1
+F,H,T,slots,guard and ppb at 10% through 100% 11 5 6 12 1400 1 1 1 1 1 1 1 1 1 1
+F,H,T,slots,guard and ppb at 10% through 100% 11 5 6 12 1500 2 1 1 1 1 1 1 1 1 1
+F,H,T,slots,guard and ppb at 10% through 100% 9 4 2 4 1000 1 1 1 1 1 1 1 1 1 1
+F,H,T,slots,guard and ppb at 10% through 100% 9 4 2 4 1200 1 1 1 1 1 1 1 1 1 1
+F,H,T,slots,guard and ppb at 10% through 100% 9 4 2 4 1400 1 1 1 1 1 1 1 1 1 1
+F,H,T,slots,guard and ppb at 10% through 100% 9 4 2 4 1500 1 1 1 1 1 1 1 1 1 1
+F,H,T,slots,guard and ppb at 10% through 100% 9 4 2 4 1600 1 1 1 1 1 1 1 1 1 1
