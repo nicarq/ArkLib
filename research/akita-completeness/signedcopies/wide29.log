@@ -1,0 +1,15 @@
+u 1 cost 3069 margin bits 2628 1925 567 170
+u 2 cost 3580 margin bits 576 2193 386 340
+u 3 cost 4091 margin bits 2637 2428 973 575
+u 4 cost 4602 margin bits 584 2664 185 298 284
+u 5 cost 5113 margin bits 2645 612 277 135
+u 6 cost 5624 margin bits 592 1089 242
+u 7 cost 6135 margin bits 2653 605 239
+u 8 cost 6646 margin bits 600 186
+output 0 strip 4 11 correction columns 195
+output 1 strip 68 75 correction columns 163
+output 2 strip 132 139 correction columns 163
+output 3 strip 196 203 correction columns 171
+translation <2^-20470, one bit prediction <2^-106
+five minor tests <2^-502, six high outputs <2^-3900
+four half tests <4*2^-96, selected loss <2^-90

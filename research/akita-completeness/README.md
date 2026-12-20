@@ -2,6 +2,10 @@
 
 Private research record. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## Six unconditional outputs in the last block
+
+For [arbitrary signed copies of one nonzero row](signedcopies/wide29.md) and every ordinary query, six whole outputs in block 29 bring the unconditional comparisons to **296 of 300**. Local rank tests give two separate half comparisons for each of the final four outputs. The ten comparisons together cost less than $2^{-90}$ in selected mass plus the stated charge for a failed test. Pricing these halves in an exhaustion estimate requires the [half tariff](partialrank/README.md#pricing-two-halves). These results use the same 73,231-byte schedule.
+
 ## Thirteen response blocks at every positive root rank
 
 For [one family at each rank 1 through 1,024](strata/README.md), the original expected response charge is at most **27 parts per billion** and joint L3 exhaustion at most **0.002202980**. Both bounds hold for every ordinary query outside a fraction below $2^{-246}$ of the specified prototype assignments. A split-block estimate of **5,506 parts per billion** and **0.002844177** applies outside a smaller fraction below $2^{-41114}$. These are counts within the families. They place no distribution on application inputs.
