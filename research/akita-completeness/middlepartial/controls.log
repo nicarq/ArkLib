@@ -1,0 +1,9 @@
+late cells, S1 rows, complete anchors 5120 41 41
+columns with two or five admissible low block choices 212 300
+extra selected mass below 2^-240, restricted profile (22, 8, 15, 56)
+radix slices checked on both toy grids and four digit indices
+harmonic and signed alias checks 1 minimum scalar -10.46785885 maximum 16.77611165
+harmonic and signed alias checks 2 minimum scalar -9.08837653 maximum 10.5083059
+toy kernel projection, independent blocks 1 unconditional phase bound 1.0
+toy kernel projection, independent blocks 2 unconditional phase bound 0.555555556
+reverse integration at 90% credit 39284.288804 ppb

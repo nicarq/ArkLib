@@ -2,6 +2,10 @@
 
 Private research record. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## A partial response bound that covers identical rows
+
+The [first-harmonic comparison](middlepartial/README.md) charges **39,285 parts per billion** to remove the high and low cells, the projected opening and all carried-middle frequencies except the first pair on qualifying columns. It uses 90% of the response credit. The [local tests](middlepartial/sources.md) hold on all 512 columns when the 1,024 rows are copies of any one nonzero admitted row, at every ordinary query. The comparison needs no spare setup coordinate. The residual keeps the first harmonic, any unprojected openings, the actual pooled price and the pass. Together with the two image terms it has 60,889 parts per billion left under 0.004.
+
 ## Every ordinary query on almost all canonical tables
 
 The [four-row count](earlywide/all.md) gives **633 parts per billion** for the actual expected response charge and **0.002789883** for joint L3 exhaustion including that charge. This holds for every ordinary query on every fixed admitted table outside a set of fraction below $2^{-147721}$ in the uniform count of canonical tables. [A local count](earlywide/README.md) with 300,826 free words and all other words held fixed gives 45,182 parts per billion and 0.003611069 outside fraction $2^{-487}$. These are fractions of assignments. They give no bound on how often an application selects an exceptional table.
