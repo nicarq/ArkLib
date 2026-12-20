@@ -1,0 +1,8 @@
+unfixed S1 suffix columns 35 first quotient offset 22 target tape width 53
+template pivots 11 failure exponent 507
+columns by split and count [((False, 11), 512), ((True, 11), 192), ((True, 12), 320)]
+block 14 coverage and failure exponent 22528 65
+block 15 scalar charge and exponent 16886 87685
+first product restrictions [(128, 67, 61), (112, 67, 45), (136, 67, 69), (144, 78, 66), (165, 78, 87), (165, 78, 87), (165, 78, 87), (165, 78, 87), (165, 78, 87), (165, 78, 87)]
+gap, rank and joint exponents 45 35 1443 349
+selected extras below 2^-98, total image comparison below 2^-59

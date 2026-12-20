@@ -1,0 +1,5 @@
+all signed permutations and top parities through four levels
+verified the signed digit endpoints and 4162314157 choices
+common-row count via inverse packing and dyadic upper sums
+forward assignment from each canonical slot, opening witnesses and split counts [(11, 192), (12, 320)]
+independent terminal test [61, 45, 69, 66, 87, 87, 87, 87, 87, 87] rank cutoff 35

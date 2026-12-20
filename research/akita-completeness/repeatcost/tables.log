@@ -1,0 +1,7 @@
+common row size 1048576 full signs 256 mask count bits 769
+vanishing last polynomial exponent 63487
+least margin in bits, row, lower, top (55076, 59, 32, 8) after all queries 45857
+opening rows 0 31 columns minus references 949 after all masks 101251
+opening rows 32 59 columns minus references 815 after all masks 86267
+after X averaging 45757
+combined table fraction exponent 45757

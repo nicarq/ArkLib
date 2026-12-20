@@ -1,0 +1,4 @@
+'AkitaSignedDigits.nextDigit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaSignedDigits.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaSignedDigits.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaSignedDigits.full' depends on axioms: [propext, Classical.choice, Quot.sound]

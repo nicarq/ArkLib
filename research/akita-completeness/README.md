@@ -2,6 +2,10 @@
 
 Private research record. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## A complete L3 estimate at rank one for signed repetitions
+
+Take 1,024 copies of one row with a repeating string of 256 signs. Under the [common-row tests](repeatcost/README.md) the actual expected response charge is at most **5,506 parts per billion** and joint L3 exhaustion is at most **0.002844177**, including the response. [Counting just the common row](repeatcost/tables.md) puts the exception below $2^{-45757}$ for all ordinary queries and all $2^{256}$ sign strings simultaneously, using the full set of word values whose digits negate exactly. The all-positive case also has this estimate over arbitrary canonical word values. Each bound is for a fixed admitted request. The [73,231-byte schedule](refs/schedule-catalog.tsv#L94) is unchanged.
+
 ## Image comparisons for signed copies and for the last block
 
 [Signed copies of any one nonzero root row](signedcopies/body.md) have joint image comparisons in all blocks except 15 and 29. The selected loss on these 280 positions is below $2^{-63}$ even with arbitrary signs and no tail condition. This includes every position of the 104-image excess and the earlier 36 positions in the six T1 windows.
