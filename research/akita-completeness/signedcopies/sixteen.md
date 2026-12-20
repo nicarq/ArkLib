@@ -4,7 +4,7 @@ Use the [fixed signed copies](body.md) and arbitrary ordinary query.
 Suppose the signs repeat after 16 rows. Either of these conditions
 on the common nonzero row of 2,560 digit columns suffices.
 
-* It has horizontal period $P\le19$ or $P\in\{32,64,128\}$.
+* It has horizontal period $P\le20$ or $P\in\{32,64,128\}$.
   Period P means $V_{j+P}=V_j$ wherever both indices exist.
 * Its support is contained in at most 27 consecutive columns, all
   numbered 256 or higher.
@@ -36,7 +36,7 @@ Write L for the 60 early rows of $S_1$. Use one of the following
 fixed bounds.
 
 * For a period dividing a member p of
-  $\{10,11,12,13,14,15,17,18,19\}$,
+  $\{10,11,12,13,14,15,17,18,19,20\}$,
   L is in the span of the residue indicators modulo $6p$, by the
   six-slot response encoding.
 * For a period dividing 128, L has rank at most three. Three row
@@ -62,7 +62,7 @@ shifts the image labels by 256.
 ## Observing the final image
 
 Use $A,K,H_a$ of [the last-block proof](wide29.md#tape-and-tests).
-For the matrix P the rank gain from A to $A\cup K$ is zero except
+For $p<20$ the rank gain of P from A to $A\cup K$ is zero except
 at $p=17,18,19$, where it is 1, 8 and 14 respectively. This is the
 incidence calculation in the controls. With the 12 additional rows,
 and at most three early rows when $p=0$, the gain remains below
@@ -82,6 +82,27 @@ Consequently $Y=T_1[109]$ is uniform on the actual affine fiber after
 all L0 observations and the preceding 109 T1 products. The same
 directions will be available to preserve Y for output zero.
 
+### A shared correction for outputs zero and one at period 20
+
+For $p=20$ replace A by $A'=A\setminus[64,117)$ and use
+$K'=[153,184)$. The positions of $A'$ cover all 22 residues.
+The early rows have at most 15 phases since
+$120/\gcd(256,120)=15$. After the residue constraints and the
+15 early and 12 other rows, the kernel projection onto $K'$
+therefore has dimension at least $31-15-12=4$ per field.
+Both address sets are available for outputs zero and one.
+
+Here the B0 reductions are identical because the signs repeat after
+128. Apply [the common reduction argument](tail29.md#the-first-compression-reduction),
+which uses only this equality and group zero. The first nonzero
+coordinate on $K'$ fixes one plane in the event of a vanishing
+evaluation. The [same geometric sum](tail29.md#a-bit-plane-forces-a-nonzero-last-multiplier)
+works up to the final pair of planes. Thus
+$2^{-20000}+2(2^{31}/q)^{256}<2^{-200}$ covers both fields together.
+This proves uniformity of Y for the purpose of pricing every output
+and permits its preservation within the compensators for both
+outputs zero and one.
+
 ## Rank increments on a strip
 
 For $a=0,1,2,3$ take
@@ -93,7 +114,7 @@ from the fixed signatures. Use $S=C\cup H_a$. In each field let
 $g$ be the rank increment from C to S of rows 0 through 108 of
 $S_1$. We show
 $$
-          g\le3\quad(a=0),\qquad g\le4\quad(a=1,2,3)
+          g\le3\quad(a=0),\qquad g\le4+1_{(p,a)=(20,1)}\quad(a=1,2,3)
 $$
 apart from mass below $2^{-500}$. We have already provided for x
 by extension at higher addresses.
@@ -126,7 +147,7 @@ $$
  n-b_u+3\,1_{p=0}\le
  \begin{cases}
  3&a=0,\\
- 4&a>0.
+ 4+1_{(p,a)=(20,1)}&a>0.
  \end{cases}
 $$
 In particular the choice is independent of x and the opening and
@@ -172,8 +193,11 @@ Proceed as in [the four comparisons](wide29.md#four-comparisons).
 A variation on $H_a$ extends to C preserving T1 through row 108 at
 scalar cost at most $2048g$, using the maximum bound on g in the
 two fields. The extensions at high addresses are automatic.
-For $a=0$, $A\cup K$ is inside C, so preserve Y for free there.
-For $a>0$ charge 2,048 coordinates for Y. Allow the known first F0
+For $a=0$ the corresponding sets for testing Y are inside C, so preserve Y for free there.
+For $(p,a)=(20,1)$
+use $A'\cup K'$ to preserve Y at no additional cost. This allows
+one extra unit of g in that case. For all other positive outputs
+charge 2,048 coordinates for Y. Allow the known first F0
 ordinary observation on addresses 16 through 31, costing 255. The
 only possible unknown L1 binary multipliers are the eight big F1
 bit entries on $H_0$, as before. Together with A1, B1 and D1 this
@@ -211,7 +235,7 @@ successful slots 0 through 10, then the count needing column 181
 removed. The latter occurs just twice, when $p=0$, $a=2$.
 
 The [independent controls](sixteen_control.py) assemble the array by
-placing all labels forward. They check direct matrix ranks at 2,040
+placing all labels forward. They check direct matrix ranks at 2,244
 combinations, including both exceptional orientations, verify the
 incidence increments and the high and low address counts, and check
 the numerical prices by integer inequalities.

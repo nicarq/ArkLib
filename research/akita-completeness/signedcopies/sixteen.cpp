@@ -9,6 +9,8 @@
 using Scalar = std::uint64_t;
 using Vector = std::array<Scalar, 12>;
 constexpr Scalar q = 4294967197ULL;
+constexpr int max_period = 20;
+constexpr int vertices = 6 * max_period + 22;
 
 Scalar inverse(Scalar x) {
     Scalar result = 1;
@@ -45,8 +47,8 @@ struct Basis {
 };
 
 struct Incidence {
-    std::array<int, 136> parent;
-    std::array<Vector, 136> potential{};
+    std::array<int, vertices> parent;
+    std::array<Vector, vertices> potential{};
 
     Incidence() { std::iota(parent.begin(), parent.end(), 0); }
 
@@ -84,6 +86,7 @@ struct Geometry {
     std::array<std::vector<Entry>, 11> leading;
 
     Geometry(int p, int a, bool trim) : period(p), output(a) {
+        assert(0 <= p && p <= max_period);
         int n = p ? 6 * p : 1;
         for (int j = 0; j < 256; ++j) {
             int offset = j - 64 * a;
@@ -129,7 +132,10 @@ struct Geometry {
     }
 
     int witness(int mask) const {
-        int target = template_bound(mask) + (period ? 0 : 3) - (output ? 4 : 3);
+        int limit = output == 0 ? 3 : 4;
+        if (period == 20 && output == 1)
+            ++limit;
+        int target = template_bound(mask) + (period ? 0 : 3) - limit;
         if (target <= 0)
             return 0;
         for (int slot = 0; slot < 11; ++slot) {
@@ -151,7 +157,7 @@ struct Geometry {
 };
 
 int main() {
-    for (int p : {0, 10, 11, 12, 13, 14, 15, 17, 18, 19}) {
+    for (int p : {0, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20}) {
         for (int a = 0; a < 4; ++a) {
             Geometry ordinary(p, a, false);
             Geometry trimmed(p, a, true);

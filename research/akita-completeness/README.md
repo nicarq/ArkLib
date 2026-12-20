@@ -2,6 +2,10 @@
 
 Private research record. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## The original response with either row sign
+
+For [each sign pattern repeating after 16 rows](signedcopies/rows.md) and 16 admitted digit periods, the original response costs at most **257,651 parts per billion** and joint L3 exhaustion at most **0.003950147** under the rank-three lane condition. The signed versions of the example family at ranks 0–15 cost **29,538 parts per billion** and **0.003730913**. These estimates apply at every ordinary query with the same schedule.
+
 ## Fixed examples at lane ranks zero through fifteen
 
 [One family at every lane rank 0–15](fewlanes/README.md#a-witness-at-every-lane-rank) has original expected response charge at most **27,581 parts per billion** and joint L3 exhaustion at most **0.003037553**. For the input with [all $2^{30}$ coefficients equal to one](fewlanes/README.md#results-on-fixed-inputs), the bounds are **82,909 parts per billion** and **0.003091373**. These examples allow every ordinary query on the fixed 73,231-byte plan. The lane rank measures a list of polynomials modulo 19. The examples have root rank one and make no assumption of independence across copies.
@@ -16,7 +20,7 @@ For other fixed inputs satisfying the same image comparisons at each passing L0 
 
 ## All sign patterns of period dividing 16
 
-For [signed copies repeating every 16 rows](signedcopies/sixteen.md) outputs 0–3 of block 29 admit separate half comparisons when the digit columns have period 1 through 19, 32, 64 or 128. They also hold for support in at most 27 consecutive columns starting at or above 256. The [enumeration](signedcopies/sixteen.log) covers all signs, using negation symmetry. The block 29 selected loss is below $2^{-90}$.
+For [signed copies repeating every 16 rows](signedcopies/sixteen.md) outputs 0–3 of block 29 admit separate half comparisons when the digit columns have period 1 through 20, 32, 64 or 128. They also hold for support in at most 27 consecutive columns starting at or above 256. The [enumeration](signedcopies/sixteen.log) covers all signs, using negation symmetry. The block 29 selected loss is below $2^{-90}$.
 
 ## A comparison for each of the five longer periods
 

@@ -1,4 +1,4 @@
-1310720 orientation and geometry cases in the primary log
+1441792 orientation and geometry cases in the primary log
 periodic and exterior localized corrections pass
 plane losses below 2^-500, individual list prices below 2^-2000
-2040 mask and geometry checks by direct row reduction
+2244 mask and geometry checks by direct row reduction

@@ -3,7 +3,7 @@ from pathlib import Path
 from random import Random
 
 Q = 2**32 - 99
-PERIODS = (0, 10, 11, 12, 13, 14, 15, 17, 18, 19)
+PERIODS = (0, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20)
 
 
 def rank(rows):
@@ -57,13 +57,23 @@ def check_signs():
     for p in PERIODS:
         a_set = {*range(53, 128), *range(195, 216), *range(224, 256)}
         k_set = set(range(153, 180))
-        inc = rank(incidence(p, a_set | k_set)) - rank(incidence(p, a_set))
-        assert inc == {17: 1, 18: 8, 19: 14}.get(p, 0)
-        assert len(k_set) > inc + 12 + (0 if p else 3)
+        if p == 20:
+            phases = {256 * r % (6 * p) for r in range(60)}
+            assert len(phases) == 15
+            k_set = set(range(153, 184))
+            a_set -= set(range(64, 117))
+            assert len({j % 22 for j in a_set}) == 22
+            assert len(k_set) > len(phases) + 12
+        else:
+            inc = rank(incidence(p, a_set | k_set)) - rank(incidence(p, a_set))
+            assert inc == {17: 1, 18: 8, 19: 14}.get(p, 0)
+            assert len(k_set) > inc + 12 + (0 if p else 3)
         for a in range(4):
             h = {64 * a + j for j in range(4, 12)}
             c = {j for j in range(16, 256) if j // 64 != a or j % 64 >= 53}
             c -= set(range(216, 224))
+            if p == 20 and a <= 1:
+                assert (a_set | k_set) <= c
             for mask in sorted(masks):
                 allowed = c - {181} if p == 0 and a == 2 and mask in (2, 0x5557) else c
                 base = incidence(p, allowed)
@@ -92,7 +102,9 @@ def check_signs():
                         }
                         for row in slot
                     ]
-                    if r + possible - rank(base + rows) <= (4 if a else 3):
+                    if r + possible - rank(base + rows) <= (4 if a else 3) + (
+                        p == 20 and a == 1
+                    ):
                         break
                 else:
                     raise ValueError((p, a, mask))
@@ -117,7 +129,7 @@ def costs():
 def repairs():
     periodic = {j for n in PERIODS[1:] for j in range(1, n + 1) if n % j == 0}
     special = {1, 2, 4, 8, 16, 32, 64, 128}
-    assert set(range(1, 20)) <= periodic | special
+    assert set(range(1, 21)) <= periodic | special
     for n, j in product(periodic | special, range(256)):
         for pos in (j, j + 704):
             match = min(k for k in range(1408, 1664) if k % n == pos % n)
@@ -143,7 +155,7 @@ def coverage():
         assert counts[-1] == (2 if (p, a) == (0, 2) else 0)
         seen.add((p, a))
         total += sum(counts)
-    assert seen == set(product(PERIODS, range(4))) and total == 1310720
+    assert seen == set(product(PERIODS, range(4))) and total == 1441792
     print(total, "orientation and geometry cases in the primary log")
 
 

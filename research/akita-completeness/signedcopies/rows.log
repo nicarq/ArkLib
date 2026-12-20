@@ -1,0 +1,9 @@
+220 paths of ten pivots, exceptional mass < 2^-504
+512 placements, all 256 earlier cells keep one sign per slot
+pairs even False test rank-4  whole reference 245630 split response 257651 joint 3950147
+pairs even False test even-free  whole reference 267355 split response 280260 joint 3971872
+triple even False test both-free  whole reference 27581 split response 29538 joint 3730913
+triple even False test twin-free  whole reference 42249 split response 44803 joint 3745581
+triple even False test twin-fixed  whole reference 82909 split response 87119 joint 3786241
+triple even True test even-free  whole reference 95905 split response 100558 joint 3799151
+covered periods 1 2 3 4 5 6 7 8 9 10 12 14 16 18 20 32
