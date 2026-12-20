@@ -2,6 +2,10 @@
 
 Private research record. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## L3 failure with dependent words
+
+The [new L3 comparison](general/README.md) lowers the number of words in each image test from 32 to 12. Two independent relations among those small projections per image still leave 20,009 parts per billion for the remaining costs under the stated hypotheses. Proving how often the shared setup supplies these comparisons, and controlling the response cost on the same law, remain open for arbitrary honest inputs.
+
 ## Repeated setup images
 
 The [repeated-image comparison](repeat14/README.md) covers the period-300 example, arbitrary repetitions and scalar mixtures, and a broader class of polynomial matrices. It bounds the contribution of block 14 to the trial estimate by 17 parts per billion. General polynomial mixing and the remaining score distribution are open. The [weighted roadmap](repeat14/progress.md) identifies the main missing probability estimates.

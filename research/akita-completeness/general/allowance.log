@@ -1,0 +1,14 @@
+band 0 tight energy 6980 correction 2547528806064564000000000000/264738989816816647438878444889
+band 1 tight energy 6980 correction 1321732590367014000000000000/264738989816816647438878444889
+band 2 tight energy 6980 correction 2047938196172652000000000000/264738989816816647438878444889
+band 3 tight energy 6980 correction 2022607656776889000000000000/264738989816816647438878444889
+known groups, rank reserve and retry ppb 1152504
+160 image reference ppb 2788993
+joint reference ppb 3941497
+remaining ppb 58503
+moment ppb per billion 50950
+raw coefficient 224896000/12708737
+raw sufficient ppb 3305
+spectral ceiling power of two 94
+power of two bias sufficient for 1 ppb 124
+block 14 transfer correction below 10^-15

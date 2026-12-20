@@ -1,0 +1,31 @@
+import Relations
+
+#print axioms AkitaGeneral.base_nonneg
+#print axioms AkitaGeneral.bump_nonneg
+#print axioms AkitaGeneral.rate_bounds
+#print axioms AkitaGeneral.supporting
+#print axioms AkitaGeneral.full_supporting
+#print axioms AkitaGeneral.reserve
+#print axioms AkitaGeneral.upper_line
+#print axioms AkitaGeneral.tail_charge
+#print axioms AkitaGeneral.corrected
+#print axioms AkitaGeneral.sum_correction
+#print axioms AkitaGeneral.combine
+#print axioms AkitaGeneral.trial
+#print axioms AkitaGeneral.proposal
+#print axioms AkitaGeneral.raw_debit
+#print axioms AkitaGeneral.fallback
+#print axioms AkitaGeneral.polynomial
+#print axioms AkitaGeneral.local_part
+#print axioms AkitaGeneral.image
+#print axioms AkitaGeneral.integrate
+#print axioms AkitaGeneral.clipped_comparison
+#print axioms AkitaGeneral.pooled
+#print axioms AkitaGeneral.target
+#print axioms AkitaGeneral.drop_rank
+#print axioms AkitaGeneral.split_relations
+#print axioms AkitaGeneral.merge
+#print axioms AkitaGeneral.quartic_tangent
+#print axioms AkitaGeneral.split_cost
+#print axioms AkitaCollective.Test.expectation
+#print axioms AkitaCollective.capEach

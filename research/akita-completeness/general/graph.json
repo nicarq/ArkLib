@@ -1,0 +1,84 @@
+{
+  "snapshot": "dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6",
+  "coverage": {
+    "cohort": "superneo-plus-recent-iacr-12000-v1",
+    "papers": 12001,
+    "claims": 344782,
+    "status": "research preview"
+  },
+  "ranking": {
+    "method": "bm25+denseon+graph",
+    "rrf_k": 60,
+    "candidates_per_method": 100,
+    "starting_claims": 50,
+    "reserved_graph_papers": 0
+  },
+  "read": [
+    {
+      "rank": 1,
+      "id": "2021/1415",
+      "route": "matched_claim",
+      "title": "A Note on the Pseudorandomness of Low-Degree Polynomials over the Integers",
+      "source_url": "https://eprint.iacr.org/2021/1415",
+      "pdf_sha256": "03845661a19bf8fb1d0521c84c32070b962be14e3c71769b2e987b9f67fdd580",
+      "query": "bounded independence tail probabilities polynomial majorants orthogonal polynomials moment bounds threshold functions",
+      "claim_id": "71a794d7f6c85fb745d38843ea08999889a9e9e4796d4bd94a39e02ef9dec5d5",
+      "page_url": "http://192.168.1.112:8765/v1/papers/2021/1415/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=18"
+    },
+    {
+      "rank": 1,
+      "id": "2026/1809",
+      "route": "matched_claim",
+      "title": "PikkuFold: Efficient Folding in a Few Kilobytes",
+      "source_url": "https://eprint.iacr.org/2026/1809",
+      "pdf_sha256": "8cbfa85c60cca0955a9339983fff6f1109368de8fc2422c3e15a381940131350",
+      "query": "multivariate moment problem concentrations polynomial method limited independence upper tail",
+      "claim_id": "de3ab77cf15335098b4ac956962b99985680397e77e9f942a5d4db4fed1531a2",
+      "page_url": "http://192.168.1.112:8765/v1/papers/2026/1809/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=28"
+    },
+    {
+      "rank": 4,
+      "id": "2026/2898",
+      "route": "matched_claim",
+      "title": "LEASH: When LaBRADOR’s Guarantees Go Astray",
+      "source_url": "https://eprint.iacr.org/2026/2898",
+      "pdf_sha256": "a630b994a461750c2753d56ab0cbd466b0eded46051483f4f9d7ba296452e97d",
+      "query": "deterministic witness norm bound recursive folding balanced digit decomposition honest completeness coefficients",
+      "claim_id": "1dff3457b1618e671bc9538af890e8c2f8f430d5d5fe4ad01eb28bf94cbde837",
+      "page_url": "http://192.168.1.112:8765/v1/papers/2026/2898/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=5"
+    },
+    {
+      "rank": 1,
+      "id": "2022/1249",
+      "route": "matched_claim",
+      "title": "On Rejection Sampling in Lyubashevsky's Signature Scheme",
+      "source_url": "https://eprint.iacr.org/2022/1249",
+      "pdf_sha256": "2f4892551efd89099bc2ba59c992bad9ace3f86b8fd1e86fb6b9587c9ef34b8c",
+      "query": "truncated rejection sampling distribution statistical distance acceptance probability conditioning multiple rounds",
+      "claim_id": "641558992f23b97826285a8f3e204462812c93c26d3bb262b3ed1cdf1958333a",
+      "page_url": "http://192.168.1.112:8765/v1/papers/2022/1249/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=9"
+    },
+    {
+      "rank": 1,
+      "id": "2026/2146",
+      "route": "matched_claim",
+      "title": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections",
+      "source_url": "https://eprint.iacr.org/2026/2146",
+      "pdf_sha256": "7ab7fb91cc76514cd78692dc2b271e86033dbb10a3dbdee40c8e3c880fc52b93",
+      "query": "simultaneous small ball probability for correlated Rademacher sums symmetric strips discrepancy without Gaussian heuristic",
+      "claim_id": "9ad7b69bbfab7674f946451b9704cf8c288c958dc56d64a855bffb0c4654f786",
+      "page_url": "http://192.168.1.112:8765/v1/papers/2026/2146/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=4"
+    },
+    {
+      "rank": 5,
+      "id": "2026/2123",
+      "route": "matched_claim",
+      "title": "Two Standard Deviations Are Necessary for the Kadison-Singer Problem",
+      "source_url": "https://eprint.iacr.org/2026/2123",
+      "pdf_sha256": "947d1f1a66ea0cd0789fa2fdaa893db35abc301e5a9aa6184a4919ab295582f9",
+      "query": "Sidak inequality Gaussian correlation probability many linear forms bounded coordinates Rademacher signing convex sets",
+      "claim_id": "a73633d5ff73399fdf7c7b17b6193424945b0fee939032eec319bfe587f18f3c",
+      "page_url": "http://192.168.1.112:8765/v1/papers/2026/2123/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=2"
+    }
+  ]
+}
