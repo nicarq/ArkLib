@@ -2,6 +2,10 @@
 
 Private research record. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## The actual response using five late pairs
+
+The [separate-pair estimate](fiveactive/README.md#combining-with-the-300-images) covers identical root rows with 15 possible digit periods and lane rank at least six, at every ordinary query. Its original expected response charge is at most **267,920 parts per billion** and joint L3 exhaustion at most **0.003972762**. The six-lane example with only three early products gives **44,895 parts per billion** and **0.002836378**. This uses the fixed 73,231-byte plan.
+
 ## All 300 images for periodic or localized signed copies
 
 The [block 29 comparison](signedcopies/tail29.md) completes the 300 images for signed copies with signs repeating every eight rows if the common row is supported in any 27 consecutive digit columns or has a digit period of at most 13. The period range extends to 20 or 21 for some shorter sign cycles. For every ordinary query the [joint L3 estimate](signedcopies/tail29.md#joint-l3-cost) is **0.003704842 plus the original expected response charge**. The result uses no tail condition.
