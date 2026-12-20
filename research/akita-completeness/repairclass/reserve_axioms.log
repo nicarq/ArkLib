@@ -1,0 +1,4 @@
+'AkitaReserve.convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaReserve.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaReserve.nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaReserve.grouped' depends on axioms: [propext, Classical.choice, Quot.sound]

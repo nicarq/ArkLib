@@ -1,0 +1,4 @@
+conditional top supports [((-2, -1, 0, 1), 460175018), ((-1, 0, 1), 99), ((-1, 0, 1, 2), 613566707)]
+all slot, tap and lane maps 5541888
+toy tuples, differences and two-word tests 83521 469 4
+coefficient, point and surplus bounds passed

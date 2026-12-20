@@ -1,0 +1,9 @@
+matched root digits, unfiltered mask size and three layouts
+tail rows 1024 first singleton 1408 nonzero raw words 1269
+E0 pivots [154, 173, 181, 200, 219] response pivots 30 148 step 2
+response magnitudes at most 10 and away from column zero 2
+whole labels 11 22
+minimum exponent before rounding 321536
+selected failure below 2^-94, example below 2^-122
+without block 23, row 60 hits {(): 320, (0,): 64, (1,): 64, (2,): 64}
+512 columns with 52 disjoint low and middle word sets and 78 digit cells

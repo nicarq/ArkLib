@@ -1,0 +1,8 @@
+response witnesses 6 48 56 52 56 52 56 48 56 52 56
+response witnesses 7 52 60 56 60 56 60 52 60 56 60
+response witnesses 8 52 60 56 60 56 60 52 60 56 60
+response witnesses 9 56 48 56 52 56 52 56 52 56 52
+disjoint native rows and high digit counts passed
+last quotient and 270 omission checks passed
+signed rank and comparison costs passed
+vector comparison over 256 seeds 225/1024 9/32

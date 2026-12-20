@@ -2,6 +2,10 @@
 
 Private research record. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## All 300 images on inputs where the tail preserves rank
+
+When columns 1,408 through 2,559 preserve both ranks and the combined deficit is at most 47, [the joint L3 estimate](repairclass/README.md) is **0.003704842 plus the original expected response charge**. That leaves 295,158 parts per billion under the 0.004 diagnostic. A separate [static test](fullrankearly/README.md) certifies the T1 rows used for the response, including an admitted rank-1,024 example for every ordinary query. Its stronger version with five opening rows covers thirteen full blocks.
+
 ## A combined response comparison for any fixed input
 
 For [the original expected response charge](mixedcost/README.md), **1,895 parts per billion** cover both high cells, individually qualified low cells at five active slots and projected openings. This uses 80% of the credit. The [stronger replacement](mixedcost/guard.md) absorbs 805 units of remaining deviation at floor-average image energy at most 4,816. It leaves the pass, pooled cap and actual image multiplier in the remaining expectation. The joint L3 diagnostic leaves 98,279 parts per billion for that expectation and the two remaining image terms. Their sum is open.
