@@ -1,0 +1,51 @@
+{
+  "snapshot": "dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6",
+  "coverage": {
+    "cohort": "superneo-plus-recent-iacr-12000-v1",
+    "papers": 12001,
+    "claims": 344782,
+    "status": "research preview"
+  },
+  "ranking": {
+    "method": "bm25+denseon+graph",
+    "rrf_k": 60,
+    "candidates_per_method": 100,
+    "starting_claims": 50,
+    "reserved_graph_papers": 0
+  },
+  "read": [
+    {
+      "rank": 3,
+      "id": "2022/832",
+      "route": "matched_claim",
+      "title": "Sustained Space and Cumulative Complexity Trade-offs for Data-Dependent Memory-Hard Functions",
+      "source_url": "https://eprint.iacr.org/2022/832",
+      "pdf_sha256": "39d1e53a7593c64fa61445b95144455f29fb087fd11dd0116fc4b36d7f0968fb",
+      "query": "Holder inequality exponential moments tail bound dependent random variables sum without independence",
+      "claim_id": "baf2da6fd4354b4b23a8b9af5fdec816502680179fd1e763fdd92081cf767fc3",
+      "page_url": "http://192.168.1.112:8765/v1/papers/2022/832/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=9"
+    },
+    {
+      "rank": 5,
+      "id": "2024/961",
+      "route": "matched_claim",
+      "title": "Efficient Execution Auditing for Blockchains under Byzantine Assumptions",
+      "source_url": "https://eprint.iacr.org/2024/961",
+      "pdf_sha256": "9e449642d4eb0c5c8ebbdb4f82336bb93518110ddf781d8610719ee509ebf02a",
+      "query": "Minkowski inequality for sums of correlated random variables under repeated randomness upper bounds on expectation",
+      "claim_id": "711bf5db8592c87f004a34528cd1207d4b05e12f22ea6aa4b16efd66795fecc4",
+      "page_url": "http://192.168.1.112:8765/v1/papers/2024/961/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=18"
+    },
+    {
+      "rank": 3,
+      "id": "2026/2146",
+      "route": "matched_claim",
+      "title": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections",
+      "source_url": "https://eprint.iacr.org/2026/2146",
+      "pdf_sha256": "7ab7fb91cc76514cd78692dc2b271e86033dbb10a3dbdee40c8e3c880fc52b93",
+      "query": "distribution of squared norm under correlated randomized projections variance from fourth moments",
+      "claim_id": "93a1ba614149c2a5a4250ef7ecce49a64e87acdbde723f163d8274a580d1a13c",
+      "page_url": "http://192.168.1.112:8765/v1/papers/2026/2146/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=29"
+    }
+  ]
+}

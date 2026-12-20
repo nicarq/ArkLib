@@ -1,0 +1,14 @@
+word corners 512 millibits per atom 96 96 96 96 96 96 96 93 71
+rows 66 through 95, 240 checks, correction below 2^-130, total below 2^-109
+rows 27 interior images 604 exposed 36
+rows 30 interior images 671 exposed 39
+grid eighth moment 17298326473145719548137563479216480
+raw eighth moment upper 17299209639675163031856046442727936
+extra score ppb, reached joint upper ppb
+50000 444632
+75000 17349
+100000 1737
+125000 292
+150000 68
+175000 20
+200000 7

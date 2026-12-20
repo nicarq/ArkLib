@@ -1,6 +1,6 @@
 # The multiplier sum of the eq weights: a bound in expectation for full groups
 
-This written argument refines [the proposed bound in point.md](../point/point.md#54-the-missing-inequality). It covers full groups of the identity root. The half-full row, general roots and a full proof review remain open. The calculation leaves the protocol unchanged.
+**Historical calculation.** Theorem 1 assumes the eleven digits of a word lie in one group. The actual layout spreads them across eight groups. Use the [corrected block argument](../../sharedtail/block14.md) for the protocol. Lemmas 1 and 3 below are independent of that layout.
 
 Labels: **Proof** means a written proof in this note. **Certificate** means exact computation by a script in this folder, with its log. **Toy check** means exhaustive enumeration at small parameters. **Experiment** means a sampling measurement. **Cited** means a textbook fact that I quote from memory; the paper library did not return it. **Conjecture** and **open** mean what they say. Nothing in this note is Lean-verified.
 

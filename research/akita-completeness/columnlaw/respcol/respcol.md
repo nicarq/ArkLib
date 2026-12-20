@@ -214,7 +214,7 @@ The sum over types adds per-type worst cases, each against a root that puts its 
 
 ## 8. What is proved and what is open
 
-6. **Corrections after an independent review ([review.md](review.md)).** The review found no fatal error and reproduced every log. This version restricts the statements to height $h\ge1$, corrects the account of [average.py](average.py) in section 3, and fixes the smaller slips listed in the review. Two harmless slips in cited files that the list above missed: [foldlaw/argument.md](../../foldlaw/argument.md#which-response-digits-are-available) bounds the integer size by $110\cdot31\cdot4$ although S1 rows 0–59 hold radix-128 digits (the right bound, about 125,240, is still far below $q/2$), and [uncovered.md, section 4](../images/uncovered.md#4-digit-energy-on-a-coset) calls the small entries stride-16 components where [frequency/argument.md](../../frequency/argument.md#setting) and `prefix.hpp` use consecutive blocks. Section 3 holds under either convention.
+6. **Corrections after [review](review.md).** This version restricts the statements to height $h\ge1$ and corrects the account of `average.py` in section 3. The [schedule check](../../sharedtail/review.md) confirms base eight for the S1 response and consecutive small setup entries.
 
 **Proved.** Theorem 1 with route D, the counting inequality (1) for a prescribed row, the joint Theorem 3, the mask-only bounds, and the exact counts of sections 2, 3 and 7.
 

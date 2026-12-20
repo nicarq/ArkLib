@@ -2,6 +2,10 @@
 
 Private research record. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## Frequency under the shared setup
+
+The [L3 frequency bounds](sharedtail/README.md) separate the probability of a trial miss from the remaining source and image costs. The [block-14 calculation](sharedtail/block14.md) controls ten more images jointly for roots satisfying an explicit rank test. The [review](sharedtail/review.md) corrects the earlier digit layout, rules out two proposed L4 arrays and checks the terminal bit budget. An unconditional pass rate for arbitrary roots remains open.
+
 ## Conditional L3 bounds for the classzero histories
 
 The [middle-digit comparison](middlebound/README.md) brings the six earlier misses below the same L3 threshold. All 70 archived entries now pass, including two duplicates and the zero-root shortcut. The calculation fixes each L2 history. We still need to bound how often arbitrary honest executions fall outside the test.
@@ -16,7 +20,7 @@ The [140-image comparison](halfrows/README.md) uses 132 whole images and eight m
 
 ## L3 columns and L4 digit planes
 
-The [review and replay guide](columnlaw/review.md) separates the Lean comparisons, the 70-entry calculation and the remaining distribution claims. The [L4 sign count](l4scope/planes/planes.md#33-locked-cells) explains why a bound over arbitrary digit arrays would be too strong. The reachability of this array remains open.
+The [review and replay guide](columnlaw/review.md) separates the Lean comparisons, the 70-entry calculation and the remaining distribution claims. The [L4 sign count](l4scope/planes/planes.md#33-locked-cells) explains why a bound over arbitrary digit arrays would be too strong. [Packing excludes that array](sharedtail/review.md).
 
 ## Direct L3 exhaustion
 

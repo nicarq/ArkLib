@@ -1,0 +1,4 @@
+word corners 512 millibits per atom 96 96 96 96 96 96 96 93 71
+row/type checks 216 minimum total millibits 309136
+per-type correction at most 2^-137
+432 blocks combined below 2^(-3423/50)

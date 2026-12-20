@@ -4,6 +4,8 @@ Private research note, 19 December 2026. Scope: the direct 30-variable fp32 sche
 
 Labels: **Lean** (checked declaration in [Charge.lean](Charge.lean) or a cited archive file), **written** (proof written here, not machine checked), **certificate** (exact integer computation, or floating point with the margins of section 4.4), **measured** (sampling, not a certificate), **arithmetic**, **conjecture**.
 
+**Scope correction.** The all-minus-sixteen row below is outside the packed alphabet. [The layout review](../../sharedtail/review.md) also excludes an all-minus-eight replacement from the image slots. The examples test arrays in a larger domain.
+
 ## Flags
 
 1. **A small bound cannot hold for every digit array.** Take one row of $S_3$ equal to $-16$ throughout, with all other rows zero. For $u_0\le12{,}240{,}062$, the expected pass-weighted excess of the two planes is at least 17 million energy units. [Section 3.3](#33-locked-cells) gives the sign count. Whether an admitted root reaches this array is unknown. This example alone says nothing about how often honest executions exceed the allowance.
