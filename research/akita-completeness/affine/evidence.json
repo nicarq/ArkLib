@@ -1,0 +1,138 @@
+{
+  "coverage": {
+    "cohort": "superneo-plus-recent-iacr-12000-v1",
+    "papers": 12001,
+    "claims": 344782,
+    "status": "research preview"
+  },
+  "snapshot": "dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6",
+  "ranking": {
+    "method": "bm25+denseon+graph",
+    "rrf_k": 60,
+    "candidates_per_method": 100,
+    "starting_claims": 50,
+    "reserved_graph_papers": 0
+  },
+  "catalog": 28217,
+  "graph_unique": 244,
+  "unique": 314,
+  "queries": [
+    {
+      "query": "products of bounded one-variable functions on a random affine source rank restriction Fourier coefficients Brascamp Lieb",
+      "sort": "graph",
+      "results": 30
+    },
+    {
+      "query": "stochastic independent samples maximum Fourier coefficient matrix uniform convergence random phase functions",
+      "sort": "graph",
+      "results": 30
+    },
+    {
+      "query": "character sum over affine subspaces product of digit functions exponential sum orthogonality discrete Fourier",
+      "sort": "graph",
+      "results": 29
+    },
+    {
+      "query": "two sources correlation product test linear transformation affine subspace small bias limited independence",
+      "sort": "graph",
+      "results": 30
+    },
+    {
+      "query": "list recovery polynomial interpolation agreement folded Reed Solomon simultaneous rational function degree gcd",
+      "sort": "graph",
+      "results": 27
+    },
+    {
+      "query": "concentration of measure over subspaces with random seed dependence collision probability nonlinear condenser",
+      "sort": "graph",
+      "results": 30
+    },
+    {
+      "query": "adaptive leakage of bounded functions finite Fourier analysis averaging independent noise product tests",
+      "sort": "graph",
+      "results": 30
+    },
+    {
+      "query": "code puncturing projection dimension information sets product distributions weight enumerator subspace",
+      "sort": "graph",
+      "results": 30
+    },
+    {
+      "query": "randomness extractors for sumset sources linear seeded extractor correlated source strong affine",
+      "sort": "graph",
+      "results": 19
+    },
+    {
+      "query": "Fourier mass product test restriction random functions k wise independent concentration of moments",
+      "sort": "graph",
+      "results": 30
+    },
+    {
+      "query": "affine source extractor product functions Fourier",
+      "sort": "hybrid",
+      "results": 40
+    },
+    {
+      "query": "independent coordinates product Fourier concentration",
+      "sort": "denseon",
+      "results": 30
+    },
+    {
+      "query": "affine extractor",
+      "sort": "bm25",
+      "results": 30
+    }
+  ],
+  "pages": [
+    {
+      "id": "2026/2775",
+      "title": "Quadratic Extractors",
+      "source_url": "https://eprint.iacr.org/2026/2775",
+      "pdf_sha256": "dc871fa2950acf6aa8acd2584c98e4d9d0284a523e8519a337724b7d0b7652b3",
+      "route": "matched_claim",
+      "claim_id": "f879e3d516708827160529e08253474ab4d75095fd178da2a5cb845b3be7b0f3",
+      "page_url": "http://192.168.1.112:8765/v1/papers/2026/2775/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=26",
+      "query": "randomness extractors for sumset sources linear seeded extractor correlated source strong affine"
+    },
+    {
+      "id": "2026/2863",
+      "title": "Affine Combiners for Reed-Solomon Proximity Gaps",
+      "source_url": "https://eprint.iacr.org/2026/2863",
+      "pdf_sha256": "8549b6ec07cb13bbaea6f871fd089ec877a05b63999d3c0b61d524a53d78096f",
+      "route": "matched_claim",
+      "claim_id": "ac245b67ce42b6ff383d9f330bd2be48103566b10a6674a75328ae7d5dcd3092",
+      "page_url": "http://192.168.1.112:8765/v1/papers/2026/2863/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=41",
+      "query": "list recovery polynomial interpolation agreement folded Reed Solomon simultaneous rational function degree gcd"
+    },
+    {
+      "id": "2025/1783",
+      "title": "Seedless Condensers for Efficiently Samplable Sources",
+      "source_url": "https://eprint.iacr.org/2025/1783",
+      "pdf_sha256": "63738c0f03fee86c2f18e373342c62cc8031477e619ce94bbe082401bb65f3e1",
+      "route": "matched_claim",
+      "claim_id": "62eb4c81e1c038a6e0efbe894baf83cbfae076f0ba434238c75b0f0b258b9d0b",
+      "page_url": "http://192.168.1.112:8765/v1/papers/2025/1783/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=2",
+      "query": "concentration of measure over subspaces with random seed dependence collision probability nonlinear condenser"
+    },
+    {
+      "id": "2025/1421",
+      "title": "Efficient randomized strong $2$-source non-malleable extractor for any linear min-entropy",
+      "source_url": "https://eprint.iacr.org/2025/1421",
+      "pdf_sha256": "5b6fe6be7f89ac5a1579262c352c12a4aac3f4064c28febfb7bf278203ad02fe",
+      "route": "matched_claim",
+      "claim_id": "11fa3dc193c1b65efab459aa8a7954c0c26fa469f3294801578ddbf3aed50e29",
+      "page_url": "http://192.168.1.112:8765/v1/papers/2025/1421/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=17",
+      "query": "randomness extractors for sumset sources linear seeded extractor correlated source strong affine"
+    },
+    {
+      "id": "2026/2048",
+      "title": "Linear list size bounds for Reed-Solomon beyond the Johnson radius",
+      "source_url": "https://eprint.iacr.org/2026/2048",
+      "pdf_sha256": "d5dc84a68244f9b8f19bae7465abf6db4bea556a8fe51ddae545dff567b15f5c",
+      "route": "matched_claim",
+      "claim_id": "a1f672aaba3c3d61d99409922d854085b24e7568755dcb7535d40a6ce8c5e2ee",
+      "page_url": "http://192.168.1.112:8765/v1/papers/2026/2048/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=5",
+      "query": "list recovery polynomial interpolation agreement folded Reed Solomon simultaneous rational function degree gcd"
+    }
+  ]
+}

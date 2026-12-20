@@ -1,0 +1,14 @@
+direct digit convolution agrees for 1 through 16
+packing ranks 128 and 64 for either half at both roots
+T1 logical words per side 8192 small entries 0 1024
+15 logical words per side 4608 small entries 448 1024
+29 logical words per side 1664 small entries 224 432
+nonzero slope pairs over F5, n 2 by dimension gain [(0, 4), (1, 120), (2, 452)]
+same modulus twice, equal slope X gives gain 0 but no constant pair
+nonzero slope pairs over F5, n 4 by dimension gain [(0, 4), (1, 120), (2, 3000), (3, 75000), (4, 311252)]
+same modulus twice, equal slope X gives gain 0 but no constant pair
+F3 graph inequalities 6561 tight 423 cancelling pivot cannot be charged
+two binary 4-by-2 matrices, basis packing agrees on 65536 pairs, feasible 8677
+rank (4,4) evaluation spaces, cuts and older chart tests miss on 512 row subsets
+two repeated interior rows of joint rank one force a qualifying cut at rank eight
+marked retry comparisons including q = 1 5808

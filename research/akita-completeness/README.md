@@ -2,6 +2,10 @@
 
 Private research record. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## Remaining ranks in the six T1 windows
+
+[The affine comparison](affine/README.md) covers every whole rank of at least nine after the active target entries are fixed. In blocks 23–28 the remaining misses have ranks zero through eight. The same argument gives scalar rank tests for 20 more positions in blocks 15 and 29. [The revised probability bound](affine/README.md#charging-actual-misses) charges only the capped prices of missed positions among these 56. Their expected cost, the other 104 positions and the response cost remain open. [The source review](affine/sources.md) records the five repository checks and local IACR searches.
+
 ## Frequency of uncovered intermediate ranks
 
 The [new input tests](middlelaw/README.md) bound the reached probability of an uncovered position in the certified T1 windows by $2^{-2036}$ on the earlier good event. They cover arbitrary repeated coordinate choices with all earlier rows active, near-full earlier observations and some sparse or correlated inputs. Uncertified windows still require a probability bound. [The source review](middlelaw/sources.md) records the new Graphify search and the recheck of all five Lean repositories.

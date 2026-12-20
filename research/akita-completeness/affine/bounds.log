@@ -1,0 +1,9 @@
+base-16 words in the three pools 16384 9216 3328
+digit moment 16 pairs 395320344293410544 saved bits 44
+digit moment 32 pairs 5181241160064611531897369560287267312 saved bits 48
+T1 whole-pool rank suffices 8704 surplus 1024 threshold bits 2048 loss below 2^-874
+block 15 whole-pool rank suffices 5120 surplus 1024 threshold bits 2048 loss below 2^-1190
+block 29 whole-pool rank suffices 2045 surplus 768 threshold bits 1024 loss below 2^-424
+short endpoint records, smallest margin 7678 union below 2^-7660
+all new losses plus inherited 2^-160 below 2^-159
+surviving positive rank tuples before other tests 114 maximum whole increment 8
