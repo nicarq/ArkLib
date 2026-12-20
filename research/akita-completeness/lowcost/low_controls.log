@@ -1,0 +1,45 @@
+binary weight recurrence, tested dimensions, full counts 2 4 8 16 128
+binary packing dimensions and opposite shifts 128 128
+actual low, T1 and joint tests 64 273 (11, 58, 104, 151)
+four label classes, reference and loss checks through degree 16
+clip h shift degree and raw fee ppb -1 4400 8 1783
+clip h shift degree and raw fee ppb -1 5000 8 110
+clip h shift degree and raw fee ppb -1 5500 8 17
+clip h shift degree and raw fee ppb -1 6000 8 4
+clip h shift degree and raw fee ppb -1 7000 8 1
+clip h shift degree and raw fee ppb 5 4400 3 1408991
+clip h shift degree and raw fee ppb 5 5000 3 707560
+clip h shift degree and raw fee ppb 5 5500 3 426349
+clip h shift degree and raw fee ppb 5 6000 3 269609
+clip h shift degree and raw fee ppb 5 7000 3 120643
+clip h shift degree and raw fee ppb 7 4400 4 157081
+clip h shift degree and raw fee ppb 7 5000 4 57477
+clip h shift degree and raw fee ppb 7 5500 4 27628
+clip h shift degree and raw fee ppb 7 6000 4 14295
+clip h shift degree and raw fee ppb 7 7000 4 4529
+clip h shift degree and raw fee ppb 8 4400 5 61389
+clip h shift degree and raw fee ppb 8 5000 5 15821
+clip h shift degree and raw fee ppb 8 5500 5 5960
+clip h shift degree and raw fee ppb 8 6000 5 2492
+clip h shift degree and raw fee ppb 8 7000 5 550
+clip h shift degree and raw fee ppb 11 4400 5 27327
+clip h shift degree and raw fee ppb 11 5000 6 6933
+clip h shift degree and raw fee ppb 11 5500 6 2002
+clip h shift degree and raw fee ppb 11 6000 6 666
+clip h shift degree and raw fee ppb 11 7000 6 101
+old band, positive steps, first positive excess 0 4786983 2692
+direct upward step checks 0
+old band, positive steps, first positive excess 1 4691516 3014
+direct upward step checks 1
+old band, positive steps, first positive excess 2 4747398 2542
+direct upward step checks 2
+old band, positive steps, first positive excess 3 4738033 2547
+direct upward step checks 3
+guard shift, h, beta fraction, quadratic, fee ppb 0 8 1/20 False 32
+guard shift, h, beta fraction, quadratic, fee ppb 600 8 1/5 False 14
+guard shift, h, beta fraction, quadratic, fee ppb 600 -1 1/5 False 7
+guard shift, h, beta fraction, quadratic, fee ppb 800 7 2/5 False 7
+guard shift, h, beta fraction, quadratic, fee ppb 800 6 2/5 False 921
+guard shift, h, beta fraction, quadratic, fee ppb 1000 7 3/5 False 34
+guard shift, h, beta fraction, quadratic, fee ppb 600 5 2/5 True 1029
+guard shift, h, beta fraction, quadratic, fee ppb 0 4 2/5 True 22210

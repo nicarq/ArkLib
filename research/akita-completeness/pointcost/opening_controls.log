@@ -1,0 +1,6 @@
+exact absolute column sums of all eight Gram matrices 134396950564
+colex support segments checked through length nine
+colex independent decimal check 4 value 2.8760518918 -23
+colex independent decimal check 8 value 1.7578987781 -13
+packed index reconstruction checked at every coordinate, plane and component
+finite common scalar upper comparison checked on every tested permutation

@@ -1,0 +1,9 @@
+schedule size 73231
+L1 full columns [0, 22, 43, 64, 86, 107, 128, 150, 171, 192, 214, 235]
+E1 full rows [0, 32, 64, 96]
+T1 witness halves [(4, 1), (12, 1), (20, 1), (28, 1), (36, 1), (44, 1), (52, 1), (60, 1), (68, 1), (76, 1), (84, 1), (92, 1), (100, 1), (108, 1)]
+tilted scalar mean in millionths 4816000112
+tilted scalar mass per digit, ceiling in 1e12 62500001441
+weight sum and autocorrelation norm ceiling times 1e8 999998 13439749
+colex pieces, pair and singleton cost times 1e20 30 17578988 1
+selected union ceiling times 1e15 203320

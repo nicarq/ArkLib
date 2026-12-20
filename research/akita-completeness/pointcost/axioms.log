@@ -1,0 +1,6 @@
+'AkitaOpenings.pool_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOpenings.pool_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOpenings.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOpenings.translate_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOpenings.thresholds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOpenings.common_point' depends on axioms: [propext, Classical.choice, Quot.sound]

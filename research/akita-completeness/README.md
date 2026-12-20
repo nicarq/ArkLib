@@ -2,6 +2,10 @@
 
 Private research record. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## What the response actually costs
+
+[One shared opening point](pointcost/all_openings.md) gives a nine-outcome upper comparison for all 240 opening prices, with an exceptional prefix probability below 0.204 parts per billion. [A stronger test](pointcost/projected_slots.md) uses a single active slot. [The low-digit comparison](lowcost/low_charge.md) averages the low cells of qualifying columns on the same setup and mask law. For example, a guard increment of 600 with eight active slots and one fifth of the response allowance costs at most 14 parts per billion in addition to the remaining pooled expectation. The latter is still open for arbitrary roots. Both comparisons preserve the 73,231-byte plan.
+
 ## When interiors share directions
 
 [The mixed-direction estimate](faces/README.md) treats interior products that can move on either sign. [A separate offset estimate](paired/README.md) treats one moving sign, including a pair of interiors with a nonmonomial ratio. [Monomial directions](monomial/README.md) and [five moving halves](five/five.md) have their own comparisons. [The new Fourier bound](frequencies/README.md) lowers the [L3 reference charge](faces/price.md) to 3,899,687 parts per billion. The actual missed costs and the response expectation still need bounds.
