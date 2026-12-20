@@ -1,0 +1,18 @@
+sign period 1, digit periods 1..21, minimum 26
+nonzero g16 (period, row, g16, g4) [(21, 2, 8, 0)]
+sign period 2, digit periods 1..21, minimum 26
+nonzero g16 (period, row, g16, g4) [(21, 2, 8, 0)]
+sign period 4, digit periods 1..20, minimum 31
+nonzero g16 (period, row, g16, g4) [(15, 2, 2, 2)]
+sign period 8, digit periods 1..13, minimum 25
+nonzero g16 (period, row, g16, g4) [(7, 2, 2, 0), (10, 1, 4, 0), (13, 2, 2, 2)]
+interval starts 2534, minimum usable pairs 4
+B bits and last T1 placements verified
+D 5117 guessed 0 upper bound 2^- 41003
+D 11255 guessed 16384 upper bound 2^- 67
+D 14841 guessed 0 upper bound 2^- 2107
+D 9208 guessed 16384 upper bound 2^- 8255
+D 13049 guessed 0 upper bound 2^- 9275
+D 9208 guessed 24576 upper bound 2^- 63
+tail selected loss <2^-59, all 300 <4 parts per trillion
+joint reference and room in ppb 3704842 295158

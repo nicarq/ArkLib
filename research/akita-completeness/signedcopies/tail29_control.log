@@ -1,0 +1,8 @@
+independent elimination by target rank {0: 294, 2: 3, 4: 1, 8: 2}
+all possible response phases touch at most one charged row
+physical early openings and T0 slots periodic at 11
+physical early openings and T0 slots periodic at 22
+physical early openings and T0 slots periodic at 44
+physical early openings and T0 slots periodic at 88
+plane-first bit schedule and F1 guess width pass
+all six integer ceilings pass, selected loss <2^-59

@@ -2,6 +2,10 @@
 
 Private research record. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## All 300 images for periodic or localized signed copies
+
+The [block 29 comparison](signedcopies/tail29.md) completes the 300 images for signed copies with signs repeating every eight rows if the common row is supported in any 27 consecutive digit columns or has a digit period of at most 13. The period range extends to 20 or 21 for some shorter sign cycles. For every ordinary query the [joint L3 estimate](signedcopies/tail29.md#joint-l3-cost) is **0.003704842 plus the original expected response charge**. The result uses no tail condition.
+
 ## The zero input and the first 290 images of signed copies
 
 On the [all-zero table](zerorow/README.md), both the original expected response charge and joint L3 exhaustion vanish at every ordinary query. On a reached L2 prefix, energy at most 33,500 in every column of every passing successor suffices to make the response charge zero. This includes a [nonzero example](zerorow/README.md#one-support-certificate) at a specified prefix.
