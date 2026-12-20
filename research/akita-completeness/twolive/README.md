@@ -6,7 +6,7 @@ Under [the joint charge](../interiors/price.md), a remaining two-sign miss requi
 
 | Ranks $(s,t)$ | What remains necessary | Main comparisons |
 |---|---|---|
-| $(1,1)$ | $f,g\ge2$ and $m>a$ | [Minimum projections](minimum.md), [marked rows](marked.md), [two moving interiors](twoedge.md), [earlier rank one](doubles.md) |
+| $(1,1)$ | $f,g\ge2$, $a<m\le6$ and at least three interior movers on each sign | [Minimum projections](minimum.md), [marked rows](marked.md), [two moving interiors](twoedge.md), [earlier rank one](doubles.md) |
 | $(2,1)$ | $f\ge3$, $g\ge2$ | [The retained rank](../lateone/retained.md) and [the smaller sign](../lateone/smaller.md) |
 | $(2,2)$ | $f,g\ge3$ | [The retained rank](../lateone/retained.md) |
 
@@ -23,15 +23,27 @@ First take $(1,1)$ and $m=a$. Each sign needs at least three interior movers, or
 
 The proofs use [the weighted path for a pair](projective.md). A separate [two-lift calculation](sibling.md) shows why an interior with no companions must stop moving even when only one earlier sign can vary it. Its fourth-power inequality is proved in [Lean](TwoChanges.lean). The geometric arguments and scalar estimates use written proofs and executable checks.
 
+## Additional projected interiors
+
+For $(1,1)$ and $m>a$ the following tests reduce the count further.
+
+* If either sign moves just two interiors, use [the joint endpoint comparison](../interiors/two.md) when both move the same two. In every other case [the two different sets](fourmoves.md) lead to an impossible count. The count checks both maximal sets and smaller sets through the same moving row.
+* [Seven projected interiors](extra_cases/seven.md) fail on a single tested rank-one sign with at least three interior movers and earlier rank below seven. The two calculations agree on 7,389,360 profiles.
+* With [six projected interiors](extra_cases/six.md) the earlier ranks must both be at least three. [Earlier rank five](extra_cases/five/rankfive.md) fails by the [rank growth test](extra_cases/five/growth.md) and the [opposite sign](extra_cases/five/opposite.md). Thus each earlier rank is three or four. When there is an endpoint gain, both earlier ranks must be four and the endpoint-only intersections have dimension eight on both signs. With no gain both supported dimensions are below 56.
+
+This still permits $m=3,4,5$ and some $m=6$ configurations. These tests give necessary conditions on any miss. Their [additional charges](../interiors/price.md) concern exceptions to the comparisons.
+
 ## Reproduction
 
-Run from the research directory with Python 3, C++17, Lean 4.36.0 and the ArkLib Mathlib packages. The scripts build temporary executables and compare both the main and control outputs with the recorded counts.
+Run from the research directory with Python 3.10 or later, C++17, Lean 4.36.0 and the ArkLib Mathlib packages. The scripts build temporary executables and compare both the main and control outputs with the recorded counts.
 
 ~~~sh
 bash lateone/check_higher.sh
 bash lateone/check_threepair.sh
 bash lateone/check_retained.sh
 bash twolive/check.sh
+bash twolive/check_fourmoves.sh
+bash twolive/extra_cases/check.sh
 ~~~
 
 The $s=t=1$ counts include 52,297,056 trials with two moving interiors on the tested sign, plus 517,378,512 using at least three. The retained-rank check covers 8,552 class patterns and expands 184,296 live masks after its initial tests. The setup law, selection rule and [73,231-byte plan](../refs/schedule-catalog.tsv#L94) are unchanged.

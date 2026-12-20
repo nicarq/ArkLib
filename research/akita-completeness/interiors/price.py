@@ -32,7 +32,16 @@ def report():
     orientations = 6 * 4 * 512 * 128 * 36**2 * 4 * 9 * 1024
     assert orientations < 2**47
     assert 16 * 2**47 * F(251, 250) * powers(137, 3645) < powers(84)
-    assert powers(66, 64, 62, 86, 64, 96, 84) < powers(60)
+    starts = 6 * 4 * 512 * 4 * 9
+    different = starts * 7 * 5**9 * 128**2 * 1024
+    seven = starts * 36 * 128 * 256
+    six = seven * 128 * 36
+    earlier_five = starts * 128 * 8 * 128 * 36**2 * 1024
+    assert different < 2**67 and seven < 2**43
+    assert six < 2**52 and earlier_five < 2**57
+    extensions = different + seven + six + earlier_five
+    assert extensions * F(251, 250) * powers(137, 3645) < powers(69)
+    assert powers(66, 64, 62, 86, 64, 96, 84, 69) < powers(60)
     restricted = 48 * 10 * F(251, 250)
     charges = {
         "previous comparisons": old * selected,

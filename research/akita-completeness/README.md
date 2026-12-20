@@ -4,7 +4,7 @@ Private research record. The objective is to replace the heuristic about recursi
 
 ## Two signs moving together
 
-For [the 36 late T1 positions](twolive/README.md), every remaining two-sign miss must use a low band. Each earlier interior rank must strictly exceed its rank after the active target entries are exposed. The only possible surviving ranks are $(1,1)$, $(2,1)$ and $(2,2)$ up to exchange. With two ranks of one the number of fully projected interiors must also exceed both earlier ranks. [The joint charge](interiors/price.md) still leaves **100,174 parts per billion** for the unresolved costs under the 0.004 diagnostic. The honest setup and 73,231-byte plan are unchanged.
+For [the 36 late T1 positions](twolive/README.md), every remaining two-sign miss must use a low band. Each earlier interior rank must strictly exceed its rank after the active target entries are exposed. The only possible surviving ranks are $(1,1)$, $(2,1)$ and $(2,2)$ up to exchange. With ranks $(1,1)$ each sign must move at least three interiors and the largest fully projected set has size three through six, strictly larger than both earlier interior ranks. At size six both earlier ranks must be three or four. [The joint charge](interiors/price.md) still leaves **100,174 parts per billion** for the unresolved costs under the 0.004 diagnostic. The honest setup and 73,231-byte plan are unchanged.
 
 ## A complete L3 bound on one signed input
 
