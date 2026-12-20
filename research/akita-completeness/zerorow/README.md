@@ -1,0 +1,39 @@
+# The zero table and deterministic energy tests
+
+Fix the original [73,231-byte plan](../refs/schedule-catalog.tsv#L94) and [shared ideal experiment](../historymass/README.md#experiment). Take one all-zero table of length $2^{30}$, any ordinary 30-coordinate query and its correct evaluation zero. Then
+$$
+      \Pr[H_3]=0,\qquad \mathbb E[1_{R_2}D]=0.
+$$
+Both statements are pathwise. No distribution on the query or table is involved.
+
+## An ordinary dense input
+
+There is one polynomial in the final group and no precommitted group. The [dense constructor](../independent/sources/akita-cpu-backend/src/sources/dense/poly.rs#L228) checks the logical length. Its [shortened nonzero prefix](../independent/sources/akita-cpu-backend/src/sources/dense/poly.rs#L17) can have length zero and leaves the logical domain intact. The [opening claims](../independent/sources/akita-types/src/opening_claims.rs#L19) require a nonempty list of evaluations. The single entry zero meets that condition. Use the matching [commitment handle and producer contract](../independent/sources/akita-prover/src/opening.rs#L45). There is no inherited setup batch here. [Empty setup claims](../independent/sources/akita-prover/src/opening.rs#L115) add none. No extra group is needed.
+
+The [dense packing kernel](../independent/sources/akita-cpu-backend/src/sources/dense/kernels.rs#L190) uses the authenticated domain and the [packing sum](../independent/sources/akita-cpu-backend/src/arithmetic/coefficient_packing.rs#L77) takes zero live terms on each block. For zero stored rings the [active mask slice](../independent/sources/akita-cpu-backend/src/sources/poly_helpers/mod.rs#L92) is empty while the [response accumulator](../independent/sources/akita-cpu-backend/src/sources/poly_helpers/decompose_fold_partitioned.rs#L411) still uses the scheduled width. The snapshot’s [dense shape and fold tests](../independent/sources/akita-cpu-backend/src/sources/dense/tests.rs#L634) include zero live entries, as does its [decomposition test](../independent/sources/akita-cpu-backend/src/sources/dense/tests.rs#L683). These use dimension 64 as a small fixture. The [grind](../independent/sources/akita-prover/src/protocol/fold_grind.rs#L248) visits one group. Zero extrema and zero squared norm satisfy the [response test](../independent/sources/akita-cpu-backend/src/opaque/fold.rs#L409).
+
+## The zero path
+
+Start with zero balanced radix-128 digits. At any of the first four folds with zero input the masks and every setup row multiply zeros. Every response, inner image and ordinary partial opening is zero, since evaluation of the zero input at any point gives zero even before summing over blocks. This also applies to trace packing, which is linear. Each consistency and response relation and each image and opening product vanishes as an ordinary polynomial. Thus every high half and reduction is zero. The [negative binary encoder](../independent/sources/akita-params/src/compression.rs#L441) assigns magnitude zero to canonical zero. Induct over both compression chains. Every digit, pad and packed cell of the successor is zero. This argument includes the [A0 quotient and radix-eight response](../reference/profiles.cpp#L57), the [L1 assembly](../moving/history.hpp#L160) and the [L2 output](../law/response.hpp#L49). The [corrected bases](../reference/model.py#L8) are 8, 16, 16 and 32.
+
+Consequently at every reached L0 through L3 response search the first candidate satisfies the coefficient predicate. Those challenge families are [unfiltered](../carry/argument.md#first-passing-draws-at-l0-l1-and-l2) through [L3](../admissionlaw/prefix.md#l3-coefficient-rejection). In particular the one-attempt L3 rejection probability is zero. At reached L2 the physical column energies on all passing successors are zero. The [original price](../directl3/argument.md#experiment-and-target) has $C(0)=0$. Since the pooled allowance $V$ is nonnegative the [original raw charge](../residualrank/response.md) has $P=0$ on every proposal, including stops and the disabled branch. Hence $u=D=0$ in every multiplier branch. No transfer factor is needed. This does not assert that every other protocol check, work search, filtered challenge draw or later encoding succeeds.
+
+## A wider test before L2 selection
+
+At a reached history before L2, suppose every passing proposal has successor column energies $E_j\le33500$. This is a sufficient condition, including when the proposal depends on an opening point. The [pooled column allowance](../collective/README.md#charging-the-160-images-together) is the minimum of two amounts each at least $m_i P_i(0)$ by monotonicity. The [original prices](../directl3/images.py#L31) at zero are 3,890,937, 4,700,020, 2,346,248 and 2,322,353. The bands have sizes 80, 160, 32 and 240 and multiplicities 5, 4, 5 and 5. Thus $V\ge7726610880$. Directly
+$$
+  \sum_j C(E_j)\le512\cdot9039316<(3/5)\,7726610880.
+$$
+So again $P=D=0$. At any reached successor $q_3\le9039316/10^9$ and the conditional chance of reaching and exhausting L3 from this prefix is at most $(9039316/10^9)^{4096}<2^{-27810}$. The next price knot 33,550 already exceeds this floor comparison even with the response credit. This is a sufficient test only. One can use the actual pooled sum $\sum_j C(E_j)\le(3/5+37/25000)V$ instead to conclude $D=0$ by taking the raw mean before the positive part.
+
+An exact-pass alternative is $E_j\le661$ on every column. A single response coefficient uses at most $12\cdot31$ distinct packed inputs with signs, so its square is at most $372\cdot661<496^2$ by Cauchy. This puts it inside [the allowed interval](../law/response.hpp#L109). A test on a realized L3 history alone controls its L3 attempts. To conclude the original $D=0$ one needs the bound over L2 proposals at the preceding history.
+
+## One support certificate
+
+Call an L2 source channel $v$ active if any of the 30 blocks is nonzero there. Suppose all 300 T2 images vanish, and all $(3v+d)\bmod512$ for active $v$ and $0\le d<3$ are distinct. Each L3 column contains at most one response cell, at most one opening cell and at most one binary cell by [the original layout](../law/response.hpp#L49). Each base-16 cell costs at most $224\cdot64$ after packing and each bit cell at most 224. Hence $E_j\le28896$ for every passing L2 draw, regardless of the point.
+
+For a nonzero example use the [ideal prefix convention](../reachability/prefix.md#source-of-the-prescribed-tape) with zero Boolean selectors and zero setup entries. Use just one unit at the constant coefficient of polynomial 1 of root block 0. Its sole active digit is at position 5. The root selector misses that position. Every L0 mask coefficient fits the low radix-eight digit, so S1 is supported in row 0 at column 30. The next zero selector misses that position too. The L1 response has magnitude at most $31\cdot2=62$. All setup products and all opening and consistency terms vanish. Thus S2 occupies only cells $[1440,1488)$, in block 1 at channels 416 through 463. These channels yield distinct positions $[1248,1392)$ modulo 512. This proves the wider test on a nonzero prefix. It makes no claim about its frequency or about the same input on arbitrary setups.
+
+## Replay
+
+Run `bash check.sh` with Python 3.10 or later and a configured Rust compiler. Set `SRC` to the research root if running outside it. [The control](replay.py) checks the corrected schedule and calls the unchanged [independent Rust coefficient replay](../independent/audit.py#L75) from private copies. It uses the original nonzero setup fixture for the zero input and zero setup for the second example. The [log](replay.log) covers specific coins through the main L4 digits. The zero suffix and arbitrary-point claims are written arguments. This is a coefficient check, with no serialized proof or full prover invocation.

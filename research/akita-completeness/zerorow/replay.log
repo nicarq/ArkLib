@@ -1,0 +1,14 @@
+single final polynomial, no precommitted groups, 73231 bytes, four unfiltered coefficient levels
+root entries 0
+L0 input 0 z 0 t 0 digits 0 t-start 34340864 main 57409536 suffix 136832 nonzero-B 0
+L1 input 0 z 0 t 0 digits 0 t-start 2023424 main 3825664 suffix 82944 nonzero-B 0
+L2 input 0 z 0 t 0 digits 0 t-start 423936 main 731136 suffix 24576 nonzero-B 0
+L3 input 0 z 0 t 0 digits 0 t-start 141824 main 227840 suffix 24576 nonzero-B 0
+root entries 1
+L0 input 1 z 41 t 0 digits 41 t-start 34340864 main 57409536 suffix 136832 nonzero-B 0
+L1 input 41 z 111 t 0 digits 183 t-start 2023424 main 3825664 suffix 82944 nonzero-B 0
+L2 input 183 z 2141 t 0 digits 2578 t-start 423936 main 731136 suffix 24576 nonzero-B 0
+L3 input 2460 z 4838 t 0 digits 8015 t-start 141824 main 227840 suffix 24576 nonzero-B 0
+nonzero S3 cells 38 1248 1335
+pooled allowance floor 7726610880 prices at 33500, 33550 9039316 9195897 exhaustion below 2^-27810
+deterministic exact-pass energy 661, sparse support bound 28896

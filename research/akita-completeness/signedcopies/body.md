@@ -296,8 +296,8 @@ $2^{-277}$, allowing the structural zeros as there.
 Combining the preceding terms, after the same transfer through L1, gives
 a loss below $2^{-63}$. This last total is controlled by the lane
 injectivity estimate. All these comparisons use the original law.
-The charging of block 15, block 29 and the separate response term
-requires further arguments.
+[Block 15](point15.md) has a separate comparison for all ten images.
+Block 29 and the response term still require their own estimates.
 
 ## Replay
 

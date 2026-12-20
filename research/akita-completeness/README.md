@@ -2,6 +2,12 @@
 
 Private research record. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## The zero input and the first 290 images of signed copies
+
+On the [all-zero table](zerorow/README.md), both the original expected response charge and joint L3 exhaustion vanish at every ordinary query. On a reached L2 prefix, energy at most 33,500 in every column of every passing successor suffices to make the response charge zero. This includes a [nonzero example](zerorow/README.md#one-support-certificate) at a specified prefix.
+
+For [arbitrary signed copies of a nonzero row](signedcopies/body.md), the [block 15 comparison](signedcopies/point15.md) adds ten positions for less than $4\cdot10^{-12}$ in selected mass. This covers all images in blocks 0 through 28. The last ten images and the actual expected response cost need separate bounds. The [73,231-byte plan](refs/schedule-catalog.tsv#L94) is unchanged.
+
 ## A complete L3 estimate at rank one for signed repetitions
 
 Take 1,024 copies of one row with a repeating string of 256 signs. Under the [common-row tests](repeatcost/README.md) the actual expected response charge is at most **5,506 parts per billion** and joint L3 exhaustion is at most **0.002844177**, including the response. [Counting just the common row](repeatcost/tables.md) puts the exception below $2^{-45757}$ for all ordinary queries and all $2^{256}$ sign strings simultaneously, using the full set of word values whose digits negate exactly. The all-positive case also has this estimate over arbitrary canonical word values. Each bound is for a fixed admitted request. The [73,231-byte schedule](refs/schedule-catalog.tsv#L94) is unchanged.

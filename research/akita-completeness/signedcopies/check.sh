@@ -5,7 +5,7 @@ ulimit -c 0
 unset PYTHONOPTIMIZE
 here=$(cd "$(dirname "$0")" && pwd)
 cd "$here"
-for file in body body_control; do
+for file in body body_control point15 point15_control; do
     "${PYTHON:-python3}" -B "$file.py" | diff -u "$file.log" -
     echo "Matched $file.log"
 done

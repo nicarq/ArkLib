@@ -1,0 +1,5 @@
+shift and truncated shift identities checked at all left coordinates
+ten independent four-tap tests by leaf deletion on physical cells
+all 22,528 signed digits replayed with each carry schedule
+small-field alternative count 6 <= 64 with one lane, two slots
+independent rank, collision and mass computations pass
