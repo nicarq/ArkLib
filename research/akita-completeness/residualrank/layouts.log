@@ -1,0 +1,6 @@
+four live rows, no surviving layout
+five live rows, one endpoint, excluded ranks 8, 14, 20 of the first observation
+two endpoints, rank 22 coarse layouts 4 active sets checked 72219
+two endpoints, rank 23 coarse layouts 0 active sets checked 0
+two endpoints, rank 24 coarse layouts 0 active sets checked 0
+combined raw cost including zero.py below 2^-2013

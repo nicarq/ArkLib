@@ -1,0 +1,63 @@
+{
+  "coverage": {
+    "cohort": "superneo-plus-recent-iacr-12000-v1",
+    "papers": 12001,
+    "claims": 344782,
+    "status": "research preview"
+  },
+  "unique": 111,
+  "queries": [
+    {
+      "query": "decoupling products functions of affine subspace sources Fourier uniformity generalized Cauchy Schwarz inequality over finite fields",
+      "results": 26
+    },
+    {
+      "query": "bias polynomial exponential sums directional derivatives affine source product functions partition rank",
+      "results": 26
+    },
+    {
+      "query": "correlation bounds product functions under linear transformations high rank off diagonal linear map",
+      "results": 26
+    },
+    {
+      "query": "collision probability random subspace mixing two linear maps over fields Cauchy Schwarz",
+      "results": 26
+    },
+    {
+      "query": "independent sources low-degree functions high moment rank random matrix digit expansion finite fields",
+      "results": 26
+    }
+  ],
+  "pages": [
+    {
+      "id": "2025/1126",
+      "title": "Leakage-Resilient Extractors against Number-on-Forehead Protocols",
+      "source_url": "https://eprint.iacr.org/2025/1126",
+      "pdf_sha256": "4452d66b26dafcf31188210cee2548b5cad579fe7a345329c5cb6bf8930bf67e",
+      "page_url": "http://192.168.1.112:8765/v1/papers/2025/1126/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=6",
+      "query": "correlation bounds product functions under linear transformations high rank off diagonal linear map",
+      "claim_id": "26273b51d651ebc13669b02b660c5ba9c3f5daffaf6bf8832f95a2c0e312ffc2",
+      "snapshot": "dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6"
+    },
+    {
+      "id": "2026/654",
+      "title": "Tighter Bounds for the Oblivious Bit-Fixing Inner Product Extractor on Biased Seeds",
+      "source_url": "https://eprint.iacr.org/2026/654",
+      "pdf_sha256": "85b3bfec4da67edaf15175126f7b5dee8c5ff5c70038684bb8e8732cdac90cd0",
+      "page_url": "http://192.168.1.112:8765/v1/papers/2026/654/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=8",
+      "query": "bias polynomial exponential sums directional derivatives affine source product functions partition rank",
+      "claim_id": "40c8ab9fb78c528fafe6122e584a60384ad86a1051403b2f806162a80f1dd30d",
+      "snapshot": "dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6"
+    },
+    {
+      "id": "2026/2775",
+      "title": "Quadratic Extractors",
+      "source_url": "https://eprint.iacr.org/2026/2775",
+      "pdf_sha256": "dc871fa2950acf6aa8acd2584c98e4d9d0284a523e8519a337724b7d0b7652b3",
+      "page_url": "http://192.168.1.112:8765/v1/papers/2026/2775/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=8",
+      "query": "decoupling products functions of affine subspace sources Fourier uniformity generalized Cauchy Schwarz inequality over finite fields",
+      "claim_id": "6b74b2cd109652df90645276de8036a2632be0bcb4aeb02b7d1c0c7e078d3516",
+      "snapshot": "dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6"
+    }
+  ]
+}

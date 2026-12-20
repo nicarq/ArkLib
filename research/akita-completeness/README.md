@@ -2,6 +2,10 @@
 
 Private research record. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## Ranks zero through eight and the response cost
+
+[The new L3 estimate](residualrank/README.md) leaves 100,309 parts per billion for the unresolved costs under the 0.004 diagnostic. A rank-zero miss requires at least six live products. At positive rank all remaining variation must be determined by the interiors, and the earlier rank-eight example is covered. [Pooling the response](residualrank/response.md) also reduces the multiplier for the raw excess from seven to five. The miss prices, other image excesses and response expectation remain unbounded in general. The schedule is unchanged.
+
 ## Remaining ranks in the six T1 windows
 
 [The affine comparison](affine/README.md) covers every whole rank of at least nine after the active target entries are fixed. In blocks 23–28 the remaining misses have ranks zero through eight. The same argument gives scalar rank tests for 20 more positions in blocks 15 and 29. [The revised probability bound](affine/README.md#charging-actual-misses) charges only the capped prices of missed positions among these 56. Their expected cost, the other 104 positions and the response cost remain open. [The source review](affine/sources.md) records the five repository checks and local IACR searches.

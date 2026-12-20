@@ -1,0 +1,14 @@
+block 23 images 82 missing 6 endpoint splits [(2, 9)]
+block 24 images 210 missing 6 endpoint splits [(5, 6), (4, 7)]
+block 25 images 210 missing 6 endpoint splits [(7, 4), (6, 5)]
+block 26 images 210 missing 6 endpoint splits [(9, 2), (8, 3)]
+block 27 images 211 missing 17 endpoint splits [(10, 1)]
+block 28 images 211 missing 17 endpoint splits [(2, 9), (1, 10)]
+no live endpoints, no survivors for n = 1 through 5
+n 1 endpoints 1 surviving (d,r,f,u,g,v) []
+n 2 endpoints 1 surviving (d,r,f,u,g,v) []
+n 2 endpoints 2 surviving (d,r,f,u,g,v) []
+n 3 endpoints 1 surviving (d,r,f,u,g,v) [(1, 6, 0, 1, 0, 1)]
+n 3 endpoints 2 surviving (d,r,f,u,g,v) [(1, 6, 0, 1, 0, 1), (1, 7, 0, 1, 0, 1), (1, 8, 0, 1, 0, 1)]
+n = 3, both endpoints, at most six missing, no survivors
+raw new exceptions below 2^-2023 for 12582912 codes and 93339648 projections
