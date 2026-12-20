@@ -2,6 +2,10 @@
 
 Private research record. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## The remaining 160 images
+
+The [collective comparison](collective/README.md) bounds L3 exhaustion by 0.001146142 plus one expected charge for the 160 images and source moments. The charge permits arbitrary dependence between images. The remaining target is 0.002853858 on the actual reached law. A [separate conditional test](collective/support.md) covers 64 of 70 archived entries including the zero root. Six entries still miss, and the distribution bound for arbitrary fixed honest requests is open. The protocol still uses 73,231 bytes.
+
 ## Shared setup and recursive witness distributions
 
 The [140-image comparison](halfrows/README.md) uses 132 whole images and eight more priced by their two halves. Its L3 exhaustion bound is 0.003946938 plus the probability of exceeding the stated budget, which still reads 160 actual images and the source moments. [Recursive transport](halfrows/transport.md) bounds later events using one raw draw per fold with the original setup. For the 1% L3 and L4 diagnostic it suffices to bound two expected costs on that law by 0.003493047 in total. Neither their general bound nor the full completeness theorem is proved.

@@ -1,0 +1,51 @@
+{
+  "snapshot": "dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6",
+  "coverage": {
+    "cohort": "superneo-plus-recent-iacr-12000-v1",
+    "papers": 12001,
+    "claims": 344782,
+    "status": "research preview"
+  },
+  "ranking": {
+    "method": "bm25+denseon+graph",
+    "rrf_k": 60,
+    "candidates_per_method": 100,
+    "starting_claims": 50,
+    "reserved_graph_papers": 0
+  },
+  "read": [
+    {
+      "rank": 6,
+      "id": "2026/1182",
+      "title": "Fast Bounded-Independence Functions and Their Duals",
+      "route": "matched_claim",
+      "source_url": "https://eprint.iacr.org/2026/1182",
+      "pdf_sha256": "47cb90bd7ca2ae6544404d689b0e9e6c12bb531e136325396942963cd0918051",
+      "query": "bounded independence moment matching tails k-wise independent variables low degree polynomial expectations",
+      "claim_id": "5b544a98c42a8076fce77d94fe7f7198d950012bba53c5f9b08be4ccd3f1e091",
+      "page_url": "http://192.168.1.112:8765/v1/papers/2026/1182/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=16"
+    },
+    {
+      "rank": 1,
+      "id": "2026/2193",
+      "title": "Square-Root Log-Rank Standard Deviations for the Higher-Rank Kadison–Singer Problem: Polynomial-Time Algorithms via Schatten-Norm Potentials",
+      "route": "matched_claim",
+      "source_url": "https://eprint.iacr.org/2026/2193",
+      "pdf_sha256": "90146d1b27da5e4f216c78376a95902351a553afa0996b0f4cebdb573c7751bc",
+      "query": "Truncated moments of sums under arbitrary dependence convex order random variables and coupling",
+      "claim_id": "e8d1f3ceb4f8e6f8516cc2bd402a83fcb8ecadb44792da47a2c47b6ad32584ae",
+      "page_url": "http://192.168.1.112:8765/v1/papers/2026/2193/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=195"
+    },
+    {
+      "rank": 5,
+      "id": "2026/2032",
+      "title": "Tight Constants in Talagrand's Boolean Convolution Inequality",
+      "route": "matched_claim",
+      "source_url": "https://eprint.iacr.org/2026/2032",
+      "pdf_sha256": "7abb65842994745018a34887b1af40f2157a0165022c5717e7e0713eae9d2fa7",
+      "query": "Concentration for read-k families and dependent random variables products of functions Holder inequality tail bounds",
+      "claim_id": "cdad44573f885ce8cfd4f60048536f5d706049154b408d4526c06ee256a5368c",
+      "page_url": "http://192.168.1.112:8765/v1/papers/2026/2032/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=39"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+import Joint
+
+#print axioms AkitaCollective.tangent
+#print axioms AkitaCollective.reserve
+#print axioms AkitaCollective.tail
+#print axioms AkitaCollective.nonneg
+#print axioms AkitaCollective.reciprocal
+#print axioms AkitaCollective.average
+#print axioms AkitaCollective.collective
+#print axioms AkitaCollective.capEach
+#print axioms AkitaCollective.Test.const
+#print axioms AkitaCollective.Test.raise
+#print axioms AkitaCollective.Test.mul
+#print axioms AkitaCollective.Test.scale
+#print axioms AkitaCollective.Test.power
+#print axioms AkitaCollective.Test.sum
+#print axioms AkitaCollective.Test.plane
+#print axioms AkitaCollective.Test.quartic
+#print axioms AkitaCollective.Test.price
+#print axioms AkitaCollective.Test.image
+#print axioms AkitaCollective.Test.expectation
+#print axioms AkitaCollective.column
+#print axioms AkitaCollective.conservation
+#print axioms AkitaCollective.sourceMark
+#print axioms AkitaCollective.increasing
+#print axioms AkitaCollective.alternative
+#print axioms AkitaCollective.trial
+#print axioms AkitaCollective.piece
+#print axioms AkitaCollective.poolMoments
+#print axioms AkitaCollective.clipped
+#print axioms AkitaCollective.reprice
+#print axioms AkitaCollective.ratioLine
+#print axioms AkitaCollective.knownAndRemaining
+#print axioms AkitaHalfRows.truncatedMark
+#print axioms AkitaHalfRows.proposalCost
+#print axioms AkitaHalfRows.normalizeMark
+#print axioms AkitaHalfRows.joint

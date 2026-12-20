@@ -1,0 +1,14 @@
+inventory 509958579976 cap 510000000000
+band 0 whole / half / residual means 379379979 394630180 379401844
+band 1 whole / half / residual means 220185918 227580744 220199474
+band 2 whole / half / residual means 165042150 174027437 165055335
+band 3 whole / half / residual means 158470798 167215101 158484524
+residual share 32574022025/46095619198
+fixed ppb 1146142 marginal reference ppb 2759411
+joint reference ppb 3905553
+source ppb per billion 36393 successor rate millionths 12526816
+residual allowance at zero source excess ppb 2853858
+source allowance at reference images in price units 2595265020
+clipped moment targets, residual ppb, ppb including one source unit
+5 25 55 2783523 3966057
+9 12 25 2801242 3983776
