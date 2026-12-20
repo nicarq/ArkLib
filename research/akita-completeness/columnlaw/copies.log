@@ -1,0 +1,20 @@
+independent uniform cells (reference)        low    9632±  560 mid    9604±  559 high    172 | total mean   19407 sd   793 4th-norm   1045 max   22583
+one cell copied in all 30 blocks             low    9631±  560 mid    9598±  562 high    167 | total mean   19396 sd   794 4th-norm   1046 max   22754
+copied in 29 blocks, one block zero          low    9630±  563 mid    9591±  565 high    162 | total mean   19384 sd   801 4th-norm   1055 max   22756
+copies with alternating sign                 low    9630±  561 mid    9591±  557 high    167 | total mean   19387 sd   792 4th-norm   1039 max   22639
+two cells alternating by block               low    9636±  562 mid    9601±  556 high    173 | total mean   19409 sd   796 4th-norm   1051 max   22796
+copied in 15 blocks, rest zero               low    9637±  560 mid    8973±  595 high     86 | total mean   18696 sd   822 4th-norm   1084 max   22361
+copied in 4 blocks, rest zero                low    9630±  561 mid    4342±  538 high      5 | total mean   13978 sd   780 4th-norm   1025 max   17110
+copied in 2 blocks, rest zero                low    9632±  557 mid    2265±  275 high      0 | total mean   11898 sd   624 4th-norm    821 max   14644
+3 distinct cells each copied 10 times        low    9633±  559 mid    9606±  562 high    173 | total mean   19412 sd   796 4th-norm   1048 max   22930
+copies of a cell with entries 8*{0,1}        low   14335±  920 mid    9630±  559 high    236 | total mean   24201 sd  1080 4th-norm   1417 max   28821
+independent uniform cells (reference)        low    9636±  562 mid    9609±  558 high    175 | total mean   19419 sd   793 4th-norm   1047 max   22791
+one cell copied in all 30 blocks             low    9628±  559 mid    9592±  562 high    167 | total mean   19387 sd   797 4th-norm   1053 max   22376
+copied in 29 blocks, one block zero          low    9625±  556 mid    9583±  564 high    162 | total mean   19371 sd   795 4th-norm   1045 max   22692
+copies with alternating sign                 low    9637±  560 mid    9593±  561 high    167 | total mean   19397 sd   797 4th-norm   1044 max   22673
+two cells alternating by block               low    9634±  558 mid    9600±  557 high    171 | total mean   19404 sd   790 4th-norm   1040 max   22729
+copied in 15 blocks, rest zero               low    9633±  562 mid    8974±  594 high     86 | total mean   18694 sd   826 4th-norm   1084 max   22118
+copied in 4 blocks, rest zero                low    9627±  563 mid    4345±  528 high      5 | total mean   13978 sd   774 4th-norm   1020 max   17624
+copied in 2 blocks, rest zero                low    9631±  562 mid    2266±  269 high      0 | total mean   11898 sd   627 4th-norm    827 max   14827
+3 distinct cells each copied 10 times        low    9634±  559 mid    9598±  558 high    168 | total mean   19401 sd   788 4th-norm   1037 max   22771
+copies of a cell with entries 8*{0,1}        low   14336±  920 mid    9626±  561 high    240 | total mean   24202 sd  1088 4th-norm   1429 max   28451

@@ -1,0 +1,7 @@
+1. grid of 32768 x 4096 points: largest U(phi)V(psi)/G(psi-8phi) = 1.000000000000 at (phi, psi) = (0.0, 0.0)
+   2,000,000 random points within 0.02 of the tangency at 0: largest ratio 0.999999999997
+2. p = 251, 3 digits, block weights [0.012  0.2231 0.7649 0.    ]: all 63001 difference pairs, largest F/bound = 1.000000, mean log2 F = -0.6111, mean log2 bound = -0.0743
+   p = 2039, 4 digits, block weights [0.0034 0.0235 0.2197 0.7533 0.    ]: 20000 random phase vectors, largest F/bound = 0.995930, mean log2 F = -0.8152, mean log2 bound = -0.1686
+   same field, one level with a random phase and the others zero: mean log2 F = -0.4763 per level; 4 independent levels would give -1.9053
+3. p = 2039: 50 aligned phase vectors t_l = 8^l t all have F = 1; 102 of their 200 phases lie further than 1/32 from every multiple of 1/8
+4. two levels, grid of 2048 values of sigma: H(0) = 1.0000, H(1/2) = 0.6466, mean H = 0.8763, mean log2 H = -0.2020; G(1/2) = 0.8704, mean G = 0.9352; H <= G at every grid point

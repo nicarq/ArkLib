@@ -1,0 +1,12 @@
+p=3 d=1 Q=3 m=2 n=4 mixture=False: 9 points, 81 frequencies; largest |lhs - rhs| over points 1.4e-15; E Gamma = 0.455534 = formula 0.455534; (Q-1)W(0) = 0.398453; splitting identity error 5.6e-17
+p=5 d=1 Q=5 m=2 n=4 mixture=False: 25 points, 625 frequencies; largest |lhs - rhs| over points 2.1e-15; E Gamma = 0.116671 = formula 0.116671; (Q-1)W(0) = 0.112255; splitting identity error 2.2e-16
+p=7 d=1 Q=7 m=2 n=3 mixture=False: 49 points, 343 frequencies; largest |lhs - rhs| over points 2.4e-15; E Gamma = 0.212005 = formula 0.212005; (Q-1)W(0) = 0.156226; splitting identity error 5.6e-17
+p=3 d=2 Q=9 m=2 n=4 mixture=False: 81 points, 81 frequencies; largest |lhs - rhs| over points 2.7e-15; E Gamma = 1.143754 = formula 1.143754; (Q-1)W(0) = 1.048620; splitting identity error 5.6e-17
+p=5 d=1 Q=5 m=3 n=4 mixture=False: 125 points, 625 frequencies; largest |lhs - rhs| over points 2.4e-15; E Gamma = 0.116294 = formula 0.116294; (Q-1)W(0) = 0.079142; splitting identity error 1.1e-16
+p=3 d=2 Q=9 m=3 n=4 mixture=False: 729 points, 81 frequencies; largest |lhs - rhs| over points 6.2e-15; E Gamma = 0.892433 = formula 0.892433; (Q-1)W(0) = 0.777886; splitting identity error 1.1e-16
+p=5 d=2 Q=25 m=2 n=3 mixture=False: 625 points, 125 frequencies; largest |lhs - rhs| over points 7.1e-15; E Gamma = 1.576403 = formula 1.576403; (Q-1)W(0) = 1.294026; splitting identity error 3.5e-17
+p=7 d=2 Q=49 m=2 n=3 mixture=False: 2401 points, 343 frequencies; largest |lhs - rhs| over points 9.9e-14; E Gamma = 3.575231 = formula 3.575231; (Q-1)W(0) = 3.410919; splitting identity error 1.1e-16
+p=3 d=1 Q=3 m=4 n=5 mixture=False: 81 points, 243 frequencies; largest |lhs - rhs| over points 2.1e-15; E Gamma = 0.119546 = formula 0.119546; (Q-1)W(0) = 0.103368; splitting identity error 1.7e-16
+p=3 d=2 Q=9 m=4 n=4 mixture=False: 6561 points, 81 frequencies; largest |lhs - rhs| over points 1.1e-14; E Gamma = 1.696158 = formula 1.696158; (Q-1)W(0) = 1.549667; splitting identity error 1.4e-16
+p=5 d=1 Q=5 m=3 n=4 mixture=True: 125 points, 625 frequencies; largest |lhs - rhs| over points 2.0e-15; E Gamma = 0.171147 = formula 0.171147; (Q-1)W(0) = 0.121093; splitting identity error 1.1e-16
+p=3 d=2 Q=9 m=3 n=4 mixture=True: 729 points, 81 frequencies; largest |lhs - rhs| over points 4.0e-15; E Gamma = 0.975718 = formula 0.975718; (Q-1)W(0) = 0.869648; splitting identity error 1.1e-16

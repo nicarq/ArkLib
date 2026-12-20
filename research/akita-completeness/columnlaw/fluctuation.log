@@ -1,0 +1,48 @@
+separate column 10 samples 40000
+  low            mean    9629.2 sd   561.7 | norms p=4,6,8:   741.9   887.6  1013.3 | ratio to Gaussian 1.004 1.006 1.008 | max dev 2463 (4.38 sd)
+  middle         mean    9631.4 sd   560.7 | norms p=4,6,8:   736.0   875.5   993.7 | ratio to Gaussian 0.997 0.994 0.991 | max dev 2242 (4.00 sd)
+  high           mean     224.1 sd    20.7 | norms p=4,6,8:    27.5    33.1    38.1 | ratio to Gaussian 1.007 1.017 1.028 | max dev 91 (4.38 sd)
+  low+mid+high   mean   19484.8 sd   793.8 | norms p=4,6,8:  1043.6  1245.0  1419.0 | ratio to Gaussian 0.999 0.999 0.999 | max dev 3406 (4.29 sd)
+  corr low/mid -1.0127283217111225e-05 low/high -0.005942943649116447 mid/high -0.0016415788256500551
+separate column 300 samples 40000
+  low            mean    9629.8 sd   558.8 | norms p=4,6,8:   733.1   870.4   985.8 | ratio to Gaussian 0.997 0.992 0.986 | max dev 2471 (4.42 sd)
+  middle         mean    9630.7 sd   561.9 | norms p=4,6,8:   740.0   882.2  1002.5 | ratio to Gaussian 1.001 1.000 0.997 | max dev 2400 (4.27 sd)
+  high           mean     228.7 sd    20.7 | norms p=4,6,8:    27.5    33.1    38.1 | ratio to Gaussian 1.007 1.017 1.028 | max dev 93 (4.50 sd)
+  low+mid+high   mean   19489.1 sd   793.1 | norms p=4,6,8:  1042.8  1239.8  1405.1 | ratio to Gaussian 0.999 0.995 0.990 | max dev 3307 (4.17 sd)
+  corr low/mid 0.001064814507856333 low/high -0.008214460028658133 mid/high 0.005184421440830111
+constant column 10 samples 40000
+  low            mean    9634.1 sd   559.3 | norms p=4,6,8:   736.7   877.3   995.0 | ratio to Gaussian 1.001 0.999 0.994 | max dev 2260 (4.04 sd)
+  middle         mean    9630.0 sd   560.3 | norms p=4,6,8:   737.3   879.3   999.4 | ratio to Gaussian 1.000 0.999 0.997 | max dev 2304 (4.11 sd)
+  high           mean     239.1 sd    21.8 | norms p=4,6,8:    28.9    34.8    40.3 | ratio to Gaussian 1.005 1.016 1.032 | max dev 108 (4.95 sd)
+  low+mid+high   mean   19503.1 sd   790.2 | norms p=4,6,8:  1044.4  1251.5  1432.2 | ratio to Gaussian 1.004 1.008 1.013 | max dev 3615 (4.57 sd)
+  corr low/mid -0.004503310529151827 low/high 0.002844119305988318 mid/high -0.0020148710997476547
+constant column 300 samples 40000
+  low            mean    9634.6 sd   557.4 | norms p=4,6,8:   735.2   878.9  1003.5 | ratio to Gaussian 1.002 1.004 1.006 | max dev 2336 (4.19 sd)
+  middle         mean    9628.6 sd   558.4 | norms p=4,6,8:   736.2   881.0  1006.7 | ratio to Gaussian 1.002 1.005 1.008 | max dev 2368 (4.24 sd)
+  high           mean     238.7 sd    21.8 | norms p=4,6,8:    28.9    34.6    39.5 | ratio to Gaussian 1.004 1.008 1.012 | max dev 98 (4.50 sd)
+  low+mid+high   mean   19501.8 sd   788.3 | norms p=4,6,8:  1037.8  1241.8  1421.1 | ratio to Gaussian 1.000 1.003 1.008 | max dev 3646 (4.63 sd)
+  corr low/mid -0.002515976190744121 low/high 0.00036293928665818184 mid/high 0.0008550343592501964
+repeat column 10 samples 40000
+  low            mean    9632.3 sd   558.7 | norms p=4,6,8:   735.6   879.2  1004.7 | ratio to Gaussian 1.000 1.002 1.005 | max dev 2388 (4.27 sd)
+  middle         mean    9629.0 sd   562.4 | norms p=4,6,8:   741.9   883.8  1001.3 | ratio to Gaussian 1.002 1.001 0.995 | max dev 2198 (3.91 sd)
+  high           mean     225.8 sd    20.9 | norms p=4,6,8:    27.6    33.1    38.3 | ratio to Gaussian 1.002 1.010 1.023 | max dev 104 (4.99 sd)
+  low+mid+high   mean   19487.1 sd   793.0 | norms p=4,6,8:  1045.0  1251.2  1431.2 | ratio to Gaussian 1.001 1.005 1.009 | max dev 3406 (4.30 sd)
+  corr low/mid 4.38780216902994e-05 low/high -0.003036830526292455 mid/high -0.0007727541968333601
+repeat column 300 samples 40000
+  low            mean    9629.5 sd   562.0 | norms p=4,6,8:   736.8   875.1   991.2 | ratio to Gaussian 0.996 0.992 0.986 | max dev 2358 (4.20 sd)
+  middle         mean    9626.4 sd   561.0 | norms p=4,6,8:   736.8   876.9   993.9 | ratio to Gaussian 0.998 0.995 0.990 | max dev 2163 (3.86 sd)
+  high           mean     229.8 sd    21.4 | norms p=4,6,8:    28.3    34.0    38.9 | ratio to Gaussian 1.003 1.009 1.015 | max dev 99 (4.63 sd)
+  low+mid+high   mean   19485.7 sd   796.5 | norms p=4,6,8:  1048.1  1253.7  1437.3 | ratio to Gaussian 1.000 1.002 1.009 | max dev 3124 (3.92 sd)
+  corr low/mid 0.0060948034795648455 low/high -0.007626953657173448 mid/high -0.006545662268660685
+field column 10 samples 40000
+  low            mean    9637.3 sd   560.5 | norms p=4,6,8:   734.6   871.5   986.4 | ratio to Gaussian 0.996 0.990 0.984 | max dev 2236 (3.99 sd)
+  middle         mean    9625.0 sd   559.9 | norms p=4,6,8:   736.6   878.7  1001.8 | ratio to Gaussian 1.000 0.999 1.000 | max dev 2542 (4.54 sd)
+  high           mean     239.6 sd    22.1 | norms p=4,6,8:    29.3    35.3    40.7 | ratio to Gaussian 1.007 1.018 1.030 | max dev 94 (4.27 sd)
+  low+mid+high   mean   19501.9 sd   795.2 | norms p=4,6,8:  1046.6  1250.1  1428.9 | ratio to Gaussian 1.000 1.001 1.004 | max dev 3531 (4.44 sd)
+  corr low/mid 0.006693130830250792 low/high -0.00025969962575592733 mid/high -0.0023147873170492337
+field column 300 samples 40000
+  low            mean    9636.0 sd   560.7 | norms p=4,6,8:   736.4   878.0  1001.5 | ratio to Gaussian 0.998 0.997 0.998 | max dev 2454 (4.38 sd)
+  middle         mean    9628.1 sd   557.8 | norms p=4,6,8:   734.5   877.4  1000.5 | ratio to Gaussian 1.001 1.002 1.003 | max dev 2377 (4.26 sd)
+  high           mean     243.2 sd    22.1 | norms p=4,6,8:    29.3    35.3    40.4 | ratio to Gaussian 1.007 1.014 1.020 | max dev 96 (4.33 sd)
+  low+mid+high   mean   19507.3 sd   789.0 | norms p=4,6,8:  1037.2  1237.5  1409.3 | ratio to Gaussian 0.999 0.999 0.998 | max dev 3461 (4.39 sd)
+  corr low/mid -0.0056904299140106114 low/high -0.0023721268405397706 mid/high 0.009388717464257795

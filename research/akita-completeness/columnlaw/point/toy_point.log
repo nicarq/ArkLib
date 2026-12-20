@@ -1,0 +1,25 @@
+p=251 point coordinates=3 points=15813251 source words=16 output coordinates=8
+point entropy 23.9 bits, one output vector 63.8 bits
+
+-- layer 1: source words, setup fixed
+largest |character| over 200 random two-word frequencies: 0.00050  (bound (n-1)/p = 0.00797)
+constant table: word takes 1 value (degenerate case)
+
+-- layer 2: second-layer coordinates, setup fixed, all points enumerated
+reference (independent uniform coordinates): mean 11.9203 var 17.872 third 24.13 fourth 927.0
+setup 0: max chi2 one coordinate 306 (dof 250), pair chi2 62600 (dof 63000), max |character| 5.54e-04 (random level 2.51e-04)
+          energy mean 11.9204 var 17.875 third 24.11 fourth 927.2
+setup 1: max chi2 one coordinate 280 (dof 250), pair chi2 63486 (dof 63000), max |character| 6.00e-04 (random level 2.51e-04)
+          energy mean 11.9205 var 17.880 third 24.12 fourth 927.7
+setup 2: max chi2 one coordinate 305 (dof 250), pair chi2 62647 (dof 63000), max |character| 4.79e-04 (random level 2.51e-04)
+          energy mean 11.9202 var 17.872 third 24.17 fourth 927.9
+setup 3: max chi2 one coordinate 300 (dof 250), pair chi2 63409 (dof 63000), max |character| 6.45e-04 (random level 2.51e-04)
+          energy mean 11.9200 var 17.874 third 24.15 fourth 927.1
+
+-- why the character route stops at the second layer
+Fourier L1 norm of one word's factor psi(sum_d c_d digit_d): mean 6.31, sqrt(p) = 15.84
+Fourier L1 norm of a centred squared low digit: 7.70
+words the bias (n-1)/p can pay for: 2.62 of 16
+real parameters: bias 11/q^4 = 2^-124.5; norm per word between 2^3.4 (lower bound 1/max coefficient, rate.py) and 2^15.8 (random unimodular function); toy ratio to sqrt(p) is 0.40
+so the bias pays for between 7.9 and 36.8 of 16384 words
+real entropy: point 12*128 = 1536 bits, one image 128*32 = 4096 bits

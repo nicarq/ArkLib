@@ -14,6 +14,7 @@ def parity_grid(p):
     assert sum(v for _,v in grid)==0
     c=transform(grid,2)[0]
     assert 4*c*c <= F(444,10)
+    assert 896*c <= 2985
     scale=128*GRID
     squares=[]
     for z,y in grid:

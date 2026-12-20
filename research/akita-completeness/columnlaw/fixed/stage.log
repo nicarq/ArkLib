@@ -1,0 +1,36 @@
+signed active 17
+dense active 19
+single active 13
+left active 15
+right active 14
+zero active 14
+constant projected rank 30
+constant projected rank 30
+constant active 30
+constant-shift active 30
+alternating projected rank 30
+alternating projected rank 30
+alternating active 30
+alternating-shift active 30
+field projected rank 30
+field projected rank 30
+field active 30
+field-shift active 30
+scatter6 active 27
+scatter56 active 30
+scatterRankOne active 17
+scatterEdge active 14
+staged signed
+staged dense
+staged single
+staged left
+staged right
+staged zero
+staged scatter6
+staged scatter56
+staged constant
+staged alternating
+staged field
+staged scatterRankOne
+staged scatterEdge
+exit=0

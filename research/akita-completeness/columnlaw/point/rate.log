@@ -1,0 +1,11 @@
+p=4093, 4 balanced base-8 digits
+level  mean log2 F   share of t with F > 0.9   share with F > 0.99   max F (t != 0)
+    0       -0.410                    0.1804                0.0196   1.0000
+    1       -0.443                    0.1711                0.0196   1.0000
+    2       -0.419                    0.1779                0.0196   1.0000
+    3       -0.418                    0.1804                0.0196   1.0000
+
+mean rate over levels: -0.423 bits per digit variable
+372 digit variables at that rate: 2^-157; against 2^128 frequencies in one group: 2^-29
+1024 digit variables at that rate: 2^-433; against 2^128 frequencies in one group: 2^-305
+4096 digit variables at that rate: 2^-1731; against 2^128 frequencies in one group: 2^-1603

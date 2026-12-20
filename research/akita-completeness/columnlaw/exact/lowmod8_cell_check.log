@@ -1,0 +1,15 @@
+coverage: one cell, mass charged with no attenuation 7.858573e+15 >= total mass 7.834102e+15
+stored single: 44 pairs with cell r + 512 all zero, every line reproduced; fourth root of the bound on E Y^4 550 to 550, on E X^4 5479 to 5479
+unit pair 171: every sum >= d! e_d(w) over one cell; overcount ratio 1.0000 to 1.0362
+direct single pair 171 active 3: lowmod8 --cell / direct from 1.3600 to 42010.9095 over the 14 sums with d <= 2
+direct single pair 75 active 3: lowmod8 --cell / direct from 1.3144 to 14136.6908 over the 14 sums with d <= 2
+truth single pair 171: 20000 proposals; E Y^4 sampled fourth root 524 (+-2% in E Y^4), bound 550, 9 standard errors above; E X^4 sampled 4974, bound 5479
+truth single pair 358: 20000 proposals; E Y^4 sampled fourth root 521 (+-2% in E Y^4), bound 550, 10 standard errors above; E X^4 sampled 4975, bound 5479
+stored right: 8 pairs with cell r + 512 all zero, every line reproduced; fourth root of the bound on E Y^4 550 to 550, on E X^4 5479 to 5479
+unit pair 123: every sum >= d! e_d(w) over one cell; overcount ratio 1.0000 to 1.0362
+direct right pair 123 active 4: lowmod8 --cell / direct from 1.7212 to 25948.0975 over the 14 sums with d <= 2
+truth right pair 170: 20000 proposals; E Y^4 sampled fourth root 521 (+-2% in E Y^4), bound 550, 10 standard errors above; E X^4 sampled 4972, bound 5479
+stored scatterEdge: 8 pairs with cell r + 512 all zero, every line reproduced; fourth root of the bound on E Y^4 550 to 550, on E X^4 5479 to 5479
+unit pair 74: every sum >= d! e_d(w) over one cell; overcount ratio 1.0000 to 1.0362
+direct scatterEdge pair 74 active 3: lowmod8 --cell / direct from 1.3174 to 106.3912 over the 14 sums with d <= 2
+truth scatterEdge pair 67: 20000 proposals; E Y^4 sampled fourth root 523 (+-2% in E Y^4), bound 550, 10 standard errors above; E X^4 sampled 4974, bound 5479

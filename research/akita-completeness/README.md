@@ -2,6 +2,10 @@
 
 Private research record. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## L3 columns and L4 digit planes
+
+The [review and replay guide](columnlaw/review.md) separates the Lean comparisons, the 70-entry calculation and the remaining distribution claims. The [L4 sign count](l4scope/planes/planes.md#33-locked-cells) explains why a bound over arbitrary digit arrays would be too strong. The reachability of this array remains open.
+
 ## Direct L3 exhaustion
 
 [Pricing one physical column](directl3/README.md) bypasses simultaneous failure of six sufficient tests. The six conditional bounds are now 0.3458% to 0.3578%. For an arbitrary fixed request the [shared-setup bound](directl3/images.md) gives 0.3942% plus the mass of exceeding the earlier price budget. A different [first-moment target](directl3/marginal.md#charging-only-the-remaining-histories) charges only histories missed by the direct test. Neither remaining distribution estimate nor the L4 energy claim is proved in general. The direct fp32 proof stays at 73,231 bytes.

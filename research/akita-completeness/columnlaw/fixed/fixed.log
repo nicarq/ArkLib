@@ -1,0 +1,99 @@
+reference cell mean 4816.0 sd 396.7
+charges are buffered means in ppb of the price unit; limits 1498000 (D_2) and 1492000 (D_init)
+signed available_images 142, .free digest as in variance/results.tsv
+signed columns by unavailable cells 0:0 1:56 2:208 3:200 4:48 5:0
+signed columns by fixed_nonzero cells 0:312 1:176 2:24 3:0 4:0 5:0
+signed energy fixed n 224 mean 4789.2 sd 404.9 max 5768
+signed energy available n 1136 mean 4810.3 sd 385.9 max 5997
+signed energy zero n 1040 mean 0.0 sd 0.0 max 0
+signed direct.certificates fails, no charge; failing columns transitions<500:512 second_harmonic:512 v>31617:512 width:512
+dense available_images 154, .free digest as in variance/results.tsv
+dense columns by unavailable cells 0:0 1:88 2:232 3:152 4:40 5:0
+dense columns by fixed_nonzero cells 0:280 1:176 2:56 3:0 4:0 5:0
+dense energy fixed n 288 mean 4786.8 sd 411.6 max 6051
+dense energy available n 1232 mean 4815.7 sd 381.9 max 5859
+dense energy zero n 880 mean 0.0 sd 0.0 max 0
+dense direct.certificates fails, no charge; failing columns transitions<500:512 second_harmonic:512 v>31617:512 width:512
+single available_images 111, .free digest as in variance/results.tsv
+single columns by unavailable cells 0:0 1:8 2:144 3:224 4:136 5:0
+single columns by fixed_nonzero cells 0:376 1:120 2:16 3:0 4:0 5:0
+single energy fixed n 152 mean 4767.3 sd 368.3 max 5850
+single energy available n 888 mean 4813.7 sd 399.9 max 6268
+single energy zero n 1360 mean 0.0 sd 0.0 max 0
+single direct.certificates fails, no charge; failing columns transitions<500:512 second_harmonic:512 v>31617:512 width:512
+left available_images 119, .free digest as in variance/results.tsv
+left columns by unavailable cells 0:0 1:24 2:176 3:176 4:136 5:0
+left columns by fixed_nonzero cells 0:304 1:168 2:40 3:0 4:0 5:0
+left energy fixed n 248 mean 4844.5 sd 372.2 max 6054
+left energy available n 952 mean 4822.0 sd 383.9 max 6086
+left energy zero n 1200 mean 0.0 sd 0.0 max 0
+left direct.certificates fails, no charge; failing columns transitions<500:512 second_harmonic:512 v>31617:512 width:512
+right available_images 116, .free digest as in variance/results.tsv
+right columns by unavailable cells 0:0 1:16 2:176 3:176 4:144 5:0
+right columns by fixed_nonzero cells 0:344 1:144 2:24 3:0 4:0 5:0
+right energy fixed n 192 mean 4812.9 sd 374.4 max 5778
+right energy available n 928 mean 4841.1 sd 393.3 max 5963
+right energy zero n 1280 mean 0.0 sd 0.0 max 0
+right direct.certificates fails, no charge; failing columns transitions<500:512 second_harmonic:512 v>31617:512 width:512
+zero available_images 125, .free digest as in variance/results.tsv
+zero columns by unavailable cells 0:0 1:32 2:112 3:328 4:40 5:0
+zero columns by fixed_nonzero cells 0:400 1:104 2:8 3:0 4:0 5:0
+zero energy fixed n 120 mean 4754.2 sd 397.3 max 5768
+zero energy available n 1000 mean 4812.7 sd 391.4 max 6240
+zero energy zero n 1280 mean 0.0 sd 0.0 max 0
+zero direct.certificates fails, no charge; failing columns transitions<500:512 second_harmonic:512 v>31617:512 width:512
+scatter6 available_images 215, .free digest as in variance/results.tsv
+scatter6 columns by unavailable cells 0:48 1:288 2:136 3:40 4:0 5:0
+scatter6 columns by fixed_nonzero cells 0:152 1:280 2:80 3:0 4:0 5:0
+scatter6 energy fixed n 440 mean 4831.6 sd 362.1 max 6028
+scatter6 energy available n 1720 mean 4817.3 sd 408.6 max 6110
+scatter6 energy zero n 240 mean 0.0 sd 0.0 max 0
+scatter6 direct.certificates fails, no charge; failing columns transitions<500:512 second_harmonic:512 v>31617:512 width:512
+scatter56 available_images 206, .free digest as in variance/results.tsv
+scatter56 columns by unavailable cells 0:8 1:256 2:248 3:0 4:0 5:0
+scatter56 columns by fixed_nonzero cells 0:8 1:256 2:248 3:0 4:0 5:0
+scatter56 energy fixed n 752 mean 4821.5 sd 406.7 max 5917
+scatter56 energy available n 1648 mean 4831.7 sd 385.6 max 6075
+scatter56 energy zero n 0
+scatter56 direct.certificates fails, no charge; failing columns transitions<500:2 second_harmonic:512
+constant available_images 180, .free digest as in variance/results.tsv
+constant columns by unavailable cells 0:0 1:64 2:448 3:0 4:0 5:0
+constant columns by fixed_nonzero cells 0:0 1:64 2:448 3:0 4:0 5:0
+constant energy fixed n 960 mean 4820.4 sd 394.6 max 6080
+constant energy available n 1440 mean 4798.4 sd 384.6 max 6175
+constant energy zero n 0
+constant cells and rows equal inputs.json
+constant columns with two fixed cells whose charge, averaged over the available cells, is not convex for fixed sums 5000..14500: 0
+constant charge actual 1335629 a_fixed_actual 1387308 b_fixed_independent 1384839 c_fixed_comonotone 1480501 all_comonotone 5618507
+alternating available_images 180, .free digest as in variance/results.tsv
+alternating columns by unavailable cells 0:0 1:64 2:448 3:0 4:0 5:0
+alternating columns by fixed_nonzero cells 0:0 1:64 2:448 3:0 4:0 5:0
+alternating energy fixed n 960 mean 4805.1 sd 392.6 max 6047
+alternating energy available n 1440 mean 4823.7 sd 391.8 max 6056
+alternating energy zero n 0
+alternating cells and rows equal inputs.json
+alternating columns with two fixed cells whose charge, averaged over the available cells, is not convex for fixed sums 5000..14500: 0
+alternating charge actual 1396344 a_fixed_actual 1371202 b_fixed_independent 1388492 c_fixed_comonotone 1484797 all_comonotone 5643290
+field available_images 180, .free digest as in variance/results.tsv
+field columns by unavailable cells 0:0 1:64 2:448 3:0 4:0 5:0
+field columns by fixed_nonzero cells 0:0 1:64 2:448 3:0 4:0 5:0
+field energy fixed n 960 mean 4826.1 sd 392.5 max 6241
+field energy available n 1440 mean 4815.1 sd 400.4 max 6458
+field energy zero n 0
+field cells and rows equal inputs.json
+field columns with two fixed cells whose charge, averaged over the available cells, is not convex for fixed sums 5000..14500: 0
+field charge actual 1387322 a_fixed_actual 1393019 b_fixed_independent 1391408 c_fixed_comonotone 1488211 all_comonotone 5662571
+scatterRankOne available_images 135, .free digest as in variance/results.tsv
+scatterRankOne columns by unavailable cells 0:0 1:32 2:200 3:232 4:48 5:0
+scatterRankOne columns by fixed_nonzero cells 0:272 1:200 2:40 3:0 4:0 5:0
+scatterRankOne energy fixed n 280 mean 4806.4 sd 380.7 max 6125
+scatterRankOne energy available n 1080 mean 4801.1 sd 402.2 max 6213
+scatterRankOne energy zero n 1040 mean 0.0 sd 0.0 max 0
+scatterRankOne direct.certificates fails, no charge; failing columns transitions<500:512 second_harmonic:512 v>31617:512 width:512
+scatterEdge available_images 122, .free digest as in variance/results.tsv
+scatterEdge columns by unavailable cells 0:0 1:16 2:160 3:256 4:80 5:0
+scatterEdge columns by fixed_nonzero cells 0:368 1:144 2:0 3:0 4:0 5:0
+scatterEdge energy fixed n 144 mean 4775.2 sd 412.2 max 5905
+scatterEdge energy available n 976 mean 4828.9 sd 384.1 max 6192
+scatterEdge energy zero n 1280 mean 0.0 sd 0.0 max 0
+scatterEdge direct.certificates fails, no charge; failing columns transitions<500:512 second_harmonic:512 v>31617:512 width:512

@@ -1,0 +1,14 @@
+blocks 0 3 all-rows route alone: max rows above the paid projection 6 over 14684 states (live rows, D)
+ rebuilt 1783 roots; the one with most rows above the paid projection under all foldlaw routes:
+ pieces (slots, readable): count {(1, 1): 8, (2, 2): 8, (3, 3): 8, (4, 4): 8, (5, 5): 8, (6, 6): 8, (7, 7): 8, (8, 8): 8, (9, 9): 8, (10, 10): 8, (11, 11): 2}
+ D 96256 live rows 42 h 11
+ foldlaw routes with the root's own losses: rate 65292 paid v 15896 rows above 6
+ private-row route: rate 65535 paid v 15957 rows above 6
+ placement on 6 setup rows: None
+blocks 1 2 4 5 10 11 all-rows route alone: max rows above the paid projection 7 over 14396 states (live rows, D)
+ rebuilt 1180 roots; the one with most rows above the paid projection under all foldlaw routes:
+ pieces (slots, readable): count {(1, 0): 4, (1, 1): 4, (2, 1): 4, (2, 2): 4, (3, 2): 4, (3, 3): 4, (4, 3): 4, (4, 4): 4, (5, 4): 4, (5, 5): 4, (6, 5): 4, (6, 6): 4, (7, 6): 4, (7, 7): 4, (8, 7): 4, (8, 8): 3, (9, 8): 4, (9, 9): 4, (10, 9): 4, (10, 10): 4, (11, 10): 4}
+ D 98816 live rows 44 h 10
+ foldlaw routes with the root's own losses: rate 58100 paid v 14103 rows above 7
+ private-row route: rate 59391 paid v 14425 rows above 6
+ placement on 7 setup rows: None

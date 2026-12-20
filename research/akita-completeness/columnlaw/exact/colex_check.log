@@ -1,0 +1,5 @@
+small laws: exact equality on 70 cases; float error at most 0.0
+production law: 30 families, 20060 ranks unranked into their family
+families (n, k): [(126, 31), (122, 30), (121, 29), (114, 28), (104, 27), (100, 26), (92, 25), (91, 24), (85, 23), (81, 22), (80, 21), (77, 20), (74, 19), (72, 18), (71, 17), (64, 16), (54, 15), (53, 14), (51, 13), (49, 12), (45, 11), (44, 10), (41, 9), (36, 8), (34, 7), (25, 6), (20, 5), (17, 4), (8, 3), (4, 2)]
+inclusion: site 0 0.2458715583666582 site 120 0.2455987450089768 sites 121..127 [0.2411, 0.2411, 0.2168, 0.2168, 0.2168, 0.1188, 0.0]
+production law: float against exact on 20 mixed-sign vectors, error at most 3.5264830524668625e-38

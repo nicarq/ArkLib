@@ -1,0 +1,21 @@
+# toy with 3 x-entries, 2 T1 rows, 3 images, 4 key entries, 78125 tapes
+key-only (5.1)     rankA=0 P(bad)=0.16800 TV(y,k)=0.13568 TV(s,Y)=0.10816 fiber_uniform=True | dep=0.20320 TV0(s,Y)=0.02714 | P(bad')=0.05600 TV(H,Y)=0.29440 lhl=0.28800 | holds=True
+zero root          rankA=0 P(bad)=1.00000 TV(y,k)=0.96000 TV(s,Y)=0.96000 fiber_uniform=True | dep=0.00000 TV0(s,Y)=0.00000 | P(bad')=1.00000 TV(H,Y)=0.80000 lhl=0.28800 | holds=True
+one image, x       rankA=1 P(bad)=1.00000 TV(y,k)=0.80000 TV(s,Y)=0.80000 fiber_uniform=True | dep=0.00000 TV0(s,Y)=0.00000 | P(bad')=0.60000 TV(H,Y)=0.59520 lhl=0.28800 | holds=True
+x and key mixed    rankA=1 P(bad)=0.84000 TV(y,k)=0.41920 TV(s,Y)=0.24256 fiber_uniform=True | dep=0.38861 TV0(s,Y)=0.04672 | P(bad')=0.76000 TV(H,Y)=0.68480 lhl=0.28800 | holds=True
+self-ref row 0     rankA=1 P(bad)=1.00000 TV(y,k)=0.57600 TV(s,Y)=0.50400 fiber_uniform=True | dep=0.44800 TV0(s,Y)=0.10240 | P(bad')=1.00000 TV(H,Y)=0.80000 lhl=0.28800 | holds=True
+self-ref, no key   rankA=1 P(bad)=1.00000 TV(y,k)=0.72000 TV(s,Y)=0.72000 fiber_uniform=True | dep=0.00000 TV0(s,Y)=0.00000 | P(bad')=1.00000 TV(H,Y)=0.80000 lhl=0.28800 | holds=True
+self-ref + pin     rankA=1 P(bad)=1.00000 TV(y,k)=0.38400 TV(s,Y)=0.23200 fiber_uniform=True | dep=0.36160 TV0(s,Y)=0.06720 | P(bad')=1.00000 TV(H,Y)=0.80000 lhl=0.28800 | holds=True
+random sparse 0    rankA=1 P(bad)=0.60000 TV(y,k)=0.48000 TV(s,Y)=0.48000 fiber_uniform=True | dep=0.38400 TV0(s,Y)=0.00000 | P(bad')=0.04000 TV(H,Y)=0.30848 lhl=0.28800 | holds=True
+random sparse 1    rankA=2 P(bad)=1.00000 TV(y,k)=0.24787 TV(s,Y)=0.10029 fiber_uniform=True | dep=0.25246 TV0(s,Y)=0.02253 | P(bad')=0.92000 TV(H,Y)=0.75904 lhl=0.28800 | holds=True
+random sparse 2    rankA=1 P(bad)=0.39200 TV(y,k)=0.21312 TV(s,Y)=0.12512 fiber_uniform=True | dep=0.19707 TV0(s,Y)=0.01024 | P(bad')=0.29600 TV(H,Y)=0.43955 lhl=0.28800 | holds=True
+character identity: largest deviation over 3 roots, 3 keys, 25 frequencies = 3.38e-16
+# toy with 5 x-entries, 2 T1 rows, 5 images, 4 key entries, 1953125 tapes
+key-only (5.1)     rankA=0 P(bad)=0.03360 TV(y,k)=0.02714 TV(s,Y)=0.02253 fiber_uniform=True | dep=0.04520 TV0(s,Y)=0.01357 | P(bad')=0.01120 TV(H,Y)=0.28928 lhl=0.28800 | holds=True
+x and key mixed    rankA=1 P(bad)=0.68000 TV(y,k)=0.40960 TV(s,Y)=0.24608 fiber_uniform=True | dep=0.34509 TV0(s,Y)=0.05568 | P(bad')=0.60000 TV(H,Y)=0.59520 lhl=0.28800 | holds=True
+self-ref row 0     rankA=1 P(bad)=1.00000 TV(y,k)=0.57600 TV(s,Y)=0.50400 fiber_uniform=True | dep=0.44800 TV0(s,Y)=0.10240 | P(bad')=1.00000 TV(H,Y)=0.80000 lhl=0.28800 | holds=True
+self-ref + pin     rankA=1 P(bad)=1.00000 TV(y,k)=0.38400 TV(s,Y)=0.23200 fiber_uniform=True | dep=0.36160 TV0(s,Y)=0.06720 | P(bad')=1.00000 TV(H,Y)=0.80000 lhl=0.28800 | holds=True
+random sparse 0    rankA=3 P(bad)=0.29600 TV(y,k)=0.05550 TV(s,Y)=0.02302 fiber_uniform=True | dep=0.05141 TV0(s,Y)=0.00579 | P(bad')=0.26080 TV(H,Y)=0.42153 lhl=0.28800 | holds=True
+random sparse 1    rankA=4 P(bad)=1.00000 TV(y,k)=0.06952 TV(s,Y)=0.03464 fiber_uniform=True | dep=0.06259 TV0(s,Y)=0.00540 | P(bad')=0.71840 TV(H,Y)=0.65582 lhl=0.28800 | holds=True
+character identity: largest deviation over 3 roots, 3 keys, 25 frequencies = 1.11e-16
+ALL CHECKS HOLD

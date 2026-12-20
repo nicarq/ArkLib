@@ -1,0 +1,23 @@
+reference cell: mean 4816 sd 396.7 skewness 0.0660 kurtosis 2.9938
+
+block 14: 1200 points, 80 cells
+  pooled mean 4817.1 sd 396.4 skewness 0.0695 kurtosis 2.9899
+  per-cell means: min 4791.4 max 4838.5, largest |z| 2.15 over 80 cells (standard error 11.5)
+  per-cell sds: min 380.9 max 418.2
+  rows 0-3: mean 4817.1 sd 399.4
+  rows 4-9: mean 4817.0 sd 394.4
+  plane 0: mean 4815.8 sd 393.4
+  plane 7: mean 4814.9 sd 394.0
+  50 cell pairs: mean correlation +0.0024, largest |correlation| 0.091 (noise level 0.029)
+  sum of plane 3 over rows 0, 4, 8: mean 14436.6 (reference 14448) sd 677.2 (independent reference 687.1)
+
+block 15: 1200 points, 80 cells
+  pooled mean 4816.1 sd 396.3 skewness 0.0694 kurtosis 3.0129
+  per-cell means: min 4794.1 max 4845.2, largest |z| 2.55 over 80 cells (standard error 11.5)
+  per-cell sds: min 374.5 max 412.3
+  rows 0-3: mean 4816.6 sd 397.1
+  rows 4-9: mean 4815.7 sd 395.8
+  plane 0: mean 4816.1 sd 398.4
+  plane 7: mean 4817.6 sd 396.2
+  50 cell pairs: mean correlation -0.0035, largest |correlation| 0.073 (noise level 0.029)
+  sum of plane 3 over rows 0, 4, 8: mean 14439.2 (reference 14448) sd 675.2 (independent reference 687.1)

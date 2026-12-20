@@ -1,0 +1,7 @@
+p d | image/space | TV(law, uniform) | TV(law at c=0, law at c) | max multiplicity | 1/e = 0.3679
+31 2 | 0.4516 | 0.5484 | 0.5806 | 31 | top-coefficient marginal TV 0.1457
+101 2 | 0.3949 | 0.6051 | 0.6368 | 101 | top-coefficient marginal TV 0.0847
+307 2 | 0.4111 | 0.5889 | 0.6304 | 307 | top-coefficient marginal TV 0.0538
+1009 2 | 0.4033 | 0.5967 | 0.6340 | 1009 | top-coefficient marginal TV 0.0302
+13 4 | 0.4802 | 0.5198 | 0.5778 | 2197 | top-coefficient marginal TV 0.0710
+31 4 | 0.4508 | 0.5492 | 0.5734 | 29791 | top-coefficient marginal TV 0.0312

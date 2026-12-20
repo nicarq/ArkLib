@@ -1,0 +1,27 @@
+constant.bin E3 22717689 images 11067619 samples 20000 pass 18629 colex redraws 129601
+  raw response range over all samples -615 618
+  W weighted raw: mean 1232404259 sd 13092094 min 1193427555 max 1328690208
+  U low plane:    mean 9805773 sd 35567 min 9676031 max 9952672
+  H high plane:   mean 1213092 sd 12836 min 1176180 max 1309978
+  U+H:            mean 11018865 sd 37944 max 11172115 corr(U,H) 0.011
+  partials at cap 4816896: E4 mean 26952532 max 27105782 above 25033103: 18629 above 24314375: 18629 mean 31E/S 1.0767 gap to 25033103 in sd of U+H -50.6
+  partials uniform-digit mean 1384320: E4 mean 23519956 max 23673206 above 25033103: 0 above 24314375: 0 mean 31E/S 0.9396 gap to 25033103 in sd of U+H 39.9
+  room for the twelve partials below 25033103: min 2744217 mean 2897467
+alternating.bin E3 22738482 images 11057642 samples 20000 pass 18601 colex redraws 129601
+  raw response range over all samples -608 639
+  W weighted raw: mean 1233639986 sd 13180283 min 1195955720 max 1331393825
+  U low plane:    mean 9805598 sd 35528 min 9672571 max 9939872
+  H high plane:   mean 1214304 sd 12932 min 1177363 max 1310941
+  U+H:            mean 11019902 sd 37866 max 11178437 corr(U,H) 0.005
+  partials at cap 4816896: E4 mean 26943592 max 27102127 above 25033103: 18601 above 24314375: 18601 mean 31E/S 1.0763 gap to 25033103 in sd of U+H -50.5
+  partials uniform-digit mean 1384320: E4 mean 23511016 max 23669551 above 25033103: 0 above 24314375: 0 mean 31E/S 0.9392 gap to 25033103 in sd of U+H 40.2
+  room for the twelve partials below 25033103: min 2747872 mean 2906407
+field.bin E3 22738340 images 11109811 samples 20000 pass 18701 colex redraws 129601
+  raw response range over all samples -651 654
+  W weighted raw: mean 1233564913 sd 12428291 min 1199842130 max 1331824046
+  U low plane:    mean 9805471 sd 35230 min 9657842 max 9937339
+  H high plane:   mean 1214216 sd 12183 min 1179987 max 1312906
+  U+H:            mean 11019687 sd 37235 max 11179426 corr(U,H) -0.004
+  partials at cap 4816896: E4 mean 26995546 max 27155285 above 25033103: 18701 above 24314375: 18701 mean 31E/S 1.0784 gap to 25033103 in sd of U+H -52.7
+  partials uniform-digit mean 1384320: E4 mean 23562970 max 23722709 above 25033103: 0 above 24314375: 0 mean 31E/S 0.9413 gap to 25033103 in sd of U+H 39.5
+  room for the twelve partials below 25033103: min 2694714 mean 2854453

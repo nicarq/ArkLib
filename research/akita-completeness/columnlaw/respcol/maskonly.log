@@ -1,0 +1,38 @@
+variant G (random S1 digits) samples 6000 rejected 0 images of row a that differ from the first 5999
+ image 0 plane 0 mean 4815.4 sd 394.1
+ image 0 plane 1 mean 4808.8 sd 401.1
+ image 0 plane 2 mean 4816.6 sd 399.3
+ image 0 plane 3 mean 4814.4 sd 398.4
+ image 0 plane 4 mean 4817.4 sd 395.4
+ image 0 plane 5 mean 4816.6 sd 398.0
+ image 0 plane 6 mean 4816.6 sd 395.8
+ image 0 plane 7 mean 4819.9 sd 397.5
+ image 1 plane 0 mean 4816.7 sd 399.3
+ image 1 plane 1 mean 4811.1 sd 394.9
+ image 1 plane 2 mean 4820.1 sd 389.5
+ image 1 plane 3 mean 4809.1 sd 395.5
+ image 1 plane 4 mean 4820.8 sd 396.5
+ image 1 plane 5 mean 4810.2 sd 396.0
+ image 1 plane 6 mean 4815.5 sd 399.2
+ image 1 plane 7 mean 4821.6 sd 397.2
+ pooled mean 4815.7 (reference 4816) pooled sd 396.7 (reference 396.7) mean correlation of the two images 0.0034
+ five-cell sum mean 24090.2 (24080) sd 897.8 (887)
+variant D (row a observed by the block) samples 6000 rejected 0 images of row a that differ from the first 5999
+ image 0 plane 0 mean 4814.1 sd 392.9
+ image 0 plane 1 mean 4810.4 sd 397.6
+ image 0 plane 2 mean 4813.9 sd 394.8
+ image 0 plane 3 mean 4809.5 sd 395.9
+ image 0 plane 4 mean 4818.8 sd 401.8
+ image 0 plane 5 mean 4820.8 sd 396.5
+ image 0 plane 6 mean 4815.4 sd 401.0
+ image 0 plane 7 mean 4817.5 sd 391.7
+ image 1 plane 0 mean 4827.2 sd 398.9
+ image 1 plane 1 mean 4814.7 sd 401.9
+ image 1 plane 2 mean 4811.9 sd 387.7
+ image 1 plane 3 mean 4823.0 sd 395.1
+ image 1 plane 4 mean 4811.8 sd 399.6
+ image 1 plane 5 mean 4814.6 sd 396.0
+ image 1 plane 6 mean 4820.8 sd 394.9
+ image 1 plane 7 mean 4822.4 sd 396.2
+ pooled mean 4816.7 (reference 4816) pooled sd 396.4 (reference 396.7) mean correlation of the two images 0.0000
+ five-cell sum mean 24089.5 (24080) sd 876.7 (887)

@@ -1,0 +1,256 @@
+constant E3 22717689
+  exact: E W = 1232430148 + 5780193316332454122402778135/9903520314283042199192993792, sd W = 13057526, E U = 9805824.000, E H = 1213121.067, E X = 1.2e-109, E Par = 2.91935e-163
+  low plane: Vdiag 1.25282e+09 pairSum 0.104366 (largest pair character bound 1e-14, above 1e-6: 0) Phi1^2 2.85e-222 sd A <= 35395
+  worst one-coordinate character by frequency 1..16: 5.7e-115 7.4e-181 4.9e-183 1.3e-186 2.5e-189 1.2e-197 3.9e-203 3.1e-210 1.4e-212 6.6e-216 1.4e-214 7.1e-214 9.5e-211 3.7e-210 1.1e-208 2.2e-163
+  certificate: theta 11.2109 alpha 1.011925 beta 0.00106367 centre c = 11291683 spread 49706
+  small-energy branch: centre 1237244330 spread 13108532
+  measured over 200000 raw proposals, 186099 pass (93.05%), largest |z| 672
+    U mean 9805808 sd 35346 (exact mean differs by -0.2 standard errors)
+    H mean 1213145 sd 12795 (exact mean differs by 0.8 standard errors)
+    W mean 1232457462 sd 13055830 (exact mean differs by 0.9 standard errors, exact sd 13057526)
+    U+H mean 11018953 sd 37594 max 11209820, max over passing 11209820, fourth root 49604, sixth root 59371
+  u0, certified bound on E[1_pass (U+H-u0)_+], measured value, what measured fourth and sixth moments would give
+    11500000  2965  0  5.74  0.114
+    12000000  872  0  0.676  0.00323
+    12240062  651.3  0  0.351  0.00108
+    12500000  511.2  0  0.197  0.000412
+alternating E3 22738482
+  exact: E W = 1233560297 + 26997533197422032763119832739/316912650057057350374175801344, sd W = 13081226, E U = 9805824.000, E H = 1214224.728, E X = -1.86e-107, E Par = -5.14857e-163
+  low plane: Vdiag 1.25282e+09 pairSum 0.10498 (largest pair character bound 1e-14, above 1e-6: 0) Phi1^2 9.09e-218 sd A <= 35395
+  worst one-coordinate character by frequency 1..16: 2.8e-112 1.5e-180 2.6e-182 5.3e-185 2.3e-190 3.1e-197 1.1e-205 5.6e-211 5.6e-216 7.3e-215 2.7e-215 5.6e-214 6e-212 2.6e-210 1.3e-208 3.1e-163
+  certificate: theta 11.2160 alpha 1.011930 beta 0.00106363 centre c = 11292886 spread 49731
+  small-energy branch: centre 1238378893 spread 13132325
+  measured over 200000 raw proposals, 186024 pass (93.01%), largest |z| 662
+    U mean 9805728 sd 35443 (exact mean differs by -1.2 standard errors)
+    H mean 1214214 sd 12810 (exact mean differs by -0.4 standard errors)
+    W mean 1233551136 sd 13072791 (exact mean differs by -0.3 standard errors, exact sd 13081226)
+    U+H mean 11019942 sd 37697 max 11234559, max over passing 11234559, fourth root 49822, sixth root 59797
+  u0, certified bound on E[1_pass (U+H-u0)_+], measured value, what measured fourth and sixth moments would give
+    11500000  2985  0  5.87  0.12
+    12000000  874.4  0  0.69  0.00339
+    12240062  652.8  0  0.358  0.00113
+    12500000  512.2  0  0.2  0.000431
+field E3 22738340
+  exact: E W = 1233557987 + 132990897226241534587904657785/316912650057057350374175801344, sd W = 12393236, E U = 9805824.000, E H = 1214222.472, E X = -1.57e-107, E Par = -1.18178e-161
+  low plane: Vdiag 1.25282e+09 pairSum 0.103993 (largest pair character bound 1e-14, above 1e-6: 0) Phi1^2 1.5e-218 sd A <= 35395
+  worst one-coordinate character by frequency 1..16: 3e-112 1.9e-181 7.7e-183 2.3e-186 7.7e-190 2.2e-198 2.3e-205 7e-213 1.5e-214 3.7e-217 9.9e-216 2e-213 2.8e-212 3e-210 2e-209 5.1e-162
+  certificate: theta 11.2160 alpha 1.011930 beta 0.00106363 centre c = 11292883 spread 48999
+  small-energy branch: centre 1238376575 spread 12441648
+  measured over 200000 raw proposals, 185983 pass (92.99%), largest |z| 668
+    U mean 9805983 sd 35457 (exact mean differs by 2.0 standard errors)
+    H mean 1214192 sd 12150 (exact mean differs by -1.1 standard errors)
+    W mean 1233526952 sd 12395705 (exact mean differs by -1.1 standard errors, exact sd 12393236)
+    U+H mean 11020175 sd 37497 max 11197394, max over passing 11188267, fourth root 49483, sixth root 59210
+  u0, certified bound on E[1_pass (U+H-u0)_+], measured value, what measured fourth and sixth moments would give
+    11500000  2898  0  5.72  0.113
+    12000000  848.8  0  0.672  0.0032
+    12240062  633.7  0  0.348  0.00107
+    12500000  497.2  0  0.195  0.000407
+even E3 23320976
+  exact: E W = 1265158637 + 28047884603303935351162402011/39614081257132168796771975168, sd W = 34671379, E U = 9863168.000, E H = 1245138.482, E X = -2.31e-112, E Par = 114688
+  low plane: Vdiag 1.28903e+09 pairSum 1.27572 (largest pair character bound 6.64e-11, above 1e-6: 0) Phi1^2 7.63e-227 sd A <= 35903
+  worst one-coordinate character by frequency 1..16: 4.9e-117 1.6e-181 8.4e-185 8.1e-195 2.5e-198 2.8e-203 1.4e-204 3.6e-160 1.4e-204 2.8e-203 2.5e-198 8.1e-195 8.4e-185 1.6e-181 4.9e-117 1
+  certificate: theta 11.3257 alpha 1.012037 beta 0.00106279 centre c = 11326484 spread 73184
+  small-energy branch: centre 1270100665 spread 34806815
+  measured over 200000 raw proposals, 181112 pass (90.56%), largest |z| 692
+    U mean 9863189 sd 35857 (exact mean differs by 0.3 standard errors)
+    H mean 1245189 sd 33978 (exact mean differs by 0.7 standard errors)
+    W mean 1265211598 sd 34700273 (exact mean differs by 0.7 standard errors, exact sd 34671379)
+    U+H mean 11108378 sd 49392 max 11509960, max over passing 11509960, fourth root 70767, sixth root 94011
+  u0, certified bound on E[1_pass (U+H-u0)_+], measured value, what measured fourth and sixth moments would give
+    11500000  7717  0.0498  44  5.02
+    12000000  1988  0  3.73  0.0821
+    12240062  1466  0  1.83  0.0249
+    12500000  1141  0  0.981  0.00886
+even0 E3 23065212
+  exact: E W = 1251273683 + 30027710906773243374781230571/79228162514264337593543950336, sd W = 15483280, E U = 9863168.000, E H = 1231578.956, E X = -1.71e-110, E Par = 114688
+  low plane: Vdiag 1.28903e+09 pairSum 1.27408 (largest pair character bound 6.64e-11, above 1e-6: 0) Phi1^2 2.7e-224 sd A <= 35903
+  worst one-coordinate character by frequency 1..16: 2.2e-115 3.8e-182 2.3e-185 5.2e-193 5.5e-200 1.5e-204 2.5e-204 3e-160 2.5e-204 1.5e-204 5.5e-200 5.2e-193 2.3e-185 3.8e-182 2.2e-115 1
+  certificate: theta 11.2634 alpha 1.011976 beta 0.00106327 centre c = 11311724 spread 52796
+  small-energy branch: centre 1256161472 spread 15543762
+  measured over 200000 raw proposals, 183227 pass (91.61%), largest |z| 684
+    U mean 9863009 sd 35861 (exact mean differs by -2.0 standard errors)
+    H mean 1231597 sd 15226 (exact mean differs by 0.5 standard errors)
+    W mean 1251293227 sd 15502890 (exact mean differs by 0.6 standard errors, exact sd 15483280)
+    U+H mean 11094606 sd 38994 max 11298633, max over passing 11298633, fourth root 51560, sixth root 61808
+  u0, certified bound on E[1_pass (U+H-u0)_+], measured value, what measured fourth and sixth moments would give
+    11500000  3701  0  11.2  0.341
+    12000000  1012  0  1  0.00614
+    12240062  750.6  0  0.496  0.00189
+    12500000  586.4  0  0.269  0.000681
+mult4 E3 25960368
+  exact: E W = 1408345033 + 197384550971102184954415709/4951760157141521099596496896, sd W = 122576268, E U = 10092544.000, E H = 1385192.946, E X = 8.62e-08, E Par = 114688
+  low plane: Vdiag 1.43131e+09 pairSum 17.8617 (largest pair character bound 6.64e-11, above 1e-6: 0) Phi1^2 1.5e-244 sd A <= 37833
+  worst one-coordinate character by frequency 1..16: 2.5e-125 1.5e-190 9.7e-199 2.2e-156 9.7e-199 1.5e-190 2.5e-125 1 2.5e-125 1.5e-190 9.7e-199 2.2e-156 9.7e-199 1.5e-190 2.5e-125 1
+  certificate: theta 11.8128 alpha 1.012513 beta 0.00105923 centre c = 11710592 spread 168143
+  small-energy branch: centre 1413846382 spread 123055082
+  measured over 200000 raw proposals, 149402 pass (74.70%), largest |z| 716
+    U mean 10092519 sd 37903 (exact mean differs by -0.3 standard errors)
+    H mean 1385351 sd 120176 (exact mean differs by 0.6 standard errors)
+    W mean 1408500671 sd 122714479 (exact mean differs by 0.6 standard errors, exact sd 122576268)
+    U+H mean 11477870 sd 125902 max 12885560, max over passing 12316843, fourth root 210182, sixth root 304660
+  u0, certified bound on E[1_pass (U+H-u0)_+], measured value, what measured fourth and sixth moments would give
+    11500000  inf  1.741e+04  1.9e+07  1.01e+10
+    12000000  2.442e+04  45.33  1.45e+03  1.38e+03
+    12240062  1.335e+04  0.5574  465  208
+    12500000  8954  0  193  48
+mult4c E3 23514272
+  exact: E W = 1275630860 + 2323570012249616783540143619/19807040628566084398385987584, sd W = 14614098, E U = 10092544.000, E H = 1255589.262, E X = 7.81e-08, E Par = 114688
+  low plane: Vdiag 1.43131e+09 pairSum 20.7791 (largest pair character bound 4.71e-09, above 1e-6: 0) Phi1^2 1.02e-232 sd A <= 37833
+  worst one-coordinate character by frequency 1..16: 5.1e-120 2.5e-184 4.1e-181 3.1e-137 4.1e-181 2.5e-184 5.1e-120 1 5.1e-120 2.5e-184 4.1e-181 3.1e-137 4.1e-181 2.5e-184 5.1e-120 1
+  certificate: theta 11.2425 alpha 1.011956 beta 0.00106343 centre c = 11569745 spread 53826
+  small-energy branch: centre 1280613794 spread 14671185
+  measured over 200000 raw proposals, 178912 pass (89.46%), largest |z| 688
+    U mean 10092552 sd 37833 (exact mean differs by 0.1 standard errors)
+    H mean 1255595 sd 14575 (exact mean differs by 0.2 standard errors)
+    W mean 1275638319 sd 14628948 (exact mean differs by 0.2 standard errors, exact sd 14614098)
+    U+H mean 11348146 sd 40541 max 11531845, max over passing 11527928, fourth root 53494, sixth root 64017
+  u0, certified bound on E[1_pass (U+H-u0)_+], measured value, what measured fourth and sixth moments would give
+    11500000  inf  1.406  247  57.1
+    12000000  1683  0  3.12  0.0392
+    12240062  1081  0  1.22  0.00817
+    12500000  778.6  0  0.565  0.00227
+mult8 E3 36598720
+  exact: E W = 1985469182 + 272832051367396103297364381/309485009821345068724781056, sd W = 463529153, E U = 11010048.000, E H = 1949686.749, E X = 3.44e-07, E Par = 114688
+  low plane: Vdiag 1.96293e+09 pairSum 279.435 (largest pair character bound 6.64e-11, above 1e-6: 0) Phi1^2 2.2e-305 sd A <= 44305
+  worst one-coordinate character by frequency 1..16: 5.1e-161 6.9e-156 5.1e-161 1 5.1e-161 6.9e-156 5.1e-161 1 5.1e-161 6.9e-156 5.1e-161 1 5.1e-161 6.9e-156 5.1e-161 1
+  certificate: theta 13.4288 alpha 1.014091 beta 0.00104928 centre c = 13248508 spread 531303
+  small-energy branch: centre 1993224924 spread 465339814
+  measured over 200000 raw proposals, 30030 pass (15.02%), largest |z| 880
+    U mean 11010015 sd 44401 (exact mean differs by -0.3 standard errors)
+    H mean 1950281 sd 454586 (exact mean differs by 0.6 standard errors)
+    W mean 1986055399 sd 464115853 (exact mean differs by 0.6 standard errors, exact sd 463529153)
+    U+H mean 12960296 sd 456767 max 18048712, max over passing 13535588, fourth root 783297, sixth root 1140865
+  u0, certified bound on E[1_pass (U+H-u0)_+], measured value, what measured fourth and sixth moments would give
+    11500000  inf  1.679e+05  inf  inf
+    12000000  inf  9.278e+04  inf  inf
+    12240062  inf  5.673e+04  inf  inf
+    12500000  inf  1.857e+04  inf  inf
+mult8c E3 24492800
+  exact: E W = 1328707143 + 1894762165537619331815007317/2475880078570760549798248448, sd W = 16509346, E U = 11010048.000, E H = 1308317.570, E X = 2.3e-07, E Par = 114688
+  low plane: Vdiag 1.96293e+09 pairSum 16206.7 (largest pair character bound 4.71e-09, above 1e-6: 0) Phi1^2 4.26e-241 sd A <= 44305
+  worst one-coordinate character by frequency 1..16: 7.7e-124 5.1e-134 7.7e-124 1 7.7e-124 5.1e-134 7.7e-124 1 7.7e-124 5.1e-134 7.7e-124 1 7.7e-124 5.1e-134 7.7e-124 1
+  certificate: theta 10.9855 alpha 1.011705 beta 0.00106546 centre c = 12554598 spread 62414
+  small-energy branch: centre 1333897407 spread 16573836
+  measured over 200000 raw proposals, 165312 pass (82.66%), largest |z| 704
+    U mean 11010092 sd 44397 (exact mean differs by 0.4 standard errors)
+    H mean 1308304 sd 17311 (exact mean differs by -0.4 standard errors)
+    W mean 1328691366 sd 16527322 (exact mean differs by -0.4 standard errors, exact sd 16509346)
+    U+H mean 12318395 sd 47765 max 12566344, max over passing 12566344, fourth root 63135, sixth root 75773
+  u0, certified bound on E[1_pass (U+H-u0)_+], measured value, what measured fourth and sixth moments would give
+    11500000  inf  6.759e+05  inf  inf
+    12000000  inf  2.627e+05  inf  inf
+    12240062  inf  6.504e+04  inf  inf
+    12500000  inf  2.259  280  64.2
+mult16 E3 95801600
+  exact: E W = 5197239307 + 81055456458875260379865343/154742504910672534362390528, sd W = 2055105905, E U = 14680064.000, E H = 5089765.011, E X = 2.03e-06, E Par = 114688
+  low plane: Vdiag 3.48966e+09 pairSum 4469.23 (largest pair character bound 6.64e-11, above 1e-6: 0) Phi1^2 9e-319 sd A <= 59073
+  worst one-coordinate character by frequency 1..16: 2.2e-163 1 2.2e-163 1 2.2e-163 1 2.2e-163 1 2.2e-163 1 2.2e-163 1 2.2e-163 1 2.2e-163 1
+  certificate: theta 18.8158 alpha 1.019351 beta 0.00102846 centre c = 20309315 spread 2173818
+  small-energy branch: centre 5217541029 spread 2063133662
+  measured over 200000 raw proposals, 0 pass (0.00%), largest |z| 1456
+    U mean 14680126 sd 59319 (exact mean differs by 0.5 standard errors)
+    H mean 5092535 sd 2015740 (exact mean differs by 0.6 standard errors)
+    W mean 5199867222 sd 2058417322 (exact mean differs by 0.6 standard errors, exact sd 2055105902)
+    U+H mean 19772661 sd 2016768 max 44363544, max over passing 0, fourth root 3473142, sixth root 5086781
+  u0, certified bound on E[1_pass (U+H-u0)_+], measured value, what measured fourth and sixth moments would give
+    11500000  inf  0  inf  inf
+    12000000  inf  0  inf  inf
+    12240062  inf  0  inf  inf
+    12500000  inf  0  inf  inf
+offset E3 22862779
+  exact: E W = 1240302665 + 284257341057066116288111827845/316912650057057350374175801344, sd W = 16603907, E U = 9805824.000, E H = 1220809.072, E X = 3.29e-111, E Par = 5.89617e-163
+  low plane: Vdiag 1.25282e+09 pairSum 0.114591 (largest pair character bound 1e-14, above 1e-6: 0) Phi1^2 1.44e-223 sd A <= 35395
+  worst one-coordinate character by frequency 1..16: 3.9e-115 1.2e-183 2.8e-190 9.9e-203 6.5e-217 1e-227 6e-234 2.9e-239 1e-238 1e-229 1.3e-224 3.4e-222 1.6e-218 3.6e-212 2.6e-209 1.2e-163
+  certificate: theta 11.2466 alpha 1.011960 beta 0.00106339 centre c = 11300058 spread 53475
+  small-energy branch: centre 1245147599 spread 16668766
+  measured over 200000 raw proposals, 185089 pass (92.54%), largest |z| 672
+    U mean 9805669 sd 35432 (exact mean differs by -2.0 standard errors)
+    H mean 1220864 sd 16295 (exact mean differs by 1.5 standard errors)
+    W mean 1240361982 sd 16640949 (exact mean differs by 1.6 standard errors, exact sd 16603907)
+    U+H mean 11026534 sd 39016 max 11228555, max over passing 11228555, fourth root 51827, sixth root 62624
+  u0, certified bound on E[1_pass (U+H-u0)_+], measured value, what measured fourth and sixth moments would give
+    11500000  3576  0  7.17  0.17
+    12000000  1021  0  0.825  0.00462
+    12240062  760.5  0  0.426  0.00154
+    12500000  595.8  0  0.238  0.000582
+row16 E3 16777216
+  exact: E W = 910163968 + 0, sd W = 725346538, E U = 29360128.000, E H = 917504.000, E X = 8.17e-07, E Par = 114688
+  low plane: Vdiag 8.22485e-07 pairSum 2.15501e+14 (largest pair character bound 1, above 1e-6: 2139078656) Phi1^2 2.16e+14 sd A <= 20760662
+  worst one-coordinate character by frequency 1..16: 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+  certificate: theta 5.5678 alpha 1.006414 beta 0.00115196 centre c = 30596910 spread 21729386
+  small-energy branch: centre 913719297 spread 728179923
+  measured over 200000 raw proposals, 200000 pass (100.00%), largest |z| 400
+    U mean 29360128 sd 0 (exact mean differs by 0.0 standard errors)
+    H mean 917916 sd 731073 (exact mean differs by 0.3 standard errors)
+    W mean 910727368 sd 724704236 (exact mean differs by 0.3 standard errors, exact sd 725346538)
+    U+H mean 30278044 sd 731073 max 37476352, max over passing 37476352, fourth root 1219605, sixth root 1721214
+  u0, certified bound on E[1_pass (U+H-u0)_+], measured value, what measured fourth and sixth moments would give
+    11500000  inf  1.878e+07  inf  inf
+    12000000  inf  1.828e+07  inf  inf
+    12240062  inf  1.804e+07  inf  inf
+    12500000  inf  1.778e+07  inf  inf
+row16mix E3 37815335
+  exact: E W = 2051478217 + 130632741238653187518754140187/158456325028528675187087900672, sd W = 735996370, E U = 9805824.000, E H = 2012972.697, E X = 3.78e-96, E Par = -2.45459e-148
+  low plane: Vdiag 1.25282e+09 pairSum 0.104422 (largest pair character bound 1e-14, above 1e-6: 0) Phi1^2 5.85e-194 sd A <= 35395
+  worst one-coordinate character by frequency 1..16: 1e-100 4.6e-161 3.2e-163 3e-166 2.5e-169 5e-179 7.4e-183 4.3e-190 6.4e-192 6.8e-196 1.7e-194 4.2e-194 6.2e-192 4.4e-190 4.9e-189 2.7e-148
+  certificate: theta 14.4641 alpha 1.015102 beta 0.00104408 centre c = 12154023 spread 804368
+  small-energy branch: centre 2059491807 spread 738871356
+  measured over 200000 raw proposals, 69083 pass (34.54%), largest |z| 854
+    U mean 9805896 sd 35401 (exact mean differs by 0.9 standard errors)
+    H mean 2013696 sd 718749 (exact mean differs by 0.5 standard errors)
+    W mean 2052223315 sd 735968776 (exact mean differs by 0.5 standard errors, exact sd 735996369)
+    U+H mean 11819592 sd 719574 max 18511462, max over passing 12844679, fourth root 1206380, sixth root 1711024
+  u0, certified bound on E[1_pass (U+H-u0)_+], measured value, what measured fourth and sixth moments would give
+    11500000  inf  1.231e+04  inf  inf
+    12000000  inf  583.5  3.8e+07  8.79e+09
+    12240062  1.88e+06  94.8  3.01e+06  1.28e+08
+    12500000  4.675e+05  8.249  7.09e+05  1.15e+07
+repeat E3 25108480
+  exact: E W = 1362204269 + 526688393338273191168307551/618970019642690137449562112, sd W = 176290693, E U = 9805824.000, E H = 1339853.607, E X = 9.1e-131, E Par = -2.6733e-178
+  low plane: Vdiag 1.25282e+09 pairSum 6.58693e+11 (largest pair character bound 1, above 1e-6: 1962240) Phi1^2 6.08e-264 sd A <= 812371
+  worst one-coordinate character by frequency 1..16: 6.7e-138 1.9e-206 6.3e-203 1.5e-209 1.6e-213 4.9e-224 4.2e-232 4.4e-244 1.7e-241 6.2e-242 1.1e-238 5.7e-237 1.1e-232 1.2e-236 6.6e-234 1.2e-180
+  certificate: theta 11.7863 alpha 1.012487 beta 0.00105942 centre c = 11429470 spread 1009280
+  small-energy branch: centre 1367525382 spread 176979328
+  measured over 200000 raw proposals, 199903 pass (99.95%), largest |z| 607
+    U mean 9807154 sd 800275 (exact mean differs by 0.7 standard errors)
+    H mean 1339648 sd 173059 (exact mean differs by -0.5 standard errors)
+    W mean 1361962055 sd 176008210 (exact mean differs by -0.6 standard errors, exact sd 176290693)
+    U+H mean 11146801 sd 819651 max 14822400, max over passing 14822400, fourth root 1076682, sixth root 1282525
+  u0, certified bound on E[1_pass (U+H-u0)_+], measured value, what measured fourth and sixth moments would give
+    11500000  3.611e+06  1.818e+05  3.22e+06  5.42e+07
+    12000000  4.464e+05  6.542e+04  2.28e+05  6.59e+05
+    12240062  3.142e+05  3.685e+04  1.08e+05  1.91e+05
+    12500000  2.379e+05  1.847e+04  5.72e+04  6.57e+04
+onerow E3 2460971
+  exact: E W = 133507803 + 27943008636006333837077533203/39614081257132168796771975168, sd W = 1516545, E U = 9805824.000, E H = 139954.715, E X = 4.17e-05, E Par = -2.69931e-12
+  low plane: Vdiag 1.25282e+09 pairSum 9.82881e+08 (largest pair character bound 0.00135, above 1e-6: 3881125342) Phi1^2 3.24e-11 sd A <= 47283
+  worst one-coordinate character by frequency 1..16: 2.7e-10 3.5e-19 4.2e-19 2.8e-19 3.7e-19 1.9e-19 5.8e-19 1e-18 1.3e-18 3.7e-19 1.7e-18 2.1e-19 3.3e-19 6.3e-18 3.7e-19 8.9e-14
+  certificate: theta 3.6899 alpha 1.004580 beta 0.00124122 centre c = 10074054 spread 49382
+  small-energy branch: centre 134029319 spread 1522469
+  measured over 200000 raw proposals, 200000 pass (100.00%), largest |z| 215
+    U mean 9805817 sd 35424 (exact mean differs by -0.1 standard errors)
+    H mean 139953 sd 1526 (exact mean differs by -0.5 standard errors)
+    W mean 133506744 sd 1513399 (exact mean differs by -0.3 standard errors, exact sd 1516545)
+    U+H mean 9945770 sd 35485 max 10097346, max over passing 10097346, fourth root 46654, sixth root 55616
+  u0, certified bound on E[1_pass (U+H-u0)_+], measured value, what measured fourth and sixth moments would give
+    11500000  427.5  0  0.133  0.000219
+    12000000  316.5  0  0.0576  5.42e-05
+    12240062  281.5  0  0.0414  3.12e-05
+    12500000  251.3  0  0.03  1.82e-05
+thin E3 21843
+  exact: E W = 1185798 + 104036697724195549663403071737/158456325028528675187087900672, sd W = 26558, E U = 1185798.657, E H = 3.216, E X = 1.18e+06, E Par = 65138
+  low plane: Vdiag 8.73754e+07 pairSum 3.61643e+14 (largest pair character bound 1, above 1e-6: 7343040718) Phi1^2 1.96e+14 sd A <= 23616509
+  worst one-coordinate character by frequency 1..16: 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+  certificate: theta 1.0000 alpha 1.001953 beta 0.00195312 centre c = 1215254 spread 23662687
+  small-energy branch: centre 1190431 spread 26662
+  measured over 200000 raw proposals, 200000 pass (100.00%), largest |z| 16
+    U mean 1185801 sd 26577 (exact mean differs by 0.0 standard errors)
+    H mean 3 sd 2 (exact mean differs by -0.6 standard errors)
+    W mean 1185801 sd 26577 (exact mean differs by 0.0 standard errors, exact sd 26558)
+    U+H mean 1185805 sd 26578 max 1311891, max over passing 1311891, fourth root 34872, sixth root 41524
+  u0, certified bound on E[1_pass (U+H-u0)_+], measured value, what measured fourth and sixth moments would give
+    11500000  17.24  0  0.000142  2.94e-09
+    12000000  16.44  0  0.000123  2.32e-09
+    12240062  16.08  0  0.000115  2.08e-09
+    12500000  15.71  0  0.000108  1.85e-09

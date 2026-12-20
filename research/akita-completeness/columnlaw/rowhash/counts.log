@@ -1,0 +1,47 @@
+T0 images per block: {23: 82, 24: 210, 25: 210, 26: 210, 27: 211, 28: 211}
+S1 row 67: image 34 leaves one slot in column 0; row lies in blocks [23], whole in [23]
+S1 row 74: image 221 leaves one slot in column 255; row lies in blocks [24], whole in [24]
+S1 row 78: image 290 leaves one slot in column 0; row lies in blocks [25], whole in [25]
+S1 row 85: image 477 leaves one slot in column 255; row lies in blocks [26], whole in [26]
+S1 row 89: image 546 leaves one slot in column 0; row lies in blocks [26], whole in [26]
+S1 row 96: image 733 leaves one slot in column 255; row lies in blocks [27], whole in [27]
+S1 row 100: image 802 leaves one slot in column 0; row lies in blocks [27, 28], whole in []
+S1 row 107: image 989 leaves one slot in column 255; row lies in blocks [28], whole in [28]
+complete images per S1 row 66..108: 22 or 23, so the fresh rank of one row is at most 46
+blocks 24-28 read S1 rows 68..108 only, all supplied by T0
+C1: least total rank r with 16r > 64 + 3(1992 + a + 8): {0: 380, 18: 383, 64: 392, 128: 404, 192: 416, 210: 419, 211: 419}
+C1 at full rank: 210 images give r = 420 >= 419 and 211 images give 422 >= 419; at a = 210 one lost dimension in each sign gives 418 < 419
+C3: least fresh rank of the designated row, list dimension a: {0: 6, 18: 9, 64: 18, 128: 30, 192: 42, 203: 44, 204: 44, 211: 46}
+C3 with nine more fixed rows observed (a + 17): {0: 8, 18: 11, 64: 20, 128: 32, 192: 44}
+q^1024 = 3 mod 11 has order 5: X^11 - 1 has factors of degree 1, 5, 5 over each component field
+blocks 24-28: for all 19682 nonzero combinations over F_3 the 4 x 11 block matrix has rank 4
+block 24: the full 256 x 704 system has rank 256 for three combinations over F_3
+control over F_23, where X^11 - 1 splits: all 12166 nonzero vectors spanned by three eigenvectors give rank below 4
+C2 for the 5.1 family: log2 P(bad) <= 3 + 262144 + 6144*448 - 32768*128 = -1179645
+C2 for 210 independent rows: passes for list dimension a <= 127
+C2 for 211 independent rows: passes for list dimension a <= 138
+cells by source class and high row (a >= 4): {('F', False): 224, ('F', True): 336, ('N', False): 192, ('N', True): 288, ('T', False): 192, ('T', True): 288, ('Z', False): 352, ('Z', True): 528}
+columns with a high-row cell in blocks 23-28: 288 ; of these with a second high-row cell in blocks 16-22: 96 ; with a high-row cell in blocks 0-5, 10-14: 208
+    64 columns: Fh Nh Tl Zh Zl
+    64 columns: Fl Nh Th Zh Zl
+    48 columns: Fh Tl Zh Zl
+    32 columns: Fl Th Zh Zh
+    32 columns: Fh Th Zh Zl
+    32 columns: Fh Nh Th Zl Zl
+    32 columns: Fh Nl Tl Zh Zh
+    32 columns: Fl Nl Th Zh Zh
+    32 columns: Fh Nh Nl Tl Zh
+    16 columns: Fh Fl Nh Nl Zh
+    16 columns: Fh Fh Nl Zh Zl
+    16 columns: Fl Th Zh Zl
+    16 columns: Fh Nl Tl Zh
+    16 columns: Fl Nl Th Zh
+    16 columns: Fh Nh Nl Th Zl
+    16 columns: Fl Nh Nl Th Zh
+    16 columns: Fl Nh Nh Th Zl
+    16 columns: Fh Fl Nh Th Zl
+split hash: 1 images from 2048 uniform words: distance <= (1/2) q^-960 < 2^-29760
+split hash: 6 images from 2048 uniform words: distance <= (1/2) q^-640 < 2^-19840
+split hash: 6 images from 1024 uniform words: distance <= (1/2) q^-128 < 2^-3968
+split hash: 3 images from 2048 uniform words: distance <= (1/2) q^-832 < 2^-25792
+ALL ASSERTIONS PASSED

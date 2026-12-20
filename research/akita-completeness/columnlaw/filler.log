@@ -1,0 +1,33 @@
+generic reference: low 9632±561, mid 9632±560; each pair plays both roles in different columns
+60 dense real cells, rest zero                 low    9636±  557  mid    9630±  564  high    225  | low+mid max   22371 mean   19267  sd(z)  165.6
+30 dense real cells, rest zero                 low    9635±  559  mid    9117±  553  high     95  | low+mid max   22407 mean   18752  sd(z)  101.9
+16 dense real cells, rest zero                 low    9634±  562  mid    7815±  522  high     47  | low+mid max   20914 mean   17449  sd(z)   78.7
+8 dense real cells, rest zero                  low    9636±  562  mid    4717±  402  high      8  | low+mid max   17133 mean   14354  sd(z)   53.3
+4 dense real cells, rest zero                  low    9632±  557  mid    2871±  278  high      1  | low+mid max   14964 mean   12503  sd(z)   40.4
+2 dense real cells, rest zero                  low    6433±  439  mid     973±  108  high      0  | low+mid max    9397 mean    7405  sd(z)   23.4
+1 dense real cells, rest zero                  low    4818±  394  mid     972±  108  high      0  | low+mid max    7682 mean    5790  sd(z)   23.3
+0 dense cells, rest all entries 8              low       0±    0  mid    9626± 1444  high    446  | low+mid max   15658 mean    9626  sd(z)  244.4
+0 dense cells, rest random {0,8}               low   14334±  922  mid    9629±  564  high    243  | low+mid max   28445 mean   23964  sd(z)  173.0
+0 dense cells, rest random {0,-8,8,16}         low   14339±  919  mid    9629±  557  high    653  | low+mid max   28950 mean   23968  sd(z)  299.9
+0 dense cells, rest all entries 16             low       0±    0  mid    9856±  923  high   1672  | low+mid max   13808 mean    9856  sd(z)  488.7
+0 dense cells, rest random {0,4}               low   10748±  689  mid    8416± 1385  high     64  | low+mid max   24739 mean   19164  sd(z)   86.5
+1 dense cells, rest all entries 8              low    4813±  396  mid    9631± 1135  high    443  | low+mid max   19526 mean   14444  sd(z)  243.5
+1 dense cells, rest random {0,8}               low   11984±  766  mid    9633±  560  high    245  | low+mid max   25314 mean   21617  sd(z)  173.9
+1 dense cells, rest random {0,-8,8,16}         low   11991±  764  mid    9631±  564  high    653  | low+mid max   25550 mean   21622  sd(z)  300.0
+1 dense cells, rest all entries 16             low    4818±  394  mid    9741±  640  high   1649  | low+mid max   18067 mean   14558  sd(z)  485.3
+1 dense cells, rest random {0,4}               low   10201±  633  mid    8497± 1215  high     67  | low+mid max   24353 mean   18698  sd(z)   88.1
+2 dense cells, rest all entries 8              low   13147±  526  mid    9635± 1276  high    437  | low+mid max   28850 mean   22782  sd(z)  241.5
+2 dense cells, rest random {0,8}               low    9793±  575  mid    9631±  559  high    240  | low+mid max   22789 mean   19424  sd(z)  172.2
+2 dense cells, rest random {0,-8,8,16}         low    9789±  577  mid    9632±  560  high    635  | low+mid max   22861 mean   19421  sd(z)  295.6
+2 dense cells, rest all entries 16             low    6433±  439  mid    9518±  778  high   1621  | low+mid max   19414 mean   15951  sd(z)  481.3
+2 dense cells, rest random {0,4}               low    9637±  559  mid    8487± 1266  high     66  | low+mid max   23269 mean   18124  sd(z)   88.1
+4 dense cells, rest all entries 8              low    9632±  557  mid    9631± 1014  high    431  | low+mid max   23797 mean   19263  sd(z)  239.6
+4 dense cells, rest random {0,8}               low    9636±  563  mid    9633±  562  high    241  | low+mid max   22249 mean   19270  sd(z)  172.5
+4 dense cells, rest random {0,-8,8,16}         low    9633±  559  mid    9631±  558  high    616  | low+mid max   22851 mean   19264  sd(z)  290.8
+4 dense cells, rest all entries 16             low    9632±  557  mid    9642±  700  high   1575  | low+mid max   22961 mean   19274  sd(z)  474.1
+4 dense cells, rest random {0,4}               low    9628±  561  mid    8716± 1013  high     75  | low+mid max   23103 mean   18345  sd(z)   92.0
+8 dense cells, rest all entries 8              low    9636±  562  mid    9640±  834  high    411  | low+mid max   23264 mean   19276  sd(z)  233.5
+8 dense cells, rest random {0,8}               low    9633±  565  mid    9632±  564  high    235  | low+mid max   22285 mean   19266  sd(z)  170.0
+8 dense cells, rest random {0,-8,8,16}         low    9633±  554  mid    9635±  560  high    584  | low+mid max   22546 mean   19268  sd(z)  282.6
+8 dense cells, rest all entries 16             low    9636±  562  mid    9638±  633  high   1471  | low+mid max   23077 mean   19274  sd(z)  457.8
+8 dense cells, rest random {0,4}               low    9637±  559  mid    8906±  849  high     83  | low+mid max   23073 mean   18543  sd(z)   96.3

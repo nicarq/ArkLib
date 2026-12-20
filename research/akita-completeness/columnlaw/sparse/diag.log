@@ -1,0 +1,40 @@
+separate
+    0- 79 centre    48697 max  50317 | w   1209 max  1211 | B width   179 | v   31617 max  31617 | open c   4816 max   4816 n 157353 | split      381.1 nosplit      439.1 best      381.1 ppm of total
+   80-239 centre    44249 max  46501 | w   1209 max  1211 | B width   179 | v   31617 max  31617 | open c   4816 max   4816 n 157353 | split      392.5 nosplit      466.6 best      392.4 ppm of total
+  240-271 centre    44110 max  45627 | w   1092 max  1094 | B width   179 | v   31617 max  31617 | open c      0 max      0 n      0 | split       69.6 nosplit       82.7 best       69.6 ppm of total
+  272-511 centre    43970 max  46469 | w   1091 max  1093 | B width   179 | v   31617 max  31617 | open c      0 max      0 n      0 | split      513.3 nosplit      609.7 best      512.5 ppm of total
+row-one_s0
+    0- 79 centre    46839 max  50140 | w   1635 max  1810 | B width   424 | v   31684 max  32162 | open c   2752 max   4816 n  84729 | split      750.6 nosplit      570.9 best      570.0 ppm of total
+   80-239 centre    39472 max  53197 | w   1611 max  1997 | B width   396 | v   31673 max  32446 | open c   3930 max  11888 n 102734 | split    10414.3 nosplit     9382.9 best     9373.3 ppm of total
+  240-271 centre    39260 max  40664 | w   1418 max  1614 | B width   332 | v   31625 max  31642 | open c      0 max      0 n      0 | split       37.5 nosplit       42.9 best       37.5 ppm of total
+  272-511 centre    40737 max  46262 | w   1572 max  2133 | B width   411 | v   31706 max  32776 | open c      0 max      0 n      0 | split      791.3 nosplit      654.2 best      643.0 ppm of total
+scatter6_s0
+    0- 79 centre    47806 max  50700 | w   2065 max  2710 | B width   502 | v   33785 max  73094 | open c   3990 max   4816 n 128303 | split     1904.7 nosplit     1238.6 best     1238.2 ppm of total
+   80-239 centre    40791 max  46372 | w   2075 max  2974 | B width   494 | v   35296 max  63641 | open c   3887 max   4816 n 126488 | split     1140.6 nosplit      824.1 best      818.5 ppm of total
+  240-271 centre    44307 max  45669 | w   2013 max  2277 | B width   478 | v   33285 max  36149 | open c      0 max      0 n      0 | split      557.5 nosplit      352.7 best      352.7 ppm of total
+  272-511 centre    40857 max  46859 | w   2228 max  3095 | B width   557 | v   37918 max 114038 | open c      0 max      0 n      0 | split     2929.4 nosplit     1919.3 best     1917.0 ppm of total
+classzero0_s0
+    0- 79 centre    48839 max  50874 | w   1660 max  2263 | B width   312 | v   32248 max  34307 | open c   4816 max   4816 n 157353 | split     1495.2 nosplit     1056.3 best     1022.6 ppm of total
+   80-239 centre    44163 max  46496 | w   1343 max  2298 | B width   224 | v   31688 max  34173 | open c   4816 max   4816 n 157353 | split      579.1 nosplit      579.5 best      522.9 ppm of total
+  240-271 centre    43941 max  45944 | w   1085 max  1087 | B width   179 | v   31617 max  31617 | open c      0 max      0 n      0 | split       67.7 nosplit       80.6 best       67.7 ppm of total
+  272-511 centre    44023 max  46295 | w   1261 max  1627 | B width   232 | v   31630 max  31713 | open c      0 max      0 n      0 | split      846.6 nosplit      827.7 best      761.2 ppm of total
+few-extreme_s0
+    0- 79 centre    48708 max  51255 | w   1309 max  1371 | B width   233 | v   31617 max  31619 | open c   4816 max   4816 n 157353 | split      511.1 nosplit      519.5 best      496.1 ppm of total
+   80-239 centre    44323 max  50013 | w   1310 max  1419 | B width   223 | v   31617 max  31621 | open c   5065 max   9788 n 153419 | split     2421.1 nosplit     2147.7 best     2104.2 ppm of total
+  240-271 centre    43907 max  46151 | w   1224 max  1262 | B width   210 | v   31617 max  31621 | open c      0 max      0 n      0 | split       91.3 nosplit       99.2 best       90.2 ppm of total
+  272-511 centre    43831 max  46280 | w   1201 max  1294 | B width   222 | v   31617 max  31624 | open c      0 max      0 n      0 | split      658.2 nosplit      704.6 best      646.3 ppm of total
+left
+    0- 79 centre    35868 max  40396 | w  13315 max 31767 | B width  2449 | v 22464332 max 56517305 | open c   2546 max   4816 n  81098 | split   313784.7 nosplit   269469.3 best   265767.6 ppm of total
+   80-239 centre    30257 max  47478 | w  15797 max 28369 | B width  2693 | v 31505886 max 56526165 | open c   2526 max  12400 n  52426 | split  1052469.1 nosplit   786428.3 best   786357.9 ppm of total
+  240-271 centre    31921 max  34997 | w  12488 max 19994 | B width  2468 | v 24066580 max 56515822 | open c      0 max      0 n      0 | split    34743.9 nosplit    29612.6 best    29419.2 ppm of total
+  272-511 centre    32710 max  39894 | w  14349 max 32245 | B width  2567 | v 30367957 max 56528682 | open c      0 max      0 n      0 | split   859276.2 nosplit   761560.5 best   749653.4 ppm of total
+signed
+    0- 79 centre    38061 max  40534 | w   7465 max 12008 | B width  1969 | v 7560023 max 23824655 | open c   3027 max   4816 n  96833 | split    35052.0 nosplit    26736.7 best    26543.8 ppm of total
+   80-239 centre    28934 max  35714 | w   8224 max 12108 | B width  2121 | v 11229466 max 26173637 | open c   2176 max   4986 n  70733 | split    31580.7 nosplit    22154.4 best    22053.1 ppm of total
+  240-271 centre    32065 max  35897 | w   8315 max 12032 | B width  2002 | v 12016429 max 25113966 | open c      0 max      0 n      0 | split     8256.3 nosplit     6377.6 best     6342.8 ppm of total
+  272-511 centre    35894 max  41702 | w   8424 max 16020 | B width  2085 | v 11722393 max 26101985 | open c      0 max      0 n      0 | split   229657.8 nosplit   155647.4 best   155590.9 ppm of total
+dense
+    0- 79 centre    42016 max  45484 | w   4058 max  5210 | B width  1150 | v  710698 max 4213513 | open c   4816 max   4816 n 157353 | split     8729.0 nosplit     5160.4 best     5158.9 ppm of total
+   80-239 centre    32783 max  40684 | w   4247 max  5504 | B width  1187 | v  836766 max 4192762 | open c   2167 max   4816 n  70809 | split     4245.2 nosplit     2880.9 best     2880.3 ppm of total
+  240-271 centre    32232 max  36056 | w   4366 max  5753 | B width  1228 | v 1158647 max 3584089 | open c      0 max      0 n      0 | split      823.8 nosplit      575.3 best      575.3 ppm of total
+  272-511 centre    35848 max  41121 | w   4166 max  5507 | B width  1163 | v  750988 max 4515228 | open c      0 max      0 n      0 | split    13022.3 nosplit     8588.2 best     8588.2 ppm of total

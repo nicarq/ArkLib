@@ -1,0 +1,51 @@
+constants: J_a(c) >= 2^32 (e^(0.765 a lambda_c) - 1)/a for a = 1..30 and the four losses, largest ratio 1.000000008082; upper[k] >= 10^12 e^(-k/1000) at k = 0, 100, ..., 70000
+coverage: mass charged with no attenuation 1.255349e+17 >= total mass (W m)^4 1.253456e+17
+unit single pair 72: every sum >= d! e_d(w); overcount ratio 1.0000 to 1.0177
+direct single pair 368 active 2: lowmod8/direct 1000:0.0315x1.153 0100:0.00916x1.169 0010:0.00152x1.251 0001:0.000587x1.338 2000:2.52x1.221 1100:1.76x1.237 1010:1.64x1.236 1001:1.99x1.235 0200:1.7x1.239 0110:1.63x1.241 0101:1.92x1.232 0020:0.795x1.289 0011:0.802x1.294 0002:0.123x1.387
+direct single pair 72 active 3: lowmod8/direct 1000:31.5x1.019 0100:0.0104x1.251 0010:0.17x1.240 0001:8.37e-05x1.806 2000:1.99e+03x1.050 1100:1.56x1.399 1010:39.6x1.222 1001:0.301x1.597 0200:1.59x1.321 0110:1.59x1.362 0101:0.357x1.587 0020:5.16x1.354 0011:0.412x1.583 0002:0.0297x1.967
+direct single pair 300 active 4: lowmod8/direct 1000:0.0815x1.230 0100:8.88e-08x1.868 0010:2.86e-07x2.002 0001:1.9e-11x33.646 2000:0.525x1.395 1100:1.36e-05x2.165 1010:8.6e-05x1.920 1001:1.97e-05x2.066 0200:1.18e-05x2.167 0110:1.24e-05x2.186 0101:1.81e-05x2.102 0020:4.58e-06x2.580 0011:3.31e-06x2.639 0002:3.25e-08x11.362
+direct single pair 26 active 7: lowmod8/direct 1000:5.21e-09x9.320 0100:4.48e-12x163.565 0010:1.13e-09x16.603 0001:7.33e-12x134.545 2000:3.19e-09x116.938 1100:3.51e-10x644.558 1010:4.69e-10x498.908 1001:3.36e-10x659.142 0200:3.01e-10x736.994 0110:4.21e-10x548.787 0101:2.56e-10x835.076 0020:2.98e-08x34.401 0011:1.37e-08x65.128 0002:2.01e-08x42.366
+direct scatterEdge pair 71 active 2: lowmod8/direct 1000:30.2x1.014 0100:0.00462x1.146 0010:0.141x1.118 0001:2e-05x1.381 2000:1.8e+03x1.040 1100:0.865x1.228 1010:32.8x1.133 1001:0.138x1.319 0200:1.76x1.208 0110:1.46x1.204 0101:0.487x1.358 0020:4.49x1.195 0011:0.359x1.311 0002:0.0716x1.611
+direct scatterEdge pair 34 active 5: lowmod8/direct 1000:0.00584x2.083 0100:0.00862x2.060 0010:0.00108x2.904 0001:0.000172x3.955 2000:0.838x2.305 1100:0.865x2.317 1010:0.786x2.367 1001:0.823x2.370 0200:1.04x2.259 0110:0.773x2.397 0101:0.975x2.309 0020:0.375x2.967 0011:0.377x3.022 0002:0.0309x4.491
+direct scatterEdge pair 5 active 9: lowmod8/direct 1000:1.62e-13x386.525 0100:1.01e-16x448.954 0010:4.38e-18x448.998 0001:2.06e-24x449.000 2000:3.17e-11x6471.026 1100:8.01e-15x198284.916 1010:7.57e-14x185803.384 1001:4.36e-15x199005.127 0200:7.25e-15x198435.271 0110:1.33e-14x197255.770 0101:3.67e-15x199141.891 0020:1.54e-15x199566.633 0011:3.7e-16x199799.001 0002:8.72e-19x199872.826
+direct right pair 112 active 3: lowmod8/direct 1000:36.8x1.017 0100:0.0138x1.256 0010:0.292x1.216 0001:0.000105x1.819 2000:2.42e+03x1.047 1100:2.28x1.377 1010:59.6x1.210 1001:0.307x1.619 0200:2.28x1.300 0110:1.92x1.358 0101:0.949x1.514 0020:7.42x1.340 0011:0.442x1.583 0002:0.393x1.854
+direct right pair 100 active 5: lowmod8/direct 1000:0.00162x2.042 0100:3.21e-07x2.304 0010:5.9e-07x3.293 0001:5.49e-10x8.533 2000:0.147x1.838 1100:3.12e-05x2.844 1010:0.000471x2.738 1001:7.02e-06x3.525 0200:2.81e-05x2.557 0110:2.19e-05x2.877 0101:5.62e-06x3.563 0020:4.91e-05x3.320 0011:1.75e-06x4.472 0002:5.43e-08x11.569
+direct right pair 31 active 11: lowmod8/direct 1000:9.06e-08x48.127 0100:8.28e-12x1882.067 0010:9.52e-15x444.765 0001:8.69e-16x448.610 2000:2.77e-07x83.082 1100:5.54e-11x5390.760 1010:5.87e-11x5194.079 1001:5.31e-11x5504.944 0200:1.05e-11x18811.157 0110:1.12e-11x17918.151 0101:4.67e-11x6136.674 0020:6.06e-12x29733.149 0011:1.6e-13x172236.996 0002:1.11e-11x18010.276
+direct: lowmod8/direct ratio from 1.0136 to 199872.8256 over all keys and pairs
+subsets single pairs [72, 26]: 120 random subsets of 3 or 4 rows, 44952 labelled tuples; every site count, every 3L swap and every per-key sum agree
+subsets scatterEdge pairs [34]: 60 random subsets of 3 or 4 rows, 22476 labelled tuples; every site count, every 3L swap and every per-key sum agree
+subsets right pairs [100]: 60 random subsets of 3 or 4 rows, 23004 labelled tuples; every site count, every 3L swap and every per-key sum agree
+truth sampler: fast unrank equals colex.unrank on 302 ranks including 0 and 2^98 - 1
+truth single pair 72 active 3: 20000 proposals, sampled E X^4 = 4.368e+12 +- 6.6e+10 (fourth root 1446, mean X -735); modulo-8 bound 1.135e+13 (fourth root 1835, ratio 2.60, 107 standard errors above); modulo-4 bound fourth root 4130; ideal 778
+truth scatterEdge pair 80 active 4: 20000 proposals, sampled E X^4 = 2.969e+11 +- 6.5e+09 (fourth root 738, mean X 2); modulo-8 bound 3.663e+11 (fourth root 778, ratio 1.23, 11 standard errors above); modulo-4 bound fourth root 2270; ideal 778
+truth right pair 100 active 5: 20000 proposals, sampled E X^4 = 3.062e+11 +- 7.3e+09 (fourth root 744, mean X -2); modulo-8 bound 3.671e+11 (fourth root 778, ratio 1.20, 8 standard errors above); modulo-4 bound fourth root 2412; ideal 778
+truth right pair 112 active 3: 20000 proposals, sampled E X^4 = 5.586e+12 +- 7.4e+10 (fourth root 1537, mean X -870); modulo-8 bound 1.474e+13 (fourth root 1959, ratio 2.64, 123 standard errors above); modulo-4 bound fourth root 4237; ideal 778
+survey (4000 proposals per pair; numerical experiment)
+survey single pair 75 active 3 empty cell: bound 9524, sampled 4981 (+-0% in E X^4), mean X -4935, centred 514
+survey single pair 358 active 3 empty cell: bound 9524, sampled 4980 (+-1% in E X^4), mean X -4933, centred 531
+survey single pair 262 active 4 sparser cell 100-149: bound 1184, sampled 866 (+-5% in E X^4), mean X -221, centred 826
+survey single pair 428 active 4 sparser cell 100-149: bound 896, sampled 727 (+-5% in E X^4), mean X -8, centred 727
+survey single pair 158 active 4 sparser cell 150-3840: bound 803, sampled 746 (+-5% in E X^4), mean X -53, centred 745
+survey single pair 284 active 3 sparser cell 150-3840: bound 778, sampled 738 (+-5% in E X^4), mean X -10, centred 738
+survey single pair 65 active 4 sparser cell 50-99: bound 2082, sampled 1596 (+-3% in E X^4), mean X -1117, centred 1067
+survey single pair 161 active 3 sparser cell 50-99: bound 1709, sampled 1344 (+-3% in E X^4), mean X -704, centred 1085
+survey scatterEdge pair 74 active 3 empty cell: bound 9524, sampled 4977 (+-1% in E X^4), mean X -4930, centred 524
+survey scatterEdge pair 67 active 3 empty cell: bound 9524, sampled 4981 (+-1% in E X^4), mean X -4933, centred 525
+survey scatterEdge pair 171 active 3 sparser cell 1-9: bound 5676, sampled 1223 (+-3% in E X^4), mean X -887, centred 723
+survey scatterEdge pair 163 active 3 sparser cell 1-9: bound 5064, sampled 922 (+-5% in E X^4), mean X -409, centred 764
+survey scatterEdge pair 33 active 6 sparser cell 100-149: bound 977, sampled 751 (+-6% in E X^4), mean X 1, centred 751
+survey scatterEdge pair 255 active 4 sparser cell 100-149: bound 896, sampled 744 (+-5% in E X^4), mean X 8, centred 744
+survey scatterEdge pair 107 active 5 sparser cell 150-3840: bound 779, sampled 720 (+-5% in E X^4), mean X -5, centred 719
+survey scatterEdge pair 281 active 4 sparser cell 150-3840: bound 778, sampled 760 (+-8% in E X^4), mean X 8, centred 759
+survey scatterEdge pair 125 active 4 sparser cell 50-99: bound 2036, sampled 1574 (+-3% in E X^4), mean X -987, centred 1145
+survey scatterEdge pair 268 active 3 sparser cell 50-99: bound 1604, sampled 1275 (+-4% in E X^4), mean X -573, centred 1090
+survey right pair 170 active 3 empty cell: bound 9524, sampled 4971 (+-1% in E X^4), mean X -4923, centred 524
+survey right pair 122 active 4 empty cell: bound 9524, sampled 4972 (+-1% in E X^4), mean X -4924, centred 526
+survey right pair 365 active 3 sparser cell 1-9: bound 7477, sampled 1680 (+-2% in E X^4), mean X -1494, centred 606
+survey right pair 412 active 4 sparser cell 1-9: bound 5853, sampled 873 (+-5% in E X^4), mean X -245, centred 815
+survey right pair 107 active 5 sparser cell 100-149: bound 1016, sampled 739 (+-6% in E X^4), mean X -76, centred 734
+survey right pair 42 active 4 sparser cell 100-149: bound 896, sampled 747 (+-5% in E X^4), mean X -8, centred 748
+survey right pair 110 active 5 sparser cell 150-3840: bound 808, sampled 738 (+-5% in E X^4), mean X -36, centred 737
+survey right pair 196 active 5 sparser cell 150-3840: bound 778, sampled 728 (+-5% in E X^4), mean X -15, centred 728
+survey right pair 125 active 4 sparser cell 50-99: bound 2280, sampled 1805 (+-2% in E X^4), mean X -1309, centred 1168
+survey right pair 223 active 2 sparser cell 50-99: bound 1798, sampled 1412 (+-3% in E X^4), mean X -783, centred 1128

@@ -1,0 +1,15 @@
+letters: R response block, T T1 block 23-28, E block 12-13, F block 16-22, N never covered
+type columns R_cells T_cells guaranteed_P_cells_archive guaranteed_with_4_response_rows all_P_cells
+EFNRT 96 96 96 32 40 192
+EFNT 32 0 32 0 0 32
+EFRT 32 32 32 0 0 64
+FFNNR 16 16 0 0 0 16
+FFNRR 16 32 0 0 0 32
+FFNRT 16 16 16 0 0 32
+FNNRT 160 160 160 48 80 320
+FNRRT 48 96 48 0 0 144
+FRRT 96 192 96 24 40 288
+sum 512 640 480 104 160 1120
+whole blocks: archive 288 with 4 rows in every response block 400
+columns by (response cells, block 12-13 cells): {(0, 1): 32, (1, 0): 192, (1, 1): 128, (2, 0): 160}
+response and 12-13 blocks sharing a column: {(0, 12): 16, (0, 13): 64, (1,): 64, (1, 13): 16, (2,): 80, (3,): 48, (3, 10): 32, (4, 10): 48, (4, 11): 32, (5, 11): 48, (5, 12): 32, (12,): 32}

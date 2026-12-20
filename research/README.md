@@ -2,7 +2,9 @@
 
 The [research log](akita-completeness/README.md) records attempts to justify honest witness bounds at the original proof size. The full completeness claim is open. This private working archive includes source snapshots, research correspondence with a model, machine-local paths, experimental data, failure cases, proofs and reproduction logs. Keep it local. Any future public contribution needs separate preparation and attribution.
 
-Start with [direct L3 exhaustion](akita-completeness/directl3/README.md). The new calculation bounds the actual rejection probability using one analysis column. Six reconstructed histories clear 0.4%. For arbitrary roots [the remaining expectation](akita-completeness/directl3/marginal.md#charging-only-the-remaining-histories) concerns the distribution of earlier folds. The [alternative price bound](akita-completeness/directl3/images.md) removes 126 image values under the shared setup.
+Start with [the column study and L4 review](akita-completeness/columnlaw/review.md). It includes the Lean audit, the reproducible 70-entry table and the open cases.
+
+See [direct L3 exhaustion](akita-completeness/directl3/README.md). The new calculation bounds the actual rejection probability using one analysis column. Six reconstructed histories clear 0.4%. For arbitrary roots [the remaining expectation](akita-completeness/directl3/marginal.md#charging-only-the-remaining-histories) concerns the distribution of earlier folds. The [alternative price bound](akita-completeness/directl3/images.md) removes 126 image values under the shared setup.
 
 See [simultaneous failure in twelve blocks](akita-completeness/blockcover/README.md). A fixed-root rank test and a separate rank-three family have simultaneous projection guarantees. Several partial projections can also be combined. The [remaining estimate](akita-completeness/blockcover/pairs.md) caps a whole column pair and reduces an initial sufficient test to 70 classes. Its frequency for arbitrary roots remains open.
 

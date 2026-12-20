@@ -1,0 +1,51 @@
+classzero0_s0 samples 2000 truth_ppm 0.06 ideal4_ppm 143.9 column_mean_max 50004
+  measured: X 4th root 737, A 4th root raw 706, A 4th root centred 698, mean A -17, min mean A -1457, max mean A 19, X+A 4th root raw 1023, X+A-EA 4th root 1015, B 4th root 179, E R'^2 12480, E (B+R')^2 30712, max |R'| 538, column sd 809, column 4th central root 1068
+  certified: w (cert, X+A+Z+D) 1241, lm_fourth root 1134, v (cert, E R^2) 31617
+column-one_s0 samples 2000 truth_ppm 0.00 ideal4_ppm 28.8 column_mean_max 45351
+  measured: X 4th root 739, A 4th root raw 704, A 4th root centred 700, mean A -53, min mean A -95, max mean A -15, X+A 4th root raw 1019, X+A-EA 4th root 1018, B 4th root 178, E R'^2 12630, E (B+R')^2 30955, max |R'| 574, column sd 804, column 4th central root 1061
+  certified: w (cert, X+A+Z+D) 1085, lm_fourth root 1053, v (cert, E R^2) 31617
+dense samples 2000 truth_ppm 0.00 ideal4_ppm 7.1 column_mean_max 43363
+  measured: X 4th root 738, A 4th root raw 3146, A 4th root centred 655, mean A -3022, min mean A -4977, max mean A -1437, X+A 4th root raw 3285, X+A-EA 4th root 986, B 4th root 181, E R'^2 8571, E (B+R')^2 23221, max |R'| 477, column sd 753, column 4th central root 990
+  certified: w (cert, X+A+Z+D) 4119, lm_fourth root 4105, v (cert, E R^2) 559602
+equal-one_s0 samples 2000 truth_ppm 0.02 ideal4_ppm 172.4 column_mean_max 50129
+  measured: X 4th root 739, A 4th root raw 701, A 4th root centred 701, mean A -3, min mean A -34, max mean A 27, X+A 4th root raw 1018, X+A-EA 4th root 1018, B 4th root 178, E R'^2 12680, E (B+R')^2 31254, max |R'| 560, column sd 814, column 4th central root 1078
+  certified: w (cert, X+A+Z+D) 1092, lm_fourth root 1048, v (cert, E R^2) 31617
+few-extreme_s0 samples 2000 truth_ppm 0.00 ideal4_ppm 144.1 column_mean_max 50684
+  measured: X 4th root 737, A 4th root raw 738, A 4th root centred 700, mean A -181, min mean A -294, max mean A -56, X+A 4th root raw 1042, X+A-EA 4th root 1015, B 4th root 178, E R'^2 12454, E (B+R')^2 30596, max |R'| 571, column sd 813, column 4th central root 1070
+  certified: w (cert, X+A+Z+D) 1253, lm_fourth root 1203, v (cert, E R^2) 31617
+few-field_s0 samples 2000 truth_ppm 0.30 ideal4_ppm 123.9 column_mean_max 49903
+  measured: X 4th root 737, A 4th root raw 731, A 4th root centred 699, mean A -157, min mean A -350, max mean A -71, X+A 4th root raw 1041, X+A-EA 4th root 1016, B 4th root 179, E R'^2 12443, E (B+R')^2 30577, max |R'| 552, column sd 809, column 4th central root 1066
+  certified: w (cert, X+A+Z+D) 1243, lm_fourth root 1193, v (cert, E R^2) 31617
+left samples 2000 truth_ppm 0.00 ideal4_ppm 2.8 column_mean_max 34698
+  measured: X 4th root 741, A 4th root raw 7081, A 4th root centred 483, mean A -7049, min mean A -10139, max mean A -4106, X+A 4th root raw 7144, X+A-EA 4th root 901, B 4th root 496, E R'^2 6010, E (B+R')^2 189238, max |R'| 668, column sd 668, column 4th central root 880
+  certified: w (cert, X+A+Z+D) 12657, lm_fourth root 12649, v (cert, E R^2) 25460043
+right samples 2000 truth_ppm 0.00 ideal4_ppm 2.9 column_mean_max 34961
+  measured: X 4th root 744, A 4th root raw 8066, A 4th root centred 428, mean A -8052, min mean A -10129, max mean A -3893, X+A 4th root raw 8125, X+A-EA 4th root 902, B 4th root 1196, E R'^2 70494, E (B+R')^2 803807, max |R'| 658, column sd 650, column 4th central root 861
+  certified: w (cert, X+A+Z+D) 17865, lm_fourth root 17858, v (cert, E R^2) 44491436
+row-field_s0 samples 2000 truth_ppm 0.00 ideal4_ppm 50.9 column_mean_max 49584
+  measured: X 4th root 737, A 4th root raw 898, A 4th root centred 699, mean A -463, min mean A -840, max mean A -244, X+A 4th root raw 1170, X+A-EA 4th root 1016, B 4th root 178, E R'^2 12075, E (B+R')^2 29828, max |R'| 544, column sd 798, column 4th central root 1049
+  certified: w (cert, X+A+Z+D) 1528, lm_fourth root 1483, v (cert, E R^2) 31634
+row-one_s0 samples 2000 truth_ppm 0.00 ideal4_ppm 47.2 column_mean_max 49062
+  measured: X 4th root 737, A 4th root raw 910, A 4th root centred 700, mean A -484, min mean A -771, max mean A -247, X+A 4th root raw 1180, X+A-EA 4th root 1015, B 4th root 178, E R'^2 12010, E (B+R')^2 29784, max |R'| 519, column sd 796, column 4th central root 1050
+  certified: w (cert, X+A+Z+D) 1586, lm_fourth root 1539, v (cert, E R^2) 31644
+scatter6_s0 samples 2000 truth_ppm 0.00 ideal4_ppm 55.6 column_mean_max 49393
+  measured: X 4th root 737, A 4th root raw 1240, A 4th root centred 697, mean A -913, min mean A -1888, max mean A -347, X+A 4th root raw 1478, X+A-EA 4th root 1015, B 4th root 178, E R'^2 11445, E (B+R')^2 28589, max |R'| 548, column sd 795, column 4th central root 1048
+  certified: w (cert, X+A+Z+D) 2100, lm_fourth root 2057, v (cert, E R^2) 32892
+scatterEdge samples 2000 truth_ppm 0.00 ideal4_ppm 2.6 column_mean_max 34475
+  measured: X 4th root 740, A 4th root raw 7672, A 4th root centred 450, mean A -7653, min mean A -10056, max mean A -4067, X+A 4th root raw 7730, X+A-EA 4th root 889, B 4th root 659, E R'^2 6032, E (B+R')^2 350470, max |R'| 638, column sd 662, column 4th central root 871
+  certified: w (cert, X+A+Z+D) 15314, lm_fourth root 15310, v (cert, E R^2) 30123828
+scatterRankOne samples 2000 truth_ppm 0.00 ideal4_ppm 5.5 column_mean_max 42276
+  measured: X 4th root 737, A 4th root raw 2992, A 4th root centred 670, mean A -2861, min mean A -4321, max mean A -1594, X+A 4th root raw 3131, X+A-EA 4th root 998, B 4th root 181, E R'^2 8829, E (B+R')^2 23971, max |R'| 451, column sd 761, column 4th central root 1002
+  certified: w (cert, X+A+Z+D) 4715, lm_fourth root 4702, v (cert, E R^2) 493581
+separate samples 2000 truth_ppm 0.01 ideal4_ppm 161.8 column_mean_max 49981
+  measured: X 4th root 737, A 4th root raw 700, A 4th root centred 700, mean A -3, min mean A -34, max mean A 32, X+A 4th root raw 1018, X+A-EA 4th root 1018, B 4th root 178, E R'^2 12716, E (B+R')^2 31058, max |R'| 609, column sd 814, column 4th central root 1070
+  certified: w (cert, X+A+Z+D) 1092, lm_fourth root 1048, v (cert, E R^2) 31617
+signed samples 2000 truth_ppm 0.00 ideal4_ppm 3.3 column_mean_max 35882
+  measured: X 4th root 737, A 4th root raw 5642, A 4th root centred 555, mean A -5595, min mean A -7140, max mean A -2835, X+A 4th root raw 5726, X+A-EA 4th root 924, B 4th root 268, E R'^2 5680, E (B+R')^2 44493, max |R'| 397, column sd 697, column 4th central root 919
+  certified: w (cert, X+A+Z+D) 7757, lm_fourth root 7744, v (cert, E R^2) 8760906
+single samples 2000 truth_ppm 0.00 ideal4_ppm 2.4 column_mean_max 33454
+  measured: X 4th root 742, A 4th root raw 8307, A 4th root centred 438, mean A -8286, min mean A -10099, max mean A -4278, X+A 4th root raw 8360, X+A-EA 4th root 891, B 4th root 1265, E R'^2 88504, E (B+R')^2 915105, max |R'| 639, column sd 636, column 4th central root 840
+  certified: w (cert, X+A+Z+D) 18023, lm_fourth root 18019, v (cert, E R^2) 43696190
+zero samples 2000 truth_ppm 0.00 ideal4_ppm 2.4 column_mean_max 35342
+  measured: X 4th root 736, A 4th root raw 5850, A 4th root centred 532, mean A -5808, min mean A -7251, max mean A -3653, X+A 4th root raw 5926, X+A-EA 4th root 907, B 4th root 356, E R'^2 5474, E (B+R')^2 87658, max |R'| 414, column sd 674, column 4th central root 886
+  certified: w (cert, X+A+Z+D) 8371, lm_fourth root 8356, v (cert, E R^2) 15066670

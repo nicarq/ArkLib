@@ -1,0 +1,31 @@
+constants S 776026197 g 9927/10000 e0 149/1000000 N 4096
+allowance levels: a, E_a rounded down, theta rounded up (per energy unit), a^N rounded up
+  a 49/50 E_a 24525029 theta 1.9828e-06 a^N 1.153e-36
+  a 99/100 E_a 24777201 theta 3.9655e-06 a^N 1.324e-18
+  a 199/200 E_a 24903287 theta 7.9311e-06 a^N 1.212e-09
+  a 997/1000 E_a 24953721 theta 1.3218e-05 a^N 4.522e-06
+selection: Pr[H3 or H4] <= A*U3 + B*X with X = E[1_R E_c 1_pass f(E4)], eta = 0
+target, U3, pivot 4096t, A, B, allowed X (rounded down)
+  1/200 1/250 0.223 1.021927 3349.3 2.7238e-07
+  3/400 1/250 0.629 1.151451 2514.7 1.1509e-06
+  1/100 1/250 0.916 1.304417 2138.1 2.2368e-06
+allowed expected excess M = (X - a^N)/theta in energy units (rounded down)
+  target 1/200  a=49/50: 0.1373  a=99/100: 0.0686  a=199/200: 0.0341  a=997/1000: -0.3216
+  target 3/400  a=49/50: 0.5804  a=99/100: 0.2902  a=199/200: 0.1449  a=997/1000: -0.2551
+  target 1/100  a=49/50: 1.1281  a=99/100: 0.5640  a=199/200: 0.2818  a=997/1000: -0.1730
+allowance u0 = E_a - suffix - p0 - t0, suffix 43008
+  images at 12 x row 9 bound, partials at uniform mean
+    a 49/50 u0 10742837
+    a 99/100 u0 10995009
+    a 199/200 u0 11121095
+    a 997/1000 u0 11171529
+  images at measured maximum 11,109,811, partials at uniform mean
+    a 49/50 u0 11987890
+    a 99/100 u0 12240062
+    a 199/200 u0 12366148
+    a 997/1000 u0 12416582
+  images at measured maximum, partials at twice the uniform mean
+    a 49/50 u0 10603570
+    a 99/100 u0 10855742
+    a 199/200 u0 10981828
+    a 997/1000 u0 11032262

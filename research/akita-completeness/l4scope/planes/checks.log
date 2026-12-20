@@ -1,0 +1,5 @@
+family decomposition equals the colex initial segment in 476 cases
+family character formula matches brute force for 16 frequencies
+Fourier coefficients, lattice means 171/2 + (4^e-1)/6 and Var g = 23529/4 hold
+hinge constants 1/4, 27/256, 3125/46656 are attained
+full size: 30 families, total 2^98, first family 31 of [0,126) with mass 0.881223, kappa 1.538354

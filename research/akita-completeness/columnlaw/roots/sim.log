@@ -1,0 +1,161 @@
+separate samples 4000 L2 overflow fraction 0.0000
+  low    column mean: average   9631.9 max   9656.3 | sd average  561.0 | sample max    12609
+  middle column mean: average   9628.4 max   9660.5 | sd average  561.0 | sample max    12400
+  high   column mean: average    226.7 max    237.4 | sd average   20.8 | sample max      355
+  low+middle+high mean  19486.9 column max mean  19524.7 sample max    23743
+  opening cap     E_j mean  44433.4 column max mean  49956.0 sample max    53337 | raw excess (C(E_j)/U-a_j)_+ mean      0.0 ppm, worst column       0.0 ppm | mean_j C(E_j)/U 0.2140
+  opening sampled E_j mean  44433.6 column max mean  49954.4 sample max    53522 | raw excess (C(E_j)/U-a_j)_+ mean      0.0 ppm, worst column       0.0 ppm | mean_j C(E_j)/U 0.2144
+zero_s0 samples 4000 L2 overflow fraction 0.0000
+  low    column mean: average      0.0 max      0.0 | sd average    0.0 | sample max        0
+  middle column mean: average      0.0 max      0.0 | sd average    0.0 | sample max        0
+  high   column mean: average      0.0 max      0.0 | sd average    0.0 | sample max        0
+  low+middle+high mean      0.0 column max mean      0.0 sample max        0
+  opening cap     E_j mean     84.0 column max mean    224.0 sample max      224 | raw excess (C(E_j)/U-a_j)_+ mean      0.0 ppm, worst column       0.0 ppm | mean_j C(E_j)/U 0.0000
+  opening sampled E_j mean     84.0 column max mean    224.0 sample max      224 | raw excess (C(E_j)/U-a_j)_+ mean      0.0 ppm, worst column       0.0 ppm | mean_j C(E_j)/U 0.0000
+row-one_s0 samples 4000 L2 overflow fraction 0.0000
+  low    column mean: average   9632.6 max   9657.4 | sd average  561.0 | sample max    12538
+  middle column mean: average   9150.9 max   9382.8 | sd average  553.9 | sample max    12125
+  high   column mean: average     97.8 max    118.3 | sd average   12.1 | sample max      171
+  low+middle+high mean  18881.4 column max mean  19132.1 sample max    22951
+  opening cap     E_j mean  40184.3 column max mean  52136.5 sample max    54965 | raw excess (C(E_j)/U-a_j)_+ mean   2104.6 ppm, worst column  345989.0 ppm | mean_j C(E_j)/U 0.1080
+  opening sampled E_j mean  40025.5 column max mean  49043.7 sample max    52425 | raw excess (C(E_j)/U-a_j)_+ mean      0.0 ppm, worst column       0.0 ppm | mean_j C(E_j)/U 0.0979
+row-field_s0 samples 4000 L2 overflow fraction 0.0000
+  low    column mean: average   9631.5 max   9656.7 | sd average  561.5 | sample max    12525
+  middle column mean: average   9167.2 max   9400.8 | sd average  554.2 | sample max    11915
+  high   column mean: average     98.9 max    118.4 | sd average   12.3 | sample max      179
+  low+middle+high mean  18897.7 column max mean  19156.0 sample max    23069
+  opening cap     E_j mean  40231.2 column max mean  51200.6 sample max    53960 | raw excess (C(E_j)/U-a_j)_+ mean   1613.4 ppm, worst column  207884.4 ppm | mean_j C(E_j)/U 0.1098
+  opening sampled E_j mean  40067.1 column max mean  49611.5 sample max    53175 | raw excess (C(E_j)/U-a_j)_+ mean      0.0 ppm, worst column       0.0 ppm | mean_j C(E_j)/U 0.0996
+row-alldigits_s0 samples 4000 L2 overflow fraction 0.0000
+  low    column mean: average   9631.6 max   9661.9 | sd average  561.4 | sample max    12691
+  middle column mean: average   9144.0 max   9431.3 | sd average  558.4 | sample max    11956
+  high   column mean: average     97.6 max    124.2 | sd average   13.0 | sample max      182
+  low+middle+high mean  18873.2 column max mean  19158.6 sample max    22786
+  opening cap     E_j mean  40172.1 column max mean  50780.4 sample max    53843 | raw excess (C(E_j)/U-a_j)_+ mean    902.9 ppm, worst column  153016.5 ppm | mean_j C(E_j)/U 0.1068
+  opening sampled E_j mean  40004.1 column max mean  49691.6 sample max    53454 | raw excess (C(E_j)/U-a_j)_+ mean      0.0 ppm, worst column       0.0 ppm | mean_j C(E_j)/U 0.0970
+column-one_s0 samples 4000 L2 overflow fraction 0.0000
+  low    column mean: average   9632.5 max   9656.8 | sd average  561.0 | sample max    12475
+  middle column mean: average   9578.5 max   9614.6 | sd average  559.5 | sample max    12388
+  high   column mean: average    158.8 max    167.3 | sd average   15.4 | sample max      252
+  low+middle+high mean  19369.9 column max mean  19411.8 sample max    23254
+  opening cap     E_j mean  39331.9 column max mean  45377.3 sample max    48412 | raw excess (C(E_j)/U-a_j)_+ mean      0.0 ppm, worst column       0.0 ppm | mean_j C(E_j)/U 0.0695
+  opening sampled E_j mean  39329.3 column max mean  45377.3 sample max    48412 | raw excess (C(E_j)/U-a_j)_+ mean      0.0 ppm, worst column       0.0 ppm | mean_j C(E_j)/U 0.0697
+few-field_s0 samples 4000 L2 overflow fraction 0.0000
+  low    column mean: average   9631.6 max   9660.6 | sd average  561.3 | sample max    12620
+  middle column mean: average   9463.3 max   9569.5 | sd average  558.2 | sample max    12300
+  high   column mean: average    130.6 max    147.8 | sd average   13.9 | sample max      221
+  low+middle+high mean  19225.5 column max mean  19338.9 sample max    22848
+  opening cap     E_j mean  43291.4 column max mean  49938.2 sample max    52653 | raw excess (C(E_j)/U-a_j)_+ mean      0.4 ppm, worst column     185.6 ppm | mean_j C(E_j)/U 0.1825
+  opening sampled E_j mean  43291.5 column max mean  49935.0 sample max    53642 | raw excess (C(E_j)/U-a_j)_+ mean      0.4 ppm, worst column     185.6 ppm | mean_j C(E_j)/U 0.1828
+few-extreme_s0 samples 4000 L2 overflow fraction 0.0000
+  low    column mean: average   9633.0 max   9670.2 | sd average  561.0 | sample max    12665
+  middle column mean: average   9454.1 max   9576.9 | sd average  557.9 | sample max    12244
+  high   column mean: average    131.0 max    159.6 | sd average   13.9 | sample max      226
+  low+middle+high mean  19218.0 column max mean  19344.9 sample max    23312
+  opening cap     E_j mean  44238.7 column max mean  50679.8 sample max    53624 | raw excess (C(E_j)/U-a_j)_+ mean    153.0 ppm, worst column   34030.4 ppm | mean_j C(E_j)/U 0.2077
+  opening sampled E_j mean  44160.5 column max mean  50685.2 sample max    53724 | raw excess (C(E_j)/U-a_j)_+ mean      0.0 ppm, worst column       0.0 ppm | mean_j C(E_j)/U 0.2034
+classzero0_s0 samples 4000 L2 overflow fraction 0.0000
+  low    column mean: average   9631.7 max   9658.5 | sd average  560.4 | sample max    12424
+  middle column mean: average   9410.2 max   9647.6 | sd average  557.1 | sample max    12387
+  high   column mean: average    166.5 max    206.7 | sd average   16.3 | sample max      301
+  low+middle+high mean  19208.4 column max mean  19495.8 sample max    23398
+  opening cap     E_j mean  44194.5 column max mean  50029.3 sample max    53134 | raw excess (C(E_j)/U-a_j)_+ mean      0.0 ppm, worst column       4.3 ppm | mean_j C(E_j)/U 0.2032
+  opening sampled E_j mean  44194.6 column max mean  50046.7 sample max    53626 | raw excess (C(E_j)/U-a_j)_+ mean      0.0 ppm, worst column       6.3 ppm | mean_j C(E_j)/U 0.2035
+classzero2_s0 samples 4000 L2 overflow fraction 0.0000
+  low    column mean: average   9631.8 max   9654.8 | sd average  560.8 | sample max    12724
+  middle column mean: average   9474.8 max   9653.8 | sd average  557.9 | sample max    12396
+  high   column mean: average    178.9 max    220.0 | sd average   17.3 | sample max      316
+  low+middle+high mean  19285.5 column max mean  19498.6 sample max    23513
+  opening cap     E_j mean  44209.6 column max mean  50195.4 sample max    53668 | raw excess (C(E_j)/U-a_j)_+ mean      0.1 ppm, worst column      56.2 ppm | mean_j C(E_j)/U 0.2055
+  opening sampled E_j mean  44209.7 column max mean  50197.7 sample max    53642 | raw excess (C(E_j)/U-a_j)_+ mean      0.1 ppm, worst column      56.2 ppm | mean_j C(E_j)/U 0.2059
+classzero3_s0 samples 4000 L2 overflow fraction 0.0000
+  low    column mean: average   9632.0 max   9659.4 | sd average  561.0 | sample max    12451
+  middle column mean: average   9455.7 max   9657.7 | sd average  557.8 | sample max    12402
+  high   column mean: average    178.4 max    222.4 | sd average   17.3 | sample max      323
+  low+middle+high mean  19266.2 column max mean  19506.4 sample max    23338
+  opening cap     E_j mean  44160.6 column max mean  49836.4 sample max    53205 | raw excess (C(E_j)/U-a_j)_+ mean      0.0 ppm, worst column       1.9 ppm | mean_j C(E_j)/U 0.2008
+  opening sampled E_j mean  44160.7 column max mean  49836.3 sample max    53391 | raw excess (C(E_j)/U-a_j)_+ mean      0.0 ppm, worst column       1.9 ppm | mean_j C(E_j)/U 0.2012
+scatter6_s0 samples 4000 L2 overflow fraction 0.0000
+  low    column mean: average   9631.5 max   9656.4 | sd average  560.9 | sample max    12610
+  middle column mean: average   8705.2 max   9281.9 | sd average  545.2 | sample max    11754
+  high   column mean: average     78.0 max    109.6 | sd average   11.1 | sample max      162
+  low+middle+high mean  18414.8 column max mean  18985.6 sample max    22781
+  opening cap     E_j mean  40672.3 column max mean  49403.3 sample max    52430 | raw excess (C(E_j)/U-a_j)_+ mean      0.0 ppm, worst column       0.0 ppm | mean_j C(E_j)/U 0.1123
+  opening sampled E_j mean  40672.4 column max mean  49400.3 sample max    52774 | raw excess (C(E_j)/U-a_j)_+ mean      0.0 ppm, worst column       0.0 ppm | mean_j C(E_j)/U 0.1125
+scatter56_s0 samples 4000 L2 overflow fraction 0.0000
+  low    column mean: average   9631.5 max   9661.0 | sd average  560.8 | sample max    12457
+  middle column mean: average   9577.7 max   9626.0 | sd average  560.0 | sample max    12562
+  high   column mean: average    158.6 max    177.1 | sd average   15.4 | sample max      258
+  low+middle+high mean  19367.8 column max mean  19427.1 sample max    23389
+  opening cap     E_j mean  44342.8 column max mean  50182.1 sample max    53034 | raw excess (C(E_j)/U-a_j)_+ mean      0.0 ppm, worst column       4.3 ppm | mean_j C(E_j)/U 0.2094
+  opening sampled E_j mean  44342.9 column max mean  50175.9 sample max    53457 | raw excess (C(E_j)/U-a_j)_+ mean      0.0 ppm, worst column       4.3 ppm | mean_j C(E_j)/U 0.2098
+equal-one_s0 samples 4000 L2 overflow fraction 0.0000
+  low    column mean: average   9632.0 max   9668.8 | sd average  560.9 | sample max    12519
+  middle column mean: average   9629.6 max   9657.4 | sd average  560.8 | sample max    12310
+  high   column mean: average    226.6 max    235.0 | sd average   20.7 | sample max      342
+  low+middle+high mean  19488.3 column max mean  19531.0 sample max    23414
+  opening cap     E_j mean  44503.8 column max mean  50122.9 sample max    53741 | raw excess (C(E_j)/U-a_j)_+ mean      0.0 ppm, worst column       0.0 ppm | mean_j C(E_j)/U 0.2189
+  opening sampled E_j mean  44503.9 column max mean  50124.8 sample max    53761 | raw excess (C(E_j)/U-a_j)_+ mean      0.0 ppm, worst column       7.7 ppm | mean_j C(E_j)/U 0.2193
+equal-extreme_s0 samples 4000 L2 overflow fraction 0.0000
+  low    column mean: average   9632.0 max   9661.2 | sd average  560.6 | sample max    12431
+  middle column mean: average   9629.3 max   9652.2 | sd average  560.3 | sample max    12378
+  high   column mean: average    226.9 max    237.1 | sd average   20.7 | sample max      351
+  low+middle+high mean  19488.2 column max mean  19519.0 sample max    23545
+  opening cap     E_j mean  44385.1 column max mean  50201.9 sample max    52945 | raw excess (C(E_j)/U-a_j)_+ mean      2.0 ppm, worst column     938.3 ppm | mean_j C(E_j)/U 0.2119
+  opening sampled E_j mean  44385.2 column max mean  50198.6 sample max    53601 | raw excess (C(E_j)/U-a_j)_+ mean      2.0 ppm, worst column     938.3 ppm | mean_j C(E_j)/U 0.2123
+row-one_s1 samples 4000 L2 overflow fraction 0.0000
+  low    column mean: average   9632.1 max   9660.1 | sd average  561.1 | sample max    12371
+  middle column mean: average   9142.6 max   9390.4 | sd average  553.7 | sample max    12200
+  high   column mean: average     97.3 max    119.2 | sd average   12.1 | sample max      175
+  low+middle+high mean  18872.0 column max mean  19131.4 sample max    23083
+  opening cap     E_j mean  40205.4 column max mean  51411.2 sample max    54164 | raw excess (C(E_j)/U-a_j)_+ mean   1580.6 ppm, worst column  237371.8 ppm | mean_j C(E_j)/U 0.1083
+  opening sampled E_j mean  40045.3 column max mean  49405.8 sample max    52864 | raw excess (C(E_j)/U-a_j)_+ mean      0.4 ppm, worst column     196.9 ppm | mean_j C(E_j)/U 0.0988
+row-one_s2 samples 4000 L2 overflow fraction 0.0000
+  low    column mean: average   9631.9 max   9656.1 | sd average  561.0 | sample max    12384
+  middle column mean: average   9143.7 max   9395.9 | sd average  553.9 | sample max    12047
+  high   column mean: average     97.4 max    119.3 | sd average   12.1 | sample max      180
+  low+middle+high mean  18873.1 column max mean  19125.6 sample max    23064
+  opening cap     E_j mean  40169.8 column max mean  51752.6 sample max    54380 | raw excess (C(E_j)/U-a_j)_+ mean   2589.2 ppm, worst column  287041.3 ppm | mean_j C(E_j)/U 0.1082
+  opening sampled E_j mean  40007.1 column max mean  50532.1 sample max    53529 | raw excess (C(E_j)/U-a_j)_+ mean      0.0 ppm, worst column       0.0 ppm | mean_j C(E_j)/U 0.0975
+row-one_s3 samples 4000 L2 overflow fraction 0.0000
+  low    column mean: average   9631.8 max   9657.6 | sd average  561.0 | sample max    12860
+  middle column mean: average   9150.9 max   9410.0 | sd average  553.6 | sample max    12511
+  high   column mean: average     97.8 max    122.1 | sd average   12.1 | sample max      178
+  low+middle+high mean  18880.5 column max mean  19134.4 sample max    23077
+  opening cap     E_j mean  40210.2 column max mean  51509.8 sample max    55149 | raw excess (C(E_j)/U-a_j)_+ mean   2885.0 ppm, worst column  251552.3 ppm | mean_j C(E_j)/U 0.1097
+  opening sampled E_j mean  40033.5 column max mean  49266.1 sample max    52629 | raw excess (C(E_j)/U-a_j)_+ mean      0.0 ppm, worst column       0.0 ppm | mean_j C(E_j)/U 0.0977
+row-one_s4 samples 4000 L2 overflow fraction 0.0000
+  low    column mean: average   9631.6 max   9657.2 | sd average  560.8 | sample max    12761
+  middle column mean: average   9150.2 max   9394.5 | sd average  554.4 | sample max    12000
+  high   column mean: average     97.8 max    120.0 | sd average   12.1 | sample max      178
+  low+middle+high mean  18879.6 column max mean  19144.0 sample max    22866
+  opening cap     E_j mean  40147.2 column max mean  51816.1 sample max    54732 | raw excess (C(E_j)/U-a_j)_+ mean   2136.6 ppm, worst column  296899.5 ppm | mean_j C(E_j)/U 0.1067
+  opening sampled E_j mean  39981.2 column max mean  49453.2 sample max    52708 | raw excess (C(E_j)/U-a_j)_+ mean      0.0 ppm, worst column       0.0 ppm | mean_j C(E_j)/U 0.0962
+column-one_s1 samples 4000 L2 overflow fraction 0.0000
+  low    column mean: average   9632.1 max   9656.9 | sd average  561.2 | sample max    12339
+  middle column mean: average   9577.8 max   9609.8 | sd average  559.8 | sample max    12455
+  high   column mean: average    158.3 max    166.3 | sd average   15.4 | sample max      249
+  low+middle+high mean  19368.1 column max mean  19407.7 sample max    23205
+  opening cap     E_j mean  39322.0 column max mean  45438.3 sample max    48418 | raw excess (C(E_j)/U-a_j)_+ mean      0.0 ppm, worst column       0.0 ppm | mean_j C(E_j)/U 0.0692
+  opening sampled E_j mean  39319.3 column max mean  45440.5 sample max    48461 | raw excess (C(E_j)/U-a_j)_+ mean      0.0 ppm, worst column       0.0 ppm | mean_j C(E_j)/U 0.0693
+column-one_s4 samples 4000 L2 overflow fraction 0.0000
+  low    column mean: average   9631.8 max   9655.6 | sd average  561.4 | sample max    12465
+  middle column mean: average   9579.6 max   9610.0 | sd average  560.6 | sample max    12427
+  high   column mean: average    159.0 max    166.9 | sd average   15.4 | sample max      249
+  low+middle+high mean  19370.4 column max mean  19421.5 sample max    23067
+  opening cap     E_j mean  39348.2 column max mean  45890.4 sample max    48689 | raw excess (C(E_j)/U-a_j)_+ mean      0.0 ppm, worst column       0.0 ppm | mean_j C(E_j)/U 0.0696
+  opening sampled E_j mean  39345.6 column max mean  45887.4 sample max    48757 | raw excess (C(E_j)/U-a_j)_+ mean      0.0 ppm, worst column       0.0 ppm | mean_j C(E_j)/U 0.0698
+classzero0_s1 samples 4000 L2 overflow fraction 0.0000
+  low    column mean: average   9632.3 max   9664.2 | sd average  560.1 | sample max    12567
+  middle column mean: average   9409.9 max   9643.4 | sd average  557.5 | sample max    12408
+  high   column mean: average    166.7 max    209.1 | sd average   16.4 | sample max      297
+  low+middle+high mean  19208.9 column max mean  19479.8 sample max    23598
+  opening cap     E_j mean  44156.5 column max mean  50409.0 sample max    53908 | raw excess (C(E_j)/U-a_j)_+ mean      0.1 ppm, worst column      29.7 ppm | mean_j C(E_j)/U 0.2007
+  opening sampled E_j mean  44156.6 column max mean  50400.6 sample max    53849 | raw excess (C(E_j)/U-a_j)_+ mean      0.1 ppm, worst column      29.7 ppm | mean_j C(E_j)/U 0.2010
+classzero0_s4 samples 4000 L2 overflow fraction 0.0000
+  low    column mean: average   9631.6 max   9658.0 | sd average  560.4 | sample max    12424
+  middle column mean: average   9410.0 max   9648.1 | sd average  556.9 | sample max    12772
+  high   column mean: average    166.6 max    210.2 | sd average   16.3 | sample max      301
+  low+middle+high mean  19208.2 column max mean  19486.1 sample max    23316
+  opening cap     E_j mean  44200.3 column max mean  49778.2 sample max    53055 | raw excess (C(E_j)/U-a_j)_+ mean      0.0 ppm, worst column      19.0 ppm | mean_j C(E_j)/U 0.2022
+  opening sampled E_j mean  44200.4 column max mean  49782.8 sample max    53148 | raw excess (C(E_j)/U-a_j)_+ mean      0.0 ppm, worst column      19.0 ppm | mean_j C(E_j)/U 0.2025

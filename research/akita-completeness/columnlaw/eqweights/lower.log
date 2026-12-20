@@ -1,0 +1,16 @@
+73 blocks; counts by level [5, 11, 5, 7, 7, 7, 7, 7, 7, 7, 3, 0]
+block formula against the direct sum over all q words, one (t, k): 0.196759124 and 0.196759124 (the direct sum carries rounding error near 1e-7 per term)
+point 0: 250 (a, word) samples, mean log2 of the multiplier found = -2.2647
+point 1: 250 (a, word) samples, mean log2 of the multiplier found = -2.2562
+point 2: 250 (a, word) samples, mean log2 of the multiplier found = -2.2691
+point 3: 250 (a, word) samples, mean log2 of the multiplier found = -2.3751
+all 1000 samples: mean log2 F >= -2.2913 (standard error 0.0204); mean log2 of the Lemma 1 bound = -0.8642; largest found/bound = 0.8476
+point.md section 5.3 assumed -0.42 per digit variable, that is -4.62 per word
+   6 active images =  96 words = 1056 digit variables: Jensen lower bound Gamma >= 2^-92; first-moment bound of the note (Q-1)W(0) = 2^47
+   8 active images = 128 words = 1408 digit variables: Jensen lower bound Gamma >= 2^-165; first-moment bound of the note (Q-1)W(0) = 2^20
+  11 active images = 176 words = 1936 digit variables: Jensen lower bound Gamma >= 2^-275; first-moment bound of the note (Q-1)W(0) = 2^-20
+  12 active images = 192 words = 2112 digit variables: Jensen lower bound Gamma >= 2^-312; first-moment bound of the note (Q-1)W(0) = 2^-34
+  16 active images = 256 words = 2816 digit variables: Jensen lower bound Gamma >= 2^-459; first-moment bound of the note (Q-1)W(0) = 2^-87
+  20 active images = 320 words = 3520 digit variables: Jensen lower bound Gamma >= 2^-605; first-moment bound of the note (Q-1)W(0) = 2^-141
+  22 active images = 352 words = 3872 digit variables: Jensen lower bound Gamma >= 2^-679; first-moment bound of the note (Q-1)W(0) = 2^-168
+aligned point rho_t = r_t/(1+r_t), r_t = 8^(2^t): beta_h = 8^h beta_0 for all 256 h (checked in F_q); a random word there has |Phi(a, k)| = 1.000000000000 at k = -t_0, with 6 of its 11 phases further than 1/32 from every multiple of 1/8
