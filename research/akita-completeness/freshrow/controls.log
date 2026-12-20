@@ -1,0 +1,6 @@
+orthogonality checks 2352 fixed zero tape gives one image
+two independent projections, one rejected pair, exact support threshold 3
+two duplicated pairs per row, 650 distinct, retained 18
+period 300: no isolated row, too few disjoint coordinates for the full window
+parity support 9 preserves degree 8, support 8 can change it
+all dense dimensions 1 through 140, low-support failure retained

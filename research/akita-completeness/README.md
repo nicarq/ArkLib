@@ -2,6 +2,10 @@
 
 Private research record. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## Block 14 with dependent images
+
+The [new comparison](freshrow/README.md) removes the cap on exposed rank. One opening row with 18 images left after two projections suffices for a 17 parts per billion upper bound on reaching L2 with a large block-14 score. A second argument treats relations spread across many rows. For arbitrary fixed requests the bound still charges the probability of dependence among at most eight output words, along with the remaining L3 score. The full completeness claim is open.
+
 ## Frequency under the shared setup
 
 The [L3 frequency bounds](sharedtail/README.md) separate the probability of a trial miss from the remaining source and image costs. The [block-14 calculation](sharedtail/block14.md) controls ten more images jointly for roots satisfying an explicit rank test. The [review](sharedtail/review.md) corrects the earlier digit layout, rules out two proposed L4 arrays and checks the terminal bit budget. An unconditional pass rate for arbitrary roots remains open.

@@ -1,0 +1,31 @@
+word corners 512 millibits per atom 96 96 96 96 96 96 96 93 71
+interior sizes [(22, 19), (23, 11)] millibits per image 13376
+variance 113293440 grid polynomial mean 3954458043838923861143698884989280 denominator 241075001795359538229769419906235760640000
+zero score -1155840 residual threshold 2347000
+reference upper ppb 17
+one row: retained images, reached joint upper ppb
+16 2170266
+17 281
+18 17
+19 17
+20 17
+21 17
+22 17
+23 17
+30 rows: kept each, minimum supporting rows, cutoff exponent, reached joint upper ppb
+13 24 5 21
+14 8 13 17
+15 4 26 17
+16 3 35 17
+17 2 52 17
+dense: d, supporting rows, reached joint upper ppb
+20 30 17
+70 27 17
+100 26 17
+120 25 17
+125 25 17
+130 25 18
+135 24 19
+140 24 20
+141 24 1021
+rank-independent residual threshold 2347000 additional ppb 43

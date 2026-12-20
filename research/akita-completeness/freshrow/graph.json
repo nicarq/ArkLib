@@ -1,0 +1,62 @@
+{
+  "snapshot": "dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6",
+  "coverage": {
+    "cohort": "superneo-plus-recent-iacr-12000-v1",
+    "papers": 12001,
+    "claims": 344782,
+    "status": "research preview"
+  },
+  "ranking": {
+    "method": "bm25+denseon+graph",
+    "rrf_k": 60,
+    "candidates_per_method": 100,
+    "starting_claims": 50,
+    "reserved_graph_papers": 0
+  },
+  "read": [
+    {
+      "rank": 3,
+      "id": "2025/1809",
+      "route": "matched_claim",
+      "title": "On the Security of Linear Secret Sharing with General Noisy Side-Channel Leakage",
+      "source_url": "https://eprint.iacr.org/2025/1809",
+      "pdf_sha256": "36cc8f9a29c523e421c672643f693d7405bd9ef24eb364d279a9e83c688197ea",
+      "query": "arbitrary linear leakage of local functions of independent sources Fourier entropy additive characters partial independence",
+      "claim_id": "ff06be681dcfedf33247b21f0f7249aa4f9cfcf187d0b466df26cb34a46655f6",
+      "page_url": "http://192.168.1.112:8765/v1/papers/2025/1809/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=5"
+    },
+    {
+      "rank": 4,
+      "id": "2026/2571",
+      "route": "matched_claim",
+      "title": "A Spectral Theory of Local-to-Global Leakage",
+      "source_url": "https://eprint.iacr.org/2026/2571",
+      "pdf_sha256": "69e69fc08579c63fd2e9b9f07cf2c5e1388dfecd7cf65125c2dde898c93a55ca",
+      "query": "arbitrary linear leakage of local functions of independent sources Fourier entropy additive characters partial independence",
+      "claim_id": "28e287c01de08235c1c482d1a238b20af5f976648feaf38580d619cfe2380447",
+      "page_url": "http://192.168.1.112:8765/v1/papers/2026/2571/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=8"
+    },
+    {
+      "rank": 4,
+      "id": "2025/1080",
+      "route": "matched_claim",
+      "title": "Leftover Hash Lemma(s) Over Cyclotomic Rings",
+      "source_url": "https://eprint.iacr.org/2025/1080",
+      "pdf_sha256": "02cac559d3eff9030f4b1ea3b76b9f3394323f0426414e7c2fe4e1a565cffded",
+      "query": "two-source extractors inner product collision probability large spectrum leftover hash lemma dependences",
+      "claim_id": "f8a82536c552a07945bbcec7e9983b85c7fb1a09cc2ab3097ff55e5baa612832",
+      "page_url": "http://192.168.1.112:8765/v1/papers/2025/1080/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=20"
+    },
+    {
+      "rank": 9,
+      "id": "2026/1664",
+      "route": "matched_claim",
+      "title": "Deterministic Partial Algorithms for Matrix-Space Conjugacy over Finite Fields",
+      "source_url": "https://eprint.iacr.org/2026/1664",
+      "pdf_sha256": "75a9ecd4c07d49538b9120cab4cdee52157d8298bcccae61b10d75aa3d9115ee",
+      "query": "entropy compression counting image projection of linear maps finite fields rank deficient small alphabet polynomial",
+      "claim_id": "df167c32288e3dae80d23ac195ba44898737f24a09f7537c87f1d8262c30143e",
+      "page_url": "http://192.168.1.112:8765/v1/papers/2026/1664/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=6"
+    }
+  ]
+}
