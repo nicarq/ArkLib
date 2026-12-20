@@ -1,0 +1,4 @@
+F5 omitted slot cases 605 with a unique completion 601
+72 repeated coordinates, only 8 free residues, tested every extra coordinate
+sparse root 448 of 1024 active, one common coordinate, four live rows per late window
+cyclic minors 167959 all row and residue subsets, expansion cross-check to size 3

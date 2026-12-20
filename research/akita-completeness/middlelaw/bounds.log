@@ -1,0 +1,13 @@
+block 23 observed 82 row widths [24, 25, 24] split 3
+block 24 observed 210 row widths [24, 24, 24, 24, 24, 24, 25, 24, 24] split 7
+block 25 observed 210 row widths [24, 24, 25, 24, 24, 24, 24, 24, 24] split 7
+block 26 observed 210 row widths [24, 25, 24, 24, 24, 25, 24, 24, 24] split 8
+block 27 observed 211 row widths [24, 24, 24, 24, 25, 24, 24, 24, 25] split 7
+block 28 observed 211 row widths [25, 24, 24, 24, 24, 24, 24, 25, 24] split 7
+largest support cap and r,t,d,j (246, 376, 4, 2, 2)
+maximum certified observation deficits, block 23 / blocks 24-28: 19 5
+least excess of variable occurrences over the pivot allowance 17
+mixed window, two crowding costs 33 16 slack 5
+paid completion trials 1188 one-slot trials 278520 minor trials 132
+uncovered mass on certified windows < 2^-2036 on the earlier good event
+with earlier comparison exceptions < 2^-2035, including weighted bias < 2^-160

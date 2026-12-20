@@ -1,0 +1,51 @@
+{
+  "snapshot": "dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6",
+  "coverage": {
+    "cohort": "superneo-plus-recent-iacr-12000-v1",
+    "papers": 12001,
+    "claims": 344782,
+    "status": "research preview"
+  },
+  "ranking": {
+    "method": "bm25+denseon+graph",
+    "rrf_k": 60,
+    "candidates_per_method": 100,
+    "starting_claims": 50,
+    "reserved_graph_papers": 0
+  },
+  "read": [
+    {
+      "rank": 1,
+      "id": "2026/2617",
+      "route": "matched_claim",
+      "title": "Mutual Correlated Agreement and List-Decoding: Improvements and Separations",
+      "source_url": "https://eprint.iacr.org/2026/2617",
+      "pdf_sha256": "1357b30057065b369e33d6d645011bacc48317d6f97c7900b2bb656670b7b91b",
+      "query": "random linear codes rank deficient matrices finite alphabet probability counting low dimensional subspaces list recovery",
+      "claim_id": "50ac5a3bd6b52d4391cf8d3a005323aca0460c4cb3ffdc08f07437b526c948cf",
+      "page_url": "http://192.168.1.112:8765/v1/papers/2026/2617/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=30"
+    },
+    {
+      "rank": 2,
+      "id": "2024/1810",
+      "route": "matched_claim",
+      "title": "Linear Proximity Gap for Linear Codes within the 1.5 Johnson Bound",
+      "source_url": "https://eprint.iacr.org/2024/1810",
+      "pdf_sha256": "bdab46f002f81deb4197cf39e90145c5e77570cf4c9c6fa1e545f75841fd6720",
+      "query": "random linear codes rank deficient matrices finite alphabet probability counting low dimensional subspaces list recovery",
+      "claim_id": "b8115681c52595a5da8ede042b6c6b055262ff15e02d38f580a236ed953adfd4",
+      "page_url": "http://192.168.1.112:8765/v1/papers/2024/1810/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=10"
+    },
+    {
+      "rank": 1,
+      "id": "2025/2054",
+      "route": "matched_claim",
+      "title": "Optimal Proximity Gaps for Subspace-Design Codes and (Random) Reed-Solomon Codes",
+      "source_url": "https://eprint.iacr.org/2025/2054",
+      "pdf_sha256": "a8cd5d6672044e51ee2e81c12e32da793842fbab68ab0c6e56c7a58bb14ecc6b",
+      "query": "local list recovery structured random linear code puncturings low rank projection dimension average radius",
+      "claim_id": "47b392a72dbe51d6f0e0ef7e764c7506b22d0a039990155f2396e43c9e885599",
+      "page_url": "http://192.168.1.112:8765/v1/papers/2025/2054/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=20"
+    }
+  ]
+}

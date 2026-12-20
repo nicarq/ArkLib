@@ -2,6 +2,10 @@
 
 Private research record. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## Frequency of uncovered intermediate ranks
+
+The [new input tests](middlelaw/README.md) bound the reached probability of an uncovered position in the certified T1 windows by $2^{-2036}$ on the earlier good event. They cover arbitrary repeated coordinate choices with all earlier rows active, near-full earlier observations and some sparse or correlated inputs. Uncertified windows still require a probability bound. [The source review](middlelaw/sources.md) records the new Graphify search and the recheck of all five Lean repositories.
+
 ## Twelve-word laws on the shared setup
 
 The [six T1 windows](reverse/README.md) account for 36 of the 160 residual L3 images. For every fixed root the new tests cover zero rank after the first observation and several cases with strong setup reuse. When the relevant T0 rows avoid the first 256 setup entries, all 36 positions pass the comparison outside the counted exceptions. The [remaining event](reverse/README.md#what-follows) for general roots, the other 124 positions and the response cost remain open. The [source review](reverse/sources.md) covers the latest five repository revisions checked for this calculation.
