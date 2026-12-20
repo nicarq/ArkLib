@@ -1,0 +1,46 @@
+r 2 normal counts 11 13/4 1/112
+r 3 normal counts 111 589/32 3/112
+r 4 normal counts 1111 1629/16 51/448
+case universal incidences in billionths 630858 3845253 25291286 647755 4051249 34333
+case universal costs in millionths 0 0 241357 25779508 2242769341
+case quadratic incidences in billionths 197373 1255357 10770845 202660 1322608 11209
+case quadratic costs in millionths 0 0 76200 8352314 912264495
+case 4 incidences in billionths 93534 943840 9446896 96039 994403 8428
+case 4 costs in millionths 0 0 36637 5790063 772936426
+case 6 incidences in billionths 273 2753 27548 281 2900 25
+case 6 costs in millionths 0 0 1104 36826 3250967
+case 8 incidences in billionths 1 9 81 1 9 1
+case 8 costs in millionths 0 0 1001 20050 1006564
+tariff band, jumps, budgets at 296 800 1557 1 24325 1737.1531 1638.7125 1301.8949
+common point and Fourier loss below one ppb
+parity fourth power, least binary rank, norm, union bits 129400 16 19 64
+bytes, price steps, cell limit, probability grid 73231 2851 14336 481
+whole, previous 509242680720 509958579976
+whole, previous 509242680720 509958579976
+tariff band, jumps, budgets at 296 800 1557 0 14585 1757.3276 1608.4278 1232.0562
+tariff band, jumps, budgets at 296 800 1557 2 14620 1641.0054 1500.6991 1126.1946
+tariff band, jumps, budgets at 296 800 1557 3 14620 1640.8709 1498.338 1124.1524
+pairs even False base 4235387 187483 rates (0, 48972, 5374, 266, 33) (0, 49783, 5462, 270, 34)
+pairs even False case universal direct 4317553 response 272016 plus reserve 3976858
+pairs even False case quadratic direct 4268123 response 221172 plus reserve 3926014
+pairs even False case 4 direct 4262631 response 215527 plus reserve 3920369
+pairs even False case 6 direct 4235511 response 187610 plus reserve 3892452
+pairs even False case 8 direct 4235431 response 187529 plus reserve 3892371
+pairs even True base 3871174 136532 rates (0, 45954, 5119, 265, 33) (0, 46715, 5203, 269, 34)
+pairs even True case universal direct 3953253 response 220977 plus reserve 3925819
+pairs even True case quadratic direct 3903883 response 170193 plus reserve 3875035
+pairs even True case 4 direct 3898403 response 164561 plus reserve 3869403
+pairs even True case 6 direct 3871297 response 136659 plus reserve 3841501
+pairs even True case 8 direct 3871218 response 136577 plus reserve 3841419
+triple even False base 3037354 27377 rates (0, 37440, 4698, 217, 33) (0, 38056, 4775, 220, 34)
+triple even False case universal direct 3118094 response 110456 plus reserve 3815298
+triple even False case quadratic direct 3069630 response 60596 plus reserve 3765438
+triple even False case 4 direct 3064290 response 55106 plus reserve 3759948
+triple even False case 6 direct 3037475 response 27501 plus reserve 3732343
+triple even False case 8 direct 3037397 response 27421 plus reserve 3732263
+triple even True base 2770450 18173 rates (0, 35031, 4481, 216, 33) (0, 35607, 4554, 219, 34)
+triple even True case universal direct 2851112 response 101173 plus reserve 3806015
+triple even True case quadratic direct 2802701 response 51367 plus reserve 3756209
+triple even True case 4 direct 2797372 response 45888 plus reserve 3750730
+triple even True case 6 direct 2770571 response 18297 plus reserve 3723139
+triple even True case 8 direct 2770493 response 18217 plus reserve 3723059

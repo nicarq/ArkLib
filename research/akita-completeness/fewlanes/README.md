@@ -10,6 +10,10 @@ all 4,096 attempts there. The direct exhaustion bound already includes
 the response. These are joint probabilities or expectations with the
 original reach mass.
 
+[Lane rank at least two](../twoextension/README.md) suffices for a bound
+at all twenty periods. A [determinant test](rank_two.md) gives a
+stronger result for 58 of 64 relative shifts of two monomials.
+
 ## Results on fixed inputs
 
 All entries below are upper bounds in parts per billion. The

@@ -2,6 +2,10 @@
 
 Private research record. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## Two independent lanes
+
+For identical rows of [lane rank at least two](twoextension/README.md) at the twenty listed periods and any fixed ordinary query, the expected response charge is at most **275,445 parts per billion** and joint L3 exhaustion is at most **0.003967651**. For [either sign on each of sixteen repeating rows](twoextension/README.md#signed-inputs), the corresponding bounds are **285,111** and **0.003976533** on sixteen of those periods. The [two-lane test](fewlanes/rank_two.md) can lower both charges. The proof counts the incidence of deficient opening directions. It preserves the 73,231-byte schedule.
+
 ## The original response with either row sign
 
 For [each sign pattern repeating after 16 rows](signedcopies/rows.md) and 16 admitted digit periods, the original response costs at most **257,651 parts per billion** and joint L3 exhaustion at most **0.003950147** under the rank-three lane condition. The signed versions of the example family at ranks 0–15 cost **29,538 parts per billion** and **0.003730913**. These estimates apply at every ordinary query with the same schedule.

@@ -1,0 +1,5 @@
+'AkitaLanes.conjugate' depends on axioms: [propext, Quot.sound]
+'AkitaLanes.pullback' depends on axioms: [propext, Quot.sound]
+'AkitaLanes.determinant' depends on axioms: [propext, Quot.sound]
+'AkitaLanes.expand' depends on axioms: [propext, Quot.sound]
+'AkitaLanes.zero_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
