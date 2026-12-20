@@ -2,6 +2,10 @@
 
 Private research record. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## All sign patterns of period dividing 16
+
+For [signed copies repeating every 16 rows](signedcopies/sixteen.md) outputs 0–3 of block 29 admit separate half comparisons when the digit columns have period 1 through 19, 32, 64 or 128. They also hold for support in at most 27 consecutive columns starting at or above 256. The [enumeration](signedcopies/sixteen.log) covers all signs, using negation symmetry. The block 29 selected loss is below $2^{-90}$.
+
 ## A comparison for each of the five longer periods
 
 [The cyclic rank proof](cyclic29/README.md) covers identical nonzero rows of digit periods 24, 28, 32, 36 and 40. The first three have all 300 whole comparisons. For the last two, only one output uses separate halves. The block 29 loss is below $2^{-83}$ in selected mass. [Lean](cyclic29/Orbit.lean) verifies the cyclic identity. The separate [finite computation](cyclic29/orbit.log) bounds the ranks over both large fields. The schedule is unchanged.
