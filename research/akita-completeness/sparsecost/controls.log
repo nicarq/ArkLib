@@ -1,0 +1,6 @@
+block 15 selected point and rank ppb 0.025694470485078225
+fallback upper four moments 1/1000 4766720 3620499456 64168119500800
+allow E0 False profiles 119 zero counts [6, 7, 8]
+allow E0 True profiles 119 zero counts [4, 5, 6, 7]
+ordinary opening moment bounds 1.0 0.00043887646017800306 157352.03464008306 4121008.226831299 74125400322.42911
+positive deviation factor and padded cubic error checked

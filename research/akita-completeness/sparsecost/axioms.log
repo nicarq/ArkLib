@@ -1,0 +1,6 @@
+'AkitaSparse.sides_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaSparse.sides_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaSparse.four_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaSparse.lift_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaSparse.lift_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaSparse.lift_four' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,19 @@
+parity fourth power, least binary rank, norm, union bits 129400 16 19 64
+bytes, price steps, cell limit, probability grid 73231 2851 14336 481
+whole, previous 509242680720 509958579976
+whole, previous 509242680720 509958579976
+tariff band, jumps, budgets at 296 800 1557 0 14585 1757.3276 1608.4278 1232.0562
+tariff band, jumps, budgets at 296 800 1557 1 24325 1737.1531 1638.7125 1301.8949
+tariff band, jumps, budgets at 296 800 1557 2 14620 1641.0054 1500.6991 1126.1946
+tariff band, jumps, budgets at 296 800 1557 3 14620 1640.8709 1498.338 1124.1524
+E0 nonzero False layouts 119
+direct 3251103 ppb, first interval start 486 empty blocks 13 18 19 20 21 22
+response 2973777 ppb, first interval start 486 empty blocks 13 18 19 20 21 22
+reference 1259690 ppb, first interval start 486 empty blocks 13 18 19 20 21 22
+combined 4233467 ppb, first interval start 486 empty blocks 13 18 19 20 21 22
+E0 nonzero True layouts 119
+direct 3306394 ppb, first interval start 486 empty blocks 18 19 20 21
+response 2549930 ppb, first interval start 486 empty blocks 18 19 20 21
+reference 1828875 ppb, first interval start 486 empty blocks 18 19 20 21
+combined 4378805 ppb, first interval start 486 empty blocks 18 19 20 21
+reverse integrations 345

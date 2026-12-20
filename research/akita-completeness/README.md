@@ -2,6 +2,10 @@
 
 Private research record. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## The original response with only a short interval of active columns
+
+For [signed copies with support in any 27 consecutive digit columns](sparsecost/README.md), the original expected response charge is at most **0.002973777**. The direct joint L3 exhaustion bound is **0.003306394**, including the response. This covers every ordinary query and all 256 sign patterns repeated after eight rows, with no lane-rank condition. The four earlier low cells [share the same setup](sparsecost/sources.md). The [empty-block comparison](sparsecost/pricing.md) allows a single occupied column anywhere in the input.
+
 ## Two independent lanes
 
 For identical rows of [lane rank at least two](twoextension/README.md) at the twenty listed periods and any fixed ordinary query, the expected response charge is at most **275,445 parts per billion** and joint L3 exhaustion is at most **0.003967651**. For [either sign on each of sixteen repeating rows](twoextension/README.md#signed-inputs), the corresponding bounds are **285,111** and **0.003976533** on sixteen of those periods. The [two-lane test](fewlanes/rank_two.md) can lower both charges. The proof counts the incidence of deficient opening directions. It preserves the 73,231-byte schedule.
