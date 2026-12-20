@@ -1,0 +1,8 @@
+order 2 direct low cubes 1305 strict bounds 1138
+conditional one-digit histograms checked 128
+order 3 direct low cubes 1305 strict bounds 1264
+conditional one-digit histograms checked 128
+high residue wrap lists with multiplicities 61440
+small-field wrap and digit identities 2880080
+both independent vertex lists for each order and four composite or prime sizes
+integer root ceilings, split stride and error numerators checked

@@ -1,0 +1,4 @@
+'AkitaChord.chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaChord.harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaChord.segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaChord.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]

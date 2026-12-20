@@ -1,0 +1,10 @@
+# Sources checked for the directional comparison
+
+The [earlier search of the five formal mathematics repositories](../affine/sources.md#formal-mathematics) records the revisions and declarations used to check the finite Fourier conventions. These proofs use Mathlib and the local [finite derivative inequality](../residualrank/Derivative.lean).
+
+The local IACR catalog contained 28,217 records. Graphify covered 12,001 papers and 344,782 claims at snapshot `dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6`. On 2026-12-20 two graph searches for digit sums under shifts and for correlated linear combinations returned 20 and 25 entries. A hybrid search for Gowers norms of digit sequences and a DenseOn search for concentration of projections each returned 20. Two observations from the graph results were checked against the pages below. None of the numerical bounds here use results from these papers.
+
+* [Leakage-Resilient Extractors against Number-on-Forehead Protocols](https://eprint.iacr.org/2025/1126), [local page 6](http://192.168.1.112:8765/v1/papers/2025/1126/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=6). Footnote 8 discusses directional affine extractors and Gowers norms against low-degree binary polynomials. Here each direction is a subspace on an odd-order group. The single-digit estimate has to include the carries.
+* [Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections](https://eprint.iacr.org/2026/2146), [local page 4](http://192.168.1.112:8765/v1/papers/2026/2146/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=4). The stated concentration argument uses linear combinations of Rademacher variables. It does not give the needed conditional law for the shared setup. The [local moment argument](README.md#matched-setup-entries) averages over each matched pair before early selection.
+
+The respective SHA-256 digests of the PDFs are `4452d66b26dafcf31188210cee2548b5cad579fe7a345329c5cb6bf8930bf67e` and `7ab7fb91cc76514cd78692dc2b271e86033dbb10a3dbdee40c8e3c880fc52b93`.

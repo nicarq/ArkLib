@@ -1,0 +1,5 @@
+'AkitaProjection.pair_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaProjection.optimize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaProjection.geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaProjection.alias_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaProjection.scalar_cost' depends on axioms: [propext, Classical.choice, Quot.sound]

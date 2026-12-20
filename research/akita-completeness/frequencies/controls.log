@@ -1,0 +1,5 @@
+table checks 524288 sine samples and 393216 interior points per bound
+integer coefficient checks against complete digit arrays 42
+small period 16 mass 320 curvature sum 3614368
+small period 256 mass 7776 curvature sum 419633056
+positive frequencies near cell boundaries and poles 372

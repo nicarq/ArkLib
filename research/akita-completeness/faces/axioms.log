@@ -1,0 +1,7 @@
+'AkitaDirections.energy_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaDirections.energy_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaDirections.Groups.derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaDirections.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaDirections.final_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaDirections.next_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaDirections.directional_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

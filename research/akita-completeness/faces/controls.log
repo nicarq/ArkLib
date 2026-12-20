@@ -1,0 +1,10 @@
+base 4 order 3 tuples 4 rejected 0
+base 4 order 4 tuples 8 rejected 0
+base 8 order 5 tuples 256 rejected 990
+base 8 order 6 tuples 1024 rejected 62907
+base 8 order 7 tuples 4096 rejected 261917
+base 16 order 5 tuples 4096 rejected 3318
+direct cubes 625 oriented successes 329
+direct cubes 14641 oriented successes 5937
+direct cubes 3125 oriented successes 1845
+orders 3 to 5 match direct control counts

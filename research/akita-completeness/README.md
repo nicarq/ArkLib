@@ -2,6 +2,10 @@
 
 Private research record. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## When interiors share directions
+
+[The mixed-direction estimate](faces/README.md) treats interior products that can move on either sign. [A separate offset estimate](paired/README.md) treats one moving sign, including a pair of interiors with a nonmonomial ratio. [Monomial directions](monomial/README.md) and [five moving halves](five/five.md) have their own comparisons. [The new Fourier bound](frequencies/README.md) lowers the [L3 reference charge](faces/price.md) to 3,899,687 parts per billion. The actual missed costs and the response expectation still need bounds.
+
 ## Ranks zero through eight and the response cost
 
 [The new L3 estimate](residualrank/README.md) leaves 100,309 parts per billion for the unresolved costs under the 0.004 diagnostic. A rank-zero miss requires at least six live products. At positive rank all remaining variation must be determined by the interiors, and the earlier rank-eight example is covered. [Pooling the response](residualrank/response.md) also reduces the multiplier for the raw excess from seven to five. The miss prices, other image excesses and response expectation remain unbounded in general. The schedule is unchanged.
