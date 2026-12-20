@@ -1,0 +1,7 @@
+both digit orientations invert, centered extremes and all local carries checked
+all 40 geometries allow every initial big column as a seed
+block 6 high coordinates omitted 0
+block 7 high coordinates omitted 255
+plane-first B bits in 7 and 8 verified on all 65,536 placements
+adaptive linear list over a small field obeys constrained budget
+all rank ranges, both active-factor prices and point bound pass

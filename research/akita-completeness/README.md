@@ -2,6 +2,12 @@
 
 Private research record. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## Image comparisons for signed copies and for the last block
+
+[Signed copies of any one nonzero root row](signedcopies/body.md) have joint image comparisons in all blocks except 15 and 29. The selected loss on these 280 positions is below $2^{-63}$ even with arbitrary signs and no tail condition. This includes every position of the 104-image excess and the earlier 36 positions in the six T1 windows.
+
+[Additional comparisons for block 29](lastviews/README.md) keep the arbitrary-input reference at 0.003899826 and narrow the remaining missed charge. The [single-address condition](lastviews/address.md) removes all ten last-block positions, including on examples with 945 active rows and no active tail column. A missed comparison is still possible on other inputs.
+
 ## Pricing the actual carry on the high cells
 
 The [high-digit inequality](carriedcost/README.md) lowers the original expected response charge to **5,506 parts per billion** and the joint L3 exhaustion bound to **0.002844177** under the [split-block tests](fullcost/inputs.md). The stronger thirteen-block tests give **27 parts per billion** and **0.002202980**. The latter estimates apply at every ordinary query to each admitted table outside [the counted exception](earlywide/all.md), of ambient fraction below $2^{-147721}$. On the explicit family of 94,143,178,827 tables the bounds are 2,674 parts per billion and 0.002607944 at every ordinary query, or 12 and 0.002029979 at the zero query. The proof size remains 73,231 bytes.
