@@ -1,0 +1,9 @@
+block 23 observed 82 missing slots 6 pair width 48
+block 24 observed 210 missing slots 6 pair width 49
+block 25 observed 210 missing slots 6 pair width 49
+block 26 observed 210 missing slots 6 pair width 50
+block 27 observed 211 missing slots 17 pair width 49
+block 28 observed 211 missing slots 17 pair width 49
+feasible tuples by route {'high': 100308, 'whole': 6069228, 'mixed': 37, 'pair': 27}
+pair route by (d,t,smaller increment) {(3, 4, 1): 6, (4, 6, 2): 21} minimum gap 8
+minimum list slack in bits 2134

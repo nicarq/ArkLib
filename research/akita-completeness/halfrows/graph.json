@@ -1,0 +1,39 @@
+{
+  "query": "randomness extraction with correlated side information row sources convex combination of independent sources",
+  "snapshot": "dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6",
+  "coverage": {
+    "cohort": "superneo-plus-recent-iacr-12000-v1",
+    "papers": 12001,
+    "claims": 344782,
+    "status": "research preview"
+  },
+  "ranking": {
+    "method": "bm25+denseon+graph",
+    "rrf_k": 60,
+    "candidates_per_method": 100,
+    "starting_claims": 50,
+    "reserved_graph_papers": 0
+  },
+  "read": [
+    {
+      "rank": 2,
+      "id": "2026/066",
+      "title": "Complete Characterization of Randomness Extraction from DAG-Correlated Sources",
+      "route": "matched_claim",
+      "source_url": "https://eprint.iacr.org/2026/066",
+      "pdf_sha256": "0d921c676eb1416b7dba7d445992311ad2d258fc95468cfab5902f8aa19dbbc1",
+      "claim_id": "03e1d7b18bfbc4339f0114ad077d7b9c645e5d6aa933561f62a29e93041f6513",
+      "page_url": "http://192.168.1.112:8765/v1/papers/2026/066/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=6"
+    },
+    {
+      "rank": 5,
+      "id": "2023/409",
+      "title": "Multi-Instance Randomness Extraction and Security against Bounded-Storage Mass Surveillance",
+      "route": "matched_claim",
+      "source_url": "https://eprint.iacr.org/2023/409",
+      "pdf_sha256": "1f2d3a0583bfa63b56f98e88452c3f1adb9aa6941bf38003a5a245938eccb4c0",
+      "claim_id": "ca246ff952a8ce623d55f89277058e7ecb04864e640ab5a23edabbc5fd24726d",
+      "page_url": "http://192.168.1.112:8765/v1/papers/2023/409/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=5"
+    }
+  ]
+}

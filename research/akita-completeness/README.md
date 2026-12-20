@@ -2,6 +2,10 @@
 
 Private research record. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## Shared setup and recursive witness distributions
+
+The [140-image comparison](halfrows/README.md) uses 132 whole images and eight more priced by their two halves. Its L3 exhaustion bound is 0.003946938 plus the probability of exceeding the stated budget, which still reads 160 actual images and the source moments. [Recursive transport](halfrows/transport.md) bounds later events using one raw draw per fold with the original setup. For the 1% L3 and L4 diagnostic it suffices to bound two expected costs on that law by 0.003493047 in total. Neither their general bound nor the full completeness theorem is proved.
+
 ## L3 columns and L4 digit planes
 
 The [review and replay guide](columnlaw/review.md) separates the Lean comparisons, the 70-entry calculation and the remaining distribution claims. The [L4 sign count](l4scope/planes/planes.md#33-locked-cells) explains why a bound over arbitrary digit arrays would be too strong. The reachability of this array remains open.
