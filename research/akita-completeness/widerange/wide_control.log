@@ -1,0 +1,10 @@
+verified both energy grids
+tariff band, jumps, budgets at 296 800 1557 0 14585 1757.3276 1608.4278 1232.0562
+tariff band, jumps, budgets at 296 800 1557 1 24325 1737.1531 1638.7125 1301.8949
+tariff band, jumps, budgets at 296 800 1557 2 14620 1641.0054 1500.6991 1126.1946
+tariff band, jumps, budgets at 296 800 1557 3 14620 1640.8709 1498.338 1124.1524
+verified 53 False 2560 max early count 2
+verified 53 True 2560 max early count 2
+verified 88 False 2560 max early count 3
+verified 88 True 2560 max early count 3
+reverse checks 746

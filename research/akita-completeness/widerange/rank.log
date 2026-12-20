@@ -1,0 +1,11 @@
+minimum clean directions before four constraints 15
+width, maximum rows 42 2
+width, maximum rows 43 2
+width, maximum rows 44 3
+output, crossing pairs, independent slots 0 75 11
+output, crossing pairs, independent slots 1 35 11
+output, crossing pairs, independent slots 2 35 11
+output, crossing pairs, independent slots 3 64 11
+positive D, ell, zero D, bits 14841 75 13303 8192
+floor bit savings 507 248 1721 2081
+selected mass of outputs 0 through 3 below 2^-248

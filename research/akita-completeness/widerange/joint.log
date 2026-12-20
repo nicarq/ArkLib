@@ -1,0 +1,6 @@
+43 43 2 52
+53 38 3 52
+85 22 3 52
+88 20 4 53
+107 11 4 53
+periods dividing 16, late minor and 44 singleton comparisons, raw loss below 2^-380

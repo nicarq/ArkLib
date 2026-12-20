@@ -2,6 +2,10 @@
 
 Private research record. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## Wider intervals of active digit columns
+
+For [every interval of 88 consecutive columns](widerange/README.md) with signs repeating after eight rows, the expected response charge is at most **0.003029176** and joint L3 exhaustion at most **0.003354262**. For 53 consecutive columns with signs repeating after sixteen rows, the respective bounds are **0.003013234** and **0.003344680**. These allow every ordinary query and any nonempty active subset inside the interval. The direct calculation includes the response and uses separate half prices on 32 physical columns.
+
 ## All digit lanes on the listed periods
 
 For [all nonzero common rows on twenty digit periods](pairedlanes/README.md) and every ordinary query, the original expected response charge is at most **0.000625404**. The joint L3 exhaustion bound is **0.003092805**, including the response. Both bounds hold on sixteen of those periods with either sign on each of sixteen repeating rows. There is no lane-rank condition. The [rank obstruction](pairedlanes/readings.md) confines the exceptional fourth-order terms to weight 507/307,328. The opening calculation also [allows distinct root rows](pairedlanes/README.md#a-comparison-for-varying-rows) when the stated activity and other comparisons hold. The plan remains 73,231 bytes.

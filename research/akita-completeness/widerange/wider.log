@@ -1,0 +1,21 @@
+width 53 E0 nonzero False rows 47 guard 280548053168 11772223876 15563298675 18741809856 21605962201
+tariff band, jumps, budgets at 296 800 1557 0 14585 1757.3276 1608.4278 1232.0562
+tariff band, jumps, budgets at 296 800 1557 1 24325 1737.1531 1638.7125 1301.8949
+tariff band, jumps, budgets at 296 800 1557 2 14620 1641.0054 1500.6991 1126.1946
+tariff band, jumps, budgets at 296 800 1557 3 14620 1640.8709 1498.338 1124.1524
+row sets 118 deletions 16
+direct 2799861 ppb, first interval start 460 empty blocks 13 18 19 20 21 22
+response 3013234 ppb, first interval start 460 empty blocks 13 18 19 20 21 22
+width 53 E0 nonzero True rows 52 guard 352944603824 15471833993 20470734893 24681434756 28487781525
+row sets 118 deletions 14
+direct 3344680 ppb, first interval start 460 empty blocks 18 19 20 21
+response 2594667 ppb, first interval start 460 empty blocks 18 19 20 21
+width 88 E0 nonzero False rows 48 guard 280548053168 11772223876 15563298675 18741809856 21605962201
+row sets 117 deletions 16
+direct 2809104 ppb, first interval start 425 empty blocks 13 18 19 20 21 22
+response 3029176 ppb, first interval start 425 empty blocks 13 18 19 20 21 22
+width 88 E0 nonzero True rows 53 guard 352944603824 15471833993 20470734893 24681434756 28487781525
+row sets 117 deletions 14
+direct 3354262 ppb, first interval start 467 empty blocks 18 19 20 21
+response 2606069 ppb, first interval start 467 empty blocks 18 19 20 21
+price integrals 746

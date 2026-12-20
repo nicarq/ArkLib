@@ -1,0 +1,2 @@
+Counter({1: 31968, 2: 512, 3: 256, 4: 32})
+through column 255, loss below 2^-248 for 0..3
