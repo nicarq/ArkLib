@@ -1,0 +1,8 @@
+root matches, free corrections, ranks 15 52 10 10 10 10 10 10 10 10
+low cell offsets 528 512 544 528 512 544 528 512 544 528 512 544
+E1 rows, first full interior T1 subrow 16 48 80 1
+window starts 4 12 20 28 36 44 52 60 68 76 84 92 100
+twelve low probes selected below 2^-386
+three E1 probes selected below 2^-122
+T1 row 1 selected below 2^-65000
+thirteen window tests selected below 2^-317000

@@ -1,0 +1,19 @@
+C factor 983270775 rank 48 expanded determinant 1776840116
+C factor 3311696422 rank 48 expanded determinant 788670392
+Cp factor 983270775 rank 47 expanded determinant 937060269
+Cp factor 3311696422 rank 47 expanded determinant 1501171013
+row 0 early projections [0, 1, 2]
+row 1 early projections [28, 29, 30, 31, 32, 33, 34]
+row 2 early projections []
+row 3 early projections []
+physical row 0 both and one factor savings 28727 6254
+physical row 1 both and one factor savings 18455 2094
+physical row 2 both and one factor savings 59415 43054
+physical row 3 both and one factor savings 51223 34862
+physical row 4 both and one factor savings 94207 96254
+physical row 5 both and one factor savings 94207 96254
+physical row 6 both and one factor savings 94207 96254
+physical row 7 both and one factor savings 94207 96254
+physical row 8 both and one factor savings 94207 96254
+physical row 9 both and one factor savings 94207 96254
+raw and selected exceptional mass < 2^-127

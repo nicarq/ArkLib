@@ -1,0 +1,4 @@
+'AkitaMajorization.weighted_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaMajorization.sum_tariff_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaMajorization.charge_with_prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaMajorization.pooled_credit' depends on axioms: [propext, Classical.choice, Quot.sound]

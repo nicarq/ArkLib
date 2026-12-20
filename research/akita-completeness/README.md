@@ -2,6 +2,10 @@
 
 Private research record. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## A complete L3 bound on one signed input
+
+On the [four-shift root at the zero query](middlecost/openings.md#exact-input), the [joint probability of reaching and exhausting L3](signed/README.md) is at most **0.002429921**. This includes the response. Its [original expected response charge](signed/credit.md) is at most **33 parts per billion**. The image calculation covers all 300 positions, using [ten outputs jointly per block through block 28](signed/repair.md) and [ten individual comparisons in block 29](signed/tail.md). These results concern the honest ideal setup, the fixed input and the unchanged 73,231-byte plan. A uniform bound across inputs and full recursive completeness are open.
+
 ## An actual response expectation
 
 For [the signed root with four shifts and the zero query](middlecost/openings.md#exact-input), the [pooled response bound](jointcost/README.md) is **2,515 parts per billion** with no residual response expectation. The proof combines [the carried middle digits](middlecost/middle.md), [the energy of the earlier inputs](earlierenergy/earlier.md) and [a four-coordinate opening test](jointcost/normals.md) on one proposal. The resulting L3 estimate for this example leaves 97,659 parts per billion for the remaining image terms under the 0.004 diagnostic. Other roots and queries still need a response bound.
