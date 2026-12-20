@@ -1,0 +1,7 @@
+'AkitaIntervals.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaIntervals.twiceDot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaIntervals.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaIntervals.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaIntervals.affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaIntervals.sumAtom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaIntervals.product' depends on axioms: [propext, Classical.choice, Quot.sound]

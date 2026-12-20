@@ -1,0 +1,12 @@
+schedule and masks 1073741824 131072
+interval and period 16 64 relative excess below 2^-18
+interval and period 128 512 relative excess below 2^-18
+large density below 2^8 times 2^40
+radix-eight maps and small even/odd mask controls passed
+minimum early margin per coefficient 79
+rows 0 31 lanes 1 differences [1238, 965, 0] sum 2203
+rows 32 59 lanes 1 differences [1066, 827, 0] sum 1893
+local exception at 2^-64 below 2^-5220
+rows 0 31 lanes 16 differences [20896, 19808, 16384] sum 57088
+rows 32 59 lanes 16 differences [18160, 17056, 14192] sum 49408
+large exception at 2^-64 below 2^-147722 and all masks below 2^-16714

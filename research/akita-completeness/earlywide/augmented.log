@@ -1,0 +1,9 @@
+schedule and masks 1073741824 131072
+four-interval collision 16 171/4096
+four-interval collision 128 10923/2097152
+unequal multiplier tests passed, two-copy bound rejected
+complete E0 rows, loss bits after both factors and all points [186, 185, 185, 185, 185] 350462
+twice the least margin and exponent with all masks 168 37112
+full count for mask exponent 131072 outside 2^- 16713
+full count for mask exponent 64 outside 2^- 147721
+local split count outside 2^-487
