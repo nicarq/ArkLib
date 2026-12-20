@@ -1,0 +1,27 @@
+period 24, orbit 9, bit projection >= 21
+  output 0, periodic rank <= 0, jump dimension -
+  output 1, periodic rank <= 1, jump dimension -
+  output 2, periodic rank <= 1, jump dimension -
+  output 3, periodic rank <= 1, jump dimension -
+period 28, orbit 21, bit projection >= 9
+  output 0, periodic rank <= 0, jump dimension -
+  output 1, periodic rank <= 1, jump dimension -
+  output 2, periodic rank <= 2, jump dimension 45
+  output 3, periodic rank <= 1, jump dimension -
+period 32, orbit 3, bit projection >= 27
+  output 0, periodic rank <= 0, jump dimension -
+  output 1, periodic rank <= 1, jump dimension -
+  output 2, periodic rank <= 1, jump dimension -
+  output 3, periodic rank <= 1, jump dimension -
+period 36, orbit 27, bit projection >= 3
+  output 0, periodic rank <= 3, jump dimension 48
+  output 1, periodic rank <= 2, jump dimension 14
+  output 2, periodic rank <= 2, jump dimension 45
+  output 3, periodic rank <= 2, jump dimension 3
+period 40, orbit 15, bit projection >= 15
+  output 0, periodic rank <= 3, jump dimension 27
+  output 1, periodic rank <= 1, jump dimension -
+  output 2, periodic rank <= 1, jump dimension -
+  output 3, periodic rank <= 1, jump dimension -
+margins in bits, whole zero 8255, half zero 2110, other whole 86
+block 29 selected loss < 2^-83

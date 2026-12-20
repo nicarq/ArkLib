@@ -1,0 +1,5 @@
+'AkitaOrbit.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOrbit.commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOrbit.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOrbit.skew_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOrbit.proportional' depends on axioms: [propext, Classical.choice, Quot.sound]

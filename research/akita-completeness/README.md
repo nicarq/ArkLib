@@ -2,6 +2,10 @@
 
 Private research record. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## A comparison for each of the five longer periods
+
+[The cyclic rank proof](cyclic29/README.md) covers identical nonzero rows of digit periods 24, 28, 32, 36 and 40. The first three have all 300 whole comparisons. For the last two, only one output uses separate halves. The block 29 loss is below $2^{-83}$ in selected mass. [Lean](cyclic29/Orbit.lean) verifies the cyclic identity. The separate [finite computation](cyclic29/orbit.log) bounds the ranks over both large fields. The schedule is unchanged.
+
 ## Six unconditional outputs in the last block
 
 For [arbitrary signed copies of one nonzero row](signedcopies/wide29.md) and every ordinary query, six whole outputs in block 29 bring the unconditional comparisons to **296 of 300**. Local rank tests give two separate half comparisons for each of the final four outputs. The ten comparisons together cost less than $2^{-90}$ in selected mass plus the stated charge for a failed test. Pricing these halves in an exhaustion estimate requires the [half tariff](partialrank/README.md#pricing-two-halves). These results use the same 73,231-byte schedule.
@@ -14,7 +18,7 @@ For [one family at each rank 1 through 1,024](strata/README.md), the original ex
 
 ## The actual response using five late pairs
 
-The [separate-pair estimate](fiveactive/README.md#combining-with-the-300-images) covers identical root rows with 15 possible digit periods and lane rank at least six, at every ordinary query. Its original expected response charge is at most **267,920 parts per billion** and joint L3 exhaustion at most **0.003972762**. The six-lane example with only three early products gives **44,895 parts per billion** and **0.002836378**. This uses the fixed 73,231-byte plan.
+The [separate-pair estimate](fiveactive/README.md#combining-with-the-300-images) covers identical root rows with 18 possible digit periods and lane rank at least six, at every ordinary query. Its original expected response charge is at most **267,920 parts per billion** and joint L3 exhaustion at most **0.003972762**. The six-lane example with only three early products gives **44,895 parts per billion** and **0.002836378**. This uses the fixed 73,231-byte plan.
 
 ## All 300 images for periodic or localized signed copies
 

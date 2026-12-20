@@ -33,16 +33,16 @@ More generally, [the price proof](moments.md) needs only the specified local com
 
 ## Combining with the 300 images
 
-At periods **1 through 10, 12, 14, 16, 18 and 20**, the response conditions just described and the [block 29 comparison](../signedcopies/tail29.md) apply together. The signs are constant. At rank at least six in the [two lane tests](sources.md#the-root-test), every such fixed admitted input and every ordinary query satisfy
+At periods **1 through 10, 12, 14, 16, 18, 20, 24, 28 and 32**, the response conditions just described and either the [residue comparison](../signedcopies/tail29.md) or the [cyclic comparison](../cyclic29/README.md) apply together. The signs are constant. At rank at least six in the [two lane tests](sources.md#the-root-test), every such fixed admitted input and every ordinary query satisfy
 $$
      \mathbb E[1_{R_2}D]\le267920\cdot10^{-9},\qquad
      \Pr[H_3]\le0.003972762 .
 $$
 This rank concerns two lists of lane polynomials modulo 19. The rank of the whole root matrix in either large field is one. For the six-lane example the even three-template line gives $44895\cdot10^{-9}$ and 0.002836378. Keeping only the first five of its lanes gives $287748\cdot10^{-9}$ and 0.003074926. The direct calculation is also the one that meets 0.004 in the general three-template rank-five case.
 
-Use [the selected image cost](../signedcopies/tail29.md#joint-l3-cost) below $4\cdot10^{-12}$. If either weak opening block 12 or 13 has zero source, all its raw E1 values vanish by recomposition. The early pair test gives a nonzero row in each block. Some Boolean lane and position therefore make a scalar partial nonzero. That scalar polynomial vanishes with probability at most $12/q^4$ before selection. These two costs plus the [uniform half-zero omission](../signed/credit.md#a-price-covering-every-assignment) fit the remaining $10^{-12}$. The reserve conversion still rounds to 3,704,842 ppb after all $5\cdot10^{-12}$ are added. As in [the structural zero convention](../fullcost/README.md), any other identically zero group may use zero centered upper deviation.
+Use the selected image cost from [the residue proof](../signedcopies/tail29.md#joint-l3-cost) or [the cyclic proof](../cyclic29/README.md#from-increments-to-prices) below $4\cdot10^{-12}$. If either weak opening block 12 or 13 has zero source, all its raw E1 values vanish by recomposition. The early pair test gives a nonzero row in each block. Some Boolean lane and position therefore make a scalar partial nonzero. That scalar polynomial vanishes with probability at most $12/q^4$ before selection. These two costs plus the [uniform half-zero omission](../signed/credit.md#a-price-covering-every-assignment) fit the remaining $10^{-12}$. The reserve conversion still rounds to 3,704,842 ppb after all $5\cdot10^{-12}$ are added. As in [the structural zero convention](../fullcost/README.md), any other identically zero group may use zero centered upper deviation.
 
-The other five periods in the response test are 24, 28, 32, 36 and 40. For these, use the prices only when the required image comparisons are available separately.
+For periods 36 and 40 the [cyclic comparison](../cyclic29/README.md) gives two separate half laws for one output of block 29. Applying the displayed prices directly would require a whole law there. The split costs need a separate calculation.
 
 ## Verification
 
