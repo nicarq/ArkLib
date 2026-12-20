@@ -2,6 +2,12 @@
 
 Private research record. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## Fixed examples at lane ranks zero through fifteen
+
+[One family at every lane rank 0–15](fewlanes/README.md#a-witness-at-every-lane-rank) has original expected response charge at most **27,581 parts per billion** and joint L3 exhaustion at most **0.003037553**. For the input with [all $2^{30}$ coefficients equal to one](fewlanes/README.md#results-on-fixed-inputs), the bounds are **82,909 parts per billion** and **0.003091373**. These examples allow every ordinary query on the fixed 73,231-byte plan. The lane rank measures a list of polynomials modulo 19. The examples have root rank one and make no assumption of independence across copies.
+
+[The two-digit estimate](fewlanes/projection.md) counts up to 32 projected words of one common mask sum, keeping the possible parity restrictions. For [all twenty periods at lane rank three or higher](fewlanes/README.md#extending-the-previous-rank-three-condition-to-twenty-periods), the original response charge is at most 248,784 parts per billion and joint L3 exhaustion at most 0.003941265. This uses the earlier lane test without a high-digit condition.
+
 ## The original response at twenty digit periods
 
 For identical nonzero rows at [all twenty periods with the rank-six input condition](splitprice/README.md#repeated-rows-at-all-twenty-periods), the expected response charge is at most **271,307 parts per billion** and joint L3 exhaustion at most **0.003963555**. At eighteen of these periods the respective bounds are **267,920** and **0.003960610**. These hold for every ordinary query on the 73,231-byte schedule.

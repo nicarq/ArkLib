@@ -1,0 +1,75 @@
+unit inclusion, support loss, coordinate bound 0.4843749947338035 3.0850075213782176e-26 0.05393334395828722
+periods 1 2 3 4 5 6 7 8 9 10 12 14 16 18 20 24 28 32 36 40
+with period-one sign and full image comparison 1 2 3 4 5 6 7 8 9 10 12 14 16 18 20
+signed scalar tests, low reference and projected opening bounds 1 0 314704 8241600 296808632440
+32nd density moment in millionths 1790018
+upper raw high and zero losses in attounits 384000 11
+joint projection of four groups with 14 27 50 53 passed 1820 binary tests
+old rank controls on scalar, alternating, paired and full-table examples 1 0 0 0
+placements, dense, boundary 512 64 128
+packing, directions, twin planes and parity symmetry
+field moments for every subset, conjugate Fourier pairs
+even False incidences in billionths 5157942 19687554 43914716 3414121 15684091 184428
+even False costs in thousandths 0 0 1967 132766 5312164
+even True incidences in billionths 1289486 4921889 20389322 853531 3921458 46107
+even True costs in thousandths 0 0 493 33207 2006389
+odd False incidences in billionths 5157942 19687554 43914716 3414121 15684091 184428
+odd False costs in thousandths 0 0 1967 132766 5312164
+odd True incidences in billionths 1289486 4921889 20389322 853531 3921458 46107
+odd True costs in thousandths 0 0 493 33207 2006389
+twin False incidences in billionths 1322551 3137229 9300350 1031121 6299922 98655
+twin False costs in thousandths 0 0 505 25450 1397706
+twin True incidences in billionths 329368 771581 2744982 256056 1557584 24570
+twin True costs in thousandths 0 0 127 6296 378883
+both False incidences in billionths 10558 93825 840169 12347 117625 796
+both False costs in thousandths 0 0 6 619 72214
+both True incidences in billionths 660 5865 52511 772 7352 50
+both True costs in thousandths 0 0 2 58 5451
+tariff band, jumps, budgets at 296 800 1557 1 24325 1737.1531 1638.7125 1301.8949
+point contribution below one ppb
+parity fourth power, least binary rank, norm, union bits 129400 16 19 64
+bytes, price steps, cell limit, probability grid 73231 2851 14336 481
+whole, previous 509242680720 509958579976
+whole, previous 509242680720 509958579976
+pairs even False raw rates including transfer (0, 48972, 5374, 266, 33) (0, 49783, 5462, 270, 34)
+tariff band, jumps, budgets at 296 800 1557 0 14585 1757.3276 1608.4278 1232.0562
+tariff band, jumps, budgets at 296 800 1557 2 14620 1641.0054 1500.6991 1126.1946
+tariff band, jumps, budgets at 296 800 1557 3 14620 1640.8709 1498.338 1124.1524
+pairs even False test rank-4 direct 4291912 response 245630 plus reserve 3950472
+pairs even False test rank-5 direct 4238440 response 190623 plus reserve 3895465
+pairs even False test rank-6 direct 4235552 response 187653 plus reserve 3892495
+pairs even False test even-fixed direct 4456571 response 414683 plus reserve 4119525
+pairs even False test even-free direct 4313077 response 267355 plus reserve 3972197
+pairs even False test odd-fixed direct 4456571 response 414683 plus reserve 4119525
+pairs even False test odd-free direct 4313077 response 267355 plus reserve 3972197
+pairs even False test twin-fixed direct 4290995 response 244635 plus reserve 3949477
+pairs even False test twin-free direct 4250245 response 202756 plus reserve 3907598
+pairs even False test both-fixed direct 4237962 response 190133 plus reserve 3894975
+pairs even False test both-free direct 4235589 response 187691 plus reserve 3892533
+pairs even True raw rates including transfer (0, 45954, 5119, 265, 33) (0, 46715, 5203, 269, 34)
+pairs even True test rank-4 direct 3927659 response 194639 plus reserve 3899481
+pairs even True test rank-5 direct 3874225 response 139670 plus reserve 3844512
+pairs even True test rank-6 direct 3871339 response 136702 plus reserve 3841544
+pairs even True test even-fixed direct 4091724 response 363090 plus reserve 4067932
+pairs even True test even-free direct 3948705 response 216244 plus reserve 3921086
+triple even False raw rates including transfer (0, 37440, 4698, 217, 33) (0, 38056, 4775, 220, 34)
+triple even False test rank-4 direct 3092800 response 84424 plus reserve 3789266
+triple even False test rank-5 direct 3040349 response 30458 plus reserve 3735300
+triple even False test rank-6 direct 3037516 response 27544 plus reserve 3732386
+triple even False test even-fixed direct 3250703 response 246588 plus reserve 3951430
+triple even False test even-free direct 3113084 response 105251 plus reserve 3810093
+triple even False test odd-fixed direct 3250703 response 246588 plus reserve 3951430
+triple even False test odd-free direct 3113084 response 105251 plus reserve 3810093
+triple even False test twin-fixed direct 3091373 response 82909 plus reserve 3787751
+triple even False test twin-free direct 3051818 response 42249 plus reserve 3747091
+triple even False test both-fixed direct 3039895 response 29993 plus reserve 3734835
+triple even False test both-free direct 3037553 response 27581 plus reserve 3732423
+triple even True raw rates including transfer (0, 35031, 4481, 216, 33) (0, 35607, 4554, 219, 34)
+triple even True test rank-4 direct 2825860 response 75183 plus reserve 3780025
+triple even True test rank-5 direct 2773443 response 21252 plus reserve 3726094
+triple even True test rank-6 direct 2770612 response 18340 plus reserve 3723182
+triple even True test even-fixed direct 2983240 response 236817 plus reserve 3941659
+triple even True test even-free direct 2846040 response 95905 plus reserve 3800747
+whole, previous 509242680720 509958579976
+whole, previous 509242680720 509958579976
+reversed both tariffs on every affected column for all four profiles
