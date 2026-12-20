@@ -1,0 +1,62 @@
+{
+  "snapshot": "dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6",
+  "coverage": {
+    "cohort": "superneo-plus-recent-iacr-12000-v1",
+    "papers": 12001,
+    "claims": 344782,
+    "status": "research preview"
+  },
+  "ranking": {
+    "method": "bm25+denseon+graph",
+    "rrf_k": 60,
+    "candidates_per_method": 100,
+    "starting_claims": 50,
+    "reserved_graph_papers": 0
+  },
+  "read": [
+    {
+      "rank": 3,
+      "id": "2026/2146",
+      "route": "matched_claim",
+      "title": "Succinct Shortness Check Under a Few Kilobytes via Tensor Train Random Projections",
+      "source_url": "https://eprint.iacr.org/2026/2146",
+      "pdf_sha256": "7ab7fb91cc76514cd78692dc2b271e86033dbb10a3dbdee40c8e3c880fc52b93",
+      "query": "Fourier expansion variance moment bound for random signs and trigonometric polynomials",
+      "claim_id": "0c3811f7456d82751fac48b7f92aef43caa5502df58aba4e2c6eec313cf6fbf1",
+      "page_url": "http://192.168.1.112:8765/v1/papers/2026/2146/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=14"
+    },
+    {
+      "rank": 2,
+      "id": "2026/269",
+      "route": "matched_claim",
+      "title": "Exact Error Analysis for Blind Rotation in Fully Homomorphic Encryption",
+      "source_url": "https://eprint.iacr.org/2026/269",
+      "pdf_sha256": "7ba1c6f3af31e03142c4d97125b3b5986c0cd0d505c973a0e629eb08ae33194f",
+      "query": "Moment bounds from centered characteristic functions for sums of dependent cosine observations",
+      "claim_id": "4045b1e671ac2c4a95a5af16f5da160dcba49545a8b89c1c651791ab5d2446ae",
+      "page_url": "http://192.168.1.112:8765/v1/papers/2026/269/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=60"
+    },
+    {
+      "rank": 5,
+      "id": "2021/1415",
+      "route": "matched_claim",
+      "title": "A Note on the Pseudorandomness of Low-Degree Polynomials over the Integers",
+      "source_url": "https://eprint.iacr.org/2021/1415",
+      "pdf_sha256": "03845661a19bf8fb1d0521c84c32070b962be14e3c71769b2e987b9f67fdd580",
+      "query": "Fourier expansion variance moment bound for random signs and trigonometric polynomials",
+      "claim_id": "71a794d7f6c85fb745d38843ea08999889a9e9e4796d4bd94a39e02ef9dec5d5",
+      "page_url": "http://192.168.1.112:8765/v1/papers/2021/1415/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=18"
+    },
+    {
+      "rank": 6,
+      "id": "2025/809",
+      "route": "matched_claim",
+      "title": "Don’t be mean: Reducing Approximation Noise in TFHE through Mean Compensation",
+      "source_url": "https://eprint.iacr.org/2025/809",
+      "pdf_sha256": "3d108a46b6ad5c3342551de289f48bcfd5e96a93c37d13ebbb39a3db3f280118",
+      "query": "lower bounds third moment fourth moment using Jensen variance polynomial approximation",
+      "claim_id": "a0c771aa291f92d30ddf7b4a8f9171153fbf704b1e067d331086d81c5d3754dc",
+      "page_url": "http://192.168.1.112:8765/v1/papers/2025/809/pdf?snapshot=dae075a2b79fc4469059dcc8b3d5489930697f5cc74a4dc5f62f8711d56c66e6#page=17"
+    }
+  ]
+}

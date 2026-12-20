@@ -14,6 +14,8 @@ Here $J$ includes the response and opening costs. A uniform estimate at this val
 
 ## What the checks establish
 
+The table records the original calculations. The [later middle-digit comparison](../middlebound/README.md) covers the six remaining histories on the conditional trial. It leaves the joint expectation target open.
+
 | Test | Saved entries clearing its own threshold | What is included |
 |---|---:|---|
 | [Separate image prices](prefixes.log) | 61/70 | Image contribution only |

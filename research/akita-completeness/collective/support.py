@@ -72,7 +72,7 @@ def quote(centre, width, variance, cap):
                   RATIO.denominator) for k in KS[cap])
 
 
-def options(c, gamma, op, qx):
+def options(c, gamma, op, qx, additional=()):
     shift = op[0]-c["opening_c"] if op else 0
     old_n = 0 if op else c["opening_n"]
     low = [0]+c["low"]
@@ -83,6 +83,7 @@ def options(c, gamma, op, qx):
     offers = [(0, (c["lm_var"], c["lm_fourth"]))]
     offers += [(s, source.mixed(low, qx, row, gamma, s))
                for s in sorted({gamma*f//8 for f in range(9)})]
+    offers.extend(additional)
     for s, moments in offers:
         if moments is None:
             continue
@@ -102,7 +103,8 @@ def options(c, gamma, op, qx):
     yield c["joint_u"]+shift+c["images"], width, 0, 0
 
 
-def rows(name, price=quote):
+def rows(name, price=quote, *, additional=None):
+    """Use optional column-indexed shifts and bounds on the raw second and fourth moments of X+A+s."""
     cols, ops, empty = source.inputs(None, name)
     def lookup(suffix):
         path = EXACT / suffix / (name+"."+suffix)
@@ -124,9 +126,10 @@ def rows(name, price=quote):
         if i in cell:
             qx = min(qx, source.low_fourth_zero_cell(cell[i]))
         gamma = source.GAMMA[name][171*(j-1) % 512]
-        offers = set(options(col, gamma, None, qx))
+        extra = additional.get(j, ()) if additional else ()
+        offers = set(options(col, gamma, None, qx, extra))
         if j < 240:
-            offers.update(options(col, gamma, ops[j], qx))
+            offers.update(options(col, gamma, ops[j], qx, extra))
         yield min(price(*offer) for offer in offers)
 
 

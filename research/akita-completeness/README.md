@@ -2,9 +2,13 @@
 
 Private research record. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## Conditional L3 bounds for the classzero histories
+
+The [middle-digit comparison](middlebound/README.md) brings the six earlier misses below the same L3 threshold. All 70 archived entries now pass, including two duplicates and the zero-root shortcut. The calculation fixes each L2 history. We still need to bound how often arbitrary honest executions fall outside the test.
+
 ## The remaining 160 images
 
-The [collective comparison](collective/README.md) bounds L3 exhaustion by 0.001146142 plus one expected charge for the 160 images and source moments. The charge permits arbitrary dependence between images. The remaining target is 0.002853858 on the actual reached law. A [separate conditional test](collective/support.md) covers 64 of 70 archived entries including the zero root. Six entries still miss, and the distribution bound for arbitrary fixed honest requests is open. The protocol still uses 73,231 bytes.
+The [collective comparison](collective/README.md) bounds L3 exhaustion by 0.001146142 plus one expected charge for the 160 images and source moments. The charge permits arbitrary dependence between images. The remaining target is 0.002853858 on the actual reached law. The protocol still uses 73,231 bytes.
 
 ## Shared setup and recursive witness distributions
 

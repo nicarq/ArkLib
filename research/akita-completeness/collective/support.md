@@ -19,6 +19,8 @@ Compute the upper concave hull of $(x_j,C(50j))$, continued horizontally at the 
 
 ## A direct trial at one history
 
+The [extended replay](../middlebound/README.md) keeps the following trial unchanged and adds tighter moment choices for the six earlier misses.
+
 Set $r=3997/10^6$. Evaluate the upper hull at $\gamma m/r$. The segment there gives the value $A+B\gamma m/r$. On the horizontal tail use the constant. Round upward. Minimize per column over the available $(s,b,v,w,k)$ **using only the history**. Put $A_*=\sum_j A_j$ and $B_*=\gamma\sum_j B_jm_j$ for those choices. The chosen lines need no independence across columns. [`proposalCost`](../halfrows/HalfRows.lean) and first-passing transfer give
 $$
  (K-A_*)y\le B_*+Su .
