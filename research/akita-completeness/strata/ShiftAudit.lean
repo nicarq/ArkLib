@@ -1,0 +1,13 @@
+import Shift
+
+#print axioms AkitaShift.cyclotomicElevenFactorDegree
+#print axioms AkitaShift.coprimeCyclotomicElevenOfDegreeLeFour
+#print axioms AkitaShift.fixedOfAnnihilatorDegreeLeFour
+#print axioms AkitaShift.firstFiveTranslatesIndependent
+#print axioms AkitaShift.largeFieldCardinalityResidue
+#print axioms AkitaShift.independentColumnShifts
+#print axioms AkitaShift.openingCoefficientsZero
+#print axioms AkitaShift.openingCoefficientsZeroOfRelationOffOneColumn
+#print axioms AkitaShift.unsignedOpeningCoefficientsZero
+#print axioms AkitaShift.signedDifferenceRepresentative
+#print axioms AkitaShift.signedOpeningCoefficientsZero

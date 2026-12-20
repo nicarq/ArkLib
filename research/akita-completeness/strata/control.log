@@ -1,0 +1,7 @@
+cycle leading vectors, 64 phases, fresh lower bound 35
+suffix cases [('last partial', 11), ('long', 808), ('row boundary', 4), ('short', 73)]
+bank sizes and minimum anchors [(1, 125), (2, 128), (3, 128), (4, 128), (5, 128), (6, 128), (7, 128), (8, 67)] 12
+new block counts [(11, 192), (12, 320), (13, 512)] opening witnesses 15
+unknown columns, smallest rank saving 25 608
+table fractions verified by raw polynomial index [949, 815]
+matched both carried charges

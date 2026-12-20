@@ -2,6 +2,12 @@
 
 Private research record. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## Thirteen response blocks at every positive root rank
+
+For [one family at each rank 1 through 1,024](strata/README.md), the original expected response charge is at most **27 parts per billion** and joint L3 exhaustion at most **0.002202980**. Both bounds hold for every ordinary query outside a fraction below $2^{-246}$ of the specified prototype assignments. A split-block estimate of **5,506 parts per billion** and **0.002844177** applies outside a smaller fraction below $2^{-41114}$. These are counts within the families. They place no distribution on application inputs.
+
+[Lean checks the cyclic shift argument](strata/cycle.md) for both opening periods. The [row count](strata/tables.md), [fresh suffix argument](strata/products.md), [300 image comparisons](strata/images.md) and [response estimates](strata/response.md) use the fixed honest shared setup and unchanged [73,231-byte plan](refs/schedule-catalog.tsv#L94). A universal bound for arbitrary fixed admitted tables remains open.
+
 ## The actual response using five late pairs
 
 The [separate-pair estimate](fiveactive/README.md#combining-with-the-300-images) covers identical root rows with 15 possible digit periods and lane rank at least six, at every ordinary query. Its original expected response charge is at most **267,920 parts per billion** and joint L3 exhaustion at most **0.003972762**. The six-lane example with only three early products gives **44,895 parts per billion** and **0.002836378**. This uses the fixed 73,231-byte plan.

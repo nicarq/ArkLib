@@ -1,0 +1,14 @@
+dimension, tight response row (bits, row, lower, top) 17 (55076, 59, 32, 8) raw exponent 45084
+dimension, tight response row (bits, row, lower, top) 18 (51200, 59, 32, 8) raw exponent 41214
+E1 interval, differences, exponent 0 32 949 102013
+E1 interval, differences, exponent 32 60 815 87029
+tail, early after Markov, signed E0, fresh E0 405492 41114 246 252
+joint exception exponent, split and all 41114 246
+determinants, short, long, fresh 499 6141 26622 735225
+block 14, two estimates 72 65
+strip rank, slots, pair exponent 2558 8 2077
+strip rank, slots, pair exponent 2813 9 4141
+auxiliary bank and forty strips 383 123
+first B1 tables [(138, 99, 39), (122, 99, 23), (136, 99, 37), (154, 110, 44), (175, 110, 65), (175, 110, 65), (175, 110, 65), (175, 110, 65), (175, 110, 65), (175, 110, 65)]
+rank threshold, high rank and mixing 41 603 61
+ordinary groups, block 15, selected total 20380 87685 61

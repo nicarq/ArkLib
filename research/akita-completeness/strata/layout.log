@@ -1,0 +1,9 @@
+root period, opening period, row shift, orbit 64 88 80 11
+root period, opening period, row shift, orbit 128 176 80 11
+signed phases 64 clean shift tests per phase 88 step crossing 117
+fresh E0 tests, least whole columns and labels 1904 (48, 34)
+transition rows 881 short transitions 73 shortest 1
+thirteen blocks in 512 columns, 52 low-middle and 26 high per column
+44 old slots per column, 16 top entries per E1 test column
+narrow anchor counts [24, 28, 24, 24]
+wide strip tests 38400 minimum usable anchors, rank, output, block (12, 65, 6, 6)
