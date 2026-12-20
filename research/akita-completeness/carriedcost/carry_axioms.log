@@ -1,0 +1,5 @@
+'AkitaCarryEnergy.remainderIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaCarryEnergy.digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaCarryEnergy.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaCarryEnergy.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaCarryEnergy.normAllowance' depends on axioms: [propext, Classical.choice, Quot.sound]

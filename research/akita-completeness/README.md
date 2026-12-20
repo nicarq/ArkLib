@@ -2,6 +2,10 @@
 
 Private research record. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## Pricing the actual carry on the high cells
+
+The [high-digit inequality](carriedcost/README.md) lowers the original expected response charge to **5,506 parts per billion** and the joint L3 exhaustion bound to **0.002844177** under the [split-block tests](fullcost/inputs.md). The stronger thirteen-block tests give **27 parts per billion** and **0.002202980**. The latter estimates apply at every ordinary query to each admitted table outside [the counted exception](earlywide/all.md), of ambient fraction below $2^{-147721}$. On the explicit family of 94,143,178,827 tables the bounds are 2,674 parts per billion and 0.002607944 at every ordinary query, or 12 and 0.002029979 at the zero query. The proof size remains 73,231 bytes.
+
 ## A partial response bound that covers identical rows
 
 The [first-harmonic comparison](middlepartial/README.md) charges **39,285 parts per billion** to remove the high and low cells, the projected opening and all carried-middle frequencies except the first pair on qualifying columns. It uses 90% of the response credit. The [local tests](middlepartial/sources.md) hold on all 512 columns when the 1,024 rows are copies of any one nonzero admitted row, at every ordinary query. The comparison needs no spare setup coordinate. The residual keeps the first harmonic, any unprojected openings, the actual pooled price and the pass. Together with the two image terms it has 60,889 parts per billion left under 0.004.
