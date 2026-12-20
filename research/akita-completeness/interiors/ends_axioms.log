@@ -1,0 +1,3 @@
+'AkitaEnds.shortPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaEnds.adaptiveMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaEnds.enough' depends on axioms: [propext, Quot.sound]

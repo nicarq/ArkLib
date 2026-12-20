@@ -6,7 +6,7 @@ $$
 $$
 The sum of the last three terms may therefore be at most **100,174 parts per billion** for this bound to certify the 0.004 diagnostic. Its size is unresolved. Use the unchanged [73,231-byte plan](../refs/schedule-catalog.tsv#L94).
 
-Keep the [miss prices](../residualrank/README.md#charging-the-comparisons) and [pooled response](../residualrank/response.md) with the same stops, repeated reads and first-success factors. Now take T to be **only the 20 positions in blocks 15 and 29**. With $F_j$ the failure of the [two-block tests](../affine/README.md#two-more-blocks), allowing a zero offer on a structural zero, the remaining term is
+Keep the [miss prices](../residualrank/README.md#charging-the-comparisons) and [pooled response](../residualrank/response.md) with the same stops, repeated reads and first-success factors. Now take T to be **only the 20 positions in blocks 15 and 29**. With $F_j$ the failure of the [expanded two-block tests](ends.md), allowing a zero offer on a structural zero, the remaining term is
 $$
  \mathcal L_{20} =
  \mathbb E\left[1_{R_2\cap G}\min\left(1,\sum_{j\in T}1_{F_j}A_j\right)\right].
@@ -42,4 +42,4 @@ The [retained-rank comparison](../lateone/retained.md#prices) additionally uses 
 
 ## Arithmetic
 
-The [calculation](price.py) includes the full previous comparison fee in a combined cost below $139709067\cdot10^{-15}$ in probability units. It uses exact fractions until rounding the final price upward. If both remaining image costs vanish, [the raw sufficient test](../residualrank/response.md#integrating-the-test) accepts $D_0\le7995\cdot10^{-9}$. This is a threshold on a mean, with no estimate here that it holds. Use `bash check.sh` in this directory, or from `columnlaw/sparse` run `python3 -B ../../interiors/price.py` to reproduce [the arithmetic](price.log).
+The [additional end-block tests](ends.md#cutoffs-and-price) add less than $79062\cdot10^{-15}$ in total. The [calculation](price.py) includes the full previous comparison fee in a combined cost below $139788128\cdot10^{-15}$ in probability units. It uses exact fractions until rounding the final price upward. If both remaining image costs vanish, [the raw sufficient test](../residualrank/response.md#integrating-the-test) accepts $D_0\le7995\cdot10^{-9}$. This is a threshold on a mean, with no estimate here that it holds. Use `bash check.sh` in this directory, or from `columnlaw/sparse` run `python3 -B ../../interiors/price.py` to reproduce [the arithmetic](price.log).

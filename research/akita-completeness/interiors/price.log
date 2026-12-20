@@ -1,3 +1,22 @@
+High widths [2048, 256, 256, 256, 256, 256, 128, 128, 64, 64]
+Packing pair checks passed
+graph block copies n k surplus rank bits 15 1 9216 7 284 4750 105
+graph block copies n k surplus rank bits 29 1 3702 6 238 1970 107
+graph block copies n k surplus rank bits 29 1 3322 6 233 1778 107
+graph block copies n k surplus rank bits 29 1 380 4 144 262 107
+graph block copies n k surplus rank bits 29 1 126 3 105 116 107
+graph block copies n k surplus rank bits 29 1 2047 5 215 1131 110
+graph block copies n k surplus rank bits 29 5 255 3 134 195 111
+graph block copies n k surplus rank bits 29 2 127 3 108 118 111
+free block copies n words bits 15 1 9216 10 105
+free block copies n words bits 29 1 3702 10 111
+free block copies n words bits 29 1 380 9 114
+free block copies n words bits 29 1 126 8 107
+free block copies n words bits 29 5 255 9 117
+free block copies n words bits 29 2 127 9 121
+block mass ceiling and fee in quadrillionths 15 1168054160822261316897 57820
+block mass ceiling and fee in quadrillionths 29 608910809276541719309 21242
+including forward in quadrillionths 79062
 previous comparisons ceil quadrillionths 188212
 equality and ranks three and four ceil quadrillionths 37700496
 two interiors and two endpoints ceil quadrillionths 941007
@@ -6,6 +25,7 @@ before exposure ceil quadrillionths 1
 pivot and lift ceil quadrillionths 24090202
 local offsets ceil quadrillionths 87312
 counted exceptions ceil quadrillionths 1
-all comparisons and new exceptions ceil quadrillionths 139709067
+end blocks ceil quadrillionths 79062
+all comparisons and new exceptions ceil quadrillionths 139788128
 joint reference ppb 3899826
 remaining ppb 100174 sufficient pooled raw ppb 7995

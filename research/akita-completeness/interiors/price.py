@@ -5,7 +5,8 @@ from pathlib import Path
 
 ROOT = Path.cwd().parents[1]
 sys.path.insert(0, str(ROOT))
-from faces.price import PPB, base_costs, cost
+from faces.price import PPB, base_costs, cost, prices
+from interiors import ends
 
 
 def powers(*bits):
@@ -57,6 +58,7 @@ def report():
         "pivot and lift": selected * powers(100) + restricted * powers(50),
         "local offsets": powers(35, 34),
         "counted exceptions": powers(60),
+        "end blocks": ends.price(prices),
     }
     for name, charge in charges.items():
         print(name, "ceil quadrillionths", ceil(10**15 * charge))
