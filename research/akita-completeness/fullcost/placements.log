@@ -1,0 +1,10 @@
+matched 256 columns and 45 whole-label rows, opening pair 12 268 4
+joint sparse roots, all positional odds, duplicate multiplier 60 8 64 4096 16777216 6488064 970299 882333258 637206111 970299
+ranks and maximal logical counts 128 64 64 2 2 3
+two shift bases and all 22528 digit addresses verified
+joint blocks by column eleven [(11, 512)]
+joint blocks by column split [(11, 192), (12, 320)]
+joint blocks by column twelve [(12, 512)]
+joint blocks by column all [(13, 512)]
+opening, parity and all losses in 10^-15 425859 10 425873
+scalar and edge constants 296 643/500000 171/1000000 887/500 14

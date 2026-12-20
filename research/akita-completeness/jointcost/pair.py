@@ -72,30 +72,32 @@ def parity():
 
 
 @cache
-def constants(m, order):
+def constants(m, order, blocks):
     assert 1 <= m <= 4 and m * order <= 64
-    return book.moments(13, 1, order, 2)[m]
+    return book.moments(blocks, 1, order, 2)[m]
 
 
 @cache
-def scales(p):
-    base = book.moments(13, 1, 2, 2)[0]
+def scales(p, blocks=13):
+    base = book.moments(blocks, 1, 2, 2)[0]
     res = list(base)
     rates = {order: root(DENSITY / p, order, 10**8) for order in ORDERS}
     for m in range(1, 5):
         for r in range(m, 5):
-            res[r] += min(rates[t] * constants(m, t)[r] for t in ORDERS if m * t <= 64)
+            res[r] += min(
+                rates[t] * constants(m, t, blocks)[r] for t in ORDERS if m * t <= 64
+            )
     return [up(y, 10**3) for y in res[1:]]
 
 
 @cache
-def new_moments(s):
+def new_moments(s, count=26):
     return 4760**s * (
-        64 * comb(26 + s - 1, s) * factorial(s)
+        64 * comb(count + s - 1, s) * factorial(s)
         + sum(
-            comb(26 + s - 1, s - k)
+            comb(count + s - 1, s - k)
             * (factorial(s) // factorial(k))
-            * F(26 * 3584, 4760) ** k
+            * F(count * 3584, 4760) ** k
             for k in range(1, s + 1)
         )
     )
@@ -117,10 +119,10 @@ def log_loss(p):
 
 
 @cache
-def new_cells(p):
+def new_cells(p, count=26):
     l = log_loss(p)
-    u = 26 * 4816 + root(2 * 4091152 * l, 2) + ceil(128 * l / 3)
-    z = min(root(DENSITY * new_moments(s) / p, s) for s in range(4, 81, 2))
+    u = count * 4816 + root(2 * count * 157352 * l, 2) + ceil(128 * l / 3)
+    z = min(root(DENSITY * new_moments(s, count) / p, s) for s in range(4, 81, 2))
     return u, z
 
 
@@ -129,7 +131,8 @@ def earlier(p):
     return cells(p)
 
 
-def energy(p, row):
+def energy(p, row, blocks=13):
+    assert blocks == 13
     a, h = subtotal(earlier(p), row)
     ua = (h - LO) / XI
     u, z = new_cells(p)
@@ -137,10 +140,10 @@ def energy(p, row):
     return a, b, h + XI * u
 
 
-def root_cost(i, p, moments, b):
+def root_cost(i, p, moments, b, blocks, edge, diagonal):
     a1, a2, a3 = moments
-    mu, v, t, f = scales(p)
-    fourth = f + 4 * t * a1 + 6 * v * a2 + 16 * mu * a3 + 16 * a2 * a2
+    mu, v, t, f = scales(p, blocks)
+    fourth = f + 4 * t * a1 + 6 * v * a2 + 4 * edge**2 * mu * a3 + edge**4 * a2 * a2
     if i < 2:
         second = v + 2 * mu * a1 + a2
         n = book.NPT
@@ -150,12 +153,16 @@ def root_cost(i, p, moments, b):
             + 8 * n * 397 * mu
             + 3 * n * n
         )
-    return up(root(fourth, 4, SCALE) + 2 * b + 19)
+    return up(root(fourth, 4, SCALE) + edge * b + 19 + diagonal)
 
 
 @cache
 def joint(row):
-    tail = 34 * PEAK * K
+    return combined(row, 13, energy, 2, 0)
+
+
+def combined(row, blocks, estimate, edge, diagonal):
+    tail = (60 - 2 * blocks) * PEAK * K
     sums = [LAST * tail**d for d in (2, 4, 6)]
     end = LAST
     result = []
@@ -165,12 +172,18 @@ def joint(row):
             result.append(result[-1])
             continue
         sums = [s + (p - end) * tail**d for s, d in zip(sums, (2, 4, 6))]
-        a, b, h = energy(p, row)
+        a, b, h = estimate(p, row, blocks)
         assert a <= tail and LO <= h <= HI and p >= end
         tail = a
         end = p
         roots = [root(s / p, 2, SCALE) for s in sums]
-        result.append((root_cost(0, p, roots, b), root_cost(3, p, roots, b), up(h)))
+        result.append(
+            (
+                root_cost(0, p, roots, b, blocks, edge, diagonal),
+                root_cost(3, p, roots, b, blocks, edge, diagonal),
+                up(h),
+            )
+        )
     assert all(all(u >= v for u, v in zip(x, y)) for x, y in pairwise(result))
     return result[::-1]
 

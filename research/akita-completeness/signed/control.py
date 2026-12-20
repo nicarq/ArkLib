@@ -169,9 +169,12 @@ def list_check(bounds, cap):
 
 
 def compare(i, r, den, charge, cells):
+    return compare_bounds(i, q.joint(r), den, charge, cells)
+
+
+def compare_bounds(i, rows, den, charge, cells):
     from pair import tariff
 
-    rows = q.joint(r)
     v = list_check([x if i <= 1 else y for x, y, z in rows], 41000)
     h = list_check([z - 296 for x, y, z in rows], 1261)
     jumps = tariff(i)

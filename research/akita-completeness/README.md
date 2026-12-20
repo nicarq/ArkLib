@@ -2,6 +2,10 @@
 
 Private research record. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## The actual response on a class of fixed inputs
+
+Under [the rank and opening tests](fullcost/inputs.md) the original expected response charge is at most **45,182 parts per billion**. The [joint L3 bound including the response](fullcost/README.md) is **0.003611069**. The explicit family has 94,143,178,827 tables including equal and opposite rows. It has a stronger estimate of **0.003163572** for every ordinary query, and **0.002453415** at the zero query. The estimates use the original honest shared setup and the unchanged proof plan.
+
 ## All 300 images on inputs where the tail preserves rank
 
 When columns 1,408 through 2,559 preserve both ranks and the combined deficit is at most 47, [the joint L3 estimate](repairclass/README.md) is **0.003704842 plus the original expected response charge**. That leaves 295,158 parts per billion under the 0.004 diagnostic. A separate [static test](fullrankearly/README.md) certifies the T1 rows used for the response, including an admitted rank-1,024 example for every ordinary query. Its stronger version with five opening rows covers thirteen full blocks.

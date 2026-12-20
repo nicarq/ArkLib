@@ -160,7 +160,10 @@ def join(*columns):
 
 
 def integrate(i, row, ds, rs):
-    data = joint(row)
+    return price_bounds(i, joint(row), ds, rs)
+
+
+def price_bounds(i, data, ds, rs):
     x = tops([a if i < 2 else b for a, b, h in data], CAP)
     z = tops([h - LO for a, b, h in data], HI - LO)
     y = F(0)
