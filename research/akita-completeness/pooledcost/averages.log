@@ -1,0 +1,8 @@
+laws and credits 395 batch sizes 1 through 12
+batch 1 uniform error in billionths 154866522
+batch 2 uniform error in billionths 109507168
+batch 1048576 uniform error in billionths 151237
+batch 4194304 uniform error in billionths 75619
+batch 16777216 uniform error in billionths 37810
+batch 67108864 uniform error in billionths 18905
+first batch with uniform error at most 100309 billionths 2383611

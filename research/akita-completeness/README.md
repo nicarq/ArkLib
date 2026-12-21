@@ -2,6 +2,12 @@
 
 Private research record. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## The unrestricted response and openings
+
+For any fixed admitted input and ordinary query under the shared ideal setup, [the original response charge](pooledcost/README.md) has a reached expectation at most **12.328955858** under the earlier physical comparisons. This loose charge can exceed one. The 73,231-byte schedule is unchanged. The [diagnostic](residualrank/response.md#integrating-the-test) still needs that expectation and two image terms to fit **0.000100309** together.
+
+[The opening theorem](fourword/README.md) handles arbitrary deficient ranks. It splits every eight-position slice into two groups of four, free on the active entries within each group. The [new mask test](fourword/residual/README.md) reduces the response estimate to a single raw average using the low and carried middle digits. The [neighboring-digit version](fourword/residual/envelope.md) removes the charge entirely on prefixes with disjoint low and middle positions. Its unrestricted expectation remains open. The [shared Lean tooling](leanpool/README.md) indexes theorem types and dependencies for these two calculations and the earlier quartet calculation.
+
 ## Exact fourth-order allowance for paired lanes
 
 The [quartet count](quartet/README.md) lowers the original expected response bound from **0.000625404** to **0.000613232** and joint L3 exhaustion from **0.003092805** to **0.003080828**, including the response. The [same twenty repeated periods and sixteen signed periods](pairedlanes/README.md) apply under the earlier setup and comparison hypotheses. Lean proves that 2,908,398 parts per billion is the smallest integer ceiling for the additive fourth-order allowance. The [price calculation](quartet/pool/modules/Ceilings.lean) keeps the 73,231-byte schedule.

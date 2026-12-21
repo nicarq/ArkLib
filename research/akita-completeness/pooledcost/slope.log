@@ -1,0 +1,29 @@
+floor 7726610880 offset 3142984234352237324/48828125
+ceiling from floor in ppb 12374771870
+ratio 23868458183443/24441180160 knee 5553604641242077159748398824896/699271235843056640625
+deterministic ppb 12371612136
+ratio 2808871581174123365179/11092971200000000000 knee 72108776494389992163462395735488/8426614743522370095537
+per-half mean ceiling 0 0
+per-half mean ceiling 1 0
+per-half mean ceiling 2 10
+per-half mean ceiling 3 9
+split correction in trillionths 75
+local comparison ppb 12362585656
+layouts 151
+band/copies 0 1 slope 11052 intercept 22646503 nominal total 30579929
+band/copies 0 2 slope 27677 intercept 147780173 nominal total 118804691
+band/copies 1 1 slope 11619 intercept 23035257 nominal total 32921847
+band/copies 1 2 slope 29072 intercept 155026044 nominal total 124995460
+band/copies 2 1 slope 912 intercept 1090818 nominal total 3301374
+band/copies 2 2 slope 10021 intercept 64275284 nominal total 32246988
+band/copies 2 3 slope 25255 intercept 252611900 nominal total 112272340
+band/copies 3 1 slope 883 intercept 1037717 nominal total 3214811
+band/copies 3 2 slope 9473 intercept 61118437 nominal total 30125499
+band/copies 3 3 slope 24051 intercept 240767244 nominal total 106721604
+((12,), ((0, (4, 5, 6, 7, 8, 9)),)) (2292322706, 3422150448, 1129827742)
+((12,), ((1, (4, 5, 6, 7, 8, 9)),)) (2292322706, 3422150448, 1129827742)
+((12,), ((2, (4, 5, 6, 7, 8, 9)),)) (2292322706, 3422150448, 1129827742)
+((12,), ((26, (4, 5, 6, 7, 8, 9)),)) (2298578086, 3422150448, 1123572362)
+((12,), ((27, (4, 5, 6, 7, 8, 9)),)) (2298578086, 3422150448, 1123572362)
+((12,), ((28, (4, 5, 6, 7, 8, 9)),)) (2298578086, 3422150448, 1123572362)
+ceiling ppb 12328955858
