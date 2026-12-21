@@ -1,0 +1,44 @@
+2026-12-21T04:56:24Z	Pool.Assembly	1c1184890435f1f077f9c9d3cc926b357787a2f2de7a136f48f019acb8a14026	Goal 4000000 follows from the four event caps by PairedLanes.baseline_of_counts
+2026-12-21T04:56:39Z	Pool.MarkMass	d101cc446b8d8f82876ddbee5a65e0335f449f2e9dd8a2c4aee65cc3a8da1723	Weights of all positions sum to 224 by PairedLanes.MarkUnion.total_weight
+2026-12-21T04:57:00Z	Pool.TotalMass	1c6af6666a63384f475cdbb4996ac142b42dbb58e3d727e5501cada52cd15ac0	Quartet weight equals 224^4 by PairedLanes.total_mass
+2026-12-21T04:57:24Z	Pool.MarkCover	a2213671effcf8e389ca6e94269c52942f8c30265e4ce1009b82247afefa60f6	Six pairs and four group triples cover marked quartets by PairedLanes.MarkUnion.covered
+2026-12-21T04:57:36Z	Pool.MarkAltTools	5ebff25972e6e75463e0fa18873643213554c27e285fcdc9108486c11b34acf0	Counts obey the union bound and adjacent swaps by PairedLanes.MarkAlt.count_union and PairedLanes.MarkAlt.swap12
+2026-12-21T04:57:48Z	Pool.MarkCap	9d324992ad36c39901dd351326be53a69a0b929509fe0cbe289b48ad7cdeb214	count marked ≤ 186253312 by PairedLanes.marked_cap
+2026-12-21T04:58:36Z	Pool.SplitParity	85af93abcb9ba982418bafcad611eb9ae9a4d796299af201de9445e1b02c1753	Each parity has weight 112 by PairedLanes.SplitCount.sum_parity
+2026-12-21T04:58:51Z	Pool.MarkAltMass	36602c9d30e14701af703c5cc9c11662d0bcd150fcc6a69a92d5b6595a613043	Pair weight 20873216 and triple weight 11468800 by PairedLanes.MarkAlt.pair and PairedLanes.MarkAlt.triple
+2026-12-21T04:59:36Z	Pool.SplitMass	e4b2667d6e285b7daaadc96290239ba82e85ed9e2a2d24a0877c167974859399	count split = 944111616 by PairedLanes.split_mass
+2026-12-21T04:59:55Z	Pool.MarkAltCap	049f4e595860a09c80a5cf695bf64801eea9d84b0a49cf4bdbfa8df0c7287520	count marked ≤ 171114496 by PairedLanes.MarkAlt.marked_union
+2026-12-21T05:00:15Z	Pool.Comparison	fcd2518fcdecff362f62d6a10f3273a5ce79d6a29b6d808bb495c712f54cba79	Goal ppb covers the weighted case prices by PairedLanes.caseRate_average
+2026-12-21T05:01:31Z	Pool.ExceptionalWeight	06e4356e6df8b9b4d9e7e2f983e2788ecffe61f1e4bb1e15e17439c15287e8ae	Opposite partners have weight four times the position weight by PairedLanes.ExceptionalPairs.opposite_weight
+2026-12-21T05:01:54Z	Pool.ExceptionPairs	40a635ea29789032adcc61dc63d75bdf93fa82b2eaebc927a67674fd00d9d08d	Each parity supplies opposite ordered pairs of weight 832 by PairedLanes.ExceptionAlt.sum_pairs
+2026-12-21T05:02:17Z	Pool.FewAltMass	bed8360cedf77078fa1855f1086d674a8dd68639e1bf6b99132376d98698f38b	Triple repeat weight 179200 and two-pair weight 173056 by PairedLanes.FewAlt.three_eq and PairedLanes.FewAlt.two_pairs
+2026-12-21T05:02:44Z	Pool.ExceptionalParity	9bc9b9733dc8d117c6af86b9d63cbf37af7d4e10901910a79957bfa3be1185ec	Opposite group pair mass per parity equals 832 by PairedLanes.ExceptionalPairs.sum_pair
+2026-12-21T05:03:14Z	Pool.FewAltCover	d7126fd76c32c656b8ce64479b5c92d127a69432484dfc21d515a9cb9971c5e3	Seven partitions cover at most two distinct positions by PairedLanes.FewAlt.cases_of_few
+2026-12-21T05:03:48Z	Pool.ExceptionPartition	cbc0296c95057971bdbe0edc13686aa44e1960828a77f3391001a3501660c3f3	Three disjoint pairings exhaust the exceptional count by PairedLanes.ExceptionAlt.partition
+2026-12-21T05:04:18Z	Pool.FewAltCap	b200ce626b83e88ed931de9dbc0dd0730441fe3e8b3856fcffe8d8b1fb3d046a	count few ≤ 1235968 by PairedLanes.FewAlt.union_bound
+2026-12-21T05:04:48Z	Pool.ExceptionAlt	bc93011368092a8b284a7ce13b843e4c933b941b5c603793f8c3797aebfba48f	count exceptional = 4153344 by PairedLanes.exception_alt
+2026-12-21T05:05:19Z	Pool.ExceptionalMass	aa0c60f2bdb8cbe5b6ccc75ffd22458fcf5c470f49ae775060ce6dab81296e0b	count exceptional = 4153344 by PairedLanes.exception_mass
+2026-12-21T05:06:12Z	Pool.FewCap	c5d8ad66fb8e2d79dffddd7e8ae237133fc055d9eccfba36bca67e0882901e05	count few ≤ 1404928 by PairedLanes.few_cap
+2026-12-21T05:07:21Z	Pool.Baseline	3d359069fa5b31169d2ac521e8d1faa40c2f74dc1e94521b62691f367eac8d58	Goal 4000000 by PairedLanes.bound_4000000
+2026-12-21T05:14:24Z	Pool.RoutePrices	ce861a01a62236d903ca713e4eae19410c8d79d4f0f4ddd74668e9f64480b992	Goal 3115572 and Goal 3024570 by PairedLanes.Referee.bound_3115572 and PairedLanes.Referee.bound_3024570
+2026-12-21T05:14:42Z	Pool.ClimbADiagonal	f6c95c2b2311e192436f85280f579337329e78cca8b3f3974f1032730a1a26dc	All equal quartets have weight 1568 by PairedLanes.ClimbA.diagonal_count
+2026-12-21T05:14:56Z	Pool.ClimbBFour	5196a8be1a3d8cb7f069ed3d4ac403959de911da2b6995964e61983212dd8c3a	Four equal positions have mass 1568 by PairedLanes.ClimbB.four_eq
+2026-12-21T05:15:01Z	Pool.CounterFourth	9fc3ae7057712683f600c80b0c379aea635e1f0b2ce5fbdf39d73f6114a43380	All-equal quartets have weight 1568 by PairedLanes.Counter.all_equal
+2026-12-21T05:15:14Z	Pool.ClimbAIncidence	df0d58b0ea020c4c778b3a64acf7a8d2cbe40989e9ad9d4b55ed831bd0023b72	Weighted pair, triple and matching incidence totals by PairedLanes.ClimbA.pairs_total, PairedLanes.ClimbA.triples_total and PairedLanes.ClimbA.doubles_total
+2026-12-21T05:15:19Z	Pool.ClimbBRows	58db6741c85f2c76f689be621d43533b745aef52b9840a461aa129a331cd89ca	PairedLanes.ClimbB.fresh_sum counts 42 ordered extensions of a fixed position to a distinct triple in its row
+2026-12-21T05:15:41Z	Pool.ClimbARepeats	00d0d1c09be36028cbfb4030a8cfef777c8668ed6adcc810ce5057c0ef900230	Quartets with repeated positions have weight 123295936 by PairedLanes.ClimbA.repeated_count
+2026-12-21T05:15:46Z	Pool.TariffInputs	72f3a77694b3194c3fc55ec62c356fffc0446cb23d8c42d67ac1f1ef9ba162bc	Eight rows of the existing paired-lane tariff by PairedLanes.Pricing.digit_count
+2026-12-21T05:15:51Z	Pool.ClimbBOutside	e984bf9cf285f68e816c2737f8fab61660c86255472728663c7556d6174fc1e6	A distinct triple in a row with fourth position outside that row has mass 6999552 by PairedLanes.ClimbB.outside_mass
+2026-12-21T05:15:56Z	Pool.CounterRow	16afe80a521145f39629799162f045a1a753ff08cd8a8c3d0d6caeca89b6a2f2	The weight remaining after removing s from one row is (8 - s.card) times the anchor weight by PairedLanes.Counter.row_fresh
+2026-12-21T05:16:06Z	Pool.ClimbAFew	7ed7202dd5fdcbc37473705d0775a28d8c11e1565fc98065dea343bf80001153	count few = 1226560 by PairedLanes.ClimbA.few_mass
+2026-12-21T05:16:16Z	Pool.CounterTriple	b7f503741a421977b0159e1f590b24cd07a6785a9e3a03eeeddd4af00a929d75	PairedLanes.Counter.three_count gives exact weight 6999552 for three distinct first positions in a row with last outside
+2026-12-21T05:16:21Z	Pool.ClimbBWithin	652c30f9a3b9163fac1449fd70c9905cd127e4e0bee78e2eb029a214cfaeb7b2	Four distinct positions in one row have mass 329280 by PairedLanes.ClimbB.within_mass
+2026-12-21T05:16:26Z	Pool.ClimbAFewPrice	1e18109a42c2403372a882babf9715b46d79cd2ef3858e05221178a06a007695	Goal 3024525 by PairedLanes.ClimbA.bound_3024525
+2026-12-21T05:16:31Z	Pool.Tariff	04cf54ee52d31777453fa8f9aab6cb805abbb6dd970e0b3829dece726ed98468	Original response and direct ceilings 625404 and 3092805 ppb by PairedLanes.Pricing.old_quotes
+2026-12-21T05:16:38Z	Pool.ClimbBMarked	71eff99136e68e32cb93c27d3d0de897a7762804b7befc60672139ffc0e8dee8	count marked = 151623424 by PairedLanes.ClimbB.marked_mass
+2026-12-21T05:16:43Z	Pool.CounterQuad	6d8cea14cbbcd9b28fc60e59e616815206f89b7d8af59b8fa2a5f162d8518969	PairedLanes.Counter.four_count gives weight 329280 for all distinct positions in the same row
+2026-12-21T05:16:51Z	Pool.ClimbBPrice	5e9e1c2c17e4cf860a35f8ea9a733c167433f5c9e3b5501926ef2a9365180cc9	Goal 2908442 by PairedLanes.ClimbB.bound_2908442
+2026-12-21T05:16:56Z	Pool.ClimbATarget	1d27b0b6c6d44da48bdf1c7dfa614f0e55c7ada33c4f803537571101e64793b1	Goal 2908398 by PairedLanes.ClimbA.bound_2908398
+2026-12-21T05:17:02Z	Pool.CounterThreshold	8a76031b655f2cce24d790647c90288760ae50bd35665761b73eed8485d65ea5	PairedLanes.Counter.exact_allowance = 8219454142397 / 2826111456000000, ¬ Goal 2908397 by PairedLanes.Counter.impossible_2908397 and Goal 2908398 by PairedLanes.Counter.bound_2908398
+2026-12-21T05:17:17Z	Pool.CounterMarks	84a22c6c6af2885cfe9a7fb21603a3554fccbf8d67edb83b7ab597dfd3f941b7	Exact partition by repeated position and distinct row occupancies gives count marked = 151623424 by PairedLanes.Counter.marked_mass
+2026-12-21T05:17:53Z	Pool.Ceilings	d7216789bdbe41895fcacfa08ecbbdcd0a418e54f614f743e75ac70e4d0ed76a	Goal n iff 2908398 ≤ n by PairedLanes.Referee.threshold. Response and direct ppb ceilings by PairedLanes.Referee.response_ceiling and PairedLanes.Referee.direct_ceiling

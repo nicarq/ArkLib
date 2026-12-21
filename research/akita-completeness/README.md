@@ -2,6 +2,10 @@
 
 Private research record. The objective is to replace the heuristic about recursive witnesses in [Akita, Appendix K, equation (340)](https://opencryptology.org/2026/1983/text) while keeping the selected caps, protocol and proof length fixed. The full claim remains open. No code in either implementation was changed.
 
+## Exact fourth-order allowance for paired lanes
+
+The [quartet count](quartet/README.md) lowers the original expected response bound from **0.000625404** to **0.000613232** and joint L3 exhaustion from **0.003092805** to **0.003080828**, including the response. The [same twenty repeated periods and sixteen signed periods](pairedlanes/README.md) apply under the earlier setup and comparison hypotheses. Lean proves that 2,908,398 parts per billion is the smallest integer ceiling for the additive fourth-order allowance. The [price calculation](quartet/pool/modules/Ceilings.lean) keeps the 73,231-byte schedule.
+
 ## Wider intervals of active digit columns
 
 For [every interval of 88 consecutive columns](widerange/README.md) with signs repeating after eight rows, the expected response charge is at most **0.003029176** and joint L3 exhaustion at most **0.003354262**. For 53 consecutive columns with signs repeating after sixteen rows, the respective bounds are **0.003013234** and **0.003344680**. These allow every ordinary query and any nonempty active subset inside the interval. The direct calculation includes the response and uses separate half prices on 32 physical columns.
