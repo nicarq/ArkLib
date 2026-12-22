@@ -1,0 +1,28 @@
+choices by interval 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 2 2 2 2 3 3 3 4 4 4 4 4 5 5 5 5 5 6 7 7 8 8
+final 3 9047/10000 99506727359/100000000000 width 5417927359/90470000000
+intercepts in 10^-10, net [17523349, 17904696, 17848908, 17857122, 1089517687] 158746444329/160000000000
+23 original groups 64715704 8223982 72939685
+additional partners by block 3=[34, 35, 36, 37] 10=[100, 101] 16=[162, 163, 164, 165] 22=[226, 227, 228, 229]
+14 partners 5253616 681182 5934798
+block, k, width, minor, projector, bias in units 2^-80 6 1 5880 7409 4879 283166100827
+block, k, width, minor, projector, bias in units 2^-80 6 2 4856 8014 4453 12196050730930924547944
+block, k, width, minor, projector, bias in units 2^-80 7 1 4861 6151 6137 24749906868
+block, k, width, minor, projector, bias in units 2^-80 7 2 3837 6438 5557 55519030036584822
+block, k, width, minor, projector, bias in units 2^-80 8 1 4734 5995 6293 19015008742
+block, k, width, minor, projector, bias in units 2^-80 8 2 3710 6223 5987 32481306282547394
+block, k, width, minor, projector, bias in units 2^-80 9 1 4734 5995 6293 19015008742
+block, k, width, minor, projector, bias in units 2^-80 9 2 3710 6223 5987 32481306282547394
+four responses 27577956 19725287 47303243
+block 14 5819525 6868177 12687702
+omitted class, intercept and increment ppb 3 2190740541 44410246
+per omission and total extra, billionths 55203619 14789958
+zero-rank total width and cap 9458 2450
+zero-rank thresholds, conditional means, fixed-frequency charges in billionths 192110855 39047404 12837
+block 15 192110855 53850198 245961052
+last six 6655957 709473 7365429
+last four 34668764 19450848 54119611
+exceptions 0 4 4
+total 336802374 109509149 446311522
+net multiplier, billionths 247191123
+response, right hand side in trillionths, retained and total in billionths 919375 938238114 3795598 3813963
+response, right hand side in trillionths, retained and total in billionths 977330 975515702 3946403 3964768

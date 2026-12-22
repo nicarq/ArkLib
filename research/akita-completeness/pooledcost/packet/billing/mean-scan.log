@@ -1,0 +1,4 @@
+initial 122880 103920 full minimizer (7858304, 263, 3, False, 3) refined 107 19463 minimum (7133696, 'several', 97, 5, True, 103)
+initial 122880 103920 full minimizer (8475440, 365, 1, False, 3) refined 121 27881 minimum (7549488, 'several', 161, 0, True, 167)
+gain 7549488 raw 7130966 selected 7130966
+middle 5034709 joint mean 12165675

@@ -98,8 +98,11 @@ def split_8(u, h):
 
 
 def spectrum(length, h, j):
+    return through(length, h, 4 * j)
+
+
+def through(length, h, m):
     lanes = 16 * length
-    m = 4 * j
     assert m <= min(lanes, MAXIMUM)
     count = total = 0
     for t in range(m + 1):

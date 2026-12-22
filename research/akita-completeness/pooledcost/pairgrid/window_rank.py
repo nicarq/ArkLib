@@ -85,6 +85,11 @@ def lower(n, m, k, p):
 
 @cache
 def loss(profile, p, k):
+    return projection(profile, p, k, 2 * F(2) ** PROFILES[profile])
+
+
+@cache
+def projection(profile, p, k, spectral):
     length, h, j = profile
     n = 2048 * length
     assert k in (1, 2)
@@ -95,7 +100,7 @@ def loss(profile, p, k):
     assert Q ** (2 * (s - p)) * 16 ** (2 * k * max(0, s - m)) > (64 * k * s) ** (k * s)
     dilation = F(80 * c, 80 * c - 9 * n) ** (2 * j)
     a = dilation * moment(n, c, 2 * j)
-    b = dilation * upper_root(2 * F(2) ** PROFILES[profile] * moment(n, c, 4 * j))
+    b = dilation * upper_root(spectral * moment(n, c, 4 * j))
     return s, c, a, b
 
 

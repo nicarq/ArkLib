@@ -1,0 +1,27 @@
+block, length, disjoint starts, minimum available rows 6 6 [128, 134, 140] 17
+block, length, disjoint starts, minimum available rows 6 10 [128, 130, 132, 134, 136, 138, 140] 5
+block, length, disjoint starts, minimum available rows 7 6 [150, 156, 162] 17
+block, length, disjoint starts, minimum available rows 7 9 [150, 153, 156, 159, 162] 8
+block, length, disjoint starts, minimum available rows 8 6 [171, 177, 183] 17
+block, length, disjoint starts, minimum available rows 8 9 [171, 174, 177, 180, 183] 8
+block, length, disjoint starts, minimum available rows 9 6 [192, 198, 204] 17
+block, length, disjoint starts, minimum available rows 9 9 [192, 195, 198, 201, 204] 8
+response block and eligible labels 0 43
+response block and eligible labels 1 43
+response block and eligible labels 2 43
+response block and eligible labels 3 43
+response block and eligible labels 4 43
+response block and eligible labels 5 43
+response block and eligible labels 10 44
+response block and eligible labels 11 44
+product block and eligible labels 23 45
+product block and eligible labels 24 157
+product block and eligible labels 25 157
+product block and eligible labels 26 156
+product block and eligible labels 27 156
+product block and eligible labels 28 157
+opening block and eligible aligned labels 14 86
+opening block and eligible aligned labels 15 37
+mask rows, minimum eligible labels, surviving rows 43 14 42
+row 108, label count and minimum intersection 24 4
+all six high outputs, both half comparisons, selected loss below 2^-1759

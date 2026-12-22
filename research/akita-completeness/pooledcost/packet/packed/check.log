@@ -1,0 +1,5 @@
+V 487061723360 x0 13361
+mass ppb 4647707 lower mean 1021393904 post-credit 300542554 lower fee ppb 733049
+sum digits support half True
+actual p and residual means [364425229, 212949401, 156335912, 149991891]
+packed entries 128 centered deviation per plane in [-40000000,0]

@@ -29,6 +29,209 @@ EXACT = {
 }
 FINAL = {
     **EXACT,
+    "DirectCentered.displacement": (
+        "∀ (L M H S k B : ℝ), 50 * k - 49 ≤ L + M + H + S + B → max (50 * k - 49 - B - S - "
+        "19264 - 1000) 0 ≤ max (L + M - 19264) 0 + max (H - 1000) 0"
+    ),
+    "PointRetry.inverse": (
+        "∀ (p q x r : ℝ), 0 < p → 0 < r → r ^ 4096 = p → p * r ≤ q → 3397 * q ≤ p * (x - 3397 "
+        "* (117655 / 4194304) * Real.log p) → p ≤ Real.exp ((x - 3397) / (403152563 / "
+        "4194304))"
+    ),
+    "PointRetry.chord": (
+        "∀ (p d c z a b : ℝ), 0 < d → 0 < c → 0 ≤ z → p ≤ 1 → p ≤ Real.exp ((z - d) / c) → "
+        "Real.exp (-d / c) ≤ a → 1 ≤ a + b * d → 0 ≤ b → p ≤ a + b * z"
+    ),
+    "PointRetry.square": (
+        "∀ (p d c z a : ℝ), 0 < d → 0 < c → p ≤ 1 → p ≤ Real.exp ((z - d) / c) → Real.exp ((2 "
+        "* c - d) / c) ≤ a → p ≤ a + (z / d) ^ 2"
+    ),
+    "PointRetry.allocate": (
+        "∀ (d t z g : ℝ), 0 < d → 0 ≤ t → 0 ≤ g → t * (2 * d - t) * min 1 (((z + g) / d) ^ 2) "
+        "≤ z ^ 2 + 2 * t * g"
+    ),
+    "ScoreBudget.conditional": (
+        "∀ {ι : Type} (s : Finset ι) (m q v : ι → ℝ) (x p : ℝ), (∀ i ∈ s, 0 ≤ m i) → (∀ i ∈ s, "
+        "0 ≤ q i) → (∀ i ∈ s, 0 ≤ v i) → (∀ i ∈ s, v i ≤ q i ^ 4096) → ∑ i ∈ s, m i ≤ 1 → 0 < "
+        "p → ∑ i ∈ s, m i * v i = p → 3397 * ∑ i ∈ s, m i * (v i * q i) ≤ p * (x - 3397 * "
+        "(117655 / 4194304) * Real.log p) → p ≤ Real.exp ((x - 3397) / (403152563 / 4194304))"
+    ),
+    "ScoreBudget.capped": (
+        "∀ {x hi cost z a : ℝ}, 0 ≤ a → 0 < cost → 0 ≤ hi → x ≤ 1 → x ≤ a + (z + hi) / cost → "
+        "x ≤ a + (min cost z + hi) / cost"
+    ),
+    "ScoreBudget.low": (
+        "∀ (p v hi z : ℝ), p ≤ 205 / 10 ^ 12 + 1000421 / 995000 * (1 / 2 ^ 39 + v) → v ≤ "
+        "756456 / 10 ^ 12 + (z + 2760 * hi) / 2365320 → hi ≤ 750000 * (306831 / 10 ^ 7) ^ 4 → "
+        "z ≤ 7573512832 / 10 ^ 6 → p ≤ 4 / 1000"
+    ),
+    "ScoreBudget.all": (
+        "∀ (p v z : ℝ), p ≤ 205 / 10 ^ 12 + 1000421 / 995000 * (1 / 2 ^ 39 + v) → v ≤ 756456 / "
+        "10 ^ 12 + z / 2393209 → z ≤ 9519152644 / 10 ^ 6 → p ≤ 4 / 1000"
+    ),
+    "ScoreBudget.endpoints": (
+        "∀ (p p' v v' hi : ℝ), p ≤ 205 / 10 ^ 12 + 1000421 / 995000 * (1 / 2 ^ 39 + v) → p' ≤ "
+        "205 / 10 ^ 12 + 1000421 / 995000 * (1 / 2 ^ 39 + v') → v ≤ 2800026242 / 10 ^ 12 + (1 "
+        "- 2800026242 / 10 ^ 12) * hi / 565 → v' ≤ 3946988927 / 10 ^ 12 → hi ≤ 750000 * "
+        "(306831 / 10 ^ 7) ^ 4 → p ≤ 3994927763 / 10 ^ 12 ∧ p' ≤ 3968493282 / 10 ^ 12"
+    ),
+    "FewLabels.live": ("∀ (n d k : ℕ), d ≤ 23 → 14 * k ≤ d → n + k = 43 → 42 ≤ n"),
+    "FewLabels.lastSix": (
+        "∀ (h t r : ℕ), t + h ≤ 8694 → 8192 ≤ 4 * r + t → h ≤ 2700 ∧ 4096 + 4 * h + 2500 ≤ 32 "
+        "* 1024 ∨ 2700 < h ∧ 4096 + 4 * h + 2500 ≤ 32 * r"
+    ),
+    "FewLabels.addPartners": (
+        "∀ (s u c e t v : ℝ), 0 ≤ u → s ≤ c * u + e → c ≤ 3 * t → e ≤ 10 * v → 2 * s ≤ 6 * (t "
+        "* u) + 20 * v"
+    ),
+    "FewLabels.price": (
+        "∀ (v p z : ℝ), v * (158746444329 / 160000000000) - 79548 / 100000 * (v * (19190611 / "
+        "32000000) + z) ≤ 64 / 100 * (200 / 199) * (977330 / 1000000000) → z ≤ 336802374 / "
+        "1000000000 * v + 109509149 / 1000000000 * (3982 / 1000000) → p ≤ 18364940 / "
+        "1000000000000 + v → p ≤ 3964768 / 1000000000"
+    ),
+    "SparseTaps.weighted": (
+        "∀ {ι : Type} (s : Finset ι) (w g : ι → ℝ), (∀ i ∈ s, 0 ≤ w i) → (∑ i ∈ s, w i * g i) "
+        "^ 2 ≤ (∑ i ∈ s, w i) * ∑ i ∈ s, w i * g i ^ 2"
+    ),
+    "SparseTaps.parity": (
+        "∀ (x y : ℝ), 0 ≤ x → 0 ≤ y → x ≤ 2046 / 1000 → y ≤ 827 / 1000 → (x + y) * x ≤ 8 * "
+        "(736 / 1000) ∧ (x + y) * y ≤ 4 * (736 / 1000)"
+    ),
+    "SparseTaps.lifted": (
+        "∀ {ι : Type} (s : Finset ι) (w b : ι → ℝ) (m : ℕ) (u L : ℝ), 0 ≤ u → 0 ≤ L → (∀ i ∈ "
+        "s, 0 ≤ w i) → (∀ i ∈ s, b i ≤ u) → L * ∑ i ∈ s, w i ≤ (736 / 1000) ^ m * ↑s.card → L "
+        "* ∑ i ∈ s, w i * b i ≤ (736 / 1000) ^ m * ↑s.card * u"
+    ),
+    "ForcedProduct.absorb": (
+        "∀ {ι : Type*} (s : Finset ι) (v : ι → ℝ) (x : ℝ) (k : ℕ), (∀ i ∈ s, 0 ≤ v i) → (∀ "
+        "i ∈ s, v i ≤ 1) → 0 < x → ↑k ≤ x → (x + ∑ i ∈ s, (1 - v i)) ^ k * ∏ i ∈ s, v i ≤ x ^ "
+        "k"
+    ),
+    "FourierTariff.aggregate": (
+        "∀ (low mid : ℚ), low ≤ (14336 * 1024 - 7549488 + 1000421 / 10 ^ 6 * ((1 / 2 ^ 41 + 2 "
+        "* 41664 / 2 ^ 35) * 7549488 + (1441 * 1442 / 2 ^ 30 + 1 / 2 ^ 25) * 191856)) * "
+        "(5000000001 / 5000000000) → mid ≤ 1024 * 9833414917 / (2 * 10 ^ 6) → low ≤ 7130966 ∧ "
+        "mid ≤ 5034709 ∧ low + mid ≤ 12165675"
+    ),
+    "JointEnergyTail.square": (
+        "∀ {x y w t q : ℚ}, 0 ≤ w → w ≤ 1 → 0 ≤ q → x ≤ t + q * y ^ 2 → w * x ≤ w * t + q * y "
+        "^ 2"
+    ),
+    "JointEnergyTail.event": (
+        "∀ {I : Type*} [Fintype I] (m w l z : I → ℚ) (u a b c d p : ℚ), (∀ (i : I), 0 ≤ m "
+        "i) → (∀ (i : I), 0 ≤ w i) → (∀ (i : I), 0 < w i → u ≤ l i + z i) → ∑ i, m i * w i * l "
+        "i ≤ a * ∑ i, m i * w i + b → ∑ i, m i * w i * z i ≤ c * ∑ i, m i * w i + d → 0 < u - "
+        "a - c → b + d ≤ (u - a - c) * p → ∑ i, m i * w i ≤ p"
+    ),
+    "JointHingeBudget.supporting": (
+        "∀ {n : ℕ} (t a p : Fin n → ℚ), (∀ (i : Fin n), 0 ≤ p i) → (∀ (i : Fin n), p i ≤ 1) → "
+        "∑ i, p i * t i ≤ ∑ i, p i * a i + ∑ i, max (t i - a i) 0"
+    ),
+    "JointHingeBudget.contact": (
+        "∀ {n : ℕ} (t a p : Fin n → ℚ), (∀ (i : Fin n), p i = 0 ∧ t i ≤ a i ∨ p i = 1 ∧ a i ≤ "
+        "t i) → ∑ i, p i * t i = ∑ i, p i * a i + ∑ i, max (t i - a i) 0"
+    ),
+    "JointHingeBudget.debit": (
+        "∀ {m n : ℕ} (x y d : Fin n → ℚ) (q g : Fin m → ℚ) (w : Fin m → Fin n → ℚ), (∀ (i : "
+        "Fin n), x i ≤ y i) → (∀ (j : Fin m), 0 ≤ q j) → (∀ (i : Fin n), ∑ j, q j * w j i ≤ d "
+        "i) → (∀ (j : Fin m), g j ≤ ∑ i, w j i * (y i - x i)) → ∑ i, d i * x i + ∑ j, q j * g "
+        "j ≤ ∑ i, d i * y i"
+    ),
+    "LagWindow.window": (
+        "∀ {ι : Type*} (s : Finset ι) (x y : ι → ℝ) (E B : ℝ), ∑ i ∈ s, (x i + y i) ^ 2 ≤ E "
+        "+ B → ∑ i ∈ s, (x i - y i) ^ 2 ≤ E - B → 2 * ∑ i ∈ s, x i ^ 2 ≤ E + √(E ^ 2 - B ^ 2)"
+    ),
+    "OrdinaryAtom.compare": (
+        "∀ {n : ℕ} (w : Raw n) (z f g : Fin n → ℚ) (τ q : ℚ), 0 ≤ τ → (∀ (i : Fin n), 0 ≤ z i) "
+        "→ (∀ (i : Fin n), z i ≤ 1) → mean w z ≤ q → (mean w fun i => (1 - z i) * f i + z i * "
+        "g i) ≤ (mean w fun i => max (f i) (g i - τ)) + τ * q"
+    ),
+    "PacketAverage.simultaneous": (
+        "∀ {ι : Type*} {κ : Type*} (s : Finset ι) (u : Finset κ) (w : ι → ℝ) (k : κ → ℝ) "
+        "(x : κ → ι → ℝ) (b : ℝ), (∀ i ∈ s, 0 < w i) → ∑ i ∈ s, w i = 1 → (∀ a ∈ u, 0 ≤ k a) → "
+        "(∀ a ∈ u, ∀ i ∈ s, 0 ≤ x a i) → (∀ i ∈ s, ∑ a ∈ u, k a * x a i ^ (w i)⁻¹ ≤ b) → ∑ a ∈ "
+        "u, k a * ∏ i ∈ s, x a i ≤ b"
+    ),
+    "PacketPlane.average": (
+        "∀ {ι : Type*} {κ : Type*} (s : Finset ι) (u : Finset κ) (w : ι → ℝ) (k : κ → ℝ) "
+        "(x : κ → ι → ℝ) (b : ι → ℝ), (∀ i ∈ s, 0 < w i) → ∑ i ∈ s, w i = 1 → (∀ a ∈ u, 0 ≤ k "
+        "a) → (∀ a ∈ u, ∀ i ∈ s, 0 ≤ x a i) → (∀ i ∈ s, w i * ∑ a ∈ u, k a * x a i ^ (w i)⁻¹ ≤ "
+        "b i) → ∑ a ∈ u, k a * ∏ i ∈ s, x a i ≤ ∑ i ∈ s, b i"
+    ),
+    "PacketPlane.plane": (
+        "∀ {ι : Type*} (s : Finset ι) (v n j : ι → ℝ) (a b c : ℝ), (∀ i ∈ s, v i ≤ a * n i "
+        "+ b * j i + c) → ∑ i ∈ s, v i ≤ a * ∑ i ∈ s, n i + b * ∑ i ∈ s, j i + ↑s.card * c"
+    ),
+    "PacketTariff.response": (
+        "∀ {m n : ℕ} (d : Reached m n), OppositePrice.priced d (49 / 16) 127291644525 → 10 ^ 9 "
+        "* expected d ≤ 10645216482"
+    ),
+    "PacketTariff.joint": (
+        "∀ {I : Type*} [Fintype I] (m w l z : I → ℚ), (∀ (i : I), 0 ≤ m i) → (∀ (i : I), 0 "
+        "≤ w i) → (∀ (i : I), 0 < w i → 21985299 ≤ l i + z i) → ∑ i, m i * w i * l i ≤ "
+        "10968033 * ∑ i, m i * w i + 57526188 / 1000 → ∑ i, m i * w i * z i ≤ 9175040 * ∑ i, m "
+        "i * w i + 126696372 / 1000 → ∑ i, m i * w i ≤ 1 / 10"
+    ),
+    "PacketTariff.low": (
+        "∀ {I : Type*} [Fintype I] (m w l : I → ℚ), (∀ (i : I), 0 ≤ m i) → (∀ (i : I), 0 ≤ "
+        "w i) → (∀ (i : I), 0 < w i → 13396228 ≤ l i) → ∑ i, m i * w i * l i ≤ 13242065 * ∑ i, "
+        "m i * w i + 1541626 / 10 ^ 7 → ∑ i, m i * w i ≤ 1 / 10 ^ 6"
+    ),
+    "QuarterSquare.cosine": (
+        "∀ (x y : ℤ), 2 * QuarterSign.phase x * QuarterSign.phase y = QuarterSign.phase (x + "
+        "y) + QuarterSign.phase (x - y)"
+    ),
+    "QuarterSquare.error": (
+        "∀ (f e z : ℚ), -e ≤ f → 0 ≤ e → |z| ≤ 1 → z * f ≤ f + 2 * e"
+    ),
+    "QuarterSquare.second": (
+        "∀ {m n : ℕ} (w : Raw m) (x : Fin m → Fin n → ℤ) (b : Fin n → Fin n → ℚ), (∀ (i j : "
+        "Fin n), (mean w fun k => QuarterSign.phase (x k i + x k j) + QuarterSign.phase (x k i "
+        "- x k j)) ≤ b i j) → (2 * mean w fun k => (∑ i, QuarterSign.phase (x k i)) ^ 2) ≤ ∑ "
+        "i, ∑ j, b i j"
+    ),
+    "RareSignLoss.half_product": (
+        "∀ {ι : Type*} (s : Finset ι) (x : ι → ℝ), (∀ (i : ι), |x i| ≤ 1 / 2) → s.Nonempty "
+        "→ |∏ i ∈ s, x i| ≤ 1 / 2"
+    ),
+    "RareSignLoss.product": (
+        "∀ {ι : Type*} {τ : Type*} (s : Finset ι) (t : Finset τ) (w : τ → ℝ) (x : ι → τ "
+        "→ ℝ) (b : ℝ), 0 ≤ b → (∀ (j : τ), 0 ≤ w j) → (∀ (i : ι) (j : τ), |x i j| ≤ 1 / 2) → "
+        "(∀ (i : ι), ∑ j ∈ t, w j * max (-x i j) 0 ≤ b) → ∑ j ∈ t, w j * max (-∏ i ∈ s, x i j) "
+        "0 ≤ b"
+    ),
+    "SignedBlockProduct.lower": (
+        "∀ {ι : Type*} (s : Finset ι) (x y e : ι → ℝ) (α : ℝ), 0 ≤ α → (∀ (i : ι), 0 ≤ x i) "
+        "→ (∀ (i : ι), x i ≤ 1) → (∀ (i : ι), |y i| ≤ 1) → (∀ (i : ι), 0 ≤ e i) → (∀ (i : ι), "
+        "(1 + α) * x i - α - e i ≤ y i) → (1 + α) * ∏ i ∈ s, x i - α - ∑ i ∈ s, e i ≤ ∏ i ∈ s, "
+        "y i"
+    ),
+    "SignedBlockProduct.pair_upper": (
+        "∀ (x u y z α e f : ℝ), 0 ≤ x → x ≤ 1 → u ≤ 1 → 0 ≤ z → z ≤ 1 → 0 ≤ α → α ≤ 1 → 0 ≤ e "
+        "→ 0 ≤ f → y ≤ (1 - α) * x + α + e → z ≤ (1 - α) * u + α + f → y * z ≤ (1 - α) * (x * "
+        "u) + α + (e + f)"
+    ),
+    "SignedBlockProduct.upper": (
+        "∀ {ι : Type*} (s : Finset ι) (x y e : ι → ℝ) (α : ℝ), 0 ≤ α → α ≤ 1 → (∀ (i : ι), "
+        "0 ≤ x i) → (∀ (i : ι), x i ≤ 1) → (∀ (i : ι), |y i| ≤ 1) → (∀ (i : ι), 0 ≤ e i) → (∀ "
+        "(i : ι), |y i| ≤ (1 - α) * x i + α + e i) → |∏ i ∈ s, y i| ≤ (1 - α) * ∏ i ∈ s, x i + "
+        "α + ∑ i ∈ s, e i"
+    ),
+    "SpectralDebit.simplex": (
+        "∀ (u v h c a b x y z t : ℚ), 0 < h → u ≤ h → 0 ≤ v → v ≤ u → x ≤ c → y ≤ c + a * h → "
+        "z ≤ c + a * h + b * h → h * t ≤ (h - u) * x + (u - v) * y + v * z → t ≤ c + a * u + b "
+        "* v"
+    ),
+    "SpectralDebit.charge": (
+        "∀ {n : ℕ} (w : Raw n) (u v f : Fin n → ℚ) (a b c k d : ℚ), 0 ≤ a → 0 ≤ b → mean w u ≤ "
+        "k → mean w v ≤ k - d → (∀ (i : Fin n), f i ≤ c + a * u i + b * v i) → mean w f ≤ c + "
+        "(a + b) * k - b * d"
+    ),
+    "SpectralDebit.windows": (
+        "∀ {n : ℕ} (w : Raw n) (x y : Fin n → ℚ) (u v : ℚ), (mean w fun i => x i ^ 2) ≤ u → "
+        "(mean w fun i => y i ^ 2) ≤ v → (2 * mean w fun i => x i * y i) ≤ u + v"
+    ),
     "BitFiber.ambiguity": (
         "∀ {F E V : Type} [Field F] [Field E] [_root_.Module F E] [IsScalarTower F E E] "
         "[FiniteDimensional F E] [AddCommGroup V] [_root_.Module F V] (C D : Submodule F E) (W "

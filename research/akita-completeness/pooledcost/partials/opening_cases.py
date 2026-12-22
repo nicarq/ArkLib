@@ -90,8 +90,8 @@ def partner_fees(k):
     return per, fixed
 
 
-def zero_terms():
-    threshold, extra = partner_fees(3)
+def zero_terms(fees=None):
+    threshold, extra = partner_fees(3) if fees is None else fees
     limits = [cap for cap in WIDTHS if cap <= OMIT]
     assert TOTAL < 4 * (OMIT + 1)
     print("zero-rank total width and cap", TOTAL, OMIT)

@@ -1,0 +1,14 @@
+statement 0da1e9c570275d54f19a5f0abcb4e2fd7933ac2f49b7409eee527780c66e59b0
+original data and tariff verified
+physical tuples 167042 mode orientations 10720 patterns {2: 8, -2: 8}
+colex layers 30 directional moments 14
+upper (509, 540, 540, 635, 770) 580
+upper (510, 570, 570, 700, 800) 289
+upper (510, 600, 600, 800, 850) 19
+upper (509, 525, 525, 610, 764) 1617
+lower 410 (748, 77766) (748, 97208)
+lower 440 (816, 96096) (816, 120120)
+lower 470 (1465, 117511) (1465, 146889)
+lower 485 (2468, 128703) (2704, 160322)
+lower 495 (4420, 134470) (5626, 165253)
+angular certificates 436 sorted points each 12082785

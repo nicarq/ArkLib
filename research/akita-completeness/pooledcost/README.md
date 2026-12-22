@@ -2,13 +2,17 @@
 
 For every admitted table and ordinary query fixed before the
 [shared ideal setup](../historymass/README.md#experiment), the
-[two-sided low component estimate](capped/README.md) gives
-$\mathbb E[1_{R_2}D]\le 11.392924065$ under the existing local image
+[four-output comparison](packet/README.md) gives
+$\mathbb E[1_{R_2}D]\le 10.645216482$ under the existing local image
 comparisons. It imposes no rank, activity, period or support test on
 the request. This is a loose bound on a charge that can exceed one.
 The [L3 diagnostic](../residualrank/response.md#integrating-the-test)
 leaves **0.000100309** for the response and two image terms together.
 That target remains open. A [finite comparison](capped/comparison.md) shows that the listed scalar constraints still allow a fee above .00177 even when three middle groups are independent. Its law omits physical joint constraints.
+
+[Pricing before the opening point](directscore/README.md) applies to every fixed admitted input. The probability of reaching L3, exhausting all attempts and having the pre-point score $X\le2832$ is at most **.003994927763**. The corresponding intersection with $X+g\le2865$ costs at most **.003968493282**. A raw mean of at most 7,573.512832 for $\min(2365320,(X-1850)_+^2)$ would suffice without either restriction. That mean is open.
+
+[Up to 23 inactive native labels](fewrows/README.md) gives **.003964768** for reaching L3 and exhausting all 4,096 attempts when deleting columns 0–639 lowers the total of the two native ranks by at most two. This allows every placement of the inactive rows and every early readout rank. With all labels active the bound improves to **.003813963**.
 
 [The four remaining low images](taper/README.md) give **.003839219** for the probability of reaching L3 and exhausting its attempts whenever all native rows are active and deleting columns 0–639 lowers the two ranks by at most two in sum. This includes every all-active pair of ranks (1,1), with no realized energy or early rank restriction. For the intersections with early readout rank at least 1,024 and 2,048 the bounds are **.002315717** and **.001752952**. The calculation uses [the joint tests](jointten/README.md), [all partial openings](partials/README.md), [the ten-target comparisons](fullgroups/README.md) and [a shared-suffix mask estimate](maskrank/README.md).
 
@@ -109,6 +113,7 @@ and retry rules remain unchanged.
 | 11.814468762 | Reached expectation | [Two quotient windows and earlier comparisons](quotient/README.md) |
 | 11.717307265 | Reached expectation | [Conditional carried energy and four positions](carried/middle.md) |
 | 11.392924065 | Reached expectation | [Capped second low energy and signed count](capped/README.md) |
+| 10.645216482 | Reached expectation | [Four-output comparison and joint count prices](packet/README.md) |
 | 11.554208067 | Reached expectation | [Opposite positions in the low response](carried/README.md) |
 
 The expectation uses the original reached mass, without dividing by

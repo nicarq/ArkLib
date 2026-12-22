@@ -61,9 +61,9 @@ def risks(b):
     )
 
 
-def test_price(b, norms, share):
+def test_price(b, norms, share, errors=None):
     ordinary, full, paired = norms
-    first, second = risks(b)
+    first, second = risks(b) if errors is None else errors
     assert min(norms) >= 0 and 0 < share < 1
     return earlier * (whole_density * ordinary + first * full + second * paired) / share
 
@@ -74,18 +74,18 @@ def parts(mu, n):
     return (n - 1) * u / n, mu / (n * u ** (n - 1))
 
 
-def terms(b, multipliers, share):
+def terms(b, multipliers, share, errors=None, coefficients=polynomial):
     a, r, c, d = zip(
         *[
-            tuple(w * x for x in polynomial(i))
+            tuple(w * x for x in coefficients(i))
             for w, i in zip(multipliers, physical(b), strict=True)
         ],
         strict=True,
     )
     offset = 8 * (sum(a) + SECOND * sum(c))
-    quartic = parts(test_price(b, tests(FIRST, 4, r), share), 4)
-    square = parts(test_price(b, tests(SQUARE, 2, c), share), 2)
-    last = test_price(b, correction(d), share)
+    quartic = parts(test_price(b, tests(FIRST, 4, r), share, errors), 4)
+    square = parts(test_price(b, tests(SQUARE, 2, c), share, errors), 2)
+    last = test_price(b, correction(d), share, errors)
     assert offset > 0 and last >= 0
     return (offset, F(0)), quartic, square, (F(0), last)
 

@@ -118,6 +118,14 @@ def direct(work):
     higher_moments(work)
     carried(work)
     capped(work)
+    run(
+        work,
+        PYTHON,
+        "-B",
+        COST / "packet/replay.py",
+        work,
+        env={**os.environ, "PYTHONPATH": str(HERE / "leanpool")},
+    )
     local_prices(work)
     windows(work)
     balanced(work)
@@ -230,6 +238,8 @@ def lowmarks(work):
 def opening_images(work):
     trial = work / "balanced"
     folders = (
+        "directscore",
+        "fewrows",
         "taper",
         "maskrank",
         "jointten",
@@ -280,6 +290,19 @@ def opening_images(work):
             **env,
             "PYTHONPATH": os.pathsep.join(
                 str(COST / name) for name in ("dependent", "eightrows")
+            ),
+        },
+    )
+    run(
+        trial,
+        PYTHON,
+        "-B",
+        COST / "fewrows/short_spectrum.py",
+        expected=COST / "fewrows/short_spectrum.log",
+        env={
+            **env,
+            "PYTHONPATH": os.pathsep.join(
+                str(COST / name) for name in ("pairgrid", "dependent", "eightrows")
             ),
         },
     )
@@ -339,6 +362,8 @@ def opening_images(work):
         ("jointten", ("bit_rank", "joint_price", "budget")),
         ("maskrank", ("mask_atoms", "response_rank")),
         ("taper", ("soft_planes", "column_curve", "all_readouts")),
+        ("fewrows", ("live_labels", "few_prices")),
+        ("directscore", ("score_prices", "before_point")),
     ):
         source = COST / folder
         for name in names:
