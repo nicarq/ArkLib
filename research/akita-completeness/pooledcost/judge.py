@@ -29,6 +29,49 @@ EXACT = {
 }
 FINAL = {
     **EXACT,
+    "WeightedDeletion.extract": (
+        "∀ (n d e r : ℚ), 4 * 734 ≤ d + 11 / 30 * e → 101 / 10 * e ≤ 65 / 1000 * r → r ≤ 18 * "
+        "(3322 + 1024 * 20) → n ≤ d + e → 12255 + 132 / 86 * n ≤ 101 / 10 * d"
+    ),
+    "WeightedDeletion.anchor": (
+        "∀ (a b : ℕ), a ≤ 75 → b ≤ 670 → 42 * a + 43 * b ≤ 43 * 42 * 18"
+    ),
+    "WindowChains.align": (
+        "∀ (x y : ℕ → ℤ), StrictMono x → StrictMono y → ∀ (p q : ℕ × ℕ), min p.1 p.2 = min q.1 "
+        "q.2 → x p.1 - y p.2 = x q.1 - y q.2 → p = q"
+    ),
+    "WindowChains.count": (
+        "∀ (x y : ℕ → ℤ), StrictMono x → StrictMono y → ∀ (m n w : ℕ) (s : Finset (ℕ × ℕ)), (∀ "
+        "p ∈ s, p.1 < m ∧ p.2 < n) → (∀ p ∈ s, 0 ≤ x p.1 - y p.2 ∧ x p.1 - y p.2 < ↑w) → "
+        "s.card ≤ WindowChains.length m n w"
+    ),
+    "WindowChains.projected": (
+        "∀ (J dropped δ z a : ℕ) (lost rank : Fin 8 → ℕ), dropped ≤ J → J ≤ 64 → 8 * z ≤ 2048 "
+        "* (64 - dropped) + 1024 * δ → ∑ i, lost i ≤ z + 8 * (64 - dropped) → (∀ (i : Fin 8), "
+        "256 * (J - dropped) ≤ rank i + lost i + a) → 8 * (256 * J) ≤ ∑ i, rank i + 8 * (2112 "
+        "+ 16 * δ + a + 224 * dropped)"
+    ),
+    "WindowChains.projectedHalf": (
+        "∀ (J dropped δ z a : ℕ) (lost rank : Fin 8 → ℕ), dropped ≤ J → J ≤ 64 → 8 * z ≤ 2048 "
+        "* (64 - dropped) + 1024 * δ → 2 * ∑ i, lost i ≤ z → (∀ (i : Fin 8), 128 * (J - "
+        "dropped) ≤ rank i + lost i + a) → 8 * (128 * J) ≤ ∑ i, rank i + 8 * (1024 + 8 * δ + a "
+        "+ 112 * dropped)"
+    ),
+    "WindowChains.weighted": (
+        "∀ (n : ℕ) (a b drops : ℕ → ℕ), (∀ i < n, ∑ j ∈ Finset.range (i + 1), b j ≤ ∑ j ∈ "
+        "Finset.range (i + 1), a j) → (∑ j ∈ Finset.range n, b j * ∑ i ∈ Finset.range n, if j "
+        "≤ i then drops i else 0) ≤ ∑ j ∈ Finset.range n, a j * ∑ i ∈ Finset.range n, if j ≤ i "
+        "then drops i else 0"
+    ),
+    "WindowChains.critical": (
+        "∀ (d r : ℕ), d ≤ 4 * (192 * WindowChains.length 13 8 11 + 32 * WindowChains.length 14 "
+        "8 11) → 224 * (44 * 2944) + 32 * d ≤ 224 * (r + d + 32 * 632 + 20 * 2047 + 32 * 96) → "
+        "4299 ≤ r ∧ 352 * 85 ≤ 7 * r"
+    ),
+    "WindowChains.four": (
+        "∀ (joint x y : ℚ), joint ≤ 1 / 10 ^ 9 + 200 / 199 * (1 / 65536 + x + y) → 10 ^ 9 * x "
+        "≤ 1060207 → 10 ^ 9 * y ≤ 2611042 → 10 ^ 9 * joint ≤ 3705034"
+    ),
     "ChunkOrbit.injective": (
         "∀ {F : Type} [Field F] (v : ℕ → F) (θ : F), 1 + θ ^ 2048 ≠ 0 → (∀ (i : ℕ), v "
         "(i + 2048) = -v i) → (∀ (i : ℕ), ∑ j ∈ Finset.range 256, θ ^ j * v (i + j) = 0) → ∀ "

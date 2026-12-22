@@ -1,0 +1,30 @@
+split limits 0 0 0 0 0 0 0
+split limits 1 0 0 0 0 0 0
+split limits 2 0 0 0 0 0 0
+split limits 3 0 0 0 0 0 0
+split limits 4 0 0 0 0 0 0
+split limits 5 0 0 0 0 0 0
+split limits 6 0 2 2 3 6
+split limits 7 0 0 0 0 0 0
+split limits 8 0 0 0 0 0 2
+split limits 9 0 0 0 0 2 3
+split limits 10 0 0 0 0 0 0
+split limits 11 0 0 0 0 0 0
+limit, vectors, choices, max split count 1 24 2 2
+deficit, denominator, costs in ppb 1 782860356 1237180 1070902 9827 0 20874 2994 4920
+image, both fees, joint ppb 2346694 3406901 3439358
+limit, vectors, choices, max split count 2 288 2 2
+deficit, denominator, costs in ppb 2 782860356 1237180 1070902 9827 0 20874 2994 4920
+image, both fees, joint ppb 2346694 3406901 3439358
+limit, vectors, choices, max split count 3 2270 3 3
+deficit, denominator, costs in ppb 3 784560356 1243697 1078389 14492 0 21101 3014 4920
+image, both fees, joint ppb 2365610 3425817 3458369
+limit, vectors, choices, max split count 4 13300 5 6
+class, upper quadratic in millionths 1 453700 178175 103603
+class, upper quadratic in millionths 2 444890 221801 189091
+class, upper quadratic in millionths 3 425699 215154 187886
+deficit, denominator, costs in ppb 4 807460356 1338049 1184416 31647 24356 24353 3304 4920
+image, both fees, joint ppb 2611042 3671249 3705034
+limit, vectors, choices, max split count 5 62371 10 6
+deficit, denominator, costs in ppb 5 808660356 1343340 1190247 32945 24399 24534 3320 4920
+image, both fees, joint ppb 2623703 3683910 3717759
