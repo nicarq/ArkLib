@@ -229,6 +229,7 @@ def lowmarks(work):
 def opening_images(work):
     trial = work / "balanced"
     folders = (
+        "grouped",
         "eightrows",
         "overlap",
         "activity",
@@ -258,6 +259,8 @@ def opening_images(work):
         "PYTHONPATH": os.pathsep.join(str(COST / name) for name in folders),
         "TARIFF": str(work / "prices.json"),
     }
+    build(trial, COST / "grouped/corners.cpp", "corners")
+    run(trial, "./corners", output=trial / "corners.dat")
     for folder, names in (
         ("residues", ("shift", "ledger", "expanded")),
         ("openings", ("multipliers", "transfer", "pricing")),
@@ -286,6 +289,7 @@ def opening_images(work):
                 "weighted_tail",
             ),
         ),
+        ("grouped", ("cube_law", "group_ranks", "directions", "circle")),
     ):
         source = COST / folder
         for name in names:

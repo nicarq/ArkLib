@@ -10,6 +10,8 @@ The [L3 diagnostic](../residualrank/response.md#integrating-the-test)
 leaves **0.000100309** for the response and two image terms together.
 That target remains open.
 
+[Three differences across the other residue classes](grouped/README.md) give an L3 exhaustion bound of **.000977248** through fifteen missing ranks and **.000882998** through ten. The proof combines two estimates of one mask-pair correlation. It also counts the joint image of the ordinary product measurements in the last opening block.
+
 The [208-image calculation](eightrows/README.md) covers ten more scores for every fixed input. The joint bound for L3 exhaustion and the proposal tests is **.000225837**. The [remaining raw expectation](eightrows/tests.md#paying-once) would suffice at **.003753712**. A [second test](eightrows/means.md) uses the original response moment and the positive excess of the 92 remaining scores together. Both estimates remain open.
 
 [Averaging the rank bounds over eight residue classes](overlap/README.md) and retaining one ordinary evaluation if necessary gives **.002256782** for joint L3 exhaustion at total rank deficit at most ten and **.000958510** through nine. Both estimates cover all placements of the missing ranks.

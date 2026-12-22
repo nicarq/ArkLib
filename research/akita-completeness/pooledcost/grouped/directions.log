@@ -1,0 +1,24 @@
+cap, cases, one, two, fixed, spread, tail, total exponents
+0 1 41 3395 3419 7178 6666 41
+10 36 41 1795 1819 4778 3491 41
+12 49 41 1475 1499 4298 2855 41
+13 56 41 1320 1343 4065 2537 41
+14 64 41 1155 1179 3818 2221 41
+15 72 41 1000 1023 3585 1903 41
+16 81 41 835 859 3338 1585 41
+17 90 41 680 703 3105 1269 41
+18 100 41 515 539 2858 951 41
+19 110 41 360 383 2625 633 41
+20 121 41 195 219 2378 317 41
+vertices 1024, guaranteed millibits and erasure ceiling 96 96 96 96 96 96 96 93 70 70 167
+linear roots, minimum millibits, erasure factor, mean exponent 27 334528 71 108
+opening cap, quotas, guessed and all frequency exponents 15 291 311 424 127 107
+linear roots, minimum millibits, erasure factor, mean exponent 27 334528 73 108
+opening cap, quotas, guessed and all frequency exponents 16 302 322 435 106 105
+linear roots, minimum millibits, erasure factor, mean exponent 27 334528 75 108
+opening cap, quotas, guessed and all frequency exponents 17 312 333 446 86 86
+linear roots, minimum millibits, erasure factor, mean exponent 27 334528 77 108
+opening cap, quotas, guessed and all frequency exponents 18 323 345 456 67 67
+cap, B0 exponents in blocks 6, 7–9, 29 13 752 2323 595
+cap, B0 exponents in blocks 6, 7–9, 29 14 416 2241 518
+cap, B0 exponents in blocks 6, 7–9, 29 15 80 2128 440

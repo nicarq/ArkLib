@@ -1,0 +1,25 @@
+block, splits by deficit through fifteen 0 0 0 0 0 0 0 0 0 0 0 0 0 1 2 2 2
+block, splits by deficit through fifteen 1 0 0 0 0 0 0 0 0 0 0 0 1 2 2 2 3
+block, splits by deficit through fifteen 2 0 0 0 0 0 0 0 0 0 0 0 0 1 2 2 2
+block, splits by deficit through fifteen 3 0 0 0 0 0 0 0 0 0 0 0 0 1 2 2 2
+block, splits by deficit through fifteen 4 0 0 0 0 0 0 0 0 0 0 0 1 2 2 2 3
+block, splits by deficit through fifteen 5 0 0 0 0 0 0 0 0 0 0 0 0 1 2 2 2
+block, splits by deficit through fifteen 6 0 0 0 0 0 0 0 0 0 2 2 2 2 3 4 5
+block, splits by deficit through fifteen 7 0 0 0 0 0 0 0 0 0 0 1 2 2 2 2 3
+block, splits by deficit through fifteen 8 0 0 0 0 0 0 0 0 0 2 2 2 2 3 4 5
+block, splits by deficit through fifteen 9 0 0 0 0 0 0 0 2 2 2 3 3 4 5 7 10
+block, splits by deficit through fifteen 10 0 0 0 0 0 0 0 0 0 0 0 1 2 2 2 3
+block, splits by deficit through fifteen 11 0 0 0 0 0 0 0 0 0 0 0 0 1 2 2 2
+case, center millionths, upper millionths, quartic coefficient 0 599707 600000 82472759317/1000000000000000
+costs in ppb 9 789060356 157936 139762 2364 1595 60 1 301715 548724 872356
+class, upper quadratic in millionths 0 1064261 429527 218170
+class, upper quadratic in millionths 3 425699 215154 187886
+costs in ppb 10 800660356 161094 144301 5137 1713 61 1 312304 548724 882998
+costs in ppb 11 810660356 164013 148349 7459 1819 61 1 321701 548724 892442
+class, upper quadratic in millionths 1 453700 178175 103603
+class, upper quadratic in millionths 2 444890 221801 189091
+costs in ppb 12 822260356 167635 153210 10305 1950 62 1 333161 548724 903960
+class, upper quadratic in millionths 4 1151532 471718 169010
+costs in ppb 13 835460356 172075 158970 13977 2108 63 19 347210 548724 918079
+costs in ppb 14 850260356 177474 165733 20220 2297 64 19 365804 548724 936767
+costs in ppb 15 878260356 188970 179488 34849 2693 66 19 406083 548724 977248

@@ -29,6 +29,73 @@ EXACT = {
 }
 FINAL = {
     **EXACT,
+    "CubeAverage.cube": (
+        "∀ {U H : Type} [AddCommGroup U] [AddCommGroup H] [Fintype U] [Fintype H] (w : U → ℝ) "
+        "(p : H → ℝ) (f : U → ℂ), (∀ (u : U), 0 ≤ w u) → ∑ u, w u = 1 → (∀ (u v : U), w u = w "
+        "v) → (∀ (i : H), 0 ≤ p i) → ∑ i, p i = 1 → (∀ (i j : H), p i = p j) → ∀ (a b c : H →+ "
+        "U), PrefixPhase.power (PrefixPhase.avg w f) ^ 4 ≤ ∑ i, p i * ∑ j, p j * ∑ k, p k * "
+        "(PrefixPhase.avg w (AffineMaskRows.derivative (AffineMaskRows.derivative "
+        "(AffineMaskRows.derivative f (a i)) (b j)) (c k))).re"
+    ),
+    "CubeAverage.cancellation": (
+        "∀ {U : Type} [AddCommGroup U] (f : U → ℂ) (a b c : U), (∀ (x : U), "
+        "AffineMaskRows.derivative (AffineMaskRows.derivative f a) b x = 1) → ∀ (x : U), "
+        "AffineMaskRows.derivative (AffineMaskRows.derivative (AffineMaskRows.derivative f a) "
+        "b) c x = 1"
+    ),
+    "GroupedLoss.shared": (
+        "∀ {F V : Type} [Field F] [AddCommGroup V] [_root_.Module F V] [FiniteDimensional F V] "
+        "(A B C D : Submodule F V), D ≤ A → D ≤ B → Module.finrank F ↥(A ⊔ B ⊔ C) + "
+        "Module.finrank F ↥D ≤ Module.finrank F ↥A + Module.finrank F ↥B + Module.finrank F ↥C"
+    ),
+    "GroupedLoss.mixture": (
+        "∀ (d₀ d₁ d₂ d₃ d₄ total full a b c : ℕ), d₀ + d₁ + d₂ + d₃ + d₄ ≤ total → full ≤ d₀ → "
+        "a ≤ 2 * d₂ + d₃ → b ≤ d₁ + 2 * d₃ → c + d₃ ≤ d₁ + d₂ + d₄ → 7 * full + 2 * a + 4 * b "
+        "+ 3 * c ≤ 7 * total"
+    ),
+    "GroupedLoss.select": (
+        "∀ {I : Type} [DecidableEq I] (U : Finset I) (cost : Finset I → ℕ) (g scale bits : ℕ) "
+        "(target : ℕ → ℕ), Monotone cost → cost U < ∑ j ∈ Finset.range U.card, scale * "
+        "GroupedLoss.price g (target (j + 1)) bits (j + 1) → ∃ S ⊆ U, S.Nonempty ∧ 2 * bits ≤ "
+        "100 * S.card ∧ ∀ i ∈ S, ∀ (r : ℕ), scale * g + cost (S.erase i) ≤ r + cost S → scale "
+        "* target S.card ≤ r"
+    ),
+    "MixedPowers.total": (
+        "∑ j ∈ Finset.range 44, GroupedLoss.price (2496 - 32 * 14) (MixedPowers.target 53 (j + "
+        "1)) 53 (j + 1) = 70535"
+    ),
+    "MixedPowers.mixed": (
+        "∀ (r₀ r₁ a b numerator denominator : ℚ), denominator = 7 * a + 9 * b → 7 * r₀ + 9 * "
+        "r₁ ≥ denominator * numerator → 0 < denominator → 0 < a → 0 < b → numerator ≤ 7 * a / "
+        "denominator * (r₀ / a) + 9 * b / denominator * (r₁ / b) ∧ 7 * a / denominator + 9 * b "
+        "/ denominator = 1"
+    ),
+    "MixedPowers.fifteen": (
+        "∀ {I : Type} [DecidableEq I] (rows : Finset I) (cost : Finset I → ℕ) (scale : ℕ), "
+        "rows.card = 44 → Monotone cost → 0 < scale → 4 * cost rows ≤ 282013 * scale → ∃ S ⊆ "
+        "rows, S.Nonempty ∧ 106 ≤ 100 * S.card ∧ ∀ i ∈ S, ∀ (r : ℕ), scale * 2048 + cost "
+        "(S.erase i) ≤ r + cost S → scale * MixedPowers.target 53 S.card ≤ r"
+    ),
+    "MixedPowers.exhaustion": (
+        "∀ (joint x y : ℚ), joint ≤ 2307 / 10 ^ 9 + 200 / 199 * (1 / 65536 + x + y) → 10 ^ 9 * "
+        "x ≤ 548724 → 10 ^ 9 * y ≤ 406083 → 10 ^ 9 * joint ≤ 977248"
+    ),
+    "OppositePairs.necessary": (
+        "∀ {F : Type} [Field F] (x a b c : F), x + (x + a + b + c) = x + a + b + (x + c) ∧ x + "
+        "(x + a + b + c) = x + a + c + (x + b) ∧ x + (x + a + b + c) = x + b + c + (x + a) ∧ x "
+        "+ (x + a + b) + (x + a + c) + (x + b + c) = x + a + b + c + (x + c) + (x + b) + (x + "
+        "a)"
+    ),
+    "OppositePairs.sufficient": (
+        "∀ {F : Type} [Field F] (x y z w r s t u : F), (2 : F) ≠ 0 → x + r = y + s → x + r = z + t → "
+        "x + r = w + u → x + y + z + w = r + s + t + u → ∃ a b c, y = x + a + b ∧ z = x + a + "
+        "c ∧ w = x + b + c ∧ r = x + a + b + c ∧ s = x + c ∧ t = x + b ∧ u = x + a"
+    ),
+    "OppositePairs.residual": (
+        "∀ (g m₀ m₁ m₂ m₃ w x₀ x₁ x₂ x₃ y₀ y₁ y₂ y₃ : ℤ), x₀ + y₀ = g + m₀ → x₁ + y₁ = g + m₁ "
+        "→ x₂ + y₂ = g + m₂ → x₃ + y₃ = g + m₃ → x₀ + x₁ + x₂ + x₃ - (y₀ + y₁ + y₂ + y₃) = w → "
+        "x₃ = (w + m₀ + m₁ + m₂ + m₃) / 2 + 2 * g - x₀ - x₁ - x₂"
+    ),
     "CappedGroups.identity": ("∀ (x t : ℚ), max (x - t) 0 = x - t + max (t - x) 0"),
     "CappedGroups.interpolation": (
         "∀ (x a b t w : ℚ), 0 ≤ w → w ≤ 1 → x = w * a + (1 - w) * b → max (t - x) 0 ≤ w * max "
