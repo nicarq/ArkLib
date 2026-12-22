@@ -1,0 +1,6 @@
+concave profiles and geometric products checked on every interval
+uniform 31-subset moments match direct dynamic programming on three arrays
+all 4096 valid triples covered on both branches
+all 512 forward layouts, side counts and signed plane pairing costs checked
+900 raw, reached, all three selected upper 332.684 332.958 333.431
+966 raw, reached, all three selected upper 315.276 315.536 315.983

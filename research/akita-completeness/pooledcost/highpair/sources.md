@@ -1,0 +1,7 @@
+# Literature used for the moment comparison
+
+The local IACR Graphify query was “Fourth moments of sums of squares and subgaussian tails under limited independence” on snapshot `42e3510924888a4a21dbb5a8d8c09db639c15328f832146ea597e8d5511f19a2`. The leads concern how to choose a comparison. The relevant probability laws are derived in [the argument](proof.md).
+
+* [2025/1036](https://eprint.iacr.org/2025/1036), [frozen page 4](http://192.168.1.112:8765/v1/papers/2025/1036/pdf?snapshot=42e3510924888a4a21dbb5a8d8c09db639c15328f832146ea597e8d5511f19a2#page=4), illustrates that a zero covariance can coexist with a fourth moment different from a Gaussian one. This prompted keeping both channels under the same supports. The continuous law of that example differs from the fixed-weight proposal here.
+* [2023/489](https://eprint.iacr.org/2023/489), [frozen page 32](http://192.168.1.112:8765/v1/papers/2023/489/pdf?snapshot=42e3510924888a4a21dbb5a8d8c09db639c15328f832146ea597e8d5511f19a2#page=32), gives a scalar moment-generating-function comparison for a three-point law. This suggested checking the finite scalar envelope separately from the law of the supports.
+* In an independent check, a generic Graphify query on Jensen's inequality led to [2024/348](https://eprint.iacr.org/2024/348), [frozen page 13](http://192.168.1.112:8765/v1/papers/2024/348/pdf?snapshot=42e3510924888a4a21dbb5a8d8c09db639c15328f832146ea597e8d5511f19a2#page=13). Its square comparison was a check on the direction of averaging. The thresholds use the fourth powers at the stated centers.

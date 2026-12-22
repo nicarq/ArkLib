@@ -10,6 +10,10 @@ The [L3 diagnostic](../residualrank/response.md#integrating-the-test)
 leaves **0.000100309** for the response and two image terms together.
 That target remains open.
 
+[The high-pair estimate](highpair/README.md) bounds L3 exhaustion jointly with a union of [five observed energy tests](balanced/README.md#what-to-measure) by **0.000060952**. It keeps all 4,096 attempts at the same history and applies all image costs together. With the thresholds raised by 1,187 the bound is **0.002010466**. A raw expectation at most **0.001978753** for the [remaining charge](highpair/retry.md#what-remains-outside-the-tests) would suffice for 0.004. We have no such estimate on all inputs.
+
+[Separating the retry probability into two expectations](separate/README.md) permits a combined budget of **0.003964740**. With sum of root deficits at most 47 the new response fee costs at most **0.001562236**, allowing **0.002402504** for all image planes. The image comparison and the general response fee remain open.
+
 ## Where smaller bounds hold
 
 All entries use the original charge, in probability units. Only the first row of this table also quotes a joint L3 result here.

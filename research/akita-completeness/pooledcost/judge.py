@@ -29,6 +29,108 @@ EXACT = {
 }
 FINAL = {
     **EXACT,
+    "HighPairAssembly.combine": (
+        "∀ {n : ℕ} (w : Raw n) (X Y : Fin n → ℚ) {a b t u : ℚ}, 0 < a → 0 < b → (mean w fun i "
+        "=> max (X i - t) 0 ^ 4) ≤ a ^ 4 → (mean w fun i => max (Y i - u) 0 ^ 4) ≤ b ^ 4 → "
+        "(mean w fun i => max (X i + Y i - (t + u)) 0 ^ 4) ≤ (a + b) ^ 4"
+    ),
+    "HighPairAssembly.layouts": (
+        "∀ (moment : ℚ), 512 * 10 ^ 4 * moment ≤ 64 * 3367 ^ 4 + 240 * 3426 ^ 4 + 24 * 3717 ^ "
+        "4 + 88 * 3403 ^ 4 + 16 * 3483 ^ 4 + 16 * 3334 ^ 4 + 64 * 3252 ^ 4 → moment ≤ 341 ^ 4"
+    ),
+    "HighPairFourth.shifted": (
+        "∀ {n : ℕ} (w : Raw n) (H d x : Fin n → ℚ) (c k b a : ℚ), 0 < k → 0 < b → (∀ (i : Fin "
+        "n), H i ≤ c + d i + x i) → (mean w fun i => d i ^ 3 * x i) = 0 → (mean w fun i => x i "
+        "^ 4) ≤ k ^ 4 → (mean w fun i => (d i * x i) ^ 2) ≤ b ^ 2 → (mean w fun i => d i ^ 4) "
+        "≤ a ^ 4 → (mean w fun i => max (H i - c) 0 ^ 4) ≤ k ^ 4 + 4 * k ^ 2 * b + 6 * b ^ 2 + "
+        "a ^ 4"
+    ),
+    "RetryMixture.interval": (
+        "∀ {m : ℕ} (a x z : Fin m → ℚ) (p u base remainder : ℚ), p ≤ u → (∀ (j : Fin m), 0 ≤ a "
+        "j) → (∀ (j : Fin m), x j ≤ z j) → u - base - RetryMixture.fee a x ≤ remainder → p ≤ "
+        "base + RetryMixture.fee a z + remainder"
+    ),
+    "RetryMixture.mix": (
+        "∀ {n m : ℕ} (w : Raw n) (a : Fin m → ℚ) (x : Fin n → Fin m → ℚ), (mean w fun i => "
+        "RetryMixture.fee a (x i)) = RetryMixture.fee a fun j => mean w fun i => x i j"
+    ),
+    "RetryMixture.charge": (
+        "∀ {n m : ℕ} (w : Raw n) (a : Fin m → ℚ) (x : Fin n → Fin m → ℚ) (p r : Fin n → ℚ) "
+        "(base : ℚ), (∀ (j : Fin m), 0 ≤ a j) → (∀ (j : Fin m), (mean w fun i => x i j) ≤ 1) → "
+        "(∀ (i : Fin n), p i ≤ base + RetryMixture.fee a (x i) + r i) → mean w p ≤ base + ∑ j, "
+        "a j + mean w r"
+    ),
+    "RetryMixture.first": (
+        "∀ (p joint : ℚ), p ≤ 1 / 2 ^ 24 + 60561199 / 10 ^ 12 → joint ≤ 205 / 10 ^ 12 + "
+        "1000421 / 995000 * p → 10 ^ 9 * joint ≤ 60952"
+    ),
+    "RetryMixture.larger": (
+        "∀ (p joint : ℚ), p ≤ 1 / 2 ^ 24 + 1999511431 / 10 ^ 12 → joint ≤ 205 / 10 ^ 12 + "
+        "1000421 / 995000 * p → 10 ^ 9 * joint ≤ 2010466"
+    ),
+    "RetryMixture.target": (
+        "∀ (p residual joint : ℚ), p ≤ 1 / 2 ^ 24 + 1999511431 / 10 ^ 12 + residual → 10 ^ 9 * "
+        "residual ≤ 1978753 → joint ≤ 205 / 10 ^ 12 + 1000421 / 995000 * p → joint ≤ 1 / 250"
+    ),
+    "SeparateRetry.chord": (
+        "∀ (t a b c d k : ℚ), 0 ≤ t → t ≤ 1 → a ≤ b → d ≤ c → k ≤ a * c → k ≤ b * d → k ≤ ((1 "
+        "- t) * a + t * b) * ((1 - t) * c + t * d)"
+    ),
+    "SeparateRetry.divide": (
+        "∀ (p x g c d k : ℚ), p ≤ 1 → 0 ≤ x → 0 ≤ c → 0 < d → k ≤ g * d → p * (d - c) ≤ k * x "
+        "→ p ≤ x * g + c / d"
+    ),
+    "SeparateRetry.split": (
+        "∀ {n : ℕ} (w u price : Fin n → ℚ) (x g : ℚ), x = ∑ i, u i → (∀ (i : Fin n), 0 ≤ u i) "
+        "→ (∀ (i : Fin n), u i ≤ w i) → x * g ≤ ∑ i, u i * price i + ∑ i, w i * max (g - price "
+        "i) 0"
+    ),
+    "SeparateRetry.clip": (
+        "∀ (p a b : ℚ), p ≤ 1 → 0 ≤ a → 0 ≤ b → p ≤ a + b → p ≤ min 1 a + min 1 b"
+    ),
+    "SeparateRetry.combine": (
+        "∀ {n : ℕ} (w : Raw n) (p x y : Fin n → ℚ), ∀ joint ≤ 1 / 10 ^ 9 + 200 / 199 * (1 / "
+        "65536 + mean w p), (∀ (i : Fin n), p i ≤ x i + y i) → joint ≤ 1 / 10 ^ 9 + 200 / 199 "
+        "* (1 / 65536 + mean w x + mean w y)"
+    ),
+    "SeparateRetry.sufficient": (
+        "∀ (joint x y : ℚ), joint ≤ 1 / 10 ^ 9 + 200 / 199 * (1 / 65536 + x + y) → 10 ^ 9 * (x "
+        "+ y) ≤ 3964740 → joint ≤ 1 / 250"
+    ),
+    "SeparateRetry.image": (
+        "∀ (joint x y : ℚ), joint ≤ 1 / 10 ^ 9 + 200 / 199 * (1 / 65536 + x + y) → 10 ^ 9 * x "
+        "≤ 1562236 → 10 ^ 9 * y ≤ 2402504 → joint ≤ 1 / 250"
+    ),
+    "SeparateRetry.reference": (
+        "∀ (joint x y : ℚ), joint ≤ 1 / 10 ^ 9 + 200 / 199 * (1 / 65536 + x + y) → 10 ^ 9 * x "
+        "≤ 1562236 → 10 ^ 9 * y ≤ 1526961 → 10 ^ 9 * joint ≤ 3120058"
+    ),
+    "CappedRetry.mask": (
+        "∀ {n : ℕ} (w : Raw n) (d H z : Fin n → ℚ), ∀ p ≤ 1, (∀ (j : Fin n), 0 ≤ z j) → (∀ (j "
+        ": Fin n), H j ≤ 966 + z j) → p ≤ 1 / 65536 + (mean w fun j => max (d j + H j - 3000) "
+        "0 ^ 4) / 5362 ^ 4 → p ≤ 1 / 65536 + CappedRetry.offer w d + CappedRetry.highRate * "
+        "mean w fun j => z j ^ 4"
+    ),
+    "CappedRetry.charge": (
+        "∀ {n m : ℕ} (w : Raw m) (law : Fin m → Raw n) (d z : Fin m → Fin n → ℚ) (p : Fin m → "
+        "ℚ), ∀ joint ≤ 205 / 10 ^ 12 + 1000421 / 995000 * mean w p, (∀ (a : Fin m), p a ≤ 1 / "
+        "65536 + CappedRetry.offer (law a) (d a) + CappedRetry.highRate * mean (law a) fun j "
+        "=> z a j ^ 4) → (mean w fun a => mean (law a) fun j => z a j ^ 4) ≤ 713 ^ 4 → joint ≤ "
+        "205 / 10 ^ 12 + 1000421 / 995000 * ((1 / 65536 + mean w fun a => CappedRetry.offer "
+        "(law a) (d a)) + 1345 ^ 3 * 713 / 5362 ^ 4)"
+    ),
+    "CappedRetry.threshold": (
+        "∀ (joint raw : ℚ), joint ≤ 205 / 10 ^ 12 + 1000421 / 995000 * (1 / 65536 + raw + 1345 "
+        "^ 3 * 713 / 5362 ^ 4) → 10 ^ 9 * raw ≤ 1864372 → joint ≤ 1 / 250"
+    ),
+    "CappedRetry.subevent": (
+        "∀ (joint : ℚ), joint ≤ 205 / 10 ^ 12 + 1000421 / 995000 * (1 / 65536 + 1 / 500) → 10 ^ 9 * joint ≤ "
+        "2026239"
+    ),
+    "CappedRetry.remainder": (
+        "∀ (joint raw : ℚ), joint ≤ 205 / 10 ^ 12 + 1000421 / 995000 * (1 / 65536 + 1 / 500 + "
+        "raw) → 10 ^ 9 * raw ≤ 1963066 → joint ≤ 1 / 250"
+    ),
     "JointRetry.fourth_column": (
         "∀ {n : ℕ} (w : Raw n) (d H x : Fin n → ℚ), (∀ (j : Fin n), 0 ≤ x j) → (∀ (j : Fin n), "
         "H j ≤ 966 + x j) → (mean w fun j => x j ^ 4) ≤ 713 ^ 4 → (mean w fun j => max (d j - "

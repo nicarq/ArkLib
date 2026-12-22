@@ -119,6 +119,86 @@ def direct(work):
     carried(work)
     local_prices(work)
     windows(work)
+    balanced(work)
+    separate(work)
+    highpair(work)
+
+
+def balanced(work):
+    trial = work / "balanced"
+    source = COST / "balanced"
+    trial.mkdir()
+    build(trial, HERE / "columns/signs.cpp", trial / "baseline")
+    run(trial, trial / "baseline", output=trial / "baseline.txt")
+    build(trial, source / "steps.cpp", trial / "steps")
+    for p in (2, 4, 6, 8, 10, 13):
+        run(trial, trial / "steps", str(p), output=trial / f"s{p}.dat")
+    env = {**os.environ, "SRC": str(HERE), "TARIFF": str(work / "prices.json")}
+    for name in ("reprice", "opening", "audit", "thresholds"):
+        run(
+            trial,
+            PYTHON,
+            "-B",
+            source / f"{name}.py",
+            expected=source / f"{name}.log",
+            env=env,
+        )
+    print("Replayed the direct retry bound and raw tests", flush=True)
+
+
+def separate(work):
+    trial = work / "balanced"
+    source = COST / "separate"
+    paths = [
+        COST / "priced",
+        COST / "sixth",
+        COST / "spread",
+        HERE / "sparsecost",
+        COST / "basis",
+        HERE,
+    ]
+    env = {
+        **os.environ,
+        "PYTHONPATH": os.pathsep.join(map(str, paths)),
+        "TMPDIR": str(work / "moments"),
+        "TARIFF": str(work / "prices.json"),
+        "SRC": str(HERE),
+        "SEPARATE": str(trial),
+    }
+    for name in ("offers", "profiles", "eight", "separation"):
+        run(
+            trial,
+            PYTHON,
+            "-B",
+            source / f"{name}.py",
+            expected=source / f"{name}.log",
+            env=env,
+        )
+    print("Replayed the response and image calculations", flush=True)
+
+
+def highpair(work):
+    trial = work / "balanced"
+    source = COST / "highpair"
+    paths = [source, COST / "balanced", HERE]
+    env = {
+        **os.environ,
+        "PYTHONPATH": os.pathsep.join(map(str, paths)),
+        "SRC": str(HERE),
+    }
+    for name in ("certify", "phases", "profiles", "charge", "audit", "retune", "gates"):
+        run(
+            trial,
+            PYTHON,
+            "-B",
+            source / f"{name}.py",
+            expected=source / f"{name}.log",
+            output=trial / f"{name}.log",
+            env=env,
+        )
+    if (trial / "curve.csv").read_bytes() != (source / "curve.csv").read_bytes():
+        raise RuntimeError("High pair table differs from the fourth moment bounds")
+    print("Replayed the high pair bound and the five energy tests", flush=True)
 
 
 def carried(work):
