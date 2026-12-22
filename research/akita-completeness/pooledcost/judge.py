@@ -29,6 +29,70 @@ EXACT = {
 }
 FINAL = {
     **EXACT,
+    "BoundedReads.holder": (
+        "∀ {I A J : Type} [Fintype I] [DecidableEq I] [DecidableEq J] [Fintype A] [Nonempty A] "
+        "(p : J → A → ℝ), (∀ (j : J) (a : A), 0 < p j a) → (∀ (j : J), ∑ a, p j a = 1) → ∀ (js "
+        ": List J) (x : J → A) (s : J → Finset I) (n : ℕ), n ≠ 0 → (∀ (j : J), (s j).card = n) "
+        "→ ∀ (f : I → (J → A) → ℝ), (∀ (i : I) (y : J → A), 0 < f i y) → (∀ (j : J), ∀ i ∉ s "
+        "j, ∀ (y : J → A) (a : A), f i (Function.update y j a) = f i y) → "
+        "BoundedReads.integrate p js (fun y => ∏ i, f i y) x ≤ ∏ i, BoundedReads.integrate p "
+        "js (fun y => f i y ^ n) x ^ (n : ℝ)⁻¹"
+    ),
+    "EventSegments.combine": (
+        "∀ {I K J : Type} [Fintype I] [Fintype K] (w x : I → ℚ) (z slope bill : K → ℚ) (cap "
+        "rate : J → ℚ), (∀ (i : I), 0 ≤ w i) → (∀ (i : I), 0 ≤ x i) → (∀ (k : K), 0 ≤ z k) → "
+        "(∀ (k : K), 0 ≤ slope k) → (∀ (j : J), 0 < rate j) → (∀ (k : K), ∃ j, ∑ i, "
+        "EventSegments.tail w x (z k) i * x i ≤ cap j ∧ ∑ i, EventSegments.tail w x (z k) i * "
+        "x i ≤ rate j * ∑ i, EventSegments.tail w x (z k) i) → (∀ (k : K) (j : J), cap j * max "
+        "(rate j - z k) 0 / rate j ≤ bill k) → ∑ i, w i * ∑ k, slope k * max (x i - z k) 0 ≤ ∑ "
+        "k, slope k * bill k"
+    ),
+    "MaskConditioning.freeze": (
+        "∀ {I B M : Type} [Fintype I] [Fintype B] [Fintype M] (w : I → ℝ) (u : B → ℝ) (p : B → "
+        "M → ℝ) (g : I → B → M → ℂ) (charge : B → M → M → ℝ), (∀ (i : I), 0 ≤ w i) → (∀ (b : "
+        "B), 0 ≤ u b) → ∑ b, u b = 1 → (∀ (b : B) (m : M), 0 ≤ p b m) → (∀ (b : B) (m n : M), "
+        "∑ i, w i * PrefixPhase.paired (g i b m) (g i b n) ≤ charge b m n) → ∑ i, w i * "
+        "PrefixPhase.power (PrefixPhase.avg u fun b => PrefixPhase.avg (p b) (g i b)) ≤ ∑ b, u "
+        "b * ∑ m, ∑ n, p b m * p b n * charge b m n"
+    ),
+    "PositiveSixth.majorant": (
+        "∀ (c t : ℚ), 0 ≤ c → max t 0 ^ 6 ≤ PositiveSixth.envelope c t"
+    ),
+    "FractionalPrice.price": (
+        "∀ (s r z a b x m k f : ℚ), s ≤ r + z + a * x → b ≤ a → 0 < b → 0 < m → k ≤ 1 → 1 + m "
+        "* x ≤ k → m * z ≤ b * f → s ≤ r + b / m * (k - 1 + f)"
+    ),
+    "FractionalPrice.weighted": (
+        "∀ {n : ℕ} (w : Raw n) (v u q y f : Fin n → ℚ) (r k t δ h : ℚ), 0 ≤ k → 0 < t → 0 ≤ δ "
+        "→ (∀ (i : Fin n), 0 ≤ u i) → (∀ (i : Fin n), 0 ≤ f i) → mean w u ≤ h → (∀ (i : Fin "
+        "n), v i + u i * f i ≤ u i + f i) → (δ < mean w u → r * mean w u ≤ mean w fun i => u i "
+        "* q i) → ((mean w fun i => u i * q i) ≤ mean w fun i => u i * y i) → (∀ (i : Fin n), "
+        "0 < u i → y i ≤ r + t * (k - 1 + f i)) → mean w v ≤ δ + k * h + mean w f"
+    ),
+    "FractionalPrice.transfer": (
+        "∀ (selected x f δ mass factor cap k : ℚ), 0 ≤ k → 0 ≤ factor → factor * mass ≤ 1 → "
+        "factor ≤ cap → 0 ≤ δ + f → x ≤ δ + k * mass + f → selected ≤ factor * x → selected ≤ "
+        "k + cap * (δ + f)"
+    ),
+    "HistoryEnvelope.response": (
+        "∀ {n : ℕ} (w : Raw n) (u v : Fin n → ℚ) (q a z : ℚ), (∀ (i : Fin n), 0 ≤ v i) → (∀ (i "
+        ": Fin n), u i ≤ 1) → (mean w u * (q - a * z) ≤ mean w fun i => u i * v i) → mean w u "
+        "* (q - a * z) ≤ mean w v"
+    ),
+    "HistoryEnvelope.interval": (
+        "∀ (p k y g x z : ℚ), p ≤ 1 → y ≤ k → 0 ≤ z → (y + z < 1 → 0 < g ∧ p * g ≤ x ∧ x ≤ (y "
+        "+ z) * g) → p ≤ min 1 k + z"
+    ),
+    "HistoryEnvelope.scale": (
+        "∀ (p x q a b r s c t d k : ℚ), 0 < d → 0 ≤ a → 0 ≤ p → p * (q - a * (b + r + c)) ≤ x "
+        "→ d = q - a * (b + s + t) → a * (c - t) ≤ d * k → p ≤ x / d + p * (k + a * max (r - "
+        "s) 0 / d)"
+    ),
+    "HistoryEnvelope.transfer": (
+        "∀ (p w x k z d f t δ : ℚ), 0 ≤ k → 0 ≤ z → 0 ≤ δ + x / d → 0 ≤ f → f ≤ t → f * p ≤ 1 "
+        "→ p ≤ x / d + p * (k + z) → w ≤ f * (δ + p) → w ≤ 1 → w ≤ min 1 k + t * (δ + x / d) + "
+        "z"
+    ),
     "AffineMaskBudget.select": (
         "∀ {I : Type} [DecidableEq I] (U : Finset I) (K D : Finset I → ℕ) (h : I → ℕ), U.card "
         "= 44 → K U ≤ 64 → D U ≤ 2047 → ∑ i ∈ U, 4 * (h i - 14) ≤ 64 → Monotone K → Monotone D "

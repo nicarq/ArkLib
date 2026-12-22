@@ -8,6 +8,10 @@ The **unrestricted probability remains open** on the original 73,231-byte plan. 
 
 The [high-pair and retry calculation](pooledcost/highpair/README.md) bounds the probability of exhausting L3 **and** satisfying any of the [original five tests](pooledcost/balanced/README.md#what-to-measure) by **0.000060952**. Raising all five thresholds by 1,187 gives **0.002010466** for the larger joint event. A raw expectation of **0.001978753** would suffice for the [remaining cost](pooledcost/highpair/retry.md#what-remains-outside-the-tests). This expectation remains open.
 
+With [at most 47 inactive root rows](pooledcost/activity/README.md) and arbitrary dependence among active rows, the response fee X is at most **.003899891**. The joint probability of L3 exhaustion and a remaining image score at most .184 is at most **.003983077**. The [same proof](pooledcost/activity/scaled.md) gives **.003971708** at .273 if every row is active. The remaining image term is open.
+
+The [partial charge](pooledcost/envelopes/proposal.md) reduces the remaining expectation pointwise, keeping the same sufficient bound of **.003497259**. An alternative uses [two means](pooledcost/envelopes/README.md) on the reached law. For instance the response moment plus 1.487439 times the excess of the 102-image score above .200 would suffice at a combined mean of **.001327838**. This is a sufficient condition only.
+
 The [combined column bound](pooledcost/combined/README.md) covers 161 tests at the same joint probability of **.000483687**. A complementary bound uses one draw before the L2 opening point. It leaves an expectation of at most **.003497259** to prove. For instance the eighth norm of the positive signed excess at a uniform column at most **3,942** would suffice.
 
 [One actual proposal](pooledcost/proposal/README.md) now suffices to test the joint response and 102 remaining image scores. The probability of exhausting L3 and meeting any of 135 inequalities is at most **.000483687** at cutoff .250. A raw mass at most **.003497259** for passing proposals missing them all would suffice for .004. This remaining probability is unknown.

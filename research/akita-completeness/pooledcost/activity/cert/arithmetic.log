@@ -1,0 +1,12 @@
+weak, medium, other weights 40 {False: (Fraction(17049, 315584), Fraction(22851, 315584), Fraction(89373, 315584)), True: (Fraction(775, 9806), Fraction(16793, 156896), Fraction(3357, 9806))}
+weak, medium, other weights 43 {False: (Fraction(5409, 78896), Fraction(17049, 315584), Fraction(89373, 315584)), True: (Fraction(13685, 156896), Fraction(775, 9806), Fraction(3357, 9806))}
+weak, medium, other weights 47 {False: (Fraction(26907, 315584), Fraction(394, 4931), Fraction(97869, 315584)), True: (Fraction(17797, 156896), Fraction(775, 4903), Fraction(29683, 78448))}
+support tests passed through D=47
+bits after square root of fourth-moment return bound integer 88
+bits after square root of fourth-moment return bound mod4 87
+bits after square root of fourth-moment return bound pair 80
+bits after square root of fourth-moment return bound quartet 87
+bits after square root of fourth-moment return bound packed 81
+packing orthogonality, trace factor and residue formulas checked
+early-row program matches independent enumeration False 712 111
+early-row program matches independent enumeration True 431 69

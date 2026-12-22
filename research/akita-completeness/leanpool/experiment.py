@@ -127,6 +127,7 @@ def direct(work):
     bridge(work)
     lowmarks(work)
     opening_images(work)
+    run(work, PYTHON, "-B", COST / "activity/replay.py")
 
 
 def balanced(work):
@@ -228,6 +229,8 @@ def lowmarks(work):
 def opening_images(work):
     trial = work / "balanced"
     folders = (
+        "activity",
+        "envelopes",
         "affine",
         "combined",
         "proposal",
@@ -266,6 +269,8 @@ def opening_images(work):
         ("proposal", ("cutoffs",)),
         ("combined", ("columns_paid", "prior")),
         ("affine", ("wraps", "capacities", "edge_shift", "exhaustive", "tariff")),
+        ("envelopes", ("direct", "fractional", "weighted")),
+        ("activity", ("limits",)),
     ):
         source = COST / folder
         for name in names:
