@@ -1,0 +1,55 @@
+allowance in ppb 3962445
+upper scale, charge and budget ppb 839/1000 742297 3220148
+scaled moment threshold in billionths 1662284
+zero through millionths, raw moment in ppb, image and response scales 149564 1955628 755 850
+zero through millionths, raw moment in ppb, image and response scales 141600 2117559 765 785
+zero through millionths, raw moment in ppb, image and response scales 133841 2261610 775 735
+zero through millionths, raw moment in ppb, image and response scales 126280 2409107 785 690
+zero through millionths, raw moment in ppb, image and response scales 118909 2537838 795 655
+zero through millionths, raw moment in ppb, image and response scales 111721 2659654 805 625
+zero through millionths, raw moment in ppb, image and response scales 106099 2761269 813 602
+zero through millionths, raw moment in ppb, image and response scales 101269 2841511 820 585
+zero through millionths, raw moment in ppb, image and response scales 94510 2952547 830 563
+zero through millionths, raw moment in ppb, image and response scales 88565 3061296 839 543
+upper scale, charge and budget ppb 1 884671 3077774
+scaled moment threshold in billionths 1624535
+zero through millionths, raw moment in ppb, image and response scales 149564 1911217 755 850
+zero through millionths, raw moment in ppb, image and response scales 141600 2069471 765 785
+zero through millionths, raw moment in ppb, image and response scales 133841 2210251 775 735
+zero through millionths, raw moment in ppb, image and response scales 126280 2354398 785 690
+zero through millionths, raw moment in ppb, image and response scales 118909 2480206 795 655
+zero through millionths, raw moment in ppb, image and response scales 111721 2599256 805 625
+zero through millionths, raw moment in ppb, image and response scales 106099 2698563 813 602
+zero through millionths, raw moment in ppb, image and response scales 101269 2776982 820 585
+zero through millionths, raw moment in ppb, image and response scales 94510 2885497 830 563
+zero through millionths, raw moment in ppb, image and response scales 88565 2991777 839 543
+zero through millionths, raw moment in ppb, image and response scales 81469 3118109 850 521
+zero through millionths, raw moment in ppb, image and response scales 66007 3384447 875 480
+zero through millionths, raw moment in ppb, image and response scales 51404 3650640 900 445
+zero through millionths, raw moment in ppb, image and response scales 24503 4252709 950 382
+zero through millionths, raw moment in ppb, image and response scales 293 4778044 1000 340
+distinct and maximal weight pairs 22 7
+image, response scales, X through 19 and 47 deficits in ppb
+755 850 805402 1089228
+765 785 711262 948966
+775 735 644919 849882
+785 690 589460 767463
+795 655 548724 707748
+805 625 515430 659504
+813 602 490778 624207
+820 585 472971 598997
+830 563 450434 567346
+839 543 430308 539438
+850 521 408675 509731
+875 480 369781 457148
+900 445 337904 414479
+950 382 283240 342645
+1000 340 248559 298114
+upper scale, center, charge in ppb, zero through millionths, budget ppb
+755 600 668015 149564 3294430
+813 600 719305 106099 3243140
+839 600 742297 88565 3220148
+839 660 1398975 148565 2563470
+839 700 2124719 188565 1837726
+900 700 2279165 151404 1683280
+1000 700 2532355 100293 1430090

@@ -29,6 +29,85 @@ EXACT = {
 }
 FINAL = {
     **EXACT,
+    "SquareTangent.tangent": (
+        "∀ (a b c d x t m : ℚ), 0 < SquareTangent.cubic a b c d t → 0 < m → 0 ≤ d → m * "
+        "SquareTangent.cubic a b c d t = 40 * (b + 2 * c * t + 3 * d * t ^ 2) → 0 ≤ c + d * (3 "
+        "* t - 20 / m) → 1 + m * ((x - t) / 20) ≤ (SquareTangent.cubic a b c d x / "
+        "SquareTangent.cubic a b c d t) ^ 2"
+    ),
+    "SquareTangent.covered": (
+        "∀ {n : ℕ} (w v e f : Fin n → ℚ) (m c C p : ℚ), 0 ≤ m → m ≤ 44 → ∑ i, w i ≤ 1 → 1 - m "
+        "* c ≤ p → C ≤ ∑ i, (v i + e i) → (∀ (i : Fin n), 0 ≤ e i) → (∀ (i : Fin n), w i * (1 "
+        "- m * c) + m * v i ≤ f i) → c ≤ C → 1 ≤ p * (1 - ∑ i, w i) + ∑ i, (f i + 44 * e i)"
+    ),
+    "SquareTangent.restrict": (
+        "∀ {n : ℕ} (w : Raw n) (z u y : Fin n → ℚ) (r δ : ℚ), (∀ (i : Fin n), 0 ≤ u i) → (δ < "
+        "mean w u → r * mean w u < mean w fun i => u i * z i) → ((mean w fun i => u i * z i) ≤ "
+        "mean w fun i => u i * y i) → (∀ (i : Fin n), 0 < u i → y i ≤ r) → mean w u ≤ δ"
+    ),
+    "SquareTangent.joint": (
+        "∀ (joint k : ℚ), 10 ^ 9 * k ≤ 466044 → joint ≤ 2307 / 10 ^ 9 + k + 200 / 199 * (1 / "
+        "65536) → 10 ^ 9 * joint ≤ 483687"
+    ),
+    "SquareTangent.sufficient": (
+        "∀ (joint k z : ℚ), 10 ^ 9 * k ≤ 466044 → joint ≤ 2307 / 10 ^ 9 + k + 200 / 199 * (1 / "
+        "65536 + 1000421 / 10 ^ 6 * z) → 10 ^ 9 * z ≤ 3497259 → joint ≤ 1 / 250"
+    ),
+    "FinitePopulation.recurrence": (
+        "∀ {ι : Type} [DecidableEq ι] (v : ι → ℝ) (s : Finset ι) (k : ℕ) (a : ℝ), (∀ i ∈ s, ∀ "
+        "j ∈ s, i ≠ j → a ≤ FinitePopulation.total v ((s.erase i).erase j) k) → ↑s.card * (↑k "
+        "+ 2) * FinitePopulation.total v s (k + 2) ≤ ((↑s.card - (↑k + 1)) * ∑ i ∈ s, v i) * "
+        "FinitePopulation.total v s (k + 1) - a * (↑s.card * ∑ i ∈ s, v i * v i - (∑ i ∈ s, v "
+        "i) ^ 2)"
+    ),
+    "FinitePopulation.upper": (
+        "∀ {ι : Type} [DecidableEq ι] (v : ι → ℝ) (s : Finset ι) (k : ℕ), (∀ i ∈ s, 0 ≤ v i) → "
+        "↑s.card * (↑k + 1) * FinitePopulation.total v s (k + 1) ≤ ((↑s.card - ↑k) * ∑ i ∈ s, "
+        "v i) * FinitePopulation.total v s k"
+    ),
+    "FinitePopulation.lower": (
+        "∀ {ι : Type} [DecidableEq ι] (v : ι → ℝ) (s : Finset ι) (k : ℕ), (∀ i ∈ s, 1 ≤ v i) → "
+        "(↑s.card - ↑k) * FinitePopulation.total v s k ≤ (↑k + 1) * FinitePopulation.total v s "
+        "(k + 1)"
+    ),
+    "FinitePopulation.pair": (
+        "∀ {ι : Type} [DecidableEq ι] (v : ι → ℝ) (s : Finset ι) (k : ℕ) {i j : ι}, i ∈ s → j "
+        "∈ s → j ≠ i → (∀ t ∈ s, 1 ≤ v t) → ∀ (c : ℝ), ∑ t ∈ (s.erase i).erase j, v t ≤ 124 * "
+        "c → s.card = 126 → k ≤ 29 → (↑k + 1) * (125 - ↑k) * FinitePopulation.total v s (k + "
+        "1) ≤ ((125 - ↑k) * (124 - ↑k) * c + (↑k + 1) * (125 - ↑k) * (v i + v j) + (↑k + 1) * "
+        "↑k * (v i * v j)) * FinitePopulation.total v ((s.erase i).erase j) k"
+    ),
+    "FinitePopulation.penalty": (
+        "∀ {ι : Type} [DecidableEq ι] (v : ι → ℝ) (s : Finset ι) (k : ℕ) (a g : ℝ), s.card = "
+        "126 → k ≤ 29 → 0 ≤ a → 0 ≤ g → (∀ t ∈ s, 1 ≤ v t) → (∀ t ∈ s, v t ≤ 1 + g) → ∑ t ∈ s, "
+        "v t ≤ 126 * (1 + a) → 126 * (↑k + 2) * FinitePopulation.total v s (k + 2) ≤ ((125 - "
+        "↑k) * ∑ i ∈ s, v i) * FinitePopulation.total v s (k + 1) - (↑k + 1) * (125 - ↑k) * "
+        "FinitePopulation.total v s (k + 1) / FinitePopulation.denom (↑k) a g * (126 * ∑ i ∈ "
+        "s, v i * v i - (∑ i ∈ s, v i) ^ 2)"
+    ),
+    "PriceScale.transfer": (
+        "∀ (p d a x y c b r : ℚ), 0 ≤ p → 0 < b → b * d ≤ r - c → p * r ≤ p * (c + b * a * x) "
+        "+ b * y → p * (d - a * x) ≤ y"
+    ),
+    "PriceScale.merge": (
+        "∀ (l m d r a α c v z : ℚ), 0 ≤ α → l + m * a + m * c ≤ v → (1 - α) * l + m * α * (d + "
+        "r - a) ≤ z → l + m * (α * (d + c + r)) ≤ α * v + z"
+    ),
+    "PriceScale.select": (
+        "∀ {ι : Type} (s : Finset ι) (hs : s.Nonempty) (α x y z : ι → ℚ) (p k t : ℚ), p ≤ 1 → "
+        "0 ≤ k → 0 ≤ t → (∀ i ∈ s, α i ≤ t) → (∀ i ∈ s, p ≤ x i + y i) → (∀ i ∈ s, y i ≤ α i * "
+        "k + z i) → (∀ i ∈ s, 0 ≤ x i + z i) → p ≤ min 1 (t * k) + min 1 (s.inf' hs fun i => x "
+        "i + z i)"
+    ),
+    "PriceScale.scale": (
+        "∀ (x e k l t : ℚ), 0 ≤ t → t ≤ 1 → x + e ≤ k → e ≤ l → t * x + e ≤ t * k + (1 - t) * "
+        "l"
+    ),
+    "PriceScale.sufficient": (
+        "∀ {n : ℕ} (w : Raw n) (p f g : Fin n → ℚ), ∀ joint ≤ 2307 / 10 ^ 9 + 200 / 199 * (1 / "
+        "65536 + mean w p), (∀ (i : Fin n), p i ≤ f i + g i) → 10 ^ 9 * mean w f ≤ 742297 → 10 "
+        "^ 9 * mean w g ≤ 3220148 → joint ≤ 1 / 250"
+    ),
     "ColumnPartners.replace": (
         "∀ {n : ℕ} (e p : Fin n → ℚ) (b c s h r limit : ℚ), 0 < (n : ℚ) → 0 ≤ c → s ≤ limit + ∑ i, "
         "e i → (∀ (i : Fin n), b + c * (limit + ↑n * e i - s) ≤ h + ↑n * r * p i) → b ≤ h + r "

@@ -1,0 +1,14 @@
+colex 30 regular max 1 last at 3/10 millionths 586236
+tilts, variance modes, knot count 76 7 1771
+minimum energy, worst excess over .77 in billionths 30000 1768556
+minimum energy, worst excess over .77 in billionths 40000 -4451215
+minimum energy, worst excess over .77 in billionths 50000 -25648735
+minimum energy, worst excess over .77 in billionths 60000 -21534842
+minimum energy, worst excess over .77 in billionths 70000 45467027
+minimum energy, worst excess over .77 in billionths 80000 82928857
+minimum energy, worst excess over .77 in billionths 90000 1407617323
+minimum energy, worst excess over .77 in billionths 100000 4940198502
+minimum energy, worst excess over .77 in billionths 110000 13515247985
+minimum energy, worst excess over .77 in billionths 120000 16588604184
+samples [(35000, 6899647), (45000, 132993416), (50000, 396396521), (55000, 989439085), (60000, 2151193083), (80000, 19504340591), (100000, 77189125558), (122500, 224320949059)]
+price digest 7800bfb2551aa19c61d8fd2208117e8be8303b076c6d7dd87fab860b13319281

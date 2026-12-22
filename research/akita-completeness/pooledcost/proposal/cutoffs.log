@@ -1,0 +1,124 @@
+cut, slope in thousandths, covered, joint, remaining and group costs in ppb 180 37140 3907692 3925335 74260 18748 1726309 1199227 955982 7427
+cut, slope in thousandths, covered, joint, remaining and group costs in ppb 190 35558 2721744 2739387 1253782 2605 1229687 819319 664181 5954
+cut, slope in thousandths, covered, joint, remaining and group costs in ppb 200 33999 1942198 1959841 2029103 28022 880762 564041 464648 4727
+cut, slope in thousandths, covered, joint, remaining and group costs in ppb 210 32492 1415384 1433027 2553063 55714 635559 392269 328098 3746
+cut, slope in thousandths, covered, joint, remaining and group costs in ppb 220 31059 1050639 1068282 2915831 74691 462863 275939 234167 2980
+cut, slope in thousandths, covered, joint, remaining and group costs in ppb 230 29705 792425 810068 3172646 84097 340289 196568 169084 2388
+cut, slope in thousandths, covered, joint, remaining and group costs in ppb 240 28402 602052 619695 3361988 78551 253847 143274 124459 1922
+cut, slope in thousandths, covered, joint, remaining and group costs in ppb 250 27220 466044 483687 3497259 76643 190724 104917 92184 1578
+cut, slope in thousandths, covered, joint, remaining and group costs in ppb 260 26098 363316 380959 3599430 68866 145191 78458 69495 1308
+cut, slope in thousandths, covered, joint, remaining and group costs in ppb 270 25055 286177 303820 3676151 60741 111738 59524 53074 1102
+cut, slope in thousandths, covered, joint, remaining and group costs in ppb 280 24078 227345 244988 3734664 52475 86883 45928 41119 942
+cut, slope in thousandths, covered, joint, remaining and group costs in ppb 300 22289 145503 163146 3816063 34728 54681 29275 26104 717
+cut, slope in thousandths, covered, joint, remaining and group costs in ppb 320 20770 97905 115548 3863403 25993 35152 19170 17008 583
+cut, slope in thousandths, covered, joint, remaining and group costs in ppb 350 18805 56545 74188 3904539 15128 19416 11577 9960 467
+cut, slope in thousandths, covered, joint, remaining and group costs in ppb 400 16258 26850 44493 3934073 7428 7957 6177 4905 385
+cut, slope in thousandths, covered, joint, remaining and group costs in ppb 500 12774 10346 27989 3950487 1963 1869 3620 2554 342
+choices by interval 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 2 2 2 2 3 3 3 4 4 4 4 4 5 5 5 5 5 6 7 7 8 8
+final 3 9047/10000 99506727359/100000000000 width 5417927359/90470000000
+c+R in thousandths, V in millionths, support and factors -200 4652737 1 1000 340
+c+R in thousandths, V in millionths, support and factors -190 4483043 1 1000 340
+c+R in thousandths, V in millionths, support and factors -180 4313349 1 1000 340
+c+R in thousandths, V in millionths, support and factors -170 4143655 1 1000 340
+c+R in thousandths, V in millionths, support and factors -160 3973961 1 1000 340
+c+R in thousandths, V in millionths, support and factors -150 3804267 1 1000 340
+c+R in thousandths, V in millionths, support and factors -140 3634572 1 1000 340
+c+R in thousandths, V in millionths, support and factors -130 3464878 1 1000 340
+c+R in thousandths, V in millionths, support and factors -120 3295184 1 1000 340
+c+R in thousandths, V in millionths, support and factors -110 3151668 1 950 382
+c+R in thousandths, V in millionths, support and factors -100 3008183 1 950 382
+c+R in thousandths, V in millionths, support and factors -90 2864698 1 950 382
+c+R in thousandths, V in millionths, support and factors -80 2721214 1 950 382
+c+R in thousandths, V in millionths, support and factors -70 2577729 1 950 382
+c+R in thousandths, V in millionths, support and factors -60 2439496 1 900 445
+c+R in thousandths, V in millionths, support and factors -50 2322807 1 900 445
+c+R in thousandths, V in millionths, support and factors -40 2213448 1 875 480
+c+R in thousandths, V in millionths, support and factors -30 2108273 1 875 480
+c+R in thousandths, V in millionths, support and factors -20 2005957 1 850 521
+c+R in thousandths, V in millionths, support and factors -10 1911828 1 850 521
+c+R in thousandths, V in millionths, support and factors 0 1817698 1 850 521
+c+R in thousandths, V in millionths, support and factors 10 1724999 1 839 543
+c+R in thousandths, V in millionths, support and factors 20 1635852 1 839 543
+c+R in thousandths, V in millionths, support and factors 30 1553659 1 820 585
+c+R in thousandths, V in millionths, support and factors 40 1478996 2 875 480
+c+R in thousandths, V in millionths, support and factors 50 1414112 2 850 521
+c+R in thousandths, V in millionths, support and factors 60 1355682 2 850 521
+c+R in thousandths, V in millionths, support and factors 70 1297253 2 850 521
+c+R in thousandths, V in millionths, support and factors 80 1238823 2 850 521
+c+R in thousandths, V in millionths, support and factors 90 1182608 2 839 543
+c+R in thousandths, V in millionths, support and factors 100 1127728 2 820 585
+c+R in thousandths, V in millionths, support and factors 110 1077527 2 820 585
+c+R in thousandths, V in millionths, support and factors 120 1028287 2 813 602
+c+R in thousandths, V in millionths, support and factors 130 979921 2 813 602
+c+R in thousandths, V in millionths, support and factors 140 932102 3 850 521
+c+R in thousandths, V in millionths, support and factors 150 893544 3 850 521
+c+R in thousandths, V in millionths, support and factors 160 856718 3 839 543
+c+R in thousandths, V in millionths, support and factors 170 820397 3 820 585
+c+R in thousandths, V in millionths, support and factors 180 787269 3 820 585
+c+R in thousandths, V in millionths, support and factors 190 754547 3 813 602
+c+R in thousandths, V in millionths, support and factors 200 722629 3 813 602
+c+R in thousandths, V in millionths, support and factors 210 690712 3 813 602
+c+R in thousandths, V in millionths, support and factors 220 659348 3 805 625
+c+R in thousandths, V in millionths, support and factors 230 630040 3 795 655
+c+R in thousandths, V in millionths, support and factors 240 601442 4 820 585
+c+R in thousandths, V in millionths, support and factors 250 578223 4 813 602
+c+R in thousandths, V in millionths, support and factors 260 555714 4 813 602
+c+R in thousandths, V in millionths, support and factors 270 533206 4 813 602
+c+R in thousandths, V in millionths, support and factors 280 510698 4 813 602
+c+R in thousandths, V in millionths, support and factors 290 489437 4 795 655
+c+R in thousandths, V in millionths, support and factors 300 469208 4 795 655
+c+R in thousandths, V in millionths, support and factors 310 448979 4 795 655
+c+R in thousandths, V in millionths, support and factors 320 430276 5 813 602
+c+R in thousandths, V in millionths, support and factors 330 412986 5 805 625
+c+R in thousandths, V in millionths, support and factors 340 396773 5 795 655
+c+R in thousandths, V in millionths, support and factors 350 380824 5 795 655
+c+R in thousandths, V in millionths, support and factors 360 364876 5 795 655
+c+R in thousandths, V in millionths, support and factors 370 349695 5 785 690
+c+R in thousandths, V in millionths, support and factors 380 334746 5 785 690
+c+R in thousandths, V in millionths, support and factors 390 319796 5 785 690
+c+R in thousandths, V in millionths, support and factors 400 304847 5 785 690
+c+R in thousandths, V in millionths, support and factors 410 290200 5 775 735
+c+R in thousandths, V in millionths, support and factors 420 276345 5 775 735
+c+R in thousandths, V in millionths, support and factors 430 263007 5 765 785
+c+R in thousandths, V in millionths, support and factors 440 250202 5 765 785
+c+R in thousandths, V in millionths, support and factors 450 237397 5 765 785
+c+R in thousandths, V in millionths, support and factors 460 224591 5 765 785
+c+R in thousandths, V in millionths, support and factors 470 212127 5 755 850
+c+R in thousandths, V in millionths, support and factors 480 200456 5 755 850
+c+R in thousandths, V in millionths, support and factors 490 188784 5 755 850
+c+R in thousandths, V in millionths, support and factors 500 179788 6 765 785
+c+R in thousandths, V in millionths, support and factors 510 171813 6 765 785
+c+R in thousandths, V in millionths, support and factors 520 163838 6 765 785
+c+R in thousandths, V in millionths, support and factors 530 155863 6 765 785
+c+R in thousandths, V in millionths, support and factors 540 147888 6 765 785
+c+R in thousandths, V in millionths, support and factors 550 140283 6 755 850
+c+R in thousandths, V in millionths, support and factors 560 133014 6 755 850
+c+R in thousandths, V in millionths, support and factors 570 125745 6 755 850
+c+R in thousandths, V in millionths, support and factors 580 118477 6 755 850
+c+R in thousandths, V in millionths, support and factors 590 111208 6 755 850
+c+R in thousandths, V in millionths, support and factors 600 103939 6 755 850
+c+R in thousandths, V in millionths, support and factors 610 96670 6 755 850
+c+R in thousandths, V in millionths, support and factors 620 89402 6 755 850
+c+R in thousandths, V in millionths, support and factors 630 82133 6 755 850
+c+R in thousandths, V in millionths, support and factors 640 74951 7 755 850
+c+R in thousandths, V in millionths, support and factors 650 69646 7 755 850
+c+R in thousandths, V in millionths, support and factors 660 64341 7 755 850
+c+R in thousandths, V in millionths, support and factors 670 59036 7 755 850
+c+R in thousandths, V in millionths, support and factors 680 53731 7 755 850
+c+R in thousandths, V in millionths, support and factors 690 49320 8 755 850
+c+R in thousandths, V in millionths, support and factors 700 45161 8 755 850
+c+R in thousandths, V in millionths, support and factors 710 41001 8 755 850
+c+R in thousandths, V in millionths, support and factors 720 36842 8 755 850
+c+R in thousandths, V in millionths, support and factors 730 34044 9 755 850
+c+R in thousandths, V in millionths, support and factors 740 31365 9 755 850
+c+R in thousandths, V in millionths, support and factors 750 28687 9 755 850
+c+R in thousandths, V in millionths, support and factors 760 26008 9 755 850
+c+R in thousandths, V in millionths, support and factors 770 23329 9 755 850
+c+R in thousandths, V in millionths, support and factors 780 20651 9 755 850
+c+R in thousandths, V in millionths, support and factors 790 17972 9 755 850
+c+R in thousandths, V in millionths, support and factors 800 15294 9 755 850
+c+R in thousandths, V in millionths, support and factors 810 12615 9 755 850
+c+R in thousandths, V in millionths, support and factors 820 9936 9 755 850
+c+R in thousandths, V in millionths, support and factors 830 7258 9 755 850
+c+R in thousandths, V in millionths, support and factors 840 4579 9 755 850
+c+R in thousandths, V in millionths, support and factors 850 1900 9 755 850

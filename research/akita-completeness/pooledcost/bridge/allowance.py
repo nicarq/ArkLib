@@ -70,10 +70,14 @@ def partial(k, i, u, p, window):
     gridfee = f * dot(p, vector(k, (i,))) + corr * e
     assert gridfee >= 0
     base = earlier * density * max(f * p[0], gridfee) - f * p[0]
-    both = f * ev(p, g * normal) + corr * full
+    absolute = tuple(map(abs, p))
+    both = f * ev(absolute, g * normal) + corr * full
     one = (
         f
-        * sum(c * m * normal**j for j, (c, m) in enumerate(zip(p, linked, strict=True)))
+        * sum(
+            c * m * normal**j
+            for j, (c, m) in enumerate(zip(absolute, linked, strict=True))
+        )
         + corr * link
     )
     if not window:
