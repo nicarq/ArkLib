@@ -105,6 +105,20 @@ class Local:
     joint_low: bool
 
 
+@dataclass(frozen=True)
+class Marginal:
+    late: int
+    low: int
+    bits: int
+
+
+@cache
+def averaged_bound(a, b, n, bits):
+    joint = F(a * b, U * U) ** n
+    bias = t.root(F(b, U) ** n, 2, U ** ((n + 1) // 2)) / 2**bits
+    return int(t.root(joint + bias, n, U) * U)
+
+
 @cache
 def phase(n, m, s, j, unique):
     def part(load, blocks):
@@ -115,6 +129,15 @@ def phase(n, m, s, j, unique):
             return distinct(m, s * load, blocks)
         return book.phase(m, m * load, 1, s, blocks, False, j)
 
+    if isinstance(n, Marginal):
+        late = part(n.late, n.late)
+        if not n.low:
+            return late
+        low = part(n.low, n.low)
+        return (0,) + tuple(
+            averaged_bound(a, b, m * s, n.bits)
+            for a, b in zip(late[1:], low[1:], strict=True)
+        )
     if isinstance(n, Local):
         late = part(1, n.late)
         low = part(1 if n.joint_low else 4, 4)

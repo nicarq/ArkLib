@@ -15,6 +15,10 @@ SHAPES = sorted({full.shape(v) for v in range(512)})
 def high(p, dense):
     p = min(p, F(1, 8))
     unit = sites(p) if dense else full.cells(p, False)
+    return high_shape(unit, dense, 8)
+
+
+def high_shape(unit, dense, low):
     candidates = []
     for shape in SHAPES:
         counts = list(shape)
@@ -27,6 +31,9 @@ def high(p, dense):
             counts[1] = counts[5] = 0
         assert sum(counts) == 60 and min(counts) >= 0
         assert counts[0] == 8 and counts[2] == 8
+        assert 0 <= low <= 8
+        counts[8] += 8 - low
+        counts[0] = low
         candidates.append(
             tuple(
                 sum(k * a[i] for k, a in zip(counts, unit, strict=True)) for i in (0, 1)

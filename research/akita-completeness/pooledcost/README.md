@@ -2,8 +2,8 @@
 
 For every admitted table and ordinary query fixed before the
 [shared ideal setup](../historymass/README.md#experiment), the
-[quotient window calculation](quotient/README.md) gives
-$\mathbb E[1_{R_2}D]\le 11.814468762$ under the existing local image
+[carried and paired low calculation](carried/README.md) gives
+$\mathbb E[1_{R_2}D]\le 11.554208067$ under the existing local image
 comparisons. It imposes no rank, activity, period or support test on
 the request. This is a loose bound on a charge that can exceed one.
 The [L3 diagnostic](../residualrank/response.md#integrating-the-test)
@@ -23,7 +23,7 @@ All entries use the original charge, in probability units. Only the first row of
 | [Five late blocks under the local tests](windows/local.md) | 0.392506520 |
 | [Four late blocks under the local tests](windows/local.md) | 0.584097901 |
 
-The [first result](sixth/README.md) gives $\Pr[H_3]\le0.003751499$ with [the separate image comparison](../repairclass/README.md). It combines [late and early projections](basis/projections.md), [low and carried cells](basis/cells.md), [the fixed-prefix moment estimates](edge/README.md) and [paired frequencies](sixth/paired.md). The last four rows use [the cap and moment calculation](priced/README.md) without assuming tail rank preservation. The [uniform window comparisons](tape/result.md) give other local laws on the reused setup. The [single-cell bound](dependent/powers.md) allows arbitrary dependencies among the active images.
+The [first result](sixth/README.md) gives $\Pr[H_3]\le0.003751499$ with [the separate image comparison](../repairclass/README.md). It combines [late and early projections](basis/projections.md), [low and carried cells](basis/cells.md), [the fixed-prefix moment estimates](edge/README.md) and [paired frequencies](sixth/paired.md). The last four rows use [the cap and moment calculation](priced/README.md) without assuming tail rank preservation. The [uniform window comparisons](tape/result.md) give other local laws on the reused setup. The [single-cell bound](dependent/powers.md) allows arbitrary dependencies among the active images. [Counting missing labels](priced/activity.md) uses this bound to give 1.509682813 under a test of 1,001 live rows alone.
 
 ## Alternative tests and their limits
 
@@ -63,6 +63,8 @@ and retry rules remain unchanged.
 | 11.832063256 | Reached expectation | [Row residues and parity counts](narrow/README.md) |
 | 11.816314924 | Reached expectation | [Last T1 row and the quotient window](lastrow/README.md) |
 | 11.814468762 | Reached expectation | [Two quotient windows and earlier comparisons](quotient/README.md) |
+| 11.717307265 | Reached expectation | [Conditional carried energy and four positions](carried/middle.md) |
+| 11.554208067 | Reached expectation | [Opposite positions in the low response](carried/README.md) |
 
 The expectation uses the original reached mass, without dividing by
 the chance of reaching L2. The expected bounds use their stated local

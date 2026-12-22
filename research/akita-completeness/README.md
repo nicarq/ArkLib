@@ -4,7 +4,7 @@ Private research record. The objective is to replace the heuristic about recursi
 
 ## The unrestricted response and openings
 
-The **unrestricted probability remains open** on the original 73,231-byte plan. For any fixed admitted input and ordinary query under the shared ideal setup, the [reached response calculation](pooledcost/quotient/README.md) lowers the upper bound on $\mathbb E[1_{R_2}D]$ from 12.328955858 to **11.814468762**. This is a charge that can exceed one. The [diagnostic](residualrank/response.md#integrating-the-test) needs this expectation and two image terms to fit **0.000100309** together.
+The **unrestricted probability remains open** on the original 73,231-byte plan. For any fixed admitted input and ordinary query under the shared ideal setup, the [carried energy calculation](pooledcost/carried/README.md) lowers the upper bound on $\mathbb E[1_{R_2}D]$ from [11.814468762](pooledcost/quotient/README.md) to **11.554208067**. This is a charge that can exceed one. The [diagnostic](residualrank/response.md#integrating-the-test) needs this expectation and two image terms to fit **0.000100309** together.
 
 There is a [stronger result with a rank hypothesis](pooledcost/sixth/README.md). Suppose both field ranks of the root digit matrix are preserved on columns $[1408,2560)$ and their deficits from 1,024 sum to at most 47. Then the original response costs at most **0.000046657** in expectation and the joint L3 exhaustion probability is at most **0.003751499**. This permits zero early response rows. [Without rank preservation](pooledcost/priced/README.md) the deficit bound alone gives 0.251418917 for the response.
 

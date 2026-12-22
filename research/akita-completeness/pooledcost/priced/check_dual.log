@@ -4,7 +4,23 @@ reversed positive prices 2 17703956
 reversed positive prices 3 17712057
 independent four-step convolution 0 86017
 independent four-step convolution 1 86017
-local, joint, crossing and dual ppb 5 1 190177555 190177556
-local, joint, crossing and dual ppb 4 1 251418895 251418917
-local, joint, crossing and dual ppb 5 0 392506490 392506520
-local, joint, crossing and dual ppb 4 0 584097899 584097901
+case, joint, crossing and dual ppb 5 1 190177555 190177556
+case, joint, crossing and dual ppb 4 1 251418895 251418917
+case, joint, crossing and dual ppb 5 0 392506490 392506520
+case, joint, crossing and dual ppb 4 0 584097899 584097901
+case, joint, crossing and dual ppb 1005 0 1470208660 1470208735
+case, joint, crossing and dual ppb 1001 0 1509682649 1509682813
+case, joint, crossing and dual ppb 997 0 2045650189 2045650566
+case, joint, crossing and dual ppb 985 0 2157895201 2157895201
+case, joint, crossing and dual ppb 977 0 3034094471 3034094472
+case, joint, crossing and dual ppb 965 0 3380214727 3380214731
+case, joint, crossing and dual ppb 957 0 4494805548 4494805624
+case, joint, crossing and dual ppb 941 0 5623768619 5623770566
+case, joint, crossing and dual ppb 929 0 6510877976 6510877984
+case, joint, crossing and dual ppb 913 0 9085066322 9085066322
+case, joint, crossing and dual ppb 905 0 9817088195 9817088255
+case, joint, crossing and dual ppb 897 0 11672444123 11672444409
+case, joint, crossing and dual ppb 885 0 11672759566 11672759864
+case, joint, crossing and dual ppb 873 0 11730889702 11730889775
+case, joint, crossing and dual ppb 865 0 12111647746 12111647750
+case, joint, crossing and dual ppb 849 0 12131445542 12131445552

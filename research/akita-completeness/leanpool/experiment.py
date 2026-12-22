@@ -116,8 +116,69 @@ def direct(work):
     spread(work)
     sides(work)
     higher_moments(work)
+    carried(work)
     local_prices(work)
     windows(work)
+
+
+def carried(work):
+    trial = work / "carried"
+    source = COST / "carried"
+    trial.mkdir()
+    env = {
+        **os.environ,
+        "TMPDIR": str(trial),
+        "SRC": str(HERE),
+        "TARIFF": str(work / "prices.json"),
+    }
+
+    def execute(*args, data=None):
+        return subprocess.check_output(args, input=data, cwd=trial, env=env)
+
+    def script(name, *args):
+        return execute(PYTHON, "-B", source / f"{name}.py", *args)
+
+    def save(name, data):
+        (trial / name).write_bytes(data)
+
+    for name in ("signed", "profiles", "exact", "sweep", "scan", "missing"):
+        build(trial, source / f"{name}.cpp", trial / name)
+    save("signed.log", execute("./signed"))
+    for name in ("analytic", "matrix", "projection", "chunks", "opposite"):
+        save(f"{name}.log", script(name))
+    save("profile-mu.log", execute("./profiles", data=script("profile_cos")))
+    script("bands")
+    certificates = []
+    for limit in ("32000", "28000", "22000", "16000"):
+        name = f"range{limit}"
+        save(f"{name}.txt", (source / f"{name}.txt").read_bytes())
+        certificates.append(script("certify", name, limit))
+    save("refined.log", b"".join(certificates))
+    save("four.log", script("pack_bounds"))
+    script("universal", "emit")
+    script("universal", "lines")
+    script("tensor", "emit")
+    script("tensor", "solve")
+    save("mesh.log", script("mesh"))
+    script("ratebook", "make")
+    script("ratebook", "bind")
+    script("layout")
+    layouts = ("selector.lay", "whole.lay")
+    save("verified.log", b"".join(
+        execute("./scan", layout, f"cert{slope}.txt")
+        for layout in layouts for slope in range(3, 9)
+    ))
+    save("missing.log", b"".join(
+        execute("./missing", layout, flag)
+        for layout, flag in zip(layouts, ("1", "0"), strict=True)
+    ))
+    for name in ("audit", "finish"):
+        save(f"{name}.log", script(name))
+    for pattern in ("*.log", "*.json", "shift.txt"):
+        for file in source.glob(pattern):
+            if (trial / file.name).read_bytes() != file.read_bytes():
+                raise RuntimeError(f"Output disagrees with {file}")
+    print("Replayed the carried energy and response estimates", flush=True)
 
 
 def local_prices(work):
@@ -131,7 +192,7 @@ def local_prices(work):
         "SRC": str(HERE),
         "TARIFF": str(work / "prices.json"),
     }
-    for name in ("event_lists", "price_tables", "dual", "check_dual"):
+    for name in ("event_lists", "activity", "price_tables", "dual", "check_dual"):
         run(
             trial,
             PYTHON,

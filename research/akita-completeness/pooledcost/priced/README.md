@@ -9,6 +9,8 @@ Use the [original response](../law.md) in the [fixed honest experiment](../../hi
 
 For example the rank-77 family at the end of the local tests qualifies for 392,506,520. These bound a charge, which can exceed one. None of the four ceilings provides the desired unrestricted probability. All digits, stops, setup reuse, opening points, thresholds and the 73,231-byte schedule remain as specified.
 
+[Counting missing labels once](activity.md) gives a separate estimate with no rank test on the matrix or any window. For example 1,001 live rows suffice for an upper bound of 1.509682813, allowing arbitrary repetitions.
+
 ## Spend the allowance once
 
 Use $S=512\cdot10^9$, $\alpha=3/5$, $\beta=37/25000$, $d=\alpha+\beta$, $\gamma=200/199$ and $g=S-\alpha\cdot509958579976$. For each band i use $m_i$ image cells, a price $p_i$ per cell, image weight $W_j$ and its sum V. Suppose at a retained prefix

@@ -115,7 +115,12 @@ def initial(averages, cap):
 
 def prefixes():
     result = {}
-    for count, flag, opening, data in loads((ROOT / "priced.json").read_text()):
+    all_data = [
+        row
+        for name in ("active", "priced")
+        for row in loads((ROOT / f"{name}.json").read_text())
+    ]
+    for count, flag, opening, data in all_data:
         lists = []
         for vals, cap in zip(zip(*data, strict=True), MAXIMA, strict=True):
             averages = [F(a, 10**4) for a in vals]
@@ -168,6 +173,8 @@ def integral():
         special(i, tables[4 + i])
     outputs = prefixes()
     values = loads(Path(__file__).with_name("prices.json").read_text())
+    values.extend(loads(Path(__file__).with_name("active_prices.json").read_text()))
+    assert len(values) == len({(l, joint) for l, joint, _, _ in values}) == 20
     for l, joint, z, coefficients in values:
         denom = F(15037, 25000)
         base = F(z, U)
@@ -211,7 +218,7 @@ def integral():
         ) * t.S
         rate = F(5 * 10**9 * 200, 199) / quote.G
         print(
-            "local, joint, crossing and dual ppb",
+            "case, joint, crossing and dual ppb",
             l,
             int(joint),
             ceil(rate * (t.S - consumed * denom + diff)),

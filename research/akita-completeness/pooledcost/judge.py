@@ -29,6 +29,124 @@ EXACT = {
 }
 FINAL = {
     **EXACT,
+    "JointRetry.fourth_column": (
+        "∀ {n : ℕ} (w : Raw n) (d H x : Fin n → ℚ), (∀ (j : Fin n), 0 ≤ x j) → (∀ (j : Fin n), "
+        "H j ≤ 966 + x j) → (mean w fun j => x j ^ 4) ≤ 713 ^ 4 → (mean w fun j => max (d j - "
+        "2034) 0 ^ 4) ≤ 492 ^ 4 → (mean w fun j => max (d j + H j - 3000) 0 ^ 4) ≤ 1205 ^ 4"
+    ),
+    "JointRetry.sufficient": (
+        "∀ (joint moment : ℚ), joint ≤ 205 / 10 ^ 12 + 1000421 / 995000 * (1 / 65536 + moment "
+        "/ 4804 ^ 4) → moment ≤ 1205 ^ 4 → joint ≤ 1 / 250"
+    ),
+    "JointRetry.grid_hinge": (
+        "∀ {n m : ℕ} (w : Raw n) (v : Raw m) (z : Fin m → ℤ) (guide : Fin n → ℚ) (N c ρ err "
+        "gap p : ℚ), 0 < N → 0 ≤ ρ → (mean w fun i => max (guide i - (c - N)) 0) ≤ (ρ * mean v "
+        "fun i => max (N + ↑(z i)) 0) + err → (ρ * mean v fun i => ((N + 1) / N) ^ z i) ≤ p → "
+        "err ≤ p * gap → (mean w fun i => max (guide i - (c - N)) 0) ≤ p * (c + gap - (c - N))"
+    ),
+    "GridRounding.single": (
+        "∀ (p h x a b c upper : ℚ), 0 ≤ p → 0 ≤ h → 0 ≤ x → x ≤ 1 → a ≤ c → 2 * b ≤ a + c → 4 "
+        "/ 5 * p * h ^ 2 * upper ≤ a + c - 2 * b - p * h * (c - a) - p * h ^ 2 * (c + a) → 4 / "
+        "5 * p * h ^ 2 * upper ≤ GridRounding.factor p (x - h) * a + GridRounding.factor p (x "
+        "+ h) * c - 2 * GridRounding.factor p x * b"
+    ),
+    "GridRounding.paired": (
+        "∀ (p h x y : ℚ), 0 ≤ x → x ≤ 1 → 0 ≤ y → y ≤ 1 → -(4 * p + 3 * p ^ 2) * h ^ 2 ≤ "
+        "GridRounding.factor p (x - h) * GridRounding.factor p (y + h) + GridRounding.factor p "
+        "(x + h) * GridRounding.factor p (y - h) - 2 * GridRounding.factor p x * "
+        "GridRounding.factor p y"
+    ),
+    "GridRounding.move": (
+        "∀ {ι κ : Type} (s : Finset ι) (t : Finset κ) (w : ι → κ → ℚ) (g : ι → ℚ) (f : κ → ℚ), "
+        "(∀ (i : ι) (j : κ), 0 ≤ w i j) → (∀ (i : ι), ∑ j ∈ t, w i j = 1) → (∀ (j : κ), ∑ i ∈ "
+        "s, w i j ≤ 23 / 59) → (∀ (j : κ), 0 ≤ f j) → (∀ (i : ι) (j : κ), 0 < w i j → g i ≤ f "
+        "j) → ∑ i ∈ s, g i ≤ 23 / 59 * ∑ j ∈ t, f j"
+    ),
+    "GridRounding.aggregate": (
+        "∀ (p h z left right total : ℚ), 0 ≤ p → p ≤ 1 / 50 → 0 ≤ z → 4 / 5 * p * h ^ 2 * z ≤ "
+        "23 / 59 * left → 4 / 5 * p * h ^ 2 * z ≤ 23 / 59 * right → -(4 * p + 3 * p ^ 2) * h ^ "
+        "2 * z ≤ total → 0 ≤ left + right + total"
+    ),
+    "JointRetry.survival": (
+        "∀ {n k : ℕ} (w : Raw n) (q : Fin n → ℚ) (d : ℕ), 0 < d → ∀ (r : ℚ) (b : Fin k → Fin n "
+        "→ ℚ) (t c : Fin k → ℚ), (∀ (i : Fin n), 0 ≤ q i) → (∀ (i : Fin n), q i ≤ 1) → 0 ≤ r → "
+        "r ^ d ≤ mean w (JointRetry.weight q d) → 0 < mean w (JointRetry.weight q d) → (∀ (i : "
+        "Fin n), q i ≤ ∑ j, b j i) → (∀ (j : Fin k), (mean w fun i => max (b j i - t j) 0) ≤ "
+        "mean w (JointRetry.weight q d) * (c j - t j)) → r ≤ ∑ j, c j"
+    ),
+    "JointRetry.integrate": (
+        "∀ {n k m : ℕ} (w : Raw m) (v : Fin m → Raw n) (q : Fin m → Fin n → ℚ) (d : ℕ), 0 < d "
+        "→ ∀ (b : Fin m → Fin k → Fin n → ℚ) (floor slope : ℚ) (fee : Fin m → ℚ) (bad : Fin m "
+        "→ Bool), (∀ (a : Fin m) (i : Fin n), 0 ≤ q a i) → (∀ (a : Fin m) (i : Fin n), q a i ≤ "
+        "1) → (∀ (a : Fin m) (i : Fin n), q a i ≤ ∑ j, b a j i) → 0 ≤ floor → 0 ≤ slope → (∀ "
+        "(a : Fin m), 0 ≤ fee a) → mean w fee ≤ 1 → (∀ (a : Fin m), bad a = false → ∀ (p : ℚ), "
+        "floor + slope * fee a < p → p ≤ 1 → ∃ (r : ℚ) (t c : Fin k → ℚ), 0 ≤ r ∧ r ^ d ≤ p ∧ (∀ (j : Fin k), "
+        "(mean (v a) fun i => max (b a j i - t j) 0) ≤ p * (c j - t j)) ∧ ∑ j, c j < r) → "
+        "(mean w fun a => mean (v a) (JointRetry.weight (q a) d)) ≤ floor + slope + Mask.tail "
+        "w bad"
+    ),
+    "MarginalProducts.correction": (
+        "∀ {m : ℕ}, m ≠ 0 → ∀ (x y b : Fin m → ℝ) (δ : ℝ), 0 ≤ δ → (∀ (i : Fin m), 0 ≤ x i) → "
+        "(∀ (i : Fin m), 0 ≤ y i) → (∀ (i : Fin m), 0 < b i) → (∀ (i : Fin m), x i ^ m + δ * y "
+        "i ^ m ≤ b i ^ m) → ∏ i, x i + δ * ∏ i, y i ≤ ∏ i, b i"
+    ),
+    "OppositePrice.price": (
+        "∀ {m n : ℕ} (d : Reached m n) (s raw : ℚ), 3 ≤ s → OppositePrice.priced d s raw → 10 "
+        "^ 9 * expected d ≤ 10 ^ 9 * (gamma / gap * 5 * (scale - (alpha + beta) * ((scale + "
+        "62000000000) / s) + (alpha + beta) * ((5000000001 / 5000000000 * (raw + 62000000000) "
+        "+ (scale + 62000000000) * (220 / 10 ^ 12)) / s)))"
+    ),
+    "OppositePrice.bound": (
+        "∀ {m n : ℕ} (d : Reached m n), OppositePrice.priced d 5 193704689984 → 10 ^ 9 * "
+        "expected d ≤ 11554208067"
+    ),
+    "OppositePrice.single": (
+        "∀ {m n : ℕ} (d : Reached m n), OppositePrice.priced d 4 137427906602 → 10 ^ 9 * "
+        "expected d ≤ 11114324728"
+    ),
+    "OppositePrice.selector": (
+        "∀ {m n : ℕ} (d : Reached m n), OppositePrice.priced d 3 134549985452 → 10 ^ 9 * "
+        "expected d ≤ 10642317323"
+    ),
+    "OrbitCorrections.rotate": (
+        "∀ {ι Ω : Type} (s : Finset ι) (u : Finset Ω) (p : Ω → ℝ) (d : ι → ℝ) (z : ι → Ω → ℝ) "
+        "(x : Ω → ℝ) (c : ℝ), (∀ (i : Ω), 0 ≤ p i) → ∑ i ∈ u, p i = 1 → (∀ (j : ι), 0 ≤ d j) → "
+        "(∀ (j : ι) (i : Ω), 0 ≤ z j i ∧ z j i ≤ 1) → (∀ (i : Ω), 0 ≤ x i) → 0 ≤ c → (∀ (j : "
+        "ι), ∑ i ∈ u, p i * z j i ≤ c * ∑ i ∈ u, x i) → ∑ i ∈ u, p i * ∏ j ∈ s, (1 + d j * z j "
+        "i) ≤ ∏ i ∈ u, (1 + (∏ j ∈ s, (1 + d j) - 1) * c * x i)"
+    ),
+    "CarryBudget.affine": (
+        "∀ {m n : ℕ} (d : Reached m n) (e : Fin m → ℚ) (s b : ℚ), 3 ≤ s → (∀ (j : Fin m), 0 ≤ "
+        "e j) → (∀ (j : Fin m), let h := d.history j; mean h.raw (pooled h) ≤ s * V h - "
+        "62000000000 + e j) → ∑ j, d.mass j * e j ≤ b → expected d ≤ gamma / gap * 5 * (scale "
+        "- (alpha + beta) * ((scale + 62000000000) / s) + (alpha + beta) * (b / s))"
+    ),
+    "CarryBudget.uniform": (
+        "∀ {m n : ℕ} (d : Reached m n) (e : Fin m → ℚ), (∀ (j : Fin m), 0 ≤ e j) → (∀ (j : Fin "
+        "m), let h := d.history j; mean h.raw (pooled h) ≤ 6 * V h - 62000000000 + e j) → ∑ j, "
+        "d.mass j * e j ≤ 5000000001 / 5000000000 * (196750041897 + 62000000000) + (scale + "
+        "62000000000) * (220 / 10 ^ 12) → 10 ^ 9 * expected d ≤ 11717307265"
+    ),
+    "IntervalCollision.conditional": (
+        "∀ {G Ω : Type} [Fintype G] [Fintype Ω] (weight : Ω → ℚ) (mass : G → "
+        "ℚ) (e : Ω → Equiv.Perm G), (∀ (a : Ω), 0 ≤ weight a) → ∑ a, weight a * ∑ i, mass i * "
+        "mass ((e a) i) ≤ (∑ a, weight a) * ∑ i, mass i ^ 2"
+    ),
+    "QuarterTurns.correlation": (
+        "∀ {n : ℕ} {u v w z : Fin n → ℚ} {e r : ℚ}, QuarterTurns.Gram u v w z e r → 0 < e → 2 "
+        "* r ^ 2 ≤ e ^ 2"
+    ),
+    "QuarterTurns.align": (
+        "∀ (x y a b t : ℚ), x ≤ a → y ≤ a → x + y = a + b → QuarterTurns.hinge x t + "
+        "QuarterTurns.hinge y t ≤ QuarterTurns.hinge a t + QuarterTurns.hinge b t"
+    ),
+    "SignedCarryCost.channel": (
+        "∀ {n : ℕ} (w : Raw n) (z : Fin n → ℤ) (u : ℚ), ((mean w fun i => "
+        "↑(SignedCarryCost.middle (z i)) ^ 2) = mean w fun i => ↑(SignedCarryCost.middle (-z "
+        "i)) ^ 2) → (224 * mean w fun i => ↑(z i) ^ 2) ≤ 54408 / 1000 * u → (mean w fun i => "
+        "SignedCarryCost.correction (z i)) ≤ 2427 / 8 → (224 * mean w fun i => "
+        "↑(SignedCarryCost.middle (z i)) ^ 2) ≤ 6801 / 32000 * u + 16989 / 64"
+    ),
     "AdaptiveWindows.joint": (
         "∀ {ι Y : Type} [DecidableEq ι] [Fintype Y] (s : Finset ι) (f : Finset "
         "ι → ℚ) (mass : Finset ι → Y → Finset ι → ℚ) (error : Finset ι → Y → ℚ), (∀ a ⊆ s, ∀ t "

@@ -24,7 +24,10 @@ def classes(joint):
 @cache
 def moments():
     out = {}
-    for l, joint, opening, values in loads((ROOT / "priced.json").read_text()):
+    profiles = loads((ROOT / "priced.json").read_text())
+    profiles.extend(loads((ROOT / "active.json").read_text()))
+    for l, joint, opening, values in profiles:
+        assert (l, joint, opening) not in out
         groups = [
             t.tops([F(x, t.SCALE) for x in col], cap)
             for col, cap in zip(zip(*values, strict=True), CAPS, strict=True)
@@ -101,13 +104,17 @@ def main():
     assert [(l, joint) for l, joint, z, values in data] == [
         (l, joint) for joint in (True, False) for l in (5, 4)
     ]
-    for l, joint, z, values in data:
+    from activity import PLAN
+
+    active = loads(Path(__file__).with_name("active_prices.json").read_text())
+    assert [(l, joint) for l, joint, _, _ in active] == [(l, False) for l in PLAN]
+    for l, joint, z, values in data + active:
         assert z >= 0
         value = quotes(l, joint, F(z, RATE), values, tables)
         factor = 10**9 * 5 * quote.TRANS / quote.G
         extra = t.S * loss(joint)
         print(
-            "late, joint, dual, retained ppb, loss ppb, total ppb",
+            "case, joint, dual, retained ppb, loss ppb, total ppb",
             l,
             int(joint),
             z,
