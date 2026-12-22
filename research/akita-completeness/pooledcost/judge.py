@@ -29,6 +29,63 @@ EXACT = {
 }
 FINAL = {
     **EXACT,
+    "GuardPoint.exceptional": (
+        "∀ {I : Type} (r : I → ℕ) (t h d : ℕ), (∀ (i j : I), i ≠ j → d ≤ r i + r j) → 2 * t ≤ "
+        "d → h ≤ t → ∀ {i : I}, r i < h → ∀ (j : I), i ≠ j → h ≤ r j ∧ d + 1 ≤ h + r j"
+    ),
+    "GuardPoint.root": (
+        "∀ {F : Type} [Field F] (u v x : F), u * (1 - x) + v * x = 0 → u ≠ 0 ∨ v ≠ 0 → u ≠ v ∧ "
+        "x = u / (u - v)"
+    ),
+    "GuardPoint.mean": (
+        "∀ {I : Type} [Fintype I] (mass zeros zero split : I → ℚ) (q loss : ℚ), (∀ (i : I), 0 "
+        "≤ mass i) → ∑ i, mass i = 1 → (∀ (i : I), q * zeros i ≤ 1 + 110 / q + (q - 1) * zero "
+        "i + 12 * split i) → q * ∑ i, mass i * zeros i - (1 - loss) ≤ 110 / q + loss + (q - 1) "
+        "* ∑ i, mass i * zero i + 12 * ∑ i, mass i * split i"
+    ),
+    "GuardPoint.projected": (
+        "∀ (lost h z outside cells : ℕ), z ≤ 256 * (64 - lost) + 128 * 9 → 128 * outside + z ≤ "
+        "32768 → h ≤ z + 11 * (64 - lost) + outside + 320 → lost ≤ 21 → 8 * 256 * (21 - lost) "
+        "≤ cells + h → 8 * 3041 ≤ cells + 8 * 224 * lost"
+    ),
+    "OverlapRows.totals": (
+        "∑ j ∈ Finset.range 44, OverlapRows.quota 3041 832 55 (j + 1) = 103995 ∧ ∑ j ∈ "
+        "Finset.range 44, OverlapRows.quota 2800 608 50 (j + 1) = 95241"
+    ),
+    "OverlapRows.charge": (
+        "∀ (w k u price direct fixed : ℕ), 8 * 1280 ≤ 8 * w + price → 8 * (1280 + u) ≤ 16 * w "
+        "+ price → fixed ≤ 16 * w + price → k = 0 ∧ direct = 0 ∨ k = 1 ∧ direct ≤ 8 * 1280 ∨ k "
+        "= 2 ∧ direct ≤ max fixed (8 * (1280 + u)) → direct ≤ 8 * w * k + price"
+    ),
+    "OverlapRows.threshold": (
+        "∀ (g w bits n k d h charge rank : ℕ), 0 < n → 8 * 1280 ≤ 8 * w + charge → 8 * w * k + "
+        "10 * d + 256 * (h - 14) + charge < 8 * OverlapRows.quota g w bits n → (k ≤ 2 → 8 * g "
+        "≤ rank + 256 * h + 10 * d + 8 * w * k + charge) → 2 * bits ≤ 100 * n ∧ k ≤ 2 ∧ 8 * "
+        "(32000 * bits + 8) ≤ rank * AffineMaskBudget.gain n"
+    ),
+    "OverlapRows.select": (
+        "∀ {I : Type} [DecidableEq I] (U : Finset I) (K D : Finset I → ℕ) (h price : I → ℕ) (g "
+        "w bits : ℕ), Monotone K → Monotone D → (∀ i ∈ U, 8 * 1280 ≤ 8 * w + price i) → "
+        "OverlapRows.cost K D h price w U < 8 * ∑ j ∈ Finset.range U.card, OverlapRows.quota g "
+        "w bits (j + 1) → ∃ S ⊆ U, S.Nonempty ∧ ∀ i ∈ S, 2 * bits ≤ 100 * S.card ∧ K S - K "
+        "(S.erase i) ≤ 2 ∧ ∀ (rank : ℕ), 8 * g ≤ rank + 256 * h i + 10 * (D S - D (S.erase i)) "
+        "+ 8 * w * (K S - K (S.erase i)) + price i → 8 * (32000 * bits + 8) ≤ rank * "
+        "AffineMaskBudget.gain S.card"
+    ),
+    "ReducedPrice.lower": (
+        "∀ (a b c d r s t : ℚ), 0 ≤ c → 0 ≤ d → (∀ (y : ℚ), s * y + t ≤ a + b * y + c * y ^ 2 "
+        "+ d * y ^ 6) → ReducedPrice.slope b c (r ^ 2 * d) (-r) ≤ s → s ≤ ReducedPrice.slope b "
+        "c (r ^ 2 * d) r → ∀ (x : ℚ), s * x + t ≤ ReducedPrice.quartic a b c (r ^ 2 * d) x"
+    ),
+    "ReducedPrice.nine": (
+        "∀ (joint x y : ℚ), joint ≤ 2307 / 10 ^ 9 + 200 / 199 * (1 / 65536 + x + y) → 10 ^ 9 * "
+        "x ≤ 548724 → 10 ^ 9 * y ≤ 387439 → 10 ^ 9 * joint ≤ 958510"
+    ),
+    "ReducedPrice.ten": (
+        "∀ (joint x y : ℚ), joint ≤ 2307 / 10 ^ 9 + 200 / 199 * (1 / 65536 + x + y) → 10 ^ 9 * "
+        "x ≤ 548724 ∧ 10 ^ 9 * y ≤ 570439 ∨ 10 ^ 9 * x ≤ 805402 ∧ 10 ^ 9 * y ≤ 642984 ∨ 10 ^ 9 "
+        "* x ≤ 805402 ∧ 10 ^ 9 * y ≤ 1422541 → 10 ^ 9 * joint ≤ 2256782"
+    ),
     "BoundedReads.holder": (
         "∀ {I A J : Type} [Fintype I] [DecidableEq I] [DecidableEq J] [Fintype A] [Nonempty A] "
         "(p : J → A → ℝ), (∀ (j : J) (a : A), 0 < p j a) → (∀ (j : J), ∑ a, p j a = 1) → ∀ (js "

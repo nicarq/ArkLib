@@ -1,0 +1,14 @@
+vertices 1024, guaranteed millibits and erasure ceiling 96 96 96 96 96 96 96 93 70 70 167
+upper moment and restoration 8403298749607371/18446744073709551616 67869206910589758305/18446744073709551616
+cap, cases, B0 losses for blocks 6, 7-9, 15, 29 9 30 1506 2643 40 904
+block 15 common, distinct, higher 40 1726 489
+linear roots, minimum millibits, erasure factor, mean exponent 27 334528 61 108
+opening cap, quotas, guessed and all frequency exponents 9 227 242 360 247 107
+cap, cases, B0 losses for blocks 6, 7-9, 15, 29 10 36 1429 2561 40 827
+block 15 common, distinct, higher 40 1562 249
+linear roots, minimum millibits, erasure factor, mean exponent 27 334528 62 108
+opening cap, quotas, guessed and all frequency exponents 10 238 254 371 227 107
+cap, cases, B0 losses for blocks 6, 7-9, 15, 29 11 42 1352 2483 24 750
+block 15 common, distinct, higher 24 1422 24
+linear roots, minimum millibits, erasure factor, mean exponent 27 334528 64 108
+opening cap, quotas, guessed and all frequency exponents 11 248 265 382 206 107

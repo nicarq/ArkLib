@@ -20,6 +20,8 @@ The [finite sampling calculation](pooledcost/population/README.md) permits a dif
 
 The [rotation estimate](pooledcost/rotations/README.md) applies to **every fixed request**. It scales the two retry arguments by .839 and pays .000002306 for exceptions. Removing 198 covered images leaves one response fee and one residual fee. A sum at most **.003220149** would suffice. The residual fee vanishes when the sum of the other 102 centered image scores is at most .088565.
 
+The [eight-class comparison](pooledcost/overlap/README.md) gives **.002256782** through ten missing ranks and **.000958510** through nine, without further rank or energy conditions. The two critical cases at ten allow arbitrary energies on two images, using the other cells in their columns.
+
 The [affine row comparison](pooledcost/affine/README.md) gives **.000904799** whenever the two root rank deficits sum to at most eight, and **.000882338** through seven. These bounds account for all 300 images and the response together. They require no local deletion or energy test.
 
 [Paying for unknown images through the other cells in their columns](pooledcost/coverage/README.md) gives **.002843133** for reaching L3 and exhausting the proposals at total root rank deficit up to five, and **.003596044** through six. These results use no further local or column-deletion condition. The corresponding unrestricted upper bound remains open.

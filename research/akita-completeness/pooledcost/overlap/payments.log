@@ -1,0 +1,36 @@
+case, center millionths, upper millionths, quartic coefficient 0 599707 600000 82472759317/1000000000000000
+split bound 0 0 0 0 0 0 0 0 0 1 1 2
+split bound 1 0 0 0 0 0 0 2 2 2 2 2
+split bound 2 0 0 0 0 0 0 0 0 1 1 2
+split bound 3 0 0 0 0 0 0 0 0 1 1 2
+split bound 4 0 0 0 0 0 0 2 2 2 2 2
+split bound 5 0 0 0 0 0 0 0 0 1 1 2
+split bound 6 0 0 0 0 2 3 5 7 10 10 10
+split bound 7 0 0 0 0 0 0 2 2 2 2 4
+split bound 8 0 0 0 0 0 2 3 3 4 6 10
+split bound 9 0 0 0 0 0 3 5 6 8 10 10
+split bound 10 0 0 0 0 0 0 2 2 2 2 2
+split bound 11 0 0 0 0 0 0 0 0 1 1 2
+cap, case, profiles, maximum split count 9 0 74 16
+exception profiles () ((6, 55), (6, 55)) ((6, 85), (6, 85)) ((8, 85), (8, 85)) ((8, 85), (8, 85), (9, 65), (9, 85)) ((9, 65), (9, 85))
+class, upper quadratic in millionths 3 425699 215154 187886
+class, upper quadratic in millionths 0 1064261 429527 218170
+class, upper quadratic in millionths 1 453700 178175 103603
+class, upper quadratic in millionths 2 444890 221801 189091
+costs in ppb 9 0 868260356 184665 174425 10627 15113 2546 65 1 0 387439 548724 958510
+cap, case, profiles, maximum split count 10 0 125 20
+exception profiles () ((1, 85),) ((4, 85),) ((6, 55), (6, 55)) ((6, 55), (6, 55), (7, 65), (7, 85)) ((6, 85), (6, 85)) ((6, 85), (6, 85), (7, 65), (7, 85)) ((7, 65), (7, 85)) ((7, 65), (7, 85), (8, 50), (8, 50)) ((7, 65), (7, 85), (8, 85), (8, 85)) ((8, 50), (8, 50)) ((8, 50), (8, 50), (9, 65), (9, 85)) ((8, 85), (8, 85)) ((8, 85), (8, 85), (9, 65), (9, 85)) ((9, 65), (9, 85)) ((9, 65), (9, 85), (10, 85)) ((10, 85),)
+class, upper quadratic in millionths 4 1151532 471718 169010
+costs in ppb 10 0 955660356 230611 225202 19094 91377 4084 74 1 0 570439 548724 1142430
+omitted class, intercept and increment ppb 1 2276423077 44953545
+omitted class, intercept and increment ppb 2 2208894118 45141568
+omitted class, intercept and increment ppb 3 2190740541 44410246
+case, center millionths, upper millionths, quartic coefficient 6 689990 690000 91658994913/1000000000000000
+cap, case, profiles, maximum split count 10 6 5 14
+exception profiles () ((7, 65), (7, 85))
+costs in ppb 10 6 878860356 274842 263618 11576 11084 3000 68 1 78799 642984 805402 1473307
+omitted class, intercept and increment ppb 0 2700854546 66927237
+case, center millionths, upper millionths, quartic coefficient 9 733562 734000 128699896649/1000000000000000
+cap, case, profiles, maximum split count 10 9 6 20
+exception profiles ((8, 50), (8, 50), (9, 85)) ((8, 85), (8, 85), (9, 85)) ((9, 85),) ((9, 85), (10, 85))
+costs in ppb 10 9 1028660356 536473 567112 42991 125127 9150 102 1 141587 1422541 805402 2256782

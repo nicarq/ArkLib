@@ -229,6 +229,7 @@ def lowmarks(work):
 def opening_images(work):
     trial = work / "balanced"
     folders = (
+        "overlap",
         "activity",
         "envelopes",
         "affine",
@@ -271,6 +272,7 @@ def opening_images(work):
         ("affine", ("wraps", "capacities", "edge_shift", "exhaustive", "tariff")),
         ("envelopes", ("direct", "fractional", "weighted")),
         ("activity", ("limits",)),
+        ("overlap", ("subset", "guarded", "payments")),
     ):
         source = COST / folder
         for name in names:

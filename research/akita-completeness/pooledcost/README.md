@@ -10,6 +10,8 @@ The [L3 diagnostic](../residualrank/response.md#integrating-the-test)
 leaves **0.000100309** for the response and two image terms together.
 That target remains open.
 
+[Averaging the rank bounds over eight residue classes](overlap/README.md) and retaining one ordinary evaluation if necessary gives **.002256782** for joint L3 exhaustion at total rank deficit at most ten and **.000958510** through nine. Both estimates cover all placements of the missing ranks.
+
 The [affine row argument](affine/README.md) and a polynomial for the scaled image score give an L3 exhaustion bound of **.000904799** with total rank deficit at most eight. Through seven the bound is **.000882338**. Neither row needs an extra local rank or energy condition.
 
 [The high-pair estimate](highpair/README.md) bounds L3 exhaustion jointly with a union of [five observed energy tests](balanced/README.md#what-to-measure) by **0.000060952**. It keeps all 4,096 attempts at the same history and applies all image costs together. With the thresholds raised by 1,187 the bound is **0.002010466**. A raw expectation at most **0.001978753** for the [remaining charge](highpair/retry.md#what-remains-outside-the-tests) would suffice for 0.004. We have no such estimate on all inputs.
