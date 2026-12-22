@@ -238,6 +238,7 @@ def lowmarks(work):
 def opening_images(work):
     trial = work / "balanced"
     folders = (
+        "switching",
         "thirdloss",
         "directscore",
         "fewrows",
@@ -378,6 +379,7 @@ def opening_images(work):
         ("taper", ("soft_planes", "column_curve", "all_readouts")),
         ("fewrows", ("live_labels", "few_prices")),
         ("directscore", ("score_prices", "before_point")),
+        ("switching", ("switch_prices", "mass_limits")),
         (
             "thirdloss",
             (

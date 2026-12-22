@@ -10,6 +10,8 @@ The [L3 diagnostic](../residualrank/response.md#integrating-the-test)
 leaves **0.000100309** for the response and two image terms together.
 That target remains open. A [finite comparison](capped/comparison.md) shows that the listed scalar constraints still allow a fee above .00177 even when three middle groups are independent. Its law omits physical joint constraints.
 
+[Charging the high pair by interval](switching/README.md) gives **.003973826553** for reaching L3, exhausting all attempts and having $X^\dagger\le4800$, with no rank or support hypothesis. On the full event a sufficient bound on the raw mean of $\min(11310000,(X^\dagger-1850)_+^2)$ is **37,335.415598**. The new image term clamps the argument below and adjusts the price of structural zeros on physical row 9. The mean bound remains open.
+
 [Three lost ranks](thirdloss/README.md) gives **.003937927** for reaching L3 and exhausting all 4,096 attempts when at most 23 rows are inactive and deleting the first 640 columns lowers the sum of the two native ranks by at most three. With all labels active the upper bound is **.003781862**. This covers every early readout rank.
 
 [Pricing before the opening point](directscore/README.md) applies to every fixed admitted input. The probability of reaching L3, exhausting all attempts and having the pre-point score $X\le2832$ is at most **.003994927763**. The corresponding intersection with $X+g\le2865$ costs at most **.003968493282**. A raw mean of at most 7,573.512832 for $\min(2365320,(X-1850)_+^2)$ would suffice without either restriction. That mean is open.

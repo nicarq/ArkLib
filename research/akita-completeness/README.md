@@ -4,6 +4,8 @@ Private research record. The objective is to replace the heuristic about recursi
 
 ## The unrestricted response and openings
 
+[Charging the high pair by interval](pooledcost/switching/README.md) gives **.003973826553** for reaching L3, exhausting all attempts and having $X^\dagger\le4800$, with no rank or support hypothesis. On the full event a sufficient bound on the raw mean of $\min(11310000,(X^\dagger-1850)_+^2)$ is **37,335.415598**. The new image term clamps the argument below and adjusts the price of structural zeros on physical row 9. The mean bound remains open.
+
 [Three lost ranks](pooledcost/thirdloss/README.md) gives **.003937927** for reaching L3 and exhausting all 4,096 attempts when at most 23 rows are inactive and deleting the first 640 columns lowers the sum of the two native ranks by at most three. With all labels active the upper bound is **.003781862**. This covers every early readout rank.
 
 [Pricing before the opening point](pooledcost/directscore/README.md) applies to every fixed admitted input. The probability of reaching L3, exhausting all attempts and having the pre-point score $X\le2832$ is at most **.003994927763**. The corresponding intersection with $X+g\le2865$ costs at most **.003968493282**. A raw mean of at most 7,573.512832 for $\min(2365320,(X-1850)_+^2)$ would suffice without either restriction. That mean is open.

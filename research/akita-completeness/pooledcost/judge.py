@@ -29,6 +29,45 @@ EXACT = {
 }
 FINAL = {
     **EXACT,
+    "LogSegments.price": (
+        "∀ (p q x r t k g : ℝ), 0 < p → 0 < r → 0 ≤ t → r ^ 4096 = p → p * r ≤ q → t * q ≤ p * "
+        "(x - g - k * Real.log p) → t + g + (k + t / 4096) * Real.log p ≤ x"
+    ),
+    "LogSegments.interval": (
+        "∀ (a b p v k x r u : ℝ), 0 < a → a < b → a ≤ p → p ≤ b → 0 ≤ k → x + r * (a - u) ≤ v "
+        "+ k * Real.log a → x + r * (b - u) ≤ v + k * Real.log b → x + r * (p - u) ≤ v + k * "
+        "Real.log p"
+    ),
+    "LogSegments.cutoff": (
+        "∀ (p a h x b f m : ℝ), 0 < f → 0 < m → x ≤ b → b + f / m * (p - a) ≤ x + f * h → p ≤ "
+        "a + m * h"
+    ),
+    "LogSegments.square": (
+        "∀ (p a x b h r d c : ℝ), 0 < r → 0 < d → 0 ≤ h → c ≤ r → b + d / (4 * r) + r * (p - "
+        "a) ≤ x + c * h → p ≤ a + h + max (x - b) 0 ^ 2 / d"
+    ),
+    "SwitchFees.linear": (
+        "∀ (p a x b h d : ℝ), 0 < d → b + d * (p - a) ≤ x + h → p ≤ a + (max (x - b) 0 + h) / "
+        "d"
+    ),
+    "SwitchFees.selected": (
+        "∀ (p v g : ℝ), p ≤ 2306 / 10 ^ 9 + 1000421 / 995000 * v → v ≤ 360 / 10 ^ 6 + 3590 / "
+        "10 ^ 6 * g → g ≤ 1 → p ≤ 3973826553 / 10 ^ 12"
+    ),
+    "SwitchFees.sufficient": (
+        "∀ (p v z g : ℝ), p ≤ 2306 / 10 ^ 9 + 1000421 / 995000 * v → v ≤ 1 / 10 ^ 7 + (z + "
+        "1200000 * g) / 3310 → g ≤ (319372 / 10 ^ 7) ^ 4 → z ≤ 11911891011 / 10 ^ 9 → p ≤ 4 / "
+        "1000"
+    ),
+    "SwitchFees.moment": (
+        "∀ (p v z g : ℝ), p ≤ 2306 / 10 ^ 9 + 1000421 / 995000 * v → v ≤ 1 / 10 ^ 7 + z / "
+        "11310000 + 1200000 * g / 1850 → g ≤ (319372 / 10 ^ 7) ^ 4 → z ≤ 37335415598 / 10 ^ 6 "
+        "→ p ≤ 4 / 1000"
+    ),
+    "SwitchFees.divide": (
+        "∀ (x y b t d : ℝ), 0 < d → min d (max (x + y - b) 0) ≤ min d (max (x - t) 0) + min d "
+        "(max (y - (b - t)) 0)"
+    ),
     "DigitOverlap.total": ("∑ i, DigitOverlap.ways i = 256"),
     "DigitOverlap.weighted": (
         "∀ (k l : ℕ) (p : (Fin k → Fin 31) → (Fin l → Fin 31) → ℝ) (scale : ℝ), (∀ (x : Fin k "
