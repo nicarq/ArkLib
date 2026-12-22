@@ -149,7 +149,7 @@ class Judge:
         return folder / (name.replace(".", "/") + ".olean")
 
     def build_key(self, folder, sources):
-        key = hashlib.sha256()
+        key = hashlib.sha256(Path(__file__).read_bytes())
         for name in ("lean-toolchain", "lake-manifest.json"):
             key.update((self.root / name).read_bytes())
         for name, data in sources.items():
@@ -195,9 +195,12 @@ class Judge:
             return result.stdout
 
         def lean(*args):
-            return run(
+            output = run(
                 "lean", "-j2", "-DautoImplicit=false", "-DwarningAsError=true", *args
             )
+            if re.search(r"(?m)^(?:.*?:\d+:\d+:\s*)?warning:", output):
+                raise ValueError(f"Lean warning in {args[-1]}\n{output}")
+            return output
 
         print(run("lean", "--version").strip())
         (directory / "Pool").mkdir()

@@ -230,6 +230,7 @@ def lowmarks(work):
 def opening_images(work):
     trial = work / "balanced"
     folders = (
+        "upperdigits",
         "oneequation",
         "freeprefix",
         "localsteps",
@@ -265,6 +266,8 @@ def opening_images(work):
     }
     build(trial, COST / "grouped/corners.cpp", "corners")
     run(trial, "./corners", output=trial / "corners.dat")
+    build(trial, COST / "upperdigits/topdigits.cpp", "topdigits")
+    run(trial, "./topdigits", output=trial / "topdigits.dat")
     for folder, names in (
         ("residues", ("shift", "ledger", "expanded")),
         ("openings", ("multipliers", "transfer", "pricing")),
@@ -297,6 +300,7 @@ def opening_images(work):
         ("localsteps", ("local_words", "row_rates", "common_steps", "placement")),
         ("freeprefix", ("prefix_layout", "prefix_cost")),
         ("oneequation", ("single_count",)),
+        ("upperdigits", ("top_rates", "lane_rates", "common_lanes", "plane_prices")),
     ):
         source = COST / folder
         for name in names:

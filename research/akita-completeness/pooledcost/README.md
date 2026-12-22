@@ -10,6 +10,8 @@ The [L3 diagnostic](../residualrank/response.md#integrating-the-test)
 leaves **0.000100309** for the response and two image terms together.
 That target remains open. A [finite comparison](capped/comparison.md) shows that the listed scalar constraints still allow a fee above .00177 even when three middle groups are independent. Its law omits physical joint constraints.
 
+With [sixteen residue classes and direct plane prices](upperdigits/README.md), the joint L3 exhaustion bound is **.003418203** through 38 missing ranks and **.001239447** through 32. These estimates allow every placement of those deficits.
+
 [One fixed equation on the setup entries](oneequation/README.md) permits a fully determined entry. Under the joint test the L3 exhaustion bounds are **.001455614** with all rows active and **.002380165** with at most 47 inactive. Explicit examples have no tail columns in use and both ranks between one and 64.
 
 [Preserving the ordinary products while varying the setup prefix](freeprefix/README.md) gives **.001454909** for joint L3 exhaustion with all rows active and **.002379460** through 47 inactive rows. These estimates require the joint projection test. Explicit examples have both ranks as low as one.

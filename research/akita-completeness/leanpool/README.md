@@ -68,6 +68,9 @@ numeric and physical replays. The [judge](driver.py) reads the
 statement lock compiled into the local judge, checks the source
 hashes and rebuilds all modules in a new directory. It treats
 warnings as errors and disables implicit variable introduction.
+It also checks diagnostics for warnings emitted with a successful exit,
+including deprecated imports. Changes to the judge invalidate the
+compiled cache used for submissions.
 Source filters exclude placeholders, axiom declarations, native
 decision, syntax and elaborator extensions, unsafe declarations and
 options other than positive heartbeat and recursion limits.

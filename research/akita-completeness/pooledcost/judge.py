@@ -29,6 +29,73 @@ EXACT = {
 }
 FINAL = {
     **EXACT,
+    "PairClasses.comparison": (
+        "∀ {U M Y : Type} [Fintype U] [Fintype M] [Fintype Y] (w : U → ℝ) (p : M → ℝ) (q : Y → "
+        "ℝ), (∀ (u : U), 0 ≤ w u) → ∑ u, w u = 1 → (∀ (i : M), 0 ≤ p i) → ∑ i, p i = 1 → (∀ (j "
+        ": Y), 0 ≤ q j) → ∀ (A : U → M → ℂ) (G : U → M → Y → ℂ) (b : Y → Y → ℝ), (∀ (u : U) (i "
+        ": M), PrefixPhase.power (A u i) = 1) → (∀ (y z : Y), ∑ u, w u * ∑ i, p i * "
+        "PrefixPhase.paired (G u i y) (G u i z) ≤ b y z) → PrefixPhase.power (PrefixPhase.avg "
+        "w fun u => PrefixPhase.avg p fun i => A u i * PrefixPhase.avg q (G u i)) ≤ ∑ y, q y * "
+        "∑ z, q z * b y z"
+    ),
+    "PairClasses.square": (
+        "∀ {U M : Type} [Fintype U] [Fintype M] (w : U → ℝ) (p : M → ℝ), (∀ (u : U), 0 ≤ w u) "
+        "→ ∑ u, w u = 1 → ∀ (a b : U → ℂ) (f g : U → M → ℂ), (∀ (u : U), PrefixPhase.power (a "
+        "u) = 1) → (∀ (u : U), PrefixPhase.power (b u) = 1) → ∀ (t : ℝ), 0 ≤ t → ∑ u, w u * "
+        "PrefixPhase.power (PrefixPhase.avg p fun i => f u i * (starRingEnd ℂ) (g u i)) ≤ t ^ "
+        "2 → ∑ u, w u * ∑ i, p i * PrefixPhase.paired (a u * f u i) (b u * g u i) ≤ t"
+    ),
+    "SixteenLanes.mixture": (
+        "∀ (d w : ℕ → ℕ) (total : ℕ), ∑ i ∈ Finset.range 16, d i ≤ total → w 0 ≤ d 0 → (∀ (i : "
+        "ℕ), 1 ≤ i → i ≤ 7 → w i ≤ d i + d (15 - i)) → ∑ i ∈ Finset.range 8, w i ≤ total"
+    ),
+    "SixteenLanes.total": (
+        "∑ j ∈ Finset.range 44, GroupedLoss.price 1456 (SixteenLanes.target (j + 1)) 29 (j + "
+        "1) = 49773"
+    ),
+    "SixteenLanes.select": (
+        "∀ {I : Type} [DecidableEq I] (rows : Finset I) (cost : Finset I → ℕ) (scale : ℕ), "
+        "rows.card = 44 → Monotone cost → 0 < scale → 2 * cost rows ≤ 99387 * scale → ∃ S ⊆ "
+        "rows, S.Nonempty ∧ 58 ≤ 100 * S.card ∧ ∀ i ∈ S, ∀ (r : ℕ), scale * 1456 + cost "
+        "(S.erase i) ≤ r + cost S → scale * SixteenLanes.target S.card ≤ r"
+    ),
+    "SixteenLanes.extraction": (
+        "∀ (n d e r : ℚ), 9100 * e ≤ 59 * r → r ≤ 18 * (3322 + 1024 * 40) → n ≤ d + e → (7 * "
+        "728 ≤ d + 11 / 30 * e → 16284 + 132 / 86 * n ≤ 91 / 10 * d) ∧ (6 * 785 ≤ d + 11 / 30 "
+        "* e → 13364 + 132 / 86 * n ≤ 91 / 10 * d)"
+    ),
+    "SixteenLanes.finalFee": (
+        "∀ (joint x y : ℚ), joint ≤ 2307 / 10 ^ 9 + 200 / 199 * (1 / 65536 + x + y) → 10 ^ 9 * "
+        "x ≤ 1089228 → 10 ^ 9 * y ≤ 2294329 → 10 ^ 9 * joint ≤ 3418203"
+    ),
+    "TruncatedChunks.projected": (
+        "∀ {F V W : Type} [Field F] [AddCommGroup V] [_root_.Module F V] [FiniteDimensional F "
+        "V] [AddCommGroup W] [_root_.Module F W] (m h : ℕ), h ≤ m → ∀ (S : ℕ → Submodule F V) "
+        "(shift : V ≃ₗ[F] V) (p : V →ₗ[F] V) (T : V →ₗ[F] W), S 0 = ⊥ → (∀ i < m, S i ≤ S (i + "
+        "1)) → (∀ i < m, ∀ v ∈ S i, shift v ∈ S (i + 1)) → (∀ (i : ℕ), i + 2 ≤ m → ∀ v ∈ S (i "
+        "+ 1), shift v ∈ S (i + 1) → v ∈ S i) → (∀ v ∈ S m, T v = 0 → ∃ u ∈ S (m - h), p u = "
+        "v) → h * Module.finrank F ↥(S m) ≤ m * Module.finrank F ↥(Submodule.map T (S m))"
+    ),
+    "TruncatedFaces.split": (
+        "∀ {I J : Type} [Fintype I] [Fintype J] (w : I → ℝ) (p : J → ℝ) (a b : I → J → ℂ), (∀ "
+        "(i : I), 0 ≤ w i) → 2 * ∑ i, w i * PrefixPhase.paired (PrefixPhase.avg p (a i)) "
+        "(PrefixPhase.avg p (b i)) ≤ ∑ i, w i * ∑ j, ∑ k, p j * p k * PrefixPhase.paired (a i "
+        "j) (a i k) + ∑ i, w i * ∑ j, ∑ k, p j * p k * PrefixPhase.paired (b i j) (b i k)"
+    ),
+    "TruncatedFaces.recenter": (
+        "∀ (x y n e j : ℤ), -n + max (-e) 0 + 149 ≤ x → x < n - max e 0 - 148 → -1 ≤ j ∧ j ≤ 1 "
+        "→ y = x + e + 99 * j → -n + 50 ≤ y ∧ y ≤ n - 50"
+    ),
+    "TruncatedFaces.combine": (
+        "∀ (p inside outside risk a b cost : ℚ), p ≤ inside + outside + risk → inside ≤ cost * "
+        "a → outside ≤ cost * b → 4294967296 * risk ≤ 16 * (409 / 1000 * 16777216 + 300) → p ≤ "
+        "cost * (a + b) + 16 * (409 / 1000 * 16777216 + 300) / 4294967296"
+    ),
+    "TruncatedFaces.third": (
+        "∀ (inside outside : ℚ), inside ≤ 97078553473440 / 281474976710656 → outside ≤ 341 / "
+        "2048 → (19192 / 32768 * (inside + outside) + 16 * (409 / 1000 * 16777216 + 300) / "
+        "4294967296) * (4294967296 / 4294967197) ≤ 325084990 / 10 ^ 9"
+    ),
     "ScalarConflict.relation": (
         "∀ {F V : Type} [Field F] [AddCommGroup V] [_root_.Module F V] (a b : F) (f g : V "
         "→ₗ[F] F), (∀ (x y : V), a • x + b • y = 0 → f x + g y = 0) → ∃ c d, (c ≠ 0 ∨ d ≠ 0) ∧ "

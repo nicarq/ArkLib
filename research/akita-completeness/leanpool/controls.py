@@ -142,6 +142,11 @@ def check(folder, original, namespace):
         "not explicitly referenced",
     )
     reject(
+        "DeprecatedImport",
+        "import Mathlib.Data.Real.Basic\ntheorem Control.oldImport : True := trivial",
+        "has been deprecated",
+    )
+    reject(
         "Disguised",
         f"theorem {namespace}.Fake.bound_1 : True := by trivial",
         "wrong type",
