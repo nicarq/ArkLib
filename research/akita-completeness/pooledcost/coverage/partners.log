@@ -1,0 +1,29 @@
+distinct and maximal weight pairs 22 7
+weight pair, scaled response ppb 29980 49382 1045768
+weight pair, scaled response ppb 30173 45166 1032069
+weight pair, scaled response ppb 37200 43706 1053689
+weight pair, scaled response ppb 41055 39854 1055075
+weight pair, scaled response ppb 44420 38030 1061657
+weight pair, scaled response ppb 48275 34178 1063048
+weight pair, scaled response ppb 52130 30326 1064440
+weight pair, scaled response ppb 0 0 788861
+response caps 19 and 47 ppb 788861 1064440
+class, constant and increment in billionths 1 2260333334 44702142
+class, constant and increment in billionths 2 2208894118 45141568
+class, constant and increment in billionths 3 2190740541 44410246
+deficit, block, omitted, reference millionths 5 6 2 578902
+sizes, scaled minimum, denominator, extra weight 859660356 721255039 730000000 3500000
+ppb before scaling, then losses 732654 624467 569138 61648 0 14739 137 59667 205791 775 1 719
+image, response, combined, exhaustion ppb 2022503 788861 2811364 2843133
+deficit, block, omitted, reference millionths 6 6 3 616776
+sizes, scaled minimum, denominator, extra weight 884760356 742313939 750000000 3000000
+class, upper quadratic in millionths 1 453700 178175 103603
+class, upper quadratic in millionths 2 444890 221801 189091
+class, upper quadratic in millionths 3 425699 215154 187886
+ppb before scaling, then losses 916318 878568 797063 81868 12974 21384 175 126276 290554 982 1 1117
+image, response, combined, exhaustion ppb 2771649 788861 3560510 3596044
+class, constant and increment in billionths 0 2700854546 66927237
+deficit, block, omitted, reference millionths 6 9 2 615458
+sizes, scaled minimum, denominator, extra weight 870660356 730484039 750000000 5000000
+ppb before scaling, then losses 916318 878568 797063 35331 0 21384 175 243037 143775 982 1 584
+image, response, combined, exhaustion ppb 2696001 788861 3484862 3520016

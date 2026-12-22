@@ -29,6 +29,86 @@ EXACT = {
 }
 FINAL = {
     **EXACT,
+    "ColumnPartners.replace": (
+        "∀ {n : ℕ} (e p : Fin n → ℚ) (b c s h r limit : ℚ), 0 < (n : ℚ) → 0 ≤ c → s ≤ limit + ∑ i, "
+        "e i → (∀ (i : Fin n), b + c * (limit + ↑n * e i - s) ≤ h + ↑n * r * p i) → b ≤ h + r "
+        "* ∑ i, p i"
+    ),
+    "ColumnPartners.center": (
+        "∀ {n : ℕ} (p : Fin n → ℚ) (h r v : ℚ), h + r * ∑ i, p i = v + (h + (r * ↑n - 1) * v) "
+        "+ r * ∑ i, (p i - v)"
+    ),
+    "ColumnPartners.weights": (
+        "∀ {n : ℕ} (w v e f : Fin n → ℚ) (l m a b c p σ : ℚ), 0 ≤ m → m ≤ 44 → 0 ≤ σ → σ * ∑ "
+        "i, w i ≤ 1 → σ * b ≤ a → l + m * a ≤ p → c ≤ ∑ i, (v i + e i) → (∀ (i : Fin n), 0 ≤ e "
+        "i) → (∀ (i : Fin n), w i * (l + m * a) + m * v i ≤ f i) → l + m * (σ * (b + c)) ≤ p * "
+        "(1 - σ * ∑ i, w i) + σ * ∑ i, (f i + 44 * e i)"
+    ),
+    "ColumnPartners.localize": (
+        "∀ (d a b : ℕ), d ≤ 6 → a + b ≤ d → b ≤ 5 ∨ b = 6 ∧ a = 0"
+    ),
+    "ColumnPartners.budget": (
+        "∀ (joint x y : ℚ), joint ≤ 2306 / 10 ^ 9 + 200 / 199 * (1 / 65536 + x + y) → 10 ^ 9 * "
+        "x ≤ 788861 → (10 ^ 9 * y ≤ 2022503 → 10 ^ 9 * joint ≤ 2843133) ∧ (10 ^ 9 * y ≤ "
+        "2771649 → 10 ^ 9 * joint ≤ 3596044) ∧ (10 ^ 9 * y ≤ 2696001 → 10 ^ 9 * joint ≤ "
+        "3520016)"
+    ),
+    "CyclicPrices.roots": (
+        "∀ {n : ℕ} (w : ℝ) (ω : ℂ), IsPrimitiveRoot ω n → CyclicPrices.tilted w fun (i : Fin n) => ↑w * "
+        "ω ^ i.val"
+    ),
+    "CyclicPrices.charge": (
+        "∀ {n : ℕ} {Ω : Type} [Fintype Ω] (z : Fin n → ℂ) (w : ℝ) (p : Ω → ℝ) (x : Ω → "
+        "ℤ), 0 < n → 1 ≤ w → (∀ (i : Fin n), z i ≠ 0) → CyclicPrices.tilted w z → (∀ (a : Ω), "
+        "0 ≤ p a) → ↑n * ∑ a, p a * (CyclicPrices.step (x a - 496) + CyclicPrices.step (x a - "
+        "529)) ≤ ∑ i, ‖CyclicPrices.kernel n (z i)‖ * ‖∑ a, ↑(p a) * z i ^ x a‖"
+    ),
+    "CyclicPrices.geometric": (
+        "∀ {n : ℕ} (z : ℂ) (u : ℝ), 0 ≤ u → u ≤ 1 → z⁻¹ ^ n = ↑u → ‖CyclicPrices.kernel n z‖ * "
+        "‖1 - z⁻¹‖ ≤ ‖z ^ (-496 : ℤ)‖ * ‖1 + z ^ (-33 : ℤ)‖"
+    ),
+    "JointProjection.compatible": (
+        "∀ {F E A : Type} [Field F] [AddCommGroup E] [_root_.Module F "
+        "E] [FiniteDimensional F E] [AddCommGroup A] [_root_.Module F A] (S "
+        "T V : Submodule F E) (forget : E →ₗ[F] A), S ≤ V → T ≤ V → S ≤ forget.ker → "
+        "Module.finrank F ↥S + Module.finrank F ↥(Submodule.map forget T) ≤ Module.finrank F "
+        "↥V"
+    ),
+    "RotationScale.pass": (
+        "∀ (p d a x y : ℚ), 0 ≤ p → 0 ≤ d → p * (997296 / 10 ^ 6 - 8 / 1000 - 832 / 1000 * d - "
+        "832 / 1000 * a * x) ≤ 832 / 1000 * y → p * (997296 / 10 ^ 6 - d - a * (839 / 1000 * "
+        "x)) ≤ 839 / 1000 * y"
+    ),
+    "RotationScale.merge": (
+        "∀ (l m b r a u c v z : ℚ), u * (l + m * a) + m * c ≤ v → (1 - 839 / 1000 * u) * l + m "
+        "* (839 / 1000 * (b + r - u * a)) ≤ z → l + m * (839 / 1000 * (b + c + r)) ≤ 839 / "
+        "1000 * v + z"
+    ),
+    "RotationScale.surrogate": (
+        "∀ (y cost : ℚ), y ≤ 1 → 606 ≤ cost → 512 + 832 / 1000 * y ≤ cost"
+    ),
+    "RotationScale.mass": (
+        "∀ (x e k l : ℚ), x + e ≤ k → e ≤ l → 839 / 1000 * x + e ≤ 839 / 1000 * k + 161 / 1000 "
+        "* l"
+    ),
+    "RotationScale.combine": (
+        "∀ {n : ℕ} (w : Raw n) (p x y k z : Fin n → ℚ), ∀ joint ≤ 2306 / 10 ^ 9 + 200 / 199 * "
+        "(1 / 65536 + mean w p), (∀ (i : Fin n), p i ≤ x i + y i) → (∀ (i : Fin n), y i ≤ k i "
+        "+ z i) → joint ≤ 2306 / 10 ^ 9 + 200 / 199 * (1 / 65536 + mean w x + mean w k + mean "
+        "w z)"
+    ),
+    "RotationScale.sufficient": (
+        "∀ (joint x k z : ℚ), joint ≤ 2306 / 10 ^ 9 + 200 / 199 * (1 / 65536 + x + k + z) → 10 "
+        "^ 9 * k ≤ 742297 → 10 ^ 9 * (x + z) ≤ 3220149 → joint ≤ 1 / 250"
+    ),
+    "RotationScale.zero_fee": (
+        "∀ (r : ℚ), 10 ^ 6 * r ≤ 88565 → 839 / 1000 * (19190611 / 32000000 + r - 3 / 5) / (161 "
+        "/ 1000) ≤ 23 / 50"
+    ),
+    "SignedEnvelope.extract": (
+        "∀ (n d e r : ℚ), 4 * 728 ≤ d + 11 / 30 * e → 76 / 10 * e ≤ 50 / 1000 * r → r ≤ 18 * "
+        "(3322 + 1024 * 8) → n ≤ d + e → 12536 + 132 / 86 * n ≤ 76 / 10 * d"
+    ),
     "WeightedDeletion.extract": (
         "∀ (n d e r : ℚ), 4 * 734 ≤ d + 11 / 30 * e → 101 / 10 * e ≤ 65 / 1000 * r → r ≤ 18 * "
         "(3322 + 1024 * 20) → n ≤ d + e → 12255 + 132 / 86 * n ≤ 101 / 10 * d"

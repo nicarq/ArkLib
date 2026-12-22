@@ -1,0 +1,18 @@
+colex 30 regular max 1 last at 3/10 millionths 586236
+tilts 37 113 77 angles 257
+maximum excess, energy, tilt, live, zero, level 15 9950 0 85 83 85
+maximum excess, energy, tilt, live, zero, level 1325 19950 0 7883 837 7883
+maximum excess, energy, tilt, live, zero, level 274431 29950 0 1633513 173981 1633513
+maximum excess, energy, tilt, live, zero, level 2098975 39950 100 44481926 11683872 50941048
+maximum excess, energy, tilt, live, zero, level 7587670 49950 83 459129454 194494250 542718491
+maximum excess, energy, tilt, live, zero, level 7704822 50100 83 472705618 201307551 558895188
+maximum excess, energy, tilt, live, zero, level -13743108 60100 71 2417254689 1411263212 2921872353
+maximum excess, energy, tilt, live, zero, level -91635595 70000 62 8020947230 5660696267 9750700511
+maximum excess, energy, tilt, live, zero, level -703160132 80000 55 20451240285 16430882411 25425962040
+maximum excess, energy, tilt, live, zero, level -1908319714 90000 49 43081517034 38705672401 54074323015
+maximum excess, energy, tilt, live, zero, level -2821813701 100000 45 79072112603 74933736868 98430199885
+maximum excess, energy, tilt, live, zero, level -1675683049 119950 38 200987838045 202176810828 245015016680
+maximum excess, energy, tilt, live, zero, level -137896312 122500 37 222244897623 224320949059 269782266072
+samples [(35000, 9319657), (45000, 161648827), (50000, 463610883), (55000, 1122337688), (60000, 2383391635), (80000, 20451240285), (100000, 79072112603), (122500, 222244897623)]
+worst 7704822 50100 83 472705618 201307551 558895188
+selected exceptional ppb 2305

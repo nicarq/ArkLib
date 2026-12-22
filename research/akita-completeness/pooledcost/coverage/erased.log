@@ -1,0 +1,122 @@
+moment power, first and last erasure counts, millibits per erasure
+8 0 16 675
+9 17 32 745
+10 33 46 812
+11 47 59 876
+12 60 69 938
+14 70 86 1053
+16 87 100 1158
+20 101 150 1344
+22 151 155 1425
+block 29, deficit cap, negative binary exponents for common, split, higher, total
+5 1214 4860 4263 1214
+8 982 4290 3778 982
+12 672 3650 3138 672
+14 518 3330 2818 518
+15 440 3260 2663 440
+16 363 3010 2498 363
+17 286 2940 2343 286
+18 208 2690 2178 208
+19 131 2620 2023 131
+20 54 2370 1858 54
+one-draw exclusion and two-mask anchor exponents, average loss 29 374 15980/903
+weighted distance, single table-array and eight-array exponents 734 369 366
+deficit, removed factors, extracted bits, early sum exponent
+5 151956 20574 8753
+8 207252 18911 7090
+12 280980 16692 4871
+15 336276 15028 3207
+19 410004 12810 989
+20 428436 12255 434
+fourth-power and bias exponents 365 91
+single exclusion, pair failure, mean rank 41 393 205
+distance, all eight failures 728 389
+point power, first erasure count, last erasure count
+8 0 9
+9 10 27
+10 28 41
+11 42 52
+12 53 62
+13 63 70
+14 71 77
+15 78 84
+16 85 89
+17 90 94
+18 95 98
+19 99 102
+20 103 107
+21 108 110
+22 111 113
+23 114 116
+24 117 119
+25 120 122
+26 123 126
+27 127 129
+28 130 133
+29 134 136
+30 137 141
+31 142 146
+32 147 151
+cap, millibits, loss, point exponent, extracted bits, residual exponent, bias exponent
+8 7600 50 41 12536 459 95
+point power, first erasure count, last erasure count
+8 0 13
+9 14 31
+10 32 45
+11 46 57
+12 58 66
+13 67 74
+14 75 82
+15 83 88
+16 89 94
+17 95 99
+18 100 104
+19 105 108
+20 109 113
+21 114 117
+22 118 122
+23 123 126
+24 127 131
+25 132 137
+26 138 145
+27 146 152
+cap, millibits, loss, point exponent, extracted bits, residual exponent, bias exponent
+12 8400 55 34 12536 459 95
+point power, first erasure count, last erasure count
+8 0 13
+9 14 30
+10 31 44
+11 45 56
+12 57 65
+13 66 74
+14 75 81
+15 82 87
+16 88 93
+17 94 98
+18 99 103
+19 104 108
+20 109 114
+21 115 119
+22 120 125
+23 126 132
+24 133 142
+25 143 154
+cap, millibits, loss, point exponent, extracted bits, residual exponent, bias exponent
+15 9100 59 29 12635 558 95
+point power, first erasure count, last erasure count
+8 0 17
+9 18 34
+10 35 48
+11 49 60
+12 61 70
+13 71 79
+14 80 87
+15 88 94
+16 95 102
+17 103 110
+18 111 118
+19 119 130
+20 131 154
+21 155 155
+cap, millibits, loss, point exponent, extracted bits, residual exponent, bias exponent
+19 10100 65 21 12604 527 95
