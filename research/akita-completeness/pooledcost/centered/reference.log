@@ -1,0 +1,16 @@
+original references ppb 1139068 1736086 2760552 3899826
+block 0 allowed profiles 8 minimum saving trillionths 3960
+block 1 allowed profiles 1 minimum saving trillionths 5941
+block 2 allowed profiles 1 minimum saving trillionths 5941
+block 3 allowed profiles 8 minimum saving trillionths 55806
+block 4 allowed profiles 6 minimum saving trillionths 50945
+block 5 allowed profiles 1 minimum saving trillionths 50945
+block 10 allowed profiles 5 minimum saving trillionths 83709
+block 11 allowed profiles 1 minimum saving trillionths 50945
+smallest per placement spare trillionths 1980
+without coupling old designations ppb 3893341
+joint designation ppb 3893341 remaining 106659
+sufficient raw (shift, tail) ppb at image excess ppb 0 [(0, 8537), (10000, 6469), (20000, 4401), (30000, 2333), (35000, 1299), (40000, 265)]
+sufficient raw (shift, tail) ppb at image excess ppb 25000 [(0, 6536), (10000, 4460), (20000, 2384), (30000, 308)]
+sufficient raw (shift, tail) ppb at image excess ppb 50000 [(0, 4535), (10000, 2451), (20000, 367)]
+sufficient raw (shift, tail) ppb at image excess ppb 75000 [(0, 2534), (10000, 441)]

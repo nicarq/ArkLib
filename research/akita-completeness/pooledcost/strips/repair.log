@@ -1,0 +1,13 @@
+block, suffix reads, available anchors 6 ['A', 'B'] 24
+block, suffix reads, available anchors 7 ['B', 'D'] 28
+block, suffix reads, available anchors 8 ['B', 'D', 'chain'] 24
+block, suffix reads, available anchors 9 ['chain'] 24
+distinct mask pair below 2^-2050
+case, free, minimum rank, saving in bits 6 598 345 175
+case, free, minimum rank, saving in bits 7 to 9 534 1625 2700
+case, free, minimum rank, saving in bits 15 or 29 86 344 173
+case, free, minimum rank, saving in bits 15 opening 724 338 161
+15 early zeros, free, top chunks, saving in bits 190 154 72
+15 available labels, atom saving, point saving 246 29571 59
+ten deletions checked, full ranks, zero tail
+selected loss below 2^-59, image density below 201/200

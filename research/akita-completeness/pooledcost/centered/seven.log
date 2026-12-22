@@ -1,0 +1,18 @@
+number of blocks touched per product {1: 512, 2: 512}
+peak atoms 4145969827273451067845933/77371252455336267181195264 8900431523548705474373642959161956595/340282366920938463463374607431768211456
+block 0 N 43008 top 172032 atom bits 222034 width 48768 offset 0 margin 26961 defect 839
+block 1 N 40960 top 163840 atom bits 211461 width 48768 offset 0 margin 16388 defect 509
+block 2 N 43008 top 172032 atom bits 222034 width 48768 offset 0 margin 26961 defect 839
+block 3 N 43008 top 172032 atom bits 222034 width 48768 offset 0 margin 26961 defect 839
+block 4 N 40960 top 163840 atom bits 211461 width 48768 offset 0 margin 16388 defect 509
+block 5 N 43008 top 172032 atom bits 222034 width 48768 offset 0 margin 26961 defect 839
+block 6 N 43008 top 172032 atom bits 222034 width 48768 offset 0 margin 26961 defect 839
+block 7 N 40960 top 163840 atom bits 211461 width 49278 offset 8160 margin 6188 defect 190
+block 8 N 43008 top 172032 atom bits 222034 width 50044 offset 20160 margin 1697 defect 49
+block 9 N 43008 top 172032 atom bits 222034 width 51838 offset 8384 margin 6297 defect 193
+block 10 N 40960 top 163840 atom bits 211461 width 48768 offset 0 margin 16388 defect 509
+block 11 N 43008 top 172032 atom bits 222034 width 48768 offset 0 margin 26961 defect 839
+global deficiency 0 extra 35 reference ppb 3869313 remaining 130687
+constant full-rank extra 36 reference ppb 3869215 remaining 130785
+global deficiency 1 extra 33 reference ppb 3869528 remaining 130472
+global deficiency 2 extra 31 reference ppb 3869724 remaining 130276

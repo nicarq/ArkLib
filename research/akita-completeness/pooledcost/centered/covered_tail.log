@@ -1,0 +1,46 @@
+s 1/5 grid window response error in trillionths 239145357 245051800 171730882 1533528 ratio milli 10954
+s 1/4 grid window response error in trillionths 51462054 62214976 43599833 391227 ratio milli 2795
+s 3/10 grid window response error in trillionths 11351941 19761466 14826497 263445 ratio milli 1882
+s 7/20 grid window response error in trillionths 3075369 7503387 5738531 140001 ratio milli 1000
+s 2/5 grid window response error in trillionths 1036612 3405392 2602887 140001 ratio milli 1000
+s 9/20 grid window response error in trillionths 409908 1747786 1334545 140001 ratio milli 1000
+s 1/2 grid window response error in trillionths 181692 981998 748590 140001 ratio milli 1000
+s 11/20 grid window response error in trillionths 88053 595613 452942 140001 ratio milli 1000
+s 3/5 grid window response error in trillionths 45838 385719 292338 140001 ratio milli 1000
+s 13/20 grid window response error in trillionths 25280 264769 199791 140001 ratio milli 1000
+s 7/10 grid window response error in trillionths 14625 191631 143829 140001 ratio milli 1000
+s 3/4 grid window response error in trillionths 8814 145592 108601 140001 ratio milli 1000
+s 4/5 grid window response error in trillionths 5502 115606 85657 140001 ratio milli 1000
+s 17/20 grid window response error in trillionths 3541 95496 70270 140001 ratio milli 1000
+s 9/10 grid window response error in trillionths 2340 81661 59683 140001 ratio milli 1000
+s 19/20 grid window response error in trillionths 1584 71928 52236 140001 ratio milli 1000
+target 1/4 best shift 1/5 probability ppb 13149232
+target 3/10 best shift 1/4 probability ppb 3153362
+target 7/20 best shift 3/10 probability ppb 924067
+target 2/5 best shift 7/20 probability ppb 329146
+target 9/20 best shift 2/5 probability ppb 143698
+target 1/2 best shift 2/5 probability ppb 71849
+target 11/20 best shift 9/20 probability ppb 36323
+target 3/5 best shift 1/2 probability ppb 20523
+target 13/20 best shift 11/20 probability ppb 12767
+target 7/10 best shift 11/20 probability ppb 8511
+target 3/4 best shift 3/5 probability ppb 5760
+target 4/5 best shift 13/20 probability ppb 4199
+target 9/10 best shift 7/10 probability ppb 2451
+target 99/100 best shift 3/4 probability ppb 1680
+original D
+image 0 upper 0 limits, threshold percent, fee ppb [(17479, 55, 35433), (14828, 60, 39862), (12177, 65, 45557), (10604, 80, 0)]
+image 0 upper 2500 limits, threshold percent, fee ppb [(14391, 60, 26977), (12365, 65, 30831), (10604, 80, 0), (10604, 80, 0)]
+image 0 upper 5000 limits, threshold percent, fee ppb [(11891, 60, 26977), (10604, 80, 0), (10604, 80, 0), (10604, 80, 0)]
+image 0 upper 10000 limits, threshold percent, fee ppb [(10604, 80, 0), (10604, 80, 0), (10604, 80, 0), (10604, 80, 0)]
+image 50000 upper 0 limits, threshold percent, fee ppb [(8887, 60, 26977), (7236, 65, 30831), (6602, 80, 0), (6602, 80, 0)]
+image 50000 upper 2500 limits, threshold percent, fee ppb [(6602, 80, 0), (6602, 80, 0), (6602, 80, 0), (6602, 80, 0)]
+image 50000 upper 5000 limits, threshold percent, fee ppb [(6602, 80, 0), (6602, 80, 0), (6602, 80, 0), (6602, 80, 0)]
+unit cap
+image 0 upper 0 limits, threshold percent, fee ppb [(28939, 40, 11976), (26288, 45, 13064), (23636, 50, 14371), (18334, 60, 17963)]
+image 0 upper 2500 limits, threshold percent, fee ppb [(23939, 40, 11976), (21913, 45, 13064), (19886, 50, 14371), (15834, 60, 17963)]
+image 0 upper 5000 limits, threshold percent, fee ppb [(18959, 45, 6605), (17558, 50, 7265), (16157, 55, 8073), (13354, 65, 10379)]
+image 0 upper 10000 limits, threshold percent, fee ppb [(10864, 60, 2161), (10712, 65, 2469), (10604, 80, 0), (10604, 80, 0)]
+image 50000 upper 0 limits, threshold percent, fee ppb [(16933, 40, 11976), (15282, 45, 13064), (13631, 50, 14371), (10330, 60, 17963)]
+image 50000 upper 2500 limits, threshold percent, fee ppb [(12329, 45, 6605), (11303, 50, 7265), (10277, 55, 8073), (8226, 65, 10379)]
+image 50000 upper 5000 limits, threshold percent, fee ppb [(8185, 50, 4105), (7785, 55, 4562), (7384, 60, 5132), (6602, 80, 0)]

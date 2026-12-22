@@ -1,0 +1,16 @@
+band 3 weight 162804297/46095619198 minimum v millionths -880745 one sign millionths 57175 full norm ceil 33071722552507694906455
+band 2 weight 84296800/23047809599 minimum v millionths -892830 one sign millionths 56185 full norm ceil 31031704303826684118278
+band 3 weight 84296800/23047809599 minimum v millionths -850501 one sign millionths 46992 full norm ceil 27270963561328431253145
+band 1 weight 87289022/23047809599 minimum v millionths -1069858 one sign millionths 36334 full norm ceil 6199325525085877250931
+band 2 weight 87289022/23047809599 minimum v millionths -862224 one sign millionths 46197 full norm ceil 25615265978949739155208
+band 0 weight 336818195/46095619198 minimum v millionths -1112317 one sign millionths 39924 full norm ceil 8333315250804409331655
+band 1 weight 336818195/46095619198 minimum v millionths -554524 one sign millionths 1223 full norm ceil 1012305070438808008328
+band 3 weight 336818195/46095619198 minimum v millionths -425717 one sign millionths 1390 full norm ceil 1802588008487924971837
+weighted window norms original revised 30537415881180805870270 30450063977126212365114
+saving in trillionths 36 windows, 20 successes, 22 responses 2198867 1558483 1428983
+joint upper reference ppb 3872484 remaining 127516
+sufficient raw (shift, tail) ppb at image excess ppb 0 [(0, 10206), (10000, 8145), (20000, 6084), (30000, 4023), (40000, 1962), (45000, 931)]
+sufficient raw (shift, tail) ppb at image excess ppb 25000 [(0, 8205), (10000, 6136), (20000, 4067), (30000, 1998)]
+sufficient raw (shift, tail) ppb at image excess ppb 50000 [(0, 6204), (10000, 4127), (20000, 2050)]
+sufficient raw (shift, tail) ppb at image excess ppb 75000 [(0, 4203), (10000, 2118), (20000, 32)]
+sufficient raw (shift, tail) ppb at image excess ppb 100000 [(0, 2202), (10000, 108)]

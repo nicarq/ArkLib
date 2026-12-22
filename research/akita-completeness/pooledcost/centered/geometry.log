@@ -1,0 +1,4 @@
+128 pieces, D <= 190464, D+ <= 195072, D+edge <= 1280, pass in 35 bisection nodes
+128 pieces, D <= 190464, D+ <= 195072, D+edge <= 2560, pass in 51 bisection nodes
+128 pieces, D <= 190464, D+ <= 195072, D+edge <= 1280, pass in 35 bisection nodes
+covered blocks (0, 1, 2, 3, 4, 5, 10, 11)

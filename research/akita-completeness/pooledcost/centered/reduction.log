@@ -1,0 +1,39 @@
+(0, 'whole', 0) new trillionths 24177698 saving trillionths 319532
+(0, 'half', 0) new trillionths 21245543 saving trillionths 453792
+(1, 'whole', 0) new trillionths 19073760 saving trillionths 263775
+(1, 'half', 0) new trillionths 20539449 saving trillionths 443063
+(2, 'whole', 0) new trillionths 19073760 saving trillionths 263775
+(2, 'half', 0) new trillionths 20539449 saving trillionths 443063
+(3, 'whole', 0) new trillionths 48281965 saving trillionths 623041
+(3, 'half', 0) new trillionths 41564635 saving trillionths 746002
+(4, 'whole', 0) new trillionths 39436331 saving trillionths 524164
+(4, 'half', 0) new trillionths 41564635 saving trillionths 746002
+(5, 'whole', 0) new trillionths 20438406 saving trillionths 268666
+(5, 'half', 0) new trillionths 21418387 saving trillionths 367077
+(10, 'whole', 0) new trillionths 39436331 saving trillionths 524164
+(10, 'half', 0) new trillionths 41564635 saving trillionths 746002
+(11, 'whole', 0) new trillionths 20438406 saving trillionths 268666
+(11, 'half', 0) new trillionths 21418387 saving trillionths 367077
+(12, 'whole', 0) new trillionths 45358134 saving trillionths 564110
+(13, 'whole', 0) new trillionths 42903580 saving trillionths 536888
+(16, 'whole', 0) new trillionths 81073438 saving trillionths 1010465
+(17, 'whole', 0) new trillionths 56756649 saving trillionths 710550
+(18, 'whole', 0) new trillionths 45664946 saving trillionths 567242
+(19, 'whole', 0) new trillionths 43830512 saving trillionths 547465
+(20, 'whole', 0) new trillionths 42596652 saving trillionths 533077
+(21, 'whole', 0) new trillionths 42596652 saving trillionths 533077
+(22, 'whole', 0) new trillionths 64763422 saving trillionths 811659
+(23, 'whole', 0) new trillionths 55740875 saving trillionths 709274
+(24, 'whole', 0) new trillionths 28890285 saving trillionths 365794
+(25, 'whole', 0) new trillionths 28890285 saving trillionths 365794
+(26, 'whole', 0) new trillionths 26953578 saving trillionths 349244
+(27, 'whole', 0) new trillionths 26953578 saving trillionths 349244
+(28, 'whole', 0) new trillionths 26953578 saving trillionths 349244
+known original and revised ppb 1135809 1120138
+saving at least ppb 15671
+reference ppb 3877670 remaining 122330
+sufficient raw (shift, tail) ppb at image excess ppb 0 [(0, 9791), (10000, 7728), (20000, 5666), (30000, 3603), (40000, 1540), (45000, 509)]
+sufficient raw (shift, tail) ppb at image excess ppb 25000 [(0, 7790), (10000, 5719), (20000, 3648), (30000, 1577)]
+sufficient raw (shift, tail) ppb at image excess ppb 50000 [(0, 5789), (10000, 3710), (20000, 1631)]
+sufficient raw (shift, tail) ppb at image excess ppb 75000 [(0, 3788), (10000, 1701)]
+sufficient raw (shift, tail) ppb at image excess ppb 100000 [(0, 1787)]

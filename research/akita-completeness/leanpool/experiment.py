@@ -122,6 +122,10 @@ def direct(work):
     balanced(work)
     separate(work)
     highpair(work)
+    strips(work)
+    centered(work)
+    bridge(work)
+    lowmarks(work)
 
 
 def balanced(work):
@@ -175,6 +179,123 @@ def separate(work):
             env=env,
         )
     print("Replayed the response and image calculations", flush=True)
+
+
+def lowmarks(work):
+    trial = work / "lowmarks"
+    trial.mkdir()
+    source = COST / "lowmarks"
+    env = {
+        **os.environ,
+        "SRC": str(HERE),
+        "PYTHONPATH": os.pathsep.join(map(str, [COST / "quotient", HERE / "lowcost"])),
+    }
+    build(trial, source / "rank23.cpp", "rank23")
+    run(
+        trial,
+        trial / "rank23",
+        expected=source / "rank23.log",
+        output=trial / "rank23.log",
+    )
+    for name in (
+        "parity",
+        "periodic",
+        "credit",
+        "rates",
+        "consistency",
+        "high",
+        "finalscan",
+        "rescan",
+        "binary",
+        "signeddefect",
+        "peak",
+        "multiwindow",
+        "aggregate",
+    ):
+        run(
+            trial,
+            PYTHON,
+            "-B",
+            source / f"{name}.py",
+            expected=source / f"{name}.log",
+            output=trial / f"{name}.log",
+            env=env,
+        )
+    print("Replayed the parity split, low energy mean and upper tails", flush=True)
+
+
+def bridge(work):
+    trial = work / "balanced"
+    source = COST / "bridge"
+    paths = [source, COST / "centered", COST / "strips", COST / "separate"]
+    env = {
+        **os.environ,
+        "PYTHONPATH": os.pathsep.join(map(str, paths)),
+        "TARIFF": str(work / "prices.json"),
+    }
+    for name in ("schedule", "groups", "allowance"):
+        run(
+            trial,
+            PYTHON,
+            "-B",
+            source / f"{name}.py",
+            expected=source / f"{name}.log",
+            env=env,
+        )
+    print("Replayed the price of 198 images for all 36 schedules", flush=True)
+
+
+def centered(work):
+    trial = work / "centered"
+    source = COST / "centered"
+    trial.mkdir()
+    env = {**os.environ, "TARIFF": str(work / "prices.json")}
+    build(trial, source / "kernel.cpp", "frequency")
+    run(trial, trial / "frequency", expected=source / "kernel.log")
+    for name in (
+        "geometry",
+        "classcount",
+        "tariffs",
+        "multiplier",
+        "shifted",
+        "reference",
+        "reduction",
+        "cubic",
+        "hinge",
+        "suffix",
+        "repair",
+        "seven",
+        "refined",
+        "second",
+        "covered_tail",
+        "controls",
+    ):
+        run(
+            trial,
+            PYTHON,
+            "-B",
+            source / f"{name}.py",
+            HERE,
+            expected=source / f"{name}.log",
+            env=env,
+        )
+    print("Replayed centered image bounds, moments and residual tests", flush=True)
+
+
+def strips(work):
+    trial = work / "balanced"
+    source = COST / "strips"
+    env = {**os.environ, "PYTHONPATH": str(COST / "separate")}
+    for name in ("repair", "weights"):
+        run(
+            trial,
+            PYTHON,
+            "-B",
+            source / f"{name}.py",
+            expected=source / f"{name}.log",
+            env=env,
+        )
+    print("Replayed the individual image comparisons and reached fees", flush=True)
 
 
 def highpair(work):
@@ -320,8 +441,13 @@ def higher_moments(work):
         "TARIFF": str(work / "prices.json"),
     }
     for folder, scripts in (
-        ("quotient", "lift b0mid counts hinges verify_signs corner quotient total layout_check "
-                     "slice_check stronger assembly crosscheck fixed_price direct verify_price"),
+        (
+            "quotient",
+            (
+                "lift b0mid counts hinges verify_signs corner quotient total layout_check "
+                "slice_check stronger assembly crosscheck fixed_price direct verify_price"
+            ),
+        ),
         ("edge", "colex cycles controls calibration prices threshold check_prices"),
         ("basis", "observations four_cells carry_grid aggregate"),
         ("tape", "check rank_control conditional obstruction directions local_changes"),

@@ -1,0 +1,7 @@
+all 15 submitted modules match the accepted pool hashes
+matched coefficients, means, weights and spectrum logs
+reverse layout agrees on 8192 small source polynomials
+128 packing basis vectors and 16 whole-chunk rotations for both signs
+mask singleton count agrees with cumulative minimum
+independent grid convolution agrees on 258 partitions, 57348 correction comparisons
+harmonic estimates and shortness arithmetic pass

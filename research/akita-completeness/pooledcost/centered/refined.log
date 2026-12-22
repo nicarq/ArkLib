@@ -1,0 +1,20 @@
+positive offer above rising tested on 100 support points and upper ray
+positive offer above upper tested on 100 support points and upper ray
+known saving trillionths 3484913
+band 3 weight 162804297/46095619198 L 9/10 t 3/50 full 33071722536631579787696 linked times million 57168
+band 2 weight 84296800/23047809599 L 9/10 t 3/50 full 31031704289612176313029 linked times million 56178
+band 3 weight 84296800/23047809599 L 9/10 t 3/50 full 27270963547032285396882 linked times million 46985
+band 1 weight 87289022/23047809599 L 11/10 t 3/50 full 6199325451639375027653 linked times million 36321
+band 2 weight 87289022/23047809599 L 9/10 t 3/50 full 25615265966147479908932 linked times million 46190
+band 0 weight 336818195/46095619198 L 9/8 t 3/50 full 8333315210911827982530 linked times million 39910
+band 1 weight 336818195/46095619198 L 3/5 t 1/100 full 1012305101503885528284 linked times million 1225
+band 3 weight 336818195/46095619198 L 9/20 t 1/100 full 1802588178327292805280 linked times million 1393
+weighted window full bound 30450063925329207206309
+improvement in trillionths 36 windows, 20 successes, 22 responses 643864 443848 403921
+total improvement trillionths 4976548
+joint upper reference ppb 3867508 remaining 132492
+sufficient raw ppb at image excess ppb 0 [(0, 10604), (10000, 8545), (20000, 6486), (30000, 4426), (40000, 2367), (45000, 1337), (50000, 307)]
+sufficient raw ppb at image excess ppb 25000 [(0, 8603), (10000, 6536), (20000, 4468), (30000, 2401), (40000, 333)]
+sufficient raw ppb at image excess ppb 50000 [(0, 6602), (10000, 4527), (20000, 2451), (30000, 375)]
+sufficient raw ppb at image excess ppb 75000 [(0, 4601), (10000, 2518), (20000, 434)]
+sufficient raw ppb at image excess ppb 100000 [(0, 2600), (10000, 508)]

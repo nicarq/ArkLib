@@ -1,0 +1,13 @@
+S1 rows 44, local products 128 D+ cap 195072 offset bits 2272
+selected 1 width 20428 per row defect 628 total defect below 15725
+selected 2 width 22641 per row defect 559 total defect below 14000
+selected 3 width 25408 per row defect 472 total defect below 11825
+selected 4 width 28964 per row defect 361 total defect below 9050
+selected 5 width 33706 per row defect 213 total defect below 5350
+selected 6 width 40345 per row defect 6 total defect below 175
+identity row widths [17984, 13888, 9472, 13568, 13888, 13888, 9472, 13568, 13888, 13888]
+new comparisons 1 reference ppb 3872395 remaining 127605
+new comparisons 3 reference ppb 3872218 remaining 127782
+new comparisons 5 reference ppb 3872041 remaining 127959
+new comparisons 6 reference ppb 3871952 remaining 128048
+new comparisons 10 reference ppb 3871399 remaining 128601

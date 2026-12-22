@@ -12,7 +12,11 @@ That target remains open.
 
 [The high-pair estimate](highpair/README.md) bounds L3 exhaustion jointly with a union of [five observed energy tests](balanced/README.md#what-to-measure) by **0.000060952**. It keeps all 4,096 attempts at the same history and applies all image costs together. With the thresholds raised by 1,187 the bound is **0.002010466**. A raw expectation at most **0.001978753** for the [remaining charge](highpair/retry.md#what-remains-outside-the-tests) would suffice for 0.004. We have no such estimate on all inputs.
 
-[Separating the retry probability into two expectations](separate/README.md) permits a combined budget of **0.003964740**. With sum of root deficits at most 47 the new response fee costs at most **0.001562236**, allowing **0.002402504** for all image planes. The image comparison and the general response fee remain open.
+[Separating the retry probability into two expectations](separate/README.md) permits a combined budget of **0.003964740**. The [198-image calculation](bridge/README.md) pays the covered part with **0.000841939** for one fixed choice. The response fee and a single fee on the other 102 images must then fit **0.003122801** together. This remains unproved. Under the [individual output conditions](strips/README.md) we instead get an upper bound on L3 exhaustion of **0.003006020**, improving to **0.002600250** for the smaller deficit in that result.
+
+The [centered comparison](centered/README.md) uses the original D. It pays for 22 additional images for every request, leaving **0.000132492** for the twenty end misses, 82 remaining positive excesses and the reached expectation of D. No rank restriction enters this reduction.
+
+[Counting the low energies](lowmarks/README.md) gives an upper bound of **7,546,757** on their reached sum in expectation. Together with the carried middle comparison, the combined energy has reached integral at most **12,678,114** for every input. The L3 test still depends on the distribution across columns.
 
 ## Where smaller bounds hold
 

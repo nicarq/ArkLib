@@ -29,6 +29,146 @@ EXACT = {
 }
 FINAL = {
     **EXACT,
+    "LowParity.cases_checked": (
+        "∀ (x y z : Fin 3) (a b c d : Fin 2), LowParity.valid (↑x + 1) (↑y + 1) (↑z + 1) ↑a ↑b "
+        "↑c ↑d"
+    ),
+    "LowParity.witness": ("LowParity.signs 1 1 2 0 = 6"),
+    "LowParity.mixed": (
+        "∀ (s x y z : ℚ), 93 / 16 - (3 / 2 * x + y + z) ≤ s → x ≤ 246 / 1000 * (31 / 16) → y ≤ "
+        "246 / 1000 * (31 / 16) → z ≤ 246 / 1000 * (31 / 16) → 3834 / 1000 ≤ s"
+    ),
+    "LowParity.selected": (
+        "∀ {n : ℕ} (w : Raw n) (energy first quotient : Fin n → ℚ) (actual : ℚ), (1 - 525779 / "
+        "10 ^ 9) * mean w first ≤ LowCover.firstError → (1 - 525779 / 10 ^ 9) * mean w "
+        "quotient ≤ LowCover.quotientError → (∀ (i : Fin n), energy i ≤ 1024 * 14336 - 7133696 "
+        "+ 7133696 * first i + 191856 * quotient i) → (1 - 17272 / 10 ^ 14) * actual ≤ mean w "
+        "energy → actual ≤ 7546757"
+    ),
+    "PackedLanes.lane": (
+        "∀ {n : ℕ} (w : Raw n) (benefit count absent missing : Fin n → ℚ), (∀ (i : Fin n), "
+        "3196 * (1 + -1 * absent i) + 413 * count i ≤ benefit i) → 2 * mean w absent ≤ 235 / "
+        "1000 + mean w missing → mean w missing ≤ 102 / 1000 → 3834 / 1000 ≤ mean w count → "
+        "4236 ≤ mean w benefit"
+    ),
+    "PackedLanes.group": (
+        "∀ {n : ℕ} (w : Raw n) (energy : Fin n → ℚ) (a : Fin 8 → Fin n → ℚ) (b : Fin 4 → Fin n "
+        "→ ℚ), (∀ (i : Fin n), 2 * ∑ j, a j i + ∑ j, b j i ≤ 20 * (16 * 14336) + -20 * energy "
+        "i) → (∀ (j : Fin 8), 16 * 4236 ≤ mean w (a j)) → (∀ (j : Fin 4), 16 * 4236 ≤ mean w "
+        "(b j)) → mean w energy ≤ 161600"
+    ),
+    "SparseMaximum.average": (
+        "∀ {n : ℕ} (w : Raw n) (l r m g z : Fin n → ℚ) (fee : ℚ), (∀ (i : Fin n), m i ≤ 28672) "
+        "→ (∀ (i : Fin n), (if 16971 < l i + r i + m i then 1 else 0) ≤ g i + z i) → (mean w "
+        "fun i => max (l i - 6016) 0) ≤ 4 → (mean w fun i => max (r i - 6016) 0) ≤ 4 → mean w "
+        "z ≤ 3899691 / 10 ^ 9 + fee → (mean w fun i => l i + r i + m i) ≤ 16979 + 23733 * "
+        "(mean w g + fee + 3899691 / 10 ^ 9)"
+    ),
+    "VaryingDigit.consistency": (
+        "∀ {n : ℕ} (w : Raw n) (hard gain : Fin n → ℚ), (∀ (i : Fin n), 6990 * (80 - hard i) ≤ "
+        "80 * gain i) → mean w hard ≤ 10844 / 1000 → 6042 ≤ mean w gain"
+    ),
+    "BridgePrice.support": (
+        "∀ {n : ℕ} (w v e f : Fin n → ℚ) (l m a u b r c p z : ℚ), 0 ≤ m → m ≤ 44 → ∑ i, w i ≤ "
+        "1 → u * (l + m * a) ≤ u * p → c ≤ ∑ i, (v i + e i) → (∀ (i : Fin n), 0 ≤ e i) → (∀ (i "
+        ": Fin n), w i * (u * (l + m * a)) + m * v i ≤ f i) → (1 - u) * l + m * (b + r - u * "
+        "a) ≤ z → l + m * (b + c + r) ≤ u * p * (1 - ∑ i, w i) + ∑ i, (f i + 44 * e i) + z"
+    ),
+    "BridgePrice.combine": (
+        "∀ {n : ℕ} (w : Raw n) (p x y k z : Fin n → ℚ), ∀ joint ≤ 1 / 10 ^ 9 + 200 / 199 * (1 "
+        "/ 65536 + mean w p), (∀ (i : Fin n), p i ≤ x i + y i) → (∀ (i : Fin n), y i ≤ k i + z "
+        "i) → joint ≤ 1 / 10 ^ 9 + 200 / 199 * (1 / 65536 + mean w x + mean w k + mean w z)"
+    ),
+    "BridgePrice.sufficient": (
+        "∀ (joint x k z : ℚ), joint ≤ 1 / 10 ^ 9 + 200 / 199 * (1 / 65536 + x + k + z) → 10 ^ "
+        "9 * k ≤ 841939 → 10 ^ 9 * (x + z) ≤ 3122801 → joint ≤ 1 / 250"
+    ),
+    "BridgePrice.cutoff": (
+        "∀ (joint x k z : ℚ), joint ≤ 1 / 10 ^ 9 + 200 / 199 * (1 / 65536 + x + k + z) → 10 ^ "
+        "9 * k ≤ 2480094 → 10 ^ 9 * x ≤ 1463949 → z ≤ 0 → 10 ^ 9 * joint ≤ 3979199"
+    ),
+    "CoveredTail.cover": (
+        "∀ {I : Type} [Fintype I] (w v a : I → ℚ) (x t s e : ℚ), (∀ (i : I), 0 ≤ w i) → ∑ i, w "
+        "i ≤ 1 → 0 ≤ s → (∀ (i : I), max (v i - s) 0 ≤ a i) → x ≤ ∑ i, w i * v i + e → t ≤ x → "
+        "t - s - e ≤ ∑ i, w i * a i"
+    ),
+    "GridSupport.combine": (
+        "∀ {I : Type} [Fintype I] (w v a : I → ℚ), (∀ (i : I), 0 ≤ w i) → ∑ i, w i = 1 → (∀ (i "
+        ": I), GridSupport.Offers (v i) (a i)) → GridSupport.Offers (∑ i, w i * v i) (∑ i, w i "
+        "* a i)"
+    ),
+    "HingeCharge.clipped": (
+        "∀ (x r t b c u : ℚ), 0 < c → c * (1 - t) = 1 → r ≤ b → 0 ≤ u → min 1 (multiplier (x + "
+        "r) * u) ≤ c * u + c * max (x - (t - b)) 0"
+    ),
+    "MaskClasses.two_classes": (
+        "∀ {F I E Z M N : Type} [Field F] [Fintype I] [AddCommGroup E] [_root_.Module F E] "
+        "[FiniteDimensional F E] [Fintype Z] [Fintype M] [Fintype N] [DecidableEq (I → F)] (A "
+        ": I → Finset F), (∀ (i : I), (A i).card ≤ 8) → ∀ (x : Z → I → F), (∀ (z : Z) (i : I), "
+        "x z i ∈ A i) → ∀ (C : ℕ), (∀ (u : I → F), (Finset.univ.filter fun z => x z = u).card "
+        "≤ C) → ∀ (hit : Finset (Z × M × N)) (y : Z → M × N → E) (decode : M × N → M × N → E × "
+        "E →ₗ[F] I → F), (∀ (z : Z) (m n : M × N), m.1 ≠ n.1 → m.2 ≠ n.2 → (z, m) ∈ hit → (z, "
+        "n.1, m.2) ∈ hit → (z, m.1, n.2) ∈ hit → (decode m n) (y z m - y z (n.1, m.2), y z m - "
+        "y z (m.1, n.2)) = x z) → hit.card ≤ Fintype.card Z * (Fintype.card M + Fintype.card "
+        "N) + Fintype.card (M × N) ^ 2 * (C * 8 ^ (2 * Module.finrank F E))"
+    ),
+    "MaskDifference.two_hits": (
+        "∀ {F I E Z M : Type} [Field F] [Fintype I] [AddCommGroup E] [_root_.Module F E] "
+        "[FiniteDimensional F E] [Fintype Z] [Fintype M] [DecidableEq (I → F)] (A : I → Finset "
+        "F), (∀ (i : I), (A i).card ≤ 8) → ∀ (x : Z → I → F), (∀ (z : Z) (i : I), x z i ∈ A i) "
+        "→ ∀ (C : ℕ), (∀ (u : I → F), (Finset.univ.filter fun z => x z = u).card ≤ C) → ∀ (hit "
+        ": Finset (Z × M)) (y : Z → M → E) (W : Submodule F E), (∀ (z : Z) (m : M), (z, m) ∈ "
+        "hit → y z m ∈ W) → ∀ (decode : M → M → E →ₗ[F] I → F), (∀ (z : Z) (m n : M), m ≠ n → "
+        "(z, m) ∈ hit → (z, n) ∈ hit → (decode m n) (y z m - y z n) = x z) → hit.card ≤ "
+        "Fintype.card Z + Fintype.card M ^ 2 * (C * 8 ^ Module.finrank F ↥W)"
+    ),
+    "ResidualCubic.cubic": (
+        "∀ (v e : ℚ), -9 / 8 ≤ v → 0 ≤ e → GridSupport.Offers v (ResidualCubic.old v e) → "
+        "GridSupport.Offers v (ResidualCubic.revised v e)"
+    ),
+    "ShiftedReserve.average": (
+        "∀ {I : Type} [Fintype I] (u s a : I → ℚ), (∀ (i : I), 0 < s i) → (∀ (i : I), u i ^ 2 "
+        "≤ s i * a i) → 0 < ∑ i, s i → (∑ i, u i) ^ 2 ≤ (∑ i, s i) * ∑ i, a i"
+    ),
+    "TiltedResidual.comparison": (
+        "∀ (l t u v e : ℚ), u * ((1 + l) * (1 + t) ^ 2) = 4 / 3 → 0 ≤ u → l ≤ 9 / 8 → -l ≤ v → "
+        "0 ≤ e → TiltedResidual.linear l t ≤ 1 / 2 → 0 ≤ TiltedResidual.tilt l t (1 / 4) → "
+        "GridSupport.Offers v (ResidualCubic.old v e) → GridSupport.Offers v "
+        "(TiltedResidual.amount l t u v e)"
+    ),
+    "MarginalCost.restore": (
+        "∀ {k n : ℕ} (w : Raw n) (f : Fin k → Fin n → ℚ) (y : Fin n → ℚ), (∀ (j : Fin k) (i : "
+        "Fin n), f j i ≤ 1) → (∀ (i : Fin n), y i ≤ 1) → (mean w fun i => "
+        "MarginalRepair.retain f i * y i) + 1 / 2 ^ 48 ≤ 1511781 / 10 ^ 9 → (∑ j, mean w fun i "
+        "=> 1 - f j i) ≤ 1 / 2 ^ 59 → 10 ^ 9 * mean w y ≤ 1511781"
+    ),
+    "MarginalCost.combine": (
+        "∀ {n : ℕ} (w : Raw n) (p x y : Fin n → ℚ), ∀ joint ≤ 1 / 10 ^ 9 + 200 / 199 * (1 / "
+        "65536 + mean w p), (∀ (i : Fin n), p i ≤ x i + y i) → 10 ^ 9 * mean w x ≤ 1463949 → "
+        "10 ^ 9 * mean w y ≤ 1511781 → 10 ^ 9 * joint ≤ 3006020"
+    ),
+    "MarginalCost.small": (
+        "∀ {n : ℕ} (w : Raw n) (p x y : Fin n → ℚ), ∀ joint ≤ 1 / 10 ^ 9 + 200 / 199 * (1 / "
+        "65536 + mean w p), (∀ (i : Fin n), p i ≤ x i + y i) → 10 ^ 9 * mean w x ≤ 1060207 → "
+        "10 ^ 9 * mean w y ≤ 1511781 → 10 ^ 9 * joint ≤ 2600250"
+    ),
+    "MarginalRepair.marginal": (
+        "∀ {n k : ℕ} (w : Raw n) (f : Fin k → Fin n → ℚ) (x : Fin n → ℚ), (∀ (j : Fin k) (i : "
+        "Fin n), 0 ≤ f j i) → (∀ (j : Fin k) (i : Fin n), f j i ≤ 1) → ∀ (j : Fin k), (∀ (i : "
+        "Fin n), 0 ≤ x i) → (mean w fun i => MarginalRepair.retain f i * x i) ≤ mean w fun i "
+        "=> f j i * x i"
+    ),
+    "MarginalRepair.recover": (
+        "∀ {n k : ℕ} (w : Raw n) (f : Fin k → Fin n → ℚ) (y : Fin n → ℚ), (∀ (j : Fin k) (i : "
+        "Fin n), f j i ≤ 1) → (∀ (i : Fin n), y i ≤ 1) → mean w y ≤ (mean w fun i => "
+        "MarginalRepair.retain f i * y i) + ∑ j, mean w fun i => 1 - f j i"
+    ),
+    "MarginalRepair.repair": (
+        "∀ {U T H B : Type*} [AddCommGroup U] "
+        "[AddCommGroup T] [AddCommGroup H] [AddCommGroup B] (t : U "
+        "→+ T) (h : U →+ H) (b : U →+ B), (∀ (z : H), ∃ u, t u = 0 ∧ h u = z) → (∀ (y : B), ∃ "
+        "u, t u = 0 ∧ h u = 0 ∧ b u = y) → ∀ (z : H), ∃ u, t u = 0 ∧ h u = z ∧ b u = 0"
+    ),
     "HighPairAssembly.combine": (
         "∀ {n : ℕ} (w : Raw n) (X Y : Fin n → ℚ) {a b t u : ℚ}, 0 < a → 0 < b → (mean w fun i "
         "=> max (X i - t) 0 ^ 4) ≤ a ^ 4 → (mean w fun i => max (Y i - u) 0 ^ 4) ≤ b ^ 4 → "
