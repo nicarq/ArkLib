@@ -29,6 +29,47 @@ EXACT = {
 }
 FINAL = {
     **EXACT,
+    "ChunkOrbit.injective": (
+        "∀ {F : Type} [Field F] (v : ℕ → F) (θ : F), 1 + θ ^ 2048 ≠ 0 → (∀ (i : ℕ), v "
+        "(i + 2048) = -v i) → (∀ (i : ℕ), ∑ j ∈ Finset.range 256, θ ^ j * v (i + j) = 0) → ∀ "
+        "(i : ℕ), v i = 0"
+    ),
+    "ChunkOrbit.rank": (
+        "∀ {F V W B : Type} [Field F] [AddCommGroup V] [_root_.Module "
+        "F V] [FiniteDimensional F V] [AddCommGroup W] [_root_.Module F W] "
+        "[FiniteDimensional F W] [AddCommGroup B] [_root_.Module F B] "
+        "[FiniteDimensional F B] (obs : V →ₗ[F] W) (orbit : V →ₗ[F] Fin 256 → B), "
+        "Function.Injective ⇑orbit → ∀ (D : Submodule F B), (∀ (v : V), obs v = 0 → ∀ (j : Fin "
+        "256), orbit v j ∈ D) → Module.finrank F V ≤ Module.finrank F W + 256 * Module.finrank "
+        "F ↥D"
+    ),
+    "ChunkOrbit.extract": (
+        "∀ (n r : ℕ), 2960 ≤ n → r ≤ 151956 → 1000 * 11878 + 2750 * n + 65 * r ≤ 10100 * n"
+    ),
+    "ChunkOrbit.budget": (
+        "∀ (joint x y : ℚ), joint ≤ 1 / 10 ^ 9 + 200 / 199 * (1 / 65536 + x + y) → 10 ^ 9 * x "
+        "≤ 1060207 → 10 ^ 9 * y ≤ 2792692 → 10 ^ 9 * joint ≤ 3887597"
+    ),
+    "MissingRows.eleven": (
+        "∀ {X : Type} [Fintype X] (s : Equiv.Perm X) (hits wraps changes : Finset X), "
+        "Fintype.card X = 4294967197 → (∀ x ∈ hits, s x ∈ hits → x ∉ wraps → x ∈ changes) → "
+        "wraps.card ≤ 536870901 → changes.card ≤ 4 * 100842000 → 10 ^ 6 * hits.card ≤ 609459 * "
+        "Fintype.card X"
+    ),
+    "MissingRows.choose": (
+        "∀ (e : Fin 8 → ℕ) (z t : ℕ), 2 * ∑ i, e i ≤ z → z < 16 * (t + 1) → ∃ i, e i ≤ t"
+    ),
+    "MissingRows.split": (
+        "∀ (z : Fin 10 → ℕ) (t : ℕ) (bad : Finset (Fin 10)), ∑ i, z i ≤ 32768 → (∀ i ∈ bad, 16 "
+        "* (t + 1) ≤ z i) → bad.card * (16 * (t + 1)) ≤ 32768"
+    ),
+    "MissingRows.erasures": (
+        "∀ (n r : ℕ), 2960 ≤ n → r ≤ 115092 → 1000 * 13535 + 3000 * n + 65 * r ≤ 10100 * n"
+    ),
+    "MissingRows.budget": (
+        "∀ (joint x y : ℚ), joint ≤ 1 / 10 ^ 9 + 200 / 199 * (1 / 65536 + x + y) → 10 ^ 9 * x "
+        "≤ 1060207 → 10 ^ 9 * y ≤ 2682259 → 10 ^ 9 * joint ≤ 3776609"
+    ),
     "AdaptiveCount.branches": (
         "∀ (z T : ℚ), 0 ≤ z → 1 ≤ T → 3 * (z * T + 1) ≤ (1 + 2 * z) * T → ∀ (W : ℕ → ℕ → ℚ), "
         "(∀ (d : ℕ), W 0 d ≤ 1) → (∀ (n : ℕ), W (n + 1) 0 ≤ (1 + 2 * z) * W n 0) → (∀ (n d : "

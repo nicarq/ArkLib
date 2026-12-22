@@ -1,0 +1,25 @@
+block, two-component exponent, one-component exponent, split counts at deficits 0 through 3
+0 1190 0 0 0 0 2
+1 986 0 0 0 0 2
+2 1190 0 0 0 0 2
+3 1190 0 0 0 0 2
+4 986 0 0 0 0 2
+5 1190 0 0 0 0 2
+6 151 0 0 2 7 10
+7 856 0 0 0 0 2
+8 670 0 0 0 2 5
+9 474 0 0 0 3 10
+10 986 0 0 0 0 2
+11 1190 0 0 0 0 2
+deficit, candidate profiles, maximum splits, allowance 1 2 2 782860356
+old groups, new groups, half adjustment, response image error, later error, exclusions in ppb
+1237180 1070902 10528 20874 12719 9541
+image, response plus image, joint exhaustion ppb 2361741 3421948 3454481
+deficit, candidate profiles, maximum splits, allowance 2 6 7 790860356
+old groups, new groups, half adjustment, response image error, later error, exclusions in ppb
+1268425 1106588 36552 21958 13218 9541
+image, response plus image, joint exhaustion ppb 2456280 3516487 3549495
+deficit, candidate profiles, maximum splits, allowance 3 42 15 806260356
+old groups, new groups, half adjustment, response image error, later error, exclusions in ppb
+1332793 1178613 90050 24173 47090 9541
+image, response plus image, joint exhaustion ppb 2682259 3742466 3776609

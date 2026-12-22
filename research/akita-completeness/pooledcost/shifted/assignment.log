@@ -1,0 +1,19 @@
+block, deficit, two-component exponent, split upper counts
+0 5 347 0 0 0 2 3 4
+1 5 143 0 0 0 2 4 4
+2 5 347 0 0 0 2 3 4
+3 5 347 0 0 0 2 3 4
+4 5 143 0 0 0 2 4 4
+5 5 347 0 0 0 2 3 4
+6 3 151 0 2 7 10
+7 4 435 0 0 0 2 7
+8 4 248 0 0 2 5 10
+9 3 474 0 0 3 10
+10 5 143 0 0 0 2 4 4
+11 5 347 0 0 0 2 3 4
+cap, count vectors, split profiles, maximum splits 4 13300 117 20
+cap, allowance, six charges in ppb 4 814660356 1370330 1219832 120523 25455 3402 4920
+image, combined, joint exhaustion ppb 2744458 3804665 3839121
+cap, count vectors, split profiles, maximum splits 5 62371 279 22
+cap, allowance, six charges in ppb 5 818160356 1386491 1237424 134404 26004 3451 4920
+image, combined, joint exhaustion ppb 2792692 3852899 3887597

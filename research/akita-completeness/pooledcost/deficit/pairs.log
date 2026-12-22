@@ -1,0 +1,8 @@
+largest low-digit difference pattern counts 100842000 100842000 72030000 72030000
+rank 11 and 12 atom upper bounds in millionths 609459 156251
+deficit, both missing, pairs, rank, common-direction ppb 0 0 0 242 1
+deficit, both missing, pairs, rank, common-direction ppb 1 0 4 246 1
+deficit, both missing, pairs, rank, common-direction ppb 2 0 8 250 1
+deficit, both missing, pairs, rank, common-direction ppb 2 1 0 162 1
+deficit, both missing, pairs, rank, common-direction ppb 3 0 12 254 8
+deficit, both missing, pairs, rank, common-direction ppb 3 1 4 166 301

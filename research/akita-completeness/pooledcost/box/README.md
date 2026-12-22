@@ -6,7 +6,7 @@ In this case the probability of reaching L3 and exhausting the proposals satisfi
 $$
  \Pr[H_3]\le 0.003386435.
 $$
-This is an upper bound on a joint probability over the original experiment. It is not a conditional bound given a particular reached prefix. The case of arbitrary deficient ranks remains open.
+This is an upper bound on a joint probability over the original experiment. It is not a conditional bound given a particular reached prefix. [The next calculation](../deficit/README.md) covers up to three missing ranks in total. The case of arbitrary deficient ranks remains open.
 
 ## The new step
 
