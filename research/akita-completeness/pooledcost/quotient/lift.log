@@ -1,0 +1,27 @@
+Counter({(51820, 7840): 84, (54115, 7075): 20, (53950, 7130): 2, (53785, 7185): 2, (53620, 7240): 2, (53455, 7295): 2, (53290, 7350): 2, (52555, 7595): 2, (51985, 7785): 2, (52150, 7730): 2, (52315, 7675): 2, (52480, 7620): 2, (52645, 7565): 2, (53380, 7320): 2})
+slots 1
+1 (199531707910299, 8)
+2 (41405204680430, 9)
+4 (227626614540147, 3)
+threshold 0 raw 6535 selected 6556
+threshold 224 raw 6325 selected 6346
+threshold 896 raw 5696 selected 5715
+threshold 2016 raw 4864 selected 4880
+threshold 3584 raw 3699 selected 3712
+threshold 5600 raw 2779 selected 2788
+threshold 8064 raw 1654 selected 1659
+threshold 10976 raw 886 selected 889
+threshold 14336 raw 0 selected 0
+slots 2
+1 (56474883244470, 11)
+2 (9786928059759, 11)
+4 (168237093390433, 3)
+threshold 0 raw 5426 selected 5444
+threshold 224 raw 5229 selected 5246
+threshold 896 raw 4638 selected 4653
+threshold 2016 raw 3886 selected 3898
+threshold 3584 raw 2832 selected 2841
+threshold 5600 raw 2057 selected 2063
+threshold 8064 raw 1109 selected 1112
+threshold 10976 raw 594 selected 596
+threshold 14336 raw 0 selected 0

@@ -1,0 +1,57 @@
+ordinary opening losses and activation in 10^-15 units 51391 1
+physical layers verified, 512 columns, 2 weak blocks
+three active layers preserve weak code bounds
+all pair indices checked
+all source and spread constants checked
+convex minorants for four bands
+dynamic program agrees 5500
+dynamic program agrees 5750
+dynamic program agrees 6000
+dynamic program agrees 6250
+dynamic program agrees 6500
+dynamic program agrees 6750
+dynamic program agrees 7000
+dynamic program agrees 7500
+dynamic program agrees 8500
+dynamic program agrees 14336
+fee 0 6000 6444
+fee 6000 6250 754
+fee 6250 6500 219
+fee 6500 6750 100
+fee 6750 7000 10
+fee 7000 7500 2
+fee 7500 14336 1
+exceptions ppb 376 cell loss per quadrillion 29410883
+fees and losses agree 7526 376
+reverse scan 0 1025
+reverse scan 1 1025
+reverse scan 2 1025
+reverse scan 3 1025
+reverse integration 1025 -1 0 6751536
+reverse integration 1025 4 1 339840
+reverse integration 1025 5 1 33206
+reverse integration 1025 5 2 94482
+reverse integration 1025 6 2 16321
+reverse integration 1025 7 7 63320
+reverse scan 0 1537
+reverse scan 1 1537
+reverse scan 2 1537
+reverse scan 3 1537
+reverse integration 1537 5 1 28850
+reverse integration 1537 5 2 81548
+reverse integration 1537 5 3 159751
+reverse integration 1537 6 2 15162
+reverse integration 1537 6 4 55603
+reverse integration 1537 6 5 90540
+reverse integration 1537 6 6 141298
+reverse integration 1537 7 7 57720
+reverse scan 0 2050
+reverse scan 1 2050
+reverse scan 2 2050
+reverse scan 3 2050
+reverse integration 2050 5 1 28850
+reverse integration 2050 5 2 81548
+reverse integration 2050 6 2 15162
+reverse integration 2050 7 7 57720
+reverse integration 2050 6 6 141298
+reverse integration 2050 7 1 7921

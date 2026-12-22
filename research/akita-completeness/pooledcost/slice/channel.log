@@ -1,0 +1,20 @@
+slice, chosen slot, first chunk, plane count, top included 0 141 0 6 1
+slice, chosen slot, first chunk, plane count, top included 1 142 0 8 0
+slice, chosen slot, first chunk, plane count, top included 2 143 1 7 0
+slice, chosen slot, first chunk, plane count, top included 3 145 0 7 1
+slice, chosen slot, first chunk, plane count, top included 4 146 0 8 0
+slice, chosen slot, first chunk, plane count, top included 5 147 2 6 0
+slice, chosen slot, first chunk, plane count, top included 6 149 0 8 1
+slice, chosen slot, first chunk, plane count, top included 7 150 0 8 0
+planes, top, factor and two biases in 10^-12, first in 10^-6, second 6 0 292 895 2330 295046 2736
+planes, top, factor and two biases in 10^-12, first in 10^-6, second 6 1 292 5234 2330 675392 6591
+planes, top, factor and two biases in 10^-12, first in 10^-6, second 7 0 3 10 29 30222 279
+planes, top, factor and two biases in 10^-12, first in 10^-6, second 7 1 3 55 29 68971 671
+planes, top, factor and two biases in 10^-12, first in 10^-6, second 8 0 1 1 1 2938 27
+planes, top, factor and two biases in 10^-12, first in 10^-6, second 8 1 1 1 1 6682 65
+mean threshold, selected union for 16 cells in ppb 5000 216054
+mean threshold, selected union for 16 cells in ppb 5500 15635
+mean threshold, selected union for 16 cells in ppb 6000 5218
+mean threshold, selected union for 16 cells in ppb 7000 1534
+mean threshold, selected union for 16 cells in ppb 8192 642
+mean threshold, selected union for 16 cells in ppb 9632 316

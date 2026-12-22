@@ -1,0 +1,4 @@
+fixed admitted 11 types, no tail, S1 rows [68, 76, 84, 92, 100]
+labels 1 through 10 assigned at indices [244, 245, 246, 247, 248, 249, 250, 251, 252, 253]
+T1[68] = sum over c of T0[class c] times digits(T0[class 0]) slot (c + 2 ) mod 11
+TV from uniform of 128 words conditional on these local labels = 1 - q^(-128)

@@ -1,0 +1,33 @@
+p c lambda 0.0036817468753097987 0.006160808851859213 2.497625210213194
+selection 1003291/1000000
+budget ppb 3899691 0 multiplier ppb 1035375895 largest uniform cutoff ppb 38789
+cut ppb, tail mean ppb 0 8006
+cut ppb, tail mean ppb 10000 5942
+cut ppb, tail mean ppb 20000 3878
+cut ppb, tail mean ppb 30000 1814
+cut ppb, tail mean ppb 35000 782
+cut ppb, tail mean ppb 38000 162
+selection 1000421/1000000
+budget ppb 3899691 0 multiplier ppb 1035375895 largest uniform cutoff ppb 38789
+cut ppb, tail mean ppb 0 8028
+cut ppb, tail mean ppb 10000 5959
+cut ppb, tail mean ppb 20000 3889
+cut ppb, tail mean ppb 30000 1819
+cut ppb, tail mean ppb 35000 784
+cut ppb, tail mean ppb 38000 163
+selection 1003291/1000000
+budget ppb 3899826 0 multiplier ppb 1035397808 largest uniform cutoff ppb 38736
+cut ppb, tail mean ppb 0 7995
+cut ppb, tail mean ppb 10000 5931
+cut ppb, tail mean ppb 20000 3867
+cut ppb, tail mean ppb 30000 1803
+cut ppb, tail mean ppb 35000 771
+cut ppb, tail mean ppb 38000 152
+selection 1000421/1000000
+budget ppb 3899826 0 multiplier ppb 1035397808 largest uniform cutoff ppb 38736
+cut ppb, tail mean ppb 0 8018
+cut ppb, tail mean ppb 10000 5948
+cut ppb, tail mean ppb 20000 3878
+cut ppb, tail mean ppb 30000 1808
+cut ppb, tail mean ppb 35000 773
+cut ppb, tail mean ppb 38000 152

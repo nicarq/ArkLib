@@ -1,0 +1,8 @@
+one 1 0 zero 0  1 1 1 1
+same 1 0 7 0  1 1 1 1
+other 1 0 7 1  1 1 1 1
+mask 1 0 7 1 mask-only 1 1 1 1
+tensor 1 0 7 0 tensor-stop 1 1 0 1
+stopped -64 1 zero 1 l0-stop 0 0 1 0
+full 1735648294 1 9 3  1 1 1 1
+empty 0 2 2 4  1 1 1 1

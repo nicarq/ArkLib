@@ -145,13 +145,17 @@ def directions():
 
 
 def fourier(r, m):
+    return rate_coefficients(2 * r * m)
+
+
+def rate_coefficients(load):
     values = []
     for x in range(128):
         lo, hi = cosine(4 * x)
         values.append(
             (
-                exponential(245 * 2 * r * m * (lo - B), 4000 * B)[0],
-                exponential(245 * 2 * r * m * (hi - B), 4000 * B)[1],
+                exponential(245 * load * (lo - B), 4000 * B)[0],
+                exponential(245 * load * (hi - B), 4000 * B)[1],
             )
         )
     weights = []
@@ -214,7 +218,7 @@ def energy_coeff(t):
     return up(sum(b for a, b in vals), 16), out
 
 
-def grid():
+def grid(terms=None):
     layout()
     mu = directions()
     count = {g: [choices(g, r) for r in range(9)] for g in (4, 12, 16)}
@@ -223,7 +227,7 @@ def grid():
     proj = [0] * 129
     proj[0] = B**256
     amp = [up(B * B, 16 * sini(k)[0]) for k in K]
-    for n, r, y in kernels():
+    for n, r, y in kernels() if terms is None else terms:
         f = up(sum(u * v for u, v in zip(amp, y)), B)
         s = count[16][r][n] - count[16][r - 1][n]
         h = min(

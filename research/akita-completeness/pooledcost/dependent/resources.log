@@ -1,0 +1,15 @@
+one-grid joint union, scale 10^21 789098
+slots, bits, selected union over 4096 in 10^-15 28 6 1798576420
+slots, bits, selected union over 4096 in 10^-15 29 9 224824882
+slots, bits, selected union over 4096 in 10^-15 30 12 28105940
+slots, bits, selected union over 4096 in 10^-15 32 17 881444
+slots, bits, selected union over 4096 in 10^-15 34 25 6665
+slots, bits, selected union over 4096 in 10^-15 36 32 3261
+slots, bits, selected union over 4096 in 10^-15 38 38 3234
+slots, bits, selected union over 4096 in 10^-15 40 44 3234
+slots, bits, selected union over 4096 in 10^-15 42 50 3234
+slots, bits, selected union over 4096 in 10^-15 44 55 3234
+active rows, least slots, error exponent 1008 28 6
+active rows, least slots, error exponent 1012 32 17
+active rows, least slots, error exponent 1016 36 32
+active rows, least slots, error exponent 1024 44 55

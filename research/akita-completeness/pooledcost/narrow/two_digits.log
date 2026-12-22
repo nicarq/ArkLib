@@ -1,0 +1,13 @@
+basis entries, mean, smallest, largest, span 45 188328 -44989440 94012416 139001856
+TV ppm, second moment, integral, multiplier ppb, charge ppb 0 188328 70087510425 2267637068 5528569269
+TV ppm, second moment, integral, multiplier ppb, charge ppb 500 32228616/125 95952740321 2644269736 6397451558
+TV ppm, second moment, integral, multiplier ppb, charge ppb 1000 40916232/125 121817970216 3020902404 7266333846
+TV ppm, second moment, integral, multiplier ppb, charge ppb 1500 49603848/125 147683200111 3397535072 8135216135
+TV ppm, second moment, integral, multiplier ppb, charge ppb 2000 58291464/125 173548430007 3774167740 9004098423
+TV ppm, second moment, integral, multiplier ppb, charge ppb 2200 308832552/625 183894521965 3924820807 9351651339
+TV ppm, second moment, integral, multiplier ppb, charge ppb 2250 62635272/125 186481044954 3962484074 9438539567
+TV ppm, second moment, integral, multiplier ppb, charge ppb 2300 317520168/625 189067567944 4000147341 9525427796
+raw second moment, integral, multiplier ppb, charge ppb 188328 70087510425 2267637068 5528569269
+raw second moment, integral, multiplier ppb, charge ppb 300000 111646983600 2872799107 6924663188
+raw second moment, integral, multiplier ppb, charge ppb 400000 148862644800 3414709379 8174836838
+raw second moment, integral, multiplier ppb, charge ppb 500000 186078306000 3956619651 9425010488

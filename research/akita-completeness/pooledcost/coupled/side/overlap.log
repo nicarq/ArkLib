@@ -1,0 +1,13 @@
+active residues, minimum groups with a mark, minimum outside F, minimum paired outside F 1 16 2 2
+active residues, minimum groups with a mark, minimum outside F, minimum paired outside F 2 21 5 5
+active residues, minimum groups with a mark, minimum outside F, minimum paired outside F 3 26 8 8
+active residues, minimum groups with a mark, minimum outside F, minimum paired outside F 4 32 11 11
+all eight, d, marked groups, opposite groups, T1 groups, raw ceiling before rare events False 1 16 2 8 632491/32
+all eight, d, marked groups, opposite groups, T1 groups, raw ceiling before rare events False 2 21 5 16 599681/32
+all eight, d, marked groups, opposite groups, T1 groups, raw ceiling before rare events False 3 26 8 24 566871/32
+all eight, d, marked groups, opposite groups, T1 groups, raw ceiling before rare events False 4 32 11 32 531997/32
+all eight, d, marked groups, opposite groups, T1 groups, raw ceiling before rare events True 1 24 8 16 17945
+all eight, d, marked groups, opposite groups, T1 groups, raw ceiling before rare events True 2 21 5 16 301361/16
+all eight, d, marked groups, opposite groups, T1 groups, raw ceiling before rare events True 3 26 8 24 142357/8
+all eight, d, marked groups, opposite groups, T1 groups, raw ceiling before rare events True 4 32 11 32 133457/8
+raw average low ceiling with exceptional branches, reached ceiling 19766 19831

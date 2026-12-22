@@ -108,6 +108,297 @@ def direct(work):
         .startswith((COST / "activation.log").read_bytes())
     ):
         raise RuntimeError("Activation log differs from the support calculation")
+    probability(work)
+    common(work)
+    coupled(work)
+    ballot(work)
+    narrow(work)
+    spread(work)
+    sides(work)
+    higher_moments(work)
+    local_prices(work)
+    windows(work)
+
+
+def local_prices(work):
+    trial = work / "moments"
+    source = COST / "priced"
+    paths = (COST / "sixth", COST / "spread", HERE / "sparsecost", COST / "basis", HERE)
+    env = {
+        **os.environ,
+        "TMPDIR": str(trial),
+        "PYTHONPATH": os.pathsep.join(map(str, paths)),
+        "SRC": str(HERE),
+        "TARIFF": str(work / "prices.json"),
+    }
+    for name in ("event_lists", "price_tables", "dual", "check_dual"):
+        run(
+            trial,
+            PYTHON,
+            "-B",
+            source / f"{name}.py",
+            expected=source / f"{name}.log",
+            output=trial / f"{name}.log",
+            env=env,
+        )
+    print("Replayed the original cap against local column prices", flush=True)
+
+
+def windows(work):
+    trial = work / "spread"
+    env = {
+        **os.environ,
+        "TMPDIR": str(trial),
+        "PYTHONPATH": os.pathsep.join(map(str, (COST / "spread", HERE / "sparsecost"))),
+        "SRC": str(HERE),
+        "TARIFF": str(work / "prices.json"),
+    }
+    for name in ("families", "cyclic", "tailfree", "crossing", "grouped", "verify_groups"):
+        source = COST / "windows"
+        log = f"{name}.log"
+        run(
+            trial,
+            PYTHON,
+            "-B",
+            source / f"{name}.py",
+            expected=source / log,
+            output=trial / log,
+            env=env,
+        )
+    print("Replayed projected groups and the local tests without tail repair", flush=True)
+
+
+def higher_moments(work):
+    trial = work / "moments"
+    trial.mkdir()
+    env = {
+        **os.environ,
+        "TMPDIR": str(trial),
+        "PYTHONPATH": os.pathsep.join(map(str, (COST / "spread", HERE / "sparsecost", COST / "basis"))),
+        "SRC": str(HERE),
+        "TARIFF": str(work / "prices.json"),
+    }
+    for folder, scripts in (
+        ("quotient", "lift b0mid counts hinges verify_signs corner quotient total layout_check "
+                     "slice_check stronger assembly crosscheck fixed_price direct verify_price"),
+        ("edge", "colex cycles controls calibration prices threshold check_prices"),
+        ("basis", "observations four_cells carry_grid aggregate"),
+        ("tape", "check rank_control conditional obstruction directions local_changes"),
+        ("sixth", "tariff two_blocks shifts charge verify"),
+    ):
+        source = COST / folder
+        for name in scripts.split():
+            log = f"{name}.log"
+            run(
+                trial,
+                PYTHON,
+                "-B",
+                source / f"{name}.py",
+                expected=None if name == "prices" else source / log,
+                output=trial / log,
+                env=env,
+            )
+        print(f"Replayed {folder} from source", flush=True)
+
+
+def sides(work):
+    for subdir, scripts in [
+        ("twosides", "gains support bit_gain extension a1 last extra aggregate controls direct direct_controls"),
+        ("lastrow", "rank price"),
+    ]:
+        source = COST / subdir
+        for name in scripts.split():
+            args = [work / "prices.json"] if name in ("price", "direct", "direct_controls") else []
+            run(
+                work,
+                PYTHON,
+                "-B",
+                source / f"{name}.py",
+                *args,
+                expected=source / f"{name}.log",
+            )
+
+
+def narrow(work):
+    source = COST / "narrow"
+    env = {**os.environ, "R": str(HERE), "TARIFF": str(work / "prices.json")}
+    for name in [
+        "reserved",
+        "rank",
+        "duplicate",
+        "paired",
+        "two_digits",
+        "cut",
+        "obstruction",
+        "sharp_base",
+        "sharp",
+        "check_sharp",
+    ]:
+        log = {"sharp_base": "prior", "check_sharp": "independent"}.get(name, name)
+        run(
+            work,
+            PYTHON,
+            "-B",
+            source / f"{name}.py",
+            expected=source / f"{log}.log",
+            env=env,
+        )
+
+
+def spread(work):
+    source = COST / "spread"
+    trial = work / "spread"
+    trial.mkdir()
+    env = {
+        **os.environ,
+        "TMPDIR": str(trial),
+        "PYTHONPATH": str(HERE / "sparsecost"),
+        "SRC": str(HERE),
+        "TARIFF": str(work / "prices.json"),
+    }
+    for name in ["families", "weak", "spread", "bound", "verify_prices"]:
+        log = f"{name}.log"
+        run(
+            trial,
+            PYTHON,
+            "-B",
+            source / f"{name}.py",
+            expected=source / log,
+            output=trial / log,
+            env=env,
+        )
+    print("Replayed all 60 omissions, exact prices and input counts")
+
+
+def ballot(work):
+    trial = work / "walk"
+    trial.mkdir()
+    source = COST / "walk"
+    env = {**os.environ, "SRC": str(HERE), "TARIFF": str(work / "prices.json")}
+    for name in [
+        "degree",
+        "coefficients",
+        "comparison",
+        "signed",
+        "levels",
+        "multilevel",
+        "survival",
+        "walk",
+    ]:
+        run(
+            trial,
+            PYTHON,
+            "-B",
+            source / f"{name}.py",
+            expected=source / f"{name}.log",
+            env=env,
+        )
+
+
+def coupled(work):
+    folder = COST / "coupled"
+    for source, names in [
+        (COST, ["slot_bound"]),
+        (COST / "slice", ["hankel", "channel"]),
+        (COST / "dependent", ["cells", "resources", "colex", "powers", "recount"]),
+        (folder / "middle", ["verify", "check"]),
+        (folder / "side", ["coverage", "conditional_check", "overlap", "mixture"]),
+        (folder, ["profile_check", "quote"]),
+    ]:
+        for name in names:
+            log = "slots" if name == "slot_bound" else name
+            args = [work / "prices.json"] if source == folder else []
+            run(
+                source,
+                PYTHON,
+                "-B",
+                f"{name}.py",
+                *args,
+                expected=source / f"{log}.log",
+            )
+
+
+def probability(work):
+    trial = work / "periodic"
+    trial.mkdir()
+    tariff = work / "prices.json"
+    env = {**os.environ, "SRC": str(HERE), "TARIFF": str(tariff)}
+    periodic = COST / "periodic"
+    weighted = COST / "weighted"
+
+    def check(folder, name):
+        run(
+            trial,
+            PYTHON,
+            "-B",
+            folder / f"{name}.py",
+            tariff,
+            expected=folder / f"{name}.log",
+            env=env,
+        )
+
+    run(trial, PYTHON, "-B", periodic / "generate.py", env=env)
+    run(
+        trial,
+        os.environ.get("CXX", "c++"),
+        "-std=c++17",
+        "-O3",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        f"-I{HERE}",
+        "sample.cpp",
+        "-o",
+        "sample",
+    )
+    for name in (
+        "simulate",
+        "evaluator",
+        "controls",
+        "scores",
+        "hinges",
+        "probability",
+        "weighted",
+        "constant_checks",
+        "constant_price",
+    ):
+        check(periodic, name)
+    for name in (
+        "moments",
+        "first_moment",
+        "lower_bound",
+        "remainder",
+        "variable",
+        "scalar",
+        "constant_mean",
+        "grouped",
+    ):
+        check(weighted, name)
+
+
+def common(work):
+    build(work, FOUR / "capture.cpp", "capture")
+    path = work / "prices.json"
+    run(
+        work,
+        PYTHON,
+        "-B",
+        FOUR / "quotes.py",
+        work,
+        path,
+        "--fresh",
+        expected=FOUR / "quotes.log",
+    )
+    for name in ("verify", "baseline", "local_cost", "stress", "histogram", "boxes"):
+        run(
+            work,
+            PYTHON,
+            "-B",
+            COST / "common" / f"{name}.py",
+            path,
+            expected=COST / "common" / f"{name}.log",
+            env={**os.environ, "SRC": str(HERE)},
+        )
 
 
 def opening(work):

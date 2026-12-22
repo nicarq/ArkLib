@@ -1,0 +1,13 @@
+strong gains T0,T1,T109,E1 9494 9519 9334 8231
+E1 six-column failure, T0 raw marginal bias 1.2712703174376753e-06 7.188956042806511e-06
+minimum gain tuple (5215360, 256, 48, 0, 91, 5, True) least strong cells 256
+True (5215360, 256, 48, 0, 91, 5, True)
+False (6193280, 368, 176, 0, 597, 3, False)
+A1 first packet defect 0.001935245469212532 selected using conditional L0 9464872
+selected pair at base minimum 20698 selected any pair 22075
+selected single F0 7739
+selected worst exception A1 gain 1658.7730209002743
+selected ordinary L0 marker gains 1473.9963942536174
+raw 9464872 selected by coarse density 9496020 raw per pair 18486.076238765938
+base and F0 raw 10477248 selected 10511729
+raw pair weak/strong 22074 20697 selected 22147 20766

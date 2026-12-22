@@ -1,0 +1,17 @@
+plane 0 coarse 1.0 fine 15.494666687155764 omitted digits 16 mean L1 upper 22.49466704431146
+plane 1 coarse 3.268291666666667 fine 13.646000327825547 omitted digits 7 mean L1 upper 47.661610182782745
+plane 2 coarse 5.111643229166667 fine 11.316814618229639 omitted digits 1 mean L1 upper 58.28502015240675
+plane 3 coarse 6.96006103515625 fine 9.4505527948112 omitted digits 1 mean L1 upper 66.21392578401442
+plane 4 coarse 8.808003814697265 fine 7.602080260451783 omitted digits 1 mean L1 upper 67.39665347711822
+plane 5 coarse 10.656666905085245 fine 5.763488800684048 omitted digits 1 mean L1 upper 61.85708177581486
+plane 6 coarse 12.504666681567828 fine 4.056416943269625 omitted digits 1 mean L1 upper 51.161642966254234
+plane 7 coarse 14.353333334264656 fine 1.0 omitted digits 1 mean L1 upper 14.790833665112352
+signed 1 rows 8 big 0 scalar 0 bits 423.43799948080454
+signed 1 rows 8 big 0 scalar 40 bits 183.43799948080456
+signed 1 rows 8 big 0 scalar 64 bits 39.43799948080455
+signed 1 rows 5 big 1 scalar 0 bits 713.0237475472176
+signed 1 rows 5 big 1 scalar 80 bits 233.0237475472175
+signed 1 rows 5 big 0 scalar 640 bits 457.02373052093486
+signed 0 rows 8 big 1 scalar 0 bits 935.4380165070871
+signed 0 rows 8 big 1 scalar 128 bits 167.43801650708718
+signed 0 rows 5 big 1 scalar 768 bits 201.0237475472175

@@ -1,0 +1,20 @@
+slot 0 s3 0 0 s4 0 2
+slot 1 s3 1 0 s4 1 2
+slot 2 s3 2 0 s4 1 5
+slot 3 s3 2 2 s4 2 2
+slot 4 s3 3 0 s4 3 2
+slot 5 s3 4 0 s4 4 2
+slot 6 s3 5 0 s4 4 4
+slot 7 s3 5 1 s4 5 2
+slot 8 s3 6 0 s4 6 2
+slot 9 s3 7 0 s4 7 2
+slot 10 s3 7 3 s4 7 3
+s 3 d 0 edges 1252698758 log2 cost -124.35991187862449
+s 3 d 1 edges 1029002520 log2 cost -98.15530885770579
+s 3 d 2 edges 968883768 log2 cost -91.41862558518349
+s 3 d 3 edges 844625551 log2 cost -77.87242009300562
+s 4 d 2 edges 379584195 log2 cost -31.174380593464072
+s 4 d 3 edges 383514111 log2 cost -31.545267554345667
+s 4 d 4 edges 383463423 log2 cost -31.540481487938596
+s 4 d 5 edges 383315967 log2 cost -31.526558738304814
+rank 15 triangular example passed, all 41 rows

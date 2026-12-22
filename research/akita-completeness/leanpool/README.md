@@ -7,6 +7,14 @@ relevant directory before running the commands below. The two new
 calculations use different physical objects. Their numeric targets
 have different units.
 
+For the [original expected response](../pooledcost/README.md), run these in `pooledcost`. The first two display the hypotheses of the unrestricted numerical implication and the sixth-moment price inequality. The third follows the proof dependencies of the cap calculation.
+
+```sh
+pool/search.sh --name QuotientWindows.universal
+pool/search.sh --name HeightPrice.price
+pool/search.sh --used-by PooledCost.PriceDual.bound --transitive
+```
+
 ## Search without a build
 
 Run these queries in `fourword`.

@@ -1,0 +1,4 @@
+one-lane rank loss bound 2.3842491012146723e-07 four-digit zero bound 0.0002441406306274986 gain 1474.4331436975242
+opposite sizes by test 472 480 496 512
+B1 group 2 four-site test with six occupied early columns, rank loss below 2^-3500
+H0, D0 high, B0 slice 7 high and nonconstant A0 locations confirmed

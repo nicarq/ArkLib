@@ -1,0 +1,6 @@
+largest basic slope, rounded common slope 712260113/50 14246000
+three or four residues 99403674103
+physical column choices 103653
+all cases [((False, 1, 1), 141848645096), ((False, 1, 2), 143291765947), ((False, 2, 2), 144649612217), ((False, 2, 3), 133408160217), ((False, 2, 4), 120443860923), ((True, 1, 2), 140724562666), ((True, 2, 2), 139813452519), ((True, 2, 3), 132671477763), ((True, 2, 4), 120919258147)]
+quotient channels, total energy error in millionths, price error 0 341 4853
+final 144649617071 206649617237 11814468762

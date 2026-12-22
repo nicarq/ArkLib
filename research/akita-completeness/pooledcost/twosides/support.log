@@ -1,0 +1,15 @@
+F0 protected addresses 3 17 153 169
+F0 protected addresses 4 13 171 183
+plain, A1, T109, B1, D1, tiny 664 128 128 64 16 24
+B0 single reduction union cap 2^-12000
+T109 conditional coverage cap 2^-72, or 2^-2300 if no B0 action
+Z0 sparse lane maximum 1.212581992149353e-06
+B1 groups 0,1 active quotient cap 2^-95
+ordinary gain 1474 Q1 gain 1377 A1 average 427 other field average 184
+ordinary selected upper 12905
+cover 776 aggregate gain 1217456 raw upper 13462608 selected upper 13506914
+base counts 24 200 288
+edge 0 ordinary plus F0 936 opposite count 424 unresolved [5, 15, 18, 21, 24, 52] Q1 opposite 16
+opposite positions by physical band 70 133 16 205
+edge 1 ordinary plus F0 936 opposite count 424 unresolved [5, 15, 18, 21, 24, 52] Q1 opposite 16
+opposite positions by physical band 70 133 16 205

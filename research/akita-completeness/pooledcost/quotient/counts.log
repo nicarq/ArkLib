@@ -1,0 +1,9 @@
+fixed-source gains [0, 754, 1327, 1784, 2159, 2476, 2752, 2998, 3220, 3422, 3609, 3783, 3945, 4097, 4242, 4378, 4508, 4632, 4751, 4864, 4973, 5078, 5179, 5276, 5370, 5461, 5548, 5633, 5715, 5795, 5872, 5946, 6018]
+mixed 3367 lane [0, 2159, 3220, 3945, 4508, 4973, 5370, 5715, 6018]
+one coefficient 2448
+coefficients 2 milli-count 2121
+coefficients 3 milli-count 2501
+coefficients 4 milli-count 2470
+coefficients 5 milli-count 1999
+moderate, high ppm 73205 73222
+ordinary 2266 consistency 2065

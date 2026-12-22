@@ -1,0 +1,13 @@
+digit 0 weight 6 cost scaled by 2^ 101 0.9462715342798349
+digit 0 weight 7 cost scaled by 2^ 44 0.902992552476962
+digit 1 weight 6 cost scaled by 2^ 101 0.9462764976846251
+digit 1 weight 7 cost scaled by 2^ 44 0.9029972888738609
+digit 2 weight 6 cost scaled by 2^ 101 0.9463053761904985
+digit 2 weight 7 cost scaled by 2^ 44 0.9030248465830233
+digit 3 weight 6 cost scaled by 2^ 101 0.9465075503135371
+digit 3 weight 7 cost scaled by 2^ 44 0.903217774004798
+support shifts passed
+even cycle length 4 all 41 physical rows covered
+even cycle length 6 all 41 physical rows covered
+even cycle length 8 all 41 physical rows covered
+even cycle length 10 all 41 physical rows covered

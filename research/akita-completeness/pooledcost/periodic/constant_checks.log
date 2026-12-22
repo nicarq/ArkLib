@@ -1,0 +1,32 @@
+length order extension intersection degree ideals mean square 3 1 1 1 2 1 288
+length order extension intersection degree ideals mean square 3 3 1 1 4 1 144
+length order extension intersection degree ideals mean square 9 1 1 1 2 1 2592
+length order extension intersection degree ideals mean square 9 3 1 1 4 1 1296
+length order extension intersection degree ideals mean square 9 9 3 1 12 1 432
+length order extension intersection degree ideals mean square 15 1 1 1 2 1 7200
+length order extension intersection degree ideals mean square 15 3 1 1 4 1 3600
+length order extension intersection degree ideals mean square 15 15 4 4 64 3 3600
+length order extension intersection degree ideals mean square 21 1 1 1 2 1 14112
+length order extension intersection degree ideals mean square 21 3 1 1 4 1 7056
+length order extension intersection degree ideals mean square 21 7 6 2 24 1 4704
+length order extension intersection degree ideals mean square 21 21 6 2 48 3 2352
+length order extension intersection degree ideals mean square 27 1 1 1 2 1 23328
+length order extension intersection degree ideals mean square 27 3 1 1 4 1 11664
+length order extension intersection degree ideals mean square 27 9 3 1 12 1 3888
+length order extension intersection degree ideals mean square 27 27 9 1 36 2 1296
+twenty periods, including the order-five difference test
+support and exchange loss 3.811346375296426e-15 early selection reserve used 1.1986310549178222e-13
+units twos 352 56 one 0.023514578150932202 two 0.00048268749963410485 ceiling per variable 0.02352
+units twos 448 98 one 0.019744923013429495 two 0.00034979863447190694 ceiling per variable 0.01975
+higher threshold failure 0.017830077689044477
+pivots 1 ratio to (1/50)^n 0.9908609696443849
+pivots 2 ratio to (1/50)^n 0.9824277078256267
+pivots 3 ratio to (1/50)^n 0.9747955018327192
+pivots 4 ratio to (1/50)^n 0.9680767711171877
+all nonzero balanced coefficients checked
+projective rank counts 1 [(2, 4), (4, 4)]
+projective rank counts 2 [(2, 56), (4, 280)]
+projective rank counts 3 [(2, 404), (3, 456), (4, 6588)]
+projective rank counts 4 [(2, 1584), (3, 8624), (4, 92272)]
+incidences 0.0004642412244897959 0.0010268332666727405 0.0035106321405591096 0.000349940642766035 0.002026160911644074 3.21143944153315e-05
+errors 0.0 0.0 0.17787590653061225 8.452548495517492 494.99011702443727

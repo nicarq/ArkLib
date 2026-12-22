@@ -1,0 +1,11 @@
+checked (1, True, True) 908 536 963
+checked (1, True, False) 797 430 776
+checked (1, False, False) 649 339 614
+checked (1, False, True) 778 462 833
+checked (2, True, True) 1061 637 1143
+checked (2, True, False) 950 531 956
+checked (2, False, False) 665 356 645
+checked (2, False, True) 794 479 863
+rates 224
+geometry {(False, 1): 148171511202, (False, 2): 146361760135, (True, 2): 154111910501}
+joint ppb 11832063256

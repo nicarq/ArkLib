@@ -2,13 +2,34 @@
 
 For every admitted table and ordinary query fixed before the
 [shared ideal setup](../historymass/README.md#experiment), the
-[joint column calculation](columns.md) gives
-$\mathbb E[1_{R_2}D]\le 12.328955858$ under the existing local image
+[quotient window calculation](quotient/README.md) gives
+$\mathbb E[1_{R_2}D]\le 11.814468762$ under the existing local image
 comparisons. It imposes no rank, activity, period or support test on
 the request. This is a loose bound on a charge that can exceed one.
 The [L3 diagnostic](../residualrank/response.md#integrating-the-test)
 leaves **0.000100309** for the response and two image terms together.
 That target remains open.
+
+## Where smaller bounds hold
+
+All entries use the original charge, in probability units. Only the first row of this table also quotes a joint L3 result here.
+
+| Fixed condition | Upper bound on $\mathbb E[1_{R_2}D]$ |
+|---|---:|
+| [Both field ranks preserved on columns 1408 through 2559, deficits totaling at most 47](sixth/README.md) | 0.000046657 |
+| [The listed periods, signs and anchored repetitions](spread/README.md) | 0.000062060 |
+| [Total rank deficit at most 19](priced/README.md) | 0.190177556 |
+| [Total rank deficit at most 47](priced/README.md) | 0.251418917 |
+| [Five late blocks under the local tests](windows/local.md) | 0.392506520 |
+| [Four late blocks under the local tests](windows/local.md) | 0.584097901 |
+
+The [first result](sixth/README.md) gives $\Pr[H_3]\le0.003751499$ with [the separate image comparison](../repairclass/README.md). It combines [late and early projections](basis/projections.md), [low and carried cells](basis/cells.md), [the fixed-prefix moment estimates](edge/README.md) and [paired frequencies](sixth/paired.md). The last four rows use [the cap and moment calculation](priced/README.md) without assuming tail rank preservation. The [uniform window comparisons](tape/result.md) give other local laws on the reused setup. The [single-cell bound](dependent/powers.md) allows arbitrary dependencies among the active images.
+
+## Alternative tests and their limits
+
+The [weighted event for two polynomial choices](weighted/README.md) exceeds the proposed 8,078-billionths cutoff on fixed admitted families even with the original guards. This rules out those sufficient tests as universal estimates. [The constant input](constant.md) illustrates why a large comparison score gives no lower bound on the response cost.
+
+[The survival representation](walk/README.md) expresses the charge through a sequence of whole proposals at the same prefix. Its probability under unrestricted sampling remains to be bounded.
 
 [Averaging whole proposals at one prefix](averages.md) gives a
 decreasing sequence of upper bounds for this same expectation.
@@ -38,9 +59,13 @@ and retry rules remain unchanged.
 | 12.355084543 | Reached expectation | [The activation and expected shortfall of whole groups](activation.md) |
 | 12.349861986 | Reached expectation | [Root support and free setup entries in block 15](support.md) |
 | 12.328955858 | Reached expectation | [Joint prices for selected cells in each physical column](columns.md) |
+| 11.893411201 | Reached expectation | [Joint price of low, carried and high energies](coupled/README.md) |
+| 11.832063256 | Reached expectation | [Row residues and parity counts](narrow/README.md) |
+| 11.816314924 | Reached expectation | [Last T1 row and the quotient window](lastrow/README.md) |
+| 11.814468762 | Reached expectation | [Two quotient windows and earlier comparisons](quotient/README.md) |
 
 The expectation uses the original reached mass, without dividing by
-the chance of reaching L2. The last four lines require the prior local
+the chance of reaching L2. The expected bounds use their stated local
 designation and observation rules. They do not permit selecting the
 split images after observing their prices. [Exact arithmetic](slope.log)
 checks the finite grids. [PhysicalCap.scaled](pool/modules/PhysicalCap.lean)

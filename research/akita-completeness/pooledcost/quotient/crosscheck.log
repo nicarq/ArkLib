@@ -1,0 +1,3 @@
+T0 scalar order and packing verified
+full False direct placement checks 43008 before singleton refinement (6178112, 103, 5, True, -1)
+full True direct placement checks 36372 before singleton refinement (7726960, 263, 3, False, 3)

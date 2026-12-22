@@ -1,0 +1,9 @@
+eight active slices False scenarios 122880 minimum gain, i, r, free, extra (5886192, 103, 5, True, -1)
+free False (6863904, 970, 3, False, -1)
+free True (5886192, 103, 5, True, -1)
+eight active slices True scenarios 103920 minimum gain, i, r, free, extra (6244656, 359, 0, True, 5)
+free False (6969360, 266, 3, False, 3)
+free True (6244656, 359, 0, True, 5)
+gain 5886192 error 386 raw 8794258 selected 8794259
+selected per pair 17177
+coarse density 8823200

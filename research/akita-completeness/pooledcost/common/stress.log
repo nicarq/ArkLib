@@ -1,0 +1,48 @@
+6 0 Y mean,max, U max R max 18501 21369 99688 105641
+6 0 column [(1200, 1201)]
+6 0 T1 [(1200, 1201)]
+6 0 unrestricted [(1200, 1201)]
+6 1 Y mean,max, U max R max 18572 21484 99688 105641
+6 1 column [(1200, 1201)]
+6 1 T1 [(1200, 1201)]
+6 1 unrestricted [(1200, 1201)]
+6 2 Y mean,max, U max R max 18502 21495 99688 105641
+6 2 column [(1200, 1201)]
+6 2 T1 [(1200, 1201)]
+6 2 unrestricted [(1200, 1201)]
+6 3 Y mean,max, U max R max 18593 20864 99688 105641
+6 3 column [(1200, 1201)]
+6 3 T1 [(1200, 1201)]
+6 3 unrestricted [(1200, 1201)]
+17 0 Y mean,max, U max R max 18913 21346 134902 140364
+17 0 column [(1200, 1201)]
+17 0 T1 [(1200, 1201)]
+17 0 unrestricted [(1200, 1201)]
+17 1 Y mean,max, U max R max 18839 21587 134902 140364
+17 1 column [(1200, 1201)]
+17 1 T1 [(1200, 1201)]
+17 1 unrestricted [(1200, 1201)]
+17 2 Y mean,max, U max R max 18864 21316 134902 140364
+17 2 column [(1200, 1201)]
+17 2 T1 [(1200, 1201)]
+17 2 unrestricted [(1200, 1201)]
+17 3 Y mean,max, U max R max 18858 21422 134902 140364
+17 3 column [(1200, 1201)]
+17 3 T1 [(1200, 1201)]
+17 3 unrestricted [(1200, 1201)]
+56 0 Y mean,max, U max R max 19139 21410 160496 163281
+56 0 column [(1200, 1201)]
+56 0 T1 [(1200, 1201)]
+56 0 unrestricted [(1200, 1201)]
+56 1 Y mean,max, U max R max 19185 21242 160496 163281
+56 1 column [(1200, 1201)]
+56 1 T1 [(1200, 1201)]
+56 1 unrestricted [(1200, 1201)]
+56 2 Y mean,max, U max R max 19164 21648 160496 163281
+56 2 column [(1200, 1201)]
+56 2 T1 [(1200, 1201)]
+56 2 unrestricted [(1200, 1201)]
+56 3 Y mean,max, U max R max 19146 21996 160496 163281
+56 3 column [(1200, 1201)]
+56 3 T1 [(1200, 1201)]
+56 3 unrestricted [(1200, 1201)]

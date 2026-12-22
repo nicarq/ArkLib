@@ -1,0 +1,28 @@
+cut 32 [8202, 7979, 7319, 6250, 4844, 3242, 1681, 704, 0]
+raw then reached mean/norm in ppm 37311 192715 37434 193032
+raw then reached mean/norm in ppm 81852 286097 82121 286567
+raw then reached mean/norm in ppm 165353 406636 165897 407304
+cut 40 [7683, 7461, 6811, 5775, 4435, 2940, 1511, 704, 0]
+raw then reached mean/norm in ppm 37800 192726 37924 193043
+raw then reached mean/norm in ppm 81852 286097 82121 286567
+raw then reached mean/norm in ppm 165353 406636 165897 407304
+cut 48 [7257, 7036, 6398, 5393, 4114, 2709, 1384, 704, 0]
+raw then reached mean/norm in ppm 40087 192796 40219 193113
+raw then reached mean/norm in ppm 81852 286097 82121 286567
+raw then reached mean/norm in ppm 165353 406636 165897 407304
+cut 56 [6901, 6682, 6054, 5080, 3855, 2525, 1285, 0]
+raw then reached mean/norm in ppm 44394 193173 44540 193491
+raw then reached mean/norm in ppm 81852 286097 82121 286567
+raw then reached mean/norm in ppm 165353 406636 165897 407304
+cut 64 [6600, 6382, 5765, 4818, 3640, 2375, 1204, 0]
+raw then reached mean/norm in ppm 54530 194680 54710 195000
+raw then reached mean/norm in ppm 83613 286097 83888 286567
+raw then reached mean/norm in ppm 165437 406636 165982 407304
+cut 72 [6344, 6127, 5520, 4597, 3461, 2250, 1138, 0]
+raw then reached mean/norm in ppm 74738 198269 74984 198595
+raw then reached mean/norm in ppm 100856 286765 101188 287236
+raw then reached mean/norm in ppm 175996 406755 176575 407424
+cut 80 [6125, 5909, 5310, 4409, 3308, 2145, 1082, 0]
+raw then reached mean/norm in ppm 96162 204010 96478 204346
+raw then reached mean/norm in ppm 124512 289545 124922 290021
+raw then reached mean/norm in ppm 196285 408045 196931 408716

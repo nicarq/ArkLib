@@ -1,0 +1,13 @@
+W, probability limit reached ppb, raw ppb
+0.154866521818779 8105.777777777777 8079.189166231709
+early selection sufficient raw billionths 8102
+minimum n, uniform 1/sqrt(n) coefficient 100000 0.12409144311576499
+minimum n, uniform 1/sqrt(n) coefficient 500000 0.12367081362120677
+minimum n, uniform 1/sqrt(n) coefficient 1000000 0.12361823619687295
+minimum n, uniform 1/sqrt(n) coefficient 1500000 0.12360071042379271
+first n sufficient for 100309 ppb width by final coefficient 1518316
+n, width ppb, work below diagnostic, refined work 1518316 100309 44.148 39.542
+n, width ppb, work below diagnostic, refined work 2097152 85351 54.245 48.548
+n, width ppb, work below diagnostic, refined work 4194304 60352 86.258 77.53
+n, width ppb, work below diagnostic, refined work 16777216 30176 239.511 220.434
+n, width ppb, work below diagnostic, refined work 268435456 7544 2586.953 2505.784

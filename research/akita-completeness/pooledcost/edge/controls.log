@@ -1,0 +1,7 @@
+independent binary recursion: 24022 support endpoints and all 16 histograms
+toy sign sum equals cycle expansion for power 2 {(2,): 2}
+toy sign sum equals cycle expansion for power 3 {(3,): 8}
+toy sign sum equals cycle expansion for power 4 {(2, 2): 12, (4,): 48}
+toy sign sum equals cycle expansion for power 5 {(3, 2): 160, (5,): 384}
+toy sign sum equals cycle expansion for power 6 {(2, 2, 2): 120, (4, 2): 1440, (3, 3): 640, (6,): 3840}
+packing, diagonal and 65536 weighted signed rotation identities checked

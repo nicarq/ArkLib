@@ -1,0 +1,17 @@
+source offsets and locked statement verified
+channels 1024 single starts [68, 69, 70, 71, 72, 73, 74, 75, 76]
+first pairs {(24, 26): 128, (24, 27): 212, (24, 25): 172} sets 9
+all row sets [(68, 69, 72, 73, 92, 93, 96, 97), (68, 70, 72, 74, 76, 78, 80, 82), (68, 71, 72, 75, 84, 87, 88, 91), (69, 70, 73, 74, 93, 94, 97, 98), (69, 71, 73, 75, 77, 79, 81, 83), (69, 72, 73, 76, 85, 88, 89, 92), (70, 71, 74, 75, 94, 95, 98, 99), (70, 72, 74, 76, 78, 80, 82, 84), (71, 72, 75, 76, 95, 96, 99, 100)]
+row condition automatic with at most 20 missing input labels
+3x3 minor resultants over Fq after translation 2025
+support 1 has 10 unused phases and no nontrivial translation
+support 2 has 9 unused phases and no nontrivial translation
+support 3 has 8 unused phases and no nontrivial translation
+support 4 has 7 unused phases and no nontrivial translation
+support 5 has 6 unused phases and no nontrivial translation
+support 6 has 5 unused phases and no nontrivial translation
+support 7 has 4 unused phases and no nontrivial translation
+support 8 has 3 unused phases and no nontrivial translation
+signed False rows 8 bias*2^ 16896 1.0000354057861747 TV*2^512 0.5000118018590832 grid 1.0000236037181665
+signed True rows 5 bias*2^ 10752 1.0000354057861747 TV*2^512 0.5000140147386736 grid 1.0000147522585654
+8 signed projected digit windows TV * 2^169 0.6781960493317988

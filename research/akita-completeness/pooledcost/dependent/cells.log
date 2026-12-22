@@ -1,0 +1,11 @@
+columns, active capacity, slots with a top and slots without 256 44 32 12
+slots, bits for orders 2,4,8,16 and combined 28 55 111 89 6 6
+slots, bits for orders 2,4,8,16 and combined 29 55 111 92 9 9
+slots, bits for orders 2,4,8,16 and combined 30 55 111 95 12 12
+slots, bits for orders 2,4,8,16 and combined 32 55 112 100 17 17
+slots, bits for orders 2,4,8,16 and combined 34 55 112 106 25 25
+slots, bits for orders 2,4,8,16 and combined 36 55 112 111 32 32
+slots, bits for orders 2,4,8,16 and combined 38 55 112 116 38 38
+slots, bits for orders 2,4,8,16 and combined 40 55 112 121 44 44
+slots, bits for orders 2,4,8,16 and combined 42 55 112 125 50 50
+slots, bits for orders 2,4,8,16 and combined 44 55 112 128 55 55

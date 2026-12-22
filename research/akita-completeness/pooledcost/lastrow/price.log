@@ -1,0 +1,18 @@
+largest basic slope, rounded common slope 712260113/50 14246000
+at least three residues 99403674103
+all slices, residues mod 4 and 8, cost, A, row mod 64, slice, edge
+False 1 1 142527600534 (5,) 15 2 153
+False 1 2 143291765947 (1, 5) 38 0 152
+False 2 2 145587260024 (3, 5) 15 5 153
+False 2 3 134241500985 (0, 3, 4) 61 7 153
+False 2 4 120443860923 (0, 3, 4, 7) 14 7 153
+True 1 2 140711690463 (1, 5) 4 1 153
+True 2 2 140955543606 (2, 5) 48 7 153
+True 2 3 132671477763 (1, 4, 5) 1 1 153
+True 2 4 120919258147 (0, 1, 4, 5) 13 3 153
+T1 per-cell exceptions scaled by 10^18 343 451
+quotient channels, total energy error in millionths, price error 0 341 4853
+quotient channels, total energy error in millionths, price error 16 4849307 69083220
+quotient channels, total energy error in millionths, price error 128 38792068 552631789
+ratio, fee, integrated error, response in billionths 1000421/1000000 145656343244 207743766689 11816475244
+ratio, fee, integrated error, response in billionths 5000000001/5000000000 145656343244 207656343410 11816314924

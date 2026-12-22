@@ -1,0 +1,17 @@
+verified all forward packed layouts, 7680 mask and channel pairs, 4096 balanced triples
+verified interval maxima 0 1434 1722
+verified interval maxima 1 1148 1722
+verified interval maxima 2 1435 1722
+verified interval maxima 3 1434 1722
+residues, T1 available, thresholds, max micro-ppm 1 True [17297, 17335, 20051, 20049] 1479946424
+residues, T1 available, thresholds, max micro-ppm 1 False [17635, 17676, 20656, 20655] 1479812508
+residues, T1 available, thresholds, max micro-ppm 2 True [17194, 17233, 19831, 19829] 1479593043
+residues, T1 available, thresholds, max micro-ppm 2 False [17568, 17606, 20499, 20498] 1479888534
+residues, T1 available, thresholds, max micro-ppm 3 True [17142, 17183, 19727, 19724] 1479138638
+residues, T1 available, thresholds, max micro-ppm 3 False [17522, 17560, 20397, 20395] 1479580372
+residues, T1 available, thresholds, max micro-ppm 4 True [17094, 17137, 19646, 19643] 1479150664
+overflow upper 1 18338
+overflow upper 2 382
+overflow upper 3 54676
+overflow upper 4 0
+exception in ppb 0.215081928 price ppb ceiling 3 rate 12415777081

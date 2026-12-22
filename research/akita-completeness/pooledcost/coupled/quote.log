@@ -1,0 +1,22 @@
+price classes 224
+all slices, residues, layouts, highest, windows, i, start False 1 1024 187551327903 (0,) 4 153
+all slices, residues, layouts, highest, windows, i, start False 2 3072 150534070071 (0, 6) 4 153
+all slices, residues, layouts, highest, windows, i, start False 3 4096 98574260651 (0, 2, 7) 20 153
+all slices, residues, layouts, highest, windows, i, start False 4 2048 23135163456 (0, 5, 6, 7) 37 152
+all slices, residues, layouts, highest, windows, i, start True 1 256 179212774414 (3, 7) 8 153
+all slices, residues, layouts, highest, windows, i, start True 2 1536 153524357395 (0, 7) 8 153
+all slices, residues, layouts, highest, windows, i, start True 3 2048 99403674103 (0, 2, 7) 20 153
+all slices, residues, layouts, highest, windows, i, start True 4 1024 22883722619 (0, 5, 6, 7) 37 153
+maximum cost and layout floor 187551327903 -7813954196
+marks, reference, mean error in 10^-9, second error in 10^-6, raw mass in 10^-12 176 4 1734790 16629482 122964245
+marks, reference, mean error in 10^-9, second error in 10^-6, raw mass in 10^-12 512 -1 193 11369 124
+residues, active window, U, R, h, s, k 1 True 594360 3729168 1061 637 1143
+residues, active window, U, R, h, s, k 1 False 387072 2804376 794 479 863
+residues, active window, U, R, h, s, k 2 True 644312 4117096 1125 703 1261
+residues, active window, U, R, h, s, k 2 False 422912 3091096 840 528 950
+residues, active window, U, R, h, s, k 3 True 667608 4303464 1155 735 1317
+residues, active window, U, R, h, s, k 3 False 446208 3277464 870 560 1006
+residues, active window, U, R, h, s, k 4 True 694488 4425000 1190 756 1354
+T1 per-cell exceptions scaled by 10^18 343 451
+selected exceptional mass in 10^-12 123016351
+k, b, ceiling in billionths 129953488549/2 24438934563 11893411201

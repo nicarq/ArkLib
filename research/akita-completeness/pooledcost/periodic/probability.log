@@ -1,0 +1,20 @@
+L0 general 0.00327928252256
+L0 constant 7.89804339413e-08
+L0 at one 0
+L1 general 1.47852480634e-09
+remaining stops 6.31088779341e-30
+whole, previous 509242680720 509958579976
+guard norm 2 0.070690899525
+guard norm 24 0.216699009847
+guard whole exclusion 1.46326025271e-16
+guard split exclusion 4.75970353636e-16
+general guard exclusion with all reserves 0.0032792840079
+constant guard exclusion with all reserves 8.0465778237e-08
+ones guard exclusion with all reserves 1.48534429574e-09
+selected guard exclusion with all reserves 6.81948940355e-12
+pairs absolute moments (Fraction(123377, 500), Fraction(189147233, 250), Fraction(127517408989, 200), Fraction(2006558777735733, 1000))
+pairs signed second and fourth 7156118391/10000 3956746336398501/2500
+pairs removed 6573/1000000000 shift 1057913800456627244384/4755591509257307 lower billionths 944433193
+triple absolute moments (Fraction(28898, 125), Fraction(361815341, 500), Fraction(528426630707, 1000), Fraction(832881123829451, 500))
+triple signed second and fourth 1754506097/2500 932353249064964/625
+triple removed 81/31250000000 shift 5902492776693082486464/21083319955370897 lower billionths 948728258

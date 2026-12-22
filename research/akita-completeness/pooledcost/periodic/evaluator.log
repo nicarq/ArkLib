@@ -1,0 +1,9 @@
+one reach True pass True enabled True x 0.007689017335342048 V 494009003678 Y range 17198 21959 guarded max True T 3701.5971286391577 bill 110557503690 P 0
+same reach True pass True enabled True x 0.007689017335342048 V 494009003678 Y range 17198 21959 guarded max True T 3701.5971286391577 bill 110557503690 P 0
+other reach True pass True enabled True x 0.007689017335342048 V 494009003678 Y range 16873 21073 guarded max True T 3539.5289569659317 bill 108622863347 P 0
+mask reach True pass True enabled True x 0.007689017335342048 V 494009003678 Y range 16873 21073 guarded max True T 3539.5289569659317 bill 108683764972 P 0
+tensor reach False pass False enabled True x 0.007689017335342048 V 494009003678 Y range 17198 21959 guarded max False T 0.0 bill 0 P 0
+stopped stopped before L2
+full reach True pass True enabled True x -0.0038948825032733376 V 490748600366 Y range 16754 21656 guarded max True T 3919.7445284947144 bill 107937258536 P 0
+empty reach True pass True enabled True x 0.0 V 7726610880 Y range 0 0 guarded max False T 0.5910454662269726 bill 0 P 0
+PASS exact reference and branch tests

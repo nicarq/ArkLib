@@ -1,0 +1,25 @@
+(False, False) 274176 1983024 649 339 614
+(True, True) 475216 3134816 908 536 963
+(True, False) 388976 2515024 797 430 776
+(False, True) 374528 2704024 778 462 833
+(False, False) 286720 2083376 665 356 645
+(True, True) 594360 3729168 1061 637 1143
+(True, False) 508120 3109376 950 531 956
+(False, True) 387072 2804376 794 479 863
+(False, 1) (148171511202, 0, 4, 153)
+(False, 2) (146361760135, 0, 62, 153)
+(True, 2) (154111910501, 3, 8, 153)
+marks, reference, mean error in 10^-9, second error in 10^-6, raw mass in 10^-12 176 4 1734790 16629482 122964245
+marks, reference, mean error in 10^-9, second error in 10^-6, raw mass in 10^-12 512 -1 193 11369 124
+residues, active window, U, R, h, s, k 1 True 594360 3729168 1061 637 1143
+residues, active window, U, R, h, s, k 1 False 387072 2804376 794 479 863
+residues, active window, U, R, h, s, k 2 True 644312 4117096 1125 703 1261
+residues, active window, U, R, h, s, k 2 False 422912 3091096 840 528 950
+residues, active window, U, R, h, s, k 3 True 667608 4303464 1155 735 1317
+residues, active window, U, R, h, s, k 3 False 446208 3277464 870 560 1006
+residues, active window, U, R, h, s, k 4 True 694488 4425000 1190 756 1354
+T1 per-cell exceptions scaled by 10^18 343 451
+selected exceptional mass in 10^-12 123016351
+price ceiling, floor, error 154111910501 -7813954196 162057981102
+unrestricted charge ppb 11832063256
+conditional charge ppb 2724124496

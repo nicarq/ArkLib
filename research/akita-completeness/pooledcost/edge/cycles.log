@@ -1,0 +1,18 @@
+cycles (2,) pairings 2 patterns 3 maximum 0.9606855827
+even-cycle bound 2 0.9606855827 maximizer ((0, 1), (0, 1))
+cycles (3,) pairings 8 patterns 12 maximum 0.6658562013
+cycles (4,) pairings 48 patterns 60 maximum 0.4673177146
+cycles (2, 2) pairings 12 patterns 60 maximum 0.9229174037
+even-cycle bound 4 8.3070604869 maximizer ((0, 1, 2, 3), (0, 1, 2, 3))
+cycles (5,) pairings 384 patterns 357 maximum 0.3214220528
+cycles (3, 2) pairings 160 patterns 357 maximum 0.6408592054
+cycles (6,) pairings 3840 patterns 2449 maximum 0.2357168507
+cycles (4, 2) pairings 1440 patterns 2449 maximum 0.4560923516
+cycles (2, 2, 2) pairings 120 patterns 2449 maximum 0.8866346310
+even-cycle bound 6 199.7592332581 maximizer ((0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 0, 0))
+cycles (3, 3) pairings 640 patterns 2449 maximum 0.4434038085
+moment 2 0.9606855827 root 0.9801456946
+moment 3 1.8833257408 root 1.2349285017
+moment 4 8.3070604869 root 1.6977034968
+moment 5 39.9450880585 root 2.0907046086
+moment 6 235.2315379347 root 2.4845586782

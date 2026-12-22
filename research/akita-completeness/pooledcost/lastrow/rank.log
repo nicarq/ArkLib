@@ -1,0 +1,6 @@
+slots, leading live row residues (153, 169) [2, 7, 5, 2, 0, 5, 3, 0]
+slots, leading live row residues (171, 183) [2, 7, 5, 2, 0, 5, 3, 0]
+T1 cells, word windows 128 16
+size, slice cap, degree bits, strict margins at rank 0, rank >=1, union of 16 17 8 1208 2499 203 199
+size, slice cap, degree bits, strict margins at rank 0, rank >=1, union of 16 13 4 1159 1524 248 244
+size, slice cap, degree bits, strict margins at rank 0, rank >=1, union of 16 17 4 1208 2499 1223 1219

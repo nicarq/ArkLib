@@ -1,0 +1,21 @@
+All positions and ten omissions in the four-shift calculation
+Forward scan of every S2 address, 27 rows and 512 columns
+Height, norm, opening sign and guard envelopes
+Centered powers through six in the half-shift cosine basis
+Directed Taylor bounds for 128 frequencies at every grouped load
+Unfolded frequency pairs at selected labels for all 186 loads and orders
+convex minorants for four bands
+Reverse tariff scan 0 18696242
+Reverse tariff scan 1 19749617
+Reverse tariff scan 2 19156401
+Reverse tariff scan 3 19170841
+dynamic program agrees 5500
+dynamic program agrees 5750
+dynamic program agrees 6000
+dynamic program agrees 6250
+dynamic program agrees 6500
+dynamic program agrees 6750
+dynamic program agrees 7000
+dynamic program agrees 7500
+dynamic program agrees 8500
+dynamic program agrees 14336
