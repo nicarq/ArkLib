@@ -29,6 +29,71 @@ EXACT = {
 }
 FINAL = {
     **EXACT,
+    "AffineMaskBudget.select": (
+        "∀ {I : Type} [DecidableEq I] (U : Finset I) (K D : Finset I → ℕ) (h : I → ℕ), U.card "
+        "= 44 → K U ≤ 64 → D U ≤ 2047 → ∑ i ∈ U, 4 * (h i - 14) ≤ 64 → Monotone K → Monotone D "
+        "→ ∃ S ⊆ U, S.Nonempty ∧ ∀ i ∈ S, ∀ (g rank : ℕ), 3057 ≤ g → g ≤ rank + 32 * h i + 10 "
+        "* (128 * (K S - K (S.erase i)) + (D S - D (S.erase i))) → 2 ≤ S.card ∧ 2720008 ≤ rank "
+        "* AffineMaskBudget.gain S.card"
+    ),
+    "AffineMaskRows.parallelogram": (
+        "∀ {A : Type} [AddCommGroup A] [Fintype A] (p : A → ℝ), (∀ (a : A), 0 ≤ p a) → ∑ a, p "
+        "a = 1 → (∀ (a b : A), p a = p b) → ∀ (f tilt : A → ℂ), (∀ (h : A), ∃ c, "
+        "PrefixPhase.power c = 1 ∧ ∀ (x : A), AffineMaskRows.derivative tilt h x = c) → "
+        "PrefixPhase.power (PrefixPhase.avg p fun x => f x * tilt x) ^ 2 ≤ ∑ h, p h * "
+        "PrefixPhase.power (PrefixPhase.avg p (AffineMaskRows.derivative f h))"
+    ),
+    "AffineMaskRows.rows": (
+        "∀ {I : Type} [DecidableEq I] (cost : Finset I → ℕ) (price : ℕ → ℕ) (U : Finset I), "
+        "cost U < ∑ j ∈ Finset.range U.card, price (j + 1) → ∃ S ⊆ U, S.Nonempty ∧ ∀ i ∈ S, "
+        "cost S < cost (S.erase i) + price S.card"
+    ),
+    "AffineMaskRows.eliminate": (
+        "∀ {F V E W : Type} [Field F] [AddCommGroup V] [_root_.Module F V] [AddCommGroup E] "
+        "[_root_.Module F E] [FiniteDimensional F E] [AddCommGroup W] [_root_.Module F W] "
+        "[FiniteDimensional F W] (Γ : Submodule F V) (allRows : V →ₗ[F] E) (pivots : E →ₗ[F] "
+        "W), Module.finrank F ↥(Submodule.map allRows Γ) ≤ Module.finrank F ↥(Submodule.map "
+        "allRows Γ ⊓ pivots.ker) + Module.finrank F W"
+    ),
+    "BoundaryShift.cokernel": (
+        "∀ {F B Q : Type} [Field F] [AddCommGroup B] [_root_.Module F B] [AddCommGroup Q] "
+        "[_root_.Module F Q] [FiniteDimensional F Q] (b : B →ₗ[F] Q) (Y : Q →ₗ[F] Q) (D : B "
+        "→ₗ[F] B) (low : Submodule F B), D.range ≤ low → (∀ (x : B), b x = -(b (D x) + Y (b (D "
+        "x)))) → (∀ (S : Submodule F Q), b.range ≤ S → (∀ y ∈ S, Y y ∈ S) → S = ⊤) → "
+        "Submodule.map b low = ⊤"
+    ),
+    "BoundaryShift.absorb": (
+        "∀ {F B Q : Type} [Field F] [AddCommGroup B] [_root_.Module F B] [AddCommGroup Q] "
+        "[_root_.Module F Q] [FiniteDimensional F Q] [FiniteDimensional F B] (f : B →ₗ[F] Q) "
+        "(S : Submodule F B) (W : Submodule F Q), Module.finrank F B = Module.finrank F Q → "
+        "f.range ⊔ W = ⊤ → Submodule.map f S ≤ W → Module.finrank F ↥S ≤ Module.finrank F ↥W"
+    ),
+    "BoundaryShift.blockSix": (
+        "∀ (z overlap common rank : ℕ), z ≤ 17408 → 128 * overlap + z ≤ 32768 → common ≤ z + "
+        "704 + overlap + 320 → 8 * (21 * 256) ≤ 8 * rank + common → 3057 ≤ rank"
+    ),
+    "ScaledLine.support": (
+        "∀ {n : ℕ} (w v e f : Fin n → ℚ) (l m a b r c p α : ℚ), 0 ≤ m → m ≤ 44 → 0 ≤ α → α ≤ 1 "
+        "→ ∑ i, w i ≤ 1 → l + m * α * a ≤ p → c ≤ ∑ i, (v i + e i) → (∀ (i : Fin n), 0 ≤ e i) "
+        "→ (∀ (i : Fin n), w i * (l + m * α * a) + m * α * v i ≤ f i) → l + m * (α * (b + c + "
+        "r)) ≤ p * (1 - ∑ i, w i) + ∑ i, (f i + 44 * e i) + 44 * α * max 0 (b + r - a)"
+    ),
+    "ScaledLine.eight": (
+        "∀ (joint x y : ℚ), 10 ^ 9 * x ≤ 548724 → 10 ^ 9 * y ≤ 333996 → joint ≤ 2307 / 10 ^ 9 "
+        "+ 200 / 199 * (1 / 65536 + x + y) → 10 ^ 9 * joint ≤ 904799"
+    ),
+    "ScaledLine.seven": (
+        "∀ (joint x y : ℚ), 10 ^ 9 * x ≤ 548724 → 10 ^ 9 * y ≤ 311648 → joint ≤ 2307 / 10 ^ 9 "
+        "+ 200 / 199 * (1 / 65536 + x + y) → 10 ^ 9 * joint ≤ 882338"
+    ),
+    "RetryIntervals.endpoints": (
+        "∀ (l u p g h d : ℝ), 0 < l → l < u → l ≤ p → p ≤ u → 0 ≤ g → l * h ≤ d + g * Real.log "
+        "l → u * h ≤ d + g * Real.log u → p * h ≤ d + g * Real.log p"
+    ),
+    "RetryIntervals.combine": (
+        "∀ (p δ outside cost unit : ℝ), 0 < unit → p ≤ δ + outside → 0 ≤ δ → 0 ≤ cost → (δ < p "
+        "→ p * unit ≤ cost) → p ≤ δ + min outside (cost / unit)"
+    ),
     "SquareTangent.tangent": (
         "∀ (a b c d x t m : ℚ), 0 < SquareTangent.cubic a b c d t → 0 < m → 0 ≤ d → m * "
         "SquareTangent.cubic a b c d t = 40 * (b + 2 * c * t + 3 * d * t ^ 2) → 0 ≤ c + d * (3 "

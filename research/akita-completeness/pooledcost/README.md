@@ -10,7 +10,11 @@ The [L3 diagnostic](../residualrank/response.md#integrating-the-test)
 leaves **0.000100309** for the response and two image terms together.
 That target remains open.
 
+The [affine row argument](affine/README.md) and a polynomial for the scaled image score give an L3 exhaustion bound of **.000904799** with total rank deficit at most eight. Through seven the bound is **.000882338**. Neither row needs an extra local rank or energy condition.
+
 [The high-pair estimate](highpair/README.md) bounds L3 exhaustion jointly with a union of [five observed energy tests](balanced/README.md#what-to-measure) by **0.000060952**. It keeps all 4,096 attempts at the same history and applies all image costs together. With the thresholds raised by 1,187 the bound is **0.002010466**. A raw expectation at most **0.001978753** for the [remaining charge](highpair/retry.md#what-remains-outside-the-tests) would suffice for 0.004. We have no such estimate on all inputs.
+
+The [combined column calculation](combined/README.md) uses signed sums of the actual 102 remaining image energies and the response. It adds 26 tests at the same joint cost. The [seven point intervals](combined/point.md) allow twelve sufficient moments to be evaluated before the point, using either a complete vector of 512 columns or one uniform column. These sufficient bounds remain open.
 
 [A test on one proposal](proposal/README.md) keeps the actual response and the 102 remaining image scores together. The joint exhaustion bound on that test is **.000483687** at cutoff .250. The unresolved requirement can now be expressed as one raw event, with mass at most **.003497259** sufficient. The [covered tail calculation](proposal/tail.md) pays for the other 198 images.
 

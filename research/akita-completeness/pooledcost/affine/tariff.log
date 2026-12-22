@@ -1,0 +1,19 @@
+counts 0 0 0 0 0 0 0 0 0 1
+counts 1 0 0 0 0 0 0 2 2 2
+counts 2 0 0 0 0 0 0 0 0 1
+counts 3 0 0 0 0 0 0 0 0 1
+counts 4 0 0 0 0 0 0 2 2 2
+counts 5 0 0 0 0 0 0 0 0 1
+counts 6 0 0 0 0 2 3 5 7 10
+counts 7 0 0 0 0 0 0 2 2 2
+counts 8 0 0 0 0 0 2 3 3 4
+counts 9 0 0 0 0 0 3 5 6 8
+counts 10 0 0 0 0 0 0 2 2 2
+counts 11 0 0 0 0 0 0 0 0 1
+cap, profiles, largest number of split images 7 29 9
+payment 7 795 655 798660356 160532 143507 5857 0 1692 62 1 311648 548724 882338
+cap, profiles, largest number of split images 8 58 12
+class, upper quadratic in millionths 1 453700 178175 103603
+class, upper quadratic in millionths 2 444890 221801 189091
+class, upper quadratic in millionths 3 425699 215154 187886
+payment 8 795 655 819860356 166864 152190 8078 4881 1922 63 1 333996 548724 904799

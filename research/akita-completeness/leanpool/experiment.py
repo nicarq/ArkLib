@@ -228,6 +228,8 @@ def lowmarks(work):
 def opening_images(work):
     trial = work / "balanced"
     folders = (
+        "affine",
+        "combined",
         "proposal",
         "population",
         "coverage",
@@ -243,9 +245,11 @@ def opening_images(work):
         "centered",
         "strips",
         "separate",
+        "balanced",
     )
     env = {
         **os.environ,
+        "SRC": str(HERE),
         "PYTHONPATH": os.pathsep.join(str(COST / name) for name in folders),
         "TARIFF": str(work / "prices.json"),
     }
@@ -260,6 +264,8 @@ def opening_images(work):
         ("coverage", ("erased", "partners")),
         ("population", ("finite", "coefficients", "choices")),
         ("proposal", ("cutoffs",)),
+        ("combined", ("columns_paid", "prior")),
+        ("affine", ("wraps", "capacities", "edge_shift", "exhaustive", "tariff")),
     ):
         source = COST / folder
         for name in names:
