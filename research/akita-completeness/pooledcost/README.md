@@ -10,6 +10,8 @@ The [L3 diagnostic](../residualrank/response.md#integrating-the-test)
 leaves **0.000100309** for the response and two image terms together.
 That target remains open. A [finite comparison](capped/comparison.md) shows that the listed scalar constraints still allow a fee above .00177 even when three middle groups are independent. Its law omits physical joint constraints.
 
+[Four differences with localized steps](localsteps/README.md) give **.001128782** through twenty missing ranks, **.000952850** through nineteen and **.000881146** through fifteen. These estimates use local integer shifts in a finite digit calculation. All physical placements qualify within each total deficit.
+
 [Three differences across the other residue classes](grouped/README.md) give an L3 exhaustion bound of **.000977248** through fifteen missing ranks and **.000882998** through ten. The proof combines two estimates of one mask-pair correlation. It also counts the joint image of the ordinary product measurements in the last opening block.
 
 The [208-image calculation](eightrows/README.md) covers ten more scores for every fixed input. The joint bound for L3 exhaustion and the proposal tests is **.000225837**. The [remaining raw expectation](eightrows/tests.md#paying-once) would suffice at **.003753712**. A [second test](eightrows/means.md) uses the original response moment and the positive excess of the 92 remaining scores together. Both estimates remain open.

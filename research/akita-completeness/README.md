@@ -4,6 +4,8 @@ Private research record. The objective is to replace the heuristic about recursi
 
 ## The unrestricted response and openings
 
+[Four differences on correlated rows](pooledcost/localsteps/README.md) give **.001128782** for reaching L3 and exhausting its attempts when the total root rank deficit is at most 20. The estimate is **.000881146** through fifteen. No local restriction on the input is needed.
+
 [Three differences on correlated rows](pooledcost/grouped/README.md) give **.000977248** for reaching L3 and exhausting its attempts when the two root rank deficits total at most 15. Through ten the estimate is **.000882998**. This covers all placements with no local deletion or energy condition. The block 15 substitution step alone permits twenty missing ranks.
 
 The [208-image estimate](pooledcost/eightrows/README.md) reduces the joint bound for L3 exhaustion and the proposal tests to **.000225837**, compared with .000483687 for the earlier tests. For the full event, **.003753712** would suffice for the remaining raw expectation. That estimate is open. The [two-mean calculation](pooledcost/eightrows/means.md) also gives a joint bound of .004 with the remaining 102 scores at most .207850 whenever at least 977 root rows are active, and .297139 with all rows active.

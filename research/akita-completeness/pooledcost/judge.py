@@ -29,6 +29,48 @@ EXACT = {
 }
 FINAL = {
     **EXACT,
+    "FourthAverage.box": (
+        "∀ {U H : Type} [AddCommGroup U] [AddCommGroup H] [Fintype U] [Fintype H] (w : U → ℝ) "
+        "(p : H → ℝ) (f : U → ℂ), (∀ (u : U), 0 ≤ w u) → ∑ u, w u = 1 → (∀ (u v : U), w u = w "
+        "v) → (∀ (i : H), 0 ≤ p i) → ∑ i, p i = 1 → (∀ (i j : H), p i = p j) → ∀ (a b c d : H "
+        "→+ U), PrefixPhase.power (PrefixPhase.avg w f) ^ 8 ≤ ∑ i, p i * ∑ j, p j * ∑ k, p k * "
+        "∑ l, p l * (PrefixPhase.avg w (AffineMaskRows.derivative (AffineMaskRows.derivative "
+        "(AffineMaskRows.derivative (AffineMaskRows.derivative f (a i)) (b j)) (c k)) (d "
+        "l))).re"
+    ),
+    "FourthAverage.localize": (
+        "∀ {U H : Type} [AddCommGroup U] [Fintype U] [Fintype H] (w : U → ℝ) (p : H → ℝ) (f : "
+        "U → ℂ), (∀ (u : U), 0 ≤ w u) → ∑ u, w u = 1 → (∀ (u v : U), w u = w v) → ∑ i, p i = 1 "
+        "→ ∀ (step : H → U), PrefixPhase.power (PrefixPhase.avg w f) ≤ ∑ i, ∑ j, p i * p j * "
+        "(PrefixPhase.avg w (AffineMaskRows.derivative f (step i - step j))).re"
+    ),
+    "LocalStepBudget.mixture": (
+        "∀ (total full first second third d₀ d₁ d₂ d₃ d₄ d₅ d₆ : ℕ), d₀ + d₁ + d₂ + d₃ + d₄ + "
+        "d₅ + d₆ ≤ total → full ≤ d₀ → first ≤ d₁ + d₆ → second ≤ d₂ + d₅ → third ≤ d₃ + d₄ → "
+        "full + first + second + third ≤ total"
+    ),
+    "LocalStepBudget.mixed": (
+        "∀ (a b x y r : ℚ), 0 < a → 0 < b → (a + 3 * b) * r ≤ x + 3 * y → r ≤ a / (a + 3 * b) "
+        "* (x / a) + 3 * b / (a + 3 * b) * (y / b) ∧ a / (a + 3 * b) + 3 * b / (a + 3 * b) = 1"
+    ),
+    "LocalStepBudget.total": (
+        "∑ j ∈ Finset.range 44, GroupedLoss.price 1968 (LocalStepBudget.target 54 (j + 1)) 54 "
+        "(j + 1) = 53702"
+    ),
+    "LocalStepBudget.twenty": (
+        "∀ {I : Type} [DecidableEq I] (rows : Finset I) (cost : Finset I → ℕ) (scale : ℕ), "
+        "rows.card = 44 → Monotone cost → 0 < scale → cost rows ≤ 53307 * scale → ∃ S ⊆ rows, "
+        "S.Nonempty ∧ 108 ≤ 100 * S.card ∧ ∀ i ∈ S, ∀ (r : ℕ), scale * 1968 + cost (S.erase i) "
+        "≤ r + cost S → scale * LocalStepBudget.target 54 S.card ≤ r"
+    ),
+    "LocalStepBudget.restore": (
+        "∀ (v : ℚ), 0 ≤ v → v ≤ max (1 / 2) v ∧ 1 ≤ 2 * max (1 / 2) v ∧ max (1 / 2) v ^ 16 ≤ v "
+        "^ 16 + 1 / 65536"
+    ),
+    "LocalStepBudget.exhaustion": (
+        "∀ (joint x y : ℚ), joint ≤ 2307 / 10 ^ 9 + 200 / 199 * (1 / 65536 + x + y) → 10 ^ 9 * "
+        "x ≤ 707748 → 10 ^ 9 * y ≤ 397835 → 10 ^ 9 * joint ≤ 1128782"
+    ),
     "BitPacketSpan.bounded": (
         "∀ {F I : Type} [Field F] [Fintype I] (p : Polynomial F) (q : I → Polynomial F) (n k : "
         "ℕ), 0 < n → n ≤ k → p.natDegree = n → (∀ (i : I), (q i).natDegree ≤ n) → ∀ (a : "
