@@ -29,6 +29,61 @@ EXACT = {
 }
 FINAL = {
     **EXACT,
+    "BitPacketSpan.bounded": (
+        "∀ {F I : Type} [Field F] [Fintype I] (p : Polynomial F) (q : I → Polynomial F) (n k : "
+        "ℕ), 0 < n → n ≤ k → p.natDegree = n → (∀ (i : I), (q i).natDegree ≤ n) → ∀ (a : "
+        "Polynomial F) (b : I → Polynomial F), p * a + ∑ i, q i * b i = 1 → ∀ (t : Polynomial "
+        "F), t.natDegree ≤ k + n → ∃ x : Polynomial F, ∃ y : I → Polynomial F, x.natDegree ≤ k ∧ (∀ (i : I), (y i).natDegree ≤ k) ∧ "
+        "p * x + ∑ i, q i * y i = t"
+    ),
+    "CappedEnergy.endpoint": (
+        "∀ (K : ℚ → ℚ) (z u cap rate cost : ℚ), 0 < cap → 0 ≤ u → u ≤ cap → cap * K (z + u) ≤ "
+        "(cap - u) * K z + u * K (z + cap) → K z ≤ cost → K (z + cap) - rate * cap ≤ cost → K "
+        "(z + u) ≤ cost + rate * u"
+    ),
+    "CappedEnergy.price": (
+        "∀ {n m d l : ℕ} (w : Raw n) (v : Raw m) (x : Fin d → Fin n → ℚ) (y : Fin d → Fin m → "
+        "ℚ) (e : Fin d → ℚ), SharedError.comparison w v x y e → ∀ (c : ℚ) (t q : Fin l → ℚ), "
+        "(∀ (k : Fin l), 0 ≤ q k) → ∀ (K : ℚ → ℚ) (u : Fin n → ℚ) (cap rate : ℚ), 0 < cap → (∀ "
+        "(i : Fin n), 0 ≤ u i ∧ u i ≤ cap) → (∀ (z b : ℚ), 0 ≤ b → b ≤ cap → cap * K (z + b) ≤ "
+        "(cap - b) * K z + b * K (z + cap)) → (∀ (i : Fin n), max (K (∑ a, x a i)) (K (∑ a, x "
+        "a i + cap) - rate * cap) ≤ AlignedEnergy.bill (fun a => x a i) c t q) → (mean w fun i "
+        "=> K (∑ a, x a i + u i)) ≤ (mean v fun j => AlignedEnergy.bill (fun a => y a j) c t "
+        "q) + (∑ k, q k) * ∑ a, e a + rate * mean w u"
+    ),
+    "EnergyChords.event": (
+        "∀ (p q t m s a b u v c x y e f z : ℚ), 0 ≤ p → 0 ≤ q → 0 ≤ t → t ≤ 1 → m ≤ (1 - t) * "
+        "a + t * b → s ≤ (1 - t) * u + t * v → z ≤ m * p + s * q → 0 ≤ e → 0 ≤ f → min (a * p "
+        "+ u * q) c ≤ x → min (b * p + v * q) c ≤ y → a * p + u * q ≤ c + e → b * p + v * q ≤ "
+        "c + f → z ≤ (1 - t) * x + t * y + ((1 - t) * e + t * f)"
+    ),
+    "EnergyChords.affine_price": (
+        "∀ (x y t s u r b : ℚ), 0 ≤ t → t ≤ 1 → x ≤ b → y ≤ b + r * u → s ≤ (1 - t) * x + t * "
+        "y → s ≤ b + r * (t * u)"
+    ),
+    "MiddleComparison.factor": (
+        "∀ (a b x : ℚ), 0 ≤ a → a ≤ b → a - (b - a) * x - 5 * b * x ^ 2 ≤ multiplier x * (a - "
+        "b * x)"
+    ),
+    "MiddleComparison.lower": (
+        "∀ {n : ℕ} (h : Prefix n) (a b r : ℚ), 0 ≤ a → a ≤ b → 0 ≤ r → a - b * h.xD - r ≤ mean "
+        "h.raw (proposal h) - credit h → gamma / gap * (a - (b - a) * h.xD - 5 * b * h.xD ^ 2 "
+        "- 5 * r) ≤ response h"
+    ),
+    "QuarterSign.mean_sign": (
+        "∀ {n : ℕ} (w : Raw n) (x : Fin n → ℤ) (hit : Fin n → Bool) (flip : Equiv.Perm (Fin "
+        "n)), (∀ (i : Fin n), w.mass (flip i) = w.mass i) → (∀ (i : Fin n), hit i = true → (x "
+        "(flip i) - x i) % 4 = 2) → (mean w fun i => QuarterSign.phase (x i)) ≤ mean w fun i "
+        "=> if hit i = true then 0 else 1"
+    ),
+    "QuarterSign.count": (
+        "∀ (x : Fin 128 → ℤ), ∑ i, QuarterSign.phase (x i) = 128 - ∑ i, QuarterSign.odd (x i) "
+        "- 2 * ∑ i, QuarterSign.twice (x i)"
+    ),
+    "QuarterSign.bound": (
+        "∀ {m n : ℕ} (d : Reached m n), OppositePrice.priced d (39 / 8) 148067920243 → 10 ^ 9 "
+        "* expected d ≤ 11392924065"
+    ),
     "CubeAverage.cube": (
         "∀ {U H : Type} [AddCommGroup U] [AddCommGroup H] [Fintype U] [Fintype H] (w : U → ℝ) "
         "(p : H → ℝ) (f : U → ℂ), (∀ (u : U), 0 ≤ w u) → ∑ u, w u = 1 → (∀ (u v : U), w u = w "

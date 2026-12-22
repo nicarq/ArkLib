@@ -2,13 +2,13 @@
 
 For every admitted table and ordinary query fixed before the
 [shared ideal setup](../historymass/README.md#experiment), the
-[carried and paired low calculation](carried/README.md) gives
-$\mathbb E[1_{R_2}D]\le 11.554208067$ under the existing local image
+[two-sided low component estimate](capped/README.md) gives
+$\mathbb E[1_{R_2}D]\le 11.392924065$ under the existing local image
 comparisons. It imposes no rank, activity, period or support test on
 the request. This is a loose bound on a charge that can exceed one.
 The [L3 diagnostic](../residualrank/response.md#integrating-the-test)
 leaves **0.000100309** for the response and two image terms together.
-That target remains open.
+That target remains open. A [finite comparison](capped/comparison.md) shows that the listed scalar constraints still allow a fee above .00177 even when three middle groups are independent. Its law omits physical joint constraints.
 
 [Three differences across the other residue classes](grouped/README.md) give an L3 exhaustion bound of **.000977248** through fifteen missing ranks and **.000882998** through ten. The proof combines two estimates of one mask-pair correlation. It also counts the joint image of the ordinary product measurements in the last opening block.
 
@@ -96,6 +96,7 @@ and retry rules remain unchanged.
 | 11.816314924 | Reached expectation | [Last T1 row and the quotient window](lastrow/README.md) |
 | 11.814468762 | Reached expectation | [Two quotient windows and earlier comparisons](quotient/README.md) |
 | 11.717307265 | Reached expectation | [Conditional carried energy and four positions](carried/middle.md) |
+| 11.392924065 | Reached expectation | [Capped second low energy and signed count](capped/README.md) |
 | 11.554208067 | Reached expectation | [Opposite positions in the low response](carried/README.md) |
 
 The expectation uses the original reached mass, without dividing by

@@ -117,6 +117,7 @@ def direct(work):
     sides(work)
     higher_moments(work)
     carried(work)
+    capped(work)
     local_prices(work)
     windows(work)
     balanced(work)
@@ -400,6 +401,64 @@ def highpair(work):
     if (trial / "curve.csv").read_bytes() != (source / "curve.csv").read_bytes():
         raise RuntimeError("High pair table differs from the fourth moment bounds")
     print("Replayed the high pair bound and the five energy tests", flush=True)
+
+
+def capped(work):
+    trial = work / "capped"
+    source = COST / "capped"
+    trial.mkdir()
+    modules = (
+        source,
+        COST / "coupled",
+        COST / "carried",
+        COST / "separate",
+        COST / "priced",
+        COST / "sixth",
+        COST / "spread",
+        HERE / "sparsecost",
+        COST / "basis",
+        HERE,
+    )
+    env = {
+        **os.environ,
+        "TMPDIR": str(trial),
+        "SRC": str(HERE),
+        "TARIFF": str(work / "prices.json"),
+        "PYTHONPATH": os.pathsep.join(map(str, modules)),
+    }
+    for name in ("endpoint", "hist", "candidate"):
+        build(trial, source / f"{name}.cpp", name)
+    for name in ("bands.json", "counts.json", "opposite.json"):
+        (trial / name).write_bytes((work / "carried" / name).read_bytes())
+    (trial / "pilot.json").write_bytes((source / "pilot.json").read_bytes())
+    for name in ("count", "span", "endpoints", "certify", "capped_menu", "anglescan"):
+        run(
+            trial,
+            PYTHON,
+            "-B",
+            source / f"{name}.py",
+            output=trial / f"{name}.log",
+            env=env,
+        )
+    for name in (
+        "activity_price",
+        "verify_prices",
+        "verify_angles",
+        "auditspan",
+        "obstruction",
+    ):
+        run(
+            trial,
+            PYTHON,
+            "-B",
+            source / f"{name}.py",
+            expected=source / f"{name}.log",
+            env=env,
+        )
+    print(
+        "Replayed the all-input response charge and the synthetic comparison",
+        flush=True,
+    )
 
 
 def carried(work):
