@@ -230,6 +230,12 @@ def lowmarks(work):
 def opening_images(work):
     trial = work / "balanced"
     folders = (
+        "taper",
+        "maskrank",
+        "jointten",
+        "partials",
+        "fullgroups",
+        "pairgrid",
         "upperdigits",
         "oneequation",
         "freeprefix",
@@ -264,6 +270,32 @@ def opening_images(work):
         "PYTHONPATH": os.pathsep.join(str(COST / name) for name in folders),
         "TARIFF": str(work / "prices.json"),
     }
+    run(
+        trial,
+        PYTHON,
+        "-B",
+        COST / "pairgrid/sparse_orders.py",
+        expected=COST / "pairgrid/sparse_orders.log",
+        env={
+            **env,
+            "PYTHONPATH": os.pathsep.join(
+                str(COST / name) for name in ("dependent", "eightrows")
+            ),
+        },
+    )
+    build(trial, HERE / "frequencies/mass.cpp", "mass")
+    for folder, script in (
+        (HERE / "frequencies", "spectrum"),
+        (COST / "partials", "linear"),
+    ):
+        run(
+            trial,
+            PYTHON,
+            "-B",
+            folder / f"{script}.py",
+            expected=folder / f"{script}.log",
+            env={**env, "PYTHONPATH": str(HERE / "frequencies")},
+        )
     build(trial, COST / "grouped/corners.cpp", "corners")
     run(trial, "./corners", output=trial / "corners.dat")
     build(trial, COST / "upperdigits/topdigits.cpp", "topdigits")
@@ -301,6 +333,12 @@ def opening_images(work):
         ("freeprefix", ("prefix_layout", "prefix_cost")),
         ("oneequation", ("single_count",)),
         ("upperdigits", ("top_rates", "lane_rates", "common_lanes", "plane_prices")),
+        ("pairgrid", ("window_rank", "window_prices")),
+        ("fullgroups", ("address_cost",)),
+        ("partials", ("phase_cost", "partial_rank", "partial_price", "opening_cases")),
+        ("jointten", ("bit_rank", "joint_price", "budget")),
+        ("maskrank", ("mask_atoms", "response_rank")),
+        ("taper", ("soft_planes", "column_curve", "all_readouts")),
     ):
         source = COST / folder
         for name in names:

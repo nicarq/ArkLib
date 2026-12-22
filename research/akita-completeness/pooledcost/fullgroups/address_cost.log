@@ -1,0 +1,43 @@
+product block, whole interior label 23 12
+product block, whole interior label 24 82
+product block, whole interior label 25 268
+product block, whole interior label 26 454
+product block, whole interior label 27 640
+product block, whole interior label 28 827
+ten targets, response pair and product exponents 28000 6100
+first readout, half and full exponents at 2048 and 3072 18000 2100
+missing component, shared raw mass exponent 59
+block, class and possible partner blocks 14 3 [1, 2, 7, 8, 20, 21, 26, 27]
+block, class and possible partner blocks 15 3 [2, 3, 8, 9, 21, 22, 27, 28]
+whole block, contribution in billionths 0 2536578
+whole block, contribution in billionths 1 2503576
+whole block, contribution in billionths 2 2503576
+whole block, contribution in billionths 3 4124244
+whole block, contribution in billionths 4 4776727
+whole block, contribution in billionths 5 2520816
+whole block, contribution in billionths 10 4527582
+whole block, contribution in billionths 11 4018383
+whole block, contribution in billionths 12 2534031
+whole block, contribution in billionths 13 2520136
+whole block, contribution in billionths 16 4524259
+whole block, contribution in billionths 17 4414140
+whole block, contribution in billionths 18 2520816
+whole block, contribution in billionths 19 2540064
+whole block, contribution in billionths 20 2503576
+whole block, contribution in billionths 21 2503576
+whole block, contribution in billionths 22 3675875
+whole block, contribution in billionths 23 5113143
+whole block, contribution in billionths 24 2520816
+whole block, contribution in billionths 25 2547052
+whole block, contribution in billionths 26 2503576
+whole block, contribution in billionths 27 2503576
+whole block, contribution in billionths 28 2503576
+230 together in billionths 72939685
+choices by interval 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 2 2 2 2 3 3 3 4 4 4 4 4 5 5 5 5 5 6 7 7 8 8
+final 3 9047/10000 99506727359/100000000000 width 5417927359/90470000000
+remaining thirty score cutoff in millionths, line 297284 5 765 785
+omitted class, intercept and increment ppb 3 2190740541 44410246
+nine retained, omission and partners 14 2383013 44410246 14344176
+remaining count, cutoff in millionths, line 20 236146 5 765 785
+nine retained, omission and partners 15 5062881 44410246 14344176
+remaining count, cutoff in millionths, line 10 172329 5 765 785

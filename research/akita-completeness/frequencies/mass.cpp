@@ -5,6 +5,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <iostream>
+#include <string_view>
 #include <thread>
 #include <vector>
 using u64 = uint64_t;
@@ -33,12 +34,12 @@ u64 upperRoot(Wide z) {
   return b;
 }
 
-void shortPlane(unsigned h, ShortTable &envelope) {
+void shortPlane(unsigned h, bool linear, ShortTable &envelope) {
   unsigned p = 16 * h;
   std::vector<i64> a(p + 99);
-  auto f = [h](unsigned k) {
+  auto f = [h, linear](unsigned k) {
     int x = (k / h) % 16;
-    return x * (x - 16);
+    return linear ? x : x * (x - 16);
   };
   for (unsigned k = 0; k < p; k++) {
     a[k] += f(k);
@@ -97,7 +98,10 @@ struct Worker {
   }
 };
 
-int main() {
+int main(int argc, char **argv) {
+  const bool linear = argc == 2 && std::string_view(argv[1]) == "--linear";
+  if (argc != 1 && !linear)
+    return 1;
   if (std::fread(sine.data(), sizeof(i64), sine.size(), stdin) != sine.size())
     return 1;
   for (Table *t : {&step, &digit, &reciprocal})
@@ -109,8 +113,8 @@ int main() {
   assert(*std::max_element(digit.begin(), digit.end()) <= 64 * (1 << 14));
   assert(*std::max_element(reciprocal.begin(), reciprocal.end()) < (1 << 18));
   static ShortTable first{}, second{};
-  shortPlane(1, first);
-  shortPlane(16, second);
+  shortPlane(1, linear, first);
+  shortPlane(16, linear, second);
   std::array<Worker, jobs> workers{};
   std::array<std::thread, jobs> threads;
   for (unsigned i = 0; i < jobs; i++)

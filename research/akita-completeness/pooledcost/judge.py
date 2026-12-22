@@ -29,6 +29,283 @@ EXACT = {
 }
 FINAL = {
     **EXACT,
+    "BitFiber.ambiguity": (
+        "∀ {F E V : Type} [Field F] [Field E] [_root_.Module F E] [IsScalarTower F E E] "
+        "[FiniteDimensional F E] [AddCommGroup V] [_root_.Module F V] (C D : Submodule F E) (W "
+        ": Submodule F (V × E)) (L : E → Submodule F E) (previous : E → V), (∀ (z : E), L z ≤ "
+        "C) → (∀ (z a : E), a ∈ L z → (previous a, a * z) ∈ W) → (∀ (v : E), (0, v) ∈ W → v ∈ "
+        "D) → ∀ (x y : E), x ≠ y → Module.finrank F ↥(L x) + Module.finrank F ↥(L y) ≤ "
+        "Module.finrank F ↥C + Module.finrank F ↥D"
+    ),
+    "BitFiber.trace": (
+        "∀ (n l : ℕ) (k e m : ℕ → ℕ), k 0 ≤ e 0 → (∀ i ≤ n, l ≤ k i) → (∀ i < n, k (i + 1) ≤ k "
+        "i) → (∀ i < n, m i = 0 ∨ m i = 1 ∧ 2 * k (i + 1) ≤ k i + e (i + 1)) → l * ∑ i ∈ "
+        "Finset.range n, m i + k n ≤ ∑ i ∈ Finset.range (n + 1), e i"
+    ),
+    "BitFiber.sparse": (
+        "∀ (l t j r : ℕ), t < 4 * l → l ≤ r → l * j + r ≤ t → 1 + j ≤ 3"
+    ),
+    "BitFiber.encode": (
+        "∀ {S I A : Type} [Fintype S] [Fintype I] [Fintype A] [Nonempty A] (m : S → Finset I) "
+        "(a : S → I → A) (b : ℕ), (∀ (s : S), (m s).card ≤ b) → (∀ (s t : S), m s = m t → (∀ i "
+        "∈ m s, a s i = a t i) → s = t) → Fintype.card S ≤ 2 ^ Fintype.card I * Fintype.card A "
+        "^ b"
+    ),
+    "BitFiber.correction": (
+        "∀ {F : Type} [Field F] {X Y : Type} [AddCommGroup X] [_root_.Module F X] "
+        "[FiniteDimensional F X] [AddCommGroup Y] [_root_.Module F Y] (f : X →ₗ[F] Y) (W S : "
+        "Submodule F X), S ≤ f.ker → Module.finrank F ↥S + Module.finrank F ↥W + "
+        "Module.finrank F ↥f.range ≤ Module.finrank F ↥(S ⊓ W) + Module.finrank F X + "
+        "Module.finrank F ↥(Submodule.map f W)"
+    ),
+    "BitFiber.band": (
+        "∀ (R r : ℕ), R ≤ 8 * r → 2 ≤ r → 32 * 256 + 3072 * R + 8192 ≤ 32768 * r"
+    ),
+    "BitFiber.recovery": (
+        "∀ (h y l t r : ℕ), t + h ≤ 7670 + y → 4 * l ≤ t → y + 2048 ≤ r + l → 2048 + 8 * h + "
+        "2128 ≤ 32 * r ∧ 4096 + 4 * h + 80 ≤ 32 * r"
+    ),
+    "CubicPhase.shift": (
+        "∀ {K : Type} [Field K] (a b c d e f g h x y z : K), a ≠ 0 → CubicPhase.phase a b c d "
+        "e f g h (x - d / a) (y - c / a) (z - b / a) = a * x * y * z + (e - b * c / a) * x + "
+        "(f - b * d / a) * y + (g - c * d / a) * z + CubicPhase.phase a b c d e f g h (-(d / "
+        "a)) (-(c / a)) (-(b / a))"
+    ),
+    "CubicPhase.pair": (
+        "∀ {K : Type} [Field K] (a b c d e f : K), a ≠ 0 → CubicPhase.independent e f b c d a "
+        "→ e - b * c / a ≠ 0 ∨ f - b * d / a ≠ 0"
+    ),
+    "CubicPhase.two": (
+        "∀ {K : Type} [Field K] (a b c d e f g : K), a ≠ 0 → CubicPhase.independent e f b c d "
+        "a → CubicPhase.independent e g c b d a → CubicPhase.independent f g d b c a → e - b * "
+        "c / a ≠ 0 ∧ f - b * d / a ≠ 0 ∨ e - b * c / a ≠ 0 ∧ g - c * d / a ≠ 0 ∨ f - b * d / a "
+        "≠ 0 ∧ g - c * d / a ≠ 0"
+    ),
+    "CubicPhase.eliminate": (
+        "∀ {K : Type} [Field K] (a e y z : K), a ≠ 0 → e ≠ 0 → a * y * z + e = 0 → y ≠ 0 ∧ z = "
+        "-e / (a * y)"
+    ),
+    "JointAddress.remove": (
+        "∀ {F V W : Type} [Field F] [AddCommGroup V] [_root_.Module F V] [AddCommGroup W] "
+        "[_root_.Module F W] (H A Z : Submodule F V) (p : V →ₗ[F] W), A ≤ Z → A ≤ p.ker → "
+        "Submodule.map p ((H ⊔ A) ⊓ Z) = Submodule.map p (H ⊓ Z)"
+    ),
+    "JointAddress.projected": (
+        "∀ {F V W : Type} [Field F] [AddCommGroup V] [_root_.Module F V] [FiniteDimensional F "
+        "V] [AddCommGroup W] [_root_.Module F W] (H T A Z : Submodule F V) (p : V →ₗ[F] W) (d "
+        ": ℕ), Module.finrank F ↥(T ⊓ Z) ≤ 2048 → T ≤ H → Module.finrank F ↥H ≤ Module.finrank "
+        "F ↥T + (6646 + d) → A ≤ Z → A ≤ p.ker → Module.finrank F ↥(Submodule.map p ((H ⊔ A) ⊓ "
+        "Z)) ≤ 2048 + 6646 + d"
+    ),
+    "JointAddress.line": (
+        "∀ {F V W : Type} [Field F] [AddCommGroup V] [_root_.Module F V] [FiniteDimensional F "
+        "V] [AddCommGroup W] [_root_.Module F W] (p : V →ₗ[F] W), Module.finrank F V = 1 → p ≠ "
+        "0 → Function.Injective ⇑p"
+    ),
+    "JointAddress.cap": (
+        "∀ (a b c d e v : ℚ), 0 ≤ v → a ≤ 72939685 / 1000000000 * v → b ≤ 83961038 / "
+        "1000000000 * v → c ≤ (2383013 / 1000000000 + 44410246 / 1000000000 + 14344176 / "
+        "1000000000) * v → d ≤ (5062881 / 1000000000 + 44410246 / 1000000000 + 14344176 / "
+        "1000000000) * v → e ≤ (172329 / 1000000 + 1 / 1000000000) * v → a + b + c + d + e ≤ "
+        "454184779 / 1000000000 * v"
+    ),
+    "JointScore.split": (
+        "∀ (x y z a b h k u : ℚ), 0 < h → 0 < k → 0 ≤ z → 0 ≤ u → u ≤ 1 → b ≤ a + x + y + z → "
+        "u * b ≤ u * (a + 3 * h / 4 + k / 2) + x ^ 4 / (4 * h ^ 3) + y ^ 2 / (2 * k) + z"
+    ),
+    "JointScore.integrate": (
+        "∀ (v p q r b a z t m f e : ℚ), v * q - r * (v * b + z) ≤ t * m → z ≤ a * v + f → 0 ≤ "
+        "r → p ≤ e + v → 0 < q - r * (b + a) → p ≤ e + (t * m + r * f) / (q - r * (b + a))"
+    ),
+    "JointScore.large": (
+        "∀ (v p z : ℚ), v * (317832282129 / 200960000000) - 100521 / 78500 * (v * (19190611 / "
+        "32000000) + z) ≤ 200 / 199 * (919375 / 1000000000) → z ≤ 402026625 / 1000000000 * v + "
+        "39704832 / 1000000000 * (3982 / 1000000) → p ≤ 17923467 / 1000000000000 + v → p ≤ "
+        "3787487 / 1000000000"
+    ),
+    "JointScore.middle": (
+        "∀ (v p z : ℚ), v * (53092956091 / 50240000000) - 25041 / 31400 * (v * (19190611 / "
+        "32000000) + z) ≤ 200 / 199 * (919375 / 1000000000) → (4 / 1000 < v → z ≤ 485502564 / "
+        "1000000000 * v + 39234160 / 1000000000 * (3982 / 1000000)) → p ≤ 17923467 / "
+        "1000000000000 + v → p ≤ 5497876 / 1000000000"
+    ),
+    "JointScore.general": (
+        "∀ (v p z : ℚ), v * (318833789921 / 435200000000) - 360739 / 680000 * (v * (19190611 / "
+        "32000000) + z) ≤ 200 / 199 * (919375 / 1000000000) → (4 / 1000 < v → z ≤ 643616513 / "
+        "1000000000 * v + 39234160 / 1000000000 * (3982 / 1000000)) → p ≤ 17923467 / "
+        "1000000000000 + v → p ≤ 13804438 / 1000000000"
+    ),
+    "MaskRestriction.fiber": (
+        "∀ {F V J : Type} [Field F] [AddCommGroup V] [_root_.Module F V] [FiniteDimensional F "
+        "V] [AddCommGroup J] [_root_.Module F J] (f : V →ₗ[F] J) (S : Submodule F V), "
+        "Module.finrank F ↥(Submodule.map f S) + Module.finrank F ↥(S ⊓ f.ker) = "
+        "Module.finrank F ↥S"
+    ),
+    "MaskRestriction.supported": (
+        "∀ {F V J L : Type} [Field F] [AddCommGroup V] [_root_.Module F V] [FiniteDimensional "
+        "F V] [AddCommGroup J] [_root_.Module F J] [AddCommGroup L] [_root_.Module F L] (f : V "
+        "→ₗ[F] J) (g : V →ₗ[F] L), Module.finrank F ↥f.range + Module.finrank F "
+        "↥(Submodule.map g f.ker) = Module.finrank F ↥(Submodule.map f g.ker) + Module.finrank "
+        "F ↥g.range"
+    ),
+    "MaskRestriction.width": (
+        "∀ {F V J L : Type} [Field F] [AddCommGroup V] [_root_.Module F V] [FiniteDimensional "
+        "F V] [AddCommGroup J] [_root_.Module F J] [AddCommGroup L] [_root_.Module F L] (f : V "
+        "→ₗ[F] J) (g : V →ₗ[F] L) (N p u : ℕ), Module.finrank F ↥f.range + p = N → "
+        "Module.finrank F ↥g.range ≤ 4094 → u ≤ Module.finrank F ↥(Submodule.map g f.ker) → N "
+        "+ u ≤ Module.finrank F ↥(Submodule.map f g.ker) + p + 4094"
+    ),
+    "MaskRestriction.restrict": (
+        "∀ {F V L : Type} [Field F] [AddCommGroup V] [_root_.Module F V] [FiniteDimensional F "
+        "V] [AddCommGroup L] [_root_.Module F L] (f : V →ₗ[F] L) (S : Submodule F V) (d : ℕ), "
+        "Module.finrank F V ≤ Module.finrank F ↥S + d → Module.finrank F ↥f.range ≤ "
+        "Module.finrank F ↥(Submodule.map f S) + d"
+    ),
+    "MaskRestriction.different": (
+        "∀ {F V L : Type} [Field F] [AddCommGroup V] [_root_.Module F V] [FiniteDimensional F "
+        "V] [AddCommGroup L] [_root_.Module F L] (f : V →ₗ[F] L) (S : Submodule F V) (d k l r "
+        ": ℕ), Module.finrank F V ≤ Module.finrank F ↥S + d → k * l ≤ Module.finrank F "
+        "↥f.range → k * (r - 1) + d < k * l → k * (r - 1) < Module.finrank F ↥(Submodule.map f "
+        "S)"
+    ),
+    "MaskRestriction.affine": (
+        "∀ {F V L : Type} [Field F] [AddCommGroup V] [_root_.Module F V] [FiniteDimensional F "
+        "V] [AddCommGroup L] [_root_.Module F L] (f : V →ₗ[F] L) (S : Submodule F V) (d k l r "
+        ": ℕ), Module.finrank F V ≤ Module.finrank F ↥S + d → k * l ≤ Module.finrank F "
+        "↥f.range → (k + 1) * (r - 1) + d < k * l → (k + 1) * (r - 1) < Module.finrank F "
+        "↥(Submodule.map f S)"
+    ),
+    "MaskRestriction.conditional": (
+        "∀ (s h d r u l : ℕ), r ≤ h → h < u → (s + 1) * (u - r - 1) + d + r < s * l → (s + 1) "
+        "* (u - h - 1) + (d + h) < s * l"
+    ),
+    "MaskSample.list": (
+        "∀ {F I Z : Type} [Field F] [Fintype I] [Fintype Z] (A : I → Finset F), (∀ (i : I), (A "
+        "i).card ≤ 31) → ∀ (U : Submodule F (I → F)) (S : Finset Z) (digits : Z → I → F), (∀ z "
+        "∈ S, ∀ (i : I), digits z i ∈ A i) → (∀ z ∈ S, digits z ∈ U) → ∀ {Y : Type} "
+        "[DecidableEq Y] (read : Z → Y) (decode : (I → F) → Y), (∀ z ∈ S, decode (digits z) = "
+        "read z) → ∀ (K d : ℕ), Module.finrank F ↥U ≤ d → (∀ (y : Y), (Finset.univ.filter (fun z => read z = y)).card ≤ "
+        "K) → S.card ≤ 31 ^ d * K"
+    ),
+    "MaskSample.draws": (
+        "∀ (b : ℕ) (x y : ℝ) (u : ℕ → ℝ), u 0 = 1 → (∀ j ≤ b, 0 ≤ u j) → (∀ j < b, u j * (x - "
+        "y) ≤ u (j + 1)) → max (x - y) 0 ^ b ≤ u b"
+    ),
+    "MaskSample.remove": (
+        "∀ {Z : Type} [Fintype Z] (w t : Z → ℝ) (bad : Finset Z) (C A : ℝ), 0 < C → (∀ (z : "
+        "Z), 0 ≤ w z) → (∀ (z : Z), 0 ≤ t z) → (∀ z ∈ bad, C ≤ t z) → ∑ z, w z * t z ≤ A → ∑ z "
+        "∈ bad, w z ≤ A / C"
+    ),
+    "MaskSample.opposite": (
+        "∀ (p a b c d : ℝ), 0 ≤ p → p ≤ 1 → b ≤ a → c ≤ d → (1 - p) * a * c + p * b * d ≤ ((1 "
+        "- p) * a + p * b) * ((1 - p) * c + p * d)"
+    ),
+    "OpenSlope.averaged": (
+        "∀ {F T X V : Type} [Fintype F] [AddGroup F] [DecidableEq F] [Nontrivial F] [Fintype "
+        "T] [Fintype X] [Fintype V] [Zero V] [DecidableEq V] (p : T → X → V → F) (hit : T → X "
+        "→ Bool) (bad : T → V → Bool), (∀ (t : T) (x : X), hit t x = true → ∀ (v : V), p t x v "
+        "= 0) → (∀ (t : T) (x : X), hit t x = false → OpenSlope.Spread (p t x)) → (∀ (t : T) "
+        "(v : V), bad t v = false → OpenSlope.Spread fun x => p t x v) → ∀ (d : ℝ), 0 ≤ d → (∀ "
+        "(v : V), v ≠ 0 → (∑ t, if bad t v = true then 1 else 0) ≤ d) → (↑(Fintype.card V) * ∑ "
+        "t, ∑ x, if hit t x = true then 1 else 0) ≤ ↑(Fintype.card X) * (↑(Fintype.card T) + "
+        "↑(Fintype.card V) * d)"
+    ),
+    "PointBands.lowProjection": (
+        "∀ {F V W : Type} [Field F] [AddCommGroup V] [_root_.Module F V] [FiniteDimensional F "
+        "V] [AddCommGroup W] [_root_.Module F W] [FiniteDimensional F W] (H T Z : Submodule F "
+        "V) (p : V →ₗ[F] W), T ≤ H → Module.finrank F ↥H ≤ Module.finrank F ↥T + (6646 + 1024) "
+        "→ Module.finrank F ↥(T ⊓ Z) ≤ 2048 → ∀ (U : Fin 9 → Submodule F W) (join : ((i : Fin "
+        "9) → ↥(U i)) →ₗ[F] W), Function.Injective ⇑join → join.range ≤ Submodule.map p (H ⊓ "
+        "Z) → Module.finrank F ↥(H ⊓ Z ⊓ p.ker) + ∑ i, Module.finrank F ↥(U i) ≤ 9718"
+    ),
+    "PointBands.hidden": (
+        "∀ (a b : ℕ), a + b ≤ 9718 → (a ≤ 4800 ∨ b ≤ 7000) ∧ (a ≤ 7000 ∨ b ≤ 7000)"
+    ),
+    "PointBands.omitted": (
+        "∀ (p : Fin 10 → ℕ), ∑ i, p i ≤ 9458 → (Finset.univ.filter (fun i => 2450 < p i)).card ≤ 3"
+    ),
+    "PointTransfer.adaptive": (
+        "∀ {X I : Type} [Fintype X] [Fintype I] (w : X → ℝ) (f : X → I → ℝ) (b : I → ℝ) (t : X "
+        "→ I → ℝ) (h B : ℝ), (∀ (x : X), 0 ≤ w x) → (∀ (x : X) (i : I), 0 ≤ f x i) → (∀ (x : "
+        "X) (i : I), t x i ≤ b i) → (∀ (i : I), 0 ≤ b i) → (∀ (i : I), ∑ x, w x * f x i ≤ h) → "
+        "∑ i, b i ≤ B → 0 ≤ h → ∑ x, w x * ∑ i, t x i * f x i ≤ h * B"
+    ),
+    "PointTransfer.common": (
+        "∀ {X : Type} [Fintype X] (w z t u y : X → ℝ) (a b c v : ℝ), (∀ (x : X), 0 ≤ w x) → (∀ "
+        "(x : X), 0 ≤ u x) → 0 ≤ c → ∑ x, w x ≤ 1 → 0 ≤ b → (∀ (x : X), z x ≤ t x * u x + b + "
+        "c * y x) → (∀ (x : X), t x ≤ a) → ∑ x, w x * y x ≤ 1 → ∑ x, w x * u x = v → ∑ x, w x "
+        "* z x ≤ a * v + b + c"
+    ),
+    "PointTransfer.finish": (
+        "∀ (v a x y t : ℚ), 0 ≤ v → a ≤ (72939685 + 83961038 + 2) / 1000000000 * v → x ≤ "
+        "(2383013 + 10304690) / 1000000000 * v → y ≤ 246507138 / 1000000000 * v → t ≤ 38089 / "
+        "1000000 * v → a + x + y + t ≤ 454184779 / 1000000000 * v"
+    ),
+    "TaperPrice.upper": (
+        "∀ (x y t z : ℝ), x ≤ y → x ≤ z → 0 ≤ t → t ≤ 1 → x ≤ (1 - t) * y + t * z"
+    ),
+    "TaperPrice.interpolate": (
+        "∀ (f f₀ f₁ p p₀ p₁ s t E : ℝ), 0 ≤ t → t ≤ 1 → f ≤ (1 - t) * f₀ + t * f₁ → (1 - t) * "
+        "p₀ + t * p₁ ≤ p + E → f₀ ≤ s + p₀ → f₁ ≤ s + p₁ → 0 ≤ p₀ → 0 ≤ p₁ → 0 ≤ p + E ∧ f ≤ s "
+        "+ (p + E)"
+    ),
+    "TaperPrice.integrate": (
+        "∀ (u f s p q : ℝ), 0 ≤ u → u ≤ 1 → 0 ≤ p → 0 ≤ q → f ≤ (s + p + (s + q)) / 2 → u * f "
+        "≤ s * u + (p + q) / 2"
+    ),
+    "TaperPrice.partners": (
+        "∀ (f y z r s : ℚ), y ≤ z → z ≤ r + 64 * f + 3 / 10 * (s - 4 * r) → (y - r) / 512 ≤ f "
+        "/ 8 + 3 / 2 * ((s - 4 * r) / (512 * 5))"
+    ),
+    "TaperPrice.all": (
+        "∀ (v p z : ℚ), v * (317832282129 / 200960000000) - 100521 / 78500 * (v * (19190611 / "
+        "32000000) + z) ≤ 200 / 199 * (919375 / 1000000000) → z ≤ 331508287 / 1000000000 * v + "
+        "110375259 / 1000000000 * (3982 / 1000000) → p ≤ 18364940 / 1000000000000 + v → p ≤ "
+        "3839219 / 1000000000"
+    ),
+    "TaperPrice.middle": (
+        "∀ (v p z : ℚ), v * (317832282129 / 167680000000) - 104463 / 65500 * (v * (19190611 / "
+        "32000000) + z) ≤ 200 / 199 * (919375 / 1000000000) → z ≤ 211728345 / 1000000000 * v + "
+        "72041252 / 1000000000 * (3982 / 1000000) → p ≤ 18364940 / 1000000000000 + v → p ≤ "
+        "2315717 / 1000000000"
+    ),
+    "TaperPrice.large": (
+        "∀ (v p z : ℚ), v * (316682331443 / 127142400000) - 1355 / 602 * (v * (19190611 / "
+        "32000000) + z) ≤ 200 / 199 * (919375 / 1000000000) → z ≤ 147149749 / 1000000000 * v + "
+        "53614582 / 1000000000 * (3982 / 1000000) → p ≤ 18364940 / 1000000000000 + v → p ≤ "
+        "1752952 / 1000000000"
+    ),
+    "WindowMeans.two": ("∀ (x h : ℚ), 0 < h → x ≤ h / 2 + x ^ 2 / (2 * h)"),
+    "WindowMeans.four": ("∀ (x h : ℚ), 0 < h → x ≤ 3 * h / 4 + x ^ 4 / (4 * h ^ 3)"),
+    "WindowMeans.adaptive": (
+        "∀ {n k : ℕ} (w : Fin n → ℚ) (e : Fin n → Fin k → ℚ) (b : Fin k → ℚ) (z : Fin n → ℚ), "
+        "(∀ (i : Fin n), 0 ≤ w i) → (∀ (i : Fin n), z i ≤ ∑ j, e i j) → (∀ (j : Fin k), ∑ i, w "
+        "i * e i j ≤ b j) → ∑ i, w i * z i ≤ ∑ j, b j"
+    ),
+    "WindowMeans.residual": (
+        "∀ (c y r t v : ℚ), c ≤ 157045 / 1000000 * v → y ≤ 20578655 / 1000000000 * v → r ≤ "
+        "83961038 / 1000000000 * v → t ≤ 192600 / 1000000 * v → c + y + r + t ≤ 454184693 / "
+        "1000000000 * v"
+    ),
+    "WindowSigns.localize": (
+        "∀ {F V : Type} [Field F] [AddCommGroup V] [_root_.Module F V] [FiniteDimensional F V] "
+        "(H T Z : Submodule F V) (d : ℕ), T ≤ H → Module.finrank F ↥H ≤ Module.finrank F ↥T + "
+        "d → Module.finrank F ↥(H ⊓ Z) ≤ Module.finrank F ↥(T ⊓ Z) + d"
+    ),
+    "WindowSigns.sign": (
+        "∀ {F V : Type} [Field F] [AddCommGroup V] [_root_.Module F V] [FiniteDimensional F V] "
+        "(H T Z G : Submodule F V) (d : ℕ) (s : V ≃ₗ[F] V), T ≤ H → Module.finrank F ↥H ≤ "
+        "Module.finrank F ↥T + d → Submodule.map s.toLinearMap (T ⊓ Z) ≤ T ⊓ Z → Disjoint G "
+        "(Submodule.map s.toLinearMap G) → 2 * Module.finrank F ↥(G ⊓ (H ⊓ Z)) ≤ Module.finrank F ↥(H ⊓ "
+        "Z) + d"
+    ),
+    "WindowSigns.bands": (
+        "∀ {F V : Type} [Field F] [AddCommGroup V] [_root_.Module F V] [FiniteDimensional F V] "
+        "{n : ℕ} (H T Z : Submodule F V) (d : ℕ), T ≤ H → Module.finrank F ↥H ≤ Module.finrank "
+        "F ↥T + d → Module.finrank F ↥(T ⊓ Z) ≤ 2048 → ∀ (P : Fin n → Submodule F V) (join : "
+        "((i : Fin n) → ↥(P i)) →ₗ[F] V), Function.Injective ⇑join → join.range ≤ H ⊓ Z → ∑ i, "
+        "Module.finrank F ↥(P i) ≤ 2048 + d"
+    ),
     "PairClasses.comparison": (
         "∀ {U M Y : Type} [Fintype U] [Fintype M] [Fintype Y] (w : U → ℝ) (p : M → ℝ) (q : Y → "
         "ℝ), (∀ (u : U), 0 ≤ w u) → ∑ u, w u = 1 → (∀ (i : M), 0 ≤ p i) → ∑ i, p i = 1 → (∀ (j "

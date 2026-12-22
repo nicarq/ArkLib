@@ -1,0 +1,13 @@
+block, active label, row, first slot 14 0 65 128
+block, active label, row, first slot 15 768 98 128
+variables, rows, columns, forced digits, top cap, occurrences 2 2 48 47 12 3
+variables, rows, columns, forced digits, top cap, occurrences 2 4 24 69 12 12
+variables, rows, columns, forced digits, top cap, occurrences 2 8 12 77 12 18
+variables, rows, columns, forced digits, top cap, occurrences 2 16 6 75 12 12
+variables, rows, columns, forced digits, top cap, occurrences 2 32 3 62 12 3
+variables, rows, columns, forced digits, top cap, occurrences 3 2 56 55 14 4
+variables, rows, columns, forced digits, top cap, occurrences 3 4 28 81 14 6
+variables, rows, columns, forced digits, top cap, occurrences 3 8 14 91 14 4
+variables, rows, columns, forced digits, top cap, occurrences 3 16 7 90 14 1
+common and per-frequency Boolean bound exponents 55 105
+three-variable corrections in units of inverse squared field size 128 48 3780

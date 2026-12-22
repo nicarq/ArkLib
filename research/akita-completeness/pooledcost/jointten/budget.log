@@ -1,0 +1,26 @@
+price, coefficient of v, coefficient of share, sum in billionths
+original 23 64715704 8223982 72939685
+omitted class, intercept and increment ppb 0 2700854546 66927237
+four omissions 267708947 0 267708947
+additional partners by block 3=[34, 35, 36, 37] 10=[100, 101] 16=[162, 163, 164, 165] 22=[226, 227, 228, 229]
+fourteen partners twice 21014463 2724728 23739191
+response groups with two partners 34444782 20981114 55425895
+opening 14 5819525 6868177 12687702
+last six 3405957 436156 3842112
+exceptions 0 4 4
+early rank >= 2048 402026625 39704832 441731457
+choices by interval 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 2 2 2 2 3 3 3 4 4 4 4 4 5 5 5 5 5 6 7 7 8 8
+final 3 9047/10000 99506727359/100000000000 width 5417927359/90470000000
+early rank and line 2048 5 765 785
+margin in billionths, retained and total bounds 298828157 3769563 3787487
+full constants 317832282129/200960000000 100521/78500
+lower margin and upper right side at scale 10^12 298828157002 1126451493
+sufficient additional raw loss in billionths 212423
+early rank >= 1024 485502564 39234160 524736724
+early rank and line 1024 6 765 785
+margin in billionths, retained and total bounds 191349523 5479953 5497876
+full constants 53092956091/50240000000 25041/31400
+early rank >= 0 643616513 39234160 682850673
+early rank and line 0 7 755 850
+margin in billionths, retained and total bounds 73033327 13786514 13804438
+full constants 318833789921/435200000000 360739/680000

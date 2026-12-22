@@ -1,3 +1,4 @@
+import itertools
 from array import array
 from fractions import Fraction as F
 from math import factorial
@@ -12,7 +13,7 @@ UNIT = 10**18
 S = 1 << 14
 
 
-def tables():
+def tables(linear_endpoints=None):
     def arctan(x, n):
         return sum(F((-1) ** j, (2 * j + 1) * x ** (2 * j + 1)) for j in range(n))
 
@@ -46,19 +47,20 @@ def tables():
     assert 10 * sum(i**3 for i in range(1, 16, 2)) * S < 4 * N * N
 
     def interpolate(values, maximum):
-        return [
-            min(maximum * S, max(a, b) + 1) for a, b in zip(values[:-1], values[1:])
-        ]
+        return [min(maximum * S, max(a, b) + 1) for a, b in itertools.pairwise(values)]
 
     t = [99 * S]
     for j in range(1, N // 2 + 1):
         t.append(ceil(S * (abs(sine[99 * j % (2 * N)]) + 2), sine[j]))
     t = interpolate(t, 99)
-    y = []
-    for j in range(N // 2 + 1):
-        num = sum(i * sine[i * j % (2 * N)] for i in range(1, 16, 2))
-        y.append(ceil(S * (abs(num) + 128), B))
-    y = interpolate(y, 64)
+    if linear_endpoints is not None:
+        y = interpolate(linear_endpoints(sine), 15)
+    else:
+        y = []
+        for j in range(N // 2 + 1):
+            num = sum(i * sine[i * j % (2 * N)] for i in range(1, 16, 2))
+            y.append(ceil(S * (abs(num) + 128), B))
+        y = interpolate(y, 64)
     x = [ceil((1 << 18) * j * B, N * sine[j]) for j in range(1, N // 2 + 1)]
     assert max(x) < 1 << 18
     assert max(t) * max(y) < 2**45

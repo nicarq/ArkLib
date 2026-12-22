@@ -4,6 +4,10 @@ Private research record. The objective is to replace the heuristic about recursi
 
 ## The unrestricted response and openings
 
+[The four remaining low images](pooledcost/taper/README.md) give **.003839219** for the probability of reaching L3 and exhausting its attempts whenever all native rows are active and deleting columns 0–639 lowers the two ranks by at most two in sum. This includes every all-active pair of ranks (1,1), with no realized energy or early rank restriction. For the intersections with early readout rank at least 1,024 and 2,048 the bounds are **.002315717** and **.001752952**. The calculation uses [the joint tests](pooledcost/jointten/README.md), [all partial openings](pooledcost/partials/README.md), [the ten-target comparisons](pooledcost/fullgroups/README.md) and [a shared-suffix mask estimate](pooledcost/maskrank/README.md).
+
+With every native row active and a total rank loss of at most two on deleting the first 640 columns, [upper bits of response digits](pooledcost/pairgrid/README.md) give a joint bound of **.004** for L3 exhaustion and a centered sum on blocks 14, 15 and 29 at most .192600. This covers rank one in both fields without a tail restriction beyond the deletion bound.
+
 With [sixteen residue classes and direct plane prices](pooledcost/upperdigits/README.md), the joint L3 exhaustion bound is **.003418203** through 38 missing ranks and **.001239447** through 32. These estimates allow every placement of those deficits.
 
 [One fixed equation on the setup entries](pooledcost/oneequation/README.md) permits a fully determined entry. Under the joint test the L3 exhaustion bounds are **.001455614** with all rows active and **.002380165** with at most 47 inactive. Explicit examples have no tail columns in use and both ranks between one and 64.

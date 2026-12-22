@@ -1,0 +1,13 @@
+two-half readout loss exponents at 1024 and 2048 60 9000
+block, class and possible partner blocks 15 3 [2, 3, 8, 9, 21, 22, 27, 28]
+block 14 group and last position in billionths 2383013 10304690
+omitted class, intercept and increment ppb 3 2190740541 44410246
+omission cap, per omission and all partner remainders in billionths 1 55038596 16763664
+omission cap, per omission and all partner remainders in billionths 3 54258596 18171110
+zero-rank total width and cap 9458 2450
+zero-rank thresholds, conditional means, fixed-frequency charges in billionths 189275788 39047404 12837
+choices by interval 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 2 2 2 2 3 3 3 4 4 4 4 4 5 5 5 5 5 6 7 7 8 8
+final 3 9047/10000 99506727359/100000000000 width 5417927359/90470000000
+early rank, charge in billionths, last ten score cutoff in millionths and line 2048 5387923 279208 5 765 785
+early rank, charge in billionths, last ten score cutoff in millionths and line 1024 88393189 196203 5 765 785
+early rank, charge in billionths, last ten score cutoff in millionths and line 0 246507138 38089 5 765 785

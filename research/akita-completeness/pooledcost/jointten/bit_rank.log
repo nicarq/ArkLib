@@ -1,0 +1,12 @@
+row, interval, complete native labels 108 (195, 256) [1007, 1008, 1009, 1010, 1011]
+row, interval, complete native labels 109 (32, 128) [1016, 1017, 1018, 1019, 1020, 1021, 1022, 1023]
+last T1 stream begins at row and word (108, 1024)
+L1 address bounds for T1/A1, B1 and D1 256 224 220
+31 full planes, first and last column by band [1, 1, 0, 0, 0, 0, 0, 0] [31, 31, 30, 30, 30, 30, 30, 30]
+B0 band < 2^-8190
+sparse bits < 2^-1778
+all masks over three positions < 2^-1759
+one small sign < 2^-2126
+both small signs < 2^-4000
+selected six jointly < 2^-1778
+selected with loose mask count < 2^-1759
