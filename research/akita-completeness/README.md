@@ -4,6 +4,8 @@ Private research record. The objective is to replace the heuristic about recursi
 
 ## The unrestricted response and openings
 
+[One fixed equation on the setup entries](pooledcost/oneequation/README.md) permits a fully determined entry. Under the joint test the L3 exhaustion bounds are **.001455614** with all rows active and **.002380165** with at most 47 inactive. Explicit examples have no tail columns in use and both ranks between one and 64.
+
 [Preserving the ordinary products while varying the setup prefix](pooledcost/freeprefix/README.md) gives **.001454909** for joint L3 exhaustion with all rows active and **.002379460** through 47 inactive rows. These estimates require the joint projection test. Explicit examples have both ranks as low as one.
 
 [Four differences on correlated rows](pooledcost/localsteps/README.md) give **.001128782** for reaching L3 and exhausting its attempts when the total root rank deficit is at most 20. The estimate is **.000881146** through fifteen. No local restriction on the input is needed.

@@ -29,6 +29,23 @@ EXACT = {
 }
 FINAL = {
     **EXACT,
+    "ScalarConflict.relation": (
+        "∀ {F V : Type} [Field F] [AddCommGroup V] [_root_.Module F V] (a b : F) (f g : V "
+        "→ₗ[F] F), (∀ (x y : V), a • x + b • y = 0 → f x + g y = 0) → ∃ c d, (c ≠ 0 ∨ d ≠ 0) ∧ "
+        "(∀ (x : V), a • c • x + b • d • x = 0) ∧ ∀ (x : V), c * f x + d * g x = 0"
+    ),
+    "ScalarConflict.recompose": (
+        "∀ {F : Type} [Field F] {I : Type} [Fintype I] (a b : F) (x y weight : I → F), (∀ (i : "
+        "I), a * x i + b * y i = 0) → a * ∑ i, weight i * x i + b * ∑ i, weight i * y i = 0"
+    ),
+    "ScalarConflict.correct": (
+        "∀ {F V : Type} [Field F] [AddCommGroup V] [_root_.Module F V] (s t : F), t ≠ 0 → ∀ (x "
+        ": V), s • x + t • -(s / t) • x = 0"
+    ),
+    "ScalarConflict.cost": (
+        "∀ (p bad : ℚ), p ≤ 2379460 / 10 ^ 9 + 200 / 199 * (701 / 10 ^ 9 + 1000421 / 10 ^ 6 * "
+        "bad) → p ≤ 2380165 / 10 ^ 9 + 1000421 / 995000 * bad"
+    ),
     "OpeningTranslation.cancel": (
         "∀ {U B : Type} [Fintype U] [DecidableEq B] (value : U → B) (bad : Finset B) (f phase "
         ": U → ℂ) (e : Equiv.Perm U), (∀ (u : U), value (e u) = value u) → (∀ (u : U), phase "

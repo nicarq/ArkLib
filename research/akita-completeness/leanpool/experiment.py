@@ -230,6 +230,7 @@ def lowmarks(work):
 def opening_images(work):
     trial = work / "balanced"
     folders = (
+        "oneequation",
         "freeprefix",
         "localsteps",
         "grouped",
@@ -295,6 +296,7 @@ def opening_images(work):
         ("grouped", ("cube_law", "group_ranks", "directions", "circle")),
         ("localsteps", ("local_words", "row_rates", "common_steps", "placement")),
         ("freeprefix", ("prefix_layout", "prefix_cost")),
+        ("oneequation", ("single_count",)),
     ):
         source = COST / folder
         for name in names:
