@@ -29,6 +29,53 @@ EXACT = {
 }
 FINAL = {
     **EXACT,
+    "CappedGroups.identity": ("∀ (x t : ℚ), max (x - t) 0 = x - t + max (t - x) 0"),
+    "CappedGroups.interpolation": (
+        "∀ (x a b t w : ℚ), 0 ≤ w → w ≤ 1 → x = w * a + (1 - w) * b → max (t - x) 0 ≤ w * max "
+        "(t - a) 0 + (1 - w) * max (t - b) 0"
+    ),
+    "CappedGroups.hinge": (
+        "∀ (v e x t h : ℚ), x ≤ v + e → 0 ≤ e → 0 ≤ h → v - t ≤ h → max (x - t) 0 ≤ h + e"
+    ),
+    "CappedGroups.subset": (
+        "∀ {n : ℕ} (x t : Fin n → ℚ) (s : Finset (Fin n)) (m c k : ℚ), 0 < m → m * ∑ i, max (x "
+        "i - t i) 0 ≤ k → ∑ i ∈ s, min (x i) (t i) + 1 / m ≤ c → 1 + m * (∑ i ∈ s, x i - c) ≤ "
+        "k"
+    ),
+    "CappedGroups.price": (
+        "∀ (joint k z : ℚ), 10 ^ 9 * k ≤ 208194 → joint ≤ 2307 / 10 ^ 9 + k + 200 / 199 * (1 / "
+        "65536 + 1000421 / 10 ^ 6 * z) → 10 ^ 9 * joint ≤ 225837 + 10 ^ 9 * (1000421 / 995000) "
+        "* z"
+    ),
+    "CappedGroups.sufficient": (
+        "∀ (joint k z : ℚ), 10 ^ 9 * k ≤ 208194 → joint ≤ 2307 / 10 ^ 9 + k + 200 / 199 * (1 / "
+        "65536 + 1000421 / 10 ^ 6 * z) → 10 ^ 9 * z ≤ 3753712 → joint ≤ 1 / 250"
+    ),
+    "ExhaustionMass.tail": (
+        "∀ {n : ℕ} (w : Raw n) (u x : Fin n → ℚ) (t : ℚ), (∀ (i : Fin n), 0 ≤ u i) → (∀ (i : "
+        "Fin n), u i ≤ 1) → (mean w fun i => u i * x i) ≤ t * mean w u + mean w fun i => max "
+        "(x i - t) 0"
+    ),
+    "ExhaustionMass.charge": (
+        "∀ (v w t e c : ℚ), c ≤ t * v + e → w ≤ v → 0 < w → 0 ≤ e → c ≤ (t + e / w) * v"
+    ),
+    "ExhaustionMass.finish": (
+        "∀ (v w b q t a e c h : ℚ), q * v ≤ e + a * (b * v + c) → (w < v → c ≤ t * v) → 0 < q "
+        "- a * (b + t) → 0 ≤ a → e ≤ (q - a * (b + t)) * w → h ≤ 1 / 250 - w + v → h ≤ 1 / 250"
+    ),
+    "JointProjection.mixed": (
+        "∀ (D U w₁ w₂ w₃ v₁ v₂ v₃ t : ℕ), w₁ + w₂ + w₃ ≤ D → v₁ + v₂ + v₃ ≤ U → D < 3 * w₁ ∧ U "
+        "< 3 * (v₁ + t) ∨ U + 6 * t < 3 * v₁ → D < 3 * w₂ ∧ U < 3 * (v₂ + t) ∨ U + 6 * t < 3 * "
+        "v₂ → D < 3 * w₃ ∧ U < 3 * (v₃ + t) ∨ U + 6 * t < 3 * v₃ → False"
+    ),
+    "WidthRank.residual": (
+        "∀ {F E Z M : Type} [Field F] [AddCommGroup E] [_root_.Module F E] [FiniteDimensional "
+        "F E] [AddCommGroup Z] [_root_.Module F Z] [AddCommGroup M] [_root_.Module F M] "
+        "[FiniteDimensional F Z] (W : Submodule F E) (recompose : E →ₗ[F] Z) (masks : "
+        "Submodule F Z) (low : E →ₗ[F] M), Module.finrank F ↥(Submodule.map low (W ⊓ "
+        "Submodule.comap recompose masks)) + Module.finrank F ↥(Submodule.map recompose W) ≤ "
+        "Module.finrank F ↥W + Module.finrank F ↥masks"
+    ),
     "GuardPoint.exceptional": (
         "∀ {I : Type} (r : I → ℕ) (t h d : ℕ), (∀ (i j : I), i ≠ j → d ≤ r i + r j) → 2 * t ≤ "
         "d → h ≤ t → ∀ {i : I}, r i < h → ∀ (j : I), i ≠ j → h ≤ r j ∧ d + 1 ≤ h + r j"

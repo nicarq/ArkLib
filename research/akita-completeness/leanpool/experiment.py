@@ -229,6 +229,7 @@ def lowmarks(work):
 def opening_images(work):
     trial = work / "balanced"
     folders = (
+        "eightrows",
         "overlap",
         "activity",
         "envelopes",
@@ -273,6 +274,18 @@ def opening_images(work):
         ("envelopes", ("direct", "fractional", "weighted")),
         ("activity", ("limits",)),
         ("overlap", ("subset", "guarded", "payments")),
+        (
+            "eightrows",
+            (
+                "rowwidths",
+                "rowbounds",
+                "gridtail",
+                "onetest",
+                "basket",
+                "menu",
+                "weighted_tail",
+            ),
+        ),
     ):
         source = COST / folder
         for name in names:

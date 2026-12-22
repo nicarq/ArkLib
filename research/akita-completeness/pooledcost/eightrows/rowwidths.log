@@ -1,0 +1,22 @@
+block 0 complete slots 21 edge labels 4
+block 1 complete slots 20 edge labels 8
+block 2 complete slots 21 edge labels 4
+block 3 complete slots 21 edge labels 4
+block 4 complete slots 20 edge labels 8
+block 5 complete slots 21 edge labels 4
+block 10 complete slots 20 edge labels 8
+block 11 complete slots 21 edge labels 4
+kind 0 mode 0 dimension 0 190464 adjust 0 levels 54 last lengths [(0, 20), (5, 2), (6, 3), (7, 6), (8, 1), (10, 1), (11, 3), (12, 7), (13, 10), (16, 1)]
+kind 0 mode 1 dimension 0 168999 adjust 0 levels 54 last lengths [(0, 20), (6, 5), (7, 5), (8, 2), (10, 1), (11, 6), (12, 8), (13, 5), (14, 2)]
+kind 0 mode 1 dimension 169000 174599 adjust -250 levels 54 last lengths [(0, 46), (12, 5), (13, 3)]
+kind 0 mode 1 dimension 174600 195072 adjust 0 levels 54 last lengths [(0, 53), (17, 1)]
+kind 0 mode 2 dimension 0 168999 adjust 0 levels 54 last lengths [(0, 20), (5, 4), (6, 4), (7, 4), (10, 1), (11, 4), (12, 7), (13, 4), (14, 5), (15, 1)]
+kind 0 mode 2 dimension 169000 174599 adjust 500 levels 54 last lengths [(0, 46), (13, 3), (14, 5)]
+kind 0 mode 2 dimension 174600 195072 adjust 0 levels 54 last lengths [(0, 53), (18, 1)]
+kind 1 mode 0 dimension 0 190464 adjust 0 levels 51 last lengths [(0, 20), (6, 3), (7, 5), (8, 3), (9, 2), (11, 1), (12, 2), (13, 9), (14, 5), (17, 1)]
+kind 1 mode 1 dimension 0 168999 adjust 0 levels 51 last lengths [(0, 20), (6, 2), (7, 2), (8, 6), (9, 2), (10, 1), (11, 1), (12, 3), (13, 10), (14, 4)]
+kind 1 mode 1 dimension 169000 174599 adjust -250 levels 51 last lengths [(0, 43), (13, 6), (14, 2)]
+kind 1 mode 1 dimension 174600 195072 adjust 0 levels 51 last lengths [(0, 50), (18, 1)]
+kind 1 mode 2 dimension 0 168999 adjust 0 levels 51 last lengths [(0, 20), (5, 1), (6, 3), (7, 5), (8, 2), (9, 2), (12, 2), (13, 5), (14, 8), (15, 2), (16, 1)]
+kind 1 mode 2 dimension 169000 174599 adjust 500 levels 51 last lengths [(0, 43), (14, 4), (15, 4)]
+kind 1 mode 2 dimension 174600 195072 adjust 0 levels 51 last lengths [(0, 50), (20, 1)]
