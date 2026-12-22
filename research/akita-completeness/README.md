@@ -4,6 +4,8 @@ Private research record. The objective is to replace the heuristic about recursi
 
 ## The unrestricted response and openings
 
+[Preserving the ordinary products while varying the setup prefix](pooledcost/freeprefix/README.md) gives **.001454909** for joint L3 exhaustion with all rows active and **.002379460** through 47 inactive rows. These estimates require the joint projection test. Explicit examples have both ranks as low as one.
+
 [Four differences on correlated rows](pooledcost/localsteps/README.md) give **.001128782** for reaching L3 and exhausting its attempts when the total root rank deficit is at most 20. The estimate is **.000881146** through fifteen. No local restriction on the input is needed.
 
 [Three differences on correlated rows](pooledcost/grouped/README.md) give **.000977248** for reaching L3 and exhausting its attempts when the two root rank deficits total at most 15. Through ten the estimate is **.000882998**. This covers all placements with no local deletion or energy condition. The block 15 substitution step alone permits twenty missing ranks.

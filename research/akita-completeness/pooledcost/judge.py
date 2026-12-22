@@ -29,6 +29,49 @@ EXACT = {
 }
 FINAL = {
     **EXACT,
+    "OpeningTranslation.cancel": (
+        "∀ {U B : Type} [Fintype U] [DecidableEq B] (value : U → B) (bad : Finset B) (f phase "
+        ": U → ℂ) (e : Equiv.Perm U), (∀ (u : U), value (e u) = value u) → (∀ (u : U), phase "
+        "(e u) = phase u) → (∀ (u : U), value u ∉ bad → phase u ≠ 1) → (∀ (u : U), value u ∉ "
+        "bad → f (e u) = phase u * f u) → ∑ u, f u = ∑ u, if value u ∈ bad then f u else 0"
+    ),
+    "OpeningTranslation.count": (
+        "∀ {U B : Type} [Fintype U] [Fintype B] [AddGroup B] (value : U → B) (bad : Finset B) "
+        "(f phase : U → ℂ) (move : B → Equiv.Perm U), (∀ (b : B) (u : U), value ((move b) u) = "
+        "b + value u) → ∀ (e : Equiv.Perm U), (∀ (u : U), value (e u) = value u) → (∀ (u : U), "
+        "phase (e u) = phase u) → (∀ (u : U), value u ∉ bad → phase u ≠ 1) → (∀ (u : U), value "
+        "u ∉ bad → f (e u) = phase u * f u) → (∀ (u : U), (f u).re ≤ 1) → ↑(Fintype.card B) * "
+        "(∑ u, f u).re ≤ ↑bad.card * ↑(Fintype.card U)"
+    ),
+    "OpeningTranslation.loss": (
+        "(4294967197 ^ 256 + (9 ^ 146) ^ 7 * 4294967197 ^ 12) * (2 ^ 170) ^ 2 < 4294967197 ^ "
+        "256 * 4294967197 ^ 12"
+    ),
+    "OpeningTranslation.prefixFee": (
+        "∀ (p y x bad : ℚ), p ≤ 2307 / 10 ^ 9 + 200 / 199 * (1 / 65536 + x + y) → y ≤ 614555 / "
+        "10 ^ 9 + 1000421 / 10 ^ 6 * bad → x ≤ 1735453 / 10 ^ 9 → p ≤ 2379460 / 10 ^ 9 + "
+        "1000421 / 995000 * bad"
+    ),
+    "PairedPrefix.lift": (
+        "∀ {U H T B : Type} [AddCommGroup U] [AddCommGroup H] [AddCommGroup T] [AddCommGroup "
+        "B] (h : U →+ H) (t : U →+ T) (b : U →+ B) (first companion correction : H → U), (∀ (z "
+        ": H), h (first z) = z) → (∀ (z : H), h (companion z) = 0) → (∀ (z : H), h (correction "
+        "z) = 0) → (∀ (z : H), b (first z) = b (companion z)) → (∀ (z : H), b (correction z) = "
+        "0) → (∀ (z : H), t (first z) - t (companion z) = t (correction z)) → ∀ (z : H), ∃ u, "
+        "h u = z ∧ t u = 0 ∧ b u = 0"
+    ),
+    "PairedPrefix.uniform": (
+        "∀ {U H T B : Type} [AddCommGroup U] [AddCommGroup H] [AddCommGroup T] [AddCommGroup "
+        "B] [Fintype U] [Fintype H] (h : U →+ H) (t : U →+ T) (b : U →+ B), (∀ (z : H), ∃ u, h "
+        "u = z ∧ t u = 0 ∧ b u = 0) → ∀ (w : T → B → ℝ) (g : H → ℝ), ↑(Fintype.card H) * ∑ u, "
+        "w (t u) (b u) * g (h u) = (∑ u, w (t u) (b u)) * ∑ z, g z"
+    ),
+    "PairedPrefix.layout": (
+        "∀ (j k : ℕ), j < 640 → k < 8 → 640 ≤ j + 704 ∧ j + 704 < 1408 ∧ ((j + 704) * 8 + k) / "
+        "88 < 128 ∧ ((j + 704) * 8 + k) / 11 < 1024 ∧ ((j + 704) * 8 + k) / 88 = (j * 8 + k) / "
+        "88 + 64 ∧ ((j + 704) * 8 + k) % 88 = (j * 8 + k) % 88 ∧ ((j + 704) * 8 + k) / 11 = (j "
+        "* 8 + k) / 11 + 512 ∧ ((j + 704) * 8 + k) % 11 = (j * 8 + k) % 11"
+    ),
     "FourthAverage.box": (
         "∀ {U H : Type} [AddCommGroup U] [AddCommGroup H] [Fintype U] [Fintype H] (w : U → ℝ) "
         "(p : H → ℝ) (f : U → ℂ), (∀ (u : U), 0 ≤ w u) → ∑ u, w u = 1 → (∀ (u v : U), w u = w "

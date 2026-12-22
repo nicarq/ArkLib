@@ -10,6 +10,8 @@ The [L3 diagnostic](../residualrank/response.md#integrating-the-test)
 leaves **0.000100309** for the response and two image terms together.
 That target remains open. A [finite comparison](capped/comparison.md) shows that the listed scalar constraints still allow a fee above .00177 even when three middle groups are independent. Its law omits physical joint constraints.
 
+[Preserving the ordinary products while varying the setup prefix](freeprefix/README.md) gives **.001454909** for joint L3 exhaustion with all rows active and **.002379460** through 47 inactive rows. These estimates require the joint projection test. Explicit examples have both ranks as low as one.
+
 [Four differences with localized steps](localsteps/README.md) give **.001128782** through twenty missing ranks, **.000952850** through nineteen and **.000881146** through fifteen. These estimates use local integer shifts in a finite digit calculation. All physical placements qualify within each total deficit.
 
 [Three differences across the other residue classes](grouped/README.md) give an L3 exhaustion bound of **.000977248** through fifteen missing ranks and **.000882998** through ten. The proof combines two estimates of one mask-pair correlation. It also counts the joint image of the ordinary product measurements in the last opening block.
