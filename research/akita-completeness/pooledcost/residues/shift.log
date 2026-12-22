@@ -1,0 +1,8 @@
+width, chart count, minimum factor degree 128 16 8
+width, chart count, minimum factor degree 64 32 16
+taps, sign, full, projected (0, 0, 0, 0) 983270775 108 0 54 0
+taps, sign, full, projected (0, 0, 0, 0) 3311696422 108 0 54 0
+taps, sign, full, projected (1, 1, 1, 1) 983270775 126 0 63 0
+taps, sign, full, projected (1, 1, 1, 1) 3311696422 126 0 63 0
+taps, sign, full, projected (1, 2, 3, 4) 983270775 128 211979251 64 2266277933
+taps, sign, full, projected (1, 2, 3, 4) 3311696422 128 211979251 64 2028737378

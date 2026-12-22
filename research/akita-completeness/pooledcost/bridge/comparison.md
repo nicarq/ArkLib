@@ -77,4 +77,10 @@ $$
 $$
 The first denominator is one less than the [rounded-up selected Fourier weight](../../faces/price.log), hence no larger than the original allowance. The other denominators are the [per-test ceiling](../../frequencies/prices.log) and the [two-sign ceiling](../../deficient/factor.md). The maxima are over the 36 windows. The previous absolute errors scale by at most t since each character sum is linear in its coefficients. Terms already charged by an exceptional probability cost at most their original amounts after clipping. Following [the capped comparison](../centered/covered_tail.md), allow $140t$ billionths for Fourier terms and a further 140 billionths for omitted mass, each using the [entire earlier budget](../../interiors/price.md#arithmetic).
 
+The 140 parts per billion in each allowance also cover the two earlier terms carried by [the base calculation](../../faces/price.py#L40) outside the itemized subtotal. Indeed
+$$
+ 139788128/10^{15}+2^{-91}+2^{-159}<140/10^9.
+$$
+When applying the finite mean lemmas to a reached or further restricted subprobability, add one dummy atom of the missing mass with all five costs zero. This gives unit total with the same integrals.
+
 Finally bound the integral of the unused weight by its deterministic value times one. This is why the computation starts with $u p_0$ and subtracts $u w_j p_0$ from **each upper bound**, including before maximizing the eligible subsets in response blocks. This never subtracts a lower bound on reach or on a successful branch. Sum the fees, add the exception allowances, and round the total upwards to billionths to obtain [K](allowance.log). Apply [BridgePrice.combine](../pool/modules/BridgePrice.lean) with the earlier proposal inequality, then [the numerical implication](../pool/modules/BridgePrice.lean) for the row $(.75,.600)$.

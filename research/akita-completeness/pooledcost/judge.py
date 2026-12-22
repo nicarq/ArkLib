@@ -29,6 +29,94 @@ EXACT = {
 }
 FINAL = {
     **EXACT,
+    "AdaptiveCount.branches": (
+        "∀ (z T : ℚ), 0 ≤ z → 1 ≤ T → 3 * (z * T + 1) ≤ (1 + 2 * z) * T → ∀ (W : ℕ → ℕ → ℚ), "
+        "(∀ (d : ℕ), W 0 d ≤ 1) → (∀ (n : ℕ), W (n + 1) 0 ≤ (1 + 2 * z) * W n 0) → (∀ (n d : "
+        "ℕ), W (n + 1) (d + 1) ≤ max ((1 + 2 * z) * W n (d + 1)) (3 * (z * W n (d + 1) + W n "
+        "d))) → ∀ (n d : ℕ), W n d ≤ T ^ d * (1 + 2 * z) ^ n"
+    ),
+    "AdaptiveCount.seed": (
+        "∀ (W : ℕ → ℕ → ℚ), (∀ (d : ℕ), W 0 d ≤ 1) → (∀ (n : ℕ), W (n + 1) 0 ≤ (1 + 2 * (9 / "
+        "100)) * W n 0) → (∀ (n d : ℕ), W (n + 1) (d + 1) ≤ max ((1 + 2 * (9 / 100)) * W n (d "
+        "+ 1)) (3 * (9 / 100 * W n (d + 1) + W n d))) → W 4816 251 ≤ (300 / 91) ^ 251 * (1 + 2 "
+        "* (9 / 100)) ^ 4816"
+    ),
+    "AdaptiveCount.erasures": (
+        "∀ (n r : ℕ), 2960 ≤ n → r ≤ 66440 → 1000 * 14003 + 3000 * n + 61 * r ≤ 9100 * n"
+    ),
+    "AdaptiveCount.pair": (
+        "∀ (a b : ℕ), a ≤ 26 → b + (a - 14) < 40 → 199 ≤ 126 - max a 14 + (126 - max b 14)"
+    ),
+    "PointBox.fourth": (
+        "∀ {M Y : Type} [Fintype M] [Fintype Y] (p : M → ℝ) (q : Y → ℝ), (∀ (i "
+        ": M), 0 ≤ p i) → ∑ i, p i = 1 → (∀ (i : Y), 0 ≤ q i) → ∑ i, q i = 1 → ∀ (a : M → ℂ) "
+        "(d : Y → ℂ) (c : M → Y → ℂ), (∀ (i : M), PrefixPhase.power (a i) = 1) → (∀ (i : Y), "
+        "PrefixPhase.power (d i) = 1) → PrefixPhase.power (PrefixPhase.avg p fun i => a i * "
+        "PrefixPhase.avg q fun j => d j * c i j) ^ 2 ≤ ∑ y, q y * ∑ z, q z * PrefixPhase.power "
+        "(PrefixPhase.avg p fun i => c i y * (starRingEnd ℂ) (c i z))"
+    ),
+    "PointBox.budget": (
+        "∀ (joint x k extra : ℚ), joint ≤ 1 / 10 ^ 9 + 200 / 199 * (1 / 65536 + x + (k + "
+        "extra)) → 10 ^ 9 * x ≤ 1060207 → 10 ^ 9 * k ≤ 2281616 → 10 ^ 9 * extra ≤ 12420 → 10 ^ "
+        "9 * joint ≤ 3386435"
+    ),
+    "BundleChoice.quota": (
+        "∀ {I : Type} [DecidableEq I] (R : Finset I → ℤ) (S : Finset I) (k : ℤ), (∀ T ⊆ "
+        "S, k * ↑T.card - R T ≤ k * ↑S.card - R S) → ∀ J ⊆ S, R S - R (S \\ J) ≤ k * ↑J.card"
+    ),
+    "BundleChoice.bands": (
+        "∀ {I B : Type} [DecidableEq B] (b : I → B) (R D : Finset I → ℤ) (S T : Finset "
+        "I) (k h : ℤ), 0 ≤ h → T ⊆ S → D S ≤ R S + 2 * h → R T ≤ D T → k * ↑T.card - R T - (2 "
+        "* h + 1) * ↑(Finset.image b T).card ≤ k * ↑S.card - R S - (2 * h + 1) * "
+        "↑(Finset.image b S).card → k * ↑S.card - D S ≤ k * ↑T.card - D T → Finset.image b T = "
+        "Finset.image b S"
+    ),
+    "BundleChoice.room": (
+        "∀ (m c a : ℕ), 192 ≤ m → c ≤ 23038 → a ≤ 3 → 2 * c + (2 * 764 + 1) * a + 25 ≤ 264 * m"
+    ),
+    "BundleChoice.remaining": (
+        "∀ (joint x k z : ℚ), joint ≤ 1 / 10 ^ 9 + 200 / 199 * (1 / 65536 + x + k + z) → 10 ^ "
+        "9 * x ≤ 1060207 → 10 ^ 9 * k ≤ 1848870 → 10 ^ 9 * z ≤ 1055663 → joint ≤ 1 / 250"
+    ),
+    "BundleChoice.near": (
+        "∀ (joint x k z : ℚ), joint ≤ 1 / 10 ^ 9 + 200 / 199 * (1 / 65536 + x + k + z) → 10 ^ "
+        "9 * x ≤ 1060207 → 10 ^ 9 * k ≤ 2873958 → z ≤ 0 → 10 ^ 9 * joint ≤ 3969272"
+    ),
+    "DigitShear.difference": (
+        "∀ {U H : Type} [Fintype U] [Fintype H] [AddGroup H] (w : U → "
+        "ℝ) (p : H → ℝ) (s : H → Equiv.Perm U), (∀ (i : H) (u : U), w ((s i) u) = w u) → (∀ (u "
+        ": U), 0 ≤ w u) → ∑ u, w u = 1 → ∑ i, p i = 1 → (∀ (i j : H), p i = p j) → (∀ (i j : "
+        "H) (u : U), (s (i - j)) ((s j) u) = (s i) u) → ∀ (f : U → ℂ), PrefixPhase.power "
+        "(PrefixPhase.avg w f) ≤ ∑ i, p i * ∑ u, w u * PrefixPhase.paired (f ((s i) u)) (f u)"
+    ),
+    "ResidueRank.paired": (
+        "∀ {F V : Type} [Field F] [AddCommGroup V] [_root_.Module F "
+        "V] [FiniteDimensional F V] (G H : Submodule F V) (s : V ≃ₗ[F] V), Disjoint G "
+        "(Submodule.map s.toLinearMap G) → 2 * Module.finrank F ↥(G ⊓ H) ≤ Module.finrank F ↥(H ⊔ "
+        "Submodule.map s.toLinearMap H)"
+    ),
+    "ResidueRank.combine": (
+        "∀ {F V : Type} [Field F] [AddCommGroup V] [_root_.Module F "
+        "V] [FiniteDimensional F V] {k : ℕ} (E : Fin 8 → Submodule F V) (Z : Submodule F V) (f "
+        ": (Fin k → (i : Fin 8) → ↥(E i)) →ₗ[F] V), f.range ≤ Z → k * ∑ i, Module.finrank F "
+        "↥(E i) ≤ Module.finrank F ↥Z + Module.finrank F ↥f.ker"
+    ),
+    "ResidueRank.two": (
+        "∀ (e : Fin 8 → ℕ) (z δ : ℕ), 8 * z ≤ 131072 + 1024 * δ → ∑ i, e i ≤ z + 512 → ∃ i, e "
+        "i ≤ 2112 + 16 * δ"
+    ),
+    "ResidueRank.one": (
+        "∀ (e : Fin 8 → ℕ) (z δ : ℕ), 8 * z ≤ 131072 + 1024 * δ → 2 * ∑ i, e i ≤ z → ∃ i, e i "
+        "≤ 1024 + 8 * δ"
+    ),
+    "TiltPivots.absorb": (
+        "∀ {A K T : Type} [Fintype A] [DecidableEq A] [Fintype K] "
+        "[Fintype T] [Add A] {w : ℝ} {p : K → A → ℂ}, TiltPivots.full w p → "
+        "(∀ (i : K) (x y : A), p i (x + y) = p i x * p i y) → ∀ (g h : A → ℂ), ∑ x, w * ‖g x‖ "
+        "^ 2 ≤ 1 → ∑ x, w * ‖h x‖ ^ 2 ≤ 1 → ∀ (b : T → A) (u : T → ℂ) (d : ℝ), 0 ≤ d → (∀ (i : "
+        "K), ‖∑ t, u t * (starRingEnd ℂ) (p i (b t))‖ ≤ d) → ‖∑ t, u t * ∑ x, ↑w * g x * h (x "
+        "+ b t)‖ ≤ d"
+    ),
     "LowParity.cases_checked": (
         "∀ (x y z : Fin 3) (a b c d : Fin 2), LowParity.valid (↑x + 1) (↑y + 1) (↑z + 1) ↑a ↑b "
         "↑c ↑d"

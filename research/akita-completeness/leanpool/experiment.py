@@ -126,6 +126,7 @@ def direct(work):
     centered(work)
     bridge(work)
     lowmarks(work)
+    opening_images(work)
 
 
 def balanced(work):
@@ -222,6 +223,40 @@ def lowmarks(work):
             env=env,
         )
     print("Replayed the parity split, low energy mean and upper tails", flush=True)
+
+
+def opening_images(work):
+    trial = work / "balanced"
+    folders = (
+        "box",
+        "openings",
+        "residues",
+        "bridge",
+        "centered",
+        "strips",
+        "separate",
+    )
+    env = {
+        **os.environ,
+        "PYTHONPATH": os.pathsep.join(str(COST / name) for name in folders),
+        "TARIFF": str(work / "prices.json"),
+    }
+    for folder, names in (
+        ("residues", ("shift", "ledger", "expanded")),
+        ("openings", ("multipliers", "transfer", "pricing")),
+        ("box", ("layout", "cubes", "rows", "complete")),
+    ):
+        source = COST / folder
+        for name in names:
+            run(
+                trial,
+                PYTHON,
+                "-B",
+                source / f"{name}.py",
+                expected=source / f"{name}.log",
+                env=env,
+            )
+        print(f"Replayed {folder} and the expanded image fee", flush=True)
 
 
 def bridge(work):
@@ -365,14 +400,21 @@ def carried(work):
     script("ratebook", "bind")
     script("layout")
     layouts = ("selector.lay", "whole.lay")
-    save("verified.log", b"".join(
-        execute("./scan", layout, f"cert{slope}.txt")
-        for layout in layouts for slope in range(3, 9)
-    ))
-    save("missing.log", b"".join(
-        execute("./missing", layout, flag)
-        for layout, flag in zip(layouts, ("1", "0"), strict=True)
-    ))
+    save(
+        "verified.log",
+        b"".join(
+            execute("./scan", layout, f"cert{slope}.txt")
+            for layout in layouts
+            for slope in range(3, 9)
+        ),
+    )
+    save(
+        "missing.log",
+        b"".join(
+            execute("./missing", layout, flag)
+            for layout, flag in zip(layouts, ("1", "0"), strict=True)
+        ),
+    )
     for name in ("audit", "finish"):
         save(f"{name}.log", script(name))
     for pattern in ("*.log", "*.json", "shift.txt"):
@@ -415,7 +457,14 @@ def windows(work):
         "SRC": str(HERE),
         "TARIFF": str(work / "prices.json"),
     }
-    for name in ("families", "cyclic", "tailfree", "crossing", "grouped", "verify_groups"):
+    for name in (
+        "families",
+        "cyclic",
+        "tailfree",
+        "crossing",
+        "grouped",
+        "verify_groups",
+    ):
         source = COST / "windows"
         log = f"{name}.log"
         run(
@@ -427,7 +476,9 @@ def windows(work):
             output=trial / log,
             env=env,
         )
-    print("Replayed projected groups and the local tests without tail repair", flush=True)
+    print(
+        "Replayed projected groups and the local tests without tail repair", flush=True
+    )
 
 
 def higher_moments(work):
@@ -436,7 +487,9 @@ def higher_moments(work):
     env = {
         **os.environ,
         "TMPDIR": str(trial),
-        "PYTHONPATH": os.pathsep.join(map(str, (COST / "spread", HERE / "sparsecost", COST / "basis"))),
+        "PYTHONPATH": os.pathsep.join(
+            map(str, (COST / "spread", HERE / "sparsecost", COST / "basis"))
+        ),
         "SRC": str(HERE),
         "TARIFF": str(work / "prices.json"),
     }
@@ -470,12 +523,19 @@ def higher_moments(work):
 
 def sides(work):
     for subdir, scripts in [
-        ("twosides", "gains support bit_gain extension a1 last extra aggregate controls direct direct_controls"),
+        (
+            "twosides",
+            "gains support bit_gain extension a1 last extra aggregate controls direct direct_controls",
+        ),
         ("lastrow", "rank price"),
     ]:
         source = COST / subdir
         for name in scripts.split():
-            args = [work / "prices.json"] if name in ("price", "direct", "direct_controls") else []
+            args = (
+                [work / "prices.json"]
+                if name in ("price", "direct", "direct_controls")
+                else []
+            )
             run(
                 work,
                 PYTHON,

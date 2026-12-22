@@ -1,0 +1,6 @@
+vertices 1024, guaranteed millibits and erasure ceiling 96 96 96 96 96 96 96 93 70 70 167
+rows, erased words, minimum millibits, erasure bits, saving
+30 235 334528 40 98
+12 264 334528 45 94
+30 0 334528 0 109
+12 140 334528 24 110
