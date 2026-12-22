@@ -21,17 +21,19 @@ def multiply(a, b, n):
 
 
 @cache
-def lane_power(k, t, v):
+def lane_power(k, t, v, excluded=4):
     if not t:
         return (1,) + (0,) * MAXIMUM
     if t > 1:
-        return multiply(lane_power(k, 1, v), lane_power(k, t - 1, v), MAXIMUM)
+        return multiply(
+            lane_power(k, 1, v, excluded), lane_power(k, t - 1, v, excluded), MAXIMUM
+        )
     return tuple(
         sum(
             code(128, v)[i]
             * (k // 2) ** i
             * comb(128 - i, j - i)
-            * (k // 2 - 4) ** (j - i)
+            * (k // 2 - excluded) ** (j - i)
             for i in range(1, j + 1)
         )
         for j in range(1, MAXIMUM + 2)
@@ -42,12 +44,12 @@ SCALE = 2**24
 
 
 @cache
-def weighted(k, t):
+def weighted(k, t, excluded=4):
     assert t > 0
     poly = [0] * (MAXIMUM + 1)
     for v in range(128):
-        a = lane_power(k, 1, v)
-        b = lane_power(k, 1, v + 1)
+        a = lane_power(k, 1, v, excluded)
+        b = lane_power(k, 1, v + 1, excluded)
         d = 2 ** max(0, v - 1)
         r = int(upper_root(d, t, SCALE) * SCALE)
         assert r**t >= d * SCALE**t

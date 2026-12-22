@@ -238,6 +238,7 @@ def lowmarks(work):
 def opening_images(work):
     trial = work / "balanced"
     folders = (
+        "thirdloss",
         "directscore",
         "fewrows",
         "taper",
@@ -306,6 +307,19 @@ def opening_images(work):
             ),
         },
     )
+    run(
+        trial,
+        PYTHON,
+        "-B",
+        COST / "thirdloss/third_spectrum.py",
+        expected=COST / "thirdloss/third_spectrum.log",
+        env={
+            **env,
+            "PYTHONPATH": os.pathsep.join(
+                str(COST / name) for name in ("pairgrid", "dependent", "eightrows")
+            ),
+        },
+    )
     build(trial, HERE / "frequencies/mass.cpp", "mass")
     for folder, script in (
         (HERE / "frequencies", "spectrum"),
@@ -364,6 +378,16 @@ def opening_images(work):
         ("taper", ("soft_planes", "column_curve", "all_readouts")),
         ("fewrows", ("live_labels", "few_prices")),
         ("directscore", ("score_prices", "before_point")),
+        (
+            "thirdloss",
+            (
+                "third_addresses",
+                "price_windows",
+                "weighted_list",
+                "band_charges",
+                "third_price",
+            ),
+        ),
     ):
         source = COST / folder
         for name in names:

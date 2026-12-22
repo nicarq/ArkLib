@@ -4,6 +4,8 @@ Private research record. The objective is to replace the heuristic about recursi
 
 ## The unrestricted response and openings
 
+[Three lost ranks](pooledcost/thirdloss/README.md) gives **.003937927** for reaching L3 and exhausting all 4,096 attempts when at most 23 rows are inactive and deleting the first 640 columns lowers the sum of the two native ranks by at most three. With all labels active the upper bound is **.003781862**. This covers every early readout rank.
+
 [Pricing before the opening point](pooledcost/directscore/README.md) applies to every fixed admitted input. The probability of reaching L3, exhausting all attempts and having the pre-point score $X\le2832$ is at most **.003994927763**. The corresponding intersection with $X+g\le2865$ costs at most **.003968493282**. A raw mean of at most 7,573.512832 for $\min(2365320,(X-1850)_+^2)$ would suffice without either restriction. That mean is open.
 
 [Up to 23 inactive native labels](pooledcost/fewrows/README.md) gives **.003964768** for reaching L3 and exhausting all 4,096 attempts when deleting columns 0–639 lowers the total of the two native ranks by at most two. This allows every placement of the inactive rows and every early readout rank. With all labels active the bound improves to **.003813963**.

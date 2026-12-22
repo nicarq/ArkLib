@@ -63,8 +63,8 @@ def layout():
         )
 
 
-def moment(n, c, t):
-    d = ceil(c - F(17 * c * c, 25 * n))
+def moment(n, c, t, fourth=F(17, 25)):
+    d = ceil(c - fourth * F(c * c, n))
     a, b = 1, 0
     for u in range(2, t + 1):
         a, b = b, 2 * (u - 1) * (d * a + b)
@@ -89,18 +89,18 @@ def loss(profile, p, k):
 
 
 @cache
-def projection(profile, p, k, spectral):
+def projection(profile, p, k, spectral, norm=80, gap=9, fourth=F(17, 25)):
     length, h, j = profile
     n = 2048 * length
     assert k in (1, 2)
     m = 128 * h + 1
     s = lower(n, m, k, p)
     c = n - k * (s - 1) - 1
-    assert p < s <= n // k and 80 * c > 9 * n
+    assert p < s <= n // k and norm * c > gap * n
     assert Q ** (2 * (s - p)) * 16 ** (2 * k * max(0, s - m)) > (64 * k * s) ** (k * s)
-    dilation = F(80 * c, 80 * c - 9 * n) ** (2 * j)
-    a = dilation * moment(n, c, 2 * j)
-    b = dilation * upper_root(spectral * moment(n, c, 4 * j))
+    dilation = F(norm * c, norm * c - gap * n) ** (2 * j)
+    a = dilation * moment(n, c, 2 * j, fourth)
+    b = dilation * upper_root(spectral * moment(n, c, 4 * j, fourth))
     return s, c, a, b
 
 

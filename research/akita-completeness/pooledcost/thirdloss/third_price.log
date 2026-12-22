@@ -1,0 +1,43 @@
+block, class and possible partner blocks 14 3 [1, 2, 7, 8, 20, 21, 26, 27]
+block, class and possible partner blocks 15 3 [2, 3, 8, 9, 21, 22, 27, 28]
+choices by interval 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 2 2 2 2 3 3 3 4 4 4 4 4 5 5 5 5 5 6 7 7 8 8
+final 3 9047/10000 99506727359/100000000000 width 5417927359/90470000000
+intercepts in 10^-10, net [17523349, 17904696, 17848908, 17857122, 1089517687] 158746444329/160000000000
+23 whole groups 64715704 8223982 72939685
+additional partners by block 3=[34, 35, 36, 37] 10=[100, 101] 16=[162, 163, 164, 165] 22=[226, 227, 228, 229]
+14 extra partners 6304339 817419 7121758
+block, type, cap, slots, masks kept and available, minor, projection, bias in 2^-80 6 1 6904 6 17 17 8680 3608 39388165689
+block, type, cap, slots, masks kept and available, minor, projection, bias in 2^-80 6 2 5368 10 5 5 8899 2683 1002159206534837553341
+block, type, cap, slots, masks kept and available, minor, projection, bias in 2^-80 7 1 5885 6 17 17 7415 4873 5190539454
+block, type, cap, slots, masks kept and available, minor, projection, bias in 2^-80 7 2 4349 9 8 8 7309 3815 3930008890471097
+block, type, cap, slots, masks kept and available, minor, projection, bias in 2^-80 8 1 5758 6 17 17 7258 5030 4160551346
+block, type, cap, slots, masks kept and available, minor, projection, bias in 2^-80 8 2 4222 9 8 8 7092 4249 2601403661335579
+block, type, cap, slots, masks kept and available, minor, projection, bias in 2^-80 9 1 5758 6 17 17 7258 5030 4160551346
+block, type, cap, slots, masks kept and available, minor, projection, bias in 2^-80 9 2 4222 9 8 8 7092 4249 2601403661335579
+four responses 27285874 17916560 45202434
+block 14 nine 2111525 271488 2383013
+last six 6655957 709473 7365429
+first four 38410388 26643574 65053961
+exceptions 0 4 4
+native projection rank at most 2
+block 14 last 3708000 6596690 10304690
+omitted class, intercept and increment ppb 3 2190740541 44410246
+block 15 width total, omitted, threshold, grid and fixed-frequency costs in trillionths 10482 0 163000144010 20375240067 1332521935
+block 15 width total, omitted, threshold, grid and fixed-frequency costs in trillionths 10482 1 180542665138 17348849850 888992749
+block 15 width total, omitted, threshold, grid and fixed-frequency costs in trillionths 10482 2 198085186265 14940501014 444979969
+block 15 width total, omitted, threshold, grid and fixed-frequency costs in trillionths 10482 3 191948409723 14246062864 16032
+block 15 198085187 35925017 234010203
+total 347276971 97104203 444381173
+net multiplier, billionths 238858790
+response, right hand side in trillionths, retained and total in billionths 919375 898944190 3763497 3781862
+response, right hand side in trillionths, retained and total in billionths 977330 936221778 3919562 3937927
+native projection rank 3
+block 14 last 52525488 2929660 55455147
+block 15 width total, omitted, threshold, grid and fixed-frequency costs in trillionths 7410 0 136299477137 19139157304 888509155
+block 15 width total, omitted, threshold, grid and fixed-frequency costs in trillionths 7410 1 144382117237 16730808468 444979969
+block 15 width total, omitted, threshold, grid and fixed-frequency costs in trillionths 7410 2 150785781133 14322459632 1450783
+block 15 150785782 34244921 185030702
+total 348795053 91757077 440552130
+net multiplier, billionths 237651187
+response, right hand side in trillionths, retained and total in billionths 919375 882006626 3711350 3729715
+response, right hand side in trillionths, retained and total in billionths 977330 919284214 3868208 3886573

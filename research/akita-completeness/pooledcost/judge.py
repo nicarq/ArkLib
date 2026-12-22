@@ -29,6 +29,65 @@ EXACT = {
 }
 FINAL = {
     **EXACT,
+    "DigitOverlap.total": ("∑ i, DigitOverlap.ways i = 256"),
+    "DigitOverlap.weighted": (
+        "∀ (k l : ℕ) (p : (Fin k → Fin 31) → (Fin l → Fin 31) → ℝ) (scale : ℝ), (∀ (x : Fin k "
+        "→ Fin 31) (y : Fin l → Fin 31), p x y ≤ scale * ∏ i, ((DigitOverlap.ways (x i) : ℝ) / 16)) "
+        "→ ∑ x, ∑ y, p x y ≤ scale * 16 ^ k * 31 ^ l"
+    ),
+    "DigitOverlap.second": (
+        "∀ (h d r u n : ℕ), r ≤ h → h < u → 8 * (u - r - 1) + d + r < 8 * n → 8 * (u - h - 1) "
+        "+ d + h < 8 * n"
+    ),
+    "DigitOverlap.margin": (
+        "∀ (p m r d j : ℕ), r ≤ d → m ≤ p → 4955 * p + 69000 ≤ 31999 * r + 954 * (p - 8 * "
+        "(2047 - (j - r))) → 4955 * m + 69000 ≤ 31999 * d + 954 * (m - 8 * (2047 - (j - d)))"
+    ),
+    "MixedLane.coset": (
+        "∀ {D K A B G : Type} [Fintype D] [Fintype K] [Fintype A] [Fintype B] [AddCommGroup B] "
+        "[AddCommGroup G] (f : G → ℝ) (T : A → G) (U : B →+ G) (r : D → G) (lift : D × K ≃ A), "
+        "(∀ (i : D) (k : K), ∃ b, T (lift (i, k)) = r i + U b) → ∑ a, ∑ b, f (T a + U b) = "
+        "↑(Fintype.card K) * ∑ i, ∑ b, f (r i + U b)"
+    ),
+    "MixedLane.subgroup": (
+        "∀ {D K A B G : Type} [Fintype D] [Fintype K] [Fintype A] [Fintype B] [AddCommGroup B] "
+        "[AddCommGroup G] (f : G → ℝ) (T : A → G) (U : B →+ G) (r : D → G) (lift : D × K ≃ A), "
+        "(∀ (i : D) (k : K), T (lift (i, k)) - r i ∈ U.range) → ∑ a, ∑ b, f (T a + U b) = "
+        "↑(Fintype.card K) * ∑ i, ∑ b, f (r i + U b)"
+    ),
+    "MixedLane.weight": (
+        "∀ (x y z : ℝ), 0 ≤ x → 0 ≤ y → 0 ≤ z → x ≤ 19963 / 10000 → y ≤ 8065 / 10000 → z ≤ "
+        "3087 / 10000 → (x + y + z) * x ≤ 8 * (777 / 1000) ∧ (x + y + z) * y ≤ 4 * (777 / "
+        "1000) ∧ (x + y + z) * z ≤ 2 * (777 / 1000)"
+    ),
+    "ThirdLoss.remaining": (
+        "∀ (p q h b : ℕ), h ≤ 9718 → p ≤ q + b → q ≤ h → b ≤ 255 → p + (h - q) ≤ 9973"
+    ),
+    "ThirdLoss.high": (
+        "∀ (h t r : ℕ), t + h ≤ 9718 → 8192 ≤ 4 * r + t → h ≤ 5100 ∧ 4096 + 4 * h + 2500 ≤ 32 "
+        "* 1024 ∨ 5100 < h ∧ 4096 + 4 * h + 2500 ≤ 32 * r"
+    ),
+    "ThirdLoss.alternative": (
+        "∀ (p q m : ℕ), m ≤ 3 → p ≤ 1024 * m → q + 1024 * m ≤ 10482 → p ≤ 2048 ∧ q ≤ 10482 ∨ m "
+        "= 3 ∧ q ≤ 7410"
+    ),
+    "ThirdLoss.widths": (
+        "∀ (m s : ℕ), 2850 * m + s ≤ 10482 → m ≤ 3 ∧ (m = 3 → s < 2250)"
+    ),
+    "ThirdLoss.price": (
+        "∀ (v p z : ℝ), v * (158746444329 / 160000000000) - 79548 / 100000 * (v * (19190611 / "
+        "32000000) + z) ≤ 64 / 100 * (200 / 199) * (977330 / 1000000000) → z ≤ 347276971 / "
+        "1000000000 * v + 97104203 / 1000000000 * (3982 / 1000000) ∨ z ≤ 348795053 / "
+        "1000000000 * v + 91757077 / 1000000000 * (3982 / 1000000) → p ≤ 18364866 / "
+        "1000000000000 + v → p ≤ 3937927 / 1000000000"
+    ),
+    "ThirdLoss.active": (
+        "∀ (v p z : ℝ), v * (158746444329 / 160000000000) - 79548 / 100000 * (v * (19190611 / "
+        "32000000) + z) ≤ 64 / 100 * (200 / 199) * (919375 / 1000000000) → z ≤ 347276971 / "
+        "1000000000 * v + 97104203 / 1000000000 * (3982 / 1000000) ∨ z ≤ 348795053 / "
+        "1000000000 * v + 91757077 / 1000000000 * (3982 / 1000000) → p ≤ 18364866 / "
+        "1000000000000 + v → p ≤ 3781862 / 1000000000"
+    ),
     "DirectCentered.displacement": (
         "∀ (L M H S k B : ℝ), 50 * k - 49 ≤ L + M + H + S + B → max (50 * k - 49 - B - S - "
         "19264 - 1000) 0 ≤ max (L + M - 19264) 0 + max (H - 1000) 0"

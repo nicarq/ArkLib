@@ -18,8 +18,7 @@ COLUMNS = 64
 
 
 @cache
-def curve():
-    i = 0
+def curve(i=0, factor=FACTOR):
     m = CELLS[i]
     n = m - 1
     a, b, d = polygon(i, hull(i, TARIFF[i]))
@@ -32,7 +31,7 @@ def curve():
     steps = [z - y for y, z in itertools.pairwise(J)]
     assert 0 <= steps[0] and all(x <= y for x, y in itertools.pairwise(steps))
     center = F(REF[i], 10**6)
-    penalty = [center + FACTOR * n / m * (F(x, UNIT) - center) for x in TARIFF[i]]
+    penalty = [center + factor * n / m * (F(x, UNIT) - center) for x in TARIFF[i]]
     values = [None] * (LIMIT + 1)
 
     def solve(left, right, lo, hi):
@@ -58,7 +57,7 @@ def polynomials():
 
 
 @cache
-def majorant(row):
+def majorant(row, i=0, factor=FACTOR):
     a, b, c, d = row
     assert LIMIT == 14336 and 4816 + 24 * 400 >= LIMIT
     values = [
@@ -69,13 +68,20 @@ def majorant(row):
     z = ceil(F(-min(values), 400**4))
     t = (
         ceil(
-            F(max(y * 400**4 - v for y, v in zip(curve(), values, strict=True)), 400**4)
+            F(
+                max(
+                    y * 400**4 - v
+                    for y, v in zip(curve(i, factor), values, strict=True)
+                ),
+                400**4,
+            )
         )
         - z
     )
     assert t >= 0 and z >= 0 and min(values) + 400**4 * z >= 0
     assert all(
-        v + (z + t - y) * 400**4 >= 0 for y, v in zip(curve(), values, strict=True)
+        v + (z + t - y) * 400**4 >= 0
+        for y, v in zip(curve(i, factor), values, strict=True)
     )
     return F(t, SCALE), tuple(F(q, SCALE) for q in (z + error, *row))
 
