@@ -1,0 +1,20 @@
+planner_seconds	15.5
+planner_estimate_bytes	74178
+== planned variant=canonical env_W2=None
+L0	d_a=2048	blocks=1024	positions=512	live_rings=524288	inner=base2^7x5	open=base2^3x11	fold=base2^3x6	interval=[-149796,112347]	chal=pm1:31,pm2:10	A_rank=1	A_width=2560	A_route=Linf(collision=53477172)	B_rank=1	D_rank=1	slices=CommitmentSliceCount(8)	payload=Compressed	relation=QuotientLift	src=CanonicalCoefficientTable	in=1073741824	out=57546368
+L1	d_a=2048	blocks=110	positions=256	live_rings=28099	inner=base2^3x1	open=base2^4x8	fold=base2^4x3	interval=[-2184,1911]	chal=pm1:31,pm2:0	A_rank=1	A_width=256	A_route=Linf(collision=507780)	B_rank=1	D_rank=1	slices=CommitmentSliceCount(4)	payload=Compressed	relation=QuotientLift	src=CanonicalCoefficientTable	in=57546368	out=3908608
+L2	d_a=128	blocks=30	positions=1024	live_rings=30536	inner=base2^4x1	open=base2^4x8	fold=base2^4x3	interval=[-2184,1911]	chal=pm1:31,pm2:0	A_rank=10	A_width=1024	A_route=Linf(collision=507780)	B_rank=2	D_rank=2	slices=CommitmentSliceCount(1)	payload=Compressed	relation=ReducedEvaluation	src=TensorSubfieldProjection { extension_degree: 4 }	in=3908608	out=755712
+L3	d_a=128	blocks=12	positions=512	live_rings=5904	inner=base2^4x1	open=base2^5x7	fold=base2^5x2	interval=[-528,495]	chal=pm1:31,pm2:0	A_rank=8	A_width=512	A_route=Linf(collision=126852)	B_rank=2	D_rank=2	slices=CommitmentSliceCount(1)	payload=Compressed	relation=ReducedEvaluation	src=TensorSubfieldProjection { extension_degree: 4 }	in=755712	out=252416
+L4	d_a=128	blocks=8	positions=256	live_rings=1972	inner=base2^5x1	open=base2^6x6	fold=base2^6x2	interval=[-2080,2015]	chal=pm1:31,pm2:0	A_rank=7	A_width=256	A_route=L2(cap=776026197,collision_l2sq=2^43.000)	B_rank=3	D_rank=2	slices=CommitmentSliceCount(1)	payload=Raw	relation=ReducedEvaluation	src=TensorSubfieldProjection { extension_degree: 4 }	in=252416	out=114688
+L5	d_a=128	blocks=7	positions=128	live_rings=896	inner=base2^6x1	open=base2^6x6	fold=base2^6x2	interval=[-2080,2015]	chal=pm1:31,pm2:0	A_rank=8	A_width=128	A_route=L2(cap=1457283367,collision_l2sq=2^44.000)	B_rank=3	D_rank=2	slices=CommitmentSliceCount(1)	payload=Raw	relation=ReducedEvaluation	src=TensorSubfieldProjection { extension_degree: 4 }	in=114688	out=81152
+T	blocks=5	positions=128	live_rings=634	inner=base2^6x1	fold=base2^6x2	chal=pm1:31,pm2:0	A_rank=8	A_width=128	A_route=L2(cap=1703025555,collision_l2sq=2^45.000)	l2_cap=Some(1703025555)	in=81152	shape=TerminalResponseShape { layout: TailSegmentLayout { ring_dimension: 128, groups: [TailSegmentGroupLayout { z_coords: 16384, e_field_elems: 512, t_field_elems: 4096, z_linf_cap: None, z_rice_low_bits: 8, z_payload_bytes: 24576 }], logical_num_elems: 20992 } }
+proof_estimate_bytes	74178
+proof_bound_bytes	75163
+min_security_bits	169.070	root fold final group A
+sis	root fold final group A	linf:53477172	rank=1	width=2560	bits=169.070
+sis	recursive fold 0 final group A	linf:507780	rank=1	width=256	bits=169.070
+sis	recursive fold 1 final group A	linf:507780	rank=10	width=1024	bits=169.070
+sis	recursive fold 2 final group A	linf:126852	rank=8	width=512	bits=169.070
+sis	recursive fold 3 final group A	l2sq:2^43.000	rank=7	width=256	bits=173.840
+sis	recursive fold 4 final group A	l2sq:2^44.000	rank=8	width=128	bits=195.835
+sis	terminal fold A	l2sq:2^45.000	rank=8	width=128	bits=184.175

@@ -1,0 +1,90 @@
+# Public offsets before digit decomposition
+
+Research note, 23 December 2026. Status: a design with its core lemmas checked in Lean and its energy budget closed at the published caps. Two range tests do not close yet. Nothing here changes either implementation.
+
+Labels: **Lean** (checked by `lean/OffsetDigits.lean`), **exact** (rational arithmetic in `budget/budget.py`), **planner** (run of the Akita planner at revision `pricing/planner-revision.txt`), **measured**, **argued**, **guess**.
+
+## Why a new direction
+
+Every earlier note in this archive holds one premise fixed: the honest prover keeps the first admitted nonce and the protocol does not change. Under it, completeness needs the chance of reaching a bad stage input, for every admitted request, and that term is still open at L3 and absent at L4, L5 and T ([ledger](../../../../akita-l3-column-marginal/research/akita-completeness/ledger/ledger.md) in the other copy of the archive).
+
+Two facts say the premise is the obstacle.
+
+1. **Structured inputs defeat the digit heuristic.** If the cells feeding a response are multiples of b/2, the response's low digit is forced into {0, −b/2}. Its mean square is b²/8 or b²/4, against the b²/12 that premise (340) of the paper assumes. The other copy of the archive already holds such stage inputs with energy below the proved threshold whose successor is above the next threshold on every draw (`l5scope/l5.md:185-192` there, measured). Whether an honest run reaches them from an admitted request is unknown.
+2. **The certified routes in the paper are too expensive.** Planner runs give +18,156 bytes for Corollary K.10 and +31,892 for Corollary K.9. A tightened variant gives +7,904 (planner, `pricing/runs/`). The target is under 5,000.
+
+Cap slack is cheap once the digit mean is right: all three late caps ×1.1 cost +206 bytes and ×2 cost +2,102 (planner, `pricing/fixed_caps.tsv`). The cost of rigor sits in the worst-case digit mean.
+
+## The design
+
+**Offsets.** Before a value is decomposed into balanced base-b digits for the next level, the prover adds a public offset drawn from the random oracle, and the verifier subtracts it in the recomposition row.
+
+- For a value x in Z_q (partial openings, commitment images, compression outputs): decompose x + u mod q with u uniform mod q.
+- For an integer response z at depth 2: decompose z + u with u uniform on [−b/2, b/2).
+- Offsets are independent across coordinates, drawn from a seeded hash stream. Table-structured offsets were rejected in review: the commitment row needs the setup matrix applied to the response offset, which reads every offset, and shared table entries correlate the carries.
+
+**Look-ahead.** At each stage the prover takes the first nonce whose response is admitted and whose successor input passes a test the prover computes (energy thresholds, and per-position energy where the next range test needs it). The verifier checks only the nonce width and the proof of work (`replay.rs:589-602`), so this needs no change to the verifier or the proof format.
+
+## What is proved
+
+**Digit lemmas (Lean).** For every integer x and every even base b, over a uniform offset u in [−b/2, b/2):
+
+- the low digit of x + u is uniform, so its mean square is (b² + 2)/12 (`twelve_mul_sum_lowDigit_sq`);
+- the top part takes two adjacent values and its mean square is at most x²/b² + 1/4 (`sum_top_sq_le`);
+- with two-table offsets, distinct coordinates are independent and their low-digit energies are uncorrelated (`card_offsetPair`, `energy_product`). The design now uses independent offsets, for which this is immediate.
+
+Check: `MATHLIB_PACKAGES=<ArkLib>/.lake/packages bash lean-check.sh offset/lean/OffsetDigits.lean`, exit 0, eleven theorems, axioms `propext`, `Classical.choice`, `Quot.sound` only (`lean/check.log`).
+
+**Energy budget (exact).** With offsets, the mean energy of each stage input has a bound that holds for every input:
+
+| Stage input | Rigorous mean bound | Real prover, dense inputs (measured) | Planner model |
+|---|---:|---:|---:|
+| S_4 | 23,533,051 | 23,484,000 | 23,696,384 |
+| S_5 | 44,476,455 | 44,380,400 | 44,498,944 |
+| S_T | 34,627,629 | 34,489,200 | 34,668,544 |
+
+The rigorous bound is below the planner's own model at every stage. With the archive's proved one-attempt norm bound and a look-ahead threshold per stage, one attempt succeeds on the energy tests with probability at least **0.0217** at the published caps, so a stage exhausts 4,096 tries with probability at most 2^-128.2. With all caps ×1.1 (+206 bytes) the figure is 0.107 and 2^-633.
+
+## What does not close yet
+
+The coefficient-range tests, at the published intervals (exact, `budget/budget.md`):
+
+- **L3.** The union bound over 65,536 coefficients is 2.02 at [−529, 496]. A Gaussian estimate gives 0.95 expected exceedances (guess). Widening the top digit to [−17, 17] gives 0.2006.
+- **L5.** The range charge is 0.29, larger than the energy margin. It comes from dividing by the certified acceptance of the challenge filter seven times (0.48⁻⁷ ≈ 170). The measured acceptance of 0.792 would give 0.008.
+
+Two repaired scenarios close on paper. Scenario B (L3 top digit [−17, 17], L5 cap ×2 at 0 bytes) gives 0.027 per attempt and 2^-159.8 per stage. The L3 alphabet change is not priced; the review guesses 600 to 900 bytes.
+
+## Soundness review
+
+A hostile review (argued, not independently verified) finds the change sound with these modifications, at 0 proof bytes or at most 384:
+
+1. independent offsets from a seeded stream;
+2. the offset on a commitment image derived before the commitment is absorbed, and bound wherever a commitment is compared across occurrences, or weak binding fails (paper lines 5209-5210, 5244-5250);
+3. the commitment row and the fold row gain target terms for the response offset;
+4. the exact norm check runs on shifted limbs so it still certifies the true response norm;
+5. the prover shrinks its admitted interval by the offset range in place of a wider top digit;
+6. offsets at L2 as well, because S_3 is built there.
+
+The terminal never decomposes its response, so no response offset applies at T. Verifier time rises by an estimated 5 to 10% (guess).
+
+A simpler variant came out of the review and is not yet analysed: offsets only on the Z_q values. Each challenge has 31 odd terms and is a unit modulo a power of two, so the offset cells randomize the response low digit. That is exact at L5 and statistically close at L3 and L4.
+
+## Open, in order
+
+1. **L3 range.** A sharper rigorous tail than the chord bound (the per-coefficient law under uniform cells is an explicit convolution), or price the wider top digit.
+2. **L5 range.** A tighter certified acceptance for the challenge filter, or a proof that avoids the α⁻⁷ loss, or accept the L5 cap ×2.
+3. **Every-input range charges.** R3 and R5 above are computed at a mean configuration. They need the per-position energy look-ahead and independent offsets drawn per attempt.
+4. **L2.** Offsets at depth 3 and the L2 look-ahead are not analysed.
+5. **Soundness.** Write the modified rows and re-prove weak binding and one-fold extraction with offsets.
+6. **Measure.** Patch the buildable prover and record pass rates on dense, sparse and b/2-structured inputs.
+7. **The unchanged protocol.** Decide whether an admitted request can reach a b/2-structured stage input. A yes shows premise (340) fails on a reachable history.
+
+## Files
+
+| Path | Content |
+|---|---|
+| `lean/OffsetDigits.lean`, `lean/check.log` | digit lemmas and the checker output |
+| `budget/budget.py`, `budget.log`, `budget.md` | layout, means, one-attempt success, range charges |
+| `pricing/` | planner runs, the probe patch and its revision, per-stage byte tables |
+| `review/numbers.py` | arithmetic of the soundness review |
+| `proto/` | the two digit-energy simulations |

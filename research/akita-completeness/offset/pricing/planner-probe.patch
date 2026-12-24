@@ -1,0 +1,369 @@
+diff --git a/crates/akita-params/src/sis/fold_linf_cap.rs b/crates/akita-params/src/sis/fold_linf_cap.rs
+index bc93c5f7..b88da595 100644
+--- a/crates/akita-params/src/sis/fold_linf_cap.rs
++++ b/crates/akita-params/src/sis/fold_linf_cap.rs
+@@ -128,6 +128,10 @@ pub struct FoldWitnessLinfCapConfig {
+ }
+ 
+ impl FoldWitnessLinfCapConfig {
++    pub fn grind_union_ln_value(&self) -> u128 {
++        self.grind_union_ln
++    }
++
+     /// Tail-aware sizing inputs for a fold level from its sparse family and
+     /// inner A-matrix width (`num_positions_per_block · δ_commit`).
+     #[inline]
+diff --git a/crates/akita-params/src/sis/honest_fold_policy.rs b/crates/akita-params/src/sis/honest_fold_policy.rs
+index 63f1b780..b0f9c300 100644
+--- a/crates/akita-params/src/sis/honest_fold_policy.rs
++++ b/crates/akita-params/src/sis/honest_fold_policy.rs
+@@ -14,6 +14,40 @@ use super::{
+     FoldWitnessNorms,
+ };
+ 
++pub mod w2 {
++    use std::cell::Cell;
++    thread_local! {
++        static FILTERED: Cell<bool> = const { Cell::new(false) };
++        static LEVEL: Cell<usize> = const { Cell::new(0) };
++    }
++    pub fn set_level(value: usize) {
++        LEVEL.with(|level| level.set(value));
++    }
++    pub fn from_level() -> usize {
++        std::env::var("W2_FROM_LEVEL").ok().and_then(|v| v.parse().ok()).unwrap_or(0)
++    }
++    /// True when the current planner level is inside the rigorous window.
++    pub fn active() -> bool {
++        LEVEL.with(|level| level.get()) >= from_level()
++    }
++    /// True when a rigorous mode (K10 or K9) is requested and the level is in its window.
++    pub fn rigorous() -> bool {
++        (flag("W2_K10") || flag("W2_K9")) && active()
++    }
++    pub fn set_filtered(value: bool) {
++        FILTERED.with(|flag| flag.set(value));
++    }
++    pub fn filtered() -> bool {
++        FILTERED.with(|flag| flag.get())
++    }
++    pub fn flag(name: &str) -> bool {
++        std::env::var(name).map(|v| v == "1").unwrap_or(false)
++    }
++    pub fn mul(name: &str) -> f64 {
++        std::env::var(name).ok().and_then(|v| v.parse().ok()).unwrap_or(1.0)
++    }
++}
++
+ /// Exact candidate geometry supplied to an offline honest-fold policy.
+ #[derive(Clone, Copy, Debug)]
+ pub struct HonestFoldSizingQuery<'a> {
+@@ -75,6 +109,31 @@ impl BalancedSignedDigitFoldPolicy {
+             query.witness_norms,
+             &cap_config,
+         )?;
++        if w2::filtered() && w2::rigorous() && w2::flag("W2_GALOIS") {
++            let beta = super::norm_bound::fold_witness_beta_inf_pub(
++                query.num_live_blocks,
++                query.num_claims,
++                FoldChallengeNorms::new(query.challenge_config),
++                query.witness_norms,
++            )?;
++            let extra_ln = (query.num_live_blocks as f64 * (1.0 / 0.48027f64).ln()).ceil() as u128;
++            let linf = query.witness_norms.infinity_norm();
++            let t_sq = 2u128
++                * query.num_live_blocks as u128
++                * query.challenge_config.challenge_l2_sq_max()
++                * linf
++                * linf
++                * (cap_config.grind_union_ln_value() + extra_ln);
++            return Ok(beta.min(crate::layout::digit_math::isqrt_ceil(t_sq)));
++        }
++        if ((w2::flag("W2_DETONLY") || w2::flag("W2_K9")) && w2::active()) || (w2::filtered() && w2::rigorous()) {
++            return super::norm_bound::fold_witness_beta_inf_pub(
++                query.num_live_blocks,
++                query.num_claims,
++                FoldChallengeNorms::new(query.challenge_config),
++                query.witness_norms,
++            );
++        }
+         Ok(cap)
+     }
+ 
+diff --git a/crates/akita-params/src/sis/norm_bound.rs b/crates/akita-params/src/sis/norm_bound.rs
+index 17611aee..c92c4b19 100644
+--- a/crates/akita-params/src/sis/norm_bound.rs
++++ b/crates/akita-params/src/sis/norm_bound.rs
+@@ -358,6 +358,15 @@ pub(crate) fn fold_witness_digit_plan(
+     Ok((fold_decomposed_digits, inf_norm_bound))
+ }
+ 
++pub fn fold_witness_beta_inf_pub(
++    num_live_blocks: usize,
++    num_claims: usize,
++    challenge: FoldChallengeNorms,
++    witness: FoldWitnessNorms,
++) -> Result<u128, AkitaError> {
++    fold_witness_beta_inf(num_live_blocks, num_claims, challenge, witness)
++}
++
+ /// Worst-case negacyclic ring-product envelope for one folded response.
+ pub(crate) fn fold_witness_beta_inf(
+     num_live_blocks: usize,
+diff --git a/crates/akita-planner/Cargo.toml b/crates/akita-planner/Cargo.toml
+index 74e0c16f..ad698f23 100644
+--- a/crates/akita-planner/Cargo.toml
++++ b/crates/akita-planner/Cargo.toml
+@@ -69,3 +69,8 @@ required-features = ["catalog-security"]
+ 
+ [lints]
+ workspace = true
++
++[[example]]
++name = "w2_probe"
++path = "examples/w2_probe.rs"
++required-features = ["catalog-security"]
+diff --git a/crates/akita-planner/src/response_model.rs b/crates/akita-planner/src/response_model.rs
+index b783853c..5f21e55c 100644
+--- a/crates/akita-planner/src/response_model.rs
++++ b/crates/akita-planner/src/response_model.rs
+@@ -199,6 +199,19 @@ impl SourceMomentEstimate {
+             .map(|rounded| rounded / scale)
+     }
+ 
++    /// Lemma K.7 with Markov: deterministic source energy times kappa^2/alpha,
++    /// divided by the squared-norm failure allocation 77/80.
++    pub(crate) fn response_l2_sq_cap_rigorous(self, challenge_l2_sq: u128) -> Option<u128> {
++        let numerator = self
++            .mean_l2_sq
++            .checked_mul(challenge_l2_sq)?
++            .checked_mul(1_000_000)?
++            .checked_mul(80)?;
++        let alpha_ppm: u128 = if akita_params::sis::honest_fold_policy::w2::flag("W2_GALOIS") { 999_000 } else { 480_270 };
++        let scale = alpha_ppm.checked_mul(77)?;
++        numerator.checked_add(scale - 1).map(|rounded| rounded / scale)
++    }
++
+     /// Model a whole-response maximum at per-attempt acceptance probability 1/40.
+     ///
+     /// The selected threshold uses the two-sided normal quantile whose joint
+@@ -308,8 +321,14 @@ fn field_digit_shape(
+         let basis = 1u128
+             .checked_shl(plane_bits)
+             .ok_or_else(|| AkitaError::InvalidSetup("digit-plane basis overflow".into()))?;
+-        let moment = centered_uniform_digit_second_moment(basis)
+-            .ok_or_else(|| AkitaError::InvalidSetup("digit-plane basis is not supported".into()))?;
++        let moment = if (akita_params::sis::honest_fold_policy::w2::flag("W2_K10") || akita_params::sis::honest_fold_policy::w2::flag("W2_K9")) {
++            let half = (basis / 2) as f64;
++            half * half
++        } else {
++            centered_uniform_digit_second_moment(basis).ok_or_else(|| {
++                AkitaError::InvalidSetup("digit-plane basis is not supported".into())
++            })?
++        };
+         per_scalar += moment;
+         peak_moment = peak_moment.max(moment);
+     }
+@@ -490,6 +509,13 @@ pub(crate) fn gaussian_response_digit_energy(
+     let basis = 1i64
+         .checked_shl(log_basis)
+         .ok_or_else(|| AkitaError::InvalidSetup("Gaussian digit basis overflow".into()))?;
++    if (akita_params::sis::honest_fold_policy::w2::flag("W2_K10") || akita_params::sis::honest_fold_policy::w2::flag("W2_K9")) {
++        let half = (basis / 2) as f64;
++        return checked_ceil_f64(
++            half * half * digit_count as f64 * response_coeff_count as f64,
++            "worst-case response digit energy",
++        );
++    }
+     let sigma = ((response_l2_sq as f64) / response_coeff_count as f64).sqrt();
+     let mut per_response_coefficient = 0.0;
+     let mut plane_sigma = sigma;
+@@ -562,6 +588,9 @@ fn gaussian_response_digit_moments(
+ 
+ /// Expected energy of negative-binary compression digits.
+ pub(crate) fn compression_digit_energy(coefficient_count: usize) -> u128 {
++    if (akita_params::sis::honest_fold_policy::w2::flag("W2_K10") || akita_params::sis::honest_fold_policy::w2::flag("W2_K9")) {
++        return coefficient_count as u128;
++    }
+     coefficient_count.div_ceil(2) as u128
+ }
+ 
+diff --git a/crates/akita-planner/src/schedule_params/candidate/recursive.rs b/crates/akita-planner/src/schedule_params/candidate/recursive.rs
+index 82f8853c..5641e5e7 100644
+--- a/crates/akita-planner/src/schedule_params/candidate/recursive.rs
++++ b/crates/akita-planner/src/schedule_params/candidate/recursive.rs
+@@ -227,15 +227,66 @@ impl RecursiveCandidateContext<'_, '_> {
+                 .unwrap_or(0);
+             max.saturating_mul(num_chunks)
+         };
+-        let modeled_linf_cap = self.source_moment.and_then(|moment| {
+-            moment.response_linf_cap(
+-                ring_challenge_cfg.challenge_l2_sq_max(),
+-                cap_blocks,
+-                num_chunks,
+-                num_fold_coeffs,
++        use akita_params::sis::honest_fold_policy::w2;
++        w2::set_level(request.fold_level);
++        let packed_source = matches!(
++            akita_params::CommittedSourceEncoding::for_producer(
++                request.opening.method(),
++                policy.claim_ext_degree,
+                 d_a,
+-            )
+-        });
++                0,
++                false,
++            ),
++            akita_params::CommittedSourceEncoding::TensorSubfieldProjection { .. }
++        );
++        let rigorous = w2::rigorous();
++        let witness_norms = if packed_source && w2::active() && (rigorous || w2::flag("W2_PACKED")) {
++            let packed_bound = 1u128 << log_basis_inner;
++            akita_params::sis::FoldWitnessNorms::new(packed_bound, packed_bound * d_a as u128)
++        } else {
++            FoldWitnessNorms::bounded(log_basis_inner, d_a)
++        };
++        let below_window = (w2::flag("W2_K10") || w2::flag("W2_K9")) && !w2::active();
++        let modeled_linf_cap = if below_window {
++            None
++        } else if rigorous {
++            if w2::flag("W2_K10")
++                && matches!(request.opening.method(), akita_params::OpeningMethod::EvaluationTrace)
++                && self.source_moment.is_some()
++            {
++                let alpha = if w2::filtered() { 0.48027 } else { 1.0 };
++                let half = (1u128 << (log_basis_inner - 1)) as f64;
++                let k = policy.claim_ext_degree as f64;
++                let e_loc = if packed_source {
++                    (2.0 * k - 1.0) / k * d_a as f64 * half * half
++                } else {
++                    d_a as f64 * half * half
++                };
++                let b_max = if packed_source { 2.0 * half } else { half };
++                let k1 = akita_params::sis::FoldChallengeNorms::new(&ring_challenge_cfg).l1_norm as f64;
++                let kappa2 = ring_challenge_cfg.challenge_l2_sq_max() as f64;
++                let m = k1 * b_max;
++                let blocks_per_chunk = cap_blocks.div_ceil(num_chunks) as f64;
++                let v = blocks_per_chunk * (m * m).min(kappa2 * e_loc / (d_a as f64 * alpha));
++                let eps_enc = 1.0 / 80.0;
++                let l = (2.0 * num_fold_coeffs as f64 / eps_enc).ln();
++                let a = 2.0 * l * m / 3.0;
++                let t = (a + (a * a + 8.0 * l * v).sqrt()) / 2.0;
++                Some(t.ceil() as u128)
++            } else {
++                None
++            }
++        } else {
++            self.source_moment.and_then(|moment| {
++                moment.response_linf_cap(
++                    ring_challenge_cfg.challenge_l2_sq_max(),
++                    cap_blocks,
++                    num_chunks,
++                    num_fold_coeffs,
++                    d_a,
++                )
++            })
++        };
+         let Some(inner_candidate) =
+             derive_inner_commitment_candidate(InnerCommitmentCandidateRequest {
+                 policy,
+@@ -248,7 +299,7 @@ impl RecursiveCandidateContext<'_, '_> {
+                 num_live_blocks,
+                 num_positions_per_block,
+                 num_chunks,
+-                witness_norms: FoldWitnessNorms::bounded(log_basis_inner, d_a),
++                witness_norms,
+                 log_basis_open,
+                 width_s,
+                 modeled_linf_cap,
+@@ -633,7 +684,31 @@ fn append_selective_l2_candidates(
+     let fold_basis = 1usize
+         .checked_shl(log_basis_open)
+         .ok_or_else(|| AkitaError::InvalidSetup("L2 fold basis overflow".into()))?;
+-    let response_l2_sq_cap = source_moment.response_l2_sq_cap(l2_challenge.challenge_l2_sq_max());
++    use akita_params::sis::honest_fold_policy::w2;
++    w2::set_level(fold_level);
++    let rigorous_cap = w2::rigorous();
++    let k9 = w2::flag("W2_K9") && rigorous_cap;
++    let response_l2_sq_cap_for = |blocks: usize| -> Option<u128> {
++        if k9 {
++            let threshold = akita_challenges::selective_l2_operator_norm_rejection(
++                dimensions.d_a(),
++                &l2_challenge,
++            )
++            .map_or(31u128, |rejection| u128::from(rejection.threshold));
++            source_moment
++                .mean_l2_sq()
++                .checked_mul(threshold * threshold)?
++                .checked_mul(blocks as u128)
++        } else if rigorous_cap {
++            source_moment.response_l2_sq_cap_rigorous(l2_challenge.challenge_l2_sq_max())
++        } else {
++            source_moment.response_l2_sq_cap(l2_challenge.challenge_l2_sq_max())
++        }
++        .map(|cap| {
++            let factor = w2::mul(&format!("W2_CAPMUL_{fold_level}"));
++            if factor == 1.0 { cap } else { (cap as f64 * factor).ceil() as u128 }
++        })
++    };
+     let l2_request = RecursiveCandidateRequest {
+         opening: PlannerOpeningCandidate::evaluation_trace(l2_challenge),
+         source_moment: Some(source_moment),
+@@ -661,13 +736,16 @@ fn append_selective_l2_candidates(
+             continue;
+         }
+         seen.push((*block_index_bits, relation_transition));
+-        let Some(mut l2_core) = l2_context.candidate_core(
++        w2::set_filtered(true);
++        w2::set_level(fold_level);
++        let l2_core_result = l2_context.candidate_core(
+             *block_index_bits,
+             search.num_chunks,
+             l2_delta_commit,
+             l2_delta_open,
+-        )?
+-        else {
++        );
++        w2::set_filtered(false);
++        let Some(mut l2_core) = l2_core_result? else {
+             continue;
+         };
+         let relation_domain = RelationSearchDomain::for_mode(relation_transition);
+@@ -676,6 +754,7 @@ fn append_selective_l2_candidates(
+             continue;
+         }
+         let linf_rank = l2_core.inner_commit_matrix.output_rank();
++        let response_l2_sq_cap = response_l2_sq_cap_for(l2_core.num_live_blocks);
+         let Some(inner_commit_matrix) = selective_l2_inner_matrix(
+             policy,
+             SelectiveL2CandidateGeometry {
+diff --git a/crates/akita-planner/src/schedule_params/suffix_dp/terminal.rs b/crates/akita-planner/src/schedule_params/suffix_dp/terminal.rs
+index 3048c4e0..24f6025d 100644
+--- a/crates/akita-planner/src/schedule_params/suffix_dp/terminal.rs
++++ b/crates/akita-planner/src/schedule_params/suffix_dp/terminal.rs
+@@ -86,8 +86,24 @@ pub(crate) fn terminal_direct_suffix_cost(
+             let fold_basis = 1usize
+                 .checked_shl(terminal_lp.open().digits.log_basis)
+                 .ok_or_else(|| AkitaError::InvalidSetup("terminal L2 basis overflow".into()))?;
++            use akita_params::sis::honest_fold_policy::w2;
++            w2::set_level(terminal_fold_level + 1);
++            let rigorous_cap = w2::rigorous();
++            let terminal_blocks = terminal_params.blocks.live_blocks as u128;
+             let response_l2_sq_cap = source_moment
+-                .and_then(|moment| moment.response_l2_sq_cap(l2_challenge.challenge_l2_sq_max()));
++                .and_then(|moment| {
++                    if w2::flag("W2_K9") && rigorous_cap {
++                        moment.mean_l2_sq().checked_mul(169)?.checked_mul(terminal_blocks)
++                    } else if rigorous_cap {
++                        moment.response_l2_sq_cap_rigorous(l2_challenge.challenge_l2_sq_max())
++                    } else {
++                        moment.response_l2_sq_cap(l2_challenge.challenge_l2_sq_max())
++                    }
++                })
++                .map(|cap| {
++                    let factor = w2::mul("W2_CAPMUL_T");
++                    if factor == 1.0 { cap } else { (cap as f64 * factor).ceil() as u128 }
++                });
+             if let Some(l2_matrix) = akita_schedules::planner_support::selective_l2_inner_matrix(
+                 policy,
+                 akita_schedules::planner_support::SelectiveL2CandidateGeometry {
