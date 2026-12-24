@@ -513,7 +513,7 @@ def part_h_adaptive(eps0, nd):
         v = eps_ad(q)
         dig = F(3 * (q + nd) ** 2, 2**257)
         line = (f"Q = {'0' if e == 0 else f'2^{e}'}: (Q + 1) eps(0) <= 2^{log2_up((q + 1) * eps0, 5)}; "
-                f"eps_dig(Q) <= 2^{log2_up(dig, 3)}; eps_ad(Q) <= 2^{log2_up(v, 5)}")
+                f"eps_side(Q) <= 2^{log2_up(dig, 3)}; eps_ad(Q) <= 2^{log2_up(v, 5)}")
         if claim is None:
             print("   " + line)
         else:

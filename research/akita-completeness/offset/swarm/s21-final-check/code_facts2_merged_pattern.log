@@ -1,0 +1,413 @@
+## Harness self-test
+PASS harness: a true fact with a caught mutation -> passes as it must
+PASS harness: a false fact -> fails as it must
+PASS harness: a mutation the extractor does not see -> fails as it must
+PASS harness: a mutation that leaves the input unchanged -> fails as it must
+PASS harness: a mutation that cannot be applied -> fails as it must
+PASS harness: no mutation at all -> fails as it must
+PASS harness: an extractor that raises -> fails as it must
+
+## 0. Inputs
+PASS S1 [read] [proof value: pin] the Akita sources parsed below are HEAD of /tmp/akita-w2/akita, revision 999b59f0
+     real  '999b59f0b4ba5caa8790d48cb2fd8d14a5e99719'
+     proof '999b59f0b4ba5caa8790d48cb2fd8d14a5e99719'   relation real == proof
+     mutation `another revision`: real '999b59f1b4ba5caa8790d48cb2fd8d14a5e99719' -> caught
+PASS S2 [read] [proof value: pin] Akita's Cargo.lock pins jolt-transcript at the revision of the jolt checkout read below
+     real  ('25d87ba68bde9f4a85ac986f5487b2e7b7db2699', '25d87ba68bde9f4a85ac986f5487b2e7b7db2699')
+     proof ('25d87ba68bde9f4a85ac986f5487b2e7b7db2699', '25d87ba68bde9f4a85ac986f5487b2e7b7db2699')   relation real == proof
+     mutation `lock names another jolt-transcript revision`: real ('35d87ba68bde9f4a85ac986f5487b2e7b7db2699', '25d87ba68bde9f4a85ac986f5487b2e7b7db2699') -> caught
+PASS S3 [read] [proof value: pin] the jolt checkout has no local change under crates/jolt-transcript
+     real  ''
+     proof ''   relation real == proof
+     mutation `a modified file`: real 'M crates/jolt-transcript/src/prover.rs' -> caught
+PASS S4 [read] [proof value: pin] Akita's Cargo.lock pins spongefish 0.8.0 with the SHA-256 of the local .crate file
+     real  ('0.8.0', '62560b5029264a655fc461a0ecadc4d24862799190897d3225b3272b7a3f13b7')
+     proof ('0.8.0', '62560b5029264a655fc461a0ecadc4d24862799190897d3225b3272b7a3f13b7')   relation real == proof
+     mutation `lock carries another checksum`: real ('0.8.0', '72560b5029264a655fc461a0ecadc4d24862799190897d3225b3272b7a3f13b7') -> caught
+PASS S5 [read] [proof value: pin] every src/*.rs of the unpacked spongefish-0.8.0 read below equals the file in the .crate
+     real  []
+     proof []   relation real == proof
+     mutation `one unpacked file altered`: real ['src/narg_prover.rs'] -> caught
+PASS S6 [read] [proof value: pin] the default transcript backend is spongefish's Keccak duplex sponge (H_FS of the proof), and a ProverChannel is a jolt ProverState over it
+     real  (True, 'spongefish::instantiations::Keccak', 'jolt_transcript::ProverState<TranscriptSponge>', 'DuplexSponge<permutations::KeccakF1600, 200, 136>')
+     proof (True, 'spongefish::instantiations::Keccak', 'jolt_transcript::ProverState<TranscriptSponge>', 'DuplexSponge<permutations::KeccakF1600, 200, 136>')   relation real == proof
+     mutation `default feature is blake2b`: real (False, 'spongefish::instantiations::Keccak', 'jolt_transcript::ProverState<TranscriptSponge>', 'DuplexSponge<permutations::KeccakF1600, 200, 136>') -> caught
+     mutation `keccak alias points at Blake2b512`: real (True, 'jolt_transcript::Blake2b512', 'jolt_transcript::ProverState<TranscriptSponge>', 'DuplexSponge<permutations::KeccakF1600, 200, 136>') -> caught
+
+## 1. Lemma 1.2: absorb sites and per-site counts
+PASS A1 [read] [proof value: pin] the prover-side transcript API of spongefish and jolt-transcript has exactly these absorbing functions (closure of `absorb` over function bodies, constructors apart)
+     real  ['absorb', 'absorb_block', 'append', 'append_bytes', 'append_values', 'check_public_grind', 'grind', 'prover_message', 'prover_message_as', 'prover_message_with', 'prover_messages', 'prover_messages_as', 'prover_messages_iter', 'public_grind', 'public_message', 'public_message_as', 'public_messages', 'public_messages_iter', 'send', 'verifier_message_oracle']
+     proof ['absorb', 'absorb_block', 'append', 'append_bytes', 'append_values', 'check_public_grind', 'grind', 'prover_message', 'prover_message_as', 'prover_message_with', 'prover_messages', 'prover_messages_as', 'prover_messages_iter', 'public_grind', 'public_message', 'public_message_as', 'public_messages', 'public_messages_iter', 'send', 'verifier_message_oracle']   relation real == proof
+     mutation `a new absorbing method `prover_hint` in jolt prover.rs`: real ['absorb', 'absorb_block', 'append', 'append_bytes', 'append_values', 'check_public_grind', 'grind', 'prover_hint', 'prover_message', 'prover_message_as', 'prov... (375 chars) -> caught
+     mutation `public_message_as no longer absorbs`: real ['absorb', 'absorb_block', 'append', 'append_bytes', 'append_values', 'check_public_grind', 'grind', 'prover_message', 'prover_message_as', 'prover_message_with... (339 chars) -> caught
+PASS A2 [read] [proof value: pin] the three `append` calls in production Akita code are Vec::append on these receivers, not jolt's Transcript::append (their receivers are a tile list, a page list and a range list)
+     real  {'akita-cpu-backend/src/opaque/sumcheck/digit_range/direct_range_leaf/octet_prefix.rs:462': 'initial.covered_tiles', 'akita-cpu-backend/src/opaque/sumcheck/digit_range/direct_range_leaf/octet_prefix.rs:463': 'initial.zero_pages', 'akita-params/src/witness.rs:705': 'alignment_ranges'}
+     proof {'akita-cpu-backend/src/opaque/sumcheck/digit_range/direct_range_leaf/octet_prefix.rs:462': 'initial.covered_tiles', 'akita-cpu-backend/src/opaque/sumcheck/digit_range/direct_range_leaf/octet_prefix.rs:463': 'initial.zero_pages', 'akita-params/src/witness.rs:705': 'alignment_ranges'}   relation real == proof
+     mutation `a transcript append in the prover`: real {'akita-cpu-backend/src/opaque/sumcheck/digit_range/direct_range_leaf/octet_prefix.rs:462': 'initial.covered_tiles', 'akita-cpu-backend/src/opaque/sumcheck/digi... (328 chars) -> caught
+PASS A3 [read] [proof value: pin] every call of an absorbing transcript function in production Akita code (all crates, tests removed by brace matching) is one of these 14 sites, each in the named function
+     real  {'akita-transcript/src/proof_stream.rs:474': ('prover_message_with', 'send_padded'), 'akita-transcript/src/proof_stream.rs:497': ('prover_message_with', 'receive_atoms'), 'akita-transcript/src/proof_stream.rs:571': ('prover_message_with', 'receive_byte_group'), 'akita-transcript/src/proof_stream.rs:609': ('prover_message_with', 'send_bounded_bytes'), 'akita-transcript/src/proof_stream.rs:627': ('prover_message_with', 'receive_bounded_bytes'), 'akita-transcript/src/proof_stream.rs:945': ('prover_message_with', 'commit'), 'akita-transcript/src/proof_stream.rs:969': ('public_message_as', 'new'), ... (1185 chars)
+     proof {'akita-transcript/src/proof_stream.rs:474': ('prover_message_with', 'send_padded'), 'akita-transcript/src/proof_stream.rs:497': ('prover_message_with', 'receive_atoms'), 'akita-transcript/src/proof_stream.rs:571': ('prover_message_with', 'receive_byte_group'), 'akita-transcript/src/proof_stream.rs:609': ('prover_message_with', 'send_bounded_bytes'), 'akita-transcript/src/proof_stream.rs:627': ('prover_message_with', 'receive_bounded_bytes'), 'akita-transcript/src/proof_stream.rs:945': ('prover_message_with', 'commit'), 'akita-transcript/src/proof_stream.rs:969': ('public_message_as', 'new'), ... (1185 chars)   relation real == proof
+     mutation `a raw absorb added after a `mod tests` block of proof_stream.rs`: real {'akita-transcript/src/proof_stream.rs:474': ('prover_message_with', 'send_padded'), 'akita-transcript/src/proof_stream.rs:497': ('prover_message_with', 'receiv... (1259 chars) -> caught
+     mutation `a raw prover message added in akita-prover`: real {'akita-prover/src/opening.rs:260': ('prover_message', 'append_to'), 'akita-transcript/src/proof_stream.rs:474': ('prover_message_with', 'send_padded'), 'akita-... (1253 chars) -> caught
+     mutation `the commit absorb removed`: real {'akita-transcript/src/proof_stream.rs:474': ('prover_message_with', 'send_padded'), 'akita-transcript/src/proof_stream.rs:497': ('prover_message_with', 'receiv... (1106 chars) -> caught
+PASS A4 [read] [proof value: list] the proof's site list (the `classified` keys of fixes-final/code_facts.py) contains every one of those 14 direct sites
+     real  []
+     proof []   relation real == proof
+     mutation `a raw absorb added in akita-prover`: real ['akita-prover/src/opening.rs:260'] -> caught
+PASS A5 [read] [proof value: pin] channels are constructed at two sites only: the live channel in new_prover_channel and the detached channel in FoldPreview::new
+     real  {'akita-transcript/src/proof_stream.rs:240': ('ProverState::new', 'new_prover_channel'), 'akita-transcript/src/proof_stream.rs:966': ('ProverChannel::new_with_seed', 'new')}
+     proof {'akita-transcript/src/proof_stream.rs:240': ('ProverState::new', 'new_prover_channel'), 'akita-transcript/src/proof_stream.rs:966': ('ProverChannel::new_with_seed', 'new')}   relation real == proof
+     mutation `a second live channel in akita-prover`: real {'akita-prover/src/opening.rs:264': ('ProverChannel::new_with_seed', 'extra'), 'akita-transcript/src/proof_stream.rs:240': ('ProverState::new', 'new_prover_chan... (251 chars) -> caught
+PASS A5b [read] [proof value: pin] no prover crate builds a verifier channel: the construction sites are the constructor itself, the verifier's entry, and the standalone setup-batch verifier
+     real  {'akita-types/src/setup_claims/transcript.rs:114': ('new_verifier_channel', 'standalone_verifier_channel'), 'akita-verifier/src/fold/verify.rs:47': ('new_verifier_channel', 'batched_verify'), 'akita-verifier/src/setup_batch/mod.rs:37': ('standalone_verifier_channel', 'verify_setup_batch_deferred'), 'akita-transcript/src/proof_stream.rs:249': ('VerifierState::new', 'new_verifier_channel')}
+     proof {'akita-transcript/src/proof_stream.rs:249': ('VerifierState::new', 'new_verifier_channel'), 'akita-types/src/setup_claims/transcript.rs:114': ('new_verifier_channel', 'standalone_verifier_channel'), 'akita-verifier/src/fold/verify.rs:47': ('new_verifier_channel', 'batched_verify'), 'akita-verifier/src/setup_batch/mod.rs:37': ('standalone_verifier_channel', 'verify_setup_batch_deferred')}   relation real == proof
+     mutation `the prover checks its own proof on a verifier channel`: real {'akita-prover/src/opening.rs:264': ('new_verifier_channel', 'self_check'), 'akita-types/src/setup_claims/transcript.rs:114': ('new_verifier_channel', 'standalo... (466 chars) -> caught
+PASS A6 [read] [proof value: pin] ProofChannel::public (the only public absorb of a live channel) is called at three sites: the helpers public_bytes, public_fields and public_extensions
+     real  {'akita-transcript/src/proof_stream.rs:652': ('public', 'public_bytes'), 'akita-transcript/src/proof_stream.rs:674': ('public', 'public_fields'), 'akita-transcript/src/proof_stream.rs:699': ('public', 'public_extensions')}
+     proof {'akita-transcript/src/proof_stream.rs:652': ('public', 'public_bytes'), 'akita-transcript/src/proof_stream.rs:674': ('public', 'public_fields'), 'akita-transcript/src/proof_stream.rs:699': ('public', 'public_extensions')}   relation real == proof
+     mutation `a fourth helper`: real {'akita-transcript/src/proof_stream.rs:652': ('public', 'public_bytes'), 'akita-transcript/src/proof_stream.rs:674': ('public', 'public_fields'), 'akita-transcr... (295 chars) -> caught
+PASS A7 [read] [proof value: pin] outside akita-verifier, the public helpers and the two bind functions are called at exactly these sites, each in the named function
+     real  {'akita-prover/src/opening.rs:243': ('public_bytes', 'append_to'), 'akita-prover/src/opening.rs:254': ('public_extensions', 'append_to'), 'akita-prover/src/protocol/prove/execution.rs:368': ('bind_instance', 'batched_prove_embedded'), 'akita-prover/src/protocol/prove/execution.rs:371': ('bind_outer_statement', 'batched_prove_embedded'), 'akita-prover/src/protocol/prove/fold/mod.rs:247': ('public_extensions', 'prepare_fold'), 'akita-prover/src/protocol/prove/fold/mod.rs:260': ('public_extensions', 'prepare_fold'), 'akita-prover/src/protocol/prove/fold/sumcheck.rs:722': ('bind_outer_statement', ... (1711 chars)
+     proof {'akita-transcript/src/proof_stream.rs:270': ('public_bytes', 'bind_instance'), 'akita-prover/src/protocol/prove/execution.rs:368': ('bind_instance', 'batched_prove_embedded'), 'akita-prover/src/protocol/prove/execution.rs:371': ('bind_outer_statement', 'batched_prove_embedded'), 'akita-prover/src/opening.rs:243': ('public_bytes', 'append_to'), 'akita-prover/src/opening.rs:254': ('public_extensions', 'append_to'), 'akita-prover/src/protocol/prove/fold/mod.rs:247': ('public_extensions', 'prepare_fold'), 'akita-prover/src/protocol/prove/fold/mod.rs:260': ('public_extensions', 'prepare_fold'), 'a... (1711 chars)   relation real == proof
+     mutation `a new public absorb in the fold prover`: real {'akita-prover/src/opening.rs:243': ('public_bytes', 'append_to'), 'akita-prover/src/opening.rs:254': ('public_extensions', 'append_to'), 'akita-prover/src/prot... (1796 chars) -> caught
+     mutation `the terminal opening absorb removed`: real {'akita-prover/src/opening.rs:243': ('public_bytes', 'append_to'), 'akita-prover/src/opening.rs:254': ('public_extensions', 'append_to'), 'akita-prover/src/prot... (1614 chars) -> caught
+PASS A8 [read] [proof value: list] the proof's site list covers every one of those sites, apart from the two prover-side callers of bind_outer_statement (referee-fixes.md error 2: setup batch only, none at C1)
+     real  ['akita-prover/src/protocol/prove/execution.rs:371', 'akita-prover/src/protocol/prove/fold/sumcheck.rs:722']
+     proof ['akita-prover/src/protocol/prove/execution.rs:371', 'akita-prover/src/protocol/prove/fold/sumcheck.rs:722']   relation real == proof
+     mutation `a new public absorb in the fold prover`: real ['akita-prover/src/protocol/prove/execution.rs:371', 'akita-prover/src/protocol/prove/fold/mod.rs:259', 'akita-prover/src/protocol/prove/fold/mod.rs:261', 'akit... (210 chars) -> caught
+PASS A9 [read] [proof value: list] every site the proof lists outside akita-verifier exists as a direct, wrapper or helper site
+     real  []
+     proof []   relation real == proof
+     mutation `a listed site moved by one line`: real ['akita-types/src/stage3_sites.rs:30'] -> caught
+PASS A20 [read] [proof value: pin] no absorbing function, helper or wrapper is renamed on import or used as a value (passed uncalled), so the call-site scans above see every use of these names
+     real  []
+     proof []   relation real == proof
+     mutation `a helper imported under another name`: real ['akita-prover/src/opening.rs:264 public_bytes'] -> caught
+     mutation `an absorbing function passed as a value`: real ['akita-prover/src/opening.rs:264 send_nonce'] -> caught
+     mutation `the trait method taken as a path`: real ['akita-prover/src/opening.rs:264 ::public'] -> caught
+PASS A10 [read] [proof value: pin] loop structure at each prover-side public absorb: the root digest and root point and the group point run once per claim group, every other site once per call of its function
+     real  {'akita-prover/src/opening.rs:243': ['for (group_index, (commitment, digest)) in commitments.into_iter().zip(digests).enumerate()'], 'akita-prover/src/opening.rs:254': ['for (group_index, group_claims) in self.opening_claims.groups().iter().enumerate()'], 'akita-prover/src/protocol/prove/fold/mod.rs:247': ['for (group_index, prepared) in prepared_group_openings.iter().enumerate()'], 'akita-prover/src/protocol/prove/fold/mod.rs:260': [], 'akita-prover/src/protocol/prove/suffix.rs:252': [], 'akita-prover/src/protocol/prove/suffix.rs:290': [], 'akita-types/src/eor_sites.rs:106': [], 'akita-types/... (824 chars)
+     proof {'akita-prover/src/opening.rs:243': ['for (group_index, (commitment, digest)) in commitments.into_iter().zip(digests).enumerate()'], 'akita-prover/src/opening.rs:254': ['for (group_index, group_claims) in self.opening_claims.groups().iter().enumerate()'], 'akita-prover/src/protocol/prove/fold/mod.rs:247': ['for (group_index, prepared) in prepared_group_openings.iter().enumerate()'], 'akita-prover/src/protocol/prove/fold/mod.rs:260': [], 'akita-prover/src/protocol/prove/suffix.rs:252': [], 'akita-prover/src/protocol/prove/suffix.rs:290': [], 'akita-types/src/eor_sites.rs:106': [], 'akita-types/... (824 chars)   relation real == proof
+     mutation `the sum-check claim absorbed once per round`: real {'akita-prover/src/opening.rs:243': ['for (group_index, (commitment, digest)) in commitments.into_iter().zip(digests).enumerate()'], 'akita-prover/src/opening.r... (848 chars) -> caught
+PASS A11 [read] [proof value: pin] the sum-check provers (one claim absorb each) are called at seven sites: five in the fold stages (the first in a loop over the product stages), one in the extension-opening reduction, and one in prove_setup_batch, which the proof does not list
+     real  {'akita-prover/src/protocol/prove/fold/sumcheck.rs:239': ('prove_eq_factored_sumcheck', 'prove_stage1', ['for stage_index in 0..product_count']), 'akita-prover/src/protocol/prove/fold/sumcheck.rs:353': ('prove_sumcheck', 'prove_stage1', []), 'akita-prover/src/protocol/prove/fold/sumcheck.rs:404': ('prove_eq_factored_sumcheck', 'prove_stage1', []), 'akita-prover/src/protocol/prove/fold/sumcheck.rs:593': ('prove_sumcheck', 'prove_stage2', []), 'akita-prover/src/protocol/prove/fold/sumcheck.rs:804': ('prove_sumcheck', 'prove_stage3', []), 'akita-prover/src/protocol/prove/opening_reduction.rs:112'... (749 chars)
+     proof {'akita-prover/src/protocol/prove/fold/sumcheck.rs:239': ('prove_eq_factored_sumcheck', 'prove_stage1', ['for stage_index in 0..product_count']), 'akita-prover/src/protocol/prove/fold/sumcheck.rs:353': ('prove_sumcheck', 'prove_stage1', []), 'akita-prover/src/protocol/prove/fold/sumcheck.rs:404': ('prove_eq_factored_sumcheck', 'prove_stage1', []), 'akita-prover/src/protocol/prove/fold/sumcheck.rs:593': ('prove_sumcheck', 'prove_stage2', []), 'akita-prover/src/protocol/prove/fold/sumcheck.rs:804': ('prove_sumcheck', 'prove_stage3', []), 'akita-prover/src/protocol/prove/opening_reduction.rs:112'... (749 chars)   relation real == proof
+     mutation `a second sum-check in Stage 2`: real {'akita-prover/src/protocol/prove/fold/sumcheck.rs:239': ('prove_eq_factored_sumcheck', 'prove_stage1', ['for stage_index in 0..product_count']), 'akita-prover/... (847 chars) -> caught
+     mutation `the Stage 2 sum-check inside a loop`: real {'akita-prover/src/protocol/prove/fold/sumcheck.rs:239': ('prove_eq_factored_sumcheck', 'prove_stage1', ['for stage_index in 0..product_count']), 'akita-prover/... (860 chars) -> caught
+PASS A12 [read] [proof value: pin] a digit-range plan has at most two product stages (longest arm of product_stage_arities)
+     real  2
+     proof 2   relation real == proof
+     mutation `a three-stage arm`: real 3 -> caught
+PASS A13 [exact] [proof value: md] sum-check claims per fold level: two product stages, both leaf branches, Stage 2, Stage 3 and the extension-opening reduction (prove_setup_batch's sum-check runs on its own channel)
+     real  7
+     proof 7   relation real == proof
+     mutation `three product stages`: real 8 -> caught
+     mutation `a second sum-check in Stage 2`: real 8 -> caught
+     mutation `prove_setup_batch proves on a caller's channel`: extraction fails (ValueError: prove_setup_batch does not run on its own channel: ['grinding on it', 'sum-check']) -> caught
+PASS A14 [read] [proof value: pin] prover-side callers of the functions that hold a channel construction, a public absorb, a preview or a commit. Two routes are not in the proof's list: the Stage 3 slot through bind_outer_prefix, and the standalone channel of prove_setup_batch
+     real  {'new_prover_channel': {'akita-pcs/src/scheme/mod.rs:161': 'batched_prove', 'akita-prover/src/protocol/prove/execution.rs:260': 'batched_prove', 'akita-types/src/setup_claims/transcript.rs:98': 'standalone_prover_channel'}, 'standalone_prover_channel': {'akita-prover/src/setup_batch/mod.rs:28': 'prove_setup_batch'}, 'eor_prefix': {'akita-prover/src/protocol/prove/opening_reduction.rs:68': 'prove_extension_opening_reduction'}, 'stage3_public_slot': {'akita-prover/src/protocol/prove/fold/sumcheck.rs:716': 'prepare_stage3_session', 'akita-types/src/setup_claims/transcript.rs:172': 'bind_outer_pre... (1641 chars)
+     proof {'new_prover_channel': {'akita-pcs/src/scheme/mod.rs:161': 'batched_prove', 'akita-prover/src/protocol/prove/execution.rs:260': 'batched_prove', 'akita-types/src/setup_claims/transcript.rs:98': 'standalone_prover_channel'}, 'standalone_prover_channel': {'akita-prover/src/setup_batch/mod.rs:28': 'prove_setup_batch'}, 'eor_prefix': {'akita-prover/src/protocol/prove/opening_reduction.rs:68': 'prove_extension_opening_reduction'}, 'stage3_public_slot': {'akita-prover/src/protocol/prove/fold/sumcheck.rs:716': 'prepare_stage3_session', 'akita-types/src/setup_claims/transcript.rs:172': 'bind_outer_pre... (1641 chars)   relation real == proof
+     mutation `a second Stage 3 in prove_fold`: real {'new_prover_channel': {'akita-pcs/src/scheme/mod.rs:161': 'batched_prove', 'akita-prover/src/protocol/prove/execution.rs:260': 'batched_prove', 'akita-types/sr... (1701 chars) -> caught
+     mutation `a third live channel in akita-prover`: real {'new_prover_channel': {'akita-pcs/src/scheme/mod.rs:161': 'batched_prove', 'akita-prover/src/opening.rs:264': 'extra', 'akita-prover/src/protocol/prove/executi... (1685 chars) -> caught
+     mutation `a third preview site`: real {'new_prover_channel': {'akita-pcs/src/scheme/mod.rs:161': 'batched_prove', 'akita-prover/src/protocol/prove/execution.rs:260': 'batched_prove', 'akita-types/sr... (1697 chars) -> caught
+PASS A14b [read] [proof value: pin] in the Stage 3 session the bind_outer_prefix slot absorb and the bind_outer_statement absorb run only when the fold inherits a setup batch (and that branch leaves before the ordinary slot absorb), so a fold absorbs at most one Stage 3 slot, and without a setup batch nothing else
+     real  ([True], [True], [False], [True], [True], 'None')
+     proof ([True], [True], [False], [True], [True], 'None')   relation real == proof
+     mutation `the outer statement bound without a setup batch`: real ([True], [True], [False], [True], [False], 'None') -> caught
+     mutation `the inherited branch falls through to the ordinary slot absorb`: real ([True], [], [False], [True], [True], 'None') -> caught
+PASS A15 [read] [proof value: pin] each of the two preview sites is the body of the closure passed to first_jointly_accepted_nonce, outside any loop: one preview per candidate nonce
+     real  [(102, [], 'first_jointly_accepted_nonce'), (236, [], 'first_jointly_accepted_nonce')]
+     proof [(102, [], 'first_jointly_accepted_nonce'), (236, [], 'first_jointly_accepted_nonce')]   relation real == proof
+     mutation `two previews per candidate`: real [(102, ['for _ in 0..2'], 'first_jointly_accepted_nonce'), (103, [], 'first_jointly_accepted_nonce'), (237, [], 'first_jointly_accepted_nonce')] -> caught
+PASS A16 [read] [proof value: md] digest steps of one preview: one detached channel (1 + its creation absorbs), the nonce word, and the one accepted counter of jolt's grind, whose candidates are absorbed on clones
+     real  5
+     proof 5   relation real == proof
+     mutation `the preview absorbs a second word`: real 6 -> caught
+     mutation `jolt's grind absorbs every candidate on the live state`: real 6 -> caught
+     mutation `the proof-of-work oracle absorbs on the live sponge`: extraction fails (ValueError: the proof-of-work oracle does not absorb on a clone) -> caught
+PASS A17 [read] [proof value: md] digest steps of creating a channel: d := H_dig(T_DIG) of E0 (specification, 1) plus the sponge absorbs of the session identifier (init) and of the instance (from_parts)
+     real  3
+     proof 3   relation real == proof
+     mutation `from_parts absorbs the instance twice`: real 4 -> caught
+     mutation `init does not absorb the session identifier`: real 2 -> caught
+PASS A18 [read] [proof value: pin] send_padded returns before absorbing an empty message; the prover's ProofChannel::public absorbs only nonempty bytes; FoldWork::commit absorbs the empty string
+     real  (True, '{ if !bytes.is_empty() { self.public_message_as(bytes, word_padded); } }', '|_| [0u8; 0]')
+     proof (True, '{ if !bytes.is_empty() { self.public_message_as(bytes, word_padded); } }', '|_| [0u8; 0]')   relation real == proof
+     mutation `send_padded absorbs the empty message`: real (False, '{ if !bytes.is_empty() { self.public_message_as(bytes, word_padded); } }', '|_| [0u8; 0]') -> caught
+     mutation `public absorbs the empty message`: real (True, '{ self.public_message_as(bytes, word_padded); }', '|_| [0u8; 0]') -> caught
+     mutation `commit absorbs the argument bytes`: real (True, '{ if !bytes.is_empty() { self.public_message_as(bytes, word_padded); } }', '|argument| argument.clone()') -> caught
+PASS A19 [read] [proof value: pin] each of the four prover-message sites outside commit appends its message to the proof bytes; Akita's nonce encoder and jolt's Leb128 both count a byte before they can stop, so a nonce and a proof-of-work counter are at least one byte each
+     real  ({'send_padded': '|wire, out| out.extend_from_slice(wire)', 'length_word': '|len, out| out.extend_from_slice(&len.to_le_bytes())', 'send_nonce': '|nonce, out| out.extend_from_slice(nonce.wire().as_ref())', 'jolt_grind': '|&nonce, narg| narg.extend_from_slice(Leb128::new(nonce).as_bytes())'}, True, True)
+     proof ({'send_padded': '|wire, out| out.extend_from_slice(wire)', 'length_word': '|len, out| out.extend_from_slice(&len.to_le_bytes())', 'send_nonce': '|nonce, out| out.extend_from_slice(nonce.wire().as_ref())', 'jolt_grind': '|&nonce, narg| narg.extend_from_slice(Leb128::new(nonce).as_bytes())'}, True, True)   relation real == proof
+     mutation `send_nonce writes nothing`: real ({'send_padded': '|wire, out| out.extend_from_slice(wire)', 'length_word': '|len, out| out.extend_from_slice(&len.to_le_bytes())', 'send_nonce': '|_nonce, _out|... (264 chars) -> caught
+     mutation `the nonce loop may stop before counting a byte`: real ({'send_padded': '|wire, out| out.extend_from_slice(wire)', 'length_word': '|len, out| out.extend_from_slice(&len.to_le_bytes())', 'send_nonce': '|nonce, out| o... (305 chars) -> caught
+     mutation `jolt's LEB128 may stop before counting a byte`: real ({'send_padded': '|wire, out| out.extend_from_slice(wire)', 'length_word': '|len, out| out.extend_from_slice(&len.to_le_bytes())', 'send_nonce': '|nonce, out| o... (305 chars) -> caught
+
+## 2. Lemma 1.2 from runs of pristine code, and the total
+PASS R1 [run] [proof value: pin] the three runs exited 0 and both prove-and-verify runs verified
+     real  [('0', True), ('0', True), ('0', True)]
+     proof [('0', True), ('0', True), ('0', True)]   relation real == proof
+     mutation `the instrumented run failed`: real [('0', True), ('0', True), ('101', True)] -> caught
+     mutation `the pristine run did not verify`: real [('0', True), ('0', False), ('0', True)] -> caught
+PASS R2 [run] [proof value: pin] the counters change nothing: the instrumented run has the pristine run's event stream and proof length, and the verifier's stream equals the prover's
+     real  (True, True, True, True)
+     proof (True, True, True, True)   relation real == proof
+     mutation `one event differs in the instrumented run`: real (False, True, True, True) -> caught
+     mutation `the verifier saw one more absorb`: real (True, False, True, False) -> caught
+PASS R3 [run] [proof value: pin] the ten site counters of the instrumented prover agree with the transcript event log: one live channel, one absorb per logged message, one nonce word and one grind per preview
+     real  {'live_channel_new': 1, 'send_padded - ProofAtoms events': 0, 'length_word - ProofLength events': 0, 'send_nonce - FoldResponseNonce events': 0, 'commit_empty - FoldResponseNonce events': 0, 'public_nonempty - PublicValue events with bytes': 0, 'live_grind + FoldChallengeWork runs of the plan - GrindingNonce events': 0, 'preview_nonce_word - preview_new_with_seed': 0, 'preview_grind - preview_new_with_seed': 0, 'counters': 10}
+     proof {'live_channel_new': 1, 'send_padded - ProofAtoms events': 0, 'length_word - ProofLength events': 0, 'send_nonce - FoldResponseNonce events': 0, 'commit_empty - FoldResponseNonce events': 0, 'public_nonempty - PublicValue events with bytes': 0, 'live_grind + FoldChallengeWork runs of the plan - GrindingNonce events': 0, 'preview_nonce_word - preview_new_with_seed': 0, 'preview_grind - preview_new_with_seed': 0, 'counters': 10}   relation real == proof
+     mutation `an unlogged public absorb`: real {'live_channel_new': 1, 'send_padded - ProofAtoms events': 0, 'length_word - ProofLength events': 0, 'send_nonce - FoldResponseNonce events': 0, 'commit_empty -... (430 chars) -> caught
+     mutation `a second live channel`: real {'live_channel_new': 2, 'send_padded - ProofAtoms events': 0, 'length_word - ProofLength events': 0, 'send_nonce - FoldResponseNonce events': 0, 'commit_empty -... (430 chars) -> caught
+     mutation `two grinds in one preview`: real {'live_channel_new': 1, 'send_padded - ProofAtoms events': 0, 'length_word - ProofLength events': 0, 'send_nonce - FoldResponseNonce events': 0, 'commit_empty -... (430 chars) -> caught
+     mutation `a live proof of work outside the plan`: real {'live_channel_new': 1, 'send_padded - ProofAtoms events': 0, 'length_word - ProofLength events': 0, 'send_nonce - FoldResponseNonce events': 0, 'commit_empty -... (430 chars) -> caught
+PASS R4 [run] [proof value: md] proof_bound_bytes: the pristine code's expanded_schedule_proof_bound for the published row, and the C1 plan TSV, both give the proof's figure
+     real  (75163, 75163)
+     proof (75163, 75163)   relation real == proof
+     mutation `the code prints a larger bound`: real (75164, 75163) -> caught
+     mutation `the C1 TSV has another bound`: real (75163, 80000) -> caught
+PASS R5 [run] [proof value: pin] prover-message absorbs of the live channel are at most the proof length (measured pair), so at most one per proof byte
+     real  True
+     proof True   relation real == proof
+     mutation `more absorbs than proof bytes`: real False -> caught
+PASS R6 [run] [proof value: md] the measured proof length is within proof_bound_bytes
+     real  70776
+     proof 75163   relation real <= proof
+     mutation `a proof longer than the bound`: real 75164 -> caught
+PASS R7 [run] [proof value: md] kept attempts per transcript: FoldResponse runs of the plan, fold-response nonces in the event log, and executions of the commit absorb
+     real  (7, 7, 7)
+     proof (7, 7, 7)   relation real == proof
+     mutation `an eighth fold level in the plan`: real (8, 7, 7) -> caught
+     mutation `two commits at one level`: real (7, 7, 8) -> caught
+PASS R8 [run] [proof value: pin] shape of the published 30-variable row in pristine code: 6 fold levels before T, one claim group, one polynomial
+     real  (6, 1, 1)
+     proof (6, 1, 1)   relation real == proof
+     mutation `two claim groups`: real (6, 2, 1) -> caught
+     mutation `a seventh fold level`: real (7, 1, 1) -> caught
+PASS R9 [exact] [proof value: md] the nine public-absorb bounds of step 4 and their sum, recomputed from the site structure (A7, A10, A13) and the plan's shape (R8)
+     real  ({'bind_instance': 1, 'root digest': 1, 'root point': 1, 'group point': 6, 'openings': 6, 'eor prefix': 7, 'terminal': 2, 'sumcheck claims': 43, 'stage3 slot': 6}, 73)
+     proof ({'bind_instance': 1, 'root digest': 1, 'root point': 1, 'group point': 6, 'openings': 6, 'eor prefix': 7, 'terminal': 2, 'sumcheck claims': 43, 'stage3 slot': 6}, 73)   relation real == proof
+     mutation `a seventh fold level`: real ({'bind_instance': 1, 'root digest': 1, 'root point': 1, 'group point': 7, 'openings': 7, 'eor prefix': 8, 'terminal': 2, 'sumcheck claims': 50, 'stage3 slot': ... (167 chars) -> caught
+     mutation `two claim groups`: real ({'bind_instance': 1, 'root digest': 2, 'root point': 2, 'group point': 12, 'openings': 6, 'eor prefix': 7, 'terminal': 2, 'sumcheck claims': 43, 'stage3 slot':... (168 chars) -> caught
+     mutation `eight sum-checks per level`: real ({'bind_instance': 1, 'root digest': 1, 'root point': 1, 'group point': 6, 'openings': 6, 'eor prefix': 7, 'terminal': 2, 'sumcheck claims': 49, 'stage3 slot': ... (167 chars) -> caught
+     measured public absorbs of one real transcript, by site family: {'bind_instance': 1, 'root': 2, 'fold binding': 8, 'eor prefix': 5, 'sumcheck claims': 24, 'stage3 slot': 0, 'other families': [], 'max sumcheck claims at one level': 5, 'max fold-binding absorbs at one fold level': 2, 'fold-binding absorbs at T': 1, 'eor prefixes at one level, max': 1, 'total': 40}
+PASS R10 [run] [proof value: pin] in the real transcript every public-absorb count is within its bound of step 4, per site family, per level where the bound is per level, and in total; no other family absorbs publicly
+     real  []
+     proof []   relation real == proof
+     mutation `three more sum-check claims at level 4 (8 > 7)`: real ['max sumcheck claims at one level'] -> caught
+     mutation `a public absorb of an unlisted family`: real ['family 10'] -> caught
+     mutation `the instance family renumbered so that the sum-check family is the instance`: real ['bind_instance'] -> caught
+PASS R11 [read] [proof value: pin] a fold-response nonce has 12 bits, so a stage has at most 2^12 = 4,096 candidate nonces (constant, and every FoldResponse run of the plan)
+     real  (12, '1 << FOLD_RESPONSE_NONCE_BITS', [12])
+     proof (12, '1 << FOLD_RESPONSE_NONCE_BITS', [12])   relation real == proof
+     mutation `13-bit nonces`: real (13, '1 << FOLD_RESPONSE_NONCE_BITS', [12]) -> caught
+     mutation `a plan run with a 13-bit nonce`: real (12, '1 << FOLD_RESPONSE_NONCE_BITS', [12, 13]) -> caught
+PASS R12 [exact] [proof value: md] N_d of Lemma 1.2 recomputed from extracted values only: creation steps (A17), the code's proof bound (R4), the plan's fold levels (R8), the nonce width (R11), the public bound (R9), the preview steps (A16). The one input that is not code is P_256's 256 root phases
+     real  (6291712, 75246, 50721536)
+     proof (6291712, 75246, 50721536)   relation real == proof
+     mutation `the code prints a larger proof bound`: real (6291712, 75247, 50721792) -> caught
+     mutation `13-bit nonces`: real (12583168, 75246, 82178816) -> caught
+     mutation `a 74th public absorb`: real (6291712, 75247, 50721792) -> caught
+     mutation `six steps per preview`: real (6291712, 75246, 57013248) -> caught
+     mutation `init absorbs twice`: real (6291712, 75247, 50721792) -> caught
+     measured digest steps of one real transcript: 1059 live, and 35 on 7 previews
+PASS R13 [run] [proof value: md] measured digest steps of one real prove: the live transcript is within the per-transcript bound, and the previews take at most 5 steps each
+     real  True
+     proof True   relation real == proof
+     mutation `80,000 padded messages`: real False -> caught
+     mutation `three grinds per preview`: real False -> caught
+
+## 3. K5 (and the part of K2 it uses): M_0 = 0 at C1
+PASS K5a [run] [proof value: md] the plan that pristine code derives for the published 30-variable row starts with FoldResponse at level 0: the number of expanded plan entries before fold 0's nonce is M_0
+     real  ('FoldResponse { level: 0 }', 'FoldResponse', 0)
+     proof ('FoldResponse { level: 0 }', 'FoldResponse', 0)   relation real == proof
+     mutation `a claim-batch entry first`: real ('EvaluationBatch { level: 0 }', 'ProofOfWork', 1) -> caught
+     mutation `an extension-opening run first`: real ('ExtensionOpeningPoint { level: 0 }', 'ProofOfWork', 1) -> caught
+PASS K5b [run] [proof value: md] plan totals counted from the printed rows equal the totals the code prints: 519 runs, 1,715 expanded entries, 498 once-only proof-of-work sites; the prover's plan equals the planner's
+     real  (519, 1715, 498, 519, 1715, 498, 'true')
+     proof (519, 1715, 498, 519, 1715, 498, 'true')   relation real == proof
+     mutation `one proof-of-work row removed`: real (518, 1709, 498, 519, 1715, 498, 'true') -> caught
+     mutation `the two plan derivations differ`: real (519, 1715, 498, 519, 1715, 498, 'false') -> caught
+PASS K5c [run] [proof value: pin] why the plan starts there: the root opens one polynomial in one group (no claim batch) with subring coefficient packing (no extension-opening reduction)
+     real  (('1', '1', 'false'), 'SubringCoefficientPacking')
+     proof (('1', '1', 'false'), 'SubringCoefficientPacking')   relation real == proof
+     mutation `an evaluation-trace root`: real (('1', '1', 'false'), 'EvaluationTrace') -> caught
+     mutation `two polynomials`: real (('1', '2', 'true'), 'SubringCoefficientPacking') -> caught
+PASS K5c2 [run] [proof value: pin] the plan the example derives (it passes no setup batch) has no setup-batch entry and four kinds of entry. That the real prover runs under this plan is K5e and the verified run, not this fact
+     real  ([], ['FoldChallengeGroup', 'FoldChallengeWork', 'FoldResponse', 'ProofOfWork'])
+     proof ([], ['FoldChallengeGroup', 'FoldChallengeWork', 'FoldResponse', 'ProofOfWork'])   relation real == proof
+     mutation `a setup-batch run in the plan`: real (['SetupBatchCoefficients { level: 0 }'], ['FoldChallengeGroup', 'FoldChallengeWork', 'FoldResponse', 'ProofOfWork']) -> caught
+PASS K5d [run] [proof value: md] in a real 30-variable prove and verify, no challenge and no proof of work is logged before fold 0's nonce, on either side: M_0 challenge messages
+     real  [(0, 0, ['PublicValue', 'PublicValue', 'PublicValue', 'PublicValue', 'ProofAtoms']), (0, 0, ['PublicValue', 'PublicValue', 'PublicValue', 'PublicValue', 'ProofAtoms'])]
+     proof [(0, 0, ['PublicValue', 'PublicValue', 'PublicValue', 'PublicValue', 'ProofAtoms']), (0, 0, ['PublicValue', 'PublicValue', 'PublicValue', 'PublicValue', 'ProofAtoms'])]   relation real == proof
+     mutation `a challenge before the L0 nonce on the prover side`: real [(0, 1, ['PublicValue', 'PublicValue', 'PublicValue', 'PublicValue', 'Challenge']), (0, 0, ['PublicValue', 'PublicValue', 'PublicValue', 'PublicValue', 'ProofAt... (167 chars) -> caught
+     mutation `a squeeze logged under another kind on the verifier side`: real [(0, 0, ['PublicValue', 'PublicValue', 'PublicValue', 'PublicValue', 'ProofAtoms']), (0, 1, ['PublicValue', 'PublicValue', 'PublicValue', 'PublicValue', 'ProofA... (168 chars) -> caught
+PASS K5e [run] [proof value: pin] the real transcript consumes the plan: one proof of work per ProofOfWork and FoldChallengeWork run, one challenge message per ProofOfWork and FoldChallengeGroup run, one nonce per FoldResponse run
+     real  (0, 0, 0, 0)
+     proof (0, 0, 0, 0)   relation real == proof
+     mutation `a challenge message with no plan entry`: real (0, 1, 0, 0) -> caught
+PASS K5f [read] [proof value: pin] the plan builder: an empty run list, nothing appended before level 0, and within a nonterminal level the guarded extension-opening run, the claim batch (pushed only under requires_row_batch_challenge), then FoldResponse
+     real  ('Vec::new()', [], '0', ['append_eor', 'append_claim_batch', 'push fold_response', 'fold_queries'], True, True)
+     proof ('Vec::new()', [], '0', ['append_eor', 'append_claim_batch', 'push fold_response', 'fold_queries'], True, True)   relation real == proof
+     mutation `a proof-of-work run pushed before level 0`: real ('Vec::new()', ['push'], '0', ['append_eor', 'append_claim_batch', 'push fold_response', 'fold_queries'], True, True) -> caught
+     mutation `the extension-opening run appended unconditionally`: real ('Vec::new()', [], '0', ['append_eor', 'append_claim_batch', 'push fold_response', 'fold_queries'], False, True) -> caught
+     mutation `the claim batch pushed unconditionally`: real ('Vec::new()', [], '0', ['append_eor', 'append_claim_batch', 'push fold_response', 'fold_queries'], True, False) -> caught
+     mutation `FoldResponse pushed after the fold queries`: real ('Vec::new()', [], '0', ['append_eor', 'append_claim_batch', 'fold_queries'], True, True) -> caught
+PASS K5f2 [read] [proof value: pin] the statements K5 cites sit at the cited lines of plan.rs: 101, 104, 131, 203, 214 and 492 (within the cited 484-501)
+     real  {'schedule validated': 101, 'empty run list': 104, 'level 0 appended': 131, 'extension-opening guard': 203, 'FoldResponse pushed': 214, 'claim-batch guard': 492}
+     proof {'schedule validated': 101, 'empty run list': 104, 'level 0 appended': 131, 'extension-opening guard': 203, 'FoldResponse pushed': 214, 'claim-batch guard': 492}   relation real == proof
+     mutation `one line inserted at the top of plan.rs`: real {'schedule validated': 102, 'empty run list': 105, 'level 0 appended': 132, 'extension-opening guard': 204, 'FoldResponse pushed': 215, 'claim-batch guard': 493... (161 chars) -> caught
+PASS K5g [read] [proof value: pin] the two guards: an extension-opening reduction only for the evaluation trace with extension degree above 1; a row-batch challenge only for more than one polynomial
+     real  ('{ matches!(self, Self::EvaluationTrace) && extension_degree > 1 }', '{ self.num_total_polynomials() > 1 }')
+     proof ('{ matches!(self, Self::EvaluationTrace) && extension_degree > 1 }', '{ self.num_total_polynomials() > 1 }')   relation real == proof
+     mutation `the reduction also for coefficient packing`: real ('{ extension_degree > 1 }', '{ self.num_total_polynomials() > 1 }') -> caught
+     mutation `a batch challenge for one polynomial`: real ('{ matches!(self, Self::EvaluationTrace) && extension_degree > 1 }', '{ self.num_total_polynomials() > 0 }') -> caught
+PASS K2a [read] [proof value: pin] field challenges are drawn through one chain: FieldTranscript::challenge_vector is called only by ProofChannel::challenges, which ext_challenges calls; ext_challenges is called only by grinded_ext_challenges and by ext_challenge, which has no production caller
+     real  {'akita-transcript/src/proof_stream.rs:844': ('ext_challenges', 'ext_challenge'), 'akita-transcript/src/proof_stream/channel.rs:95': ('challenge_vector', 'challenges'), 'akita-transcript/src/proof_stream/channel.rs:139': ('challenge_vector', 'challenges'), 'akita-types/src/transcript_grinding/replay.rs:218': ('ext_challenges', 'grinded_ext_challenges'), 'ext_challenges draws by': ['challenges']}
+     proof {'akita-transcript/src/proof_stream/channel.rs:95': ('challenge_vector', 'challenges'), 'akita-transcript/src/proof_stream/channel.rs:139': ('challenge_vector', 'challenges'), 'akita-transcript/src/proof_stream.rs:844': ('ext_challenges', 'ext_challenge'), 'akita-types/src/transcript_grinding/replay.rs:218': ('ext_challenges', 'grinded_ext_challenges'), 'ext_challenges draws by': ['challenges']}   relation real == proof
+     mutation `a raw field challenge in the prover before the root loop`: real {'akita-prover/src/opening.rs:260': ('ext_challenges', 'append_to'), 'akita-transcript/src/proof_stream.rs:844': ('ext_challenges', 'ext_challenge'), 'akita-tra... (466 chars) -> caught
+     mutation `a direct codec draw in akita-types`: real {'akita-transcript/src/proof_stream.rs:844': ('ext_challenges', 'ext_challenge'), 'akita-transcript/src/proof_stream/channel.rs:95': ('challenge_vector', 'chall... (463 chars) -> caught
+PASS K2b [read] [proof value: pin] ProofChannel::challenges (the only method named `challenges` called with an argument or a type parameter) is called at one site, inside ext_challenges
+     real  ['akita-transcript/src/proof_stream.rs:831']
+     proof ['akita-transcript/src/proof_stream.rs:831']   relation real == proof
+     mutation `a direct channel draw in the prover`: real ['akita-prover/src/opening.rs:260', 'akita-transcript/src/proof_stream.rs:831'] -> caught
+PASS K2c [read] [proof value: pin] grinded_ext_challenges consumes a plan entry (grind_query) before it draws, and next_entry refuses a site or kind other than the next plan entry's
+     real  (['grind_query', 'ext_challenges'], True, True, ['commit_fold_response_inner', 'grind_query_inner', 'proof_of_work', 'read_fold_response_inner'])
+     proof (['grind_query', 'ext_challenges'], True, True, ['commit_fold_response_inner', 'grind_query_inner', 'proof_of_work', 'read_fold_response_inner'])   relation real == proof
+     mutation `the draw precedes the plan entry`: real (['ext_challenges', 'grind_query'], True, True, ['commit_fold_response_inner', 'grind_query_inner', 'proof_of_work', 'read_fold_response_inner']) -> caught
+     mutation `next_entry accepts any site`: real (['grind_query', 'ext_challenges'], False, True, ['commit_fold_response_inner', 'grind_query_inner', 'proof_of_work', 'read_fold_response_inner']) -> caught
+
+## 4. W2: gamma in the Stage 2 oracle and claim, (125')
+PASS W2a [read] [proof value: pin] the verifier's Stage 2 oracle is gamma * eq~(r_v, x) w (w + 1) + relation + trace + physical-L2, with gamma (batching_coeff) in the first term only
+     real  {'terms': ['self.batching_coeff * virtual_oracle', 'relation_oracle', 'trace_oracle', 'physical_l2_oracle'], 'eq': 'EqPolynomial::mle(&self.stage1_point, challenges)?', 'virtual': 'eq_val * w_eval * (w_eval + E::one())', 'relation': 'w_eval * (relation_weight + coefficient_packing_weight) + compression_oracle', 'gamma = 0 branch': 'return Ok(relation_oracle + trace_oracle + physical_l2_oracle);', 'gamma elsewhere': []}
+     proof {'terms': ['self.batching_coeff * virtual_oracle', 'relation_oracle', 'trace_oracle', 'physical_l2_oracle'], 'eq': 'EqPolynomial::mle(&self.stage1_point, challenges)?', 'virtual': 'eq_val * w_eval * (w_eval + E::one())', 'relation': 'w_eval * (relation_weight + coefficient_packing_weight) + compression_oracle', 'gamma = 0 branch': 'return Ok(relation_oracle + trace_oracle + physical_l2_oracle);', 'gamma elsewhere': []}   relation real == proof
+     mutation `gamma multiplies the relation oracle too`: real {'terms': ['self.batching_coeff * (virtual_oracle + relation_oracle)', 'trace_oracle', 'physical_l2_oracle'], 'eq': 'EqPolynomial::mle(&self.stage1_point, chall... (423 chars) -> caught
+     mutation `gamma inside the relation oracle`: real {'terms': ['self.batching_coeff * virtual_oracle', 'relation_oracle', 'trace_oracle', 'physical_l2_oracle'], 'eq': 'EqPolynomial::mle(&self.stage1_point, challe... (461 chars) -> caught
+     mutation `w (w - 1) in place of w (w + 1)`: real {'terms': ['self.batching_coeff * virtual_oracle', 'relation_oracle', 'trace_oracle', 'physical_l2_oracle'], 'eq': 'EqPolynomial::mle(&self.stage1_point, challe... (422 chars) -> caught
+PASS W2b [read] [proof value: pin] the compression oracle adds zeta_bin * eq~_Ibin(r_v, x) w (w + 1) with no gamma, in both of its nonzero arms
+     real  (['+ *binary_batching * binary_weight * witness_evaluation * (witness_evaluation + E::one())', '+ *binary_batching * binary_weight * witness_evaluation * (witness_evaluation + E::one())'], ['support.evaluate_restricted_equality_at_point(stage1_point, point)?'], False, True)
+     proof (['+ *binary_batching * binary_weight * witness_evaluation * (witness_evaluation + E::one())', '+ *binary_batching * binary_weight * witness_evaluation * (witness_evaluation + E::one())'], ['support.evaluate_restricted_equality_at_point(stage1_point, point)?'], False, True)   relation real == proof
+     mutation `gamma on the binary term`: real (['+ *binary_batching * batching_coeff * binary_weight * witness_evaluation * (witness_evaluation + E::one())', '+ *binary_batching * binary_weight * witness_ev... (290 chars) -> caught
+     mutation `the binary term dropped in one arm`: real ([') } Stage2CompressionOracle::ReducedEvaluation { weights, support, binary_batching, } => { let relation_weight = weights.evaluate_at_point(setup, point)?; le... (465 chars) -> caught
+PASS W2c [read] [proof value: pin] the Stage 2 input claim is gamma * s_claim + relation claim + opening claim + physical-L2 claim
+     real  ['stage1.batching_coeff * stage1.range_image_evaluation', 'relation_claim', 'opening_semantics.opening_claim()', 'stage1.physical_l2_claim']
+     proof ['stage1.batching_coeff * stage1.range_image_evaluation', 'relation_claim', 'opening_semantics.opening_claim()', 'stage1.physical_l2_claim']   relation real == proof
+     mutation `gamma on the relation claim`: real ['stage1.batching_coeff * stage1.range_image_evaluation', 'stage1.batching_coeff * relation_claim', 'opening_semantics.opening_claim()', 'stage1.physical_l2_cla... (164 chars) -> caught
+
+## 5. K4: FoldPreview, grind, commit, and the attempt order
+PASS K4a [read] [proof value: pin] FoldPreview::new builds a fresh channel, copies the live sponge and nothing else into it, then absorbs the candidate nonce's word once
+     real  (['construct', 'copy sponge', 'absorb'], ['&NonceAtom::new(nonce)', '|nonce| nonce.word()'])
+     proof (['construct', 'copy sponge', 'absorb'], ['&NonceAtom::new(nonce)', '|nonce| nonce.word()'])   relation real == proof
+     mutation `a second field copied`: real (['construct', 'copy sponge', 'other write to detached', 'absorb'], ['&NonceAtom::new(nonce)', '|nonce| nonce.word()']) -> caught
+     mutation `the nonce absorbed before the sponge is copied`: real (['construct', 'absorb', 'copy sponge'], ['&NonceAtom::new(nonce)', '|nonce| nonce.word()']) -> caught
+     mutation `the sponge not copied`: real (['construct', 'absorb'], ['&NonceAtom::new(nonce)', '|nonce| nonce.word()']) -> caught
+PASS K4b [read] [proof value: pin] FoldPreview::grind takes the start fingerprint of the preview's sponge (which already holds the nonce word), then grinds, then saves the ground sponge and the argument bytes
+     real  (['fingerprint', 'grind', 'save sponge', 'save argument'], True)
+     proof (['fingerprint', 'grind', 'save sponge', 'save argument'], True)   relation real == proof
+     mutation `the fingerprint taken after the grind`: real (['grind', 'fingerprint', 'save sponge', 'save argument'], True) -> caught
+PASS K4c [read] [proof value: pin] FoldWork::commit compares the live sponge's fingerprint with the preview's start and errors on a difference, writes the preview's argument bytes with one empty absorb, then installs the preview's sponge
+     real  (['compare with start', 'return error', 'absorb', 'install sponge'], ['&self.argument', '|_| [0u8; 0]', '|argument, out| out.extend_from_slice(argument)'])
+     proof (['compare with start', 'return error', 'absorb', 'install sponge'], ['&self.argument', '|_| [0u8; 0]', '|argument, out| out.extend_from_slice(argument)'])   relation real == proof
+     mutation `the preview's sponge not installed`: real (['compare with start', 'return error', 'absorb'], ['&self.argument', '|_| [0u8; 0]', '|argument, out| out.extend_from_slice(argument)']) -> caught
+     mutation `no fingerprint check`: real (['return error', 'absorb', 'install sponge'], ['&self.argument', '|_| [0u8; 0]', '|argument, out| out.extend_from_slice(argument)']) -> caught
+     mutation `the sponge installed before the write`: real (['compare with start', 'return error', 'install sponge', 'absorb', 'install sponge'], ['&self.argument', '|_| [0u8; 0]', '|argument, out| out.extend_from_slice... (173 chars) -> caught
+PASS K4d [read] [proof value: pin] for the kept nonce the live channel takes the FoldResponse plan entry, checks the width, sends the nonce, and only then commits the preview's work at the FoldChallengeWork entry
+     real  (['plan entry FoldResponse', 'width check', 'send_nonce', 'proof_of_work', 'commit'], ['GrindingSite::FoldChallengeWork { level: site.level(), }', 'GrindingQueryKind::FoldChallengeWork', '|state, _bits| work.commit(state)'])
+     proof (['plan entry FoldResponse', 'width check', 'send_nonce', 'proof_of_work', 'commit'], ['GrindingSite::FoldChallengeWork { level: site.level(), }', 'GrindingQueryKind::FoldChallengeWork', '|state, _bits| work.commit(state)'])   relation real == proof
+     mutation `the commit before the nonce is sent`: real (['plan entry FoldResponse', 'width check', 'proof_of_work', 'commit'], ['GrindingSite::FoldChallengeWork { level: site.level(), }', 'GrindingQueryKind::FoldCha... (210 chars) -> caught
+PASS K4e [read] [proof value: pin] the verifier absorbs the attempt nonce, checks its width, then checks the fold's proof of work
+     real  (['plan entry FoldResponse', 'receive_nonce', 'width check', 'proof of work'], 'GrindingQueryKind::FoldChallengeWork')
+     proof (['plan entry FoldResponse', 'receive_nonce', 'width check', 'proof of work'], 'GrindingQueryKind::FoldChallengeWork')   relation real == proof
+     mutation `no width check`: real (['plan entry FoldResponse', 'receive_nonce', 'proof of work'], 'GrindingQueryKind::FoldChallengeWork') -> caught
+PASS K4g [read] [proof value: pin] the statements K4 cites sit at the cited lines: proof_stream.rs 935 (commit; 945 its empty absorb, 950 the install), 960 (FoldPreview::new; copy at 967, absorb at 969), 985 (grind; fingerprint at 991), and replay.rs 378 (send_nonce) and 399 (commit, within the cited 393-399)
+     real  {'commit starts': 935, "commit's empty absorb": 945, 'commit installs the sponge': 950, 'FoldPreview::new starts': 960, 'copy of the sponge': 967, 'nonce word absorb': 969, 'FoldPreview::grind starts': 985, 'start fingerprint': 991, 'live send_nonce': 378, 'commit called': 399}
+     proof {'commit starts': 935, "commit's empty absorb": 945, 'commit installs the sponge': 950, 'FoldPreview::new starts': 960, 'copy of the sponge': 967, 'nonce word absorb': 969, 'FoldPreview::grind starts': 985, 'start fingerprint': 991, 'live send_nonce': 378, 'commit called': 399}   relation real == proof
+     mutation `one line inserted at the top of proof_stream.rs`: real {'commit starts': 936, "commit's empty absorb": 946, 'commit installs the sponge': 951, 'FoldPreview::new starts': 961, 'copy of the sponge': 968, 'nonce word a... (278 chars) -> caught
+     mutation `one line inserted at the top of replay.rs`: real {'commit starts': 935, "commit's empty absorb": 945, 'commit installs the sponge': 950, 'FoldPreview::new starts': 960, 'copy of the sponge': 967, 'nonce word a... (278 chars) -> caught
+PASS K4f [run] [proof value: pin] attempt order in the real transcript, both sides, every level: nonce, proof-of-work counter, its check squeeze, the fold challenge message, and only then the next commitment (the terminal payload at T)
+     real  [[(0, [('FoldResponseNonce', 104), ('GrindingNonce', 115), ('GrindingCheck', 115), ('Challenge', 7)], 'ProofAtoms', 'NEXT_WITNESS'), (1, [('FoldResponseNonce', 104), ('GrindingNonce', 115), ('GrindingCheck', 115), ('Challenge', 7)], 'ProofAtoms', 'NEXT_WITNESS'), (2, [('FoldResponseNonce', 104), ('GrindingNonce', 115), ('GrindingCheck', 115), ('Challenge', 7)], 'ProofAtoms', 'NEXT_WITNESS'), (3, [('FoldResponseNonce', 104), ('GrindingNonce', 115), ('GrindingCheck', 115), ('Challenge', 7)], 'ProofAtoms', 'NEXT_WITNESS'), (4, [('FoldResponseNonce', 104), ('GrindingNonce', 115), ('GrindingCheck',... (1832 chars)
+     proof [[(0, [('FoldResponseNonce', 104), ('GrindingNonce', 115), ('GrindingCheck', 115), ('Challenge', 7)], 'ProofAtoms', 'NEXT_WITNESS'), (1, [('FoldResponseNonce', 104), ('GrindingNonce', 115), ('GrindingCheck', 115), ('Challenge', 7)], 'ProofAtoms', 'NEXT_WITNESS'), (2, [('FoldResponseNonce', 104), ('GrindingNonce', 115), ('GrindingCheck', 115), ('Challenge', 7)], 'ProofAtoms', 'NEXT_WITNESS'), (3, [('FoldResponseNonce', 104), ('GrindingNonce', 115), ('GrindingCheck', 115), ('Challenge', 7)], 'ProofAtoms', 'NEXT_WITNESS'), (4, [('FoldResponseNonce', 104), ('GrindingNonce', 115), ('GrindingCheck',... (1832 chars)   relation real == proof
+     mutation `a public absorb between the nonce and the challenge at level 2`: real [[(0, [('FoldResponseNonce', 104), ('GrindingNonce', 115), ('GrindingCheck', 115), ('Challenge', 7)], 'ProofAtoms', 'NEXT_WITNESS'), (1, [('FoldResponseNonce', ... (1835 chars) -> caught
+     mutation `the next commitment before the challenge at level 0 on the verifier side`: real [[(0, [('FoldResponseNonce', 104), ('GrindingNonce', 115), ('GrindingCheck', 115), ('Challenge', 7)], 'ProofAtoms', 'NEXT_WITNESS'), (1, [('FoldResponseNonce', ... (1835 chars) -> caught
+
+## 6. Domain strings
+PASS D1 [read] [proof value: list] the byte-string literals naming an akita, a16z or irtf domain in the production sources of Akita, jolt-transcript and spongefish are the 17 names of soundness-final/final_checks.log part 1
+     real  [b'a16z/jolt-transcript/v2/keccak', b'a16z/jolt-transcript/v2/sha3', b'akita-l2-route-v1', b'akita-offline-work-v1\x00', b'akita-pcs/commitment-digest/v8', b'akita-pcs/field-digest/v8', b'akita-pcs/native-context/v8\x00\x00\x00\x00\x00', b'akita-pcs/standalone-session/v8', b'akita-pcs/transcript/v8/keccak', b'akita-pcs/transcript/v8/sha3', b'akita-sis-estimator/infinity-width-row', b'akita-work-result-payload-v1\x00', b'akita/commitment/public-field-stream', b'akita/grinding-plan/v1', b'akita/schedule-row/v3', b'akita/setup-claim-batch/v1/flat-lsb-first', b'irtf-cfrg-fiat-shamir/session-id']
+     proof [b'a16z/jolt-transcript/v2/keccak', b'a16z/jolt-transcript/v2/sha3', b'akita-l2-route-v1', b'akita-offline-work-v1\x00', b'akita-pcs/commitment-digest/v8', b'akita-pcs/field-digest/v8', b'akita-pcs/native-context/v8\x00\x00\x00\x00\x00', b'akita-pcs/standalone-session/v8', b'akita-pcs/transcript/v8/keccak', b'akita-pcs/transcript/v8/sha3', b'akita-sis-estimator/infinity-width-row', b'akita-work-result-payload-v1\x00', b'akita/commitment/public-field-stream', b'akita/grinding-plan/v1', b'akita/schedule-row/v3', b'akita/setup-claim-batch/v1/flat-lsb-first', b'irtf-cfrg-fiat-shamir/session-id']   relation real == proof
+     mutation `a v9 tag added to the code`: real [b'a16z/jolt-transcript/v2/keccak', b'a16z/jolt-transcript/v2/sha3', b'akita-l2-route-v1', b'akita-offline-work-v1\x00', b'akita-pcs/commitment-digest/v8', b'ak... (629 chars) -> caught
+     mutation `a tag renamed`: real [b'a16z/jolt-transcript/v2/keccak', b'a16z/jolt-transcript/v2/sha3', b'akita-l2-route-v1', b'akita-offline-work-v1\x00', b'akita-pcs/commitment/v8', b'akita-pcs... (591 chars) -> caught
+PASS D2 [read] [proof value: pin] no nonempty byte-string literal of any production source (not only the 17 named domains), nor the v9 renaming of an akita-pcs literal, is prefix-comparable with T_DIG or T_OFF, written or zero-padded
+     real  []
+     proof []   relation real == proof
+     mutation `a short byte-string prefix `akita-pcs/` in jolt-transcript`: real [(True, b'akita-pcs/')] -> caught
+     mutation `an existing tag renamed to offset-xof/v8, whose v9 renaming is T_OFF`: real [(True, b'akita-pcs/offset-xof/v8')] -> caught
+PASS D3 [read] [proof value: pin] among all string literals (text, not bytes) the only ones prefix-comparable with the edit's tags are the directory name "akita" of akita-setup's cache path, which is hashed nowhere
+     real  [(False, b'akita')]
+     proof [(False, b'akita')]   relation real == proof
+     mutation `a text literal `akita-pcs/offset-digest/v9``: real [(False, b'akita'), (False, b'akita-pcs/offset-digest/v9')] -> caught
+PASS D4 [read] [proof value: pin] the code is protocol version 8 and every akita-pcs tag of proof_stream.rs carries /v8, so the edit's v9 tags are new
+     real  (8, True, 5)
+     proof (8, True, 5)   relation real == proof
+     mutation `the code already at version 9`: real (9, False, 5) -> caught
+PASS D5 [read] [proof value: pin] jolt's protocol_tag zero-pads a name of at most 32 bytes to 32 bytes
+     real  (32, True, True)
+     proof (32, True, True)   relation real == proof
+     mutation `64-byte tags`: real (64, True, True) -> caught
+
+## 7. G5: the planner patch and its neutrality
+PASS P1 [run] [proof value: pin] pricing/planner-probe.patch is byte for byte the difference between the patched working tree and HEAD 999b59f0 (`git diff HEAD`)
+     real  'diff --git a/crates/akita-params/src/sis/fold_linf_cap.rs b/crates/akita-params/src/sis/fold_linf_cap.rs\nindex bc93c5f7..b88da595 100644\n--- a/crates/akita-params/src/sis/fold_linf_cap.rs\n+++ b/crates/akita-params/src/sis/fold_linf_cap.rs\n@@ -128,6 +128,10 @@ pub struct FoldWitnessLinfCapConfig {\n }\n \n impl FoldWitnessLinfCapConfig {\n+    pub fn grind_union_ln_value(&self) -> u128 {\n+        self.grind_union_ln\n+    }\n+\n     /// Tail-aware sizing inputs for a fold level from its sparse family and\n     /// inner A-matrix width (`num_positions_per_block · δ_commit`).\n     #[inline... (16924 chars)
+     proof 'diff --git a/crates/akita-params/src/sis/fold_linf_cap.rs b/crates/akita-params/src/sis/fold_linf_cap.rs\nindex bc93c5f7..b88da595 100644\n--- a/crates/akita-params/src/sis/fold_linf_cap.rs\n+++ b/crates/akita-params/src/sis/fold_linf_cap.rs\n@@ -128,6 +128,10 @@ pub struct FoldWitnessLinfCapConfig {\n }\n \n impl FoldWitnessLinfCapConfig {\n+    pub fn grind_union_ln_value(&self) -> u128 {\n+        self.grind_union_ln\n+    }\n+\n     /// Tail-aware sizing inputs for a fold level from its sparse family and\n     /// inner A-matrix width (`num_positions_per_block · δ_commit`).\n     #[inline... (16924 chars)   relation real == proof
+     mutation `one changed line in the tree's diff`: real 'diff --git a/crates/akita-params/src/sis/fold_linf_cap.rs b/crates/akita-params/src/sis/fold_linf_cap.rs\nindex bc93c5f7..b88da595 100644\n--- a/crates/akita-p... (16924 chars) -> caught
+PASS P2 [read] [proof value: pin] the patch touches 7 files, +217 and -16 lines
+     real  (7, 217, 16)
+     proof (7, 217, 16)   relation real == proof
+     mutation `one more added line`: real (7, 218, 16) -> caught
+PASS P3 [read] [proof value: pin] every environment read of the patch is in its w2 module, whose switches default to off (flag false, factor 1.0, level 0), and both uses of a cap factor return the planner's cap unchanged at exactly 1.0
+     real  ({'flag': '{ std::env::var(name).map(|v| v == "1").unwrap_or(false) }', 'mul': '{ std::env::var(name).ok().and_then(|v| v.parse().ok()).unwrap_or(1.0) }', 'from_level': '{ std::env::var("W2_FROM_LEVEL").ok().and_then(|v| v.parse().ok()).unwrap_or(0) }'}, 0, 2, 2)
+     proof ({'flag': '{ std::env::var(name).map(|v| v == "1").unwrap_or(false) }', 'mul': '{ std::env::var(name).ok().and_then(|v| v.parse().ok()).unwrap_or(1.0) }', 'from_level': '{ std::env::var("W2_FROM_LEVEL").ok().and_then(|v| v.parse().ok()).unwrap_or(0) }'}, 0, 2, 2)   relation real == proof
+     mutation `a factor that defaults to 1.1`: real ({'flag': '{ std::env::var(name).map(|v| v == "1").unwrap_or(false) }', 'mul': '{ std::env::var(name).ok().and_then(|v| v.parse().ok()).unwrap_or(1.1) }', 'from... (263 chars) -> caught
+     mutation `a flag that defaults to on`: real ({'flag': '{ std::env::var(name).map(|v| v == "1").unwrap_or(true) }', 'mul': '{ std::env::var(name).ok().and_then(|v| v.parse().ok()).unwrap_or(1.0) }', 'from_... (262 chars) -> caught
+     mutation `a cap multiplied also at factor 1.0`: real ({'flag': '{ std::env::var(name).map(|v| v == "1").unwrap_or(false) }', 'mul': '{ std::env::var(name).ok().and_then(|v| v.parse().ok()).unwrap_or(1.0) }', 'from... (263 chars) -> caught
+     mutation `an environment read outside w2`: real ({'flag': '{ std::env::var(name).map(|v| v == "1").unwrap_or(false) }', 'mul': '{ std::env::var(name).ok().and_then(|v| v.parse().ok()).unwrap_or(1.0) }', 'from... (263 chars) -> caught
+PASS P4 [run] [proof value: pin] the three planner reruns in the patched tree exited 0 and reproduce the archived outputs apart from the timing line
+     real  (['exit 0', 'exit 0', 'exit 0'], True, True, True)
+     proof (['exit 0', 'exit 0', 'exit 0'], True, True, True)   relation real == proof
+     mutation `a rerun failed`: real (['exit 0', 'exit 1', 'exit 0'], True, True, True) -> caught
+     mutation `the archived C1 plan has another cap`: real (['exit 0', 'exit 0', 'exit 0'], False, True, True) -> caught
+PASS P5 [run] [proof value: pin] neutrality at factor 1.0 on the fp32_dense 30-variable row: the patched planner plans exactly the seven schedule rows of the published artifact
+     real  (7, [], True)
+     proof (7, [], True)   relation real == proof
+     mutation `the patched planner changes the L4 cap at factor 1`: real (7, ['L4'], True) -> caught
+PASS P6 [run] [proof value: pin] C1 differs from the published schedule in the L5 cap only, 1,457,283,367 to 1,603,011,704
+     real  (True, [('L5', '1603011704', '1457283367', True)])
+     proof (True, [('L5', '1603011704', '1457283367', True)])   relation real == proof
+     mutation `C1 also changes the L4 rank`: real (True, [('L4', '776026197', '776026197', False), ('L5', '1603011704', '1457283367', True)]) -> caught
+PASS P7 [run] [proof value: pin] the patched tree (no switch set) and pristine code derive the same grinding plan, proof bound and proof estimate for the published row: the two plan dumps are equal line for line
+     real  (True, 519)
+     proof (True, 519)   relation real == proof
+     mutation `the patched tree's plan has another grind width`: real (False, 519) -> caught
+PASS P8 [run] [proof value: pin] the patched tree's `published` output carries the proof bound and estimate that pristine code computes for the same artifact row
+     real  (0, 0)
+     proof (0, 0)   relation real == proof
+     mutation `the patched tree prints another bound`: real (1, 0) -> caught
+
+## 8. L15: the balanced digit map, and the plan rows behind rho_0 and rho_1
+PASS L15a [read] [proof value: pin] the code's biased-digit map, with the mask and half-basis its two callers pass, yields digits in [-64, 63] at base 2^7 and [-4, 3] at base 2^3 (the expressions are parsed from the source and evaluated on all 16-bit fields)
+     real  [('small_signed_lanes', [(-64, 63, 128), (-4, 3, 8)]), ('small_signed_residues', [(-64, 63, 128), (-4, 3, 8)])]
+     proof [('small_signed_lanes', [(-64, 63, 128), (-4, 3, 8)]), ('small_signed_residues', [(-64, 63, 128), (-4, 3, 8)])]   relation real == proof
+     mutation `half_b one bit too large in one caller`: real [('small_signed_lanes', [(-128, -1, 128), (-8, -1, 8)]), ('small_signed_residues', [(-64, 63, 128), (-4, 3, 8)])] -> caught
+     mutation `an unbalanced digit map`: extraction fails (ValueError: unexpected digit map { (field & mask) as Self }) -> caught
+PASS L15b [read] [proof value: pin] C1 plan rows L0 and L1: rows, cell magnitude, squared mask weight, coordinates, tail thresholds, source and route
+     real  {'L0': (1024, 64, 71, 5242880, 112348, 149797, 'CanonicalCoefficientTable', 'Linf'), 'L1': (110, 4, 31, 524288, 1912, 2185, 'CanonicalCoefficientTable', 'Linf')}
+     proof {'L0': (1024, 64, 71, 5242880, 112348, 149797, 'CanonicalCoefficientTable', 'Linf'), 'L1': (110, 4, 31, 524288, 1912, 2185, 'CanonicalCoefficientTable', 'Linf')}   relation real == proof
+     mutation `L0 with 2,048 rows`: real {'L0': (2048, 64, 71, 5242880, 112348, 149797, 'CanonicalCoefficientTable', 'Linf'), 'L1': (110, 4, 31, 524288, 1912, 2185, 'CanonicalCoefficientTable', 'Linf')... (161 chars) -> caught
+     mutation `L1 from a packed source`: real {'L0': (1024, 64, 71, 5242880, 112348, 149797, 'CanonicalCoefficientTable', 'Linf'), 'L1': (110, 4, 31, 524288, 1912, 2185, 'TensorSubfieldProjection', 'Linf')} -> caught
+PASS L15c [exact] [proof value: pin] rho_0 <= 0.0032792826 and rho_1 <= 0.0000000015, recomputed by Hoeffding from those row facts
+     real  [True, True]
+     proof [True, True]   relation real == proof
+     mutation `L0 with 2,048 rows`: real [False, True] -> caught
+     mutation `a narrower L1 interval`: real [True, False] -> caught
+
+79 facts, 145 mutations
+every fact holds and every mutation is caught

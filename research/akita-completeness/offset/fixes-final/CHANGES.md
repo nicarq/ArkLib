@@ -63,7 +63,7 @@ Open: none.
 ## G1. N_d had no derivation
 
 Status: **fixed, with one model input stated as such.**
-- **CF 132-147 (Section 1.5).** The new Lemma 1.2 proves N_d ≤ 256·75,246 + 5·6,291,712 = 50,721,536 < 2^25.6, so ε_coll ≤ 2^-205.808. The proof has 7 steps.
+- **CF 132-147 (Section 1.5).** The new Lemma 1.2 proves N_d ≤ 256·75,246 + 5·6,291,712 = 50,721,536 < 2^25.6, so ε_coll ≤ 2^-205.807. The proof has 7 steps.
   1. Channel creation: 3.
   2. Prover-message absorbs: at most proof_bound_bytes = 75,163, because each writes at least 1 byte.
   3. Commit's empty absorbs: 7.

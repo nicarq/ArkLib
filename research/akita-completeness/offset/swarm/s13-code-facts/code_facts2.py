@@ -1180,9 +1180,9 @@ def part2(tree, md, primitives, preview_real):
          [("13-bit nonces", lambda s: (s[0].replace("FOLD_RESPONSE_NONCE_BITS: u8 = 12;", "FOLD_RESPONSE_NONCE_BITS: u8 = 13;"), s[1])),
           ("a plan run with a 13-bit nonce", lambda s: (s[0], s[1].replace("FoldResponse { level: 3 }\tkind=FoldResponse\tmult=1\tgrind_bits=0\tnonce_bits=12", "FoldResponse { level: 3 }\tkind=FoldResponse\tmult=1\tgrind_bits=0\tnonce_bits=13")))])
 
-    attempts_proof = proof_number(md, r"N_d := 256·[\d,]+ \+ 5·([\d,]+) = ")
-    per_transcript_proof = proof_number(md, r"N_d := 256·([\d,]+) \+ 5·")
-    total_proof = proof_number(md, r"N_d := 256·[\d,]+ \+ 5·[\d,]+ = ([\d,]+)")
+    attempts_proof = proof_number(md, r"N_d ≤ 256·[\d,]+ \+ 5·([\d,]+) = ")
+    per_transcript_proof = proof_number(md, r"N_d ≤ 256·([\d,]+) \+ 5·")
+    total_proof = proof_number(md, r"N_d ≤ 256·[\d,]+ \+ 5·[\d,]+ = ([\d,]+)")
     ext = external_sources()
 
     def total(inputs):

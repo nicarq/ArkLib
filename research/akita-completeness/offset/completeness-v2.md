@@ -383,7 +383,7 @@ Pr[P_256 aborts] ≤ B^256 + ε_pow + ε_Z + ε_F < 2^-121.4454, with B ≤ 0.45
 | δ | 2.8·10^-37 | cited and H_F |
 | **B** | **≤ 0.451487606** | |
 
-- B^256 ≤ 2^-293.694.
+- B^256 ≤ 2^-293.693.
 - The smallest N with B^N ≤ 2^-128 is 112.
 - The final sum of four powers of two is below 2^-121.4454 [float sum; each term is an upper bound].
 
