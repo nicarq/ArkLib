@@ -1,6 +1,21 @@
 # Public offsets before digit decomposition
 
-Research note, 23 December 2026. Status: a design with its core lemmas checked in Lean and its energy budget closed at the published caps. Two range tests do not close yet. Nothing here changes either implementation.
+Research note, 23 December 2026. Status then: a design with its core lemmas checked in Lean and its energy budget closed at the published caps, with two range tests open. Nothing here changes either implementation.
+
+## Status on 24 December 2026
+
+This note records the first round. The design and the numbers below were superseded. Read these in order.
+
+1. [completeness-final.md](completeness-final.md): the honest prover of the edited protocol outputs a proof except with probability below 2^-129, and the verifier accepts every proof it outputs. Proved under a model premise, fourteen code layout facts, four codec facts and cited constants. Appendices: [completeness-v2.md](completeness-v2.md) and [hr.md](hr.md).
+2. [soundness-final.md](soundness-final.md): the edited protocol's knowledge-error bound equals the paper's (210) plus its existing digest term, for the direct fp32 schedule, relative to the paper's quoted results.
+3. Referee reports: [referee-v2-a.md](referee-v2-a.md), [referee-v2-b.md](referee-v2-b.md), [referee-soundness.md](referee-soundness.md), [referee-completeness.md](referee-completeness.md). They cover the versions before the two final documents.
+
+What changed since this note was written:
+
+- The edit offsets the fold responses z_2 to z_5 as well as the decomposed field values, with independent offsets from SHAKE256 keyed by a side SHA3-256 digest of the absorbed messages.
+- The prover restarts from the next L0 nonce when a later stage exhausts, for at most 256 root phases.
+- The schedule is the published one except that the L5 norm cap is raised by a factor 1.1. The planner gives 73,231 bytes and unchanged security bits.
+- The unchanged prover was run on 59 structured admitted transcripts and none came close to failing ([runs/results.md](runs/results.md)). The claim in "Why a new direction" below that structured inputs defeat the heuristic holds for hand-set stage inputs only.
 
 Labels: **Lean** (checked by `lean/OffsetDigits.lean`), **exact** (rational arithmetic in `budget/budget.py`), **planner** (run of the Akita planner at revision `pricing/planner-revision.txt`), **measured**, **argued**, **guess**.
 
