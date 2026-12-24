@@ -1,0 +1,79 @@
+== 1. proof of work ==
+sites 505  largest nonce bytes (LEB128, 7 bits a byte) 1017 (referee: 505 sites, 1017 bytes)
+  target  1 bits: one search fails with prob e^-177.4457 = 2^-256.000
+  target  2 bits: one search fails with prob e^-147.2932 = 2^-212.499
+  target  3 bits: one search fails with prob e^-136.7361 = 2^-197.269
+  target  4 bits: one search fails with prob e^-132.1749 = 2^-190.688
+  target  5 bits: one search fails with prob e^-130.0427 = 2^-187.612
+  target  6 bits: one search fails with prob e^-129.0105 = 2^-186.123
+  target  8 bits: one search fails with prob e^-128.2507 = 2^-185.027
+  target 10 bits: one search fails with prob e^-128.0625 = 2^-184.755
+  target 12 bits: one search fails with prob e^-128.0156 = 2^-184.688
+searches at most 29170 = 498 + 7*4096
+  L0: once-only sites 2^-184.50, fold site over 4096 attempts 2^-172.76
+  L1: once-only sites 2^-184.50, fold site over 4096 attempts 2^-174.12
+  L2: once-only sites 2^-184.80, fold site over 4096 attempts 2^-178.69
+  L3: once-only sites 2^-184.79, fold site over 4096 attempts 2^-185.27
+  L4: once-only sites 2^-184.60, fold site over 4096 attempts 2^-185.27
+  L5: once-only sites 2^-184.77, fold site over 4096 attempts 2^-185.27
+  T: once-only sites 2^-208.50, fold site over 4096 attempts 2^-185.27
+once-only sites together: 2^-182.072; in-attempt sites together: 2^-172.265
+exact union bound over all searches: 2^-172.263
+crude bound 29170*e^-128: 2^-169.833
+
+== 2. tensor factor ==
+94/q^4 = 2^-121.4454   (20+18+16+15+15+5 groups*2 = 94)
+
+== 3. filtered challenge pool, per attempt ==
+  L4: W=8 pool=172  run-out 2^-80.13 (accept 12/25), 2^-80.21 (0.48027), 2^-183.67 (sizing rate, not proved)
+  L5: W=7 pool=165  run-out 2^-79.65 (accept 12/25), 2^-79.72 (0.48027), 2^-179.94 (sizing rate, not proved)
+  T: W=5 pool=151  run-out 2^-79.09 (accept 12/25), 2^-79.16 (0.48027), 2^-172.88 (sizing rate, not proved)
+  three stages, one attempt each: 2^-77.98
+  for comparison, 4096 draws of one coordinate all rejected at 12/25: 2^-3864
+  per-candidate acceptance 0.369205
+
+== 4. field challenge pool (cached transcript crate, not archived) ==
+   1 extension elements: 12 candidates, run-out 2^-220.55
+   2 extension elements: 16 candidates, run-out 2^-214.85
+   4 extension elements: 24 candidates, run-out 2^-208.02
+   8 extension elements: 40 candidates, run-out 2^-200.31
+  16 extension elements: 72 candidates, run-out 2^-192.03
+  30 extension elements: 128 candidates, run-out 2^-184.22
+  64 extension elements: 266 candidates, run-out 2^-216.02
+  worst length 1..64: 30 elements, 2^-184.22
+  design bound for any length: 2^-161 a message
+    505 messages at 2^-161: 2^-152.02
+    29170 messages at 2^-161: 2^-146.17
+    1048576 messages at 2^-161: 2^-141.00
+    1073741824 messages at 2^-161: 2^-131.00
+
+== 5. retry powers ==
+  (planner target 39/40)^4096 = 2^-149.61; seven stages 2^-146.80
+  L0: one-draw failure 0.0032792826 = 2^-8.252; 4096 failures 2^-33802
+  L1: one-draw failure 0.0000000015 = 2^-29.312; 4096 failures 2^-120064
+  L2: one-draw failure 0.0047198061 = 2^-7.727; 4096 failures 2^-31650
+  L4 fixed input (orbit.md): pass >= g*(max(1/512, 1-31E/S) - e0), g=0.9927, e0=0.000149, S=776,026,197
+    E=24314375: q=0.971646, q^4096 = 2^-169.971 = 6.820e-52
+    E=24314376: q=0.971646, q^4096 = 2^-169.970 = 6.821e-52
+    E=24525029: q=0.980000, q^4096 = 2^-119.384 = 1.153e-36
+    E=25033103: q=0.998209, q^4096 = 2^-10.593 = 6.475e-04
+    floor(S/31) = 25033103
+  terminal fixed input (l5.md): pass >= g/512 on 31E <= S_T, S_T=1,135,350,370, no range term (Lemma T)
+    E=35580861: q=0.971720, q^4096 = 2^-169.522 = 9.305e-52
+    E=36624205: q=0.998061, q^4096 = 2^-11.468 = 3.529e-04
+    floor(S_T/31) = 36624205
+  0.9927 <= (1-2^-79)(1-0.00091)^8 ? True  ((1-0.00091)^8 = 0.992743)
+
+== 6. totals of the terms proved for every fixed admitted input ==
+  L0+L1+L2 exhaustion < 3*2^-28672 (carry/argument.md)
+  proof of work 2^-172.26 + tensor 2^-121.45 + field pool 2^-141.00 (2^20 messages assumed) = 2^-121.445
+  paper's implied total: 7*(39/40)^4096 + 94/q^4 + pow = 2^-121.445
+  L3, L4, L5, T exhaustion for every fixed admitted input: no bound in the archive (charged as 1)
+
+== 7. what the conditional L4 planes bound gives (planes.md Prop. 2, referee values) ==
+  a=0.99: A_t*0.004 + B_t*(a^4096 + theta*M), M_UH=0.95: 0.01328
+  a=0.99: A_t*0.004 + B_t*(a^4096 + theta*M), M_UH=1.62: 0.01896
+  (u_0 = 12,240,062 is the a=.99 allowance; partial openings and images, M_P and M_T, are not included)
+
+== 8. working split ==
+  0.004 + 3*0.002 = 1/100 exactly; plus 2^-121.445 it is above 1/100

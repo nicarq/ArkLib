@@ -1,0 +1,2 @@
+mode s4 spec pos:64 n 2000000 seed 1101 threads 12 filter_rate 0.7917
+S4 E 24180352 (E*_4 24558997.5) attempts 2000000 cap_fail 711926 range_fail 0 admitted 1288074 mean_bad_coords 0.0000e+00 mean ||z||^2/(31E) 1.00043

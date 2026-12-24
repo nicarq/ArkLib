@@ -1,0 +1,14 @@
+row law U16    mass in [0x1.fffffff54983bp-1, 0x1.fffffff549878p-1]
+row law F16_0  mass in [0x1.fffffff5499bap-1, 0x1.fffffff5499eep-1]
+row law F16_1  mass in [0x1.fffffff54998bp-1, 0x1.fffffff5499cap-1]
+row law F16_2  mass in [0x1.fffffff5499abp-1, 0x1.fffffff5499ebp-1]
+row law F16_3  mass in [0x1.fffffff5499abp-1, 0x1.fffffff5499ebp-1]
+row law F16_4  mass in [0x1.fffffff5499abp-1, 0x1.fffffff5499ebp-1]
+row law F16_5  mass in [0x1.fffffff5499abp-1, 0x1.fffffff5499ebp-1]
+row law F16_6  mass in [0x1.fffffff5499abp-1, 0x1.fffffff5499ebp-1]
+row law F16_7  mass in [0x1.fffffff5499abp-1, 0x1.fffffff5499ebp-1]
+CLASS 0x1.5a15f5135a3a2p-5 0x1.237931db31072p-5 0x1.52dcf0bfed125p-5
+CHARGE 0x1.01263a9b10d9dp-26
+chosen h (grid index, exact value x count): [13] 0x1.604189374bc6bp-5 x1024 [16] 0x1.78d4fdf3b645bp-5 x240 [17] 0x1.810624dd2f1aap-5 x1808
+REF 0x1.286b60faa021ap-4
+PI3 0x1.e8360fdbd53dcp-4

@@ -1,0 +1,28 @@
+== dump_dense_s0
+E(S_4) 23509469  31E 728793539  shell var formula 4.0844e+13 (sd 6390933)  V_I bound 4.8643e+13 (sd 6974447)
+Monte Carlo (400 shell draws): mean 728651272  var 3.8031e+13 (sd 6166904)
+Cantelli at this input: V_I/(V_I + (cap-31E)^2) = 1.220e-02
+== dump_const_64
+E(S_4) 23485086  31E 728037666  shell var formula 4.0480e+13 (sd 6362370)  V_I bound 4.8461e+13 (sd 6961361)
+Monte Carlo (400 shell draws): mean 727342471  var 4.1642e+13 (sd 6453040)
+Cantelli at this input: V_I/(V_I + (cap-31E)^2) = 1.187e-02
+== dump_dig64_pt_zero
+E(S_4) 23520708  31E 729141948  shell var formula 4.0856e+13 (sd 6391836)  V_I bound 4.8240e+13 (sd 6945531)
+Monte Carlo (400 shell draws): mean 729268111  var 4.6826e+13 (sd 6842939)
+Cantelli at this input: V_I/(V_I + (cap-31E)^2) = 1.224e-02
+== dump_digset_m16_0
+E(S_4) 23435304  31E 726494424  shell var formula 4.0683e+13 (sd 6378297)  V_I bound 4.7934e+13 (sd 6923447)
+Monte Carlo (400 shell draws): mean 726326626  var 4.0442e+13 (sd 6359415)
+Cantelli at this input: V_I/(V_I + (cap-31E)^2) = 1.120e-02
+== dump_reach_v4_k32_per2
+E(S_4) 23187276  31E 718805556  shell var formula 3.8057e+13 (sd 6169054)  V_I bound 4.5392e+13 (sd 6737322)
+Monte Carlo (400 shell draws): mean 719424062  var 3.5091e+13 (sd 5923807)
+Cantelli at this input: V_I/(V_I + (cap-31E)^2) = 8.506e-03
+== dump_single_one
+E(S_4) 22959300  31E 711738300  shell var formula 3.8505e+13 (sd 6205258)  V_I bound 4.5493e+13 (sd 6744832)
+Monte Carlo (400 shell draws): mean 711939731  var 3.6379e+13 (sd 6031541)
+Cantelli at this input: V_I/(V_I + (cap-31E)^2) = 7.092e-03
+== dump_zero
+E(S_4) 0  31E 0  shell var formula 0.0000e+00 (sd 0)  V_I bound 0.0000e+00 (sd 0)
+Monte Carlo (400 shell draws): mean 0  var 0.0000e+00 (sd 0)
+Cantelli at this input: V_I/(V_I + (cap-31E)^2) = 0.000e+00

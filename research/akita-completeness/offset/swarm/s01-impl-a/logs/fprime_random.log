@@ -1,0 +1,3 @@
+input=random num_vars=30 proof_len_bytes=70712 prove_seconds=0.7
+input=random verified=true verify_seconds=0.01
+exit=0

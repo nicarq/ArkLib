@@ -1,0 +1,115 @@
+akita checkout HEAD 999b59f0b4ba5caa8790d48cb2fd8d14a5e99719
+
+bind_instance: 4 call sites
+   akita-prover/src/protocol/prove/execution.rs:368 listed
+   akita-types/src/setup_claims/transcript.rs:115 listed
+   akita-types/src/setup_claims/transcript.rs:99 listed
+   akita-verifier/src/fold/verify.rs:202 listed
+
+bind_outer_statement: 4 call sites
+   akita-prover/src/protocol/prove/execution.rs:371 
+   akita-prover/src/protocol/prove/fold/sumcheck.rs:722 
+   akita-verifier/src/fold/verify.rs:206 
+   akita-verifier/src/setup_batch/outer.rs:58 
+
+exchange: 2 call sites
+   akita-transcript/src/proof_stream.rs:794 
+   akita-types/src/l2_sites.rs:48 
+
+exchange_extension_group: 13 call sites
+   akita-sumcheck/src/proof_stream.rs:158 
+   akita-sumcheck/src/proof_stream.rs:216 
+   akita-sumcheck/src/proof_stream.rs:263 
+   akita-sumcheck/src/proof_stream.rs:334 
+   akita-types/src/eor_sites.rs:111 
+   akita-types/src/eor_sites.rs:145 
+   akita-types/src/l2_sites.rs:49 
+   akita-types/src/l2_sites.rs:64 
+   akita-types/src/setup_claims/transcript.rs:46 
+   akita-types/src/stage1_sites.rs:37 
+   akita-types/src/stage1_sites.rs:56 
+   akita-types/src/stage2_sites.rs:32 
+   akita-types/src/stage3_sites.rs:71 
+
+grind: 3 call sites
+   akita-transcript/src/proof_stream.rs:992 listed
+   akita-types/src/transcript_grinding/replay.rs:315 listed
+   akita-types/src/transcript_grinding/replay.rs:449 listed
+
+prover_message_with: 8 call sites
+   akita-transcript/src/proof_stream.rs:474 listed
+   akita-transcript/src/proof_stream.rs:497 listed
+   akita-transcript/src/proof_stream.rs:571 listed
+   akita-transcript/src/proof_stream.rs:609 listed
+   akita-transcript/src/proof_stream.rs:627 listed
+   akita-transcript/src/proof_stream.rs:945 listed
+   akita-transcript/src/proof_stream/nonce.rs:73 listed
+   akita-transcript/src/proof_stream/nonce.rs:89 listed
+
+public: 3 call sites
+   akita-transcript/src/proof_stream.rs:652 listed
+   akita-transcript/src/proof_stream.rs:674 listed
+   akita-transcript/src/proof_stream.rs:699 listed
+
+public_bytes: 5 call sites
+   akita-prover/src/opening.rs:243 listed
+   akita-transcript/src/proof_stream.rs:270 listed
+   akita-types/src/setup_claims/transcript.rs:132 listed
+   akita-types/src/stage3_sites.rs:30 listed
+   akita-verifier/src/fold/root.rs:61 
+
+public_extensions: 19 call sites
+   akita-prover/src/opening.rs:254 listed
+   akita-prover/src/protocol/prove/fold/mod.rs:247 listed
+   akita-prover/src/protocol/prove/fold/mod.rs:260 listed
+   akita-prover/src/protocol/prove/suffix.rs:252 listed
+   akita-prover/src/protocol/prove/suffix.rs:290 listed
+   akita-sumcheck/src/proof_stream.rs:132 listed
+   akita-sumcheck/src/proof_stream.rs:209 listed
+   akita-sumcheck/src/proof_stream.rs:247 listed
+   akita-sumcheck/src/proof_stream.rs:325 listed
+   akita-types/src/eor_sites.rs:106 listed
+   akita-verifier/src/fold/root.rs:72 
+   akita-verifier/src/fold/root.rs:86 
+   akita-verifier/src/fold/suffix.rs:161 
+   akita-verifier/src/fold/suffix.rs:171 
+   akita-verifier/src/fold/terminal.rs:100 
+   akita-verifier/src/fold/terminal.rs:106 
+   akita-verifier/src/stages/opening_claims/coefficient_packing.rs:111 
+   akita-verifier/src/stages/opening_claims/coefficient_packing.rs:121 
+   akita-verifier/src/stages/opening_claims/extension_claim.rs:271 
+
+public_message_as: 3 call sites
+   akita-transcript/src/proof_stream.rs:969 listed
+   akita-transcript/src/proof_stream/channel.rs:123 listed
+   akita-transcript/src/proof_stream/channel.rs:82 listed
+
+send_atoms: 2 call sites
+   akita-transcript/src/proof_stream.rs:722 
+   akita-transcript/src/proof_stream/channel.rs:90 
+
+send_bounded_bytes: 1 call sites
+   akita-prover/src/protocol/prove/suffix.rs:370 
+
+send_byte_group: 2 call sites
+   akita-transcript/src/proof_stream.rs:614 
+   akita-transcript/src/proof_stream/digest.rs:42 
+
+send_field_digest: 2 call sites
+   akita-prover/src/protocol/prove/fold/mod.rs:579 
+   akita-prover/src/protocol/prove/suffix.rs:327 
+
+send_field_group: 4 call sites
+   akita-prover/src/protocol/prove/fold/mod.rs:555 
+   akita-prover/src/protocol/prove/fold/mod.rs:574 
+   akita-prover/src/protocol/prove/suffix.rs:322 
+   akita-prover/src/protocol/ring_relation.rs:264 
+
+send_nonce: 1 call sites
+   akita-types/src/transcript_grinding/replay.rs:378 
+
+send_padded: 2 call sites
+   akita-transcript/src/proof_stream.rs:479 
+   akita-transcript/src/proof_stream.rs:545 
+
+primitive or public-helper call sites outside akita-verifier that code_facts.py does not list: 0

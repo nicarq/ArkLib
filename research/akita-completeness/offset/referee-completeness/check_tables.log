@@ -1,0 +1,17 @@
+## Cheapest closing configuration per weight model (allowance > 0), from chain.log
+free: cheapest closing (591, 'L4x1.02 L5x2 Tx1.3', 0.35354); all closing at that price: [(591, 'L4x1.02 L5x2 Tx1.3', 0.35354), (591, 'L4x1.02 L5x4 Tx1.3', 0.58778)]
+planes: cheapest closing (206, 'L4x1.02 L5x2 Tx1.1', 0.02384); all closing at that price: [(206, 'L4x1.02 L5x2 Tx1.1', 0.02384), (206, 'L4x1.02 L5x4 Tx1.1', 0.02384)]
+same: cheapest closing (0, 'L4x1.02 L5x2', 0.48012); all closing at that price: [(0, 'L4x1.02 L5x2', 0.48012), (0, 'L4x1.02 L5x2.23', 0.52889), (0, 'L4x1.02 L5x3', 0.63595), (0, 'L4x1.02 L5x4', 0.64077), (0, 'published', 0.00727)]
+
+## Measured quantities (runs/results.tsv, distinct transcripts)
+E(S_3): mean 21,678,348, max 22,774,124, sd across transcripts 2,656,202
+per-transcript mean E(S_4): mean 23,426,756, max 23,569,594, sd across transcripts 142,065
+per-transcript mean E(S_5): mean 44,393,409, max 44,721,905, sd across transcripts 129,606
+per-transcript mean E(S_T): mean 34,513,011, max 34,743,832, sd across transcripts 132,002
+L3: 241664 attempts, range fails 14257, cap fails 0, worst per-transcript reject rate 0.0793
+L4: 241664 attempts, range fails 0, cap fails 0, worst per-transcript reject rate 0.0000
+L5: 241664 attempts, range fails 22, cap fails 0, worst per-transcript reject rate 0.0007
+T: 241664 attempts, range fails 0, cap fails 0, worst per-transcript reject rate 0.0000
+L0: transcripts using more than one nonce: 0 of 59
+L1: transcripts using more than one nonce: 0 of 59
+L2: transcripts using more than one nonce: 0 of 59

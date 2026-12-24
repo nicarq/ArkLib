@@ -1,0 +1,23 @@
+## pi_3 (annealed.c l3, Lemma 3.6)
+pi_3 <= 0.119194
+## pi_5 (annealed.c l5 and the cap argument, Lemma 4.3)
+even positions <= 0.017914
+odd positions: one position holding all of cap_L4: B(phi(cap)) = 4.348610e-03; tiny position: 1.312e-16
+odd positions <= 0.004674
+pi_5 <= 0.022587
+## pi_4: one-attempt Markov bound 31 mu_4 / cap_L4 (Section 5)
+free: Markov pi_4 <= 1.152621; allowance 0.58778; room left for pi_4 after pi_3 + pi_5: 0.445997; Markov does not close
+   cap/31 = 25,533,765 against the mean bound mu_4 = 29,430,734
+same: Markov pi_4 <= 0.922438; allowance 0.71654; room left for pi_4 after pi_3 + pi_5: 0.574762; Markov does not close
+   cap/31 = 25,533,765 against the mean bound mu_4 = 23,553,290
+## Levers (Section 7)
+free, 4096 root phases: room for pi_4 0.4460; Markov needs cap_L4 >= 2,045,645,693 (x2.64 of the base cap)
+free, 65536 root phases: room for pi_4 0.4661; Markov needs cap_L4 >= 1,957,538,404 (x2.52 of the base cap)
+same, 4096 root phases: room for pi_4 0.5748; Markov needs cap_L4 >= 1,270,355,661 (x1.64 of the base cap)
+same, 65536 root phases: room for pi_4 0.5948; Markov needs cap_L4 >= 1,227,484,810 (x1.58 of the base cap)
+odd-position cap argument at raised L4 caps (same layout, same S_5 shape; the planner replans instead):
+   x1.02: cap 791,546,720: odd-position bound 0.005022 (B at one full position 4.349e-03)
+   x1.50: cap 1,164,039,295: odd-position bound 0.172636 (B at one full position 1.495e-01)
+   x2.00: cap 1,552,052,394: odd-position bound 1.154782 (B at one full position 1.000e+00)
+   x2.50: cap 1,940,065,492: odd-position bound 1.399666 (B at one full position 1.000e+00)
+   x3.00: cap 2,328,078,591: odd-position bound 1.778279 (B at one full position 1.000e+00)

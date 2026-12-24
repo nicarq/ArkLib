@@ -1,0 +1,7 @@
+sha256 exit 0
+tables.py exit 0, 1 s, output vs results/tables.json: IDENTICAL
+moments.py exit 0, 16 s, output vs results/moments.json: IDENTICAL
+verify_moments.py exit 0, 6 s, output vs results/second-moments.txt: IDENTICAL
+fourier.py exit 0, 34 s, output vs results/fourier.json: IDENTICAL
+certificate.py exit 0, 0 s, output vs results/bounds.json: IDENTICAL
+crosscheck.py exit 0, 80 s, output vs results/crosscheck.json: IDENTICAL

@@ -1,0 +1,46 @@
+## Coefficient-route A instances (eta = 4*omega*Delta_f)
+level	Delta_f	beta_fold	window	F'_eta(shared offsets)	published	match	CF1_eta(mismatched)	CF2_eta(8*k1*Zinf single response)
+L0	262143	149796	None	53477172	53477172	True	53477172	61116768
+L1	4095	2184	None	507780	507780	True	507780	541632
+L2	4095	2184	(-136, 119)	507780	507780	True	539400	571144
+L3	1023	528	(-16, 15)	126852	126852	True	130696	134664
+
+## Euclidean-route A instances (eta^2 = 64*Gamma^2*S_max, Gamma = 13)
+level	cap	collision_exact	log2	table_key	planner_key	planner_bits	max_cap_for_key	cap_margin
+L4 published	776026197	8393499346752	42.932	2^43	2^43	173.840 (rank 7, width 256)	813248245	+0.0480
+L4 C*	791546721	8561369334336	42.961	2^43	2^43	173.840 (rank 7, width 256)	813248245	+0.0274
+L5 published	1457283367	15761976897472	43.842	2^44	2^44	195.835 (rank 8, width 128)	1626496490	+0.1161
+L5 C*	5829133468	63047907589888	45.842	2^46	2^46	173.575 (rank 8, width 128)	6505985963	+0.1161
+T published	1135350370	12279949601920	43.481	2^44	2^44	195.835 (rank 8, width 128)	1626496490	+0.4326
+T C*	1475955481	15963934482496	43.860	2^44	2^44	195.835 (rank 8, width 128)	1626496490	+0.1020
+schedule minimum: published (169.07, 'root fold final group A'), C* (169.07, 'root fold final group A')
+planner bytes: published 73231, C* 73822 (+591)
+coefficient-route instances identical between published and C*: True
+
+## Lift bounds (87') for the shifted limb at L4, L5 (b = b_star = 64, delta_f = 2)
+pair (0,0) shifted	|I_t|*B*B' = 16257024	< q/2 = 2147483598: True	log2 = 23.95
+pair (0,1) shifted	|I_t|*B*B' = 8257536	< q/2 = 2147483598: True	log2 = 22.98
+pair (1,1)	|I_t|*B*B' = 4194304	< q/2 = 2147483598: True	log2 = 22.00
+pair (0,0) paper	|I_t|*B*B' = 4194304	< q/2 = 2147483598: True	log2 = 22.00
+largest block_len for the shifted limb: 541064  (paper/code limb: 2097151)
+code's claim bound block*(b/2)^2 = 4194304; honest shifted p'_00 can reach 16257024: the verifier bound must be updated
+L4: direct route U_dir' = 146163105792 >= q: True  -> LimbGram, as published
+L5: direct route U_dir' = 73081552896 >= q: True  -> LimbGram, as published
+L5 C* cap 5829133468 > q: True; allowed on LimbGram (E_resp is a u128, Lemma 6.3's S_max < q applies only to Direct)
+
+## Response-offset verifier cost (per verification)
+level	N_A=m_A*d_A	draws	XOF_bytes	realization_b_macs	realization_a_macs	scan	b/scan	a/scan
+L2	131072	131072	524288	131072	1572864	1310720	0.100	1.200
+L3	65536	65536	262144	65536	655360	524288	0.125	1.250
+L4	32768	32768	131072	65536	327680	229376	0.286	1.429
+L5	16384	16384	65536	32768	180224	131072	0.250	1.375
+total	245760	245760	983040	294912	2736128	8093696	0.036	0.338
+eq tables over the response plane-0 addresses add at most one E x E product per coordinate in realization (b)
+variant Q offsets (soundness/cost.log): 619,520 draws, 945,280 E x K macs; F' total draws: 865280
+proof bytes added by F' over C*: 0 (offsets recomputed; shifted limbs keep N_pair and the virtual evaluations)
+
+## Honest H_FS query counts (S2, line 4011)
+first-admitted rule: 28672 attempts, 29170 searches, <= 2^33.83 PoW hashes
+policy P: 100667392 attempts, 102707200 searches, <= 2^45.61 PoW hashes
+increase: 11.78 bits; lambda_eff drop if Q_max is pinned to the honest count: same
+

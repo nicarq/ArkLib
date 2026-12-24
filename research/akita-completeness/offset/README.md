@@ -6,15 +6,16 @@ Research note, 23 December 2026. Status then: a design with its core lemmas chec
 
 This note records the first round. The design and the numbers below were superseded. Read these in order.
 
-1. [completeness-final.md](completeness-final.md): the honest prover of the edited protocol outputs a proof except with probability below 2^-129, and the verifier accepts every proof it outputs. Proved under a model premise, fourteen code layout facts, four codec facts and cited constants. Appendices: [completeness-v2.md](completeness-v2.md) and [hr.md](hr.md).
+1. [completeness-final.md](completeness-final.md): for a request chosen without access to the oracles, the honest prover of the edited protocol at configuration C1 outputs a proof except with probability at most 2^-162.050187, below 2^-162.05, and the verifier accepts every proof it outputs. The figure counts side-digest evaluations on proof-of-work search copies as the code performs them; an implementation that skips them gets 2^-162.050939. From the codec bound alone, without the C1 challenge plan, the error is below 2^-129. Proved under a model premise, seventeen code layout facts, five codec facts and cited constants. For requests chosen after oracle queries, its Section 8.2 gives a bound for committing adversaries with a factor Q + 1; that section is not refereed, and requests outside that class get no useful bound. Appendices: [completeness-v2.md](completeness-v2.md) and [hr.md](hr.md).
 2. [soundness-final.md](soundness-final.md): the edited protocol's knowledge-error bound equals the paper's (210) plus its existing digest term, for the direct fp32 schedule, relative to the paper's quoted results.
 3. Referee reports: [referee-v2-a.md](referee-v2-a.md), [referee-v2-b.md](referee-v2-b.md), [referee-soundness.md](referee-soundness.md), [referee-completeness.md](referee-completeness.md). They cover the versions before the two final documents.
+4. Swarm reports: [swarm/](swarm/), twenty workers on the two final documents, with the binding decisions in [swarm/DECISIONS.md](swarm/DECISIONS.md). No theorem broke; the text changes they list are merged into completeness-final.md. The completeness referee of the swarm (s05) has not read the merged revision.
 
 What changed since this note was written:
 
 - The edit offsets the fold responses z_2 to z_5 as well as the decomposed field values, with independent offsets from SHAKE256 keyed by a side SHA3-256 digest of the absorbed messages.
 - The prover restarts from the next L0 nonce when a later stage exhausts, for at most 256 root phases.
-- The schedule is the published one except that the L5 norm cap is raised by a factor 1.1. The planner gives 73,231 bytes and unchanged security bits.
+- The schedule is the published one except that the L5 norm cap is raised by a factor 1.1. The planner maximum (73,231 bytes, the catalog row at 999b59f0) and the parser bound (75,163 bytes) are unchanged by the edit, and the planner's security bits are unchanged. The edit adds no message; typical proof sizes are in completeness-final.md Section 2.5.
 - The unchanged prover was run on 59 structured admitted transcripts and none came close to failing ([runs/results.md](runs/results.md)). The claim in "Why a new direction" below that structured inputs defeat the heuristic holds for hand-set stage inputs only.
 
 Labels: **Lean** (checked by `lean/OffsetDigits.lean`), **exact** (rational arithmetic in `budget/budget.py`), **planner** (run of the Akita planner at revision `pricing/planner-revision.txt`), **measured**, **argued**, **guess**.

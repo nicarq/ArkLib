@@ -1,0 +1,14 @@
+
+running 1 test
+num_vars=30 seed=0 proof_len=70751
+wrote /tmp/akita-swarm/s04-baseline/fp32_dense_nv30_seed0.proof
+num_vars=30 seed=1 proof_len=70736
+wrote /tmp/akita-swarm/s04-baseline/fp32_dense_nv30_seed1.proof
+num_vars=30 seed=2 proof_len=70753
+wrote /tmp/akita-swarm/s04-baseline/fp32_dense_nv30_seed2.proof
+test unforced_proof_equals_recorded_baseline ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 19.93s
+
+RUST_MIN_STACK=268435456 RESTART_NUM_VARS=30 RESTART_BASELINE_DIR= =1    95.14s user 25.49s system 604% cpu 19.943 total
+exit=0

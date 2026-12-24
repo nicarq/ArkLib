@@ -1,0 +1,63 @@
+## 1. Offset site counts of soundness-final.md E1 and the draw count D of Lemma 1.1
+OK   inner Z_q offsets per verification = 619520 (document: 619,520)
+OK   response offsets per verification = 245760 (document: 245,760)
+OK   E_0 = 262528, per phase = 356992, D = 91652480
+
+## 2. The five terms of epsilon and their sum (Theorem 8.1)
+OK   first twelve rows of v2.log sum to B = 0.451487605665
+OK   log2 B^256 = -293.694
+OK   proof-of-work searches = 6419200
+OK   g = 1: (1 - 2^-g)^(2^(g+7)) <= e^-128 (exact)
+OK   g = 2: (1 - 2^-g)^(2^(g+7)) <= e^-128 (exact)
+OK   g = 12: (1 - 2^-g)^(2^(g+7)) <= e^-128 (exact)
+     log2 eps_pow = -162.051
+     log2 rho^8 = -202.965, log2 eps_samp = -176.515
+OK   B^256 + eps_pow + (2^32-1)2^-161 + eps_samp + 2^-173 < 2^-129; log2 = -129.000000000
+     margin below 2^-129 = 0.5171 * 2^-161, that is 2^-161.951
+     the claim survives while N_d^2/2^257 < 0.5173 * 2^-161, N_d < 2^47.525
+OK   N_d = 2^47 keeps epsilon below 2^-129
+OK   with M_0 = 2^32 instead of 2^32 - 1 the sum exceeds 2^-129: the headline rests on the strict plan limit
+     with M_0 = 2^20: log2 = -140.999999; with the version 2 tensor charge added: -121.445409
+
+## 3. Field challenge pool rule (K1) for the lengths this schedule uses
+OK   exact binomial failure tail <= 2^-161 for 1..64 elements; worst at 30 elements: 2^-184.2 (k = 8, pool 128)
+
+## 4. Carry and overflow conditions behind Lemma 3.3
+OK   base 8 depth 11: lift range [-2147483598, 2147483598] inside digit span [-4908534052, 3681400539]
+OK   base 16 depth 8: lift range [-2290649125, 2004318071] inside digit span [-2290649224, 2004318071]
+OK   base 32 depth 7: lift range [-2147483598, 2147483598] inside digit span [-17734058512, 16625679855]
+OK   base 64 depth 6: lift range [-2147483598, 2147483598] inside digit span [-34905131040, 33814345695]
+OK   base 2 depth 32: lift range [-4294967196, 0] inside digit span [-4294967295, 0]
+     L2: admitted y in [-2184, 1911], |z| <= 14880
+OK   L2: z is its own centred representative
+     L3: admitted y in [-528, 495], |z| <= 5952
+OK   L3: z is its own centred representative
+     L4: admitted y in [-2080, 2015], |z| <= 7936
+OK   L4: z is its own centred representative
+     L5: admitted y in [-2080, 2015], |z| <= 13888
+OK   L5: z is its own centred representative
+OK   admitted intervals match Section 2.5
+OK   B'_0 = 63 and 4096 * 63^2 = 16,257,024 < q/2
+OK   E_resp widths 30 and 31 bits, unchanged by the L5 cap
+OK   (88'): p'_00 + 2 b p'_01 + b^2 p'_11 = ||G y^ - o||^2 on 2,000 random admitted y, with plane 0 shifted only
+
+## 5. Hoeffding reproduction of the cited rho_0 and rho_1 (carry/argument.md)
+OK   rho_0 from the stated inputs = 0.0032792825 (cited 0.0032792826)
+OK   rho_1 from the stated inputs = 1.479e-09 (cited 1.5e-9)
+
+## 6. Second moment of a mask uniform on a set closed under X-shift and odd substitution
+OK   toy d = 16, weight 3, filter keeps 1280 of 4480: second moment is exactly (w/d) Id
+
+## 7. Sibling differences under the three norm conventions (soundness-final 6.4)
+OK   ||z^1 - z^0|| <= ||G y^1 - k o|| + ||G y^0 - k o|| for k = 0, 1, 2: the collision radius 104 sqrt(S_max) does not depend on k
+     single-response bound at L4 for k = 0 or 2: 1.132e+09 (document: 1.132e9). It bounds one response, not the sibling difference that enters the collision.
+
+## 8. The effective-bits table of soundness-final 7.2, from the document's own eps_int bracket
+     Q_max = 2^42: (195) gives 72.31 to 72.55; per-query 2^-128 target of (146) gives about 86 at the same Q_max
+     Q_max = 2^64: (195) gives 50.31 to 50.55; per-query 2^-128 target of (146) gives about 64 at the same Q_max
+     Q_max = 2^80: (195) gives 34.31 to 34.55; per-query 2^-128 target of (146) gives about 48 at the same Q_max
+     Q_max = 2^128: (195) gives -13.69 to -13.45 (vacuous); per-query 2^-128 target of (146) gives about 0 at the same Q_max
+OK   declared (50, 2^64): (2^64 + 1) eps_int <= 2^-50.307
+     ring-reduction site at L0, L1: 4095/|E| = 2^-116.000; with the 12-bit work predicate 2^-128.000
+
+all checks hold

@@ -1,0 +1,5 @@
+input pm posconst 0 E(S_2) 388763490 max|packed| 16
+mode chain spec pm n 40000 seed 110 threads 12 filter_rate 0.0000
+chains 40000 fail_L2 1 fail_L3 3368 exh_L4 0 exh_L5 0 exh_T 0 completed 0
+L2 mean_bad_coords 2.500e-05 mean_z2sq 91944.7
+L3 reached 39999 mean_bad_coords 0.088027 sd 0.2967 max 3 any 0.084202

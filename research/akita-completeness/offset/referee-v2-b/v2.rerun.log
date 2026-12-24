@@ -1,0 +1,121 @@
+# completeness-v2 constants (exact unless tagged float)
+
+## Hash budget and proof of work at N = 256 root phases
+fold attempts 6,291,712; PoW searches 6,419,200; eps_pow <= 6,419,200 e^-128 = 2^-162.051
+hash evaluations: 2^41.614 argued, 2^42.022 under the code-only E_plan bound (soundness-fprime/qmax.log, N = 256)
+eps_Z = 94/q^4 = 2^-121.445; eps_F = 2^-141
+
+## Layout checks under premise L
+A_j = sum_k w_k omega_(k-j) = 392 for all 128 shifts (asserted)
+S_3 xi rows per column: m_e in [9, 10], sum 4,688, sum of squares 42,992; dependency neighbourhood |N(e)| <= 5
+centered uniform digit on [-8,7]: sigma^2 = 85/4, m4 = 12937/16 <= 3 sigma^4 = 21675/16 (platykurtic)
+field-digit product coupling: TV <= 42,240 * 99 / 2^32 = 9.736419e-04
+
+## L4 entry constants (Lemma 5.4)
+D = 31*392*sigma^2*4688 = 1,210,582,240.0; D/1024 = 1,182,209.2
+E z_2,i^2 <= 105,744.440; E Q <= W* (54.407603) x (262,528 + 427,449.5 + 43,008) = 39,879,986.0; E Q/1024 = 38,945.3
+E||K_r||_F^2 <= 1,399,216.0 + 1,597,440 = 2,996,656.0; sum_k d_k^2 = 1,224,329.3
+Var(Xi) <= 55,040,982,752,412 (sd/1024 = 7,245.1); sup ||K^xi_e||_op |N(e)| <= 192,200; E(sum T)^2 <= 162,879,832,728,993 (2 sd/1024 = 24,926.6)
+V_X <= 1,085,296,444,798,274 (sd/1024 = 32,171.7); E||z_3||_w^2 <= 1,250,462,226.0; V_t <= 3,248,122.9 (sd 1,802.3)
+fresh parts: low 9,805,824.0, field 12,446,784.234, V_LF = 2,838,639,496 (sd 53,279), unit bound 2,051.000; binary <= 43,008
+base of E*_4 (no slack) = 23,506,497.5; mean bound E[E(S_4)] <= 23,545,442.8
+
+## Configuration C1 (main): caps L4 776,026,197, L5 1,603,011,704, T 1,135,350,370; planner 73,231 bytes; SIS bits 169.070, 169.070, 169.070, 169.070, 173.840, 195.835, 195.835 (min 169.070)
+parameters: delta_F 192,871, delta_t 37,656, s 254,883, q 567,090, delta_5 572,607, theta_5 0.126110, x_T 36,098,785
+E*_4 = 24,558,997.5 (cap_L4/31 = 25,033,103.1); eps(E*_4) = 0.000157056; a_4 = 0.018801711; p_4 >= 0.018644655; rbar_4 = 1.397642700
+T_4in parts: tv 0.000973642, fresh 0.001908489, top 0.002285443, X 0.015682025, Q 0.068675693
+L5 entry: mu_5(cap_L4) = 44,476,455.5, V_5 = 22,595,696,813 (sd 150,319), M_5 = 6,830.0; E*_5 = 45,049,062.5; Bernstein tail 1.049e-03; odd(cap_L4) = 0.003845529; even = 0.017913084
+L5: x_5 = g_7(1 - 31 E*_5/cap_L5) = 0.127995951; p_5min = 0.001885951
+T: m*(cap_L5) = 34,698,785.0, V_T = 17,413,516,453 (sd 131,960), M_T = 6,830.0; x_T = 36,098,785 (10.61 sd); S_eff = 1,135,350,370; tail 2.189e-21
+   rho0     0.003279282600   (3.2793e-03, rounded up on a 1e-12 grid)
+   rho1     0.000000001500   (1.5000e-09, rounded up on a 1e-12 grid)
+   rho2     0.008561429385   (8.5614e-03, rounded up on a 1e-12 grid)
+   pi3      0.119194000000   (1.1919e-01, rounded up on a 1e-12 grid)
+   T4in     0.089525291961   (8.9525e-02, rounded up on a 1e-12 grid)
+   T4ex     0.000000000001   (6.8168e-34, rounded up on a 1e-12 grid)
+   T5in_E   0.001466622266   (1.4666e-03, rounded up on a 1e-12 grid)
+   T5in_pi  0.229019266418   (2.2902e-01, rounded up on a 1e-12 grid)
+   T5ex     0.000441711531   (4.4171e-04, rounded up on a 1e-12 grid)
+   TTin     0.000000000001   (1.1607e-18, rounded up on a 1e-12 grid)
+   TTex     0.000000000001   (3.9424e-26, rounded up on a 1e-12 grid)
+   delta    0.000000000001   (2.7624e-37, rounded up on a 1e-12 grid)
+B <= 0.451487606; log2 B^256 <= -293.694; smallest N with B^N <= 2^-128: 112
+
+## Configuration L4x1.02 L5x1.1: caps L4 791,546,721, L5 1,603,011,704, T 1,135,350,370; planner 73,231 bytes; SIS bits 169.070, 169.070, 169.070, 169.070, 173.840, 195.835, 195.835 (min 169.070)
+parameters: delta_F 203,857, delta_t 47,017, s 319,287, q 790,527, delta_5 570,337, theta_5 0.125999, x_T 36,098,785
+E*_4 = 24,867,185.5 (cap_L4/31 = 25,533,765.2); eps(E*_4) = 0.000159027; a_4 = 0.025916369; p_4 >= 0.025757342; rbar_4 = 1.287913319
+T_4in parts: tv 0.000973642, fresh 0.000932702, top 0.001467185, X 0.010050760, Q 0.049264982
+L5 entry: mu_5(cap_L4) = 44,484,033.8, V_5 = 22,597,442,951 (sd 150,324), M_5 = 6,830.0; E*_5 = 45,054,370.8; Bernstein tail 1.107e-03; odd(cap_L4) = 0.004673051; even = 0.017913084
+L5: x_5 = g_7(1 - 31 E*_5/cap_L5) = 0.127893946; p_5min = 0.001894946
+T: m*(cap_L5) = 34,698,785.0, V_T = 17,413,516,453 (sd 131,960), M_T = 6,830.0; x_T = 36,098,785 (10.61 sd); S_eff = 1,135,350,370; tail 2.189e-21
+   rho0     0.003279282600   (3.2793e-03, rounded up on a 1e-12 grid)
+   rho1     0.000000001500   (1.5000e-09, rounded up on a 1e-12 grid)
+   rho2     0.008561429385   (8.5614e-03, rounded up on a 1e-12 grid)
+   pi3      0.119194000000   (1.1919e-01, rounded up on a 1e-12 grid)
+   T4in     0.062689272284   (6.2689e-02, rounded up on a 1e-12 grid)
+   T4ex     0.000000000001   (1.5172e-46, rounded up on a 1e-12 grid)
+   T5in_E   0.001425472240   (1.4255e-03, rounded up on a 1e-12 grid)
+   T5in_pi  0.220188649213   (2.2019e-01, rounded up on a 1e-12 grid)
+   T5ex     0.000425732614   (4.2573e-04, rounded up on a 1e-12 grid)
+   TTin     0.000000000001   (1.1552e-18, rounded up on a 1e-12 grid)
+   TTex     0.000000000001   (3.9424e-26, rounded up on a 1e-12 grid)
+   delta    0.000000000001   (2.7624e-37, rounded up on a 1e-12 grid)
+B <= 0.415763840; log2 B^256 <= -324.138; smallest N with B^N <= 2^-128: 102
+
+## Configuration L4x1 L5x1.116: caps L4 776,026,197, L5 1,626,328,238, T 1,135,350,370; planner 73,231 bytes; SIS bits 169.070, 169.070, 169.070, 169.070, 173.840, 195.835, 195.835 (min 169.070)
+parameters: delta_F 193,457, delta_t 38,086, s 257,861, q 576,855, delta_5 581,177, theta_5 0.138314, x_T 36,110,170
+E*_4 = 24,572,756.5 (cap_L4/31 = 25,033,103.1); eps(E*_4) = 0.000157144; a_4 = 0.018256067; p_4 >= 0.018098923; rbar_4 = 1.409637567
+T_4in parts: tv 0.000973642, fresh 0.001838693, top 0.002234243, X 0.015327418, Q 0.067513151
+L5 entry: mu_5(cap_L4) = 44,476,455.5, V_5 = 22,595,696,813 (sd 150,319), M_5 = 6,830.0; E*_5 = 45,057,632.5; Bernstein tail 8.582e-04; odd(cap_L4) = 0.003845529; even = 0.017913084
+L5: x_5 = g_7(1 - 31 E*_5/cap_L5) = 0.140244406; p_5min = 0.001930406
+T: m*(cap_L5) = 34,710,170.0, V_T = 17,414,820,342 (sd 131,965), M_T = 6,830.0; x_T = 36,110,170 (10.61 sd); S_eff = 1,135,350,370; tail 2.196e-21
+   rho0     0.003279282600   (3.2793e-03, rounded up on a 1e-12 grid)
+   rho1     0.000000001500   (1.5000e-09, rounded up on a 1e-12 grid)
+   rho2     0.008561429385   (8.5614e-03, rounded up on a 1e-12 grid)
+   pi3      0.119194000000   (1.1919e-01, rounded up on a 1e-12 grid)
+   T4in     0.087887146514   (8.7887e-02, rounded up on a 1e-12 grid)
+   T4ex     0.000000000001   (6.3733e-33, rounded up on a 1e-12 grid)
+   T5in_E   0.001209740149   (1.2097e-03, rounded up on a 1e-12 grid)
+   T5in_pi  0.210365434779   (2.1037e-01, rounded up on a 1e-12 grid)
+   T5ex     0.000368178972   (3.6818e-04, rounded up on a 1e-12 grid)
+   TTin     0.000000000001   (1.1374e-18, rounded up on a 1e-12 grid)
+   TTex     0.000000000001   (1.4003e-25, rounded up on a 1e-12 grid)
+   delta    0.000000000001   (2.7624e-37, rounded up on a 1e-12 grid)
+B <= 0.430865214; log2 B^256 <= -310.961; smallest N with B^N <= 2^-128: 106
+
+## Configuration published caps (L4x1 L5x1 Tx1): caps L4 776,026,197, L5 1,457,283,367, T 1,135,350,370; planner 73,231 bytes; SIS bits 169.070, 169.070, 169.070, 169.070, 173.840, 195.835, 195.835 (min 169.070)
+parameters: delta_F 184,375, delta_t 32,070, s 216,406, q 446,094, delta_5 458,203, theta_5 0.042461, x_T 36,227,629
+E*_4 = 24,385,442.5 (cap_L4/31 = 25,033,103.1); eps(E*_4) = 0.000155946; a_4 = 0.025684418; p_4 >= 0.025528473; rbar_4 = 1.290373856
+T_4in parts: tv 0.000973642, fresh 0.003236805, top 0.003148220, X 0.021623008, Q 0.087302898
+L5 entry: mu_5(cap_L4) = 44,476,455.5, V_5 = 22,595,696,813 (sd 150,319), M_5 = 6,830.0; E*_5 = 44,934,658.5; Bernstein tail 1.179e-02; odd(cap_L4) = 0.003845529; even = 0.017913084
+L5: x_5 = g_7(1 - 31 E*_5/cap_L5) = 0.043849003; p_5min = 0.001388003
+T: m*(cap_L5) = 34,627,628.6, V_T = 17,405,146,693 (sd 131,929), M_T = 6,830.0; x_T = 36,227,629 (12.13 sd); S_eff = 1,135,350,370; tail 3.880e-27
+   rho0     0.003279282600   (3.2793e-03, rounded up on a 1e-12 grid)
+   rho1     0.000000001500   (1.5000e-09, rounded up on a 1e-12 grid)
+   rho2     0.008561429385   (8.5614e-03, rounded up on a 1e-12 grid)
+   pi3      0.119194000000   (1.1919e-01, rounded up on a 1e-12 grid)
+   T4in     0.116284572729   (1.1628e-01, rounded up on a 1e-12 grid)
+   T4ex     0.000000000001   (3.8740e-46, rounded up on a 1e-12 grid)
+   T5in_E   0.015209326410   (1.5209e-02, rounded up on a 1e-12 grid)
+   T5in_pi  0.634938034420   (6.3494e-01, rounded up on a 1e-12 grid)
+   T5ex     0.003395645120   (3.3956e-03, rounded up on a 1e-12 grid)
+   TTin     0.000000000001   (2.7954e-24, rounded up on a 1e-12 grid)
+   TTex     0.000000000001   (6.6898e-20, rounded up on a 1e-12 grid)
+   delta    0.000000000001   (2.7624e-37, rounded up on a 1e-12 grid)
+B <= 0.900862293; log2 B^256 <= -38.559; smallest N with B^N <= 2^-128: 850
+published caps at N = 256: B^256 <= 2^-38.559, so the abort bound is < 2^-38.5591 [float sum]
+
+## Final bound, configuration C1
+Pr[P aborts] <= B^256 + eps_pow + eps_Z + eps_F = 2^-293.694 + 2^-162.051 + 2^-121.445 + 2^-141.000 < 2^-121.4454 [float sum of four powers of two]
+
+## Measurements against proved bounds (runs/results.tsv; un-offset published prover, indicative only)
+58 distinct nonzero transcripts, 237,568 attempts per stage in total
+E(S_4): kept max 23,579,894 (below), largest admitted attempt 23,739,343 (below) threshold 24,558,997; transcripts with some admitted attempt above it: 0 []
+E(S_5): kept max 44,766,166 (below), largest admitted attempt 45,114,100 (ABOVE) threshold 45,049,062; transcripts with some admitted attempt above it: 2 ['dig64_pt_zero_seed2', 'ext_seed4']
+E(S_T): kept max 34,913,565 (below), largest admitted attempt 34,991,953 (below) threshold 36,098,785; transcripts with some admitted attempt above it: 0 []
+mean of per-run means: S_4 23,426,756 <= 23,545,443; S_5 44,393,409 <= mu_5 44,476,455; S_T 34,513,011 <= m* 34,698,785
+largest per-run mean minus the proved mean bound, in sd of the per-run field draw: S_4 +24,151 (+0.61 sd of 39,822); S_5 +245,450 (+2.20 sd of 111,526); S_T +45,047 (+0.41 sd of 110,651)
+L3 range failures: max 325 of 4,096 = 0.0793 <= pi_3 bound 0.119194
+L5 range failures: 22 of 237,568 = 9.26e-05 <= even + odd bound 0.021759
+cap rejections: L4 0, L5 0, T 0; lowest admission rates L4 1.0, L5 0.9993, T 1.0 >= p_4 0.018645, p_5min 0.001886, g_5(1-31x_T/cap_T) 0.014281
+E(S_3) kept max 22,774,124

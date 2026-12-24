@@ -1,0 +1,5 @@
+input lat16 posconst 0 E(S_2) 188971520 max|packed| 16
+mode chain spec lat16 n 40000 seed 113 threads 12 filter_rate 0.0000
+chains 40000 fail_L2 0 fail_L3 3144 exh_L4 0 exh_L5 0 exh_T 0 completed 0
+L2 mean_bad_coords 0.000e+00 mean_z2sq 44768.7
+L3 reached 40000 mean_bad_coords 0.081700 sd 0.2853 max 3 any 0.078600

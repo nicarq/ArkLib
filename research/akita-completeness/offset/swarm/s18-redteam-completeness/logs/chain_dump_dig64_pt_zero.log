@@ -1,0 +1,12 @@
+dump: 3908608 bytes (30536 cells)
+input dump:/tmp/akita-w6/runs/dump_dig64_pt_zero/dump/l3908608.i8 posconst 0 E(S_2) 124159965 max|packed| 16
+mode chain spec dump:/tmp/akita-w6/runs/dump_dig64_pt_zero/dump/l3908608.i8 n 10000 seed 1022 threads 12 filter_rate 0.7910
+chains 10000 fail_L2 0 fail_L3 743 exh_L4 0 exh_L5 0 exh_T 0 completed 9257
+L2 mean_bad_coords 0.000e+00 mean_z2sq 29366.0
+L3 reached 10000 mean_bad_coords 0.078100 sd 0.2825 max 3 any 0.074300
+S4 n 9257 mean 23497960 sd 55258 max 23713468 gt_E4star 0 meanH 1223649
+L4 attempts 18514 cap_fail 0 range_fail 0 admitted 18514 e5_gt_E5star 0 mean_ratio 1.00001 max_used 1
+S5 n 9257 mean 44402859 sd 150091 max 44947137 gt_E5star 0
+L5 attempts 18514 cap_fail 0 even_fail 1 odd_fail 0 admitted 18513 max_used 2
+ST n 9257 mean 34500905 sd 131962 max 34972851 gt_xT 0
+T attempts 18514 accepted 18514 max_payload_bits 166087 max_used 1

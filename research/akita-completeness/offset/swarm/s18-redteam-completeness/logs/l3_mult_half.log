@@ -1,0 +1,5 @@
+input mult_half posconst 0 E(S_2) 220077952 max|packed| 16
+mode chain spec mult_half n 40000 seed 112 threads 12 filter_rate 0.0000
+chains 40000 fail_L2 0 fail_L3 3070 exh_L4 0 exh_L5 0 exh_T 0 completed 0
+L2 mean_bad_coords 0.000e+00 mean_z2sq 52107.7
+L3 reached 40000 mean_bad_coords 0.080150 sd 0.2847 max 4 any 0.076750

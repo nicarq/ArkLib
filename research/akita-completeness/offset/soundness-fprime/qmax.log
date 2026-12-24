@@ -1,0 +1,31 @@
+log2|E| = 4 log2(2^32 - 99) = 127.999999867 < 128
+(215): any c/|E| term with c >= 1 gives lambda_eff <= log2|E| - log2(Q_max + 1) < 128 - log2(Q_max + 1)
+
+## honest H_FS queries (PoW hashes + challenge-group queries + per-phase plan queries)
+attempts per root phase: 24577, PoW searches per root phase: 25075
+challenge-group queries per root phase <= 1411072 (2^20.43)
+sequential first-admitted prover: <= 2^33.833 (E_plan <= 2^16, argued); <= 2^34.190 (E_plan < 2^32, code bound)
+N	attempts	searches	log2 H (argued)	log2 H (code bound)	bits over sequential	allowance pi_max	P+pi_est closes
+1	24577	25075	33.614	34.022	-0.219	-0.39079	False
+2	49154	50150	34.614	35.022	0.781	-0.39079	False
+95	2334815	2382125	40.184	40.592	6.351	0.00221	False
+128	3145856	3209600	40.614	41.022	6.781	0.10921	True
+192	4718784	4814400	41.199	41.607	7.366	0.23917	True
+256	6291712	6419200	41.614	42.022	7.781	0.31631	True
+512	12583424	12838400	42.614	43.022	8.781	0.45010	True
+1024	25166848	25676800	43.614	44.022	9.781	0.52621	True
+4096	100667392	102707200	45.614	46.022	11.781	0.58778	True
+
+least N with P^N <= 2^-128 (pi = 0): 95; with P + 0.10: 125
+
+## largest N with H(N) <= Q_max (S2)
+Q_max = sequential worst case (argued count):	N_max = 1
+2^40:	N_max = 83
+2^42:	N_max = 334
+2^48:	N_max = 21408
+2^64:	N_max = >10^7
+
+## lambda_eff penalty of raising Q_max from the sequential count to H(N) (214)
+N = 128: 6.78 bits
+N = 256: 7.78 bits
+N = 4096: 11.78 bits

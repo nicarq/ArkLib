@@ -1,0 +1,376 @@
+# referee-v2-b Monte Carlo against completeness-v2.md (sampled, not a proof)
+
+## dump_const_64: 2000 chains; filter acceptance 0.7917
+L2 range failure          0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved rho_2 <= 0.008561
+L3 range failure (pi_3)    156/2000 = 7.800e-02 (95% ub 8.999e-02)   proved pi_3 <= 0.119194
+Xi                         mean 1,210,545,481 (se 159,967), sd 7,153,925   proved E Xi = D = 1,210,582,240 (diff -0.23 se), sd(Xi) <= 7,418,961
+Q                          mean 23,126,371 (se 251,151), sd 11,231,822, max 107,202,147   proved E Q <= 39,879,986
+||z_3||_w^2                mean 1,233,654,669 (se 295,997), sd 13,237,392   proved E <= 1,250,462,226
+X = Xi - D + 2 sum T       mean -53,943, sd 7,273,020   proved sd(X) <= 32,943,838
+H - ||z_3||_w^2/1024       mean 19,064.4, sd 1,238.1   proved E[H|z_3] - ||z_3||^2_w/1024 <= 28,672, sd(H - E[H|z_3]) <= 1802.3
+U + Phi_4                  mean 22,251,324, sd 53,384   proved mean 22,252,608, sd 53,279
+E(S_4)                     mean 23,496,632 (se 1,214), sd 54,288, max 23,672,979   proved mean <= 23,545,443; E*_4 = 24,558,998; cap_L4/31 = 25,033,103
+Pr[E(S_4) > E*_4]          0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved T_4in <= 0.089525
+L4 one attempt, good S_4:  admitted 14752/14752 = 1.000e+00 (95% ub 1.000e+00); cap pass 14752/14752 = 1.000e+00 (95% ub 1.000e+00); cap pass but range fail 0/14752 = 0.000e+00 (95% ub 2.034e-04)   proved p_4 >= 0.018645, range eps <= 1.571e-04
+||z_4||^2 / (31 E(S_4))    mean 0.99988 (se 0.00007), sd 0.00861   Markov identity on I: exactly 1 in mean
+selection ratio Pr[A'_4]/p (pooled)  1.00000   proved rbar_4 <= 1.3976427
+L4 nonces used: max 1; exhausted 0
+E(S_5), selected           mean 44,405,898 (se 3,312), sd 148,098, max 44,890,601   proved mu_5 = 44,476,456; E*_5 = 45,049,062
+Pr[selected E(S_5) > E*_5] 0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved T_5in energy <= 1.466e-03
+Pr[one L4 attempt E(S_5) > E*_5]  0/14752 = 0.000e+00 (95% ub 2.034e-04)   proved tail_5 <= 1.049e-03
+L5 one attempt:            cap pass 16000/16000 = 1.000e+00 (95% ub 1.000e+00) (proved x_5 >= 0.127995951); even-position range fail 0/16000 = 0.000e+00 (95% ub 1.875e-04) (proved E pi_even <= 0.017913084); odd 0/16000 = 0.000e+00 (95% ub 1.875e-04) (proved <= 0.003845529); admitted 16000/16000 = 1.000e+00 (95% ub 1.000e+00) (proved >= 0.001885951)
+pi_5(S_5) estimate per state (8+ attempts): max 0.0000; states above theta_5 = 0.12611: 0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved Pr <= 0.2290
+E(S_T), selected           mean 34,497,613 (se 2,984), sd 133,455, max 35,080,988   proved m* = 34,698,785; x_T = 36,098,785
+Pr[E(S_T) > x_T]           0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved T_Tin <= 1.2e-18
+T one attempt accepted     8000/8000 = 1.000e+00 (95% ub 1.000e+00)   proved >= 0.014281; max payload 166,016 bits
+chain failure L2..T        156/2000 = 7.800e-02 (95% ub 8.999e-02); plus cited rho_0 + rho_1 = 0.003279 -> B_sim = 0.0813   proved B <= 0.451487606
+
+## dump_dense_s0: 8000 chains; filter acceptance 0.7912
+L2 range failure          0/8000 = 0.000e+00 (95% ub 3.750e-04)   proved rho_2 <= 0.008561
+L3 range failure (pi_3)    586/8000 = 7.325e-02 (95% ub 7.908e-02)   proved pi_3 <= 0.119194
+Xi                         mean 1,210,578,268 (se 78,490), sd 7,020,362   proved E Xi = D = 1,210,582,240 (diff -0.05 se), sd(Xi) <= 7,418,961
+Q                          mean 23,107,464 (se 123,797), sd 11,072,778, max 112,653,527   proved E Q <= 39,879,986
+||z_3||_w^2                mean 1,233,673,898 (se 148,123), sd 13,248,519   proved E <= 1,250,462,226
+X = Xi - D + 2 sum T       mean -15,806, sd 7,161,558   proved sd(X) <= 32,943,838
+H - ||z_3||_w^2/1024       mean 19,091.8, sd 1,234.5   proved E[H|z_3] - ||z_3||^2_w/1024 <= 28,672, sd(H - E[H|z_3]) <= 1802.3
+U + Phi_4                  mean 22,251,861, sd 52,434   proved mean 22,252,608, sd 53,279
+E(S_4)                     mean 23,497,215 (se 604), sd 54,014, max 23,704,710   proved mean <= 23,545,443; E*_4 = 24,558,998; cap_L4/31 = 25,033,103
+Pr[E(S_4) > E*_4]          0/8000 = 0.000e+00 (95% ub 3.750e-04)   proved T_4in <= 0.089525
+L4 one attempt, good S_4:  admitted 59312/59312 = 1.000e+00 (95% ub 1.000e+00); cap pass 59312/59312 = 1.000e+00 (95% ub 1.000e+00); cap pass but range fail 0/59312 = 0.000e+00 (95% ub 5.058e-05)   proved p_4 >= 0.018645, range eps <= 1.571e-04
+||z_4||^2 / (31 E(S_4))    mean 0.99999 (se 0.00004), sd 0.00870   Markov identity on I: exactly 1 in mean
+selection ratio Pr[A'_4]/p (pooled)  1.00000   proved rbar_4 <= 1.3976427
+L4 nonces used: max 1; exhausted 0
+E(S_5), selected           mean 44,402,046 (se 1,667), sd 149,082, max 44,972,697   proved mu_5 = 44,476,456; E*_5 = 45,049,062
+Pr[selected E(S_5) > E*_5] 0/8000 = 0.000e+00 (95% ub 3.750e-04)   proved T_5in energy <= 1.466e-03
+Pr[one L4 attempt E(S_5) > E*_5]  0/59312 = 0.000e+00 (95% ub 5.058e-05)   proved tail_5 <= 1.049e-03
+L5 one attempt:            cap pass 64000/64000 = 1.000e+00 (95% ub 1.000e+00) (proved x_5 >= 0.127995951); even-position range fail 5/64000 = 7.813e-05 (95% ub 1.480e-04) (proved E pi_even <= 0.017913084); odd 0/64000 = 0.000e+00 (95% ub 4.688e-05) (proved <= 0.003845529); admitted 63995/64000 = 9.999e-01 (95% ub 1.000e+00) (proved >= 0.001885951)
+pi_5(S_5) estimate per state (8+ attempts): max 0.1250; states above theta_5 = 0.12611: 0/8000 = 0.000e+00 (95% ub 3.750e-04)   proved Pr <= 0.2290
+E(S_T), selected           mean 34,502,439 (se 1,464), sd 130,924, max 35,051,028   proved m* = 34,698,785; x_T = 36,098,785
+Pr[E(S_T) > x_T]           0/8000 = 0.000e+00 (95% ub 3.750e-04)   proved T_Tin <= 1.2e-18
+T one attempt accepted     32000/32000 = 1.000e+00 (95% ub 1.000e+00)   proved >= 0.014281; max payload 166,134 bits
+chain failure L2..T        586/8000 = 7.325e-02 (95% ub 7.908e-02); plus cited rho_0 + rho_1 = 0.003279 -> B_sim = 0.0765   proved B <= 0.451487606
+
+## dump_dig64_pt_zero: 2000 chains; filter acceptance 0.7917
+L2 range failure          0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved rho_2 <= 0.008561
+L3 range failure (pi_3)    163/2000 = 8.150e-02 (95% ub 9.374e-02)   proved pi_3 <= 0.119194
+Xi                         mean 1,210,689,743 (se 151,968), sd 6,796,205   proved E Xi = D = 1,210,582,240 (diff +0.71 se), sd(Xi) <= 7,418,961
+Q                          mean 23,155,181 (se 251,157), sd 11,232,104, max 107,332,598   proved E Q <= 39,879,986
+||z_3||_w^2                mean 1,233,822,715 (se 292,391), sd 13,076,137   proved E <= 1,250,462,226
+X = Xi - D + 2 sum T       mean 85,294, sd 7,008,241   proved sd(X) <= 32,943,838
+H - ||z_3||_w^2/1024       mean 19,095.0, sd 1,230.2   proved E[H|z_3] - ||z_3||^2_w/1024 <= 28,672, sd(H - E[H|z_3]) <= 1802.3
+U + Phi_4                  mean 22,250,731, sd 52,984   proved mean 22,252,608, sd 53,279
+E(S_4)                     mean 23,496,234 (se 1,210), sd 54,128, max 23,673,468   proved mean <= 23,545,443; E*_4 = 24,558,998; cap_L4/31 = 25,033,103
+Pr[E(S_4) > E*_4]          0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved T_4in <= 0.089525
+L4 one attempt, good S_4:  admitted 14696/14696 = 1.000e+00 (95% ub 1.000e+00); cap pass 14696/14696 = 1.000e+00 (95% ub 1.000e+00); cap pass but range fail 0/14696 = 0.000e+00 (95% ub 2.041e-04)   proved p_4 >= 0.018645, range eps <= 1.571e-04
+||z_4||^2 / (31 E(S_4))    mean 0.99999 (se 0.00007), sd 0.00862   Markov identity on I: exactly 1 in mean
+selection ratio Pr[A'_4]/p (pooled)  1.00000   proved rbar_4 <= 1.3976427
+L4 nonces used: max 1; exhausted 0
+E(S_5), selected           mean 44,405,889 (se 3,275), sd 146,476, max 44,920,675   proved mu_5 = 44,476,456; E*_5 = 45,049,062
+Pr[selected E(S_5) > E*_5] 0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved T_5in energy <= 1.466e-03
+Pr[one L4 attempt E(S_5) > E*_5]  0/14696 = 0.000e+00 (95% ub 2.041e-04)   proved tail_5 <= 1.049e-03
+L5 one attempt:            cap pass 16000/16000 = 1.000e+00 (95% ub 1.000e+00) (proved x_5 >= 0.127995951); even-position range fail 2/16000 = 1.250e-04 (95% ub 3.018e-04) (proved E pi_even <= 0.017913084); odd 0/16000 = 0.000e+00 (95% ub 1.875e-04) (proved <= 0.003845529); admitted 15998/16000 = 9.999e-01 (95% ub 1.000e+00) (proved >= 0.001885951)
+pi_5(S_5) estimate per state (8+ attempts): max 0.1250; states above theta_5 = 0.12611: 0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved Pr <= 0.2290
+E(S_T), selected           mean 34,499,271 (se 2,912), sd 130,221, max 35,034,618   proved m* = 34,698,785; x_T = 36,098,785
+Pr[E(S_T) > x_T]           0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved T_Tin <= 1.2e-18
+T one attempt accepted     8000/8000 = 1.000e+00 (95% ub 1.000e+00)   proved >= 0.014281; max payload 166,097 bits
+chain failure L2..T        163/2000 = 8.150e-02 (95% ub 9.374e-02); plus cited rho_0 + rho_1 = 0.003279 -> B_sim = 0.0848   proved B <= 0.451487606
+
+## dump_digset_m16_0: 2000 chains; filter acceptance 0.7917
+L2 range failure          0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved rho_2 <= 0.008561
+L3 range failure (pi_3)    161/2000 = 8.050e-02 (95% ub 9.267e-02)   proved pi_3 <= 0.119194
+Xi                         mean 1,210,487,797 (se 150,844), sd 6,745,947   proved E Xi = D = 1,210,582,240 (diff -0.63 se), sd(Xi) <= 7,418,961
+Q                          mean 23,194,096 (se 250,926), sd 11,221,768, max 107,256,536   proved E Q <= 39,879,986
+||z_3||_w^2                mean 1,233,615,066 (se 292,448), sd 13,078,653   proved E <= 1,250,462,226
+X = Xi - D + 2 sum T       mean -161,270, sd 6,923,396   proved sd(X) <= 32,943,838
+H - ||z_3||_w^2/1024       mean 19,071.6, sd 1,239.0   proved E[H|z_3] - ||z_3||^2_w/1024 <= 28,672, sd(H - E[H|z_3]) <= 1802.3
+U + Phi_4                  mean 22,252,112, sd 52,400   proved mean 22,252,608, sd 53,279
+E(S_4)                     mean 23,497,389 (se 1,205), sd 53,884, max 23,692,539   proved mean <= 23,545,443; E*_4 = 24,558,998; cap_L4/31 = 25,033,103
+Pr[E(S_4) > E*_4]          0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved T_4in <= 0.089525
+L4 one attempt, good S_4:  admitted 14712/14712 = 1.000e+00 (95% ub 1.000e+00); cap pass 14712/14712 = 1.000e+00 (95% ub 1.000e+00); cap pass but range fail 0/14712 = 0.000e+00 (95% ub 2.039e-04)   proved p_4 >= 0.018645, range eps <= 1.571e-04
+||z_4||^2 / (31 E(S_4))    mean 0.99995 (se 0.00007), sd 0.00868   Markov identity on I: exactly 1 in mean
+selection ratio Pr[A'_4]/p (pooled)  1.00000   proved rbar_4 <= 1.3976427
+L4 nonces used: max 1; exhausted 0
+E(S_5), selected           mean 44,408,109 (se 3,278), sd 146,598, max 44,894,825   proved mu_5 = 44,476,456; E*_5 = 45,049,062
+Pr[selected E(S_5) > E*_5] 0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved T_5in energy <= 1.466e-03
+Pr[one L4 attempt E(S_5) > E*_5]  0/14712 = 0.000e+00 (95% ub 2.039e-04)   proved tail_5 <= 1.049e-03
+L5 one attempt:            cap pass 16000/16000 = 1.000e+00 (95% ub 1.000e+00) (proved x_5 >= 0.127995951); even-position range fail 0/16000 = 0.000e+00 (95% ub 1.875e-04) (proved E pi_even <= 0.017913084); odd 0/16000 = 0.000e+00 (95% ub 1.875e-04) (proved <= 0.003845529); admitted 16000/16000 = 1.000e+00 (95% ub 1.000e+00) (proved >= 0.001885951)
+pi_5(S_5) estimate per state (8+ attempts): max 0.0000; states above theta_5 = 0.12611: 0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved Pr <= 0.2290
+E(S_T), selected           mean 34,499,043 (se 2,958), sd 132,288, max 34,940,499   proved m* = 34,698,785; x_T = 36,098,785
+Pr[E(S_T) > x_T]           0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved T_Tin <= 1.2e-18
+T one attempt accepted     8000/8000 = 1.000e+00 (95% ub 1.000e+00)   proved >= 0.014281; max payload 166,016 bits
+chain failure L2..T        161/2000 = 8.050e-02 (95% ub 9.267e-02); plus cited rho_0 + rho_1 = 0.003279 -> B_sim = 0.0838   proved B <= 0.451487606
+
+## dump_reach_v4_k32_per2: 2000 chains; filter acceptance 0.7917
+L2 range failure          0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved rho_2 <= 0.008561
+L3 range failure (pi_3)    150/2000 = 7.500e-02 (95% ub 8.678e-02)   proved pi_3 <= 0.119194
+Xi                         mean 1,210,508,117 (se 156,002), sd 6,976,610   proved E Xi = D = 1,210,582,240 (diff -0.48 se), sd(Xi) <= 7,418,961
+Q                          mean 18,689,066 (se 250,987), sd 11,224,474, max 101,546,865   proved E Q <= 39,879,986
+||z_3||_w^2                mean 1,229,156,806 (se 298,210), sd 13,336,373   proved E <= 1,250,462,226
+X = Xi - D + 2 sum T       mean -114,501, sd 7,093,243   proved sd(X) <= 32,943,838
+H - ||z_3||_w^2/1024       mean 19,108.4, sd 1,257.4   proved E[H|z_3] - ||z_3||^2_w/1024 <= 28,672, sd(H - E[H|z_3]) <= 1802.3
+U + Phi_4                  mean 22,251,949, sd 52,811   proved mean 22,252,608, sd 53,279
+E(S_4)                     mean 23,492,909 (se 1,203), sd 53,816, max 23,673,215   proved mean <= 23,545,443; E*_4 = 24,558,998; cap_L4/31 = 25,033,103
+Pr[E(S_4) > E*_4]          0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved T_4in <= 0.089525
+L4 one attempt, good S_4:  admitted 14800/14800 = 1.000e+00 (95% ub 1.000e+00); cap pass 14800/14800 = 1.000e+00 (95% ub 1.000e+00); cap pass but range fail 0/14800 = 0.000e+00 (95% ub 2.027e-04)   proved p_4 >= 0.018645, range eps <= 1.571e-04
+||z_4||^2 / (31 E(S_4))    mean 0.99990 (se 0.00007), sd 0.00875   Markov identity on I: exactly 1 in mean
+selection ratio Pr[A'_4]/p (pooled)  1.00000   proved rbar_4 <= 1.3976427
+L4 nonces used: max 1; exhausted 0
+E(S_5), selected           mean 44,409,467 (se 3,234), sd 144,630, max 44,870,834   proved mu_5 = 44,476,456; E*_5 = 45,049,062
+Pr[selected E(S_5) > E*_5] 0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved T_5in energy <= 1.466e-03
+Pr[one L4 attempt E(S_5) > E*_5]  0/14800 = 0.000e+00 (95% ub 2.027e-04)   proved tail_5 <= 1.049e-03
+L5 one attempt:            cap pass 16000/16000 = 1.000e+00 (95% ub 1.000e+00) (proved x_5 >= 0.127995951); even-position range fail 4/16000 = 2.500e-04 (95% ub 5.000e-04) (proved E pi_even <= 0.017913084); odd 0/16000 = 0.000e+00 (95% ub 1.875e-04) (proved <= 0.003845529); admitted 15996/16000 = 9.998e-01 (95% ub 1.000e+00) (proved >= 0.001885951)
+pi_5(S_5) estimate per state (8+ attempts): max 0.1250; states above theta_5 = 0.12611: 0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved Pr <= 0.2290
+E(S_T), selected           mean 34,496,855 (se 2,886), sd 129,084, max 34,957,258   proved m* = 34,698,785; x_T = 36,098,785
+Pr[E(S_T) > x_T]           0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved T_Tin <= 1.2e-18
+T one attempt accepted     8000/8000 = 1.000e+00 (95% ub 1.000e+00)   proved >= 0.014281; max payload 166,020 bits
+chain failure L2..T        150/2000 = 7.500e-02 (95% ub 8.678e-02); plus cited rho_0 + rho_1 = 0.003279 -> B_sim = 0.0783   proved B <= 0.451487606
+
+## dump_single_one: 2000 chains; filter acceptance 0.7917
+L2 range failure          0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved rho_2 <= 0.008561
+L3 range failure (pi_3)    129/2000 = 6.450e-02 (95% ub 7.549e-02)   proved pi_3 <= 0.119194
+Xi                         mean 1,210,516,271 (se 154,697), sd 6,918,267   proved E Xi = D = 1,210,582,240 (diff -0.43 se), sd(Xi) <= 7,418,961
+Q                          mean 16,853,708 (se 250,139), sd 11,186,571, max 98,771,164   proved E Q <= 39,879,986
+||z_3||_w^2                mean 1,227,359,632 (se 295,334), sd 13,207,757   proved E <= 1,250,462,226
+X = Xi - D + 2 sum T       mean -76,316, sd 7,032,193   proved sd(X) <= 32,943,838
+H - ||z_3||_w^2/1024       mean 19,090.1, sd 1,186.6   proved E[H|z_3] - ||z_3||^2_w/1024 <= 28,672, sd(H - E[H|z_3]) <= 1802.3
+U + Phi_4                  mean 22,253,747, sd 54,001   proved mean 22,252,608, sd 53,279
+E(S_4)                     mean 23,492,933 (se 1,238), sd 55,351, max 23,664,260   proved mean <= 23,545,443; E*_4 = 24,558,998; cap_L4/31 = 25,033,103
+Pr[E(S_4) > E*_4]          0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved T_4in <= 0.089525
+L4 one attempt, good S_4:  admitted 14968/14968 = 1.000e+00 (95% ub 1.000e+00); cap pass 14968/14968 = 1.000e+00 (95% ub 1.000e+00); cap pass but range fail 0/14968 = 0.000e+00 (95% ub 2.004e-04)   proved p_4 >= 0.018645, range eps <= 1.571e-04
+||z_4||^2 / (31 E(S_4))    mean 0.99997 (se 0.00007), sd 0.00865   Markov identity on I: exactly 1 in mean
+selection ratio Pr[A'_4]/p (pooled)  1.00000   proved rbar_4 <= 1.3976427
+L4 nonces used: max 1; exhausted 0
+E(S_5), selected           mean 44,407,413 (se 3,255), sd 145,571, max 44,963,305   proved mu_5 = 44,476,456; E*_5 = 45,049,062
+Pr[selected E(S_5) > E*_5] 0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved T_5in energy <= 1.466e-03
+Pr[one L4 attempt E(S_5) > E*_5]  0/14968 = 0.000e+00 (95% ub 2.004e-04)   proved tail_5 <= 1.049e-03
+L5 one attempt:            cap pass 16000/16000 = 1.000e+00 (95% ub 1.000e+00) (proved x_5 >= 0.127995951); even-position range fail 5/16000 = 3.125e-04 (95% ub 5.920e-04) (proved E pi_even <= 0.017913084); odd 0/16000 = 0.000e+00 (95% ub 1.875e-04) (proved <= 0.003845529); admitted 15995/16000 = 9.997e-01 (95% ub 1.000e+00) (proved >= 0.001885951)
+pi_5(S_5) estimate per state (8+ attempts): max 0.1250; states above theta_5 = 0.12611: 0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved Pr <= 0.2290
+E(S_T), selected           mean 34,498,732 (se 2,934), sd 131,225, max 34,943,790   proved m* = 34,698,785; x_T = 36,098,785
+Pr[E(S_T) > x_T]           0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved T_Tin <= 1.2e-18
+T one attempt accepted     8000/8000 = 1.000e+00 (95% ub 1.000e+00)   proved >= 0.014281; max payload 166,099 bits
+chain failure L2..T        129/2000 = 6.450e-02 (95% ub 7.549e-02); plus cited rho_0 + rho_1 = 0.003279 -> B_sim = 0.0678   proved B <= 0.451487606
+
+## dump_zero: 2000 chains; filter acceptance 0.7917
+L2 range failure          0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved rho_2 <= 0.008561
+L3 range failure (pi_3)    127/2000 = 6.350e-02 (95% ub 7.441e-02)   proved pi_3 <= 0.119194
+Xi                         mean 1,210,548,704 (se 154,771), sd 6,921,550   proved E Xi = D = 1,210,582,240 (diff -0.22 se), sd(Xi) <= 7,418,961
+Q                          mean 15,492,421 (se 250,234), sd 11,190,814, max 97,651,694   proved E Q <= 39,879,986
+||z_3||_w^2                mean 1,226,004,908 (se 292,451), sd 13,078,805   proved E <= 1,250,462,226
+X = Xi - D + 2 sum T       mean -69,753, sd 7,030,900   proved sd(X) <= 32,943,838
+H - ||z_3||_w^2/1024       mean 19,066.3, sd 1,224.6   proved E[H|z_3] - ||z_3||^2_w/1024 <= 28,672, sd(H - E[H|z_3]) <= 1802.3
+U + Phi_4                  mean 22,253,288, sd 52,884   proved mean 22,252,608, sd 53,279
+E(S_4)                     mean 23,491,128 (se 1,210), sd 54,103, max 23,672,913   proved mean <= 23,545,443; E*_4 = 24,558,998; cap_L4/31 = 25,033,103
+Pr[E(S_4) > E*_4]          0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved T_4in <= 0.089525
+L4 one attempt, good S_4:  admitted 14984/14984 = 1.000e+00 (95% ub 1.000e+00); cap pass 14984/14984 = 1.000e+00 (95% ub 1.000e+00); cap pass but range fail 0/14984 = 0.000e+00 (95% ub 2.002e-04)   proved p_4 >= 0.018645, range eps <= 1.571e-04
+||z_4||^2 / (31 E(S_4))    mean 0.99995 (se 0.00007), sd 0.00870   Markov identity on I: exactly 1 in mean
+selection ratio Pr[A'_4]/p (pooled)  1.00000   proved rbar_4 <= 1.3976427
+L4 nonces used: max 1; exhausted 0
+E(S_5), selected           mean 44,404,981 (se 3,290), sd 147,112, max 44,911,920   proved mu_5 = 44,476,456; E*_5 = 45,049,062
+Pr[selected E(S_5) > E*_5] 0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved T_5in energy <= 1.466e-03
+Pr[one L4 attempt E(S_5) > E*_5]  0/14984 = 0.000e+00 (95% ub 2.002e-04)   proved tail_5 <= 1.049e-03
+L5 one attempt:            cap pass 16000/16000 = 1.000e+00 (95% ub 1.000e+00) (proved x_5 >= 0.127995951); even-position range fail 2/16000 = 1.250e-04 (95% ub 3.018e-04) (proved E pi_even <= 0.017913084); odd 0/16000 = 0.000e+00 (95% ub 1.875e-04) (proved <= 0.003845529); admitted 15998/16000 = 9.999e-01 (95% ub 1.000e+00) (proved >= 0.001885951)
+pi_5(S_5) estimate per state (8+ attempts): max 0.1250; states above theta_5 = 0.12611: 0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved Pr <= 0.2290
+E(S_T), selected           mean 34,496,926 (se 2,958), sd 132,301, max 35,059,600   proved m* = 34,698,785; x_T = 36,098,785
+Pr[E(S_T) > x_T]           0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved T_Tin <= 1.2e-18
+T one attempt accepted     8000/8000 = 1.000e+00 (95% ub 1.000e+00)   proved >= 0.014281; max payload 166,065 bits
+chain failure L2..T        127/2000 = 6.350e-02 (95% ub 7.441e-02); plus cited rho_0 + rho_1 = 0.003279 -> B_sim = 0.0668   proved B <= 0.451487606
+
+## syn_alt: 2000 chains; filter acceptance 0.7905
+L2 range failure          0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved rho_2 <= 0.008561
+L3 range failure (pi_3)    180/2000 = 9.000e-02 (95% ub 1.028e-01)   proved pi_3 <= 0.119194
+Xi                         mean 1,210,679,252 (se 155,477), sd 6,953,147   proved E Xi = D = 1,210,582,240 (diff +0.62 se), sd(Xi) <= 7,418,961
+Q                          mean 34,500,866 (se 349,006), sd 15,608,041, max 130,491,140   proved E Q <= 39,879,986
+||z_3||_w^2                mean 1,245,159,952 (se 380,100), sd 16,998,583   proved E <= 1,250,462,226
+X = Xi - D + 2 sum T       mean 76,846, sd 7,138,917   proved sd(X) <= 32,943,838
+H - ||z_3||_w^2/1024       mean 19,093.8, sd 1,238.0   proved E[H|z_3] - ||z_3||^2_w/1024 <= 28,672, sd(H - E[H|z_3]) <= 1802.3
+U + Phi_4                  mean 22,251,747, sd 52,062   proved mean 22,252,608, sd 53,279
+E(S_4)                     mean 23,508,320 (se 1,215), sd 54,349, max 23,685,279   proved mean <= 23,545,443; E*_4 = 24,558,998; cap_L4/31 = 25,033,103
+Pr[E(S_4) > E*_4]          0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved T_4in <= 0.089525
+L4 one attempt, good S_4:  admitted 14560/14560 = 1.000e+00 (95% ub 1.000e+00); cap pass 14560/14560 = 1.000e+00 (95% ub 1.000e+00); cap pass but range fail 0/14560 = 0.000e+00 (95% ub 2.060e-04)   proved p_4 >= 0.018645, range eps <= 1.571e-04
+||z_4||^2 / (31 E(S_4))    mean 1.00002 (se 0.00007), sd 0.00871   Markov identity on I: exactly 1 in mean
+selection ratio Pr[A'_4]/p (pooled)  1.00000   proved rbar_4 <= 1.3976427
+L4 nonces used: max 1; exhausted 0
+E(S_5), selected           mean 44,400,240 (se 3,324), sd 148,636, max 44,949,727   proved mu_5 = 44,476,456; E*_5 = 45,049,062
+Pr[selected E(S_5) > E*_5] 0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved T_5in energy <= 1.466e-03
+Pr[one L4 attempt E(S_5) > E*_5]  1/14560 = 6.868e-05 (95% ub 2.060e-04)   proved tail_5 <= 1.049e-03
+L5 one attempt:            cap pass 16000/16000 = 1.000e+00 (95% ub 1.000e+00) (proved x_5 >= 0.127995951); even-position range fail 1/16000 = 6.250e-05 (95% ub 1.875e-04) (proved E pi_even <= 0.017913084); odd 0/16000 = 0.000e+00 (95% ub 1.875e-04) (proved <= 0.003845529); admitted 15999/16000 = 9.999e-01 (95% ub 1.000e+00) (proved >= 0.001885951)
+pi_5(S_5) estimate per state (8+ attempts): max 0.1250; states above theta_5 = 0.12611: 0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved Pr <= 0.2290
+E(S_T), selected           mean 34,504,684 (se 2,930), sd 131,027, max 34,962,465   proved m* = 34,698,785; x_T = 36,098,785
+Pr[E(S_T) > x_T]           0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved T_Tin <= 1.2e-18
+T one attempt accepted     8000/8000 = 1.000e+00 (95% ub 1.000e+00)   proved >= 0.014281; max payload 166,067 bits
+chain failure L2..T        180/2000 = 9.000e-02 (95% ub 1.028e-01); plus cited rho_0 + rho_1 = 0.003279 -> B_sim = 0.0933   proved B <= 0.451487606
+
+## syn_equal_rand: 2000 chains; filter acceptance 0.7920
+L2 range failure          0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved rho_2 <= 0.008561
+L3 range failure (pi_3)    125/2000 = 6.250e-02 (95% ub 7.333e-02)   proved pi_3 <= 0.119194
+Xi                         mean 1,210,346,016 (se 160,487), sd 7,177,184   proved E Xi = D = 1,210,582,240 (diff -1.47 se), sd(Xi) <= 7,418,961
+Q                          mean 24,037,106 (se 246,160), sd 11,008,595, max 117,003,263   proved E Q <= 39,879,986
+||z_3||_w^2                mean 1,234,358,796 (se 294,548), sd 13,172,565   proved E <= 1,250,462,226
+X = Xi - D + 2 sum T       mean -260,550, sd 7,308,306   proved sd(X) <= 32,943,838
+H - ||z_3||_w^2/1024       mean 19,116.0, sd 1,233.7   proved E[H|z_3] - ||z_3||^2_w/1024 <= 28,672, sd(H - E[H|z_3]) <= 1802.3
+U + Phi_4                  mean 22,251,784, sd 51,491   proved mean 22,252,608, sd 53,279
+E(S_4)                     mean 23,497,830 (se 1,179), sd 52,714, max 23,671,567   proved mean <= 23,545,443; E*_4 = 24,558,998; cap_L4/31 = 25,033,103
+Pr[E(S_4) > E*_4]          0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved T_4in <= 0.089525
+L4 one attempt, good S_4:  admitted 15000/15000 = 1.000e+00 (95% ub 1.000e+00); cap pass 15000/15000 = 1.000e+00 (95% ub 1.000e+00); cap pass but range fail 0/15000 = 0.000e+00 (95% ub 2.000e-04)   proved p_4 >= 0.018645, range eps <= 1.571e-04
+||z_4||^2 / (31 E(S_4))    mean 0.99996 (se 0.00007), sd 0.00865   Markov identity on I: exactly 1 in mean
+selection ratio Pr[A'_4]/p (pooled)  1.00000   proved rbar_4 <= 1.3976427
+L4 nonces used: max 1; exhausted 0
+E(S_5), selected           mean 44,403,611 (se 3,410), sd 152,514, max 44,919,665   proved mu_5 = 44,476,456; E*_5 = 45,049,062
+Pr[selected E(S_5) > E*_5] 0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved T_5in energy <= 1.466e-03
+Pr[one L4 attempt E(S_5) > E*_5]  0/15000 = 0.000e+00 (95% ub 2.000e-04)   proved tail_5 <= 1.049e-03
+L5 one attempt:            cap pass 16000/16000 = 1.000e+00 (95% ub 1.000e+00) (proved x_5 >= 0.127995951); even-position range fail 4/16000 = 2.500e-04 (95% ub 5.000e-04) (proved E pi_even <= 0.017913084); odd 0/16000 = 0.000e+00 (95% ub 1.875e-04) (proved <= 0.003845529); admitted 15996/16000 = 9.998e-01 (95% ub 1.000e+00) (proved >= 0.001885951)
+pi_5(S_5) estimate per state (8+ attempts): max 0.1250; states above theta_5 = 0.12611: 0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved Pr <= 0.2290
+E(S_T), selected           mean 34,501,028 (se 2,974), sd 132,995, max 34,971,081   proved m* = 34,698,785; x_T = 36,098,785
+Pr[E(S_T) > x_T]           0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved T_Tin <= 1.2e-18
+T one attempt accepted     8000/8000 = 1.000e+00 (95% ub 1.000e+00)   proved >= 0.014281; max payload 166,006 bits
+chain failure L2..T        125/2000 = 6.250e-02 (95% ub 7.333e-02); plus cited rho_0 + rho_1 = 0.003279 -> B_sim = 0.0658   proved B <= 0.451487606
+
+## syn_ext_m8: 8000 chains; filter acceptance 0.7913
+L2 range failure          0/8000 = 0.000e+00 (95% ub 3.750e-04)   proved rho_2 <= 0.008561
+L3 range failure (pi_3)    643/8000 = 8.038e-02 (95% ub 8.645e-02)   proved pi_3 <= 0.119194
+Xi                         mean 1,210,563,909 (se 79,215), sd 7,085,209   proved E Xi = D = 1,210,582,240 (diff -0.23 se), sd(Xi) <= 7,418,961
+Q                          mean 37,579,629 (se 302,399), sd 27,047,363, max 343,101,435   proved E Q <= 39,879,986
+||z_3||_w^2                mean 1,248,138,192 (se 313,354), sd 28,027,201   proved E <= 1,250,462,226
+X = Xi - D + 2 sum T       mean -23,678, sd 7,285,777   proved sd(X) <= 32,943,838
+H - ||z_3||_w^2/1024       mean 19,070.1, sd 1,245.4   proved E[H|z_3] - ||z_3||^2_w/1024 <= 28,672, sd(H - E[H|z_3]) <= 1802.3
+U + Phi_4                  mean 22,254,062, sd 52,946   proved mean 22,252,608, sd 53,279
+E(S_4)                     mean 23,513,523 (se 668), sd 59,756, max 23,888,572   proved mean <= 23,545,443; E*_4 = 24,558,998; cap_L4/31 = 25,033,103
+Pr[E(S_4) > E*_4]          0/8000 = 0.000e+00 (95% ub 3.750e-04)   proved T_4in <= 0.089525
+L4 one attempt, good S_4:  admitted 58856/58856 = 1.000e+00 (95% ub 1.000e+00); cap pass 58856/58856 = 1.000e+00 (95% ub 1.000e+00); cap pass but range fail 0/58856 = 0.000e+00 (95% ub 5.097e-05)   proved p_4 >= 0.018645, range eps <= 1.571e-04
+||z_4||^2 / (31 E(S_4))    mean 1.00001 (se 0.00004), sd 0.00877   Markov identity on I: exactly 1 in mean
+selection ratio Pr[A'_4]/p (pooled)  1.00000   proved rbar_4 <= 1.3976427
+L4 nonces used: max 1; exhausted 0
+E(S_5), selected           mean 44,405,223 (se 1,671), sd 149,460, max 44,940,977   proved mu_5 = 44,476,456; E*_5 = 45,049,062
+Pr[selected E(S_5) > E*_5] 0/8000 = 0.000e+00 (95% ub 3.750e-04)   proved T_5in energy <= 1.466e-03
+Pr[one L4 attempt E(S_5) > E*_5]  0/58856 = 0.000e+00 (95% ub 5.097e-05)   proved tail_5 <= 1.049e-03
+L5 one attempt:            cap pass 64000/64000 = 1.000e+00 (95% ub 1.000e+00) (proved x_5 >= 0.127995951); even-position range fail 9/64000 = 1.406e-04 (95% ub 2.344e-04) (proved E pi_even <= 0.017913084); odd 0/64000 = 0.000e+00 (95% ub 4.688e-05) (proved <= 0.003845529); admitted 63991/64000 = 9.999e-01 (95% ub 1.000e+00) (proved >= 0.001885951)
+pi_5(S_5) estimate per state (8+ attempts): max 0.1250; states above theta_5 = 0.12611: 0/8000 = 0.000e+00 (95% ub 3.750e-04)   proved Pr <= 0.2290
+E(S_T), selected           mean 34,500,966 (se 1,472), sd 131,668, max 34,964,615   proved m* = 34,698,785; x_T = 36,098,785
+Pr[E(S_T) > x_T]           0/8000 = 0.000e+00 (95% ub 3.750e-04)   proved T_Tin <= 1.2e-18
+T one attempt accepted     32000/32000 = 1.000e+00 (95% ub 1.000e+00)   proved >= 0.014281; max payload 166,069 bits
+chain failure L2..T        643/8000 = 8.038e-02 (95% ub 8.645e-02); plus cited rho_0 + rho_1 = 0.003279 -> B_sim = 0.0837   proved B <= 0.451487606
+
+## syn_ext_p7: 2000 chains; filter acceptance 0.7905
+L2 range failure          0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved rho_2 <= 0.008561
+L3 range failure (pi_3)    173/2000 = 8.650e-02 (95% ub 9.907e-02)   proved pi_3 <= 0.119194
+Xi                         mean 1,210,573,577 (se 152,709), sd 6,829,341   proved E Xi = D = 1,210,582,240 (diff -0.06 se), sd(Xi) <= 7,418,961
+Q                          mean 32,215,616 (se 490,371), sd 21,930,078, max 194,630,268   proved E Q <= 39,879,986
+||z_3||_w^2                mean 1,242,792,972 (se 518,832), sd 23,202,855   proved E <= 1,250,462,226
+X = Xi - D + 2 sum T       mean -4,884, sd 6,992,968   proved sd(X) <= 32,943,838
+H - ||z_3||_w^2/1024       mean 19,098.0, sd 1,242.3   proved E[H|z_3] - ||z_3||^2_w/1024 <= 28,672, sd(H - E[H|z_3]) <= 1802.3
+U + Phi_4                  mean 22,251,886, sd 53,611   proved mean 22,252,608, sd 53,279
+E(S_4)                     mean 23,506,152 (se 1,300), sd 58,142, max 23,746,576   proved mean <= 23,545,443; E*_4 = 24,558,998; cap_L4/31 = 25,033,103
+Pr[E(S_4) > E*_4]          0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved T_4in <= 0.089525
+L4 one attempt, good S_4:  admitted 14616/14616 = 1.000e+00 (95% ub 1.000e+00); cap pass 14616/14616 = 1.000e+00 (95% ub 1.000e+00); cap pass but range fail 0/14616 = 0.000e+00 (95% ub 2.053e-04)   proved p_4 >= 0.018645, range eps <= 1.571e-04
+||z_4||^2 / (31 E(S_4))    mean 1.00004 (se 0.00007), sd 0.00876   Markov identity on I: exactly 1 in mean
+selection ratio Pr[A'_4]/p (pooled)  1.00000   proved rbar_4 <= 1.3976427
+L4 nonces used: max 1; exhausted 0
+E(S_5), selected           mean 44,404,554 (se 3,322), sd 148,572, max 45,061,495   proved mu_5 = 44,476,456; E*_5 = 45,049,062
+Pr[selected E(S_5) > E*_5] 1/2000 = 5.000e-04 (95% ub 1.500e-03)   proved T_5in energy <= 1.466e-03
+Pr[one L4 attempt E(S_5) > E*_5]  1/14616 = 6.842e-05 (95% ub 2.052e-04)   proved tail_5 <= 1.049e-03
+L5 one attempt:            cap pass 16000/16000 = 1.000e+00 (95% ub 1.000e+00) (proved x_5 >= 0.127995951); even-position range fail 1/16000 = 6.250e-05 (95% ub 1.875e-04) (proved E pi_even <= 0.017913084); odd 0/16000 = 0.000e+00 (95% ub 1.875e-04) (proved <= 0.003845529); admitted 15999/16000 = 9.999e-01 (95% ub 1.000e+00) (proved >= 0.001885951)
+pi_5(S_5) estimate per state (8+ attempts): max 0.1250; states above theta_5 = 0.12611: 0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved Pr <= 0.2290
+E(S_T), selected           mean 34,503,494 (se 2,914), sd 130,309, max 34,886,674   proved m* = 34,698,785; x_T = 36,098,785
+Pr[E(S_T) > x_T]           0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved T_Tin <= 1.2e-18
+T one attempt accepted     8000/8000 = 1.000e+00 (95% ub 1.000e+00)   proved >= 0.014281; max payload 165,966 bits
+chain failure L2..T        173/2000 = 8.650e-02 (95% ub 9.907e-02); plus cited rho_0 + rho_1 = 0.003279 -> B_sim = 0.0898   proved B <= 0.451487606
+
+## syn_mult_half: 2000 chains; filter acceptance 0.7909
+L2 range failure          0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved rho_2 <= 0.008561
+L3 range failure (pi_3)    159/2000 = 7.950e-02 (95% ub 9.160e-02)   proved pi_3 <= 0.119194
+Xi                         mean 1,210,750,537 (se 156,690), sd 7,007,406   proved E Xi = D = 1,210,582,240 (diff +1.07 se), sd(Xi) <= 7,418,961
+Q                          mean 27,342,107 (se 317,591), sd 14,203,104, max 146,068,447   proved E Q <= 39,879,986
+||z_3||_w^2                mean 1,238,089,542 (se 354,151), sd 15,838,112   proved E <= 1,250,462,226
+X = Xi - D + 2 sum T       mean 165,195, sd 7,173,999   proved sd(X) <= 32,943,838
+H - ||z_3||_w^2/1024       mean 19,071.2, sd 1,219.3   proved E[H|z_3] - ||z_3||^2_w/1024 <= 28,672, sd(H - E[H|z_3]) <= 1802.3
+U + Phi_4                  mean 22,252,253, sd 53,475   proved mean 22,252,608, sd 53,279
+E(S_4)                     mean 23,501,903 (se 1,254), sd 56,061, max 23,736,375   proved mean <= 23,545,443; E*_4 = 24,558,998; cap_L4/31 = 25,033,103
+Pr[E(S_4) > E*_4]          0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved T_4in <= 0.089525
+L4 one attempt, good S_4:  admitted 14728/14728 = 1.000e+00 (95% ub 1.000e+00); cap pass 14728/14728 = 1.000e+00 (95% ub 1.000e+00); cap pass but range fail 0/14728 = 0.000e+00 (95% ub 2.037e-04)   proved p_4 >= 0.018645, range eps <= 1.571e-04
+||z_4||^2 / (31 E(S_4))    mean 1.00007 (se 0.00007), sd 0.00858   Markov identity on I: exactly 1 in mean
+selection ratio Pr[A'_4]/p (pooled)  1.00000   proved rbar_4 <= 1.3976427
+L4 nonces used: max 1; exhausted 0
+E(S_5), selected           mean 44,411,884 (se 3,342), sd 149,449, max 44,950,189   proved mu_5 = 44,476,456; E*_5 = 45,049,062
+Pr[selected E(S_5) > E*_5] 0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved T_5in energy <= 1.466e-03
+Pr[one L4 attempt E(S_5) > E*_5]  0/14728 = 0.000e+00 (95% ub 2.037e-04)   proved tail_5 <= 1.049e-03
+L5 one attempt:            cap pass 16000/16000 = 1.000e+00 (95% ub 1.000e+00) (proved x_5 >= 0.127995951); even-position range fail 4/16000 = 2.500e-04 (95% ub 5.000e-04) (proved E pi_even <= 0.017913084); odd 0/16000 = 0.000e+00 (95% ub 1.875e-04) (proved <= 0.003845529); admitted 15996/16000 = 9.998e-01 (95% ub 1.000e+00) (proved >= 0.001885951)
+pi_5(S_5) estimate per state (8+ attempts): max 0.1250; states above theta_5 = 0.12611: 0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved Pr <= 0.2290
+E(S_T), selected           mean 34,496,861 (se 3,003), sd 134,315, max 34,948,757   proved m* = 34,698,785; x_T = 36,098,785
+Pr[E(S_T) > x_T]           0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved T_Tin <= 1.2e-18
+T one attempt accepted     8000/8000 = 1.000e+00 (95% ub 1.000e+00)   proved >= 0.014281; max payload 166,119 bits
+chain failure L2..T        159/2000 = 7.950e-02 (95% ub 9.160e-02); plus cited rho_0 + rho_1 = 0.003279 -> B_sim = 0.0828   proved B <= 0.451487606
+
+## syn_sparse: 2000 chains; filter acceptance 0.7905
+L2 range failure          0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved rho_2 <= 0.008561
+L3 range failure (pi_3)    138/2000 = 6.900e-02 (95% ub 8.033e-02)   proved pi_3 <= 0.119194
+Xi                         mean 1,210,856,657 (se 154,830), sd 6,924,223   proved E Xi = D = 1,210,582,240 (diff +1.77 se), sd(Xi) <= 7,418,961
+Q                          mean 15,075,057 (se 237,787), sd 10,634,154, max 104,134,129   proved E Q <= 39,879,986
+||z_3||_w^2                mean 1,225,921,419 (se 277,487), sd 12,409,607   proved E <= 1,250,462,226
+X = Xi - D + 2 sum T       mean 264,122, sd 7,033,721   proved sd(X) <= 32,943,838
+H - ||z_3||_w^2/1024       mean 19,105.9, sd 1,221.1   proved E[H|z_3] - ||z_3||^2_w/1024 <= 28,672, sd(H - E[H|z_3]) <= 1802.3
+U + Phi_4                  mean 22,251,034, sd 52,656   proved mean 22,252,608, sd 53,279
+E(S_4)                     mean 23,488,832 (se 1,212), sd 54,209, max 23,683,835   proved mean <= 23,545,443; E*_4 = 24,558,998; cap_L4/31 = 25,033,103
+Pr[E(S_4) > E*_4]          0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved T_4in <= 0.089525
+L4 one attempt, good S_4:  admitted 14896/14896 = 1.000e+00 (95% ub 1.000e+00); cap pass 14896/14896 = 1.000e+00 (95% ub 1.000e+00); cap pass but range fail 0/14896 = 0.000e+00 (95% ub 2.014e-04)   proved p_4 >= 0.018645, range eps <= 1.571e-04
+||z_4||^2 / (31 E(S_4))    mean 0.99989 (se 0.00007), sd 0.00869   Markov identity on I: exactly 1 in mean
+selection ratio Pr[A'_4]/p (pooled)  1.00000   proved rbar_4 <= 1.3976427
+L4 nonces used: max 1; exhausted 0
+E(S_5), selected           mean 44,400,125 (se 3,339), sd 149,304, max 44,887,751   proved mu_5 = 44,476,456; E*_5 = 45,049,062
+Pr[selected E(S_5) > E*_5] 0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved T_5in energy <= 1.466e-03
+Pr[one L4 attempt E(S_5) > E*_5]  0/14896 = 0.000e+00 (95% ub 2.014e-04)   proved tail_5 <= 1.049e-03
+L5 one attempt:            cap pass 16000/16000 = 1.000e+00 (95% ub 1.000e+00) (proved x_5 >= 0.127995951); even-position range fail 2/16000 = 1.250e-04 (95% ub 3.018e-04) (proved E pi_even <= 0.017913084); odd 0/16000 = 0.000e+00 (95% ub 1.875e-04) (proved <= 0.003845529); admitted 15998/16000 = 9.999e-01 (95% ub 1.000e+00) (proved >= 0.001885951)
+pi_5(S_5) estimate per state (8+ attempts): max 0.1250; states above theta_5 = 0.12611: 0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved Pr <= 0.2290
+E(S_T), selected           mean 34,506,563 (se 2,966), sd 132,651, max 34,931,952   proved m* = 34,698,785; x_T = 36,098,785
+Pr[E(S_T) > x_T]           0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved T_Tin <= 1.2e-18
+T one attempt accepted     8000/8000 = 1.000e+00 (95% ub 1.000e+00)   proved >= 0.014281; max payload 166,071 bits
+chain failure L2..T        138/2000 = 6.900e-02 (95% ub 8.033e-02); plus cited rho_0 + rho_1 = 0.003279 -> B_sim = 0.0723   proved B <= 0.451487606
+
+## syn_uniform: 2000 chains; filter acceptance 0.7909
+L2 range failure          0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved rho_2 <= 0.008561
+L3 range failure (pi_3)    136/2000 = 6.800e-02 (95% ub 7.926e-02)   proved pi_3 <= 0.119194
+Xi                         mean 1,210,538,589 (se 154,321), sd 6,901,427   proved E Xi = D = 1,210,582,240 (diff -0.28 se), sd(Xi) <= 7,418,961
+Q                          mean 23,821,490 (se 239,693), sd 10,719,414, max 112,413,719   proved E Q <= 39,879,986
+||z_3||_w^2                mean 1,234,352,881 (se 293,931), sd 13,144,974   proved E <= 1,250,462,226
+X = Xi - D + 2 sum T       mean -50,849, sd 7,030,872   proved sd(X) <= 32,943,838
+H - ||z_3||_w^2/1024       mean 19,105.6, sd 1,233.4   proved E[H|z_3] - ||z_3||^2_w/1024 <= 28,672, sd(H - E[H|z_3]) <= 1802.3
+U + Phi_4                  mean 22,250,882, sd 52,943   proved mean 22,252,608, sd 53,279
+E(S_4)                     mean 23,496,918 (se 1,222), sd 54,656, max 23,681,165   proved mean <= 23,545,443; E*_4 = 24,558,998; cap_L4/31 = 25,033,103
+Pr[E(S_4) > E*_4]          0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved T_4in <= 0.089525
+L4 one attempt, good S_4:  admitted 14912/14912 = 1.000e+00 (95% ub 1.000e+00); cap pass 14912/14912 = 1.000e+00 (95% ub 1.000e+00); cap pass but range fail 0/14912 = 0.000e+00 (95% ub 2.012e-04)   proved p_4 >= 0.018645, range eps <= 1.571e-04
+||z_4||^2 / (31 E(S_4))    mean 1.00000 (se 0.00007), sd 0.00879   Markov identity on I: exactly 1 in mean
+selection ratio Pr[A'_4]/p (pooled)  1.00000   proved rbar_4 <= 1.3976427
+L4 nonces used: max 1; exhausted 0
+E(S_5), selected           mean 44,408,067 (se 3,313), sd 148,145, max 44,964,303   proved mu_5 = 44,476,456; E*_5 = 45,049,062
+Pr[selected E(S_5) > E*_5] 0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved T_5in energy <= 1.466e-03
+Pr[one L4 attempt E(S_5) > E*_5]  1/14912 = 6.706e-05 (95% ub 2.012e-04)   proved tail_5 <= 1.049e-03
+L5 one attempt:            cap pass 16000/16000 = 1.000e+00 (95% ub 1.000e+00) (proved x_5 >= 0.127995951); even-position range fail 1/16000 = 6.250e-05 (95% ub 1.875e-04) (proved E pi_even <= 0.017913084); odd 0/16000 = 0.000e+00 (95% ub 1.875e-04) (proved <= 0.003845529); admitted 15999/16000 = 9.999e-01 (95% ub 1.000e+00) (proved >= 0.001885951)
+pi_5(S_5) estimate per state (8+ attempts): max 0.1250; states above theta_5 = 0.12611: 0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved Pr <= 0.2290
+E(S_T), selected           mean 34,498,836 (se 2,926), sd 130,833, max 34,984,554   proved m* = 34,698,785; x_T = 36,098,785
+Pr[E(S_T) > x_T]           0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved T_Tin <= 1.2e-18
+T one attempt accepted     8000/8000 = 1.000e+00 (95% ub 1.000e+00)   proved >= 0.014281; max payload 166,052 bits
+chain failure L2..T        136/2000 = 6.800e-02 (95% ub 7.926e-02); plus cited rho_0 + rho_1 = 0.003279 -> B_sim = 0.0713   proved B <= 0.451487606
+
+## syn_zero: 2000 chains; filter acceptance 0.7905
+L2 range failure          0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved rho_2 <= 0.008561
+L3 range failure (pi_3)    136/2000 = 6.800e-02 (95% ub 7.926e-02)   proved pi_3 <= 0.119194
+Xi                         mean 1,210,862,269 (se 154,929), sd 6,928,617   proved E Xi = D = 1,210,582,240 (diff +1.81 se), sd(Xi) <= 7,418,961
+Q                          mean 15,072,796 (se 237,786), sd 10,634,125, max 104,134,981   proved E Q <= 39,879,986
+||z_3||_w^2                mean 1,225,924,013 (se 277,461), sd 12,408,422   proved E <= 1,250,462,226
+X = Xi - D + 2 sum T       mean 268,977, sd 7,036,961   proved sd(X) <= 32,943,838
+H - ||z_3||_w^2/1024       mean 19,104.8, sd 1,220.2   proved E[H|z_3] - ||z_3||^2_w/1024 <= 28,672, sd(H - E[H|z_3]) <= 1802.3
+U + Phi_4                  mean 22,251,032, sd 52,651   proved mean 22,252,608, sd 53,279
+E(S_4)                     mean 23,488,831 (se 1,212), sd 54,199, max 23,680,083   proved mean <= 23,545,443; E*_4 = 24,558,998; cap_L4/31 = 25,033,103
+Pr[E(S_4) > E*_4]          0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved T_4in <= 0.089525
+L4 one attempt, good S_4:  admitted 14912/14912 = 1.000e+00 (95% ub 1.000e+00); cap pass 14912/14912 = 1.000e+00 (95% ub 1.000e+00); cap pass but range fail 0/14912 = 0.000e+00 (95% ub 2.012e-04)   proved p_4 >= 0.018645, range eps <= 1.571e-04
+||z_4||^2 / (31 E(S_4))    mean 0.99988 (se 0.00007), sd 0.00869   Markov identity on I: exactly 1 in mean
+selection ratio Pr[A'_4]/p (pooled)  1.00000   proved rbar_4 <= 1.3976427
+L4 nonces used: max 1; exhausted 0
+E(S_5), selected           mean 44,399,364 (se 3,344), sd 149,545, max 44,879,672   proved mu_5 = 44,476,456; E*_5 = 45,049,062
+Pr[selected E(S_5) > E*_5] 0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved T_5in energy <= 1.466e-03
+Pr[one L4 attempt E(S_5) > E*_5]  0/14912 = 0.000e+00 (95% ub 2.012e-04)   proved tail_5 <= 1.049e-03
+L5 one attempt:            cap pass 16000/16000 = 1.000e+00 (95% ub 1.000e+00) (proved x_5 >= 0.127995951); even-position range fail 2/16000 = 1.250e-04 (95% ub 3.018e-04) (proved E pi_even <= 0.017913084); odd 0/16000 = 0.000e+00 (95% ub 1.875e-04) (proved <= 0.003845529); admitted 15998/16000 = 9.999e-01 (95% ub 1.000e+00) (proved >= 0.001885951)
+pi_5(S_5) estimate per state (8+ attempts): max 0.1250; states above theta_5 = 0.12611: 0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved Pr <= 0.2290
+E(S_T), selected           mean 34,506,860 (se 2,980), sd 133,265, max 34,942,423   proved m* = 34,698,785; x_T = 36,098,785
+Pr[E(S_T) > x_T]           0/2000 = 0.000e+00 (95% ub 1.500e-03)   proved T_Tin <= 1.2e-18
+T one attempt accepted     8000/8000 = 1.000e+00 (95% ub 1.000e+00)   proved >= 0.014281; max payload 166,046 bits
+chain failure L2..T        136/2000 = 6.800e-02 (95% ub 7.926e-02); plus cited rho_0 + rho_1 = 0.003279 -> B_sim = 0.0713   proved B <= 0.451487606

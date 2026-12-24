@@ -1,0 +1,34 @@
+   Compiling akita-types v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-types)
+   Compiling akita-config v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-config)
+   Compiling akita-prover v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-prover)
+   Compiling akita-verifier v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-verifier)
+   Compiling akita-cpu-backend v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-cpu-backend)
+   Compiling akita-setup v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-setup)
+   Compiling akita-pcs v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-pcs)
+    Finished `release` profile [optimized] target(s) in 2m 12s
+     Running tests/restart_policy.rs (target/release/deps/restart_policy-3fb22539255d8a15)
+
+running 2 tests
+test recorded_restart_proofs_verify ... verified fp32_dense_nv20_seed0_level1_k1.proof len=64938
+verified fp32_dense_nv20_seed0_level1_k3.proof len=64936
+verified fp32_dense_nv20_seed0_level2_k1.proof len=64938
+verified fp32_dense_nv20_seed0_level2_k3.proof len=64936
+verified fp32_dense_nv20_seed0_level3_k1.proof len=64938
+verified fp32_dense_nv20_seed0_level3_k3.proof len=64936
+verified fp32_dense_nv20_seed0_level4_k1.proof len=64938
+verified fp32_dense_nv20_seed0_level4_k3.proof len=64936
+verified fp32_dense_nv20_seed0_level5_k1.proof len=64938
+verified fp32_dense_nv20_seed0_level5_k3.proof len=64936
+recorded_restart_proofs_verified=10
+ok
+test unforced_proof_equals_recorded_baseline ... num_vars=20 seed=0 proof_len=64928
+equal to /tmp/akita-swarm/s04-baseline/fp32_dense_nv20_seed0.proof
+num_vars=20 seed=1 proof_len=64916
+equal to /tmp/akita-swarm/s04-baseline/fp32_dense_nv20_seed1.proof
+num_vars=20 seed=2 proof_len=64894
+equal to /tmp/akita-swarm/s04-baseline/fp32_dense_nv20_seed2.proof
+ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.52s
+
+nv=20 exit=0

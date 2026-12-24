@@ -1,0 +1,199 @@
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.24
+   Compiling autocfg v1.5.1
+   Compiling libc v0.2.189
+   Compiling cfg-if v1.0.4
+   Compiling num-traits v0.2.19
+   Compiling serde_core v1.0.229
+   Compiling either v1.18.0
+   Compiling syn v2.0.119
+   Compiling syn v3.0.5
+   Compiling once_cell v1.21.4
+   Compiling serde v1.0.229
+   Compiling typenum v1.20.1
+   Compiling tracing-core v0.1.36
+   Compiling getrandom v0.2.17
+   Compiling pin-project-lite v0.2.17
+   Compiling serde_derive v1.0.229
+   Compiling rand_core v0.6.4
+   Compiling shlex v2.0.1
+   Compiling crossbeam-utils v0.8.23
+   Compiling find-msvc-tools v0.1.12
+   Compiling cc v1.4.5
+   Compiling hybrid-array v0.4.15
+   Compiling crossbeam-epoch v0.9.21
+   Compiling tracing-attributes v0.1.31
+   Compiling zeroize_derive v1.5.0
+   Compiling crossbeam-deque v0.8.8
+   Compiling zeroize v1.9.0
+   Compiling thiserror v2.0.20
+   Compiling tracing v0.1.44
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.1
+   Compiling thiserror-impl v2.0.20
+   Compiling cpufeatures v0.3.1
+   Compiling const-oid v0.10.2
+   Compiling rayon-core v1.13.0
+   Compiling digest v0.11.3
+   Compiling keccak v0.2.2
+   Compiling getrandom v0.4.3
+   Compiling jolt-algebra v0.1.0 (https://github.com/a16z/jolt?rev=25d87ba68bde9f4a85ac986f5487b2e7b7db2699#25d87ba6)
+   Compiling spongefish v0.8.0
+   Compiling rayon v1.12.0
+   Compiling num-integer v0.1.47
+   Compiling zerocopy v0.8.57
+   Compiling zerocopy-derive v0.8.57
+   Compiling sponge-cursor v0.1.0
+   Compiling sha3 v0.12.0
+   Compiling shake v0.1.0
+   Compiling akita-error v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-error)
+   Compiling jolt-utils v0.1.0 (https://github.com/a16z/jolt?rev=25d87ba68bde9f4a85ac986f5487b2e7b7db2699#25d87ba6)
+   Compiling zmij v1.0.23
+   Compiling memchr v2.8.3
+   Compiling smallvec v1.16.1
+   Compiling version_check v0.9.5
+   Compiling serde_json v1.0.151
+   Compiling paste v1.0.15
+   Compiling itoa v1.0.18
+   Compiling rand_core v0.10.1
+   Compiling jolt-field v0.1.0 (https://github.com/a16z/jolt?rev=25d87ba68bde9f4a85ac986f5487b2e7b7db2699#25d87ba6)
+   Compiling jolt-poly v0.1.0 (https://github.com/a16z/jolt?rev=25d87ba68bde9f4a85ac986f5487b2e7b7db2699#25d87ba6)
+   Compiling jolt-transcript v0.1.0 (https://github.com/a16z/jolt?rev=25d87ba68bde9f4a85ac986f5487b2e7b7db2699#25d87ba6)
+   Compiling p3-maybe-rayon v0.7.0
+   Compiling p3-util v0.7.0
+   Compiling akita-transcript v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-transcript)
+   Compiling rand v0.10.2
+   Compiling akita-serialization v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-serialization)
+   Compiling akita-algebra v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-algebra)
+   Compiling num-bigint v0.5.1
+   Compiling itertools v0.15.0
+   Compiling p3-field v0.7.0
+   Compiling akita-sumcheck v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-sumcheck)
+   Compiling ppv-lite86 v0.2.21
+   Compiling akita-challenges v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-challenges)
+   Compiling scopeguard v1.2.0
+   Compiling lock_api v0.4.14
+   Compiling generic-array v0.14.7
+   Compiling cobs v0.3.0
+   Compiling getrandom v0.3.4
+   Compiling akita-params v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-params)
+   Compiling postcard v1.1.3
+   Compiling p3-matrix v0.7.0
+   Compiling spin v0.12.3
+   Compiling serde_bytes v0.11.19
+   Compiling p3-dft v0.7.0
+   Compiling p3-symmetric v0.7.0
+   Compiling rand_chacha v0.3.1
+   Compiling bitflags v2.13.1
+   Compiling regex-syntax v0.8.11
+   Compiling akita-schedules v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-schedules)
+   Compiling akita-types v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-types)
+   Compiling rand v0.8.8
+   Compiling p3-mds v0.7.0
+   Compiling crypto-common v0.1.7
+   Compiling enum-ordinalize-derive v4.4.2
+   Compiling enum-ordinalize v4.4.2
+   Compiling digest v0.10.7
+   Compiling num-bigint v0.4.8
+   Compiling ark-std v0.6.0
+   Compiling akita-config v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-config)
+   Compiling regex-automata v0.4.18
+   Compiling ahash v0.8.12
+   Compiling ark-serialize-derive v0.6.0 (https://github.com/arkworks-rs/algebra?rev=3b2a12492cfeb34774a2cdbe9d8d7a869c883fa9#3b2a1249)
+   Compiling rustix v1.1.4
+   Compiling ark-ff-macros v0.6.0 (https://github.com/arkworks-rs/algebra?rev=3b2a12492cfeb34774a2cdbe9d8d7a869c883fa9#3b2a1249)
+   Compiling educe v0.6.0
+   Compiling ark-serialize v0.6.0 (https://github.com/arkworks-rs/algebra?rev=3b2a12492cfeb34774a2cdbe9d8d7a869c883fa9#3b2a1249)
+   Compiling p3-poseidon1 v0.7.0
+   Compiling p3-poseidon2 v0.7.0
+   Compiling rand_core v0.9.5
+   Compiling ark-ff-asm v0.6.0 (https://github.com/arkworks-rs/algebra?rev=3b2a12492cfeb34774a2cdbe9d8d7a869c883fa9#3b2a1249)
+   Compiling errno v0.3.14
+   Compiling allocator-api2 v0.2.21
+   Compiling akita-cpu-backend v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-cpu-backend)
+   Compiling hashbrown v0.17.1
+   Compiling ark-ff v0.6.0 (https://github.com/arkworks-rs/algebra?rev=3b2a12492cfeb34774a2cdbe9d8d7a869c883fa9#3b2a1249)
+   Compiling akita-prover v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-prover)
+   Compiling half v2.7.1
+   Compiling alloca v0.4.0
+   Compiling lazy_static v1.5.0
+   Compiling anstyle v1.0.14
+   Compiling ciborium-io v0.2.2
+   Compiling log v0.4.34
+   Compiling fastrand v2.5.0
+   Compiling libm v0.2.16
+   Compiling clap_lex v1.1.0
+   Compiling plotters-backend v0.3.7
+   Compiling clap_builder v4.6.6
+   Compiling ark-poly v0.6.0 (https://github.com/arkworks-rs/algebra?rev=3b2a12492cfeb34774a2cdbe9d8d7a869c883fa9#3b2a1249)
+   Compiling plotters-svg v0.3.7
+   Compiling tempfile v3.27.0
+   Compiling tracing-log v0.2.0
+   Compiling ciborium-ll v0.2.2
+   Compiling sharded-slab v0.1.7
+   Compiling p3-monty-31 v0.7.0
+   Compiling matchers v0.2.0
+   Compiling objc2-core-foundation v0.3.2
+   Compiling itertools v0.13.0
+   Compiling itertools v0.14.0
+   Compiling wait-timeout v0.2.1
+   Compiling thread_local v1.1.10
+   Compiling same-file v1.0.6
+   Compiling nu-ansi-term v0.50.3
+   Compiling cast v0.3.0
+   Compiling quick-error v1.2.3
+   Compiling bit-vec v0.8.0
+   Compiling fnv v1.0.7
+   Compiling bit-set v0.8.0
+   Compiling rusty-fork v0.3.1
+   Compiling tracing-subscriber v0.3.23
+   Compiling criterion-plot v0.8.2
+   Compiling walkdir v2.5.0
+   Compiling ark-ec v0.6.0 (https://github.com/arkworks-rs/algebra?rev=3b2a12492cfeb34774a2cdbe9d8d7a869c883fa9#3b2a1249)
+   Compiling objc2-io-kit v0.3.2
+   Compiling clap v4.6.6
+   Compiling ciborium v0.2.2
+   Compiling plotters v0.3.7
+   Compiling rand_xorshift v0.4.0
+   Compiling rand_chacha v0.9.0
+   Compiling rand v0.9.5
+   Compiling regex v1.13.1
+   Compiling akita-verifier v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-verifier)
+   Compiling tinytemplate v1.2.1
+   Compiling page_size v0.6.0
+   Compiling oorandom v11.1.5
+   Compiling anes v0.1.6
+   Compiling unarray v0.1.4
+   Compiling proptest v1.11.0
+   Compiling criterion v0.8.2
+   Compiling akita-setup v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-setup)
+   Compiling akita-pcs v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-pcs)
+   Compiling akita-planner v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-planner)
+   Compiling ark-bn254 v0.6.0 (https://github.com/arkworks-rs/algebra?rev=3b2a12492cfeb34774a2cdbe9d8d7a869c883fa9#3b2a1249)
+   Compiling sysinfo v0.39.6
+   Compiling tracing-chrome v0.7.2
+   Compiling p3-koala-bear v0.7.0
+   Compiling p3-baby-bear v0.7.0
+   Compiling p3-mersenne-31 v0.7.0
+error[E0107]: struct takes 2 generic arguments but 1 generic argument was supplied
+  --> crates/akita-pcs/tests/restart_policy.rs:44:18
+   |
+44 |     backend: Arc<CpuBackend<F>>,
+   |                  ^^^^^^^^^^ - supplied 1 generic argument
+   |                  |
+   |                  expected 2 generic arguments
+   |
+note: struct defined here, with 2 generic parameters: `F`, `E`
+  --> crates/akita-cpu-backend/src/opaque/backend.rs:88:12
+   |
+88 | pub struct CpuBackend<F: Field, E> {
+   |            ^^^^^^^^^^ -         -
+help: add missing generic argument
+   |
+44 |     backend: Arc<CpuBackend<F, E>>,
+   |                              +++
+
+For more information about this error, try `rustc --explain E0107`.
+error: could not compile `akita-pcs` (test "restart_policy") due to 1 previous error
+cargo build -j 4 --release --locked -p akita-pcs --test restart_policy  100.75s user 8.17s system 397% cpu 27.410 total

@@ -1,0 +1,36 @@
+   Compiling akita-pcs v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-pcs)
+    Finished `release` profile [optimized] target(s) in 5m 49s
+     Running tests/integration.rs (target/release/deps/integration-6a658b91f454b931)
+
+running 27 tests
+test backend_ownership::field_run_poly::field_run_poly_checks_prefix_extents ... ok
+test backend_ownership::claim_handle_count_mismatch_returns_invalid_input ... ok
+test backend_ownership::admission_rejects_wrong_context_and_scope_cleanup_preserves_other_proofs ... ok
+test backend_ownership::admission_uses_the_extension_field_owned_by_the_configuration ... ok
+test backend_ownership::false_root_evaluation_claim_returns_invalid_input ... ok
+test proof_stream_smoke::onehot_fp32_roundtrip ... ok
+test embedded_transcript::embedded_proof_round_trips_between_caller_messages ... ok
+test embedded_transcript::standalone_rejects_trailing_bytes ... ok
+test embedded_transcript::embedded_rejection_poisons_the_caller_state ... ok
+test embedded_transcript::standalone_is_embedded_on_a_fresh_session ... ok
+test embedded_transcript::root_statement_binds_every_item ... ok
+test proof_stream_smoke::onehot_fp128_roundtrip ... ok
+test fold_linf::fold_linf_grinding_round_trips_through_messages ... ok
+test proof_stream_smoke::dense_fp128_roundtrip ... ok
+test fold_linf::grinding_stream_rejects_mutation_truncation_and_trailing_bytes ... ok
+test backend_ownership::signed_block_poly::signed_block_poly_i16_full ... ok
+test backend_ownership::signed_block_poly::signed_block_poly_i16_short ... ok
+test backend_ownership::signed_block_poly::signed_block_poly_i8_short ... ok
+test backend_ownership::signed_block_poly::signed_block_poly_decoded_short ... ok
+test backend_ownership::signed_block_poly::signed_block_poly_i8_full ... ok
+test dynamic_backends::dynamic_onehot_matches_homogeneous_proof ... ok
+test backend_ownership::signed_block_poly::signed_block_poly_decoded_full ... ok
+test backend_ownership::shared_commitment_supports_concurrent_deterministic_proofs_after_rejected_requests ... ok
+test dynamic_backends::portable::portable_tensor_import_matches_homogeneous_proof ... ok
+test dynamic_backends::portable::offloaded_route_uses_only_local_prefix_handles ... ok
+test dynamic_backends::dynamic_backend_failures_cleanup_and_retry ... ok
+test backend_ownership::field_run_poly::field_run_poly_commitment_and_proof_bytes_match_dense ... ok
+
+test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 122 filtered out; finished in 4.07s
+
+integration exit=0

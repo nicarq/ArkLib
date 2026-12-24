@@ -1,0 +1,26 @@
+   Compiling either v1.18.0
+   Compiling spongefish v0.8.0
+   Compiling akita-cpu-backend v0.1.0 (/private/tmp/akita-swarm/s01-impl-a/crates/akita-cpu-backend)
+   Compiling sha2 v0.11.0
+   Compiling rayon v1.12.0
+   Compiling jolt-algebra v0.1.0 (https://github.com/a16z/jolt?rev=25d87ba68bde9f4a85ac986f5487b2e7b7db2699#25d87ba6)
+   Compiling jolt-field v0.1.0 (https://github.com/a16z/jolt?rev=25d87ba68bde9f4a85ac986f5487b2e7b7db2699#25d87ba6)
+   Compiling jolt-poly v0.1.0 (https://github.com/a16z/jolt?rev=25d87ba68bde9f4a85ac986f5487b2e7b7db2699#25d87ba6)
+   Compiling jolt-transcript v0.1.0 (https://github.com/a16z/jolt?rev=25d87ba68bde9f4a85ac986f5487b2e7b7db2699#25d87ba6)
+   Compiling akita-transcript v0.1.0 (/private/tmp/akita-swarm/s01-impl-a/crates/akita-transcript)
+   Compiling akita-challenges v0.1.0 (/private/tmp/akita-swarm/s01-impl-a/crates/akita-challenges)
+   Compiling akita-serialization v0.1.0 (/private/tmp/akita-swarm/s01-impl-a/crates/akita-serialization)
+   Compiling akita-algebra v0.1.0 (/private/tmp/akita-swarm/s01-impl-a/crates/akita-algebra)
+   Compiling akita-sumcheck v0.1.0 (/private/tmp/akita-swarm/s01-impl-a/crates/akita-sumcheck)
+   Compiling akita-params v0.1.0 (/private/tmp/akita-swarm/s01-impl-a/crates/akita-params)
+   Compiling akita-schedules v0.1.0 (/private/tmp/akita-swarm/s01-impl-a/crates/akita-schedules)
+   Compiling akita-types v0.1.0 (/private/tmp/akita-swarm/s01-impl-a/crates/akita-types)
+   Compiling akita-sis-estimator v0.1.0 (/private/tmp/akita-swarm/s01-impl-a/crates/akita-sis-estimator)
+   Compiling akita-config v0.1.0 (/private/tmp/akita-swarm/s01-impl-a/crates/akita-config)
+   Compiling akita-prover v0.1.0 (/private/tmp/akita-swarm/s01-impl-a/crates/akita-prover)
+   Compiling akita-verifier v0.1.0 (/private/tmp/akita-swarm/s01-impl-a/crates/akita-verifier)
+   Compiling akita-planner v0.1.0 (/private/tmp/akita-swarm/s01-impl-a/crates/akita-planner)
+   Compiling akita-setup v0.1.0 (/private/tmp/akita-swarm/s01-impl-a/crates/akita-setup)
+   Compiling akita-pcs v0.1.0 (/private/tmp/akita-swarm/s01-impl-a/crates/akita-pcs)
+    Finished `release` profile [optimized] target(s) in 16.09s
+exit=0

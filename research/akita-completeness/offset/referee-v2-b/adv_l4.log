@@ -1,0 +1,4 @@
+freq 0 (odd root 1): E(S_4) = 24,345,348 (E*_4 = 24,558,998); 20000 attempts: admitted 0.6456 (proved >= 0.018644655); range failures 0 (proved rate <= 0.000157056); mean ||z_4||^2/(31 E) = 0.9881 (se 0.0069), sd 0.9738
+   Lemma 5.3: E_1[f 1_adm]/p = 19,731,594 <= (Pr[A']/p) E_1[f | A'] = 19,731,594: True; Pr[A']/p = 1.0000 (proved rbar_4 <= 1.3976)
+freq 21: E(S_4) = 24,398,748 (E*_4 = 24,558,998); 20000 attempts: admitted 0.6412 (proved >= 0.018644655); range failures 0 (proved rate <= 0.000157056); mean ||z_4||^2/(31 E) = 1.0056 (se 0.0070), sd 0.9970
+   Lemma 5.3: E_1[f 1_adm]/p = 19,731,532 <= (Pr[A']/p) E_1[f | A'] = 19,731,532: True; Pr[A']/p = 1.0000 (proved rbar_4 <= 1.3976)

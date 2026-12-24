@@ -1,0 +1,155 @@
+## 1. G1: offset derivation
+   code domain b'a16z/jolt-transcript/v2/keccak': jolt-transcript:setup.rs:48, jolt-transcript:setup.rs:146
+   code domain b'a16z/jolt-transcript/v2/sha3': jolt-transcript:setup.rs:47, jolt-transcript:setup.rs:145
+   code domain b'akita-l2-route-v1': akita:akita-params/src/sis/ajtai_key.rs:416
+   code domain b'akita-offline-work-v1\x00': akita:akita-sis-estimator/src/work_cache.rs:26
+   code domain b'akita-pcs/commitment-digest/v8': akita:akita-transcript/src/proof_stream.rs:77
+   code domain b'akita-pcs/field-digest/v8': akita:akita-transcript/src/proof_stream/digest.rs:17
+   code domain b'akita-pcs/native-context/v8\x00\x00\x00\x00\x00': akita:akita-transcript/src/proof_stream.rs:83
+   code domain b'akita-pcs/standalone-session/v8': akita:akita-transcript/src/proof_stream.rs:74
+   code domain b'akita-pcs/transcript/v8/keccak': akita:akita-transcript/src/proof_stream.rs:69
+   code domain b'akita-pcs/transcript/v8/sha3': akita:akita-transcript/src/proof_stream.rs:68
+   code domain b'akita-sis-estimator/infinity-width-row': akita:akita-sis-estimator/src/width_table.rs:253
+   code domain b'akita-work-result-payload-v1\x00': akita:akita-sis-estimator/src/work_cache.rs:14
+   code domain b'akita/commitment/public-field-stream': akita:akita-types/src/proof/setup.rs:75
+   code domain b'akita/grinding-plan/v1': akita:akita-params/src/transcript_grinding.rs:39
+   code domain b'akita/schedule-row/v3': akita:akita-params/src/schedule_selection.rs:16
+   code domain b'akita/setup-claim-batch/v1/flat-lsb-first': akita:akita-types/src/setup_claims/encoding.rs:39, akita:akita-types/src/setup_claims/mod.rs:96
+   code domain b'irtf-cfrg-fiat-shamir/session-id': spongefish:lib.rs:295
+PASS 17 domain names extracted from the Akita, jolt-transcript and spongefish sources; they include the 8 of the earlier hand-typed list and 9 it missed
+PASS neither edit tag name (offset-digest/v9, offset-xof/v9) occurs in the code at 999b59f0: both belong to the edit
+PASS the 6 v9 renamings of the akita-pcs/*/v8 tags (R10: the tags become v9) are not in the code either
+PASS T_SIDE and T_OFF differ from each other and neither is prefix-comparable with any extracted domain name or its v9 renaming, written or zero-padded (names only; the next checks use the real leading bytes)
+PASS session identifier derivation reproduces the jolt-transcript known answer (setup.rs:157-161)
+   leading 32 bytes fc350bc82dea485b3a18b31a7845e8a02d8631ed8add01341e45881eaac3757e  H_FS, standalone session identifier, v8 tag
+   leading 32 bytes 118c6324e2779c456cd57c1795b6f0fb522674811ac2478150b8983d20db248a  H_FS, standalone session identifier, v9 tag
+   leading 32 bytes e4f7c5852bca4d0a508fe219af73803a6baecec21056d5c08f72f16c050f8792  H_FS, jolt-transcript session identifier
+   leading 32 bytes 616b6974612d7063732f6f66667365742d6469676573742f7639000000000000  H_side, SHA3-256 (T_SIDE)
+   leading 32 bytes 616b6974612d7063732f6f66667365742d786f662f7639000000000000000000  H_off, SHAKE256 (T_OFF)
+   leading 32 bytes 616b6974612d7063732f6669656c642d6469676573742f763800000000000000  H_dig terminal field digest, SHA3-256, v8
+   leading 32 bytes 616b6974612d7063732f6669656c642d6469676573742f763900000000000000  H_dig terminal field digest, SHA3-256, v9
+   leading 32 bytes 616b6974612d7063732f636f6d6d69746d656e742d6469676573742f76380000  commitment digest, SHA3-256, v8
+   leading 32 bytes 616b6974612d7063732f636f6d6d69746d656e742d6469676573742f76390000  commitment digest, SHA3-256, v9
+   leading 32 bytes 0600000000000000646f6d61696e2400000000000000616b6974612f636f6d6d  H_setup, SHAKE256 (LE64(6) | 'domain' | LE64(36) | name)
+PASS the source names used for the real leading bytes are among the extracted ones (standalone-session, field-digest, commitment-digest, public-field-stream)
+PASS the 10 real leading 32-byte strings are pairwise distinct
+PASS R11 for the standalone and jolt session identifiers: each differs from T_SIDE and from T_OFF in its first byte, and T_SIDE and T_OFF first differ at byte 17
+PASS window sampler on [-32, 31] (L4, L5) is exact: the 256 byte values give each offset 4 times
+PASS window sampler on [-136, 119] (L2) is exact: the 256 byte values give each offset once
+PASS window sampler on [-16, 15] (L3) is exact: 5 low bits give each offset 8 times
+PASS Z_q sampler is total: on 8 words all >= q it returns (last word mod q) in Z_q after 8 words
+PASS Z_q sampler on an accepting word returns it after one word
+PASS Z_q sampler distance from uniform per element <= (99/2^32)^8 = 2^-202.97
+PASS o^(4) has N_A = 32,768 coordinates in W_4 = [-32, 31]
+PASS u_t^(5) (key F_4 = T_5) has 7,168 elements and u_e^(4) (key E_4) has 1,024, all in Z_q
+PASS siblings of the fold-4 node under two oracle tables get different challenges c_4 and absorb different C_W(5), and read the same o^(4) and u_t^(5): the key F_4 does not move with an H_FS answer
+PASS a key taken after the C_W(5) absorb would differ between the siblings (the late-key counterfactual)
+PASS an absorb with empty input changes neither d nor the next challenge (E0, digest unit)
+PASS m is the absorbed form: a 5-byte input steps d with its 8-byte zero-padded form and LE64(8)
+PASS call boundaries: one 16-byte absorb and two 8-byte absorbs give the same challenge and different d, so prover and verifier must make the same absorb calls
+PASS a preview copies d and a rejected attempt leaves the live d unchanged; 40 proof-of-work candidates on discarded search copies cost 40 H_side evaluations and do not change the preview's d before the accepted counter
+PASS commit installs the preview's d: the prover's live d equals the verifier's d at F_4 after the kept attempt, and the same challenge follows; a commit that installs the sponge alone leaves another d (hazard N8)
+PASS another attempt nonce gives other response offsets (fresh offsets per attempt, completeness side)
+PASS canonical indexing (R3): coordinate i of a site does not depend on how many coordinates are requested
+PASS tags separate the sites that share one key (o^(4) and u_t^(5) at F_4)
+PASS length framing: splitting one absorbed byte string differently changes the digest
+
+## 2. G3: toy shifted norm check
+PASS toy per-claim bounds: R7 gives B'_0 = 7 and B'_1 = 4; a k = 2 verifier would need 11, a k = 0 verifier 4
+PASS binding unshifted, leaf subtracts (chosen): the matching prover is accepted and E_resp = ||G y - 1 o||^2 (per-claim bound with B'_0 = 7)
+PASS binding shifted, leaf plain (sound alternative): the matching prover is accepted and E_resp = ||G y - 1 o||^2 (per-claim bound with B'_0 = 7)
+PASS binding shifted, leaf subtracts (k = 2, not condition C1 of Definition 9.2 as written): the matching prover is accepted and E_resp = ||G y - 2 o||^2 (per-claim bound with B'_0 = 11)
+PASS neither (k = 0, not condition C1 of Definition 9.2 as written): the matching prover is accepted and E_resp = ||G y - 0 o||^2 (per-claim bound with B'_0 = 4)
+PASS k = 2 accepts one response whose rows' value has ||G y - o||^2 = 5146 > S_max = 4899, with its own per-claim bound (B'_0 = 11) and also with R7's (B'_0 = 7): condition C1 of Definition 9.2 fails for that response as written (no extraction step reads a single response; see the sibling check below)
+PASS the chosen convention rejects the same response: its true energy exceeds S_max
+PASS the chosen convention rejects a prover running (90') on z0 - 2o, whatever virtual value it sends
+PASS the shifted-binding alternative rejects the same prover, whatever virtual value it sends
+PASS no subtraction certifies ||G y||^2, not ||G y - o||^2
+PASS siblings sharing o, both accepted under k = 0, 1 or 2 with cap S_max: the difference of the rows' values (G y^1 - o) - (G y^0 - o) has squared norm at most 4 S_max for every k (the identity behind it is Lean `sibling_difference` of swarm s16)
+PASS control: under k = 0 with a different offset vector per sibling (a late key), two all-zero digit vectors are accepted with S_max = 0 and the rows' values differ by o^0 - o^1 != 0, so the bound 4 S_max fails
+PASS the honest convention-N prover (claims on z0 - o, unshifted v_0) is rejected by the k = 2 and k = 0 verifiers in 6 of 6 trials each, with the loosest per-claim bound (B'_0 = 11) so that the bound is not what rejects
+
+## 3. G3: lift bounds and integer ranges at C1
+PASS B'_0 = max |d - o| over d in A_64 = [-32, 31] and o in W = [-32, 31] is 63
+PASS L4: block_len = min(no-wrap limit, 4096, N_A) = 4096; (87') worst lifts {'(0,0)': 16257024, '(0,1)': 8257536, '(1,1)': 4194304} < q/2 = 2147483598
+PASS L4: the edited no-wrap limit 541064 is above 4096, so block_len and N_pair are unchanged
+PASS L4: |z_u^Z| <= 2111 < q/2, so z_u^Z is the centred representative of (G y - o)_u
+PASS L4: U_dir' = 146024726528 >= q, so the direct route stays inadmissible and LimbGram is used
+PASS L4: the reconstruction (88') is at most N_A * 2111^2 = 146024726528 < 2^63
+PASS L4: C1 cap 776026197 < q and < 2^31 (published E_resp width)
+PASS L5: block_len = min(no-wrap limit, 4096, N_A) = 4096; (87') worst lifts {'(0,0)': 16257024, '(0,1)': 8257536, '(1,1)': 4194304} < q/2 = 2147483598
+PASS L5: the edited no-wrap limit 541064 is above 4096, so block_len and N_pair are unchanged
+PASS L5: |z_u^Z| <= 2111 < q/2, so z_u^Z is the centred representative of (G y - o)_u
+PASS L5: U_dir' = 73012363264 >= q, so the direct route stays inadmissible and LimbGram is used
+PASS L5: the reconstruction (88') is at most N_A * 2111^2 = 73012363264 < 2^63
+PASS L5: C1 cap 1603011704 < q and < 2^31 (published E_resp width)
+PASS T: clear response, integer square sum over 16,384 i16 coordinates < 2^45, no lift, no offset
+PASS the unedited bound (b/2)^2 has two code sites that R7 changes: akita-params sis/physical_l2.rs:220 and 263 `let digit_abs = (fold_basis / 2) as u128;` (block selection, and validate_integer_soundness) and akita-verifier stages/physical_l2_norm.rs:182 `let digit_abs = (plan.fold_basis() / 2) as u128;` (per-claim bound); the verifier calls validate_integer_soundness first, at lines 166-167
+L4: one response under k = 0 or 2 obeys only ||G y - o||^2 <= (sqrt(S_max) + 32 sqrt(N_A))^2 = 1.132e+09; no Module-SIS instance of the reduction reads one response
+PASS L4: the l2 collision radius 64 * 13^2 * S_max = 2^42.932 <= key 2^43; it reads S_max only through the sibling difference, whose bound 4 S_max part 2 finds the same for k = 0, 1 and 2
+L5: one response under k = 0 or 2 obeys only ||G y - o||^2 <= (sqrt(S_max) + 32 sqrt(N_A))^2 = 1.948e+09; no Module-SIS instance of the reduction reads one response
+PASS L5: the l2 collision radius 64 * 13^2 * S_max = 2^43.979 <= key 2^44; it reads S_max only through the sibling difference, whose bound 4 S_max part 2 finds the same for k = 0, 1 and 2
+
+## 4. G2: interactive error, (195), (211), S2
+shell sizes: L0 pm1:31,pm2:10 over d = 64: 2^128.088; L1-L3 pm1:31 over d = 128: 2^129.621
+PASS sampled families |C^acc| (the first 2^K shell elements, K = floor(log2 shell)): 2^128 at L0 and 2^129 at L1-L3; L4, L5, T are filtered: certified >= 2^128, at most the shell
+L0: W = 1024, k_ring = 4096, mu' = 26, b* = 8, N_norm = 0, (189) field numerator 4362, generous bracket [4313, 4668]
+L1: W = 110, k_ring = 4096, mu' = 22, b* = 16, N_norm = 0, (189) field numerator 4389, generous bracket [4338, 4588]
+L2: W = 30, k_ring = 128, mu' = 20, b* = 16, N_norm = 0, (189) field numerator 396, generous bracket [346, 580]
+L3: W = 12, k_ring = 128, mu' = 18, b* = 32, N_norm = 0, (189) field numerator 408, generous bracket [356, 540]
+L4: W = 8, k_ring = 128, mu' = 17, b* = 64, N_norm = 26, (189) field numerator 456, generous bracket [418, 546]
+L5: W = 7, k_ring = 128, mu' = 17, b* = 64, N_norm = 14, (189) field numerator 444, generous bracket [406, 534]
+fold and terminal terms: [1106.5, 1120.0] / 2^128; field numerators in [10177, 12212] / |E|
+generous bracket: eps_int(sch) in [2^-114.538, 2^-114.297]
+PASS the generous bracket is narrow: its two ends differ by less than 0.5 bits
+PASS the (189) numerators computed here from mu', the range-tree shapes and N^norm, with ceil(log n_h) and beta_h of swarm s07, are s07's level subtotals {'L0': 4362, 'L1': 4389, 'L2': 396, 'L3': 408, 'L4': 456, 'L5': 444}
+PASS term by term (swarm s07): field numerators sum to 10633, fold terms to [1106.5, 1120] / 2^128, and eps_int(sch) lies between 2^-114.4809 and 2^-114.4793; the ends differ only in |C^acc| at L4, L5 and T
+PASS the term-by-term value lies inside the generous bracket
+honest worst case: published sequential 2^33.833 (2^34.190 code-only); edited P_256 2^41.6141 (2^42.0219 code-only)
+PASS E_plan = 1,715 (C1's plan, swarm s12 [run]) gives the same counts to three decimals as the earlier input E_plan <= 2^16
+PASS the 7.78-bit figure is log2 H(256) - log2 H_seq = 7.781
+each protocol at its own least admissible Q_max (plan counts): published 80.65 bits at 2^33.833, edited 72.87 bits at 2^41.614, difference 7.781; code-only counts: difference 7.832
+PASS pricing each protocol by (214) at its own least admissible Q_max reproduces the 7.78-bit gap
+PASS largest PoW target: least b with |E| 2^b >= 4095 * 2^128 is 12, so a search is < 2^19 hashes
+completeness side: digest steps N_d <= 50721536 = 2^25.596 when search copies skip the digest, collision term N_d^2/2^257 = 2^-205.80781; N_d <= 2^42.022 when every proof-of-work candidate steps a discarded copy, collision term 2^-172.956
+PASS both digest-collision terms of the completeness side are below 2^-172.9; neither enters (F)
+PASS eps_max without work-predicate credit is 4095/|E| = 2^-116.0004 (ring reduction at L0 and L1); a fold key read as one address weighs at most 1024/2^128 = 2^-118.00, which is smaller
+
+Q_max | S2 published | S2 edited (plan count / code-only) | (195) lambda_eff, both protocols | generous bracket | edit cost | (211) no credit | (211) with the 2^-g_t factor
+2^42 | True | True / False | 72.479 to 72.481 | [72.30, 72.54] | 0 | 74.0004 | 86.000
+2^64 | True | True / True | 50.479 to 50.481 | [50.30, 50.54] | 0 | 52.0004 | 64.000
+2^80 | True | True / True | 34.479 to 34.481 | [34.30, 34.54] | 0 | 36.0004 | 48.000
+2^128 | True | True / True | vacuous (> 1) to vacuous (> 1) | [vacuous (> 1), vacuous (> 1)] | 0 | vacuous (> 1) | vacuous (> 1)
+PASS (195) with the term-by-term eps_int: lambda_eff = 72.479 / 50.479 / 34.479 at Q_max = 2^42 / 2^64 / 2^80
+PASS (211) without work credit gives 74.0004 / 52.0004 / 36.0004 bits; with eps_max = 2^-128 (the 2^-g_t factor of Lemma 10.42, swarm s07) it gives 86.000 / 64.000 / 48.000
+PASS at Q_max = 2^42 S2 holds for the edited schedule with the plan count E_plan = 1,715 (margin 0.386 bits) and fails under the code-only bound E_plan < 2^32
+PASS at Q_max = 2^64 S2 holds under the code-only bound with 21.98 bits of margin
+PASS at Q_max = 2^128 (Q_max + 1) eps_int(sch) > 1 for both protocols
+PASS declared profile (lambda_FS, Q_max) = (50, 2^64) meets S3: 50.479 >= 50 term by term, and 50.30 >= 50 at the upper end of the generous bracket
+PASS (215) ceiling: the k_ring term 4096/|E| alone caps lambda_eff at 116 - log2(Q_max + 1)
+per hash query (Section 7.5): (195) gives -log2 eps_int in [114.479, 114.481]; (211) gives -log2 eps_max = 116.0004 without work credit; both protocols alike
+PASS per hash query: 4095/|E| = 2^-116.000, and a 12-bit work predicate makes it 2^-128.000, the per-query target of (146)
+PASS the code's per-query target: akita-params transcript_grinding.rs:16 is `pub const TRANSCRIPT_SECURITY_BITS: u16 = 128;`
+
+## 5. W3: compression binding chain (47') and the last relation of (47)
+PASS planted short kernel vector of K_2 with entries in {-1, 0, 1}
+PASS honest chain: K_1 xi_1 - G_-2 xi_2 = -u^(2) (47')
+PASS equal offsets, first branch: a second opening of p with xi_2' != xi_2 is the K_2 collision xi_2 - xi_2'
+PASS equal offsets, second branch: xi_2' = xi_2 gives K_1 xi_1' = G_-2 xi_2 - u^(2) = K_1 xi_1, so a K_1 collision or xi_1' = xi_1
+PASS unequal offsets: the same digits under u'^(2) leave the residual u' - u, an inhomogeneous target, not a kernel vector
+
+## 6. Module-SIS inventory at C1
+planner C1: root fold final group A: linf:53477172, 169.070 bits
+planner C1: recursive fold 0 final group A: linf:507780, 169.070 bits
+planner C1: recursive fold 1 final group A: linf:507780, 169.070 bits
+planner C1: recursive fold 2 final group A: linf:126852, 169.070 bits
+planner C1: recursive fold 3 final group A: l2sq:2^43.000, 173.840 bits
+planner C1: recursive fold 4 final group A: l2sq:2^44.000, 195.835 bits
+planner C1: terminal fold A: l2sq:2^44.000, 195.835 bits
+PASS planner C1 minimum is 169.070 bits (root fold final group A); 169.070 = 0.265 * 638 is the floor of the code's table, a lower bound and not a computed minimum (swarm s14)
+PASS published inventory: 35 instances, minimum 169.070 bits, 32 at 169.070
+PASS L4: C1 radius 64 * 13^2 * 776026197 = 2^42.932 <= key 2^43 (instance 28, 173.840 bits; planner 173.840)
+PASS L5: C1 radius 64 * 13^2 * 1603011704 = 2^43.979 <= key 2^44 (instance 31, 195.835 bits; planner 195.835)
+PASS T: C1 radius 64 * 13^2 * 1135350370 = 2^43.481 <= key 2^44 (instance 34, 195.835 bits; planner 195.835)
+PASS the L5 C1 cap is 1.1 times the published L5 cap 1,457,283,367, rounded up
+all checks passed

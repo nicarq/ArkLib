@@ -1,0 +1,11 @@
+input lat16 posconst 0 E(S_2) 188971520 max|packed| 16
+mode chain spec lat16 n 20000 seed 1009 threads 12 filter_rate 0.7915
+chains 20000 fail_L2 0 fail_L3 1556 exh_L4 0 exh_L5 0 exh_T 0 completed 18444
+L2 mean_bad_coords 0.000e+00 mean_z2sq 44700.4
+L3 reached 20000 mean_bad_coords 0.080950 sd 0.2841 max 2 any 0.077800
+S4 n 18444 mean 23500896 sd 55446 max 23731459 gt_E4star 0 meanH 1226677
+L4 attempts 36888 cap_fail 0 range_fail 0 admitted 36888 e5_gt_E5star 0 mean_ratio 1.00006 max_used 1
+S5 n 18444 mean 44402930 sd 149781 max 45019811 gt_E5star 0
+L5 attempts 36888 cap_fail 0 even_fail 2 odd_fail 0 admitted 36886 max_used 2
+ST n 18444 mean 34501987 sd 132460 max 35073315 gt_xT 0
+T attempts 36888 accepted 36888 max_payload_bits 166085 max_used 1

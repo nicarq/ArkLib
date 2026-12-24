@@ -1,0 +1,15 @@
+   Compiling akita-transcript v0.1.0 (/private/tmp/akita-swarm/s13-code-facts/crates/akita-transcript)
+   Compiling akita-sumcheck v0.1.0 (/private/tmp/akita-swarm/s13-code-facts/crates/akita-sumcheck)
+   Compiling akita-challenges v0.1.0 (/private/tmp/akita-swarm/s13-code-facts/crates/akita-challenges)
+   Compiling akita-params v0.1.0 (/private/tmp/akita-swarm/s13-code-facts/crates/akita-params)
+   Compiling akita-schedules v0.1.0 (/private/tmp/akita-swarm/s13-code-facts/crates/akita-schedules)
+   Compiling akita-types v0.1.0 (/private/tmp/akita-swarm/s13-code-facts/crates/akita-types)
+   Compiling akita-planner v0.1.0 (/private/tmp/akita-swarm/s13-code-facts/crates/akita-planner)
+   Compiling akita-config v0.1.0 (/private/tmp/akita-swarm/s13-code-facts/crates/akita-config)
+   Compiling akita-prover v0.1.0 (/private/tmp/akita-swarm/s13-code-facts/crates/akita-prover)
+   Compiling akita-cpu-backend v0.1.0 (/private/tmp/akita-swarm/s13-code-facts/crates/akita-cpu-backend)
+   Compiling akita-verifier v0.1.0 (/private/tmp/akita-swarm/s13-code-facts/crates/akita-verifier)
+   Compiling akita-setup v0.1.0 (/private/tmp/akita-swarm/s13-code-facts/crates/akita-setup)
+   Compiling akita-pcs v0.1.0 (/private/tmp/akita-swarm/s13-code-facts/crates/akita-pcs)
+    Finished `release` profile [optimized] target(s) in 2m 08s
+exit=0

@@ -115,7 +115,7 @@ E e^{±hY_top} ≤ Ψ(h) = W²·exp(112γ + 208γ² − ½ log(1 − 2γ″T)).
 | five field rows and binary | 192 | 0.035581 |
 | five field rows | 240 | 0.041366 |
 
-- The chosen h are 0.044 to 0.048, with Ψ between 1.48 and 1.67 (`hr/mkparams.log`).
+- The chosen h are 0.043, 0.046 and 0.047, with Ψ between 1.44 and 1.62 (`hr/mkparams.log`).
 - With the top and binary rows set to 0, the same union is 0.072369. This is a reference, not a bound. The factor 1.65 between the two is the price of a legal-worst-case S_2.
 
 ## 4. π_5 ≤ 0.022587 (proved under L)

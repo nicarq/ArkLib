@@ -1,0 +1,120 @@
+## A. jolt-transcript pool rule (challenge.rs:162-185), ported and compared with the code
+R = 25; lengths compared with <FpExt4<Prime32Offset99> as ChallengeCodec>::challenge_bytes: 4234
+PASS  Python port of pool_bytes equals the compiled codec on every tabulated length (1..4200, then up to 2^23)
+largest tabulated length within the 2^24-byte cap: 1048560 (16777176 bytes); first tabulated length refused: 1048570
+PASS  length -> bytes is injective on 1..4200, so a byte count identifies the length
+
+## B. the plan and the live transcript (K1 lengths, K2, K4)
+PASS  C1 plan (planner at cap factors 1, 1.1, 1) has the same 519 runs as the published row
+PASS  C1 schedule differs from the published one (so the comparison is not vacuous)
+runs = 519, expanded entries = 1715
+PASS  expanded entry count is 1,715
+runs by kind: {'FoldResponse': 7, 'FoldChallengeWork': 7, 'FoldChallengeGroup': 7, 'ProofOfWork': 498}
+PASS  every proof-of-work entry has nonce width g + 7 and 1 <= g <= 57
+PASS  every FoldResponse entry has nonce width 12 and no proof of work
+PASS  only FoldChallengeGroup runs have multiplicity above 1
+FoldChallengeGroup multiplicities: [1025, 111, 31, 13, 9, 8, 6]
+FoldChallengeWork targets by level: [('0', 10), ('1', 6), ('2', 4), ('3', 3), ('4', 3), ('5', 3), ('6', 3)]
+once-only proof-of-work targets (g: count): {1: 16, 2: 288, 3: 180, 4: 1, 5: 7, 8: 4, 12: 2} total 498
+-- run first0: kept fold nonces ['0', '0', '0', '0', '0', '0', '0'], verifier accepted: True
+PASS  first0: the unmodified verifier accepts
+PASS  first0: 2,066 verifier events parsed
+PASS  first0: nonce, proof-of-work and challenge records follow the plan run by run, each field challenge directly after its own proof of work (K2)
+PASS  first0: every fold is nonce, proof of work, one fold challenge message, then an absorbed message (K4 order)
+   field challenge messages: 498; lengths (len: count): {1: 481, 2: 5, 4: 4, 5: 2, 17: 2, 18: 1, 20: 1, 22: 1, 26: 1}
+-- run first5: kept fold nonces ['5', '5', '5', '5', '5', '5', '5'], verifier accepted: True
+PASS  first5: the unmodified verifier accepts
+PASS  first5: 2,066 verifier events parsed
+PASS  first5: nonce, proof-of-work and challenge records follow the plan run by run, each field challenge directly after its own proof of work (K2)
+PASS  first5: every fold is nonce, proof of work, one fold challenge message, then an absorbed message (K4 order)
+   field challenge messages: 498; lengths (len: count): {1: 481, 2: 5, 4: 4, 5: 2, 17: 2, 18: 1, 20: 1, 22: 1, 26: 1}
+-- run first200: kept fold nonces ['200', '200', '200', '200', '200', '200', '200'], verifier accepted: True
+PASS  first200: the unmodified verifier accepts
+PASS  first200: 2,066 verifier events parsed
+PASS  first200: nonce, proof-of-work and challenge records follow the plan run by run, each field challenge directly after its own proof of work (K2)
+PASS  first200: every fold is nonce, proof of work, one fold challenge message, then an absorbed message (K4 order)
+   field challenge messages: 498; lengths (len: count): {1: 481, 2: 5, 4: 4, 5: 2, 17: 2, 18: 1, 20: 1, 22: 1, 26: 1}
+PASS  498 field challenge messages, one per ProofOfWork plan entry
+PASS  every field challenge message has at most 64 elements (K1)
+sites by length: {1: ['CompressionBinary', 'L2NormMerge', 'L2SubclaimBatch', 'L2VirtualBatch', 'RingSwitchAlpha', 'Stage1InterstageBatch', 'Stage2Batch', 'SumcheckRound'], 2: ['ExtensionOpeningPoint'], 4: ['Tau1Point'], 5: ['Tau1Point'], 17: ['Tau0Point'], 18: ['Tau0Point'], 20: ['Tau0Point'], 22: ['Tau0Point'], 26: ['Tau0Point']}
+
+## C. exact failure probability of one field challenge message, per length
+len	coordinates	k	candidates squeezed	bytes	log2 Pr[fail] exact	messages in the plan
+1	4	7	12	48	-220.554	481
+2	8	7	16	64	-214.854	5
+4	16	8	24	96	-208.017	4
+5	20	8	28	112	-205.616	2
+17	68	8	76	304	-191.284	2
+18	72	8	80	320	-190.581	1
+20	80	8	88	352	-189.280	1
+22	88	8	96	384	-188.098	1
+26	104	8	112	448	-186.015	1
+worst occurring message: 2^-186.015; sum over the 498 messages of one transcript: 2^-185.495
+PASS  every occurring length fails with probability below 2^-161
+the rule is the same for every length; there is no separate rule above 64 elements.
+exact, max over len 1..64: len 30, 2^-184.220
+PASS  exact failure below 2^-161 for every length 1..64
+len 65: k = 10, candidates 270, margin R - L = 16, Pr[fail] <= 2^-215.78 (upper bound)
+len 256: k = 11, candidates 1036, margin R - L = 14, Pr[fail] <= 2^-232.24 (upper bound)
+len 1024: k = 13, candidates 4110, margin R - L = 12, Pr[fail] <= 2^-240.77 (upper bound)
+len 1025: k = 13, candidates 4114, margin R - L = 12, Pr[fail] <= 2^-240.75 (upper bound)
+len 4096: k = 16, candidates 16400, margin R - L = 10, Pr[fail] <= 2^-241.63 (upper bound)
+len 65536: k = 26, candidates 262170, margin R - L = 6, Pr[fail] <= 2^-292.14 (upper bound)
+len 1048560: k = 53, candidates 4194294, margin R - L = 3, Pr[fail] <= 2^-428.23 (upper bound)
+upper bound, max over len 65..4200, 65536, 1048560: len 253, 2^-194.44
+PASS  failure below 2^-161 for every length 65..4200 and at 65536 and 1048560 (largest tabulated length under the byte cap)
+
+## D. the sparse fold-challenge sampler (akita-challenges sampler/stream.rs)
+C(128, 31) = 2^98.6214; rank bits = 99; in-range rate = 0.769177
+PASS  L0: unfiltered family, candidates = count = 1024, no pool and no run-out
+PASS  L1: unfiltered family, candidates = count = 110, no pool and no run-out
+PASS  L2: unfiltered family, candidates = count = 30, no pool and no run-out
+PASS  L3: unfiltered family, candidates = count = 12, no pool and no run-out
+PASS  L4: pool 172 for W = 8 equals the ported pool_len at accept 5999/10000, fail bits 132/100
+PASS  L4: candidate width 130 = rank bits 99 + 31 sign bits
+PASS  L5: pool 165 for W = 7 equals the ported pool_len at accept 5999/10000, fail bits 132/100
+PASS  L5: candidate width 130 = rank bits 99 + 31 sign bits
+PASS  T: pool 151 for W = 5 equals the ported pool_len at accept 5999/10000, fail bits 132/100
+PASS  T: candidate width 130 = rank bits 99 + 31 sign bits
+level	W	pool	log2 run-out at alpha=12/25	at alpha=0.480273907	at the code's sizing rate 0.5999
+L4	8	172	-80.135	-80.208	-183.672
+L5	7	165	-79.654	-79.725	-179.943
+T	5	151	-79.091	-79.159	-172.882
+PASS  run-out at the certified rate is below 2^-79 at L4, L5 and T (the figure in g_k)
+PASS  run-out at the certified rate is NOT below 2^-161 (the 2^-161 figure belongs to the unproved sizing rate)
+if a run-out aborted the prover instead of rejecting the attempt, the charge over 256 * 4,096 attempts per level would be 2^-57.98
+
+## E. eps_pow from the plan
+log2 e^-128 = -184.664965
+g = 1: counters 2^8, log2 Pr[search exhausts] = -256.000000
+g = 2: counters 2^9, log2 Pr[search exhausts] = -212.499200
+g = 3: counters 2^10, log2 Pr[search exhausts] = -197.268560
+g = 4: counters 2^11, log2 Pr[search exhausts] = -190.688060
+g = 5: counters 2^12, log2 Pr[search exhausts] = -187.611913
+g = 6: counters 2^13, log2 Pr[search exhausts] = -186.122867
+g = 8: counters 2^15, log2 Pr[search exhausts] = -185.026581
+g = 10: counters 2^17, log2 Pr[search exhausts] = -184.755192
+g = 12: counters 2^19, log2 Pr[search exhausts] = -184.687511
+PASS  every per-search failure is below e^-128
+PASS  search count 256 * (1 + 6 * 4,096 + 498) = 6,419,200
+proof's bound 6,419,200 * e^-128 = 2^-162.05100
+union bound with each search at its own target = 2^-166.05429
+PASS  the proof's eps_pow = 2^-162.051 reproduces and is an upper bound on the per-target sum
+   fold work L0 (g=10): 2^-176.755
+   fold work L1 (g=6): 2^-166.123
+   fold work L2 (g=4): 2^-170.688
+   fold work L3 (g=3): 2^-177.269
+   fold work L4 (g=3): 2^-177.269
+   fold work L5 (g=3): 2^-177.269
+   fold work L6 (g=3): 2^-177.269
+   498 once-only sites: 2^-174.072
+
+## F. E_plan and the honest hash count H(256)
+PASS  largest proof-of-work target in the plan is 12, so a search is at most 2^19 hashes
+E_plan = 1,715 (the plan): H(256) = 2^41.6141
+E_plan = 2^16: H(256) = 2^41.6141
+E_plan = 2^32: H(256) = 2^42.0219
+PASS  E_plan = 1,715 <= 2^16
+PASS  with the plan's E_plan the formula gives H(256) < 2^42
+
+ALL CHECKS PASS

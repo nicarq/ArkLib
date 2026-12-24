@@ -1,0 +1,4 @@
+input=random seed=2 num_vars=30 protocol_version=8 proof_len_bytes=70757 prove_ms=911
+verified=true verify_ms=10
+byte_sweep tampered=61 rejected=61
+exit 0

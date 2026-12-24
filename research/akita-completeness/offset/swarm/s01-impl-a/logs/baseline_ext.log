@@ -1,0 +1,21 @@
+input=ext num_vars=30 proof_len_bytes=70763 prove_seconds=0.6
+input=ext verified=true verify_seconds=0.01
+        5.80 real        24.59 user         4.29 sys
+          8596570112  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              826257  page reclaims
+                   0  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+              124432  involuntary context switches
+        530137780553  instructions retired
+        121344911140  cycles elapsed
+          8596511176  peak memory footprint
+exit 0

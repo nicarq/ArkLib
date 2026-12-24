@@ -1,0 +1,38 @@
+## 1. Module-SIS at C1 (eta^2 = 64 Gamma^2 S_max, Corollary 10.35(ii))
+L4 published: cap 776026197, eta^2 = 8393499346752 = 2^42.932, key 2^43, largest cap in key 813248245, referee core-SVP block 657, 0.265 b = 174.1
+L4 C1: cap 776026197, eta^2 = 8393499346752 = 2^42.932, key 2^43, largest cap in key 813248245, referee core-SVP block 657, 0.265 b = 174.1
+PASS L4: C1 radius is inside the planner key 2^43 (173.84 bits, rank 7, width 256)
+PASS L4: referee estimate 0.265 b = 174.1 is within 3 bits of the planner's 173.84
+L5 published: cap 1457283367, eta^2 = 15761976897472 = 2^43.842, key 2^44, largest cap in key 1626496490, referee core-SVP block 740, 0.265 b = 196.1
+L5 C1: cap 1603011704, eta^2 = 17338174590464 = 2^43.979, key 2^44, largest cap in key 1626496490, referee core-SVP block 740, 0.265 b = 196.1
+PASS L5: C1 radius is inside the planner key 2^44 (195.835 bits, rank 8, width 128)
+PASS L5: referee estimate 0.265 b = 196.1 is within 3 bits of the planner's 195.835
+T published: cap 1135350370, eta^2 = 12279949601920 = 2^43.481, key 2^44, largest cap in key 1626496490, referee core-SVP block 740, 0.265 b = 196.1
+T C1: cap 1135350370, eta^2 = 12279949601920 = 2^43.481, key 2^44, largest cap in key 1626496490, referee core-SVP block 740, 0.265 b = 196.1
+PASS T: C1 radius is inside the planner key 2^44 (195.835 bits, rank 8, width 128)
+PASS T: referee estimate 0.265 b = 196.1 is within 3 bits of the planner's 195.835
+PASS C1 keeps every l2 key of the published plan
+PASS C1 L5 cap is below q, so E_resp is a field-size integer
+PASS C1 L5 cap has the published encoding width
+
+## 2. Lift bound (87) with the shifted limb, b = b_star = 64, delta_f = 2, window [-32, 31]
+PASS B'_0 = 63
+PASS L4 block 4096: {'(0,0)': 16257024, '(0,1)': 8257536, '(1,1)': 4194304} all below q/2 = 2147483598
+PASS L4 block 32768: {'(0,0)': 130056192, '(0,1)': 66060288, '(1,1)': 33554432} all below q/2 = 2147483598
+PASS L4: direct route stays inadmissible, U_dir' = 146163105792 >= q
+PASS L4: the integer reconstruction (88) is at most 146024726528 < 2^63
+PASS L5 block 4096: {'(0,0)': 16257024, '(0,1)': 8257536, '(1,1)': 4194304} all below q/2 = 2147483598
+PASS L5 block 16384: {'(0,0)': 65028096, '(0,1)': 33030144, '(1,1)': 16777216} all below q/2 = 2147483598
+PASS L5: direct route stays inadmissible, U_dir' = 73081552896 >= q
+PASS L5: the integer reconstruction (88) is at most 73012363264 < 2^63
+T: the response is sent in the clear, so no lift is used
+
+## 3. Toy ring: two different sources under one inner image
+PASS planted kernel: A k = 0 with k short and nonzero
+PASS the two sources differ and share the inner image
+PASS E3: weak openings from two attempts with different response offsets give A z_A = 0, z_A != 0
+PASS E3: ||z_A||_inf <= ||cbar'||_1 Delta_f + ||cbar||_1 Delta_f = 504 (174), with no offset term
+
+## 4. Toy: multilinear extension of the shifted limb
+PASS MLE(z_0 - o)(r) = MLE(z_0)(r) - MLE(o)(r), so the leaf value needs no new opening
+all checks passed

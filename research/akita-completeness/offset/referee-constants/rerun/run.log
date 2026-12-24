@@ -1,0 +1,14 @@
+mkparams exit 0
+cc exit 0
+l3 exit 0
+l5 exit 0
+finish exit 0
+hr pipeline 72 s
+hr/params.txt IDENTICAL
+hr/mkparams.log IDENTICAL
+hr/l3.log IDENTICAL
+hr/l5.log IDENTICAL
+hr/finish.log IDENTICAL
+v2 exit 0
+v2 72 s
+completeness-v2/v2.log IDENTICAL

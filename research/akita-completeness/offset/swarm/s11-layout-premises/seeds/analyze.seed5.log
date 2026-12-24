@@ -1,0 +1,272 @@
+# dump /tmp/akita-swarm/s11-dumps/seed5
+input=random seed=5 num_vars=30 nonzero=1073741824 of 1073741824
+kept nonces per fold level: {0: 0, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0}
+attempts per level: {0: 1, 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1}
+
+## L1 / L16  fold kernel: z_h[p] = sum_r c_r * S_h[r*P + p] over the committed cells
+HOLDS [L16] L1: rows R=110, positions P=256, ring 2048, source=logical live=57546368 of 57671680 coefficients (tail zero), mismatching response coefficients 0 of 524288; cells in [-4, 3]; z in [-576, 587]
+   control L1: masks in reversed row order mismatch 523043 of 524288
+HOLDS [L1-control] L1: reversed row order fails
+   admission interval read by the probe: [-2184, 1911], l2 cap None
+HOLDS [L1] L2: rows R=30, positions P=1024, ring 128, source=committed live=3908608 of 3932160 coefficients (tail zero), mismatching response coefficients 0 of 131072; cells in [-16, 15]; z in [-794, 809]
+   control L2: same sum over the logical (unpacked) cells mismatches 130827 of 131072
+HOLDS [L1-control] L2: the logical cells do not reproduce z (the fold reads the packed cells)
+   control L2: masks in reversed row order mismatch 130873 of 131072
+HOLDS [L1-control] L2: reversed row order fails
+   admission interval read by the probe: [-2184, 1911], l2 cap None
+HOLDS [L1] L3: rows R=12, positions P=512, ring 128, source=committed live=755712 of 786432 coefficients (tail zero), mismatching response coefficients 0 of 65536; cells in [-16, 15]; z in [-489, 450]
+   control L3: same sum over the logical (unpacked) cells mismatches 65329 of 65536
+HOLDS [L1-control] L3: the logical cells do not reproduce z (the fold reads the packed cells)
+   control L3: masks in reversed row order mismatch 65356 of 65536
+HOLDS [L1-control] L3: reversed row order fails
+   admission interval read by the probe: [-528, 495], l2 cap None
+HOLDS [L1] L4: rows R=8, positions P=256, ring 128, source=committed live=252416 of 262144 coefficients (tail zero), mismatching response coefficients 0 of 32768; cells in [-32, 31]; z in [-628, 714]
+   control L4: same sum over the logical (unpacked) cells mismatches 32700 of 32768
+HOLDS [L1-control] L4: the logical cells do not reproduce z (the fold reads the packed cells)
+   control L4: masks in reversed row order mismatch 32696 of 32768
+HOLDS [L1-control] L4: reversed row order fails
+   admission interval read by the probe: [-2080, 2015], l2 cap Some(776026197)
+HOLDS [L1] L5: rows R=7, positions P=128, ring 128, source=committed live=114688 of 114688 coefficients (tail zero), mismatching response coefficients 0 of 16384; cells in [-64, 63]; z in [-1629, 1205]
+   control L5: same sum over the logical (unpacked) cells mismatches 16367 of 16384
+HOLDS [L1-control] L5: the logical cells do not reproduce z (the fold reads the packed cells)
+   control L5: masks in reversed row order mismatch 16364 of 16384
+HOLDS [L1-control] L5: reversed row order fails
+   admission interval read by the probe: [-2080, 2015], l2 cap Some(1457283367)
+HOLDS [L1] T: rows R=5, positions P=128, ring 128, source=committed live=81152 of 81920 coefficients (tail zero), mismatching response coefficients 0 of 16384; cells in [-64, 63]; z in [-1158, 1267]
+   control T: same sum over the logical (unpacked) cells mismatches 16356 of 16384
+HOLDS [L1-control] T: the logical cells do not reproduce z (the fold reads the packed cells)
+   control T: masks in reversed row order mismatch 16360 of 16384
+HOLDS [L1-control] T: reversed row order fails
+
+## L2 / L3  packing map: committed cell = PK * logical cell
+L0: root table
+L1: no packed variant of the source was built (the fold reads the logical cells)
+L2: 30536 cells, logical rank 128, fitted integer matrix reproduces every cell exactly: True
+HOLDS [L2] L2: one fixed 128x128 integer map packs every cell, same matrix at every level
+L3: 5904 cells, logical rank 128, fitted integer matrix reproduces every cell exactly: True
+HOLDS [L2] L3: one fixed 128x128 integer map packs every cell, same matrix at every level
+L4: 1972 cells, logical rank 128, fitted integer matrix reproduces every cell exactly: True
+HOLDS [L2] L4: one fixed 128x128 integer map packs every cell, same matrix at every level
+L5: 896 cells, logical rank 128, fitted integer matrix reproduces every cell exactly: True
+HOLDS [L2] L5: one fixed 128x128 integer map packs every cell, same matrix at every level
+T: 634 cells, logical rank 128, fitted integer matrix reproduces every cell exactly: True
+HOLDS [L2] T: one fixed 128x128 integer map packs every cell, same matrix at every level
+rows of PK with one nonzero entry: 32; with two: 96; other: 0
+entry values of PK: [-1, 0, 1]
+single rows occupy committed indices [(0, 16), (64, 80)] with entries [1]
+single rows read logical indices [(0, 1), (4, 5), (8, 9), (12, 13), (16, 17), (20, 21), (24, 25), (28, 29), (32, 33), (36, 37), (40, 41), (44, 45), (48, 49), (52, 53), (56, 57), (60, 61), (64, 65), (68, 69), (72, 73), (76, 77), (80, 81), (84, 85), (88, 89), (92, 93), (96, 97), (100, 101), (104, 105), (108, 109), (112, 113), (116, 117), (120, 121), (124, 125)]
+pair rows of type a+b at committed indices [(16, 64)]; of type b-a at [(80, 128)]
+each a+b row x has exactly one b-a partner x' on the same two logical coordinates (b the larger index): True; x'-x histogram {96: 16, 64: 16, 32: 16}
+a+b rows by partner gap: gap 32: x in [(48, 64)], gap 64: x in [(32, 48)], gap 96: x in [(16, 32)]
+HOLDS [L2] 32 single coordinates at committed [0,16) and [64,80), entry +1 (omega = 1)
+HOLDS [L2] 48 pairs (x, x') with x in [16,64), x' - x in {32, 64, 96}, holding (a+b, b-a) (omega = 2)
+HOLDS [L2] PK PK^T is diagonal (omega values [1, 2]) and PK^T PK is diagonal
+HOLDS [L2] PK^T PK = diag(w), w_j = 1 if j = 0 mod 4 else 2 (measured w values [1, 2], count of 1s 32)
+HOLDS [L3] A_j = sum_k w_k omega_(k-j) over all 128 cyclic shifts: values [392]
+   (the other orientation, sum_k omega_k w_(k-j): values [392])
+
+## L4  response planes in the next witness
+HOLDS [L4] S_1: z range [0, 31457280) = 2560 ring elements x 6 digits x 2048; index (n*6+d)*2048+c holds digit d (base 2^3, low first) of z_0[n][c]: mismatches 0 of 31457280; dropped final carry max |.| = 0; digits in [-4, 3]
+   control: digit-major order (d*n_elems+n) mismatches 26559999 of 31457280
+HOLDS [L4-control] S_1: digit-major order fails
+HOLDS [L4] S_2: z range [0, 1572864) = 256 ring elements x 3 digits x 2048; index (n*3+d)*2048+c holds digit d (base 2^4, low first) of z_1[n][c]: mismatches 0 of 1572864; dropped final carry max |.| = 0; digits in [-8, 7]
+   control: digit-major order (d*n_elems+n) mismatches 1387859 of 1572864
+HOLDS [L4-control] S_2: digit-major order fails
+HOLDS [L4] S_3: z range [0, 393216) = 1024 ring elements x 3 digits x 128; index (n*3+d)*128+c holds digit d (base 2^4, low first) of z_2[n][c]: mismatches 0 of 393216; dropped final carry max |.| = 0; digits in [-8, 7]
+   control: digit-major order (d*n_elems+n) mismatches 353723 of 393216
+HOLDS [L4-control] S_3: digit-major order fails
+HOLDS [L4] S_4: z range [0, 131072) = 512 ring elements x 2 digits x 128; index (n*2+d)*128+c holds digit d (base 2^5, low first) of z_3[n][c]: mismatches 0 of 131072; dropped final carry max |.| = 0; digits in [-16, 15]
+   control: digit-major order (d*n_elems+n) mismatches 124754 of 131072
+HOLDS [L4-control] S_4: digit-major order fails
+HOLDS [L4] S_5: z range [0, 65536) = 256 ring elements x 2 digits x 128; index (n*2+d)*128+c holds digit d (base 2^6, low first) of z_4[n][c]: mismatches 0 of 65536; dropped final carry max |.| = 0; digits in [-32, 31]
+   control: digit-major order (d*n_elems+n) mismatches 62305 of 65536
+HOLDS [L4-control] S_5: digit-major order fails
+HOLDS [L4] S_6: z range [0, 32768) = 128 ring elements x 2 digits x 128; index (n*2+d)*128+c holds digit d (base 2^6, low first) of z_5[n][c]: mismatches 0 of 32768; dropped final carry max |.| = 0; digits in [-32, 31]
+   control: digit-major order (d*n_elems+n) mismatches 31520 of 32768
+HOLDS [L4-control] S_6: digit-major order fails
+
+## L5 / L6  field planes and the decomposition window
+HOLDS [L5] S_1: witness [31457280, 34340864) is the E digit stream in order (11264 planes of 256)
+HOLDS [L5] S_1: witness [34340864, 57409536) is the T digit stream in order (90112 planes of 256)
+   S_1 T at D_A=2048, D_role=256, S=8: subcolumn s = coefficients s mod 8 (stride): mismatches 19968067 of 23068672 (threshold q/2)
+   S_1 T at D_A=2048, D_role=256, S=8: subcolumn s = coefficients [s*256, (s+1)*256) (block): mismatches 0 of 23068672 (threshold q/2)
+   S_1 E: the field values behind the E digits are not dumped at fold L0 (coefficient-packing path)
+HOLDS [L5] S_2: witness [1572864, 2023424) is the E digit stream in order (1760 planes of 256)
+HOLDS [L5] S_2: witness [2023424, 3825664) is the T digit stream in order (7040 planes of 256)
+   S_2 T at D_A=2048, D_role=256, S=8: subcolumn s = coefficients s mod 8 (stride): mismatches 1687772 of 1802240 (threshold T_delta)
+   S_2 T at D_A=2048, D_role=256, S=8: subcolumn s = coefficients [s*256, (s+1)*256) (block): mismatches 0 of 1802240 (threshold T_delta)
+   S_2 E: the field values behind the E digits are not dumped at fold L1 (coefficient-packing path)
+HOLDS [L5] S_3: witness [393216, 423936) is the E digit stream in order (240 planes of 128)
+HOLDS [L5] S_3: witness [423936, 731136) is the T digit stream in order (2400 planes of 128)
+HOLDS [L5/L6] S_3 T (commitment images t, fold L2): 300 field ring elements x 8 digits base 2^4, ring 128; plane f*8+l, coefficient c holds digit l of coefficient c: mismatches 0 of 307200; recomposition = x mod q: True; recomposed value is x iff x <= T (T_delta = 2004318071): True; recomposed range [-2290467756, 2004154952] (window [-2290649125, 2004318071]); digits in [-8, 7]; control threshold q/2 misclassifies 1296 values (1296 samples lie in (T_delta, q/2])
+HOLDS [L5/L6] S_3 E (opening rows e, fold L2): 30 field ring elements x 8 digits base 2^4, ring 128; plane f*8+l, coefficient c holds digit l of coefficient c: mismatches 0 of 30720; recomposition = x mod q: True; recomposed value is x iff x <= T (T_delta = 2004318071): True; recomposed range [-2290530846, 2003983872] (window [-2290649125, 2004318071]); digits in [-8, 7]; control threshold q/2 misclassifies 139 values (139 samples lie in (T_delta, q/2])
+HOLDS [L5] S_4: witness [131072, 141824) is the E digit stream in order (84 planes of 128)
+HOLDS [L5] S_4: witness [141824, 227840) is the T digit stream in order (672 planes of 128)
+HOLDS [L5/L6] S_4 T (commitment images t, fold L3): 96 field ring elements x 7 digits base 2^5, ring 128; plane f*7+l, coefficient c holds digit l of coefficient c: mismatches 0 of 86016; recomposition = x mod q: True; recomposed value is x iff x <= T (q/2 = 2147483598): True; recomposed range [-2147187879, 2147233530] (window [-2147483598, 2147483598]); digits in [-16, 15]
+HOLDS [L5/L6] S_4 E (opening rows e, fold L3): 12 field ring elements x 7 digits base 2^5, ring 128; plane f*7+l, coefficient c holds digit l of coefficient c: mismatches 0 of 10752; recomposition = x mod q: True; recomposed value is x iff x <= T (q/2 = 2147483598): True; recomposed range [-2143844242, 2144786995] (window [-2147483598, 2147483598]); digits in [-16, 15]
+HOLDS [L5] S_5: witness [65536, 71680) is the E digit stream in order (48 planes of 128)
+HOLDS [L5] S_5: witness [71680, 114688) is the T digit stream in order (336 planes of 128)
+HOLDS [L5/L6] S_5 T (commitment images t, fold L4): 56 field ring elements x 6 digits base 2^6, ring 128; plane f*6+l, coefficient c holds digit l of coefficient c: mismatches 0 of 43008; recomposition = x mod q: True; recomposed value is x iff x <= T (q/2 = 2147483598): True; recomposed range [-2147142385, 2147086879] (window [-2147483598, 2147483598]); digits in [-32, 31]
+HOLDS [L5/L6] S_5 E (opening rows e, fold L4): 8 field ring elements x 6 digits base 2^6, ring 128; plane f*6+l, coefficient c holds digit l of coefficient c: mismatches 0 of 6144; recomposition = x mod q: True; recomposed value is x iff x <= T (q/2 = 2147483598): True; recomposed range [-2144996232, 2142206461] (window [-2147483598, 2147483598]); digits in [-32, 31]
+HOLDS [L5] S_6: witness [32768, 38144) is the E digit stream in order (42 planes of 128)
+HOLDS [L5] S_6: witness [38144, 81152) is the T digit stream in order (336 planes of 128)
+HOLDS [L5/L6] S_6 T (commitment images t, fold L5): 56 field ring elements x 6 digits base 2^6, ring 128; plane f*6+l, coefficient c holds digit l of coefficient c: mismatches 0 of 43008; recomposition = x mod q: True; recomposed value is x iff x <= T (q/2 = 2147483598): True; recomposed range [-2146717816, 2146822070] (window [-2147483598, 2147483598]); digits in [-32, 31]
+HOLDS [L5/L6] S_6 E (opening rows e, fold L5): 7 field ring elements x 6 digits base 2^6, ring 128; plane f*6+l, coefficient c holds digit l of coefficient c: mismatches 0 of 5376; recomposition = x mod q: True; recomposed value is x iff x <= T (q/2 = 2147483598): True; recomposed range [-2147415137, 2139731666] (window [-2147483598, 2147483598]); digits in [-32, 31]
+
+## L7 - L10, L13  cell layout of S_3, S_4, S_5, S_T and witness compositions
+S_3: fold shape R x P = 12 x 512; live coefficients 755712 = 5904 cells; ranges z [0,393216) e [393216,423936) t [423936,731136) compression spans [(731136, 739328), (747520, 751616), (739328, 747520), (751616, 755712)]; quotient rows 0; alignment gaps 0; relation mode ReducedEvaluation
+HOLDS [L7] S_3 cells: response (0, 3072), field (3072, 5712), binary (5712, 5904), zero (5904, 6144) (claimed (0, 3072), (3072, 5712), (5712, 5904), (5904, 6144)); regions cell-aligned True, contiguous True
+HOLDS [L13] S_3 composition: response digits 393216, field digits 337920, binary digits 24576 (claimed (393216, 337920, 24576)); quotient-row digits 0
+HOLDS [L7] S_3 binary region values {-1: 12435, 0: 12141}
+   S_3: cells [5904, 6144) lie past the stored witness; the L1 identity above holds with zeros there
+S_4: fold shape R x P = 8 x 256; live coefficients 252416 = 1972 cells; ranges z [0,131072) e [131072,141824) t [141824,227840) compression spans [(227840, 236032), (244224, 248320), (236032, 244224), (248320, 252416)]; quotient rows 0; alignment gaps 0; relation mode ReducedEvaluation
+HOLDS [L8] S_4 cells: response (0, 1024), field (1024, 1780), binary (1780, 1972), zero (1972, 2048) (claimed (0, 1024), (1024, 1780), (1780, 1972), (1972, 2048)); regions cell-aligned True, contiguous True
+HOLDS [L13] S_4 composition: response digits 131072, field digits 96768, binary digits 24576 (claimed (131072, 96768, 24576)); quotient-row digits 0
+HOLDS [L8] S_4 binary region values {-1: 12375, 0: 12201}
+   S_4: cells [1972, 2048) lie past the stored witness; the L1 identity above holds with zeros there
+S_5: fold shape R x P = 7 x 128; live coefficients 114688 = 896 cells; ranges z [0,65536) e [65536,71680) t [71680,114688) compression spans []; quotient rows 0; alignment gaps 0; relation mode ReducedEvaluation
+HOLDS [L9] S_5 cells: response (0, 512), field (512, 896), binary (896, 896), zero (896, 896) (claimed (0, 512), (512, 896), (896, 896), (896, 896)); regions cell-aligned True, contiguous True
+HOLDS [L13] S_5 composition: response digits 65536, field digits 49152, binary digits 0 (claimed (65536, 49152, 0)); quotient-row digits 0
+   S_5: cells [896, 896) lie past the stored witness; the L1 identity above holds with zeros there
+S_T: fold shape R x P = 5 x 128; live coefficients 81152 = 634 cells; ranges z [0,32768) e [32768,38144) t [38144,81152) compression spans []; quotient rows 0; alignment gaps 0; relation mode ReducedEvaluation
+HOLDS [L10] S_T cells: response (0, 256), field (256, 634), binary (634, 634), zero (634, 640) (claimed (0, 256), (256, 634), (634, 634), (634, 640)); regions cell-aligned True, contiguous True
+HOLDS [L13] S_T composition: response digits 32768, field digits 48384, binary digits 0 (claimed (32768, 48384, 0)); quotient-row digits 0
+   S_T: cells [634, 640) lie past the stored witness; the L1 identity above holds with zeros there
+HOLDS [L7] S_3 rows 0-5: cell 512r+e holds digit (2r+e) mod 3 of y_2 element floor((512r+e)/3): mismatching coefficients 0
+HOLDS [L7] S_3 rows 6-10 and row 11 (e < 80): cell holds digit e mod 8 of field element floor((cell-3072)/8): mismatches 0 over 2640 cells
+   S_3 field elements: 30 opening rows then 300 commitment images = 330 elements x 8 digits
+   S_4 field elements: 12 + 96 = 108 elements x 7 digits (claimed 108 x 7)
+HOLDS [L8] S_4 field region is 108 elements x 7 digits
+HOLDS [L9] S_5 rows 0-3: even p holds the low digit and odd p the top digit of y_4 element 64r + floor(p/2): mismatching coefficients 0
+HOLDS [L9] S_5 rows 4-6: even p holds field digits {0,2,4}, odd p digits {1,3,5}, of field element floor((cell-512)/6): mismatches 0
+
+## L11 / L17  masks: weights, values, and independent decode of the squeezed message
+L0: 1024 masks; (count of +-1, count of +-2, weight) = [(31, 10, 41)]; coefficient values [-2, -1, 1, 2]; squared weight [71]; positions distinct within a mask True; sampled in ring 64, embedded with stride 32 into ring 2048 (all positions multiples of 32: True)
+   message 16384 bytes = 16384; candidates 1024 x K=128 bits (sign bits w=41, rank bits 87); rank space 164489305614305706784189440 = 2^87.088; operator-norm rejection off
+HOLDS [L11] L0: every mask has exactly 31 entries +-1 and 10 entries +-2
+HOLDS [L11] L0: mask c is the decode of bits [jK, (j+1)K) of the one message for a strictly increasing j (low 41 bits = signs in output order, 0 is +; rest = colex rank, positions ascending); candidate indices used [0, 1, 2, 3, 4, 5] ... [1021, 1022, 1023]
+HOLDS [L11/L17] L0: no rejection: candidates = masks = 1024, mask c uses exactly bits [cK, (c+1)K), every candidate rank < rank space
+   largest rank read 154735339177020736310966045 = 2^87.000 (rank bits 87, so ranks < 2^87 <= rank space: True)
+   bits used 131072 of 131072 (the remaining 0 bits are ignored)
+   signs: 21117 plus of 41984 (0.5030), z = +1.22
+   per sign-bit slot plus-rate min 0.475 max 0.550 over 41 slots x 1024 masks; adjacent-slot agreement 0.4963 (0.5 if independent); row-to-row agreement 0.5013
+L1: 110 masks; (count of +-1, count of +-2, weight) = [(31, 0, 31)]; coefficient values [-1, 1]; squared weight [31]; positions distinct within a mask True; sampled in ring 128, embedded with stride 16 into ring 2048 (all positions multiples of 16: True)
+   message 1776 bytes = 1776; candidates 110 x K=129 bits (sign bits w=31, rank bits 98); rank space 487523932866731766328239100800 = 2^98.621; operator-norm rejection off
+HOLDS [L11] L1: every mask has exactly 31 entries +-1 and 0 entries +-2
+HOLDS [L11] L1: mask c is the decode of bits [jK, (j+1)K) of the one message for a strictly increasing j (low 31 bits = signs in output order, 0 is +; rest = colex rank, positions ascending); candidate indices used [0, 1, 2, 3, 4, 5] ... [107, 108, 109]
+HOLDS [L11/L17] L1: no rejection: candidates = masks = 110, mask c uses exactly bits [cK, (c+1)K), every candidate rank < rank space
+   largest rank read 312074713090794136277330260704 = 2^97.978 (rank bits 98, so ranks < 2^98 <= rank space: True)
+   bits used 14190 of 14208 (the remaining 18 bits are ignored)
+   signs: 1714 plus of 3410 (0.5026), z = +0.31
+   per sign-bit slot plus-rate min 0.427 max 0.573 over 31 slots x 110 masks; adjacent-slot agreement 0.5115 (0.5 if independent); row-to-row agreement 0.4984
+L2: 30 masks; (count of +-1, count of +-2, weight) = [(31, 0, 31)]; coefficient values [-1, 1]; squared weight [31]; positions distinct within a mask True; sampled in ring 128, embedded with stride 1 into ring 128 (all positions multiples of 1: True)
+   message 488 bytes = 488; candidates 30 x K=129 bits (sign bits w=31, rank bits 98); rank space 487523932866731766328239100800 = 2^98.621; operator-norm rejection off
+HOLDS [L11] L2: every mask has exactly 31 entries +-1 and 0 entries +-2
+HOLDS [L11] L2: mask c is the decode of bits [jK, (j+1)K) of the one message for a strictly increasing j (low 31 bits = signs in output order, 0 is +; rest = colex rank, positions ascending); candidate indices used [0, 1, 2, 3, 4, 5] ... [27, 28, 29]
+HOLDS [L11/L17] L2: no rejection: candidates = masks = 30, mask c uses exactly bits [cK, (c+1)K), every candidate rank < rank space
+   largest rank read 305366923662808770929975792285 = 2^97.946 (rank bits 98, so ranks < 2^98 <= rank space: True)
+   bits used 3870 of 3904 (the remaining 34 bits are ignored)
+   signs: 454 plus of 930 (0.4882), z = -0.72
+L3: 12 masks; (count of +-1, count of +-2, weight) = [(31, 0, 31)]; coefficient values [-1, 1]; squared weight [31]; positions distinct within a mask True; sampled in ring 128, embedded with stride 1 into ring 128 (all positions multiples of 1: True)
+   message 200 bytes = 200; candidates 12 x K=129 bits (sign bits w=31, rank bits 98); rank space 487523932866731766328239100800 = 2^98.621; operator-norm rejection off
+HOLDS [L11] L3: every mask has exactly 31 entries +-1 and 0 entries +-2
+HOLDS [L11] L3: mask c is the decode of bits [jK, (j+1)K) of the one message for a strictly increasing j (low 31 bits = signs in output order, 0 is +; rest = colex rank, positions ascending); candidate indices used [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+HOLDS [L11/L17] L3: no rejection: candidates = masks = 12, mask c uses exactly bits [cK, (c+1)K), every candidate rank < rank space
+   largest rank read 192315530144481056186846910416 = 2^97.279 (rank bits 98, so ranks < 2^98 <= rank space: True)
+   bits used 1548 of 1600 (the remaining 52 bits are ignored)
+   signs: 190 plus of 372 (0.5108), z = +0.41
+L4: 8 masks; (count of +-1, count of +-2, weight) = [(31, 0, 31)]; coefficient values [-1, 1]; squared weight [31]; positions distinct within a mask True; sampled in ring 128, embedded with stride 1 into ring 128 (all positions multiples of 1: True)
+   message 2800 bytes = 2800; candidates 172 x K=130 bits (sign bits w=31, rank bits 99); rank space 487523932866731766328239100800 = 2^98.621; operator-norm rejection on
+HOLDS [L11] L4: every mask has exactly 31 entries +-1 and 0 entries +-2
+HOLDS [L11] L4: mask c is the decode of bits [jK, (j+1)K) of the one message for a strictly increasing j (low 31 bits = signs in output order, 0 is +; rest = colex rank, positions ascending); candidate indices used [0, 1, 2, 3, 4, 6, 8, 9]
+   rejection on: 2 candidates skipped before the last used one (2 with rank >= rank space); operator norm of used masks max 12.2810; of skipped in-range candidates min nan
+HOLDS [L11] L4: used masks have operator norm < 13 and every skipped in-range candidate has norm >= 13 (first-accepted rule)
+   signs: 120 plus of 248 (0.4839), z = -0.51
+L5: 7 masks; (count of +-1, count of +-2, weight) = [(31, 0, 31)]; coefficient values [-1, 1]; squared weight [31]; positions distinct within a mask True; sampled in ring 128, embedded with stride 1 into ring 128 (all positions multiples of 1: True)
+   message 2688 bytes = 2688; candidates 165 x K=130 bits (sign bits w=31, rank bits 99); rank space 487523932866731766328239100800 = 2^98.621; operator-norm rejection on
+HOLDS [L11] L5: every mask has exactly 31 entries +-1 and 0 entries +-2
+HOLDS [L11] L5: mask c is the decode of bits [jK, (j+1)K) of the one message for a strictly increasing j (low 31 bits = signs in output order, 0 is +; rest = colex rank, positions ascending); candidate indices used [0, 1, 2, 3, 5, 7, 8]
+   rejection on: 2 candidates skipped before the last used one (1 with rank >= rank space); operator norm of used masks max 12.3802; of skipped in-range candidates min 13.1910
+HOLDS [L11] L5: used masks have operator norm < 13 and every skipped in-range candidate has norm >= 13 (first-accepted rule)
+   signs: 113 plus of 217 (0.5207), z = +0.61
+T: 5 masks; (count of +-1, count of +-2, weight) = [(31, 0, 31)]; coefficient values [-1, 1]; squared weight [31]; positions distinct within a mask True; sampled in ring 128, embedded with stride 1 into ring 128 (all positions multiples of 1: True)
+   message 2456 bytes = 2456; candidates 151 x K=130 bits (sign bits w=31, rank bits 99); rank space 487523932866731766328239100800 = 2^98.621; operator-norm rejection on
+HOLDS [L11] T: every mask has exactly 31 entries +-1 and 0 entries +-2
+HOLDS [L11] T: mask c is the decode of bits [jK, (j+1)K) of the one message for a strictly increasing j (low 31 bits = signs in output order, 0 is +; rest = colex rank, positions ascending); candidate indices used [4, 8, 10, 11, 14]
+   rejection on: 10 candidates skipped before the last used one (5 with rank >= rank space); operator norm of used masks max 11.9897; of skipped in-range candidates min 13.0252
+HOLDS [L11] T: used masks have operator norm < 13 and every skipped in-range candidate has norm >= 13 (first-accepted rule)
+   signs: 75 plus of 155 (0.4839), z = -0.40
+
+## L12  order of transcript events (prover stream; the verifier stream is byte-identical per stdout.log)
+   2066 events; run-length condensed listing written to events.seed5.condensed.txt
+   fold L0: nonce at event 5; before the challenge message: [('GrindingNonce', 'g:FoldChallengeWork'), ('GrindingCheck', 'g:FoldChallengeWork')]; challenge message 16384 bytes (= decoded message length 16384); next event ('ProofAtoms', 'NextWitness', 0)
+   fold L1: nonce at event 240; before the challenge message: [('GrindingNonce', 'g:FoldChallengeWork'), ('GrindingCheck', 'g:FoldChallengeWork')]; challenge message 1776 bytes (= decoded message length 1776); next event ('ProofAtoms', 'NextWitness', 1)
+   fold L2: nonce at event 622; before the challenge message: [('GrindingNonce', 'g:FoldChallengeWork'), ('GrindingCheck', 'g:FoldChallengeWork')]; challenge message 488 bytes (= decoded message length 488); next event ('ProofAtoms', 'NextWitness', 2)
+   fold L3: nonce at event 972; before the challenge message: [('GrindingNonce', 'g:FoldChallengeWork'), ('GrindingCheck', 'g:FoldChallengeWork')]; challenge message 200 bytes (= decoded message length 200); next event ('ProofAtoms', 'NextWitness', 3)
+   fold L4: nonce at event 1290; before the challenge message: [('GrindingNonce', 'g:FoldChallengeWork'), ('GrindingCheck', 'g:FoldChallengeWork')]; challenge message 2800 bytes (= decoded message length 2800); next event ('ProofAtoms', 'NextWitness', 4)
+   fold L5: nonce at event 1674; before the challenge message: [('GrindingNonce', 'g:FoldChallengeWork'), ('GrindingCheck', 'g:FoldChallengeWork')]; challenge message 2688 bytes (= decoded message length 2688); next event ('ProofAtoms', 'NextWitness', 5)
+   fold T: nonce at event 2060; before the challenge message: [('GrindingNonce', 'g:FoldChallengeWork'), ('GrindingCheck', 'g:FoldChallengeWork')]; challenge message 2456 bytes (= decoded message length 2456); next event ('ProofLength', 'Terminal', 6)
+HOLDS [L12] per fold: FoldResponseNonce, then proof-of-work records only, then one fold-challenge squeeze of exactly the decoded message length, with no absorb in between
+   last events before fold L0's nonce: PublicValue/Instance@0[352B]; PublicValue/RootStatement@0[32B]; PublicValue/RootStatement@0[480B]; PublicValue/FoldBinding@0[16B]; ProofAtoms/OpeningPayload@0[256B]
+      level-0 records before its nonce: FoldBinding at [3], OpeningPayload at [4], challenges []; first level-0 absorb after the challenge message: ('ProofAtoms', 'NextWitness')
+   last events before fold L1's nonce: Challenge/g:SumcheckRound@0[0B]; ProofAtoms/Sumcheck@0[48B]; GrindingNonce/g:SumcheckRound@0[2B]; GrindingCheck/g:SumcheckRound@0[0B]; Challenge/g:SumcheckRound@0[0B]; ProofAtoms/Stage2@0[16B]; PublicValue/FoldBinding@1[416B]; PublicValue/FoldBinding@1[16B]; ProofAtoms/OpeningPayload@1[256B]
+      level-1 records before its nonce: FoldBinding at [237, 238], OpeningPayload at [239], challenges []; first level-1 absorb after the challenge message: ('ProofAtoms', 'NextWitness')
+   last events before fold L2's nonce: GrindingCheck/g:SumcheckRound@2[0B]; Challenge/g:SumcheckRound@2[0B]; ProofAtoms/Sumcheck@2[32B]; GrindingNonce/g:SumcheckRound@2[2B]; GrindingCheck/g:SumcheckRound@2[0B]; Challenge/g:SumcheckRound@2[0B]; ProofAtoms/ExtOpeningReduction@2[16B]; PublicValue/FoldBinding@2[352B]; ProofAtoms/OpeningPayload@2[256B]
+      level-2 records before its nonce: FoldBinding at [620], OpeningPayload at [621], challenges ['g:ExtOpeningPoint', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound']; first level-2 absorb after the challenge message: ('ProofAtoms', 'NextWitness')
+   last events before fold L3's nonce: GrindingCheck/g:SumcheckRound@3[0B]; Challenge/g:SumcheckRound@3[0B]; ProofAtoms/Sumcheck@3[32B]; GrindingNonce/g:SumcheckRound@3[2B]; GrindingCheck/g:SumcheckRound@3[0B]; Challenge/g:SumcheckRound@3[0B]; ProofAtoms/ExtOpeningReduction@3[16B]; PublicValue/FoldBinding@3[320B]; ProofAtoms/OpeningPayload@3[256B]
+      level-3 records before its nonce: FoldBinding at [970], OpeningPayload at [971], challenges ['g:ExtOpeningPoint', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound']; first level-3 absorb after the challenge message: ('ProofAtoms', 'NextWitness')
+   last events before fold L4's nonce: GrindingCheck/g:SumcheckRound@4[0B]; Challenge/g:SumcheckRound@4[0B]; ProofAtoms/Sumcheck@4[32B]; GrindingNonce/g:SumcheckRound@4[2B]; GrindingCheck/g:SumcheckRound@4[0B]; Challenge/g:SumcheckRound@4[0B]; ProofAtoms/ExtOpeningReduction@4[16B]; PublicValue/FoldBinding@4[288B]; ProofAtoms/OpeningPayload@4[1024B]
+      level-4 records before its nonce: FoldBinding at [1288], OpeningPayload at [1289], challenges ['g:ExtOpeningPoint', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound']; first level-4 absorb after the challenge message: ('ProofAtoms', 'NextWitness')
+   last events before fold L5's nonce: GrindingCheck/g:SumcheckRound@5[0B]; Challenge/g:SumcheckRound@5[0B]; ProofAtoms/Sumcheck@5[32B]; GrindingNonce/g:SumcheckRound@5[2B]; GrindingCheck/g:SumcheckRound@5[0B]; Challenge/g:SumcheckRound@5[0B]; ProofAtoms/ExtOpeningReduction@5[16B]; PublicValue/FoldBinding@5[272B]; ProofAtoms/OpeningPayload@5[1024B]
+      level-5 records before its nonce: FoldBinding at [1672], OpeningPayload at [1673], challenges ['g:ExtOpeningPoint', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound']; first level-5 absorb after the challenge message: ('ProofAtoms', 'NextWitness')
+   last events before fold T's nonce: Challenge/g:SumcheckRound@6[0B]; ProofAtoms/Sumcheck@6[32B]; GrindingNonce/g:SumcheckRound@6[2B]; GrindingCheck/g:SumcheckRound@6[0B]; Challenge/g:SumcheckRound@6[0B]; ProofAtoms/ExtOpeningReduction@6[16B]; PublicValue/FoldBinding@6[272B]; ProofAtoms/Terminal@6[2048B]; ProofAtoms/Terminal@6[32B]
+      level-6 records before its nonce: FoldBinding at [2057], OpeningPayload at [], challenges ['g:ExtOpeningPoint', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound', 'g:SumcheckRound']; first level-6 absorb after the challenge message: ('ProofLength', 'Terminal')
+   attempts probed per level {0: 1, 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1}; FoldResponseNonce records in the transcript: 7 (one per level: only the kept attempt is absorbed)
+   challenge-message decodes per (level, nonce) in the prover (preview, plus the live replay for the kept nonce): {(0, 0): 2, (1, 0): 2, (2, 0): 2, (3, 0): 2, (4, 0): 2, (5, 0): 2, (6, 0): 2}
+
+## L14  terminal encoding (decoder calls made by the example on real and altered payloads)
+   L14 terminal: level=6 group=TailSegmentGroupLayout { z_coords: 16384, e_field_elems: 0, t_field_elems: 0, z_linf_cap: None, z_rice_low_bits: 8, z_payload_bytes: 24576 } l2_cap=Some(1135350370)
+   L14 terminal: honest payload bytes=20696 budget=24576 decodes_to_prover_z=true
+   L14 terminal: re-encoding the prover z reproduces the payload = true
+   L14 terminal: case trailing zero byte: bytes=20697 decoder refused
+   L14 terminal: case one byte short: bytes=20695 decoder refused
+   L14 terminal: case budget one byte below the honest length: bytes=20696 decoder refused
+   L14 terminal: honest wire bits=165566 padding bits=2
+   L14 terminal: case nonzero padding bit (top bit of last byte): bytes=20696 decoder refused
+   L14 terminal: case nonzero padding bit (first padding bit, both bit orders tried): bytes=20696 decoder refused
+   L14 terminal: case value i16::MAX under an unbounded byte budget: bytes=20728 decoder ACCEPTED
+   L14 terminal: case value i16::MAX+1 under an unbounded byte budget: encoder refused (InvalidInput("golomb-rice coordinate exceeds the zigzag width"))
+   L14 terminal: case value i16::MIN under an unbounded byte budget: bytes=20728 decoder ACCEPTED
+   L14 terminal: case value i16::MIN-1 under an unbounded byte budget: encoder refused (InvalidInput("golomb-rice coordinate exceeds the zigzag width"))
+   L14 terminal: case all values i16::MAX against the scheduled budget: bytes=540672 decoder refused
+   decoder calls logged: prover-side {'_seq': 131, '_tag': 'DECODEZ', 'caller_level': '6', 'payload_len': '20696', 'z_coords': '16384', 'z_linf_cap': 'None', 'z_rice_low_bits': '8', 'z_payload_bytes': '24576'}
+HOLDS [L14] verifier's decoder layout (cap None, rice 8, budget 24576, coords 16384) equals the prover's admission-probe layout; budget is 24,576 bytes
+HOLDS [L14] verifier's l2 check reads the decoded values: its norm Some(1083581009) = ||z_T||^2 of the prover dump 1083581009; cap Some(1135350370) = prover's cap Some(1135350370)
+   z_T range [-1158, 1267] (i16 range [-32768, 32767])
+
+## L15 - L17  L0 and L1 carry layout, and rho_0, rho_1 recomputed from the measured layout
+   L15 root: masks=1024 z_len=5242880 expected_z_len=5242880
+   L15 root: mismatches with index (p*5+digit)*2048+k = 0 of 5242880
+   L15 root: mismatches with index (digit*512+p)*2048+k = 5238577 of 5242880
+   L15 root: own z range = [-50994, 50285]; prover z range = [-50994, 50285]
+   L15 root: digit min per plane = [-64, -64, -64, -64, -8]
+   L15 root: digit max per plane = [63, 63, 63, 63, 8]
+   L15 root: digit square sum per plane = [1466122778396, 1466226942906, 1466193891276, 1466185591134, 23085729534]
+   L15 root: cells=5368709120 cells_at_-64=33562698 cells_at_63=33556367 cells_at_0=100640883 max_abs=64
+   L15 root: mask weight min=41 max=41
+   S_1 (source of fold L1, logical, no packed variant built: True): 57546368 digits, values {-4: 5902054, -3: 5947144, -2: 6340912, -1: 7029192, 0: 12655766, 1: 7258180, 2: 6449266, 3: 5963854}
+HOLDS [L16] S_1 cells are single digits in [-4, 3] (claimed [-4, 3]); fold L1 reads the unpacked table
+   L0: measured rows 1024, mask squared weight 71 (41 terms), digit alphabet bound 64 (largest |cell| seen in this input 64), coordinates 5242880, admission interval [-149796, 112347]; terms per coordinate <= 41984; sum of squared weights <= 297795584
+   L0: rho_0 = 5242880 * (exp(-112348^2/(2*297795584)) + exp(-149797^2/(2*297795584))) = 3.279282522560e-3; cited 3.279282523e-3
+HOLDS [L15] rho_0 recomputed from the measured layout = 3.2792825226e-3 agrees with 3.279282523e-3 to 9 digits
+   L0: observed z range [-50994, 50285], ||z||^2 = 418057911303140, mean z^2 = 79738218.56
+   L1: measured rows 110, mask squared weight 31 (31 terms), digit alphabet bound 4 (largest |cell| seen in this input 4), coordinates 524288, admission interval [-2184, 1911]; terms per coordinate <= 3410; sum of squared weights <= 54560
+   L1: rho_1 = 524288 * (exp(-1912^2/(2*54560)) + exp(-2185^2/(2*54560))) = 1.478524806338e-9; cited 1.478524806e-9
+HOLDS [L16] rho_1 recomputed from the measured layout = 1.4785248063e-9 agrees with 1.478524806e-9 to 9 digits
+   L1: observed z range [-576, 587], ||z||^2 = 8064165664, mean z^2 = 15381.18
+   L1: E(S_1) = 267079930; ||z_1||^2 / (31 * E(S_1)) = 0.97399 (1 in expectation under fair signs)
+   L0: E(S_0) = 5887814933246; ||z_0||^2 / (71 * E(S_0)) = 1.00006 (1 in expectation under fair signs)
+HOLDS [L17] L0: rejection off, candidates = count = 1024, sign bits per candidate = 41; signs 21117 plus of 41984 (z = +1.22)
+HOLDS [L17] L1: rejection off, candidates = count = 110, sign bits per candidate = 31; signs 1714 plus of 3410 (z = +0.31)
+
+## summary: 0 failing checks

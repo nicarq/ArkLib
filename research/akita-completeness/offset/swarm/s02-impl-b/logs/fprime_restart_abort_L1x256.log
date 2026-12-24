@@ -1,0 +1,21 @@
+root_phases_run=256 prover_output=false
+Error: InvalidInput("fold grind exceeded 0 joint attempts")
+       29.92 real       240.00 user       119.79 sys
+          8598962176  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              827374  page reclaims
+                   0  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+             3732452  involuntary context switches
+       4239172623666  instructions retired
+       1530347305831  cycles elapsed
+          8599035056  peak memory footprint
+exit 1

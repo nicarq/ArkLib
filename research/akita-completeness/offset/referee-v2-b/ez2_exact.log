@@ -1,0 +1,13 @@
+syn:ext_m8: max_(p,i) E z_2^2 = 105,744.4; max per-cell packed energy 14,336 (<= 14,336); max |packed| 16
+syn:ext_p7: max_(p,i) E z_2^2 = 80,960.6; max per-cell packed energy 10,976 (<= 14,336); max |packed| 14
+syn:alt: max_(p,i) E z_2^2 = 91,582.2; max per-cell packed energy 12,416 (<= 14,336); max |packed| 16
+syn:mult_half: max_(p,i) E z_2^2 = 55,278.5; max per-cell packed energy 9,792 (<= 14,336); max |packed| 16
+syn:uniform: max_(p,i) E z_2^2 = 36,889.7; max per-cell packed energy 6,418 (<= 14,336); max |packed| 16
+syn:equal_rand: max_(p,i) E z_2^2 = 33,547.6; max per-cell packed energy 4,559 (<= 14,336); max |packed| 15
+syn:sparse: max_(p,i) E z_2^2 = 3,524.8; max per-cell packed energy 14,336 (<= 14,336); max |packed| 16
+dump_dense_s0: max_(p,i) E z_2^2 = 32,071.5; max per-cell packed energy 6,563 (<= 14,336); max |packed| 16
+dump_const_64: max_(p,i) E z_2^2 = 32,034.2; max per-cell packed energy 6,837 (<= 14,336); max |packed| 16
+dump_dig64_pt_zero: max_(p,i) E z_2^2 = 31,828.7; max per-cell packed energy 6,362 (<= 14,336); max |packed| 16
+dump_digset_m16_0: max_(p,i) E z_2^2 = 31,825.2; max per-cell packed energy 6,757 (<= 14,336); max |packed| 16
+dump_reach_v4_k32_per2: max_(p,i) E z_2^2 = 19,700.2; max per-cell packed energy 11,200 (<= 14,336); max |packed| 16
+dump_single_one: max_(p,i) E z_2^2 = 5,429.3; max per-cell packed energy 6,678 (<= 14,336); max |packed| 16

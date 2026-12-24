@@ -1,0 +1,64 @@
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.24
+   Compiling libc v0.2.189
+   Compiling typenum v1.20.1
+   Compiling serde_core v1.0.229
+   Compiling hybrid-array v0.4.15
+   Compiling thiserror v2.0.20
+   Compiling syn v3.0.5
+   Compiling syn v2.0.119
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.1
+   Compiling cpufeatures v0.3.1
+   Compiling cfg-if v1.0.4
+   Compiling const-oid v0.10.2
+   Compiling autocfg v1.5.1
+   Compiling num-traits v0.2.19
+   Compiling thiserror-impl v2.0.20
+   Compiling digest v0.11.3
+   Compiling keccak v0.2.2
+   Compiling serde v1.0.229
+   Compiling shlex v2.0.1
+   Compiling find-msvc-tools v0.1.12
+   Compiling cc v1.4.5
+   Compiling serde_derive v1.0.229
+   Compiling zeroize_derive v1.5.0
+   Compiling jolt-algebra v0.1.0 (https://github.com/a16z/jolt?rev=25d87ba68bde9f4a85ac986f5487b2e7b7db2699#25d87ba6)
+   Compiling rand_core v0.6.4
+   Compiling sponge-cursor v0.1.0
+   Compiling once_cell v1.21.4
+   Compiling tracing-attributes v0.1.31
+   Compiling zeroize v1.9.0
+   Compiling tracing-core v0.1.36
+   Compiling spongefish v0.8.0
+   Compiling pin-project-lite v0.2.17
+   Compiling shake v0.1.0
+   Compiling sha3 v0.12.0
+   Compiling jolt-utils v0.1.0 (https://github.com/a16z/jolt?rev=25d87ba68bde9f4a85ac986f5487b2e7b7db2699#25d87ba6)
+   Compiling tracing v0.1.44
+   Compiling akita-error v0.1.0 (/private/tmp/akita-swarm/s13-code-facts/crates/akita-error)
+   Compiling zmij v1.0.23
+   Compiling smallvec v1.16.1
+   Compiling serde_json v1.0.151
+   Compiling cobs v0.3.0
+   Compiling memchr v2.8.3
+   Compiling itoa v1.0.18
+   Compiling postcard v1.1.3
+   Compiling serde_bytes v0.11.19
+   Compiling jolt-field v0.1.0 (https://github.com/a16z/jolt?rev=25d87ba68bde9f4a85ac986f5487b2e7b7db2699#25d87ba6)
+   Compiling libm v0.2.16
+   Compiling jolt-transcript v0.1.0 (https://github.com/a16z/jolt?rev=25d87ba68bde9f4a85ac986f5487b2e7b7db2699#25d87ba6)
+   Compiling jolt-poly v0.1.0 (https://github.com/a16z/jolt?rev=25d87ba68bde9f4a85ac986f5487b2e7b7db2699#25d87ba6)
+   Compiling akita-transcript v0.1.0 (/private/tmp/akita-swarm/s13-code-facts/crates/akita-transcript)
+   Compiling akita-challenges v0.1.0 (/private/tmp/akita-swarm/s13-code-facts/crates/akita-challenges)
+   Compiling akita-serialization v0.1.0 (/private/tmp/akita-swarm/s13-code-facts/crates/akita-serialization)
+   Compiling akita-algebra v0.1.0 (/private/tmp/akita-swarm/s13-code-facts/crates/akita-algebra)
+   Compiling akita-sumcheck v0.1.0 (/private/tmp/akita-swarm/s13-code-facts/crates/akita-sumcheck)
+   Compiling akita-params v0.1.0 (/private/tmp/akita-swarm/s13-code-facts/crates/akita-params)
+   Compiling akita-types v0.1.0 (/private/tmp/akita-swarm/s13-code-facts/crates/akita-types)
+   Compiling akita-schedules v0.1.0 (/private/tmp/akita-swarm/s13-code-facts/crates/akita-schedules)
+   Compiling akita-config v0.1.0 (/private/tmp/akita-swarm/s13-code-facts/crates/akita-config)
+   Compiling akita-planner v0.1.0 (/private/tmp/akita-swarm/s13-code-facts/crates/akita-planner)
+    Finished `release` profile [optimized] target(s) in 11.60s
+exit=0

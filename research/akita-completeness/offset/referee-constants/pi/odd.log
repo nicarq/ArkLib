@@ -1,0 +1,5 @@
+K(h): 53 grid points; max relative difference original vs mine 3.92e-11; smallest ratio original/mine 0.999999999969
+cap 776,026,197, grid 160: odd bound 0.003845529; one position holding the whole cap 3.578542e-03
+cap 776,026,197, grid 640: odd bound 0.003643498; one position holding the whole cap 3.578542e-03
+cap 791,546,721, grid 160: odd bound 0.004673050; one position holding the whole cap 4.348610e-03
+cap 791,546,721, grid 640: odd bound 0.004427545; one position holding the whole cap 4.348610e-03

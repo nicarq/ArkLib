@@ -1,0 +1,4 @@
+L2 exact law, position-constant S_2 from work/cell_m8.bin: per-position sum 3.670315e-07, max coordinate 3.593096e-09 at k=90, max E z^2 105744.5
+expected out-of-range coordinates over 1024 positions 3.758403e-04 (+ later-cylinder charge 3.75e-08) ; rho_2 (proved) 8.561429e-03 ; ratio 0.0440
+./l2exact work/params/params_l3.txt work/cell_$c.bin  0.75s user 0.00s system 92% cpu 0.821 total
+exit 0

@@ -1,0 +1,11 @@
+input sparse posconst 0 E(S_2) 14336 max|packed| 16
+mode chain spec sparse n 20000 seed 1011 threads 12 filter_rate 0.7912
+chains 20000 fail_L2 0 fail_L3 1409 exh_L4 0 exh_L5 0 exh_T 0 completed 18591
+L2 mean_bad_coords 0.000e+00 mean_z2sq 3.4
+L3 reached 20000 mean_bad_coords 0.072700 sd 0.2682 max 2 any 0.070450
+S4 n 18591 mean 23490161 sd 54369 max 23727996 gt_E4star 0 meanH 1216309
+L4 attempts 37182 cap_fail 0 range_fail 0 admitted 37182 e5_gt_E5star 0 mean_ratio 1.00000 max_used 1
+S5 n 18591 mean 44402632 sd 149852 max 45020056 gt_E5star 0
+L5 attempts 37182 cap_fail 0 even_fail 9 odd_fail 0 admitted 37173 max_used 2
+ST n 18591 mean 34502697 sd 130715 max 35055912 gt_xT 0
+T attempts 37182 accepted 37182 max_payload_bits 166078 max_used 1

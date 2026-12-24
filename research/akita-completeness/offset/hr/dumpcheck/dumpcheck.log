@@ -1,0 +1,46 @@
+# packcheck: committed cells equal pack(logical cells), dump_dense_s0
+755712 5904 pack-match 5904 identity-match 0
+252416 1972 pack-match 1972 identity-match 0
+114688 896 pack-match 896 identity-match 0
+81152 634 pack-match 634 identity-match 0
+# cellstats S_3 (Z zero, B binary, T small top digits, H high-entropy digits), dump_dense_s0
+0-1: H
+2-2: T
+3-4: H
+5-5: T
+6-7: H
+8-8: T
+9-10: H
+11-11: T
+12-13: H
+14-14: T
+15-16: H
+17-17: T
+18-19: H
+20-20: T
+21-22: H
+23-23: T
+24-25: H
+26-26: T
+27-28: H
+29-29: T
+30-31: H
+32-32: T
+33-34: H
+35-35: T
+36-37: H
+38-38: T
+39-40: H
+41-41: T
+42-43: H
+44-44: T
+45-46: H
+47-47: T
+48-49: H
+50-50: T
+51-52: H
+53-53: T
+54-55: H
+56-56: T
+57-58: H
+59-59: T

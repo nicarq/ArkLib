@@ -1,0 +1,25 @@
+PASS honest A row (104^F'): sum c_i t*_i = A (G yhat - o)
+PASS honest fold row (103^F'): sum c_i e*_i = a^T (G yhat - o)
+PASS every committed response digit lies in A_{b_star}
+PASS siblings: z1 - z0 = G(yhat1 - yhat0), the offset cancels
+PASS siblings: ||z1 - z0||_inf <= Delta_f (78)
+PASS extraction recovers the honest block
+PASS extraction: A s* = G t_hat - u_t
+PASS extraction: a^T s* = G e_hat - u_e
+PASS shared offsets: certified difference envelope = Delta_f = 63
+PASS mismatched offsets: envelope = Delta_f + (b - 1) = 70
+PASS single response: envelope 39 = beta_fold + b/2 - 1 (77 plus offset), used by no instance
+PASS (87') holds in the toy: |I_t| * 7 * 7 = 784 < q/2
+PASS Prop 6.5': reconstruction from shifted limbs = sum (G yhat - o)^2 for adversarial digits
+INFO H1 rejection counts out of 400: z = 3 mod b -> 205, uniform z -> 54
+PASS H1: the unshifted claim bound block*(b/2)^2 rejects some honest F' proofs
+PASS overflow: |I_t| * 49 = 784 vs q'/2 = 515 violates (87')
+PASS overflow: true F_q claims lift to E_rec = 7707 = E_true - 3q' with E_true = 10800, so a cap S_max = E_rec passes
+PASS overflow: the claims also pass the code's magnitude check block*(b/2)^2
+PASS (120^F'): tau-batched (A o mod X^d+1)(alpha) = sum_j,k o_jk kappa_{A_rj,alpha}(k)
+PASS realization (b): sum_x m(x)(w(x) - u_bar(x)) = tau-batched (A(G yhat - o))(alpha)
+PASS A8-type hazard: the unreduced A(alpha) o(alpha) differs from the reduced target
+PASS late offset: the evaluated A row at alpha holds
+PASS late offset: while the ring A row is false
+PASS H2: z = 26 is admitted on [-36,27] but y = 29 is not, and dropping the carry recomposes -35
+all checks passed

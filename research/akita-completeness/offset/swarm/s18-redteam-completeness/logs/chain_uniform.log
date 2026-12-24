@@ -1,0 +1,11 @@
+input uniform posconst 0 E(S_2) 147877158 max|packed| 16
+mode chain spec uniform n 20000 seed 1008 threads 12 filter_rate 0.7912
+chains 20000 fail_L2 0 fail_L3 1439 exh_L4 0 exh_L5 0 exh_T 0 completed 18561
+L2 mean_bad_coords 0.000e+00 mean_z2sq 34976.7
+L3 reached 20000 mean_bad_coords 0.074250 sd 0.2712 max 3 any 0.071950
+S4 n 18561 mean 23498512 sd 54919 max 23741074 gt_E4star 0 meanH 1224786
+L4 attempts 37122 cap_fail 0 range_fail 0 admitted 37122 e5_gt_E5star 1 mean_ratio 0.99993 max_used 1
+S5 n 18561 mean 44402955 sd 150947 max 45056735 gt_E5star 1
+L5 attempts 37122 cap_fail 0 even_fail 3 odd_fail 0 admitted 37119 max_used 2
+ST n 18561 mean 34500974 sd 130968 max 34979333 gt_xT 0
+T attempts 37122 accepted 37122 max_payload_bits 166152 max_used 1

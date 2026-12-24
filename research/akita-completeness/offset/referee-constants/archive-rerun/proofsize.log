@@ -1,0 +1,85 @@
+== per level ==
+L0: rounds=26 opening_payload=256 stage1=1680 stage2=1248 next_outer=256 next_eval=16 eor=0 total=3456
+L1: rounds=22 opening_payload=256 stage1=2160 stage2=1056 next_outer=256 next_eval=16 eor=0 total=3744
+L2: rounds=20 opening_payload=256 stage1=1968 stage2=960 next_outer=256 next_eval=16 eor=720 total=4176
+L3: rounds=18 opening_payload=256 stage1=2384 stage2=864 next_outer=1536 next_eval=16 eor=656 total=5712
+L4: rounds=17 opening_payload=1024 stage1=3600 stage2=816 next_outer=1536 next_eval=16 eor=592 total=7584
+L5: rounds=17 opening_payload=1024 stage1=3408 stage2=816 next_outer=0 next_eval=16 eor=560 total=5824
+
+== totals ==
+nonterminal fixed bytes 30496
+terminal EOR bytes 560
+terminal: field elements 18432 framing 68 Rice planner estimate 22644 Rice scheduled cap 24576
+terminal planner bytes 41144 terminal max bytes 43076
+nonce max bytes 1031
+catalog estimate (fixed + terminal planner + nonces) = 73231  catalog says 73231 -> MATCH
+parser bound (fixed + terminal max + nonces) = 75163
+Rice quotient room at the cap: unary bits available 49152 ; bound on quotient sum 33694
+
+== proof-of-work sites ==
+response-search nonces (12 bits): 7
+proof-of-work sites with a nonzero target: 505  with zero target: 0
+ level 0: 58 sites; target bits -> count {1: 2, 2: 26, 3: 27, 5: 1, 10: 1, 12: 1}; nonce bytes 120
+ level 1: 73 sites; target bits -> count {1: 3, 2: 44, 3: 23, 5: 1, 6: 1, 12: 1}; nonce bytes 149
+ level 2: 88 sites; target bits -> count {1: 3, 2: 61, 3: 21, 4: 1, 5: 1, 8: 1}; nonce bytes 179
+ level 3: 80 sites; target bits -> count {1: 2, 2: 38, 3: 38, 5: 1, 8: 1}; nonce bytes 163
+ level 4: 95 sites; target bits -> count {1: 3, 2: 52, 3: 37, 5: 2, 8: 1}; nonce bytes 193
+ level 5: 94 sites; target bits -> count {1: 3, 2: 51, 3: 37, 4: 1, 5: 1, 8: 1}; nonce bytes 191
+ level 6: 17 sites; target bits -> count {2: 16, 3: 1}; nonce bytes 36
+   (0, 'FoldChallengeWork set=2^128 challenges=1024', 1024, 10, 17)
+   (0, 'RingSwitchAlpha', 4095, 12, 19)
+   (0, 'Tau0Point', 26, 5, 12)
+   (0, 'Tau1Point rows=15', 4, 3, 10)
+   (0, 'CompressionBinary', 1, 1, 8)
+   (0, 'Stage2Batch', 1, 1, 8)
+   (1, 'FoldChallengeWork set=2^129 challenges=110', 110, 6, 13)
+   (1, 'RingSwitchAlpha', 4095, 12, 19)
+   (1, 'Tau0Point', 22, 5, 12)
+   (1, 'Tau1Point rows=11', 4, 3, 10)
+   (1, 'Stage1InterstageBatch 0', 1, 1, 8)
+   (1, 'CompressionBinary', 1, 1, 8)
+   (1, 'Stage2Batch', 1, 1, 8)
+   (2, 'ExtensionOpeningPoint', 2, 2, 9)
+   (2, 'FoldChallengeWork set=2^129 challenges=30', 30, 4, 11)
+   (2, 'RingSwitchAlpha', 255, 8, 15)
+   (2, 'Tau0Point', 20, 5, 12)
+   (2, 'Tau1Point rows=19', 5, 3, 10)
+   (2, 'Stage1InterstageBatch 0', 1, 1, 8)
+   (2, 'CompressionBinary', 1, 1, 8)
+   (2, 'Stage2Batch', 1, 1, 8)
+   (3, 'ExtensionOpeningPoint', 2, 2, 9)
+   (3, 'FoldChallengeWork set=2^129 challenges=12', 12, 3, 10)
+   (3, 'RingSwitchAlpha', 255, 8, 15)
+   (3, 'Tau0Point', 18, 5, 12)
+   (3, 'Tau1Point rows=17', 5, 3, 10)
+   (3, 'Stage1InterstageBatch 0', 3, 2, 9)
+   (3, 'CompressionBinary', 1, 1, 8)
+   (3, 'Stage2Batch', 1, 1, 8)
+   (4, 'ExtensionOpeningPoint', 2, 2, 9)
+   (4, 'FoldChallengeWork set=2^128 challenges=8', 8, 3, 10)
+   (4, 'RingSwitchAlpha', 255, 8, 15)
+   (4, 'Tau0Point', 17, 5, 12)
+   (4, 'Tau1Point rows=13', 4, 3, 10)
+   (4, 'Stage1InterstageBatch 0', 1, 1, 8)
+   (4, 'Stage1InterstageBatch 1', 7, 3, 10)
+   (4, 'L2SubclaimBatch', 23, 5, 12)
+   (4, 'L2NormMerge', 1, 1, 8)
+   (4, 'L2VirtualBatch', 2, 2, 9)
+   (4, 'Stage2Batch', 1, 1, 8)
+   (5, 'ExtensionOpeningPoint', 2, 2, 9)
+   (5, 'FoldChallengeWork set=2^128 challenges=7', 7, 3, 10)
+   (5, 'RingSwitchAlpha', 255, 8, 15)
+   (5, 'Tau0Point', 17, 5, 12)
+   (5, 'Tau1Point rows=14', 4, 3, 10)
+   (5, 'Stage1InterstageBatch 0', 1, 1, 8)
+   (5, 'Stage1InterstageBatch 1', 7, 3, 10)
+   (5, 'L2SubclaimBatch', 11, 4, 11)
+   (5, 'L2NormMerge', 1, 1, 8)
+   (5, 'L2VirtualBatch', 2, 2, 9)
+   (5, 'Stage2Batch', 1, 1, 8)
+   (6, 'ExtensionOpeningPoint', 2, 2, 9)
+   (6, 'FoldChallengeWork set=2^128 challenges=5', 5, 3, 10)
+largest single-site honest failure probability: 2.5323245213764615e-56 = 2^-184.69
+union over 505 sites, each run once: <= 2^-175.71
+counting the 7 fold-challenge sites 4096 times each: 29170 runs: <= 2^-169.83
+tensor terms of (155): receivers L2..L5 and T, one group each, kappa + m_max = [22, 20, 18, 17, 17] sum/q^4 = 2^-121.45

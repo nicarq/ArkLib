@@ -1,0 +1,533 @@
+layout groups=1 total_polys=1 requires_row_batch_challenge=false
+root opening_method=SubringCoefficientPacking { challenge_subring_dimension: 64 } recursive_folds=5
+L1 opening_method=SubringCoefficientPacking { challenge_subring_dimension: 128 } setup_prefix=false
+L2 opening_method=EvaluationTrace setup_prefix=false
+L3 opening_method=EvaluationTrace setup_prefix=false
+L4 opening_method=EvaluationTrace setup_prefix=false
+L5 opening_method=EvaluationTrace setup_prefix=false
+config_plan_equals_planner_plan=true
+runs=519 expanded_query_count=1715 total_nonce_bits=4878 nonce_max_bytes=1031
+0	FoldResponse { level: 0 }	kind=FoldResponse	mult=1	grind_bits=0	nonce_bits=12	loss=0
+1	FoldChallengeWork { level: 0 }	kind=FoldChallengeWork	mult=1	grind_bits=10	nonce_bits=17	loss=1024
+2	FoldChallengeGroup { level: 0, group: 0 }	kind=FoldChallengeGroup	mult=1025	grind_bits=0	nonce_bits=0	loss=0
+3	RingSwitchAlpha { level: 0 }	kind=ProofOfWork	mult=1	grind_bits=12	nonce_bits=19	loss=4095
+4	Tau0Point { level: 0 }	kind=ProofOfWork	mult=1	grind_bits=5	nonce_bits=12	loss=26
+5	Tau1Point { level: 0 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=4
+6	SumcheckRound { protocol: Stage1, level: 0, stage: 0, round: 0 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+7	SumcheckRound { protocol: Stage1, level: 0, stage: 0, round: 1 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+8	SumcheckRound { protocol: Stage1, level: 0, stage: 0, round: 2 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+9	SumcheckRound { protocol: Stage1, level: 0, stage: 0, round: 3 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+10	SumcheckRound { protocol: Stage1, level: 0, stage: 0, round: 4 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+11	SumcheckRound { protocol: Stage1, level: 0, stage: 0, round: 5 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+12	SumcheckRound { protocol: Stage1, level: 0, stage: 0, round: 6 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+13	SumcheckRound { protocol: Stage1, level: 0, stage: 0, round: 7 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+14	SumcheckRound { protocol: Stage1, level: 0, stage: 0, round: 8 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+15	SumcheckRound { protocol: Stage1, level: 0, stage: 0, round: 9 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+16	SumcheckRound { protocol: Stage1, level: 0, stage: 0, round: 10 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+17	SumcheckRound { protocol: Stage1, level: 0, stage: 0, round: 11 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+18	SumcheckRound { protocol: Stage1, level: 0, stage: 0, round: 12 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+19	SumcheckRound { protocol: Stage1, level: 0, stage: 0, round: 13 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+20	SumcheckRound { protocol: Stage1, level: 0, stage: 0, round: 14 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+21	SumcheckRound { protocol: Stage1, level: 0, stage: 0, round: 15 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+22	SumcheckRound { protocol: Stage1, level: 0, stage: 0, round: 16 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+23	SumcheckRound { protocol: Stage1, level: 0, stage: 0, round: 17 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+24	SumcheckRound { protocol: Stage1, level: 0, stage: 0, round: 18 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+25	SumcheckRound { protocol: Stage1, level: 0, stage: 0, round: 19 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+26	SumcheckRound { protocol: Stage1, level: 0, stage: 0, round: 20 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+27	SumcheckRound { protocol: Stage1, level: 0, stage: 0, round: 21 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+28	SumcheckRound { protocol: Stage1, level: 0, stage: 0, round: 22 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+29	SumcheckRound { protocol: Stage1, level: 0, stage: 0, round: 23 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+30	SumcheckRound { protocol: Stage1, level: 0, stage: 0, round: 24 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+31	SumcheckRound { protocol: Stage1, level: 0, stage: 0, round: 25 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+32	CompressionBinary { level: 0 }	kind=ProofOfWork	mult=1	grind_bits=1	nonce_bits=8	loss=1
+33	Stage2Batch { level: 0 }	kind=ProofOfWork	mult=1	grind_bits=1	nonce_bits=8	loss=1
+34	SumcheckRound { protocol: Stage2, level: 0, stage: 0, round: 0 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+35	SumcheckRound { protocol: Stage2, level: 0, stage: 0, round: 1 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+36	SumcheckRound { protocol: Stage2, level: 0, stage: 0, round: 2 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+37	SumcheckRound { protocol: Stage2, level: 0, stage: 0, round: 3 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+38	SumcheckRound { protocol: Stage2, level: 0, stage: 0, round: 4 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+39	SumcheckRound { protocol: Stage2, level: 0, stage: 0, round: 5 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+40	SumcheckRound { protocol: Stage2, level: 0, stage: 0, round: 6 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+41	SumcheckRound { protocol: Stage2, level: 0, stage: 0, round: 7 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+42	SumcheckRound { protocol: Stage2, level: 0, stage: 0, round: 8 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+43	SumcheckRound { protocol: Stage2, level: 0, stage: 0, round: 9 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+44	SumcheckRound { protocol: Stage2, level: 0, stage: 0, round: 10 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+45	SumcheckRound { protocol: Stage2, level: 0, stage: 0, round: 11 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+46	SumcheckRound { protocol: Stage2, level: 0, stage: 0, round: 12 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+47	SumcheckRound { protocol: Stage2, level: 0, stage: 0, round: 13 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+48	SumcheckRound { protocol: Stage2, level: 0, stage: 0, round: 14 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+49	SumcheckRound { protocol: Stage2, level: 0, stage: 0, round: 15 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+50	SumcheckRound { protocol: Stage2, level: 0, stage: 0, round: 16 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+51	SumcheckRound { protocol: Stage2, level: 0, stage: 0, round: 17 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+52	SumcheckRound { protocol: Stage2, level: 0, stage: 0, round: 18 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+53	SumcheckRound { protocol: Stage2, level: 0, stage: 0, round: 19 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+54	SumcheckRound { protocol: Stage2, level: 0, stage: 0, round: 20 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+55	SumcheckRound { protocol: Stage2, level: 0, stage: 0, round: 21 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+56	SumcheckRound { protocol: Stage2, level: 0, stage: 0, round: 22 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+57	SumcheckRound { protocol: Stage2, level: 0, stage: 0, round: 23 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+58	SumcheckRound { protocol: Stage2, level: 0, stage: 0, round: 24 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+59	SumcheckRound { protocol: Stage2, level: 0, stage: 0, round: 25 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+60	FoldResponse { level: 1 }	kind=FoldResponse	mult=1	grind_bits=0	nonce_bits=12	loss=0
+61	FoldChallengeWork { level: 1 }	kind=FoldChallengeWork	mult=1	grind_bits=6	nonce_bits=13	loss=110
+62	FoldChallengeGroup { level: 1, group: 0 }	kind=FoldChallengeGroup	mult=111	grind_bits=0	nonce_bits=0	loss=0
+63	RingSwitchAlpha { level: 1 }	kind=ProofOfWork	mult=1	grind_bits=12	nonce_bits=19	loss=4095
+64	Tau0Point { level: 1 }	kind=ProofOfWork	mult=1	grind_bits=5	nonce_bits=12	loss=22
+65	Tau1Point { level: 1 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=4
+66	SumcheckRound { protocol: Stage1, level: 1, stage: 0, round: 0 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+67	SumcheckRound { protocol: Stage1, level: 1, stage: 0, round: 1 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+68	SumcheckRound { protocol: Stage1, level: 1, stage: 0, round: 2 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+69	SumcheckRound { protocol: Stage1, level: 1, stage: 0, round: 3 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+70	SumcheckRound { protocol: Stage1, level: 1, stage: 0, round: 4 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+71	SumcheckRound { protocol: Stage1, level: 1, stage: 0, round: 5 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+72	SumcheckRound { protocol: Stage1, level: 1, stage: 0, round: 6 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+73	SumcheckRound { protocol: Stage1, level: 1, stage: 0, round: 7 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+74	SumcheckRound { protocol: Stage1, level: 1, stage: 0, round: 8 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+75	SumcheckRound { protocol: Stage1, level: 1, stage: 0, round: 9 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+76	SumcheckRound { protocol: Stage1, level: 1, stage: 0, round: 10 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+77	SumcheckRound { protocol: Stage1, level: 1, stage: 0, round: 11 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+78	SumcheckRound { protocol: Stage1, level: 1, stage: 0, round: 12 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+79	SumcheckRound { protocol: Stage1, level: 1, stage: 0, round: 13 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+80	SumcheckRound { protocol: Stage1, level: 1, stage: 0, round: 14 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+81	SumcheckRound { protocol: Stage1, level: 1, stage: 0, round: 15 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+82	SumcheckRound { protocol: Stage1, level: 1, stage: 0, round: 16 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+83	SumcheckRound { protocol: Stage1, level: 1, stage: 0, round: 17 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+84	SumcheckRound { protocol: Stage1, level: 1, stage: 0, round: 18 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+85	SumcheckRound { protocol: Stage1, level: 1, stage: 0, round: 19 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+86	SumcheckRound { protocol: Stage1, level: 1, stage: 0, round: 20 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+87	SumcheckRound { protocol: Stage1, level: 1, stage: 0, round: 21 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+88	Stage1InterstageBatch { level: 1, stage: 0 }	kind=ProofOfWork	mult=1	grind_bits=1	nonce_bits=8	loss=1
+89	SumcheckRound { protocol: Stage1, level: 1, stage: 1, round: 0 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+90	SumcheckRound { protocol: Stage1, level: 1, stage: 1, round: 1 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+91	SumcheckRound { protocol: Stage1, level: 1, stage: 1, round: 2 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+92	SumcheckRound { protocol: Stage1, level: 1, stage: 1, round: 3 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+93	SumcheckRound { protocol: Stage1, level: 1, stage: 1, round: 4 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+94	SumcheckRound { protocol: Stage1, level: 1, stage: 1, round: 5 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+95	SumcheckRound { protocol: Stage1, level: 1, stage: 1, round: 6 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+96	SumcheckRound { protocol: Stage1, level: 1, stage: 1, round: 7 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+97	SumcheckRound { protocol: Stage1, level: 1, stage: 1, round: 8 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+98	SumcheckRound { protocol: Stage1, level: 1, stage: 1, round: 9 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+99	SumcheckRound { protocol: Stage1, level: 1, stage: 1, round: 10 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+100	SumcheckRound { protocol: Stage1, level: 1, stage: 1, round: 11 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+101	SumcheckRound { protocol: Stage1, level: 1, stage: 1, round: 12 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+102	SumcheckRound { protocol: Stage1, level: 1, stage: 1, round: 13 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+103	SumcheckRound { protocol: Stage1, level: 1, stage: 1, round: 14 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+104	SumcheckRound { protocol: Stage1, level: 1, stage: 1, round: 15 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+105	SumcheckRound { protocol: Stage1, level: 1, stage: 1, round: 16 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+106	SumcheckRound { protocol: Stage1, level: 1, stage: 1, round: 17 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+107	SumcheckRound { protocol: Stage1, level: 1, stage: 1, round: 18 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+108	SumcheckRound { protocol: Stage1, level: 1, stage: 1, round: 19 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+109	SumcheckRound { protocol: Stage1, level: 1, stage: 1, round: 20 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+110	SumcheckRound { protocol: Stage1, level: 1, stage: 1, round: 21 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+111	CompressionBinary { level: 1 }	kind=ProofOfWork	mult=1	grind_bits=1	nonce_bits=8	loss=1
+112	Stage2Batch { level: 1 }	kind=ProofOfWork	mult=1	grind_bits=1	nonce_bits=8	loss=1
+113	SumcheckRound { protocol: Stage2, level: 1, stage: 0, round: 0 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+114	SumcheckRound { protocol: Stage2, level: 1, stage: 0, round: 1 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+115	SumcheckRound { protocol: Stage2, level: 1, stage: 0, round: 2 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+116	SumcheckRound { protocol: Stage2, level: 1, stage: 0, round: 3 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+117	SumcheckRound { protocol: Stage2, level: 1, stage: 0, round: 4 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+118	SumcheckRound { protocol: Stage2, level: 1, stage: 0, round: 5 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+119	SumcheckRound { protocol: Stage2, level: 1, stage: 0, round: 6 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+120	SumcheckRound { protocol: Stage2, level: 1, stage: 0, round: 7 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+121	SumcheckRound { protocol: Stage2, level: 1, stage: 0, round: 8 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+122	SumcheckRound { protocol: Stage2, level: 1, stage: 0, round: 9 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+123	SumcheckRound { protocol: Stage2, level: 1, stage: 0, round: 10 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+124	SumcheckRound { protocol: Stage2, level: 1, stage: 0, round: 11 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+125	SumcheckRound { protocol: Stage2, level: 1, stage: 0, round: 12 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+126	SumcheckRound { protocol: Stage2, level: 1, stage: 0, round: 13 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+127	SumcheckRound { protocol: Stage2, level: 1, stage: 0, round: 14 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+128	SumcheckRound { protocol: Stage2, level: 1, stage: 0, round: 15 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+129	SumcheckRound { protocol: Stage2, level: 1, stage: 0, round: 16 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+130	SumcheckRound { protocol: Stage2, level: 1, stage: 0, round: 17 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+131	SumcheckRound { protocol: Stage2, level: 1, stage: 0, round: 18 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+132	SumcheckRound { protocol: Stage2, level: 1, stage: 0, round: 19 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+133	SumcheckRound { protocol: Stage2, level: 1, stage: 0, round: 20 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+134	SumcheckRound { protocol: Stage2, level: 1, stage: 0, round: 21 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+135	ExtensionOpeningPoint { level: 2 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+136	SumcheckRound { protocol: ExtensionOpeningReduction, level: 2, stage: 0, round: 0 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+137	SumcheckRound { protocol: ExtensionOpeningReduction, level: 2, stage: 0, round: 1 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+138	SumcheckRound { protocol: ExtensionOpeningReduction, level: 2, stage: 0, round: 2 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+139	SumcheckRound { protocol: ExtensionOpeningReduction, level: 2, stage: 0, round: 3 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+140	SumcheckRound { protocol: ExtensionOpeningReduction, level: 2, stage: 0, round: 4 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+141	SumcheckRound { protocol: ExtensionOpeningReduction, level: 2, stage: 0, round: 5 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+142	SumcheckRound { protocol: ExtensionOpeningReduction, level: 2, stage: 0, round: 6 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+143	SumcheckRound { protocol: ExtensionOpeningReduction, level: 2, stage: 0, round: 7 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+144	SumcheckRound { protocol: ExtensionOpeningReduction, level: 2, stage: 0, round: 8 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+145	SumcheckRound { protocol: ExtensionOpeningReduction, level: 2, stage: 0, round: 9 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+146	SumcheckRound { protocol: ExtensionOpeningReduction, level: 2, stage: 0, round: 10 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+147	SumcheckRound { protocol: ExtensionOpeningReduction, level: 2, stage: 0, round: 11 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+148	SumcheckRound { protocol: ExtensionOpeningReduction, level: 2, stage: 0, round: 12 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+149	SumcheckRound { protocol: ExtensionOpeningReduction, level: 2, stage: 0, round: 13 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+150	SumcheckRound { protocol: ExtensionOpeningReduction, level: 2, stage: 0, round: 14 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+151	SumcheckRound { protocol: ExtensionOpeningReduction, level: 2, stage: 0, round: 15 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+152	SumcheckRound { protocol: ExtensionOpeningReduction, level: 2, stage: 0, round: 16 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+153	SumcheckRound { protocol: ExtensionOpeningReduction, level: 2, stage: 0, round: 17 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+154	SumcheckRound { protocol: ExtensionOpeningReduction, level: 2, stage: 0, round: 18 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+155	SumcheckRound { protocol: ExtensionOpeningReduction, level: 2, stage: 0, round: 19 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+156	FoldResponse { level: 2 }	kind=FoldResponse	mult=1	grind_bits=0	nonce_bits=12	loss=0
+157	FoldChallengeWork { level: 2 }	kind=FoldChallengeWork	mult=1	grind_bits=4	nonce_bits=11	loss=30
+158	FoldChallengeGroup { level: 2, group: 0 }	kind=FoldChallengeGroup	mult=31	grind_bits=0	nonce_bits=0	loss=0
+159	RingSwitchAlpha { level: 2 }	kind=ProofOfWork	mult=1	grind_bits=8	nonce_bits=15	loss=255
+160	Tau0Point { level: 2 }	kind=ProofOfWork	mult=1	grind_bits=5	nonce_bits=12	loss=20
+161	Tau1Point { level: 2 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+162	SumcheckRound { protocol: Stage1, level: 2, stage: 0, round: 0 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+163	SumcheckRound { protocol: Stage1, level: 2, stage: 0, round: 1 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+164	SumcheckRound { protocol: Stage1, level: 2, stage: 0, round: 2 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+165	SumcheckRound { protocol: Stage1, level: 2, stage: 0, round: 3 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+166	SumcheckRound { protocol: Stage1, level: 2, stage: 0, round: 4 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+167	SumcheckRound { protocol: Stage1, level: 2, stage: 0, round: 5 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+168	SumcheckRound { protocol: Stage1, level: 2, stage: 0, round: 6 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+169	SumcheckRound { protocol: Stage1, level: 2, stage: 0, round: 7 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+170	SumcheckRound { protocol: Stage1, level: 2, stage: 0, round: 8 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+171	SumcheckRound { protocol: Stage1, level: 2, stage: 0, round: 9 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+172	SumcheckRound { protocol: Stage1, level: 2, stage: 0, round: 10 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+173	SumcheckRound { protocol: Stage1, level: 2, stage: 0, round: 11 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+174	SumcheckRound { protocol: Stage1, level: 2, stage: 0, round: 12 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+175	SumcheckRound { protocol: Stage1, level: 2, stage: 0, round: 13 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+176	SumcheckRound { protocol: Stage1, level: 2, stage: 0, round: 14 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+177	SumcheckRound { protocol: Stage1, level: 2, stage: 0, round: 15 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+178	SumcheckRound { protocol: Stage1, level: 2, stage: 0, round: 16 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+179	SumcheckRound { protocol: Stage1, level: 2, stage: 0, round: 17 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+180	SumcheckRound { protocol: Stage1, level: 2, stage: 0, round: 18 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+181	SumcheckRound { protocol: Stage1, level: 2, stage: 0, round: 19 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+182	Stage1InterstageBatch { level: 2, stage: 0 }	kind=ProofOfWork	mult=1	grind_bits=1	nonce_bits=8	loss=1
+183	SumcheckRound { protocol: Stage1, level: 2, stage: 1, round: 0 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+184	SumcheckRound { protocol: Stage1, level: 2, stage: 1, round: 1 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+185	SumcheckRound { protocol: Stage1, level: 2, stage: 1, round: 2 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+186	SumcheckRound { protocol: Stage1, level: 2, stage: 1, round: 3 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+187	SumcheckRound { protocol: Stage1, level: 2, stage: 1, round: 4 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+188	SumcheckRound { protocol: Stage1, level: 2, stage: 1, round: 5 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+189	SumcheckRound { protocol: Stage1, level: 2, stage: 1, round: 6 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+190	SumcheckRound { protocol: Stage1, level: 2, stage: 1, round: 7 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+191	SumcheckRound { protocol: Stage1, level: 2, stage: 1, round: 8 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+192	SumcheckRound { protocol: Stage1, level: 2, stage: 1, round: 9 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+193	SumcheckRound { protocol: Stage1, level: 2, stage: 1, round: 10 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+194	SumcheckRound { protocol: Stage1, level: 2, stage: 1, round: 11 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+195	SumcheckRound { protocol: Stage1, level: 2, stage: 1, round: 12 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+196	SumcheckRound { protocol: Stage1, level: 2, stage: 1, round: 13 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+197	SumcheckRound { protocol: Stage1, level: 2, stage: 1, round: 14 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+198	SumcheckRound { protocol: Stage1, level: 2, stage: 1, round: 15 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+199	SumcheckRound { protocol: Stage1, level: 2, stage: 1, round: 16 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+200	SumcheckRound { protocol: Stage1, level: 2, stage: 1, round: 17 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+201	SumcheckRound { protocol: Stage1, level: 2, stage: 1, round: 18 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+202	SumcheckRound { protocol: Stage1, level: 2, stage: 1, round: 19 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+203	CompressionBinary { level: 2 }	kind=ProofOfWork	mult=1	grind_bits=1	nonce_bits=8	loss=1
+204	Stage2Batch { level: 2 }	kind=ProofOfWork	mult=1	grind_bits=1	nonce_bits=8	loss=1
+205	SumcheckRound { protocol: Stage2, level: 2, stage: 0, round: 0 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+206	SumcheckRound { protocol: Stage2, level: 2, stage: 0, round: 1 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+207	SumcheckRound { protocol: Stage2, level: 2, stage: 0, round: 2 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+208	SumcheckRound { protocol: Stage2, level: 2, stage: 0, round: 3 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+209	SumcheckRound { protocol: Stage2, level: 2, stage: 0, round: 4 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+210	SumcheckRound { protocol: Stage2, level: 2, stage: 0, round: 5 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+211	SumcheckRound { protocol: Stage2, level: 2, stage: 0, round: 6 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+212	SumcheckRound { protocol: Stage2, level: 2, stage: 0, round: 7 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+213	SumcheckRound { protocol: Stage2, level: 2, stage: 0, round: 8 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+214	SumcheckRound { protocol: Stage2, level: 2, stage: 0, round: 9 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+215	SumcheckRound { protocol: Stage2, level: 2, stage: 0, round: 10 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+216	SumcheckRound { protocol: Stage2, level: 2, stage: 0, round: 11 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+217	SumcheckRound { protocol: Stage2, level: 2, stage: 0, round: 12 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+218	SumcheckRound { protocol: Stage2, level: 2, stage: 0, round: 13 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+219	SumcheckRound { protocol: Stage2, level: 2, stage: 0, round: 14 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+220	SumcheckRound { protocol: Stage2, level: 2, stage: 0, round: 15 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+221	SumcheckRound { protocol: Stage2, level: 2, stage: 0, round: 16 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+222	SumcheckRound { protocol: Stage2, level: 2, stage: 0, round: 17 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+223	SumcheckRound { protocol: Stage2, level: 2, stage: 0, round: 18 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+224	SumcheckRound { protocol: Stage2, level: 2, stage: 0, round: 19 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+225	ExtensionOpeningPoint { level: 3 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+226	SumcheckRound { protocol: ExtensionOpeningReduction, level: 3, stage: 0, round: 0 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+227	SumcheckRound { protocol: ExtensionOpeningReduction, level: 3, stage: 0, round: 1 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+228	SumcheckRound { protocol: ExtensionOpeningReduction, level: 3, stage: 0, round: 2 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+229	SumcheckRound { protocol: ExtensionOpeningReduction, level: 3, stage: 0, round: 3 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+230	SumcheckRound { protocol: ExtensionOpeningReduction, level: 3, stage: 0, round: 4 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+231	SumcheckRound { protocol: ExtensionOpeningReduction, level: 3, stage: 0, round: 5 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+232	SumcheckRound { protocol: ExtensionOpeningReduction, level: 3, stage: 0, round: 6 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+233	SumcheckRound { protocol: ExtensionOpeningReduction, level: 3, stage: 0, round: 7 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+234	SumcheckRound { protocol: ExtensionOpeningReduction, level: 3, stage: 0, round: 8 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+235	SumcheckRound { protocol: ExtensionOpeningReduction, level: 3, stage: 0, round: 9 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+236	SumcheckRound { protocol: ExtensionOpeningReduction, level: 3, stage: 0, round: 10 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+237	SumcheckRound { protocol: ExtensionOpeningReduction, level: 3, stage: 0, round: 11 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+238	SumcheckRound { protocol: ExtensionOpeningReduction, level: 3, stage: 0, round: 12 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+239	SumcheckRound { protocol: ExtensionOpeningReduction, level: 3, stage: 0, round: 13 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+240	SumcheckRound { protocol: ExtensionOpeningReduction, level: 3, stage: 0, round: 14 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+241	SumcheckRound { protocol: ExtensionOpeningReduction, level: 3, stage: 0, round: 15 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+242	SumcheckRound { protocol: ExtensionOpeningReduction, level: 3, stage: 0, round: 16 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+243	SumcheckRound { protocol: ExtensionOpeningReduction, level: 3, stage: 0, round: 17 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+244	FoldResponse { level: 3 }	kind=FoldResponse	mult=1	grind_bits=0	nonce_bits=12	loss=0
+245	FoldChallengeWork { level: 3 }	kind=FoldChallengeWork	mult=1	grind_bits=3	nonce_bits=10	loss=12
+246	FoldChallengeGroup { level: 3, group: 0 }	kind=FoldChallengeGroup	mult=13	grind_bits=0	nonce_bits=0	loss=0
+247	RingSwitchAlpha { level: 3 }	kind=ProofOfWork	mult=1	grind_bits=8	nonce_bits=15	loss=255
+248	Tau0Point { level: 3 }	kind=ProofOfWork	mult=1	grind_bits=5	nonce_bits=12	loss=18
+249	Tau1Point { level: 3 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+250	SumcheckRound { protocol: Stage1, level: 3, stage: 0, round: 0 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+251	SumcheckRound { protocol: Stage1, level: 3, stage: 0, round: 1 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+252	SumcheckRound { protocol: Stage1, level: 3, stage: 0, round: 2 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+253	SumcheckRound { protocol: Stage1, level: 3, stage: 0, round: 3 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+254	SumcheckRound { protocol: Stage1, level: 3, stage: 0, round: 4 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+255	SumcheckRound { protocol: Stage1, level: 3, stage: 0, round: 5 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+256	SumcheckRound { protocol: Stage1, level: 3, stage: 0, round: 6 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+257	SumcheckRound { protocol: Stage1, level: 3, stage: 0, round: 7 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+258	SumcheckRound { protocol: Stage1, level: 3, stage: 0, round: 8 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+259	SumcheckRound { protocol: Stage1, level: 3, stage: 0, round: 9 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+260	SumcheckRound { protocol: Stage1, level: 3, stage: 0, round: 10 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+261	SumcheckRound { protocol: Stage1, level: 3, stage: 0, round: 11 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+262	SumcheckRound { protocol: Stage1, level: 3, stage: 0, round: 12 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+263	SumcheckRound { protocol: Stage1, level: 3, stage: 0, round: 13 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+264	SumcheckRound { protocol: Stage1, level: 3, stage: 0, round: 14 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+265	SumcheckRound { protocol: Stage1, level: 3, stage: 0, round: 15 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+266	SumcheckRound { protocol: Stage1, level: 3, stage: 0, round: 16 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+267	SumcheckRound { protocol: Stage1, level: 3, stage: 0, round: 17 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+268	Stage1InterstageBatch { level: 3, stage: 0 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+269	SumcheckRound { protocol: Stage1, level: 3, stage: 1, round: 0 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+270	SumcheckRound { protocol: Stage1, level: 3, stage: 1, round: 1 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+271	SumcheckRound { protocol: Stage1, level: 3, stage: 1, round: 2 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+272	SumcheckRound { protocol: Stage1, level: 3, stage: 1, round: 3 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+273	SumcheckRound { protocol: Stage1, level: 3, stage: 1, round: 4 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+274	SumcheckRound { protocol: Stage1, level: 3, stage: 1, round: 5 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+275	SumcheckRound { protocol: Stage1, level: 3, stage: 1, round: 6 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+276	SumcheckRound { protocol: Stage1, level: 3, stage: 1, round: 7 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+277	SumcheckRound { protocol: Stage1, level: 3, stage: 1, round: 8 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+278	SumcheckRound { protocol: Stage1, level: 3, stage: 1, round: 9 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+279	SumcheckRound { protocol: Stage1, level: 3, stage: 1, round: 10 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+280	SumcheckRound { protocol: Stage1, level: 3, stage: 1, round: 11 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+281	SumcheckRound { protocol: Stage1, level: 3, stage: 1, round: 12 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+282	SumcheckRound { protocol: Stage1, level: 3, stage: 1, round: 13 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+283	SumcheckRound { protocol: Stage1, level: 3, stage: 1, round: 14 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+284	SumcheckRound { protocol: Stage1, level: 3, stage: 1, round: 15 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+285	SumcheckRound { protocol: Stage1, level: 3, stage: 1, round: 16 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+286	SumcheckRound { protocol: Stage1, level: 3, stage: 1, round: 17 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+287	CompressionBinary { level: 3 }	kind=ProofOfWork	mult=1	grind_bits=1	nonce_bits=8	loss=1
+288	Stage2Batch { level: 3 }	kind=ProofOfWork	mult=1	grind_bits=1	nonce_bits=8	loss=1
+289	SumcheckRound { protocol: Stage2, level: 3, stage: 0, round: 0 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+290	SumcheckRound { protocol: Stage2, level: 3, stage: 0, round: 1 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+291	SumcheckRound { protocol: Stage2, level: 3, stage: 0, round: 2 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+292	SumcheckRound { protocol: Stage2, level: 3, stage: 0, round: 3 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+293	SumcheckRound { protocol: Stage2, level: 3, stage: 0, round: 4 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+294	SumcheckRound { protocol: Stage2, level: 3, stage: 0, round: 5 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+295	SumcheckRound { protocol: Stage2, level: 3, stage: 0, round: 6 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+296	SumcheckRound { protocol: Stage2, level: 3, stage: 0, round: 7 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+297	SumcheckRound { protocol: Stage2, level: 3, stage: 0, round: 8 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+298	SumcheckRound { protocol: Stage2, level: 3, stage: 0, round: 9 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+299	SumcheckRound { protocol: Stage2, level: 3, stage: 0, round: 10 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+300	SumcheckRound { protocol: Stage2, level: 3, stage: 0, round: 11 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+301	SumcheckRound { protocol: Stage2, level: 3, stage: 0, round: 12 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+302	SumcheckRound { protocol: Stage2, level: 3, stage: 0, round: 13 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+303	SumcheckRound { protocol: Stage2, level: 3, stage: 0, round: 14 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+304	SumcheckRound { protocol: Stage2, level: 3, stage: 0, round: 15 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+305	SumcheckRound { protocol: Stage2, level: 3, stage: 0, round: 16 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+306	SumcheckRound { protocol: Stage2, level: 3, stage: 0, round: 17 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+307	ExtensionOpeningPoint { level: 4 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+308	SumcheckRound { protocol: ExtensionOpeningReduction, level: 4, stage: 0, round: 0 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+309	SumcheckRound { protocol: ExtensionOpeningReduction, level: 4, stage: 0, round: 1 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+310	SumcheckRound { protocol: ExtensionOpeningReduction, level: 4, stage: 0, round: 2 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+311	SumcheckRound { protocol: ExtensionOpeningReduction, level: 4, stage: 0, round: 3 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+312	SumcheckRound { protocol: ExtensionOpeningReduction, level: 4, stage: 0, round: 4 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+313	SumcheckRound { protocol: ExtensionOpeningReduction, level: 4, stage: 0, round: 5 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+314	SumcheckRound { protocol: ExtensionOpeningReduction, level: 4, stage: 0, round: 6 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+315	SumcheckRound { protocol: ExtensionOpeningReduction, level: 4, stage: 0, round: 7 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+316	SumcheckRound { protocol: ExtensionOpeningReduction, level: 4, stage: 0, round: 8 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+317	SumcheckRound { protocol: ExtensionOpeningReduction, level: 4, stage: 0, round: 9 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+318	SumcheckRound { protocol: ExtensionOpeningReduction, level: 4, stage: 0, round: 10 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+319	SumcheckRound { protocol: ExtensionOpeningReduction, level: 4, stage: 0, round: 11 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+320	SumcheckRound { protocol: ExtensionOpeningReduction, level: 4, stage: 0, round: 12 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+321	SumcheckRound { protocol: ExtensionOpeningReduction, level: 4, stage: 0, round: 13 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+322	SumcheckRound { protocol: ExtensionOpeningReduction, level: 4, stage: 0, round: 14 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+323	SumcheckRound { protocol: ExtensionOpeningReduction, level: 4, stage: 0, round: 15 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+324	FoldResponse { level: 4 }	kind=FoldResponse	mult=1	grind_bits=0	nonce_bits=12	loss=0
+325	FoldChallengeWork { level: 4 }	kind=FoldChallengeWork	mult=1	grind_bits=3	nonce_bits=10	loss=8
+326	FoldChallengeGroup { level: 4, group: 0 }	kind=FoldChallengeGroup	mult=9	grind_bits=0	nonce_bits=0	loss=0
+327	RingSwitchAlpha { level: 4 }	kind=ProofOfWork	mult=1	grind_bits=8	nonce_bits=15	loss=255
+328	Tau0Point { level: 4 }	kind=ProofOfWork	mult=1	grind_bits=5	nonce_bits=12	loss=17
+329	Tau1Point { level: 4 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=4
+330	SumcheckRound { protocol: Stage1, level: 4, stage: 0, round: 0 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+331	SumcheckRound { protocol: Stage1, level: 4, stage: 0, round: 1 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+332	SumcheckRound { protocol: Stage1, level: 4, stage: 0, round: 2 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+333	SumcheckRound { protocol: Stage1, level: 4, stage: 0, round: 3 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+334	SumcheckRound { protocol: Stage1, level: 4, stage: 0, round: 4 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+335	SumcheckRound { protocol: Stage1, level: 4, stage: 0, round: 5 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+336	SumcheckRound { protocol: Stage1, level: 4, stage: 0, round: 6 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+337	SumcheckRound { protocol: Stage1, level: 4, stage: 0, round: 7 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+338	SumcheckRound { protocol: Stage1, level: 4, stage: 0, round: 8 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+339	SumcheckRound { protocol: Stage1, level: 4, stage: 0, round: 9 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+340	SumcheckRound { protocol: Stage1, level: 4, stage: 0, round: 10 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+341	SumcheckRound { protocol: Stage1, level: 4, stage: 0, round: 11 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+342	SumcheckRound { protocol: Stage1, level: 4, stage: 0, round: 12 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+343	SumcheckRound { protocol: Stage1, level: 4, stage: 0, round: 13 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+344	SumcheckRound { protocol: Stage1, level: 4, stage: 0, round: 14 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+345	SumcheckRound { protocol: Stage1, level: 4, stage: 0, round: 15 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+346	SumcheckRound { protocol: Stage1, level: 4, stage: 0, round: 16 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+347	Stage1InterstageBatch { level: 4, stage: 0 }	kind=ProofOfWork	mult=1	grind_bits=1	nonce_bits=8	loss=1
+348	SumcheckRound { protocol: Stage1, level: 4, stage: 1, round: 0 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+349	SumcheckRound { protocol: Stage1, level: 4, stage: 1, round: 1 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+350	SumcheckRound { protocol: Stage1, level: 4, stage: 1, round: 2 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+351	SumcheckRound { protocol: Stage1, level: 4, stage: 1, round: 3 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+352	SumcheckRound { protocol: Stage1, level: 4, stage: 1, round: 4 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+353	SumcheckRound { protocol: Stage1, level: 4, stage: 1, round: 5 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+354	SumcheckRound { protocol: Stage1, level: 4, stage: 1, round: 6 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+355	SumcheckRound { protocol: Stage1, level: 4, stage: 1, round: 7 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+356	SumcheckRound { protocol: Stage1, level: 4, stage: 1, round: 8 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+357	SumcheckRound { protocol: Stage1, level: 4, stage: 1, round: 9 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+358	SumcheckRound { protocol: Stage1, level: 4, stage: 1, round: 10 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+359	SumcheckRound { protocol: Stage1, level: 4, stage: 1, round: 11 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+360	SumcheckRound { protocol: Stage1, level: 4, stage: 1, round: 12 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+361	SumcheckRound { protocol: Stage1, level: 4, stage: 1, round: 13 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+362	SumcheckRound { protocol: Stage1, level: 4, stage: 1, round: 14 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+363	SumcheckRound { protocol: Stage1, level: 4, stage: 1, round: 15 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+364	SumcheckRound { protocol: Stage1, level: 4, stage: 1, round: 16 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+365	Stage1InterstageBatch { level: 4, stage: 1 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=7
+366	L2SubclaimBatch { level: 4 }	kind=ProofOfWork	mult=1	grind_bits=5	nonce_bits=12	loss=23
+367	L2NormMerge { level: 4 }	kind=ProofOfWork	mult=1	grind_bits=1	nonce_bits=8	loss=1
+368	SumcheckRound { protocol: PhysicalL2, level: 4, stage: 0, round: 0 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+369	SumcheckRound { protocol: PhysicalL2, level: 4, stage: 0, round: 1 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+370	SumcheckRound { protocol: PhysicalL2, level: 4, stage: 0, round: 2 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+371	SumcheckRound { protocol: PhysicalL2, level: 4, stage: 0, round: 3 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+372	SumcheckRound { protocol: PhysicalL2, level: 4, stage: 0, round: 4 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+373	SumcheckRound { protocol: PhysicalL2, level: 4, stage: 0, round: 5 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+374	SumcheckRound { protocol: PhysicalL2, level: 4, stage: 0, round: 6 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+375	SumcheckRound { protocol: PhysicalL2, level: 4, stage: 0, round: 7 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+376	SumcheckRound { protocol: PhysicalL2, level: 4, stage: 0, round: 8 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+377	SumcheckRound { protocol: PhysicalL2, level: 4, stage: 0, round: 9 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+378	SumcheckRound { protocol: PhysicalL2, level: 4, stage: 0, round: 10 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+379	SumcheckRound { protocol: PhysicalL2, level: 4, stage: 0, round: 11 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+380	SumcheckRound { protocol: PhysicalL2, level: 4, stage: 0, round: 12 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+381	SumcheckRound { protocol: PhysicalL2, level: 4, stage: 0, round: 13 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+382	SumcheckRound { protocol: PhysicalL2, level: 4, stage: 0, round: 14 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+383	SumcheckRound { protocol: PhysicalL2, level: 4, stage: 0, round: 15 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+384	SumcheckRound { protocol: PhysicalL2, level: 4, stage: 0, round: 16 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+385	L2VirtualBatch { level: 4 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+386	Stage2Batch { level: 4 }	kind=ProofOfWork	mult=1	grind_bits=1	nonce_bits=8	loss=1
+387	SumcheckRound { protocol: Stage2, level: 4, stage: 0, round: 0 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+388	SumcheckRound { protocol: Stage2, level: 4, stage: 0, round: 1 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+389	SumcheckRound { protocol: Stage2, level: 4, stage: 0, round: 2 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+390	SumcheckRound { protocol: Stage2, level: 4, stage: 0, round: 3 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+391	SumcheckRound { protocol: Stage2, level: 4, stage: 0, round: 4 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+392	SumcheckRound { protocol: Stage2, level: 4, stage: 0, round: 5 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+393	SumcheckRound { protocol: Stage2, level: 4, stage: 0, round: 6 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+394	SumcheckRound { protocol: Stage2, level: 4, stage: 0, round: 7 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+395	SumcheckRound { protocol: Stage2, level: 4, stage: 0, round: 8 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+396	SumcheckRound { protocol: Stage2, level: 4, stage: 0, round: 9 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+397	SumcheckRound { protocol: Stage2, level: 4, stage: 0, round: 10 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+398	SumcheckRound { protocol: Stage2, level: 4, stage: 0, round: 11 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+399	SumcheckRound { protocol: Stage2, level: 4, stage: 0, round: 12 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+400	SumcheckRound { protocol: Stage2, level: 4, stage: 0, round: 13 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+401	SumcheckRound { protocol: Stage2, level: 4, stage: 0, round: 14 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+402	SumcheckRound { protocol: Stage2, level: 4, stage: 0, round: 15 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+403	SumcheckRound { protocol: Stage2, level: 4, stage: 0, round: 16 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+404	ExtensionOpeningPoint { level: 5 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+405	SumcheckRound { protocol: ExtensionOpeningReduction, level: 5, stage: 0, round: 0 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+406	SumcheckRound { protocol: ExtensionOpeningReduction, level: 5, stage: 0, round: 1 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+407	SumcheckRound { protocol: ExtensionOpeningReduction, level: 5, stage: 0, round: 2 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+408	SumcheckRound { protocol: ExtensionOpeningReduction, level: 5, stage: 0, round: 3 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+409	SumcheckRound { protocol: ExtensionOpeningReduction, level: 5, stage: 0, round: 4 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+410	SumcheckRound { protocol: ExtensionOpeningReduction, level: 5, stage: 0, round: 5 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+411	SumcheckRound { protocol: ExtensionOpeningReduction, level: 5, stage: 0, round: 6 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+412	SumcheckRound { protocol: ExtensionOpeningReduction, level: 5, stage: 0, round: 7 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+413	SumcheckRound { protocol: ExtensionOpeningReduction, level: 5, stage: 0, round: 8 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+414	SumcheckRound { protocol: ExtensionOpeningReduction, level: 5, stage: 0, round: 9 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+415	SumcheckRound { protocol: ExtensionOpeningReduction, level: 5, stage: 0, round: 10 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+416	SumcheckRound { protocol: ExtensionOpeningReduction, level: 5, stage: 0, round: 11 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+417	SumcheckRound { protocol: ExtensionOpeningReduction, level: 5, stage: 0, round: 12 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+418	SumcheckRound { protocol: ExtensionOpeningReduction, level: 5, stage: 0, round: 13 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+419	SumcheckRound { protocol: ExtensionOpeningReduction, level: 5, stage: 0, round: 14 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+420	FoldResponse { level: 5 }	kind=FoldResponse	mult=1	grind_bits=0	nonce_bits=12	loss=0
+421	FoldChallengeWork { level: 5 }	kind=FoldChallengeWork	mult=1	grind_bits=3	nonce_bits=10	loss=7
+422	FoldChallengeGroup { level: 5, group: 0 }	kind=FoldChallengeGroup	mult=8	grind_bits=0	nonce_bits=0	loss=0
+423	RingSwitchAlpha { level: 5 }	kind=ProofOfWork	mult=1	grind_bits=8	nonce_bits=15	loss=255
+424	Tau0Point { level: 5 }	kind=ProofOfWork	mult=1	grind_bits=5	nonce_bits=12	loss=17
+425	Tau1Point { level: 5 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=4
+426	SumcheckRound { protocol: Stage1, level: 5, stage: 0, round: 0 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+427	SumcheckRound { protocol: Stage1, level: 5, stage: 0, round: 1 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+428	SumcheckRound { protocol: Stage1, level: 5, stage: 0, round: 2 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+429	SumcheckRound { protocol: Stage1, level: 5, stage: 0, round: 3 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+430	SumcheckRound { protocol: Stage1, level: 5, stage: 0, round: 4 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+431	SumcheckRound { protocol: Stage1, level: 5, stage: 0, round: 5 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+432	SumcheckRound { protocol: Stage1, level: 5, stage: 0, round: 6 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+433	SumcheckRound { protocol: Stage1, level: 5, stage: 0, round: 7 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+434	SumcheckRound { protocol: Stage1, level: 5, stage: 0, round: 8 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+435	SumcheckRound { protocol: Stage1, level: 5, stage: 0, round: 9 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+436	SumcheckRound { protocol: Stage1, level: 5, stage: 0, round: 10 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+437	SumcheckRound { protocol: Stage1, level: 5, stage: 0, round: 11 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+438	SumcheckRound { protocol: Stage1, level: 5, stage: 0, round: 12 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+439	SumcheckRound { protocol: Stage1, level: 5, stage: 0, round: 13 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+440	SumcheckRound { protocol: Stage1, level: 5, stage: 0, round: 14 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+441	SumcheckRound { protocol: Stage1, level: 5, stage: 0, round: 15 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+442	SumcheckRound { protocol: Stage1, level: 5, stage: 0, round: 16 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+443	Stage1InterstageBatch { level: 5, stage: 0 }	kind=ProofOfWork	mult=1	grind_bits=1	nonce_bits=8	loss=1
+444	SumcheckRound { protocol: Stage1, level: 5, stage: 1, round: 0 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+445	SumcheckRound { protocol: Stage1, level: 5, stage: 1, round: 1 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+446	SumcheckRound { protocol: Stage1, level: 5, stage: 1, round: 2 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+447	SumcheckRound { protocol: Stage1, level: 5, stage: 1, round: 3 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+448	SumcheckRound { protocol: Stage1, level: 5, stage: 1, round: 4 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+449	SumcheckRound { protocol: Stage1, level: 5, stage: 1, round: 5 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+450	SumcheckRound { protocol: Stage1, level: 5, stage: 1, round: 6 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+451	SumcheckRound { protocol: Stage1, level: 5, stage: 1, round: 7 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+452	SumcheckRound { protocol: Stage1, level: 5, stage: 1, round: 8 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+453	SumcheckRound { protocol: Stage1, level: 5, stage: 1, round: 9 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+454	SumcheckRound { protocol: Stage1, level: 5, stage: 1, round: 10 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+455	SumcheckRound { protocol: Stage1, level: 5, stage: 1, round: 11 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+456	SumcheckRound { protocol: Stage1, level: 5, stage: 1, round: 12 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+457	SumcheckRound { protocol: Stage1, level: 5, stage: 1, round: 13 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+458	SumcheckRound { protocol: Stage1, level: 5, stage: 1, round: 14 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+459	SumcheckRound { protocol: Stage1, level: 5, stage: 1, round: 15 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+460	SumcheckRound { protocol: Stage1, level: 5, stage: 1, round: 16 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+461	Stage1InterstageBatch { level: 5, stage: 1 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=7
+462	L2SubclaimBatch { level: 5 }	kind=ProofOfWork	mult=1	grind_bits=4	nonce_bits=11	loss=11
+463	L2NormMerge { level: 5 }	kind=ProofOfWork	mult=1	grind_bits=1	nonce_bits=8	loss=1
+464	SumcheckRound { protocol: PhysicalL2, level: 5, stage: 0, round: 0 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+465	SumcheckRound { protocol: PhysicalL2, level: 5, stage: 0, round: 1 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+466	SumcheckRound { protocol: PhysicalL2, level: 5, stage: 0, round: 2 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+467	SumcheckRound { protocol: PhysicalL2, level: 5, stage: 0, round: 3 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+468	SumcheckRound { protocol: PhysicalL2, level: 5, stage: 0, round: 4 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+469	SumcheckRound { protocol: PhysicalL2, level: 5, stage: 0, round: 5 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+470	SumcheckRound { protocol: PhysicalL2, level: 5, stage: 0, round: 6 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+471	SumcheckRound { protocol: PhysicalL2, level: 5, stage: 0, round: 7 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+472	SumcheckRound { protocol: PhysicalL2, level: 5, stage: 0, round: 8 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+473	SumcheckRound { protocol: PhysicalL2, level: 5, stage: 0, round: 9 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+474	SumcheckRound { protocol: PhysicalL2, level: 5, stage: 0, round: 10 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+475	SumcheckRound { protocol: PhysicalL2, level: 5, stage: 0, round: 11 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+476	SumcheckRound { protocol: PhysicalL2, level: 5, stage: 0, round: 12 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+477	SumcheckRound { protocol: PhysicalL2, level: 5, stage: 0, round: 13 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+478	SumcheckRound { protocol: PhysicalL2, level: 5, stage: 0, round: 14 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+479	SumcheckRound { protocol: PhysicalL2, level: 5, stage: 0, round: 15 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+480	SumcheckRound { protocol: PhysicalL2, level: 5, stage: 0, round: 16 }	kind=ProofOfWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+481	L2VirtualBatch { level: 5 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+482	Stage2Batch { level: 5 }	kind=ProofOfWork	mult=1	grind_bits=1	nonce_bits=8	loss=1
+483	SumcheckRound { protocol: Stage2, level: 5, stage: 0, round: 0 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+484	SumcheckRound { protocol: Stage2, level: 5, stage: 0, round: 1 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+485	SumcheckRound { protocol: Stage2, level: 5, stage: 0, round: 2 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+486	SumcheckRound { protocol: Stage2, level: 5, stage: 0, round: 3 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+487	SumcheckRound { protocol: Stage2, level: 5, stage: 0, round: 4 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+488	SumcheckRound { protocol: Stage2, level: 5, stage: 0, round: 5 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+489	SumcheckRound { protocol: Stage2, level: 5, stage: 0, round: 6 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+490	SumcheckRound { protocol: Stage2, level: 5, stage: 0, round: 7 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+491	SumcheckRound { protocol: Stage2, level: 5, stage: 0, round: 8 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+492	SumcheckRound { protocol: Stage2, level: 5, stage: 0, round: 9 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+493	SumcheckRound { protocol: Stage2, level: 5, stage: 0, round: 10 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+494	SumcheckRound { protocol: Stage2, level: 5, stage: 0, round: 11 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+495	SumcheckRound { protocol: Stage2, level: 5, stage: 0, round: 12 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+496	SumcheckRound { protocol: Stage2, level: 5, stage: 0, round: 13 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+497	SumcheckRound { protocol: Stage2, level: 5, stage: 0, round: 14 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+498	SumcheckRound { protocol: Stage2, level: 5, stage: 0, round: 15 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+499	SumcheckRound { protocol: Stage2, level: 5, stage: 0, round: 16 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=3
+500	ExtensionOpeningPoint { level: 6 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+501	SumcheckRound { protocol: ExtensionOpeningReduction, level: 6, stage: 0, round: 0 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+502	SumcheckRound { protocol: ExtensionOpeningReduction, level: 6, stage: 0, round: 1 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+503	SumcheckRound { protocol: ExtensionOpeningReduction, level: 6, stage: 0, round: 2 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+504	SumcheckRound { protocol: ExtensionOpeningReduction, level: 6, stage: 0, round: 3 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+505	SumcheckRound { protocol: ExtensionOpeningReduction, level: 6, stage: 0, round: 4 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+506	SumcheckRound { protocol: ExtensionOpeningReduction, level: 6, stage: 0, round: 5 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+507	SumcheckRound { protocol: ExtensionOpeningReduction, level: 6, stage: 0, round: 6 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+508	SumcheckRound { protocol: ExtensionOpeningReduction, level: 6, stage: 0, round: 7 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+509	SumcheckRound { protocol: ExtensionOpeningReduction, level: 6, stage: 0, round: 8 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+510	SumcheckRound { protocol: ExtensionOpeningReduction, level: 6, stage: 0, round: 9 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+511	SumcheckRound { protocol: ExtensionOpeningReduction, level: 6, stage: 0, round: 10 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+512	SumcheckRound { protocol: ExtensionOpeningReduction, level: 6, stage: 0, round: 11 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+513	SumcheckRound { protocol: ExtensionOpeningReduction, level: 6, stage: 0, round: 12 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+514	SumcheckRound { protocol: ExtensionOpeningReduction, level: 6, stage: 0, round: 13 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+515	SumcheckRound { protocol: ExtensionOpeningReduction, level: 6, stage: 0, round: 14 }	kind=ProofOfWork	mult=1	grind_bits=2	nonce_bits=9	loss=2
+516	FoldResponse { level: 6 }	kind=FoldResponse	mult=1	grind_bits=0	nonce_bits=12	loss=0
+517	FoldChallengeWork { level: 6 }	kind=FoldChallengeWork	mult=1	grind_bits=3	nonce_bits=10	loss=5
+518	FoldChallengeGroup { level: 6, group: 0 }	kind=FoldChallengeGroup	mult=6	grind_bits=0	nonce_bits=0	loss=0
+proof_of_work_entries_total=498
+proof_of_work_entries_before_first_FoldResponse_L0=0
+first_run=Some((FoldResponse { level: 0 }, FoldResponse))
+published_expanded_schedule_proof_bound=75163
+published_expanded_schedule_proof_estimate_bytes=73231

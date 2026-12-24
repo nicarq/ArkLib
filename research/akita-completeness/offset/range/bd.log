@@ -1,0 +1,16 @@
+sample 0: L3 bound: offset-averaged 0.352758  shrink 0.649747  no-offset 0.329354  | cheap k-independent offset-averaged 0.602167  | largest position 3.361e-03 (p=59), cheap 5.274e-03
+sample 0: L5 bound at alpha >= 12/25: offset-averaged 0.143873  shrink 0.220381  no-offset 0.139220  | unfiltered shell offset-averaged 8.447e-04
+sample 1: L3 bound: offset-averaged 0.355288  shrink 0.654558  no-offset 0.331681  | cheap k-independent offset-averaged 0.605761  | largest position 3.168e-03 (p=68), cheap 5.047e-03
+sample 1: L5 bound at alpha >= 12/25: offset-averaged 0.142639  shrink 0.218777  no-offset 0.138025  | unfiltered shell offset-averaged 8.374e-04
+sample 2: L3 bound: offset-averaged 0.352711  shrink 0.650351  no-offset 0.329233  | cheap k-independent offset-averaged 0.602055  | largest position 2.866e-03 (p=69), cheap 4.542e-03
+sample 2: L5 bound at alpha >= 12/25: offset-averaged 0.143801  shrink 0.220306  no-offset 0.139178  | unfiltered shell offset-averaged 8.443e-04
+sample 3: L3 bound: offset-averaged 0.339432  shrink 0.627177  no-offset 0.316616  | cheap k-independent offset-averaged 0.580632  | largest position 2.707e-03 (p=72), cheap 4.291e-03
+sample 3: L5 bound at alpha >= 12/25: offset-averaged 0.141025  shrink 0.216144  no-offset 0.136447  | unfiltered shell offset-averaged 8.280e-04
+sample 4: L3 bound: offset-averaged 0.347837  shrink 0.641804  no-offset 0.324570  | cheap k-independent offset-averaged 0.594152  | largest position 3.676e-03 (p=36), cheap 5.905e-03
+sample 4: L5 bound at alpha >= 12/25: offset-averaged 0.143603  shrink 0.219844  no-offset 0.139041  | unfiltered shell offset-averaged 8.431e-04
+sample 5: L3 bound: offset-averaged 0.347668  shrink 0.641089  no-offset 0.324418  | cheap k-independent offset-averaged 0.593354  | largest position 2.869e-03 (p=70), cheap 4.512e-03
+sample 5: L5 bound at alpha >= 12/25: offset-averaged 0.146341  shrink 0.223985  no-offset 0.141646  | unfiltered shell offset-averaged 8.592e-04
+sample 6: L3 bound: offset-averaged 0.350524  shrink 0.646607  no-offset 0.327116  | cheap k-independent offset-averaged 0.597984  | largest position 2.819e-03 (p=60), cheap 4.476e-03
+sample 6: L5 bound at alpha >= 12/25: offset-averaged 0.138365  shrink 0.212074  no-offset 0.133942  | unfiltered shell offset-averaged 8.123e-04
+sample 7: L3 bound: offset-averaged 0.349768  shrink 0.645001  no-offset 0.326414  | cheap k-independent offset-averaged 0.596019  | largest position 3.116e-03 (p=64), cheap 4.948e-03
+sample 7: L5 bound at alpha >= 12/25: offset-averaged 0.141628  shrink 0.216970  no-offset 0.137073  | unfiltered shell offset-averaged 8.315e-04

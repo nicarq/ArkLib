@@ -1,0 +1,20 @@
+## 1. The Keccak-f emulation is right
+PASS Duplex.absorb(x || 0x1F pad).squeeze(500) == hashlib.shake_256(x).digest(500) for a 77-byte x
+PASS Duplex.absorb(x || 0x06 pad).squeeze(32) == hashlib.sha3_256(x).digest()
+## 2. Every H_off chunk is a value of the transcript sponge function on a first block that starts with T_OFF
+PASS H_off(T_OFF || d || tag || LE32(j)) (4096 bytes, the whole window chunk) equals the first 4096 squeezed bytes of a fresh spongefish Keccak duplex that absorbed the 136 bytes input || 1F 00..00 80, for j = 0, 1, 2
+## 3. Every H_dig step is a value of the same sponge function on a first block that starts with T_DIG
+PASS SHA3-256(T_DIG || d || LE64(1000) || m), 8 blocks, equals the overwrite duplex on blocks B_1, B_k XOR rate(state)
+## 4. What the transcript absorbs first: the session identifier, a SHAKE128 output, not a domain name
+PASS derive_session_id reproduces jolt-transcript's known answer for a16z/jolt-transcript/v2/sha3 (setup.rs:157-161)
+   standalone session id v8 fc350bc82dea485b3a18b31a7845e8a02d8631ed8add01341e45881eaac3757e
+   standalone session id v9 118c6324e2779c456cd57c1795b6f0fb522674811ac2478150b8983d20db248a
+PASS the first 32 bytes of the transcript's first sponge block (the session id, v8 or v9, or jolt's) differ from T_DIG and T_OFF
+## 5. Counterfactual: a host session identifier equal to T_OFF makes a fold challenge equal an offset stream
+PASS with session id := T_OFF and the remaining 104 bytes of block one chosen as d || tag || j || pad, the first squeeze of H_FS equals H_off's stream: A2 (independence) is false for that host session
+PASS with the real v9 session id the same 104 bytes give an unrelated squeeze
+## 6. The sponge does not see absorb boundaries or empty absorbs; the side digest of E0 does
+PASS H_FS: absorb(a || b), absorb(a) absorb(b), and absorb(a) absorb(empty) absorb(b) give the same challenge
+PASS E0 digest: the three absorb sequences give three different d, hence three different offset vectors
+PASS H_FS does see squeeze boundaries: absorb(a) squeeze absorb(b) differs from absorb(a || b)
+failures: 0

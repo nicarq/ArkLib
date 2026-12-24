@@ -1,0 +1,194 @@
+## 1. G1: honest digest count N_d of P_256
+PASS pristine Akita checkout is at 999b59f0b4ba5caa8790d48cb2fd8d14a5e99719
+PASS jolt-transcript checkout is at 25d87ba
+Construction of a channel: E0 sets d := H_dig(T_DIG), and spongefish absorbs the session id and the instance.
+PASS cite spongefish:src/narg_prover.rs:141-153 contains 'H::init(session_id.as_bytes())'
+PASS cite spongefish:src/narg_prover.rs:141-153 contains 'duplex_sponge_state.absorb(encoded.as_ref());'
+PASS cite spongefish:src/duplex_sponge.rs:333-338 contains 'sponge.absorb(P::U::encode_bytes(session_id).as_ref());'
+Every prover-message absorb writes at least one byte to the proof, except the empty absorb of FoldWork::commit.
+PASS cite akita:crates/akita-transcript/src/proof_stream.rs:470-475 contains 'if wire.is_empty()'
+PASS cite akita:crates/akita-transcript/src/proof_stream.rs:609-613 contains 'out.extend_from_slice(&len.to_le_bytes())'
+PASS cite akita:crates/akita-transcript/src/proof_stream/nonce.rs:54-63 contains 'encoded.len += 1;'
+PASS cite akita:crates/akita-transcript/src/proof_stream/nonce.rs:72-78 contains 'out.extend_from_slice(nonce.wire().as_ref())'
+PASS cite jolt:src/prover.rs:147-164 contains 'narg.extend_from_slice(Leb128::new(nonce).as_bytes())'
+PASS cite jolt:src/pow.rs:125-137 contains 'len += 1;'
+PASS cite akita:crates/akita-transcript/src/proof_stream.rs:945-949 contains '|_| [0u8; 0],'
+Public absorbs are skipped when empty.
+PASS cite akita:crates/akita-transcript/src/proof_stream/channel.rs:80-84 contains 'if !bytes.is_empty()'
+A fold attempt's preview: a detached channel, the nonce word, then the proof-of-work counter.
+PASS cite akita:crates/akita-transcript/src/proof_stream.rs:965-966 contains 'ProverChannel::new_with_seed(&PREVIEW_SESSION'
+PASS cite akita:crates/akita-transcript/src/proof_stream.rs:969-969 contains 'state.public_message_as(&NonceAtom::new(nonce)'
+PASS cite akita:crates/akita-transcript/src/proof_stream.rs:992-992 contains 'jolt_transcript::ProverTranscript::grind(&mut self.state, bits)'
+PASS cite akita:crates/akita-types/src/transcript_grinding/replay.rs:314-316 contains 'state.grind(bits)'
+Enumeration: every absorb call site in the non-test sources of the Akita crates.
+   akita-prover/src/opening.rs:243: public: root commitment digest per group
+   akita-prover/src/opening.rs:254: public: root point per group
+   akita-prover/src/protocol/prove/execution.rs:368: public: bind_instance, once
+   akita-prover/src/protocol/prove/fold/mod.rs:247: public: group point per level
+   akita-prover/src/protocol/prove/fold/mod.rs:260: public: openings per level
+   akita-prover/src/protocol/prove/suffix.rs:252: public: terminal point
+   akita-prover/src/protocol/prove/suffix.rs:290: public: terminal opening
+   akita-sumcheck/src/proof_stream.rs:132: public: sum-check claim (prove_sumcheck)
+   akita-sumcheck/src/proof_stream.rs:209: verifier: sum-check claim
+   akita-sumcheck/src/proof_stream.rs:247: public: sum-check claim (prove_eq_factored_sumcheck)
+   akita-sumcheck/src/proof_stream.rs:325: verifier: sum-check claim
+   akita-transcript/src/proof_stream.rs:270: public: bind_instance's record
+   akita-transcript/src/proof_stream.rs:474: prover message: send_padded, nonempty only
+   akita-transcript/src/proof_stream.rs:497: verifier receive
+   akita-transcript/src/proof_stream.rs:571: verifier receive
+   akita-transcript/src/proof_stream.rs:609: prover message: u32 length word, 4 bytes
+   akita-transcript/src/proof_stream.rs:627: verifier receive
+   akita-transcript/src/proof_stream.rs:652: public: public_bytes helper
+   akita-transcript/src/proof_stream.rs:674: public: public_fields helper
+   akita-transcript/src/proof_stream.rs:699: public: public_extensions helper
+   akita-transcript/src/proof_stream.rs:945: FoldWork::commit empty absorb, one per kept attempt
+   akita-transcript/src/proof_stream.rs:969: preview nonce word
+   akita-transcript/src/proof_stream.rs:992: preview proof of work (jolt grind)
+   akita-transcript/src/proof_stream/channel.rs:123: ProofChannel::public, verifier side
+   akita-transcript/src/proof_stream/channel.rs:82: ProofChannel::public, prover side, nonempty only
+   akita-transcript/src/proof_stream/nonce.rs:73: prover message: send_nonce, at least 1 byte
+   akita-transcript/src/proof_stream/nonce.rs:89: verifier receive
+   akita-types/src/eor_sites.rs:106: public: EOR prefix
+   akita-types/src/setup_claims/transcript.rs:115: standalone setup-claim transcript, own channel, not at C1
+   akita-types/src/setup_claims/transcript.rs:132: bind_outer_statement, absorbs into the outer proof stream only with a setup batch, none at C1
+   akita-types/src/setup_claims/transcript.rs:99: standalone setup-claim transcript, own channel, not at C1
+   akita-types/src/stage3_sites.rs:30: public: Stage 3 setup bytes (offloaded only)
+   akita-types/src/transcript_grinding/replay.rs:315: live proof of work (jolt grind), at least 1 byte
+   akita-types/src/transcript_grinding/replay.rs:449: preview proof of work (FoldPreview::grind)
+   11 sites in akita-verifier: the verifier's own channel, which recomputes the prover's chain
+PASS every absorb call site outside akita-verifier is classified
+PASS every classified site exists at the cited line (missing: [])
+Upper bounds on the public absorbs of one transcript (C1: one polynomial, one group per level, 6 folds and T).
+PASS cite akita:crates/akita-prover/src/opening.rs:228-228 contains 'for (group_index, (commitment, digest))'
+PASS cite akita:crates/akita-prover/src/opening.rs:253-253 contains 'for (group_index, group_claims) in self.opening_claims.groups()'
+PASS cite akita:crates/akita-prover/src/protocol/prove/fold/sumcheck.rs:212-215 contains 'for stage_index in 0..product_count'
+PASS cite akita:crates/akita-params/src/layout/digit_range.rs:169-177 contains '6 => &[2, 4],'
+PASS cite akita:crates/akita-prover/src/protocol/prove/fold/sumcheck.rs:239-239 contains 'akita_sumcheck::prove_'
+PASS cite akita:crates/akita-prover/src/protocol/prove/fold/sumcheck.rs:353-353 contains 'akita_sumcheck::prove_'
+PASS cite akita:crates/akita-prover/src/protocol/prove/fold/sumcheck.rs:404-404 contains 'akita_sumcheck::prove_'
+PASS cite akita:crates/akita-prover/src/protocol/prove/fold/sumcheck.rs:593-593 contains 'akita_sumcheck::prove_'
+PASS cite akita:crates/akita-prover/src/protocol/prove/fold/sumcheck.rs:804-804 contains 'akita_sumcheck::prove_'
+PASS cite akita:crates/akita-prover/src/protocol/prove/opening_reduction.rs:112-112 contains 'akita_sumcheck::prove_sumcheck'
+PASS cite akita:crates/akita-prover/src/protocol/prove/fold/mod.rs:115-115 contains 'prove_extension_opening_reduction'
+PASS cite akita:crates/akita-prover/src/protocol/prove/suffix.rs:233-233 contains 'prove_extension_opening_reduction'
+PASS cite akita:crates/akita-prover/src/protocol/prove/fold/mod.rs:766-766 contains 'prove_stage1'
+PASS cite akita:crates/akita-prover/src/protocol/prove/fold/mod.rs:825-825 contains 'prove_stage2'
+PASS cite akita:crates/akita-prover/src/protocol/prove/fold/mod.rs:855-855 contains 'prove_stage3'
+     1  bind_instance (one statement record)
+     1  root commitment digest, one group
+     1  root opening point, one group
+     6  group point, at most one per fold level
+     6  scalar openings, at most one per fold level
+     7  EOR prefix, at most one per fold level and one at T
+     2  terminal point and terminal opening, one group
+    43  sum-check claims: 7 call sites per fold level, product loop counted twice, both leaf branches, plus T's EOR
+     6  Stage 3 setup bytes, offloaded folds only, at most one per fold level
+   U <= 73 public absorbs per transcript
+Proof length of the honest proof at C1.
+PASS C1 plan proof_bound_bytes = 75163
+PASS cite akita:crates/akita-schedules/src/runtime.rs:686-700 contains 'Conservative byte bound for the canonical Spongefish proof stream'
+PASS cite akita:crates/akita-prover/src/protocol/fold_grind.rs:111-120 contains 'expected_group.z_payload_bytes'
+PASS cite akita:crates/akita-types/src/proof/tail_segments.rs:42-46 contains 'payload.len() > group.z_payload_bytes'
+PASS cite akita:crates/akita-pcs/tests/common/proof_size.rs:10-17 contains 'which must match the model exactly'
+PASS fold attempts of P_256: 256 (1 + 6 * 4096) = 6,291,712
+per transcript: 3 + 75,163 + 7 + 73 = 75,246 live steps
+previews: 5 * 6,291,712 = 31,458,560 steps
+N_d <= 256 * 75,246 + 31,458,560 = 50,721,536 = 2^25.5961
+PASS N_d <= 50,721,536 (exact integer)
+PASS N_d < 2^26
+PASS eps_coll <= N_d^2 / 2^257 = 2^-205.808 < 2^-205 (exact: N_d^2 < 2^52)
+
+## 2. G2: the L0 and L1 inputs of rho_0 and rho_1
+L0: rows 1024, positions 512, inner base 2^7 x 5 (digits in [-64, 63]), mask pm1:31 pm2:10, A_width 2560 x d_a 2048 = 5,242,880 coordinates, interval [-149796, 112347], src CanonicalCoefficientTable, route Linf(collision=53477172)
+L1: rows 110, positions 256, inner base 2^3 x 1 (digits in [-4, 3]), mask pm1:31 pm2:0, A_width 256 x d_a 2048 = 524,288 coordinates, interval [-2184, 1911], src CanonicalCoefficientTable, route Linf(collision=507780)
+PASS L0: 1,024 rows, cell magnitude 64, squared mask weight 31 + 4*10, 5,242,880 coordinates
+PASS L1: 110 rows, cell magnitude 4, squared mask weight 31, 524,288 coordinates
+PASS L0 and L1 read a canonical (unpacked) source, so each cell is one balanced digit
+PASS L0 and L1 are on the L-infinity A route
+Code locations.
+PASS cite akita:crates/akita-algebra/src/ring/cyclotomic/decomposition.rs:44-47 contains '(field & mask).wrapping_sub(half_b) as Self'
+PASS the biased-digit map gives digits in [-64, 63] at base 2^7 and in [-4, 3] at base 2^3
+PASS cite akita:crates/akita-cpu-backend/src/sources/dense/ops.rs:45-49 contains 'num_digits == fixed_fold_ntt::DIGITS'
+PASS cite akita:crates/akita-cpu-backend/src/sources/dense/fixed_fold_ntt.rs:17-18 contains 'pub(super) const DIGITS: usize = 4;'
+PASS cite akita:crates/akita-cpu-backend/src/sources/dense/ops.rs:75-79 contains 'BalancedDecomposePow2Params::new(num_digits, log_basis)'
+PASS cite akita:crates/akita-cpu-backend/src/sources/dense/poly.rs:475-475 contains 'pub(super) fn digit_planes_for'
+PASS cite akita:crates/akita-cpu-backend/src/sources/dense/poly.rs:528-528 contains 'balanced_decompose_pow2_i8_into_with_params'
+PASS cite akita:crates/akita-cpu-backend/src/sources/dense/ops.rs:67-67 contains 'self.digit_planes_for::<D>(num_digits, log_basis)'
+PASS cite akita:crates/akita-challenges/src/challenges.rs:461-461 contains 'pub fn embed_subring_positions('
+PASS cite akita:crates/akita-cpu-backend/src/sources/poly_helpers/decompose_fold_partitioned.rs:412-412 contains 'pub(crate) fn element_partitioned_decompose_fold'
+PASS cite akita:crates/akita-cpu-backend/src/sources/poly_helpers/decompose_fold_partitioned.rs:432-443 contains 'ring_end.saturating_sub(ring_start).div_ceil(num_positions_per_block)'
+PASS cite akita:crates/akita-params/src/schedule/profiles.rs:37-44 contains 'Self::CanonicalCoefficientTable'
+PASS cite akita:crates/akita-cpu-backend/src/opaque/recursive/commit.rs:18-20 contains 'CanonicalCoefficientTable)) => {'
+PASS cite akita:crates/akita-cpu-backend/src/opaque/recursive/witness/recursive_kernels.rs:38-38 contains 'witness.committed.as_ref().unwrap_or(&witness.logical)'
+PASS cite akita:crates/akita-params/src/schedule.rs:22-24 contains 'absolute_level < 2 || num_chunks > 1'
+PASS cite akita:crates/akita-params/src/layout/params/precommitted.rs:529-545 contains 'OpeningMethod::SubringCoefficientPacking {'
+PASS cite akita:crates/akita-params/src/layout/params/precommitted.rs:538-545 contains 'None,'
+PASS cite akita:crates/akita-challenges/src/sampler/mod.rs:82-84 contains 'return Ok(Self::Unrestricted);'
+PASS cite akita:crates/akita-challenges/src/sampler/stream.rs:10-11 contains 'bits are the signs of the nonzero coefficients'
+PASS cite akita:crates/akita-challenges/src/sampler/stream.rs:16-18 contains 'every candidate is'
+PASS cite akita:crates/akita-challenges/src/challenges.rs:518-535 contains 'coeffs: crate::SparseChallengeCoefficients::from_slice(&challenge.coeffs)'
+PASS cite off:pricing/security_published.txt:10-14 contains 'num_polynomials: 1,'
+rho_0 and rho_1 recomputed: Hoeffding on each coordinate, union over coordinates and both tails.
+PASS rho_0 <= 5,242,880 (exp(-112348^2 / (2 * 297,795,584)) + exp(-149797^2 / (2 * 297,795,584))) = 3.279282522560e-3 <= cited 0.003279282600
+PASS rho_1 <= 524,288 (exp(-1912^2 / (2 * 54,560)) + exp(-2185^2 / (2 * 54,560))) = 1.478524806338e-9 <= cited 1.500E-9
+
+## 3. K5: the plan has no entry before fold 0's attempt nonce at C1 (M_0 = 0)
+PASS cite akita:crates/akita-params/src/transcript_grinding/plan.rs:101-101 contains 'schedule.validate_nonterminal_opening_execution(claim_extension_degree)?;'
+PASS cite akita:crates/akita-params/src/transcript_grinding/plan.rs:104-104 contains 'let mut runs = Vec::new();'
+PASS cite akita:crates/akita-params/src/transcript_grinding/plan.rs:131-135 contains 'let mut predecessor_rounds = append_nonterminal('
+PASS cite akita:crates/akita-params/src/transcript_grinding/plan.rs:202-205 contains 'if opening_method.requires_extension_opening_reduction(extension_degree)'
+PASS cite akita:crates/akita-params/src/transcript_grinding/plan.rs:207-214 contains 'sink.push(GrindingRun::fold_response(level))?;'
+PASS cite akita:crates/akita-params/src/transcript_grinding/plan.rs:484-485 contains 'A single claim draws nothing and has no plan entry.'
+PASS cite akita:crates/akita-params/src/transcript_grinding/plan.rs:492-492 contains 'if layout.requires_row_batch_challenge()'
+PASS cite akita:crates/akita-params/src/layout/params/precommitted.rs:28-30 contains 'matches!(self, Self::EvaluationTrace) && extension_degree > 1'
+PASS cite akita:crates/akita-params/src/layout/opening_layout.rs:137-139 contains 'self.num_total_polynomials() > 1'
+PASS cite akita:crates/akita-params/src/schedule.rs:662-667 contains 'validate_level_opening_execution(\n            0,'
+PASS cite akita:crates/akita-params/src/schedule.rs:757-761 contains 'requires subring coefficient packing'
+PASS cite akita:crates/akita-types/src/transcript_grinding/replay.rs:116-129 contains 'if entry.site != site || site.kind() != kind'
+PASS cite akita:crates/akita-types/src/transcript_grinding/replay.rs:212-238 contains 'fn grinded_ext_challenges'
+PASS cite off:pricing/security_published.txt:10-14 contains 'num_polynomials: 1,'
+So the first plan entry is FoldResponse { level: 0 }. A field challenge drawn before fold 0's nonce would have to consume an earlier entry (K2), and there is none, so M_0 = 0 at C1.
+
+## 4. W2: the Stage 2 oracle
+PASS cite akita:crates/akita-verifier/src/stages/stage2.rs:309-310 contains 'w_eval * (relation_weight + coefficient_packing_weight) + compression_oracle'
+PASS cite akita:crates/akita-verifier/src/stages/stage2.rs:334-338 contains 'eq_val * w_eval * (w_eval + E::one())'
+PASS cite akita:crates/akita-verifier/src/stages/stage2.rs:339-342 contains 'Ok(self.batching_coeff * virtual_oracle'
+PASS cite akita:crates/akita-verifier/src/stages/stage2.rs:488-491 contains '* binary_weight'
+PASS cite akita:crates/akita-verifier/src/stages/stage2.rs:374-377 contains 'stage1.batching_coeff * stage1.range_image_evaluation'
+gamma (batching_coeff) multiplies eq~(r_v, x) w (w + 1) only; zeta_bin eq~_Ibin w (w + 1) enters through the compression oracle without gamma, as in (125).
+
+## 5. W3: preview, grind and commit
+PASS cite akita:crates/akita-transcript/src/proof_stream.rs:960-961 contains 'pub fn new(state: &ProverChannel, nonce: u32) -> Self'
+PASS cite akita:crates/akita-transcript/src/proof_stream.rs:967-967 contains 'detached.duplex_sponge_state = state.duplex_sponge_state.clone();'
+PASS cite akita:crates/akita-transcript/src/proof_stream.rs:969-969 contains 'state.public_message_as(&NonceAtom::new(nonce), |nonce| nonce.word());'
+PASS cite akita:crates/akita-transcript/src/proof_stream.rs:991-991 contains 'let start = sponge_fingerprint(&self.state.duplex_sponge_state);'
+PASS cite akita:crates/akita-transcript/src/proof_stream.rs:935-940 contains 'if sponge_fingerprint(&state.duplex_sponge_state) != self.start'
+PASS cite akita:crates/akita-transcript/src/proof_stream.rs:950-950 contains 'state.duplex_sponge_state = self.sponge;'
+PASS cite akita:crates/akita-types/src/transcript_grinding/replay.rs:378-378 contains 'send_nonce(self.state, counter);'
+PASS cite akita:crates/akita-types/src/transcript_grinding/replay.rs:393-399 contains '|state, _bits| work.commit(state)'
+
+## 6. G5: the archived planner patch and the reruns
+   crates/akita-params/src/sis/fold_linf_cap.rs
+   crates/akita-params/src/sis/honest_fold_policy.rs
+   crates/akita-params/src/sis/norm_bound.rs
+   crates/akita-planner/Cargo.toml
+   crates/akita-planner/src/response_model.rs
+   crates/akita-planner/src/schedule_params/candidate/recursive.rs
+   crates/akita-planner/src/schedule_params/suffix_dp/terminal.rs
+PASS planner-probe.patch: 7 files, +217, -16
+   +        std::env::var("W2_FROM_LEVEL").ok().and_then(|v| v.parse().ok()).unwrap_or(0)
+   +        std::env::var(name).ok().and_then(|v| v.parse().ok()).unwrap_or(1.0)
+   .unwrap_or(0);
+   +            if factor == 1.0 { cap } else { (cap as f64 * factor).ceil() as u128 }
+   +                    if factor == 1.0 { cap } else { (cap as f64 * factor).ceil() as u128 }
+PASS the cap multiplier returns the planner's cap unchanged when the factor is 1.0
+PASS rerun `W2_CAPMUL_4=1 W2_CAPMUL_5=1.1 W2_CAPMUL_T=1 w2_probe plan canonical` equals completeness-v2/planner/L4x1_L5x1.1_Tx1.tsv apart from planner_seconds
+PASS rerun C1_plan.tsv exited 0
+PASS rerun `W2_CAPMUL_4=1 W2_CAPMUL_5=1 W2_CAPMUL_T=1 w2_probe plan canonical` equals completeness-v2/planner/L4x1_L5x1_Tx1.tsv apart from planner_seconds
+PASS rerun factor1_plan.tsv exited 0
+PASS rerun `w2_probe published` equals pricing/published.tsv apart from planner_seconds
+PASS rerun published.tsv exited 0
+PASS at factor 1.0 the patched planner plans exactly the schedule rows of artifacts/schedules/fp32_dense.aks
+PASS C1 differs from the published schedule only in the L5 cap, 1,457,283,367 to 1,603,011,704
+
+all checks passed

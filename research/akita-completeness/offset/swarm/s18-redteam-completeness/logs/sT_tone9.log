@@ -1,0 +1,2 @@
+mode sT spec tone:9 n 400000 seed 1113 threads 12 filter_rate 0.7912
+ST E 36052300 (x_T 36098785) attempts 400000 accepted 254353 max_payload_bits 242421 mean ||z||^2/(31E) 0.99954

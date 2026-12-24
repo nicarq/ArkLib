@@ -1,0 +1,21 @@
+input=random num_vars=30 proof_len_bytes=70743 prove_seconds=0.7
+input=random verified=true verify_seconds=0.01
+        5.45 real        23.84 user         4.83 sys
+          8596520960  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              825733  page reclaims
+                   0  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+              150406  involuntary context switches
+        508958181604  instructions retired
+        122758191836  cycles elapsed
+          8596494792  peak memory footprint
+exit 0

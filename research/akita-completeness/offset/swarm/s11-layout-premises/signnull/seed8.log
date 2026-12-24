@@ -1,0 +1,4 @@
+/tmp/akita-swarm/s11-dumps/seed8: prover ||z_1||^2/(31 E(S_1)) = 1.00273, range [-617, 613]
+   200 fair-sign redraws on the same cells and positions: mean 1.00281, sd 0.03128, min 0.96427, max 1.21445; prover value is -0.00 sd from the mean
+   RANK /tmp/akita-swarm/s11-dumps/seed8 127 of 200 redraws lie below the prover value; mid-rank p = 0.6343
+   redraw z ranges: min in [-680, -519], max in [521, 700] (admission interval [-2184, 1911])

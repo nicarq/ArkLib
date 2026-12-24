@@ -1,0 +1,191 @@
+# eps_int(sch), published 999b59f0
+q = 4294967197, |E| = q^4, log2|E| = 127.9999998670
+
+level | equation / term | parameters | value | -log2
+L0 | (189) k_ring | d_max=2048, QuotientLift | 4096/|E| | 116.0000
+L0 | (189) ceil(log n_h) | code relation_row_index_num_vars | 4/|E| | 126.0000
+L0 | (189) mu'_h | out=57546368 | 26/|E| | 123.2996
+L0 | (189) beta_h mu'_h | beta=1 | 26/|E| | 123.2996
+L0 | (189) sum mu'(d_s+1) | b*=8, d=[4] | 130/|E| | 120.9776
+L0 | (189) sum (m_s-1) | m=[] | 0/|E| | -
+L0 | (189) 1 + beta_h |  | 2/|E| | 127.0000
+L0 | (189) N_norm | N_pair=0, delta_f=- | 0/|E| | -
+L0 | (189) 3 mu'_h |  | 78/|E| | 121.7146
+L0 | (190) o_h 2 log N_setup | o_h=0 | 0/|E| | -
+L0 | (189)+(190) field subtotal |  | 4362/|E| | 115.9092
+L1 | (189) k_ring | d_max=2048, QuotientLift | 4096/|E| | 116.0000
+L1 | (189) ceil(log n_h) | code relation_row_index_num_vars | 4/|E| | 126.0000
+L1 | (189) mu'_h | out=3908608 | 22/|E| | 123.5406
+L1 | (189) beta_h mu'_h | beta=1 | 22/|E| | 123.5406
+L1 | (189) sum mu'(d_s+1) | b*=16, d=[2, 4] | 176/|E| | 120.5406
+L1 | (189) sum (m_s-1) | m=[2] | 1/|E| | 128.0000
+L1 | (189) 1 + beta_h |  | 2/|E| | 127.0000
+L1 | (189) N_norm | N_pair=0, delta_f=- | 0/|E| | -
+L1 | (189) 3 mu'_h |  | 66/|E| | 121.9556
+L1 | (190) o_h 2 log N_setup | o_h=0 | 0/|E| | -
+L1 | (189)+(190) field subtotal |  | 4389/|E| | 115.9003
+L2 | (189) k_ring | d_max=128, QuotientFree | 128/|E| | 121.0000
+L2 | (189) ceil(log n_h) | code relation_row_index_num_vars | 5/|E| | 125.6781
+L2 | (189) mu'_h | out=755712 | 20/|E| | 123.6781
+L2 | (189) beta_h mu'_h | beta=1 | 20/|E| | 123.6781
+L2 | (189) sum mu'(d_s+1) | b*=16, d=[2, 4] | 160/|E| | 120.6781
+L2 | (189) sum (m_s-1) | m=[2] | 1/|E| | 128.0000
+L2 | (189) 1 + beta_h |  | 2/|E| | 127.0000
+L2 | (189) N_norm | N_pair=0, delta_f=- | 0/|E| | -
+L2 | (189) 3 mu'_h |  | 60/|E| | 122.0931
+L2 | (190) o_h 2 log N_setup | o_h=0 | 0/|E| | -
+L2 | (189)+(190) field subtotal |  | 396/|E| | 119.3706
+L2 | (191) eps_tensor,h | kappa=2, N_clm=1, m_max=20 | 42/|E| | 122.6077
+L3 | (189) k_ring | d_max=128, QuotientFree | 128/|E| | 121.0000
+L3 | (189) ceil(log n_h) | code relation_row_index_num_vars | 5/|E| | 125.6781
+L3 | (189) mu'_h | out=252416 | 18/|E| | 123.8301
+L3 | (189) beta_h mu'_h | beta=1 | 18/|E| | 123.8301
+L3 | (189) sum mu'(d_s+1) | b*=32, d=[4, 4] | 180/|E| | 120.5081
+L3 | (189) sum (m_s-1) | m=[4] | 3/|E| | 126.4150
+L3 | (189) 1 + beta_h |  | 2/|E| | 127.0000
+L3 | (189) N_norm | N_pair=0, delta_f=- | 0/|E| | -
+L3 | (189) 3 mu'_h |  | 54/|E| | 122.2451
+L3 | (190) o_h 2 log N_setup | o_h=0 | 0/|E| | -
+L3 | (189)+(190) field subtotal |  | 408/|E| | 119.3276
+L3 | (191) eps_tensor,h | kappa=2, N_clm=1, m_max=18 | 38/|E| | 122.7521
+L4 | (189) k_ring | d_max=128, QuotientFree | 128/|E| | 121.0000
+L4 | (189) ceil(log n_h) | code relation_row_index_num_vars | 4/|E| | 126.0000
+L4 | (189) mu'_h | out=114688 | 17/|E| | 123.9125
+L4 | (189) beta_h mu'_h | beta=0 | 0/|E| | -
+L4 | (189) sum mu'(d_s+1) | b*=64, d=[2, 4, 4] | 221/|E| | 120.2121
+L4 | (189) sum (m_s-1) | m=[2, 8] | 8/|E| | 125.0000
+L4 | (189) 1 + beta_h |  | 1/|E| | 128.0000
+L4 | (189) N_norm | N_pair=24, delta_f=2 | 26/|E| | 123.2996
+L4 | (189) 3 mu'_h |  | 51/|E| | 122.3276
+L4 | (190) o_h 2 log N_setup | o_h=0 | 0/|E| | -
+L4 | (189)+(190) field subtotal |  | 456/|E| | 119.1671
+L4 | (191) eps_tensor,h | kappa=2, N_clm=1, m_max=16 | 34/|E| | 122.9125
+L5 | (189) k_ring | d_max=128, QuotientFree | 128/|E| | 121.0000
+L5 | (189) ceil(log n_h) | code relation_row_index_num_vars | 4/|E| | 126.0000
+L5 | (189) mu'_h | out=81152 | 17/|E| | 123.9125
+L5 | (189) beta_h mu'_h | beta=0 | 0/|E| | -
+L5 | (189) sum mu'(d_s+1) | b*=64, d=[2, 4, 4] | 221/|E| | 120.2121
+L5 | (189) sum (m_s-1) | m=[2, 8] | 8/|E| | 125.0000
+L5 | (189) 1 + beta_h |  | 1/|E| | 128.0000
+L5 | (189) N_norm | N_pair=12, delta_f=2 | 14/|E| | 124.1926
+L5 | (189) 3 mu'_h |  | 51/|E| | 122.3276
+L5 | (190) o_h 2 log N_setup | o_h=0 | 0/|E| | -
+L5 | (189)+(190) field subtotal |  | 444/|E| | 119.2056
+L5 | (191) eps_tensor,h | kappa=2, N_clm=1, m_max=15 | 32/|E| | 123.0000
+T | (191) eps_tensor,T | kappa=2, N_clm=1, m_max=15 | 32/|E| | 123.0000
+sch | (192) eps_grp | Recv(sch) empty: every N_clm,h = 1 | 0 | -
+sch | (193) eps_batch | Lambda = 1 | 0 | -
+L0 | (188) eps_cw,h = W/|C_acc| | W=1024, d=64, pm1=31, pm2=10, sampled family 2^128 | 1024/2^128.000 = 1024.0000/2^128 | 118.0000
+L1 | (188) eps_cw,h = W/|C_acc| | W=110, d=128, pm1=31, pm2=0, sampled family 2^129 | 110/2^129.000 = 55.0000/2^128 | 122.2186
+L2 | (188) eps_cw,h = W/|C_acc| | W=30, d=128, pm1=31, pm2=0, sampled family 2^129 | 30/2^129.000 = 15.0000/2^128 | 124.0931
+L3 | (188) eps_cw,h = W/|C_acc| | W=12, d=128, pm1=31, pm2=0, sampled family 2^129 | 12/2^129.000 = 6.0000/2^128 | 125.4150
+L4 | (188) eps_cw,h = W/|C_acc| | W=8, d=128, pm1=31, pm2=0, certified floor 2^128 | 8/2^128.000 = 8.0000/2^128 | 125.0000
+L5 | (188) eps_cw,h = W/|C_acc| | W=7, d=128, pm1=31, pm2=0, certified floor 2^128 | 7/2^128.000 = 7.0000/2^128 | 125.1926
+T | (183) eps_term = B_term/|C_term| | W=5, d=128, pm1=31, pm2=0, certified floor 2^128 | 5/2^128.000 = 5.0000/2^128 | 125.6781
+
+field-challenge numerators: sum = 10633  ->  10633/|E| = 2^-114.6237
+fold+terminal [upper] = 1120.0000/2^128; eps_int = 11753.0010/2^128 = 2^-114.4793   (sampled families; filtered families at the certified floor 2^128 (upper bound on eps_int))
+fold+terminal [comment] = 1113.5410/2^128; eps_int = 11746.5419/2^128 = 2^-114.4801   (sampled families; filtered families at the 2^128.563 of the code comment)
+fold+terminal [lower] = 1106.5005/2^128; eps_int = 11739.5014/2^128 = 2^-114.4809   (sampled families; filtered families at the whole shell 2^129.621 (lower bound on eps_int))
+fold+terminal [shell] = 1032.7264/2^128; eps_int = 11665.7274/2^128 = 2^-114.4900   (whole shells at L0-L3 as in soundness-final P17 (2^128.088, 2^129.621); filtered at 2^128)
+
+share of eps_int (upper):
+  k_ring                         8704.001/2^128   74.06%
+  sum mu'(d_s+1)                 1088.000/2^128    9.26%
+  fold L0                        1024.000/2^128    8.71%
+  3 mu'_h                         360.000/2^128    3.06%
+  eps_tensor                      178.000/2^128    1.51%
+  mu'_h                           120.000/2^128    1.02%
+  beta_h mu'_h                     86.000/2^128    0.73%
+  fold L1                          55.000/2^128    0.47%
+  N_norm                           40.000/2^128    0.34%
+  ceil(log n_h)                    26.000/2^128    0.22%
+  sum (m_s-1)                      21.000/2^128    0.18%
+  fold L2                          15.000/2^128    0.13%
+  1 + beta_h                       10.000/2^128    0.09%
+  fold L4                           8.000/2^128    0.07%
+  fold L5                           7.000/2^128    0.06%
+  fold L3                           6.000/2^128    0.05%
+  fold T                            5.000/2^128    0.04%
+  k_ring at L0 and L1 alone: 8192/|E| = 69.70% of eps_int; without them eps_int would be 2^-116.2019
+
+## (195)/(214): lambda_eff = -log2((Q_max + 1) eps_int);  (215) ceiling with c = 4096;  (211): -log2(eps_int + Q eps_max)
+eps_max without work-predicate credit = (k_ring - 1)/|E| = 4095/|E| = 2^-116.0004
+eps_max with the 2^-g_t factor of Lemma 10.42 = 2^-128.0000 at [T fold coordinate 1/|C|]
+Q_max | (214) lambda_eff [eps upper, eps lower] | (215) ceiling | (211) no credit [upper, lower] | (211) with 2^-g_t credit
+2^42 | [72.4793, 72.4809] | 74.0000 | [74.0004, 74.0004] | 86.0000
+2^64 | [50.4793, 50.4809] | 52.0000 | [52.0004, 52.0004] | 64.0000
+2^80 | [34.4793, 34.4809] | 36.0000 | [36.0004, 36.0004] | 48.0000
+2^128 | [-13.5207, -13.5191] | -12.0000 | [-11.9996, -11.9996] | -0.0000
+per query: -log2 eps_int in [114.4793, 114.4809]; -log2 eps_max = 116.0004 (no credit), 128.0000 (credit)
+cited bracket [2^-114.548, 2^-114.307]: contains the computed interval: True
+margin to the cited ends: upper end 0.1723 bits, lower end 0.0671 bits
+shell-size reading (soundness-final P17 inputs, exact shapes): 2^-114.4900; sampled-family reading is larger by 0.0108 bits
+
+## cross-checks against the code's challenge ledger
+ok   L0: mu' = ceil(log2 out) = 26 equals the code's tau0 width and every Stage-1/Stage-2 round count
+ok   L0: range-tree stage degrees d_s + 1 = [5] equal the code's round degrees
+ok   L0: frontier charges m_s - 1 = [] equal the code's interstage losses
+ok   L0: beta = 1 equals presence of the code's CompressionBinary site
+ok   L0: no norm sites on the coefficient route
+ok   L0: W = blocks = 1024 equals the code's fold-coordinate count
+ok   L0: code alpha loss is 2 d - 1 = 4095 (paper k_ring - 1 = 4095)
+ok   L0: Stage-2 round degree 3
+ok   L0: no Stage 3 (o_h = 0), no claim batch (N_clm = 1, Lambda = 1)
+ok   L0: coefficient-packing level has no tensor reduction
+ok   L1: mu' = ceil(log2 out) = 22 equals the code's tau0 width and every Stage-1/Stage-2 round count
+ok   L1: range-tree stage degrees d_s + 1 = [3, 5] equal the code's round degrees
+ok   L1: frontier charges m_s - 1 = [1] equal the code's interstage losses
+ok   L1: beta = 1 equals presence of the code's CompressionBinary site
+ok   L1: no norm sites on the coefficient route
+ok   L1: W = blocks = 110 equals the code's fold-coordinate count
+ok   L1: code alpha loss is 2 d - 1 = 4095 (paper k_ring - 1 = 4095)
+ok   L1: Stage-2 round degree 3
+ok   L1: no Stage 3 (o_h = 0), no claim batch (N_clm = 1, Lambda = 1)
+ok   L1: coefficient-packing level has no tensor reduction
+ok   L2: mu' = ceil(log2 out) = 20 equals the code's tau0 width and every Stage-1/Stage-2 round count
+ok   L2: range-tree stage degrees d_s + 1 = [3, 5] equal the code's round degrees
+ok   L2: frontier charges m_s - 1 = [1] equal the code's interstage losses
+ok   L2: beta = 1 equals presence of the code's CompressionBinary site
+ok   L2: no norm sites on the coefficient route
+ok   L2: W = blocks = 30 equals the code's fold-coordinate count
+ok   L2: code alpha loss is 2 d - 1 = 255 (paper k_ring - 1 = 127)
+ok   L2: Stage-2 round degree 3
+ok   L2: no Stage 3 (o_h = 0), no claim batch (N_clm = 1, Lambda = 1)
+ok   L2: tensor m_max = mu'_(h-1) - kappa = 20; kappa = 2; degree 2
+ok   L3: mu' = ceil(log2 out) = 18 equals the code's tau0 width and every Stage-1/Stage-2 round count
+ok   L3: range-tree stage degrees d_s + 1 = [5, 5] equal the code's round degrees
+ok   L3: frontier charges m_s - 1 = [3] equal the code's interstage losses
+ok   L3: beta = 1 equals presence of the code's CompressionBinary site
+ok   L3: no norm sites on the coefficient route
+ok   L3: W = blocks = 12 equals the code's fold-coordinate count
+ok   L3: code alpha loss is 2 d - 1 = 255 (paper k_ring - 1 = 127)
+ok   L3: Stage-2 round degree 3
+ok   L3: no Stage 3 (o_h = 0), no claim batch (N_clm = 1, Lambda = 1)
+ok   L3: tensor m_max = mu'_(h-1) - kappa = 18; kappa = 2; degree 2
+ok   L4: mu' = ceil(log2 out) = 17 equals the code's tau0 width and every Stage-1/Stage-2 round count
+ok   L4: fused norm stage has mu' rounds
+ok   L4: range-tree stage degrees d_s + 1 = [3, 5, 5] equal the code's round degrees
+ok   L4: frontier charges m_s - 1 = [1, 7] equal the code's interstage losses
+ok   L4: beta = 0 equals presence of the code's CompressionBinary site
+ok   L4: N_norm = N_pair + delta_f = 26 equals code (N_pair - 1) + 1 + delta_f
+ok   L4: W = blocks = 8 equals the code's fold-coordinate count
+ok   L4: code alpha loss is 2 d - 1 = 255 (paper k_ring - 1 = 127)
+ok   L4: Stage-2 round degree 3
+ok   L4: no Stage 3 (o_h = 0), no claim batch (N_clm = 1, Lambda = 1)
+ok   L4: tensor m_max = mu'_(h-1) - kappa = 16; kappa = 2; degree 2
+ok   L5: mu' = ceil(log2 out) = 17 equals the code's tau0 width and every Stage-1/Stage-2 round count
+ok   L5: fused norm stage has mu' rounds
+ok   L5: range-tree stage degrees d_s + 1 = [3, 5, 5] equal the code's round degrees
+ok   L5: frontier charges m_s - 1 = [1, 7] equal the code's interstage losses
+ok   L5: beta = 0 equals presence of the code's CompressionBinary site
+ok   L5: N_norm = N_pair + delta_f = 14 equals code (N_pair - 1) + 1 + delta_f
+ok   L5: W = blocks = 7 equals the code's fold-coordinate count
+ok   L5: code alpha loss is 2 d - 1 = 255 (paper k_ring - 1 = 127)
+ok   L5: Stage-2 round degree 3
+ok   L5: no Stage 3 (o_h = 0), no claim batch (N_clm = 1, Lambda = 1)
+ok   L5: tensor m_max = mu'_(h-1) - kappa = 15; kappa = 2; degree 2
+ok   T: tensor m_max = 15
+ok   T: B_term = 5 equals the code's terminal fold-coordinate count
+64/64 checks pass
+EPS_NUM_OVER_2^128_UPPER 11753.000980

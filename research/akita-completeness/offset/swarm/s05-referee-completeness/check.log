@@ -1,0 +1,26 @@
+PASS Lemma 5.3' identity and exhaustion (1-p)^K: exact on 200 random toy laws, K = 4
+PASS ratio form (Lambda(A')/p) sup_masks E_{o,Phi}[f | A', masks]: holds on the same 200
+PASS negative control: with Phi redrawn per attempt and read by admission the identity's right side is exceeded in 68/200 toys (hypotheses i, ii are load-bearing)
+PASS Corollary 4.3 toy: Pr[all fail] = 0.375000 <= B^N = 1.000000
+PASS twelve rows sum to B = 0.451487605665
+PASS 256(1 + 6*4096 + 498) = 6,419,200
+PASS D = 262,528 + 256*356,992 = 91,652,480
+PASS 356,992 = 619,520 - 262,528 (E_1..E_5 and T_1..T_5)
+PASS E1 table rows sum to 619,520 inner offsets
+PASS response offsets sum to 245,760
+PASS N_d = 256*75,246 + 5*6,291,712 = 50,721,536
+   log2: B^256 -293.6939, eps_pow -162.0510, eps_samp -176.5155, eps_coll -205.8078
+PASS eps(0) = 2^-162.050939 < 2^-162.05
+PASS eps(2^32-1) < 2^-129, margin 0.5173 x 2^-161
+PASS eps(2^32) > 2^-129
+PASS N_d threshold for 2^-162.05: 2^42.182
+PASS N_d threshold for 2^-129: 2^47.525
+PASS targets 1..57: (1 - 2^-g)^(2^(g+7)) <= e^-128 by 1 - x <= e^-x
+PASS one capped draw: TV = rho^8 (q-99)/q = 2^-202.9651
+PASS (147) base 8 depth 6: [-149796, 112347]
+PASS (147) base 16 depth 3: [-2184, 1911]
+PASS (147) base 32 depth 2: [-528, 495]
+PASS (147) base 64 depth 2: [-2080, 2015]
+PASS R7: 4096*63^2 = 16,257,024 < q/2
+PASS (84'): U'_dir >= q at L5, so the digit-expanded route
+all checks passed

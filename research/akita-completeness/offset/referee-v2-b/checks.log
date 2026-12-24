@@ -1,0 +1,20 @@
+## packing algebra (own pack matrix from field_reduction.rs:362, width 4)
+PK PK^T diagonal: True; omega = 1 exactly on [np.int64(0), np.int64(4)] (16-blocks) -> [0,16) and [64,80): True
+PK^T PK = diag(w) with w_j = 1 iff j = 0 mod 4: True
+A_j = sum_k w_k omega_(k-j): set over 128 shifts = [np.float64(392.0)]
+
+## colex sampler (sim.py) against budget.PI, 200,000 masks
+max |empirical - PI| = 0.00267; max |z| = 2.78; positions with PI = 0 hit: 0
+
+## pooled Xi (its law does not depend on S_2)
+n = 42000; mean - D = +11,651 (se 34,080); sd = 6,984,285 (se of sd about 24,098); proved sd <= 7,418,961
+
+## final bound from the v2.log term values (rounded up on 1e-12)
+sum of terms = 0.451487605665 (v2.log B <= 0.451487606)
+log2 B^256 = -293.6939; smallest N with B^N <= 2^-128: 112
+eps_pow = 2^-162.0510; eps_Z = 2^-121.44541; total = 2^-121.445409 (< 2^-121.4454: True)
+spot recomputation of derived constants from v2.log inputs:
+  a_4 = 0.018801709, p_4 = 0.018644653, rbar_4 = 1.397642770, T_4ex = e^-76.37
+  x_5 = 0.127995950, p_5min = 0.001885950, T_5ex = 4.417127e-04, T_5in_pi = 0.229019280
+  T accept bound g_5(1 - 31 x_T/cap_T) = 0.014281; T_Tex = e^-58.50
+  E*_4 parts: 9,805,824 + 12,446,784.234 + 43,008 + 28,672 + 1,182,209.2 + 192,871 + 37,656 + 254,883 + 567,090 = 24,558,997.5

@@ -1,0 +1,154 @@
+# Public-offset budget, fp32 direct 30-variable schedule
+# inputs from archive B (work/akita-l3-column-marginal/research/akita-completeness); labels: exact / archive / measured / assumed / diag
+src q: reconcile.md:36
+src caps: reconcile.md:118-120; fixed_caps.tsv (/tmp/akita-w2)
+src intervals: reconcile.md:114-119; ledger.md:63
+src shapes: reconcile.md:49-81; l4.md:21-30; l5.md:34-41,62-68
+src order: reconcile.md:85-86 (witness.rs:363, :1078); referee.md:46-48
+src fixed: referee.md:23-24 (ring_relation.rs:264 before :338); l4.md:32
+src pack: field_reduction.rs:362-455 (pack_tensor_base_lift_i8_digits); orbit.md:5
+src colex: reconcile.md:96-105 (stream.rs:10); carry/argument.md:29,39
+src filter: orbit.md:12-16
+src markov: orbit.md:20-30; l5.md:146,154 (5 and 7 rows: ledger.md:39 not rerun)
+src encoding: orbit.md:32-57; admissionlaw/encoding.py; encoding.log:4
+src lemmaT: l5.md:72-74; referee.md:128-134
+src digitmean: l5scope/referee/digitmean.log:1-2
+src meas: l5.md:86-106 (honest.log); referee.md:109-120 (100 real runs)
+src meas4: l4.md:129-137
+src planner: refs/response_model.rs:22-45,189-199
+
+## 1. Digit statistics (exact)
+uniform balanced base 16: E d^2 = 43/2 = (b^2+2)/12, Var d^2 = 1513/4 = 378.2500
+uniform balanced base 32: E d^2 = 171/2 = (b^2+2)/12, Var d^2 = 23529/4 = 5,882.2500
+uniform balanced base 64: E d^2 = 683/2 = (b^2+2)/12, Var d^2 = 373737/4 = 93,434.2500
+Z_q element, base 16 x 8 digits, representative [-2290649125,2004318071]: E f = 171.999993854, Var f = 3,025.998, top digit law {-8: 268435357, -7: 268435456, -6: 268435456, -5: 268435456, -4: 268435456, -3: 268435456, -2: 268435456, -1: 268435456, 0: 268435456, 1: 268435456, 2: 268435456, 3: 268435456, 4: 268435456, 5: 268435456, 6: 268435456, 7: 268435456}
+Z_q element, base 32 x 7 digits, representative [-2147483598,2147483598]: E f = 514.500009674, Var f = 35,295.747, top digit law {-2: 519552446, -1: 1073741824, 0: 1073741824, 1: 1073741824, 2: 554189279}
+Z_q element, base 64 x 6 digits, representative [-2147483598,2147483598]: E f = 1,709.000029588, Var f = 467,173.471, top digit law {-2: 528349102, -1: 1073741824, 0: 1073741824, 1: 1073741824, 2: 545392623}
+check: base 64 and base 32 means equal l5scope/referee/digitmean.log:1-2 (1709.000029588, 514.500009674)
+packing: 32 weight-1 and 96 weight-2 logical coefficients per polynomial, sum w = 224, sum w^2 = 416 [field_reduction.rs:362-455 (pack_tensor_base_lift_i8_digits); orbit.md:5]
+
+## 2. Colex law of the unfiltered L3 masks (exact)
+cylinders: 30; weight of the first (31 of [0,126)) = 0.881223
+inclusion pi_k: k<123 between 0.241142 and 0.245872; pi_126 = 0.118777; pi_127 = 0
+W* = max_i sum_j w_j pi_(j-i) = 54.407603 (uniform law would give 54.25)
+
+## 3. L4 encoding charge with the offset (exact port of encoding.py)
+no offset: eps(25,033,103) = 148352 ppb (archive orbit.md:32-57; admissionlaw/encoding.py; encoding.log:4: 148352 upper on a 2^-96 grid)
+offset u uniform on [-32,31], thresholds averaged: cut 361267, eps(24,000,000) = 153481 ppb, eps(25,033,103) = 160088 ppb
+same with S_4 digits enlarged to [-17,17] (needed if the L3 top digit is widened): cut 387444, eps(25,033,103) = 1967392 ppb
+
+assumed: E_3 <= E*_3 = 22,750,000 (L2 look-ahead, not analysed; measured E_3 22,717,689 to 22,738,482 at l4.md:129-137)
+
+## 4. Stage inputs: rigorous means under the design (exact), published caps
+S4:
+   U low (a)                mean <=    9,805,824   sd 35,396
+   H top (a), Markov        mean <=    1,237,435   sd -
+   P 12 openings (b)        mean <=    1,382,976   sd 13,274
+   T3 96 images (b)         mean <=   11,063,808   sd 37,544
+   C 192 binary, cap        mean <=       43,008   sd 0
+   total mu = 23,533,051; measured 23,484,000 +- 55,900 real; 23.48-23.53M staged [l5.md:86-106 (honest.log); referee.md:109-120 (100 real runs)]; gap +0.21%; planner model mean ~ 23,696,384 [refs/response_model.rs:22-45,189-199]
+S5:
+   low (a)                  mean <=   19,582,976   sd -
+   top (a), cap_L4          mean <=      393,255   sd -
+   P 8 openings (b)         mean <=    3,062,528   sd 39,430
+   T 56 images (b)          mean <=   21,437,696   sd 104,323
+   total mu = 44,476,455; measured 44,380,400 +- 137,500 real; 44.39-44.46M staged [l5.md:86-106 (honest.log); referee.md:109-120 (100 real runs)]; gap +0.22%; planner model mean ~ 44,498,944 [refs/response_model.rs:22-45,189-199]
+ST:
+   low (a)                  mean <=    9,791,488   sd -
+   top (a), cap_L5          mean <=      718,732   sd -
+   P 7 openings (b)         mean <=    2,679,712   sd 36,884
+   T 56 images (b)          mean <=   21,437,696   sd 104,323
+   total mu = 34,627,629; measured 34,489,200 +- 135,100 real; 34.50M staged [l5.md:86-106 (honest.log); referee.md:109-120 (100 real runs)]; gap +0.40%; planner model mean ~ 34,668,544 [refs/response_model.rs:22-45,189-199]
+sd of E_5 | z  <= 150,428; sd of E_T | z <= 131,991; sd of S4 fresh part <= 53,279
+room cap/31 - mu at L4: 1,500,052 = 5.99% of cap/31
+room cap/31 - mu at L5: 2,532,685 = 5.39% of cap/31
+room cap/31 - mu at T: 1,996,577 = 5.45% of cap/31
+
+## 5. c0 per stage (exact at the chosen integer thresholds)
+c0_L3E: L3 energy look-ahead only (Cantelli on fresh part, Markov on H); c0_L4 includes the offset encoding charge;
+c0_L5E: L5 energy only (range charge of section 7 not included); c0_T: Lemma T, energy only.
+g8 = 0.992743, g7 = 0.993647, g5 = 0.995458 [orbit.md:12-16]
+published: caps {'L4': 776026197, 'L5': 1457283367, 'T': 1135350370}; E*_4 23,852,165, E*_5 45,416,063, E*_T 35,826,171 (Markov split y = 1,361,989)
+   c0_L3E  = 0.02169   (1-c0)^4096 <= 2^-128.2   (1-c0)^65536 <= 2^-2,050.9
+   c0_L4   = 0.02169   (1-c0)^4096 <= 2^-128.2   (1-c0)^65536 <= 2^-2,050.8
+   c0_L5E  = 0.02169   (1-c0)^4096 <= 2^-128.2   (1-c0)^65536 <= 2^-2,050.8
+   c0_T    = 0.02169   (1-c0)^4096 <= 2^-128.2   (1-c0)^65536 <= 2^-2,050.8
+all x1.05: caps {'L4': 814827506, 'L5': 1530147535, 'T': 1192117888}; E*_4 23,922,461, E*_5 45,485,222, E*_T 35,886,853 (Markov split y = 1,425,661)
+   c0_L3E  = 0.06649   (1-c0)^4096 <= 2^-392.9   (1-c0)^65536 <= 2^-6,286.6
+   c0_L4   = 0.06649   (1-c0)^4096 <= 2^-392.9   (1-c0)^65536 <= 2^-6,286.5
+   c0_L5E  = 0.06649   (1-c0)^4096 <= 2^-392.9   (1-c0)^65536 <= 2^-6,286.5
+   c0_T    = 0.06649   (1-c0)^4096 <= 2^-392.9   (1-c0)^65536 <= 2^-6,286.5
+all x1.10: caps {'L4': 853628816, 'L5': 1603011703, 'T': 1248885407}; E*_4 23,992,302, E*_5 45,556,479, E*_T 35,948,123 (Markov split y = 1,489,027)
+   c0_L3E  = 0.10720   (1-c0)^4096 <= 2^-633.5   (1-c0)^65536 <= 2^-10,135.8
+   c0_L4   = 0.10720   (1-c0)^4096 <= 2^-633.5   (1-c0)^65536 <= 2^-10,135.8
+   c0_L5E  = 0.10720   (1-c0)^4096 <= 2^-633.5   (1-c0)^65536 <= 2^-10,135.8
+   c0_T    = 0.10720   (1-c0)^4096 <= 2^-633.5   (1-c0)^65536 <= 2^-10,135.8
+all x1.25: caps {'L4': 970032746, 'L5': 1821604208, 'T': 1419187962}; E*_4 24,199,141, E*_5 45,784,231, E*_T 36,136,604 (Markov split y = 1,677,243)
+   c0_L3E  = 0.20969   (1-c0)^4096 <= 2^-1,239.1   (1-c0)^65536 <= 2^-19,826.3
+   c0_L4   = 0.20969   (1-c0)^4096 <= 2^-1,239.1   (1-c0)^65536 <= 2^-19,826.3
+   c0_L5E  = 0.20969   (1-c0)^4096 <= 2^-1,239.1   (1-c0)^65536 <= 2^-19,826.3
+   c0_T    = 0.20969   (1-c0)^4096 <= 2^-1,239.1   (1-c0)^65536 <= 2^-19,826.3
+L5 x1.5 only: caps {'L4': 776026197, 'L5': 2185925050, 'T': 1135350370}; E*_4 23,878,793, E*_5 46,337,119, E*_T 35,184,510 (Markov split y = 1,386,095)
+   c0_L3E  = 0.03915   (1-c0)^4096 <= 2^-231.3   (1-c0)^65536 <= 2^-3,701.1
+   c0_L4   = 0.03913   (1-c0)^4096 <= 2^-231.2   (1-c0)^65536 <= 2^-3,699.8
+   c0_L5E  = 0.03913   (1-c0)^4096 <= 2^-231.2   (1-c0)^65536 <= 2^-3,699.8
+   c0_T    = 0.03913   (1-c0)^4096 <= 2^-231.2   (1-c0)^65536 <= 2^-3,699.8
+L5 x2 only: caps {'L4': 776026197, 'L5': 2914566734, 'T': 1135350370}; E*_4 23,866,731, E*_5 45,698,681, E*_T 35,476,995 (Markov split y = 1,375,173)
+   c0_L3E  = 0.03131   (1-c0)^4096 <= 2^-185.0   (1-c0)^65536 <= 2^-2,960.8
+   c0_L4   = 0.03118   (1-c0)^4096 <= 2^-184.3   (1-c0)^65536 <= 2^-2,948.2
+   c0_L5E  = 0.03118   (1-c0)^4096 <= 2^-184.3   (1-c0)^65536 <= 2^-2,948.2
+   c0_T    = 0.03118   (1-c0)^4096 <= 2^-184.3   (1-c0)^65536 <= 2^-2,948.2
+
+## 6. L3 range (offset u in [-16,15]); union over 65,536 coefficients
+S_3 position classes (L2 top-digit planes at 0, most favourable): 9; position energies [43343, 43455, 48159]
+assumed: L2 middle digit exactly uniform (two-level offset at L2); L2 top digit energy 0 here
+[diag, float] published, no offset          : chord-Chernoff union B3 = 1.9005; Gaussian-proxy sum exp(-t^2/2v) = 0.8809
+[diag, float] published + offset            : chord-Chernoff union B3 = 2.0224; Gaussian-proxy sum exp(-t^2/2v) = 0.9452
+[diag, float] top digit [-16,16] + offset   : chord-Chernoff union B3 = 0.8162; Gaussian-proxy sum exp(-t^2/2v) = 0.3478
+[diag, float] top digit [-17,16] + offset   : chord-Chernoff union B3 = 0.5077; Gaussian-proxy sum exp(-t^2/2v) = 0.2099
+[diag, float] top digit [-17,17] + offset   : chord-Chernoff union B3 = 0.1931; Gaussian-proxy sum exp(-t^2/2v) = 0.0719
+[diag, float] top digit [-18,17] + offset   : chord-Chernoff union B3 = 0.1185; Gaussian-proxy sum exp(-t^2/2v) = 0.0428
+[diag, float] top digit [-18,18] + offset   : chord-Chernoff union B3 = 0.0425; Gaussian-proxy sum exp(-t^2/2v) = 0.0136
+exact at theta=9/200: top digit [-17,17] + offset: B3 <= 0.20061
+exact at theta=47/1000: top digit [-18,18] + offset: B3 <= 0.04450
+
+## 7. L5 range (offset u in [-32,31]); filtered masks, full-shell Chernoff, alpha^-7 conditioning
+[diag, float] full-shell range bound at mean per-row moments: 1.646e-03; times alpha^-7 = 170.34: 0.2803
+[diag, float] same with measured kept fraction 0.792 instead of 12/25: 0.0084
+[diag, float] top digit widened by 2 each side (interval +128): 0.03461
+[diag, float] top digit widened by 4 each side (interval +256): 0.00375
+[diag, float] top digit widened by 6 each side (interval +384): 0.00036
+[diag, float] top digit widened by 8 each side (interval +512): 0.00003
+[diag, float] alpha = 3/5: 0.0588
+[diag, float] alpha = 7/10: 0.0200
+[diag, float] alpha = 3/4: 0.0123
+[diag, float] alpha = 4/5: 0.0078
+published: c0_L5E = 0.02169; minus range charge 0.2803 -> c0_L5 = -0.2586
+all x1.25: c0_L5E = 0.20969; minus range charge 0.2803 -> c0_L5 = -0.0706
+L5 x2 only: c0_L5E = 0.03118; minus range charge 0.2803 -> c0_L5 = -0.2491
+exact at mean configuration: L5 published interval + offset, theta=15/1000: R5 <= 0.2929
+exact at mean configuration: L5 top digit widened by 4 (interval [-2336,2271]) + offset, theta=17/1000: R5 <= 0.00393
+
+## 7b. Chains with range charges included (thresholds re-balanced; exact at integer thresholds)
+A: L3 [-17,17], L5 +256, published caps: E* (24213771, 45690032, 36055005); c0 L3 0.0155, L4 0.0155, L5 0.0155, T 0.0155; min 0.0155 -> (1-c0)^4096 <= 2^-91.4
+A: same, all caps x1.05: E* (24321467, 45820992, 36155445); c0 L3 0.0595, L4 0.0595, L5 0.0595, T 0.0595; min 0.0595 -> (1-c0)^4096 <= 2^-351.8
+A: same, all caps x1.10: E* (24430334, 45963817, 36263278); c0 L3 0.0994, L4 0.0994, L5 0.0994, T 0.0994; min 0.0994 -> (1-c0)^4096 <= 2^-587.5
+A: same, all caps x1.25: E* (24763320, 46461127, 36634188); c0 L3 0.1989, L4 0.1989, L5 0.1989, T 0.1989; min 0.1989 -> (1-c0)^4096 <= 2^-1,175.2
+B: L3 [-17,17], L5 published interval, L5 cap x2: E* (24240874, 47486821, 35629534); c0 L3 0.0270, L4 0.0270, L5 0.0270, T 0.0270; min 0.0270 -> (1-c0)^4096 <= 2^-159.8
+B: same, L4,T x1.10, L5 x2: E* (24457033, 50930715, 35893150); c0 L3 0.1086, L4 0.1086, L5 0.1086, T 0.1086; min 0.1086 -> (1-c0)^4096 <= 2^-641.5
+B: same, L4,T x1.25, L5 x2: E* (24763899, 46486913, 36627335); c0 L3 0.1990, L4 0.1990, L5 0.1990, T 0.1990; min 0.1990 -> (1-c0)^4096 <= 2^-1,176.1
+B: same, L4,T x1.25, L5 x3: E* (24783876, 52018799, 36393246); c0 L3 0.2041, L4 0.2041, L5 0.2041, T 0.2041; min 0.2041 -> (1-c0)^4096 <= 2^-1,206.2
+A, range charges x section 7c ratios (R3 x1.07, R5 x1.18), published caps: E* (24244916, 45709045, 36083744); c0 L3 0.0147, L4 0.0147, L5 0.0147, T 0.0147; min 0.0147 -> (1-c0)^4096 <= 2^-86.8
+B, range charges x section 7c ratios (R3 x1.07, R5 x1.11), L5 cap x2: E* (24272295, 47618409, 35667971); c0 L3 0.0260, L4 0.0260, L5 0.0260, T 0.0260; min 0.0260 -> (1-c0)^4096 <= 2^-153.6
+
+## 7c. Full independence of offsets: expected range bound of the actual input over its mean-configuration value
+[diag, float] L3 top digit [-17,17]: E[B3] <= 0.1666 vs mean configuration 0.1577 (ratio 1.056)
+[diag, float] L3 top digit [-18,18]: E[B3] <= 0.0363 vs mean configuration 0.0339 (ratio 1.069)
+[diag, float] L5 published interval: E[R5] <= 0.32318 vs mean configuration 0.29289 (ratio 1.103)
+[diag, float] L5 widened by 256: E[R5] <= 0.00462 vs mean configuration 0.00393 (ratio 1.175)
+
+## 8. Look-ahead concentration for range tests under pairwise independence
+S_5 heavy position: mean 535,472, sd 16,495; union over 64 at total 0.01: Chebyshev (pairwise) t = 1,319,589 (+246%), Bernstein (full independence) t = 75,300 (+14.1%)
+S_5 heavy position: mean 535,472, sd 16,495; union over 64 at total 0.1: Chebyshev (pairwise) t = 417,291 (+78%), Bernstein (full independence) t = 63,871 (+11.9%)
+S_3 position: mean 48,159, sd 1,254; union over 512 at total 0.01: Chebyshev (pairwise) t = 283,838 (+589%), Bernstein (full independence) t = 6,323 (+13.1%)
+S_3 position: mean 48,159, sd 1,254; union over 512 at total 0.1: Chebyshev (pairwise) t = 89,758 (+186%), Bernstein (full independence) t = 5,562 (+11.5%)

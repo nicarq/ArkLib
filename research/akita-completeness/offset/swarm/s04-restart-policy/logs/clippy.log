@@ -1,0 +1,29 @@
+   Compiling num-traits v0.2.19
+   Compiling jolt-algebra v0.1.0 (https://github.com/a16z/jolt?rev=25d87ba68bde9f4a85ac986f5487b2e7b7db2699#25d87ba6)
+    Checking tracing-core v0.1.36
+    Checking akita-error v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-error)
+    Checking memchr v2.8.3
+    Checking tracing v0.1.44
+    Checking regex-syntax v0.8.11
+    Checking serde_json v1.0.151
+    Checking jolt-utils v0.1.0 (https://github.com/a16z/jolt?rev=25d87ba68bde9f4a85ac986f5487b2e7b7db2699#25d87ba6)
+    Checking tinytemplate v1.2.1
+    Checking plotters v0.3.7
+    Checking regex-automata v0.4.18
+    Checking jolt-field v0.1.0 (https://github.com/a16z/jolt?rev=25d87ba68bde9f4a85ac986f5487b2e7b7db2699#25d87ba6)
+    Checking jolt-transcript v0.1.0 (https://github.com/a16z/jolt?rev=25d87ba68bde9f4a85ac986f5487b2e7b7db2699#25d87ba6)
+    Checking jolt-poly v0.1.0 (https://github.com/a16z/jolt?rev=25d87ba68bde9f4a85ac986f5487b2e7b7db2699#25d87ba6)
+    Checking akita-transcript v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-transcript)
+    Checking regex v1.13.1
+    Checking akita-challenges v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-challenges)
+    Checking akita-serialization v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-serialization)
+    Checking criterion v0.8.2
+    Checking akita-algebra v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-algebra)
+    Checking akita-sumcheck v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-sumcheck)
+    Checking akita-params v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-params)
+    Checking akita-types v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-types)
+    Checking akita-schedules v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-schedules)
+    Checking akita-config v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-config)
+    Checking akita-prover v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-prover)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 5.36s
+clippy exit=0

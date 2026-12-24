@@ -1,0 +1,4 @@
+exact moments E X^m, m <= 60; equal to the certificate's M0..M30: True
+E X = 31, E X^2 = 239227/127 (complex Gaussian would give 31 and 1922)
+tail start t = 168.999999999968 (= (13 - 351/2^48)^2)
+certificate: per-frequency q1* = 0.008121, alpha >= 1 - 64 q1* = 0.48027, p0 = 0.48027

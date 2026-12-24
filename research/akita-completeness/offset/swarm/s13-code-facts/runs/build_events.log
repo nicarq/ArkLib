@@ -1,0 +1,145 @@
+   Compiling libc v0.2.189
+   Compiling num-traits v0.2.19
+   Compiling either v1.18.0
+   Compiling tracing-core v0.1.36
+   Compiling crossbeam-utils v0.8.23
+   Compiling tracing v0.1.44
+   Compiling crossbeam-epoch v0.9.21
+   Compiling getrandom v0.2.17
+   Compiling rand_core v0.6.4
+   Compiling crossbeam-deque v0.8.8
+   Compiling cpufeatures v0.3.1
+   Compiling rayon-core v1.13.0
+   Compiling keccak v0.2.2
+   Compiling getrandom v0.4.3
+   Compiling jolt-algebra v0.1.0 (https://github.com/a16z/jolt?rev=25d87ba68bde9f4a85ac986f5487b2e7b7db2699#25d87ba6)
+   Compiling num-integer v0.1.47
+   Compiling zerocopy v0.8.57
+   Compiling spongefish v0.8.0
+   Compiling zerocopy-derive v0.8.57
+   Compiling rayon v1.12.0
+   Compiling shake v0.1.0
+   Compiling sha3 v0.12.0
+   Compiling jolt-utils v0.1.0 (https://github.com/a16z/jolt?rev=25d87ba68bde9f4a85ac986f5487b2e7b7db2699#25d87ba6)
+   Compiling memchr v2.8.3
+   Compiling paste v1.0.15
+   Compiling version_check v0.9.5
+   Compiling rand_core v0.10.1
+   Compiling p3-maybe-rayon v0.7.0
+   Compiling serde_json v1.0.151
+   Compiling rand v0.10.2
+   Compiling p3-util v0.7.0
+   Compiling jolt-field v0.1.0 (https://github.com/a16z/jolt?rev=25d87ba68bde9f4a85ac986f5487b2e7b7db2699#25d87ba6)
+   Compiling jolt-poly v0.1.0 (https://github.com/a16z/jolt?rev=25d87ba68bde9f4a85ac986f5487b2e7b7db2699#25d87ba6)
+   Compiling jolt-transcript v0.1.0 (https://github.com/a16z/jolt?rev=25d87ba68bde9f4a85ac986f5487b2e7b7db2699#25d87ba6)
+   Compiling akita-transcript v0.1.0 (/private/tmp/akita-swarm/s13-code-facts/crates/akita-transcript)
+   Compiling akita-serialization v0.1.0 (/private/tmp/akita-swarm/s13-code-facts/crates/akita-serialization)
+   Compiling akita-algebra v0.1.0 (/private/tmp/akita-swarm/s13-code-facts/crates/akita-algebra)
+   Compiling num-bigint v0.5.1
+   Compiling itertools v0.15.0
+   Compiling ppv-lite86 v0.2.21
+   Compiling akita-challenges v0.1.0 (/private/tmp/akita-swarm/s13-code-facts/crates/akita-challenges)
+   Compiling p3-field v0.7.0
+   Compiling akita-sumcheck v0.1.0 (/private/tmp/akita-swarm/s13-code-facts/crates/akita-sumcheck)
+   Compiling scopeguard v1.2.0
+   Compiling lock_api v0.4.14
+   Compiling akita-params v0.1.0 (/private/tmp/akita-swarm/s13-code-facts/crates/akita-params)
+   Compiling generic-array v0.14.7
+   Compiling getrandom v0.3.4
+   Compiling spin v0.12.3
+   Compiling p3-matrix v0.7.0
+   Compiling p3-dft v0.7.0
+   Compiling p3-symmetric v0.7.0
+   Compiling rand_chacha v0.3.1
+   Compiling bitflags v2.13.1
+   Compiling regex-syntax v0.8.11
+   Compiling rand v0.8.8
+   Compiling akita-schedules v0.1.0 (/private/tmp/akita-swarm/s13-code-facts/crates/akita-schedules)
+   Compiling akita-types v0.1.0 (/private/tmp/akita-swarm/s13-code-facts/crates/akita-types)
+   Compiling p3-mds v0.7.0
+   Compiling crypto-common v0.1.7
+   Compiling enum-ordinalize-derive v4.4.2
+   Compiling enum-ordinalize v4.4.2
+   Compiling num-bigint v0.4.8
+   Compiling digest v0.10.7
+   Compiling akita-config v0.1.0 (/private/tmp/akita-swarm/s13-code-facts/crates/akita-config)
+   Compiling regex-automata v0.4.18
+   Compiling ark-std v0.6.0
+   Compiling ahash v0.8.12
+   Compiling ark-serialize-derive v0.6.0 (https://github.com/arkworks-rs/algebra?rev=3b2a12492cfeb34774a2cdbe9d8d7a869c883fa9#3b2a1249)
+   Compiling rustix v1.1.4
+   Compiling ark-ff-macros v0.6.0 (https://github.com/arkworks-rs/algebra?rev=3b2a12492cfeb34774a2cdbe9d8d7a869c883fa9#3b2a1249)
+   Compiling educe v0.6.0
+   Compiling ark-serialize v0.6.0 (https://github.com/arkworks-rs/algebra?rev=3b2a12492cfeb34774a2cdbe9d8d7a869c883fa9#3b2a1249)
+   Compiling p3-poseidon2 v0.7.0
+   Compiling p3-poseidon1 v0.7.0
+   Compiling rand_core v0.9.5
+   Compiling errno v0.3.14
+   Compiling ark-ff-asm v0.6.0 (https://github.com/arkworks-rs/algebra?rev=3b2a12492cfeb34774a2cdbe9d8d7a869c883fa9#3b2a1249)
+   Compiling allocator-api2 v0.2.21
+   Compiling akita-cpu-backend v0.1.0 (/private/tmp/akita-swarm/s13-code-facts/crates/akita-cpu-backend)
+   Compiling hashbrown v0.17.1
+   Compiling ark-ff v0.6.0 (https://github.com/arkworks-rs/algebra?rev=3b2a12492cfeb34774a2cdbe9d8d7a869c883fa9#3b2a1249)
+   Compiling akita-prover v0.1.0 (/private/tmp/akita-swarm/s13-code-facts/crates/akita-prover)
+   Compiling half v2.7.1
+   Compiling alloca v0.4.0
+   Compiling clap_lex v1.1.0
+   Compiling plotters-backend v0.3.7
+   Compiling anstyle v1.0.14
+   Compiling ciborium-io v0.2.2
+   Compiling lazy_static v1.5.0
+   Compiling fastrand v2.5.0
+   Compiling log v0.4.34
+   Compiling ark-poly v0.6.0 (https://github.com/arkworks-rs/algebra?rev=3b2a12492cfeb34774a2cdbe9d8d7a869c883fa9#3b2a1249)
+   Compiling tracing-log v0.2.0
+   Compiling tempfile v3.27.0
+   Compiling sharded-slab v0.1.7
+   Compiling ciborium-ll v0.2.2
+   Compiling clap_builder v4.6.6
+   Compiling plotters-svg v0.3.7
+   Compiling p3-monty-31 v0.7.0
+   Compiling matchers v0.2.0
+   Compiling objc2-core-foundation v0.3.2
+   Compiling wait-timeout v0.2.1
+   Compiling itertools v0.13.0
+   Compiling itertools v0.14.0
+   Compiling thread_local v1.1.10
+   Compiling fnv v1.0.7
+   Compiling same-file v1.0.6
+   Compiling cast v0.3.0
+   Compiling nu-ansi-term v0.50.3
+   Compiling quick-error v1.2.3
+   Compiling bit-vec v0.8.0
+   Compiling bit-set v0.8.0
+   Compiling tracing-subscriber v0.3.23
+   Compiling rusty-fork v0.3.1
+   Compiling criterion-plot v0.8.2
+   Compiling walkdir v2.5.0
+   Compiling ark-ec v0.6.0 (https://github.com/arkworks-rs/algebra?rev=3b2a12492cfeb34774a2cdbe9d8d7a869c883fa9#3b2a1249)
+   Compiling objc2-io-kit v0.3.2
+   Compiling clap v4.6.6
+   Compiling plotters v0.3.7
+   Compiling ciborium v0.2.2
+   Compiling rand_xorshift v0.4.0
+   Compiling rand_chacha v0.9.0
+   Compiling rand v0.9.5
+   Compiling regex v1.13.1
+   Compiling akita-verifier v0.1.0 (/private/tmp/akita-swarm/s13-code-facts/crates/akita-verifier)
+   Compiling tinytemplate v1.2.1
+   Compiling page_size v0.6.0
+   Compiling unarray v0.1.4
+   Compiling oorandom v11.1.5
+   Compiling anes v0.1.6
+   Compiling criterion v0.8.2
+   Compiling proptest v1.11.0
+   Compiling akita-setup v0.1.0 (/private/tmp/akita-swarm/s13-code-facts/crates/akita-setup)
+   Compiling akita-pcs v0.1.0 (/private/tmp/akita-swarm/s13-code-facts/crates/akita-pcs)
+   Compiling akita-planner v0.1.0 (/private/tmp/akita-swarm/s13-code-facts/crates/akita-planner)
+   Compiling sysinfo v0.39.6
+   Compiling ark-bn254 v0.6.0 (https://github.com/arkworks-rs/algebra?rev=3b2a12492cfeb34774a2cdbe9d8d7a869c883fa9#3b2a1249)
+   Compiling tracing-chrome v0.7.2
+   Compiling p3-koala-bear v0.7.0
+   Compiling p3-baby-bear v0.7.0
+   Compiling p3-mersenne-31 v0.7.0
+    Finished `release` profile [optimized] target(s) in 2m 19s
+exit=0

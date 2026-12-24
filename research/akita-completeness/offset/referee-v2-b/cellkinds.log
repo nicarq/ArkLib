@@ -1,0 +1,52 @@
+## dump_dense_s0
+size 755712: 5904 dumped cells, slots 12x512 = 6144; L predicts response [0,3072), field [3072,5712), binary [5712,5904), zero above
+   runs outside the response block: 0-5711:O, 5712-5903:B
+   field block all non-binary: True; binary block all binary: True; dump ends at the predicted zero tail: True
+size 252416: 1972 dumped cells, slots 8x256 = 2048; L predicts response [0,1024), field [1024,1780), binary [1780,1972), zero above
+   runs outside the response block: 0-1779:O, 1780-1971:B
+   field block all non-binary: True; binary block all binary: True; dump ends at the predicted zero tail: True
+size 114688: 896 dumped cells, slots 7x128 = 896; L predicts response [0,512), field [512,896), binary [896,896), zero above
+   runs outside the response block: 0-895:O
+   field block all non-binary: True; binary block all binary: True; dump ends at the predicted zero tail: True
+size 81152: 634 dumped cells, slots 5x128 = 640; L predicts response [0,256), field [256,634), binary [634,634), zero above
+   runs outside the response block: 0-633:O
+   field block all non-binary: True; binary block all binary: True; dump ends at the predicted zero tail: True
+## dump_const_64
+size 755712: 5904 dumped cells, slots 12x512 = 6144; L predicts response [0,3072), field [3072,5712), binary [5712,5904), zero above
+   runs outside the response block: 0-5711:O, 5712-5903:B
+   field block all non-binary: True; binary block all binary: True; dump ends at the predicted zero tail: True
+size 252416: 1972 dumped cells, slots 8x256 = 2048; L predicts response [0,1024), field [1024,1780), binary [1780,1972), zero above
+   runs outside the response block: 0-1779:O, 1780-1971:B
+   field block all non-binary: True; binary block all binary: True; dump ends at the predicted zero tail: True
+size 114688: 896 dumped cells, slots 7x128 = 896; L predicts response [0,512), field [512,896), binary [896,896), zero above
+   runs outside the response block: 0-895:O
+   field block all non-binary: True; binary block all binary: True; dump ends at the predicted zero tail: True
+size 81152: 634 dumped cells, slots 5x128 = 640; L predicts response [0,256), field [256,634), binary [634,634), zero above
+   runs outside the response block: 0-633:O
+   field block all non-binary: True; binary block all binary: True; dump ends at the predicted zero tail: True
+## dump_dig64_pt_zero
+size 755712: 5904 dumped cells, slots 12x512 = 6144; L predicts response [0,3072), field [3072,5712), binary [5712,5904), zero above
+   runs outside the response block: 0-5711:O, 5712-5903:B
+   field block all non-binary: True; binary block all binary: True; dump ends at the predicted zero tail: True
+size 252416: 1972 dumped cells, slots 8x256 = 2048; L predicts response [0,1024), field [1024,1780), binary [1780,1972), zero above
+   runs outside the response block: 0-1779:O, 1780-1971:B
+   field block all non-binary: True; binary block all binary: True; dump ends at the predicted zero tail: True
+size 114688: 896 dumped cells, slots 7x128 = 896; L predicts response [0,512), field [512,896), binary [896,896), zero above
+   runs outside the response block: 0-895:O
+   field block all non-binary: True; binary block all binary: True; dump ends at the predicted zero tail: True
+size 81152: 634 dumped cells, slots 5x128 = 640; L predicts response [0,256), field [256,634), binary [634,634), zero above
+   runs outside the response block: 0-633:O
+   field block all non-binary: True; binary block all binary: True; dump ends at the predicted zero tail: True
+## dump_single_one
+size 755712: 5904 dumped cells, slots 12x512 = 6144; L predicts response [0,3072), field [3072,5712), binary [5712,5904), zero above
+   runs outside the response block: 3072-3079:O, 3080-3119:Z, 3120-3151:O, 3152-3167:Z, 3168-3199:O, 3200-3247:Z, 3248-3263:O, 3264-3303:Z, 3304-3391:O, 3392-3791:Z, 3792-4111:O, 4112-4271:Z, 4272-4591:O, 4592-5071:Z, 5072-5231:O, 5232-5631:Z, 5632-5711:O, 5712-5903:B
+   field block all non-binary: False; binary block all binary: True; dump ends at the predicted zero tail: True
+size 252416: 1972 dumped cells, slots 8x256 = 2048; L predicts response [0,1024), field [1024,1780), binary [1780,1972), zero above
+   runs outside the response block: 0-1779:O, 1780-1971:B
+   field block all non-binary: True; binary block all binary: True; dump ends at the predicted zero tail: True
+size 114688: 896 dumped cells, slots 7x128 = 896; L predicts response [0,512), field [512,896), binary [896,896), zero above
+   runs outside the response block: 0-895:O
+   field block all non-binary: True; binary block all binary: True; dump ends at the predicted zero tail: True
+size 81152: 634 dumped cells, slots 5x128 = 640; L predicts response [0,256), field [256,634), binary [634,634), zero above
+   runs outside the response block: 0-633:O
+   field block all non-binary: True; binary block all binary: True; dump ends at the predicted zero tail: True

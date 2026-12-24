@@ -1,0 +1,23 @@
+## A. Exhaustive: one fold, modulus 4001, every statement, every offset vector
+   statements with a weak opening of the published radius: 591 of 4001; without: 3410
+PASS published protocol (offset 0): a statement without a weak opening is accepted for at most 1 of 4 challenges
+PASS F' with the offset vector chosen freely by the adversary but fixed before the challenge: still at most 1 of 4 (max over 3410 statements x 64 offset vectors = 1)
+   bad statements that pass one challenge: 217 with offset 0, 730 with the best offset (steering enlarges the single-challenge set and nothing else)
+PASS positive control, offset chosen after the challenge (late key, N2): 24 bad statements pass two challenges, so the toy detects a real break
+## B. One fold over q = 2^32 - 99 with the E0 digest: grinding nonces to steer o
+   4096 attempt nonces: published range test accepts 2721, F' accepts 2745, of which 84 have a response outside the published range (first: nonce, c, o_0, z_0 = (2, (-1, 1, -1), 31, -2100))
+PASS steering works on single responses at a range-only level (L2, L3): F' accepts responses with z outside [-2080, 2015] that the published verifier rejects
+PASS keyed at F_h (E0): over 600 prefixes x 27 reprogrammed challenges the largest accepted sibling difference is 4094 <= 4095, the published 2*Delta-type bound
+PASS positive control, key includes a message after the challenge: sibling difference 4147 > 4095
+PASS norm level (L4, L5): of 2663 accepted attempts, 0 have ||z||^2 above the cap. The toy verifier computes the norm of y - o directly; the sum-check that does it in the protocol is Proposition G3
+## C. Wrap mod q
+PASS |z_u^Z| <= 63 + 64*32 = 2111 < q/2 = 2147483598: the integer response is the centred representative
+PASS every Gram claim of one 4096-block: 4096*63*63 = 16257024 < q/2, margin 132.1x
+PASS no-wrap block limit with B'_0 = 63: 541064 cells; the code's cap is 4096
+PASS L4: direct route U'_dir = 146024726528 >= q, so only the limb-Gram route is admissible
+PASS L5: direct route U'_dir = 73012363264 >= q, so only the limb-Gram route is admissible
+PASS L2 window [-136, 119] and L3 window [-16, 15] meet no integer check: the only reads are the Z_q rows
+PASS positive control, modulus 12289 with a 4096-cell block (4096*63^2 >= q/2): a plane-0 table of true energy 15852839 has centred Gram claim 29, so a verifier that lifts it certifies a false norm
+## D. Mixed conventions and planes: what a sibling pair certifies
+PASS for k in {0,1,2}, the offset on plane 1, or another site's vector in place of o: the sibling difference satisfies ||G(y1 - y0)||^2 <= 4*cap in 100,000 trials (largest ratio 0.949). Any shift common to siblings cancels; a mix is a completeness fault and a breach of C1 as written, not a radius change
+failures: 0

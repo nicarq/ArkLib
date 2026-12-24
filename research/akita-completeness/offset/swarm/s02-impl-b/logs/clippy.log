@@ -1,0 +1,46 @@
+    Checking akita-cpu-backend v0.1.0 (/private/tmp/akita-swarm/s02-impl-b/crates/akita-cpu-backend)
+    Checking akita-verifier v0.1.0 (/private/tmp/akita-swarm/s02-impl-b/crates/akita-verifier)
+    Checking akita-algebra v0.1.0 (/private/tmp/akita-swarm/s02-impl-b/crates/akita-algebra)
+    Checking akita-params v0.1.0 (/private/tmp/akita-swarm/s02-impl-b/crates/akita-params)
+    Checking akita-sumcheck v0.1.0 (/private/tmp/akita-swarm/s02-impl-b/crates/akita-sumcheck)
+    Checking akita-challenges v0.1.0 (/private/tmp/akita-swarm/s02-impl-b/crates/akita-challenges)
+    Checking akita-transcript v0.1.0 (/private/tmp/akita-swarm/s02-impl-b/crates/akita-transcript)
+    Checking akita-error v0.1.0 (/private/tmp/akita-swarm/s02-impl-b/crates/akita-error)
+error: this expression creates a reference which is immediately dereferenced by the compiler
+   --> crates/akita-cpu-backend/src/opaque/witness_build/finalize.rs:738:17
+    |
+738 |                 &witness_layout,
+    |                 ^^^^^^^^^^^^^^^ help: change this to: `witness_layout`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#needless_borrow
+    = note: `-D clippy::needless-borrow` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::needless_borrow)]`
+
+error: this expression creates a reference which is immediately dereferenced by the compiler
+   --> crates/akita-cpu-backend/src/opaque/witness_build/finalize.rs:745:53
+    |
+745 |                 emit_reduced_witness_tail(&mut out, &witness_layout, compression.as_ref())?
+    |                                                     ^^^^^^^^^^^^^^^ help: change this to: `witness_layout`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#needless_borrow
+
+error: this expression creates a reference which is immediately dereferenced by the compiler
+   --> crates/akita-cpu-backend/src/opaque/witness_build/finalize.rs:763:56
+    |
+763 |         RecursiveWitnessFlat::from_witness_layout(out, &witness_layout, known_balanced_log_basis)?,
+    |                                                        ^^^^^^^^^^^^^^^ help: change this to: `witness_layout`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#needless_borrow
+
+error: could not compile `akita-cpu-backend` (lib) due to 3 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: this expression creates a reference which is immediately dereferenced by the compiler
+   --> crates/akita-cpu-backend/src/opaque/witness_build/finalize.rs:759:68
+    |
+759 |     let out = super::alignment_gap_tests::fill_alignment_gaps(out, &witness_layout)?;
+    |                                                                    ^^^^^^^^^^^^^^^ help: change this to: `witness_layout`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#needless_borrow
+
+error: could not compile `akita-cpu-backend` (lib test) due to 4 previous errors
+exit 101

@@ -1,0 +1,3 @@
+input=zero num_vars=30 proof_len_bytes=70730 prove_seconds=0.4
+input=zero verified=true verify_seconds=0.01
+exit=0

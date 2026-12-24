@@ -1,0 +1,5 @@
+row law: total mass 1.000000000000 (should be 1), variance 18526.375 (31/128 * 224 * 341.5 = 18526.375 plus the mean terms)
+7 rows: total mass 1.000000000000, variance 129684.6 (sd 360.12)
+one coefficient of y_5 = z_5 + u_5 leaves [-2080, 2015] under the shell: upper 9.537054e-09, lower 3.300109e-09, total 1.283716e-08
+hr/l5.log: <= 1.283717e-08; ratio mine/hr = 0.999999
+even = 64*128 * (25/12)^7 * p = 0.017913082 (document: 0.017913084); (25/12)^7 = 170.338

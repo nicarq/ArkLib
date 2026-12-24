@@ -1,0 +1,5 @@
+input sparse posconst 0 E(S_2) 14336 max|packed| 16
+mode chain spec sparse n 40000 seed 115 threads 12 filter_rate 0.0000
+chains 40000 fail_L2 0 fail_L3 2815 exh_L4 0 exh_L5 0 exh_T 0 completed 0
+L2 mean_bad_coords 0.000e+00 mean_z2sq 3.4
+L3 reached 40000 mean_bad_coords 0.073000 sd 0.2703 max 3 any 0.070375

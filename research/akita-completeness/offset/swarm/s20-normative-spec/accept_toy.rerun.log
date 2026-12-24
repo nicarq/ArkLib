@@ -1,0 +1,23 @@
+P = 2147483647, D = 8, response base 8 x 2, y window [-36, 27], offsets [-4, 3]
+B'_0 = 7, B'_1 = 4, block 8, witness 1072 cells padded to 2^11
+PASS (87') holds for the toy block
+PASS convention N: 20/20 honest proofs accepted
+PASS convention S: 20/20 honest proofs accepted
+   honest attempts rejected by admission before the kept one: 8 over 20 runs
+PASS capped Z_q sampler: 4/20 honest proofs used the 8-word fallback at least once (word rejection rate about 1/2 at P = 2^31 - 1); all 4 accepted
+PASS unshifted per-claim bound block*(b/2)^2 rejects 2/20 honest proofs (R7 needed)
+PASS G3 mix: prover N, verifier shifts the whole linear term: rejected 20/20 (stage 2 final (125)+(93))
+PASS G3 mix: prover sends shifted evaluation, verifier subtracts o~ again: rejected 20/20 (stage 1 final (90))
+PASS leaf reads z~_0(r_v) without subtracting o~(r_v): rejected 20/20 (stage 1 final (90))
+PASS verifier reads z = G y^ (offset forgotten): rejected 20/20 (stage 1 final (90))
+PASS realization (b) identity with reduced kernels: 20/20
+PASS the same identity with unreduced A(alpha) o(alpha) fails: 20/20
+PASS realization (a), explicit reduced target: 20/20 honest proofs accepted
+PASS realization (a) with the unreduced target A(alpha) o(alpha) on the quotient-free route: rejected 20/20
+PASS admission on z with the final carry dropped (R8 hazard; cap lifted to 10^6 on both sides): rejected 6/6 (reconstruction (88'))
+PASS a flipped in-alphabet t^ digit (sanity: the rows are not vacuous): rejected 20/20 (stage 2 round)
+PASS prover that absorbs its rejected nonces (no detached preview): rejected 7/7 (proof of work, stage 1 round)
+PASS commit installs the preview's sponge but not its digest d: rejected 20/20 (reconstruction (88'))
+PASS prover digest absorbs every proof-of-work candidate, not only the accepted one: rejected 18/18 with a nonzero kept counter (stage 1 final (90))
+
+all checks passed

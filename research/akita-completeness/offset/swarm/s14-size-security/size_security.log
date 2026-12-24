@@ -1,0 +1,27 @@
+== 1. Three sizes
+isqrt(Nz*cap_T)=4312954 quotient_bits<=33694 fixed_bits=147456 planner_payload_bytes=22644
+planner estimate=73231 fixed sections=49556 parser bound=75163 bound-estimate=1932=24576-22644
+real run: fixed=49556 payload=20703 nonce bytes=517 total=70776
+gap estimate-run=2455 = payload 1941 + nonce 514
+nonce max from widths=1031; expected proof-of-work nonce bytes=510.535; plus 7 fold nonces of 1 byte = 517.535
+== 2. Rice payload law
+uniform base-64 digit mean square 341.5 ; Z_q digit mean squares [341.5, 341.5, 341.5, 341.5, 341.5, 1.5]
+unedited, |z_5|^2 = 31*44,380,400 (measured S_5), top = z/64 with +(-1/12): E(S_T)=34,494,309 E|z_T|^2=1,069,323,579 (0.9418 of cap_T) mean payload=20,670.2 bytes
+F', same |z_5|^2, top bound +1/4 (Lean sum_top_sq_le): E(S_T)=34,503,866 E|z_T|^2=1,069,619,857 (0.9421 of cap_T) mean payload=20,670.7 bytes
+F', |z_5|^2 at published L5 cap, +1/4: E(S_T)=34,538,683 E|z_T|^2=1,070,699,174 (0.9431 of cap_T) mean payload=20,672.8 bytes
+F', |z_5|^2 at C1 L5 cap, +1/4 (largest admitted): E(S_T)=34,600,945 E|z_T|^2=1,072,629,292 (0.9448 of cap_T) mean payload=20,676.5 bytes
+spread of the four means: 6.3 bytes; observed run payload 20703
+same energy spread evenly over coordinates would give 20,737.9 bytes (Jensen upper comparison)
+hard bound for any z_T with |z_T|^2 <= cap_T: 22644 bytes; wire budget 24576
+F' at C1: worst case 73231; expected about 70,744 to 70,750
+== 3. Module-SIS
+L4 fold-3 A: radius^2 published 2^42.9324, C1 8393499346752 = 2^42.9324, key 2^43; room 4.577%; at key: beta=656 d=2667 bits=173.840; at exact C1 radius: beta=659 bits=174.635; max cap in key 813248245
+L5 fold-4 A: radius^2 published 2^43.8415, C1 17338174590464 = 2^43.9790, key 2^44; room 1.444%; at key: beta=739 d=2978 bits=195.835; at exact C1 radius: beta=740 bits=196.100; max cap in key 1626496490
+T terminal A: radius^2 published 2^43.4814, C1 12279949601920 = 2^43.4814, key 2^44; room 30.197%; at key: beta=739 d=2978 bits=195.835; at exact C1 radius: beta=763 bits=202.195; max cap in key 1626496490
+L5 single-response figure if the leaf did not subtract o (not used by any instance): 2^44.260
+L0 root A: interval [-149796,112347], difference envelope 262143, radius 4*51*262143 = 53477172
+L1 fold-0 A: interval [-2184,1911], difference envelope 4095, radius 4*31*4095 = 507780
+L2 fold-1 A: interval [-2184,1911], difference envelope 4095, radius 4*31*4095 = 507780
+L3 fold-2 A: interval [-528,495], difference envelope 1023, radius 4*31*1023 = 126852
+with different offsets on the two siblings the envelope would be Delta+|W|-1: 539400 at L2 and 130696 at L3 (excluded by keying o at F_h)
+0.265*638 = 169.07000000000002 ; 0.265*656 = 173.84 ; 0.265*739 = 195.835

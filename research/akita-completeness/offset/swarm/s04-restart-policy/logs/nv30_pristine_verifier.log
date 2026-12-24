@@ -1,0 +1,33 @@
+warning: unexpected `cfg` condition value: `restart-test-hooks`
+   --> crates/akita-pcs/tests/restart_policy.rs:213:7
+    |
+213 | #[cfg(feature = "restart-test-hooks")]
+    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: expected values for `feature` are: `compression-weights-crosscheck`, `default`, `disk-persistence`, `keccak256-digests`, `logging-transcript`, `ntt-inline`, `parallel`, `profile-bench-selected`, `profile-ci`, `profile-ci-distributed`, `profile-ci-fp128-base`, `profile-ci-fp32`, `profile-ci-fp64`, `profile-ci-multi-group-direct`, `profile-ci-multi-group-recursive`, `profile-ci-multi-group-recursive-w8r2`, `profile-onehot-fp128`, `response-model-diagnostics`, `setup-sop-structured`, `transcript-blake2b`, and `transcript-keccak`
+    = help: consider adding `restart-test-hooks` as a feature in `Cargo.toml`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+    = note: `#[warn(unexpected_cfgs)]` on by default
+
+warning: `akita-pcs` (test "restart_policy") generated 1 warning
+    Finished `release` profile [optimized] target(s) in 0.11s
+     Running tests/restart_policy.rs (target/release/deps/restart_policy-3fb22539255d8a15)
+
+running 1 test
+verified fp32_dense_nv30_seed0_level1_k1.proof len=70780
+verified fp32_dense_nv30_seed0_level1_k3.proof len=70743
+verified fp32_dense_nv30_seed0_level2_k1.proof len=70780
+verified fp32_dense_nv30_seed0_level2_k3.proof len=70743
+verified fp32_dense_nv30_seed0_level3_k1.proof len=70780
+verified fp32_dense_nv30_seed0_level3_k3.proof len=70743
+verified fp32_dense_nv30_seed0_level4_k1.proof len=70780
+verified fp32_dense_nv30_seed0_level4_k3.proof len=70743
+verified fp32_dense_nv30_seed0_level5_k1.proof len=70780
+verified fp32_dense_nv30_seed0_level5_k3.proof len=70743
+verified fp32_dense_nv30_seed0_level6_k1.proof len=70780
+verified fp32_dense_nv30_seed0_level6_k3.proof len=70743
+recorded_restart_proofs_verified=12
+test recorded_restart_proofs_verify ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 4.84s
+

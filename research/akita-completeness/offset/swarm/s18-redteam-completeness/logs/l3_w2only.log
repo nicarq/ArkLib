@@ -1,0 +1,5 @@
+input w2only posconst 1 E(S_2) 377487360 max|packed| 16
+mode chain spec w2only n 200000 seed 106 threads 12 filter_rate 0.0000
+chains 200000 fail_L2 0 fail_L3 17037 exh_L4 0 exh_L5 0 exh_T 0 completed 0
+L2 mean_bad_coords 0.000e+00 mean_z2sq 89135.2
+L3 reached 200000 mean_bad_coords 0.089165 sd 0.2990 max 3 any 0.085185

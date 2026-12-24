@@ -1,0 +1,4 @@
+dump4 pos:64 E(S_4) 24180352 -> work/s4_pos_64.bin
+L5 exact shell law, alpha >= 1/1: offset-averaged 0.000000  shrink 0.000000  no-offset 0.000000
+exit 0
+L5 exact shell law, alpha >= 1/1: offset-averaged 1.825695e-07  shrink 2.903468e-07  no-offset 1.899312e-07

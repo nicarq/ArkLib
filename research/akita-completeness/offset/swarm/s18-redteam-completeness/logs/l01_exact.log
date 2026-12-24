@@ -1,0 +1,8 @@
+L0 extreme input (every digit of magnitude 64): one coordinate above 3.768538e-11, below 1.910299e-18
+L0 union over 5242880 coordinates = 1.975800e-04; rho_0 (proved) = 3.279282523e-03; Hoeffding recomputed 3.279282523e-03
+L0 ratio exact union / rho_0 = 0.0603  (room factor 16.60)
+L0 with the top digit plane excluded (4 of 5 planes at magnitude 64): 1.580640e-04
+L1 extreme input (every digit of magnitude 4): one coordinate above 1.399428e-16, below 3.079338e-21
+L1 union over 524288 coordinates = 7.337192e-11; rho_1 (proved) = 1.478524806e-09; ratio 0.0496 (room factor 20.2)
+no bound exceeded
+exit 0

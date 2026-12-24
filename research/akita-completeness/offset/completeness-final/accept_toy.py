@@ -4,7 +4,7 @@
 Ring Z_P[X]/(X^8 + 1), P = 2^31 - 1. Response base 8 with two digits, offset window [-4, 3],
 opening base 8 with 11 digits, one negative-binary compression path. Quotient-free route.
 Fiat-Shamir is a SHA-256 chain. Offsets follow soundness-final.md E0 and E1: a SHA3-256 side digest
-d of the absorbed messages only, SHAKE256(T_OFF, d, site tag, chunk index), the byte window
+d of the absorbed messages only (oracle H_side, tag T_SIDE), SHAKE256(T_OFF, d, site tag, chunk index), the byte window
 sampler, and the Z_q sampler capped at 8 words. Each attempt runs on a preview that absorbs the
 attempt nonce and its accepted proof-of-work counter; commit installs the preview's sponge and d.
 This is a check of the written equations, not a proof step. Run: python3 -I accept_toy.py
@@ -13,7 +13,7 @@ import hashlib
 import random
 import sys
 
-T_DIG = b"toy/offset-digest/v9".ljust(32, b"\0")
+T_SIDE = b"toy/offset-digest/v9".ljust(32, b"\0")
 T_OFF = b"toy/offset-xof/v9".ljust(32, b"\0")
 OBJ = {"resp": 1, "t": 2, "F1": 3, "F2": 4, "e": 5, "H1": 6, "H2": 7}
 LEVEL = 2
@@ -55,7 +55,7 @@ def le32(x):
 
 
 def digest_step(d, m):
-    return hashlib.sha3_256(T_DIG + d + len(m).to_bytes(8, "little") + m).digest()
+    return hashlib.sha3_256(T_SIDE + d + len(m).to_bytes(8, "little") + m).digest()
 
 
 def site_tag(obj, level=LEVEL, group=0):
@@ -65,7 +65,7 @@ def site_tag(obj, level=LEVEL, group=0):
 class Transcript:
     def __init__(self):
         self.state = hashlib.sha256(b"toy-fs").digest()
-        self.d = hashlib.sha3_256(T_DIG).digest()
+        self.d = hashlib.sha3_256(T_SIDE).digest()
         self.fallbacks = 0
 
     def absorb(self, label, data):
@@ -471,7 +471,7 @@ def prove(pub, s, conv="N", bug=None, real="b", cap=CAP):
 
 
 def relation_weights(pub, alpha, tau, cs, ut, ue, uh, pay, o):
-    """Batched rows (104''), (103''), (106') and (48) at alpha, reduced weights; realization (b) target V^Q."""
+    """Batched rows (104''), (103''), (106') and the last relation of (47), K_2 xi_2 = p, at alpha, reduced weights; realization (b) target V^Q."""
     A, a, Dm, Hm = pub
     m = [0] * SIZE
     kc = [kernel(c, alpha) for c in cs]

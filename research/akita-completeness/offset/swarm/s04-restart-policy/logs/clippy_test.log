@@ -1,0 +1,17 @@
+    Checking akita-transcript v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-transcript)
+    Checking akita-serialization v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-serialization)
+   Compiling akita-cpu-backend v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-cpu-backend)
+    Checking akita-challenges v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-challenges)
+    Checking akita-algebra v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-algebra)
+    Checking akita-sumcheck v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-sumcheck)
+    Checking akita-params v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-params)
+    Checking akita-schedules v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-schedules)
+    Checking akita-types v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-types)
+    Checking akita-planner v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-planner)
+    Checking akita-config v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-config)
+    Checking akita-prover v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-prover)
+    Checking akita-verifier v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-verifier)
+    Checking akita-setup v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-setup)
+    Checking akita-pcs v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-pcs)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 9.32s
+clippy test exit=0

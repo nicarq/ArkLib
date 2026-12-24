@@ -1,0 +1,27 @@
+input=random seed=11 num_vars=30 nonzero=1073741824 of 1073741824
+proof_len_bytes=70745
+prover_and_verifier_event_streams_equal=true
+verified=true
+L14 terminal: level=6 group=TailSegmentGroupLayout { z_coords: 16384, e_field_elems: 0, t_field_elems: 0, z_linf_cap: None, z_rice_low_bits: 8, z_payload_bytes: 24576 } l2_cap=Some(1135350370)
+L14 terminal: honest payload bytes=20670 budget=24576 decodes_to_prover_z=true
+L14 terminal: re-encoding the prover z reproduces the payload = true
+L14 terminal: case trailing zero byte: bytes=20671 decoder refused
+L14 terminal: case one byte short: bytes=20669 decoder refused
+L14 terminal: case budget one byte below the honest length: bytes=20670 decoder refused
+L14 terminal: honest wire bits=165357 padding bits=3
+L14 terminal: case nonzero padding bit (top bit of last byte): bytes=20670 decoder refused
+L14 terminal: case nonzero padding bit (first padding bit, both bit orders tried): bytes=20670 decoder refused
+L14 terminal: case value i16::MAX under an unbounded byte budget: bytes=20702 decoder ACCEPTED
+L14 terminal: case value i16::MAX+1 under an unbounded byte budget: encoder refused (InvalidInput("golomb-rice coordinate exceeds the zigzag width"))
+L14 terminal: case value i16::MIN under an unbounded byte budget: bytes=20702 decoder ACCEPTED
+L14 terminal: case value i16::MIN-1 under an unbounded byte budget: encoder refused (InvalidInput("golomb-rice coordinate exceeds the zigzag width"))
+L14 terminal: case all values i16::MAX against the scheduled budget: bytes=540672 decoder refused
+L15 root: masks=1024 z_len=5242880 expected_z_len=5242880
+L15 root: mismatches with index (p*5+digit)*2048+k = 0 of 5242880
+L15 root: mismatches with index (digit*512+p)*2048+k = 5238604 of 5242880
+L15 root: own z range = [-48330, 50997]; prover z range = [-48330, 50997]
+L15 root: digit min per plane = [-64, -64, -64, -64, -8]
+L15 root: digit max per plane = [63, 63, 63, 63, 8]
+L15 root: digit square sum per plane = [1466183239134, 1466187075696, 1466200345063, 1466191714911, 23085263578]
+L15 root: cells=5368709120 cells_at_-64=33558863 cells_at_63=33547826 cells_at_0=100665353 max_abs=64
+L15 root: mask weight min=41 max=41

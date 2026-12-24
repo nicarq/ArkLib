@@ -1,0 +1,6 @@
+/tmp/akita-swarm/s11-dumps/random: prover ||z_1||^2/(31 E(S_1)) = 0.97830, range [-616, 606]
+   24 fair-sign redraws on the same cells and positions: mean 1.00182, sd 0.02519, min 0.96683, max 1.05174; prover value is -0.93 sd from the mean
+   redraw z ranges: min in [-699, -525], max in [535, 667] (admission interval [-2184, 1911])
+/tmp/akita-swarm/s11-dumps/structured: prover ||z_1||^2/(31 E(S_1)) = 1.09960, range [-425, 408]
+   24 fair-sign redraws on the same cells and positions: mean 1.00157, sd 0.03150, min 0.95999, max 1.09678; prover value is +3.11 sd from the mean
+   redraw z ranges: min in [-483, -374], max in [366, 478] (admission interval [-2184, 1911])

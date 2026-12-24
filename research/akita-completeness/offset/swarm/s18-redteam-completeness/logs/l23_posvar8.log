@@ -1,0 +1,5 @@
+input posvar8 posconst 0 E(S_2) 433957560 max|packed| 16
+mode chain spec posvar8 n 100000 seed 1006 threads 12 filter_rate 0.0000
+chains 100000 fail_L2 2 fail_L3 8663 exh_L4 0 exh_L5 0 exh_T 0 completed 0
+L2 mean_bad_coords 7.000e-05 mean_z2sq 102745.0
+L3 reached 99998 mean_bad_coords 0.090962 sd 0.3028 max 4 any 0.086632

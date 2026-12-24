@@ -1,0 +1,2 @@
+mode s4 spec tone:0 n 400000 seed 1102 threads 12 filter_rate 0.7914
+S4 E 24370632 (E*_4 24558997.5) attempts 400000 cap_fail 143709 range_fail 0 admitted 256291 mean_bad_coords 0.0000e+00 mean ||z||^2/(31E) 0.99998

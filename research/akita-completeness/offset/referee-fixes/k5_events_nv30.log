@@ -1,0 +1,48 @@
+num_vars=30 proof_len_bytes=70776
+[prover] events_total=2066 counts={"Challenge": 505, "FoldResponseNonce": 7, "GrindingCheck": 505, "GrindingNonce": 505, "ProofAtoms": 503, "ProofLength": 1, "PublicValue": 40}
+[prover] first_FoldResponseNonce_index=Some(5)
+[prover] Challenge_records_before_first_FoldResponseNonce=0
+[prover] GrindingNonce_records_before_first_FoldResponseNonce=0
+[prover] 0	PublicValue	family=13	invocation=0	level=0	stage=0	round=0	group=0	detail=0	atoms=352	bytes=352	challenge_bytes=0
+[prover] 1	PublicValue	family=11	invocation=0	level=0	stage=1	round=0	group=0	detail=64	atoms=32	bytes=32	challenge_bytes=0
+[prover] 2	PublicValue	family=11	invocation=0	level=0	stage=2	round=0	group=0	detail=0	atoms=120	bytes=480	challenge_bytes=0
+[prover] 3	PublicValue	family=9	invocation=0	level=0	stage=2	round=0	group=0	detail=0	atoms=4	bytes=16	challenge_bytes=0
+[prover] 4	ProofAtoms	family=8	invocation=0	level=0	stage=0	round=0	group=0	detail=64	atoms=64	bytes=256	challenge_bytes=0
+[prover] 5	FoldResponseNonce	family=104	invocation=0	level=0	stage=0	round=0	group=0	detail=12	atoms=1	bytes=2	challenge_bytes=0
+[prover] 6	GrindingNonce	family=115	invocation=0	level=0	stage=0	round=0	group=0	detail=4362	atoms=1	bytes=3	challenge_bytes=0
+[prover] 7	GrindingCheck	family=115	invocation=0	level=0	stage=0	round=0	group=0	detail=4362	atoms=0	bytes=0	challenge_bytes=8
+[prover] 8	Challenge	family=7	invocation=0	level=0	stage=0	round=0	group=0	detail=0	atoms=0	bytes=0	challenge_bytes=16384
+[verifier] events_total=2066 counts={"Challenge": 505, "FoldResponseNonce": 7, "GrindingCheck": 505, "GrindingNonce": 505, "ProofAtoms": 503, "ProofLength": 1, "PublicValue": 40}
+[verifier] first_FoldResponseNonce_index=Some(5)
+[verifier] Challenge_records_before_first_FoldResponseNonce=0
+[verifier] GrindingNonce_records_before_first_FoldResponseNonce=0
+[verifier] 0	PublicValue	family=13	invocation=0	level=0	stage=0	round=0	group=0	detail=0	atoms=352	bytes=352	challenge_bytes=0
+[verifier] 1	PublicValue	family=11	invocation=0	level=0	stage=1	round=0	group=0	detail=64	atoms=32	bytes=32	challenge_bytes=0
+[verifier] 2	PublicValue	family=11	invocation=0	level=0	stage=2	round=0	group=0	detail=0	atoms=120	bytes=480	challenge_bytes=0
+[verifier] 3	PublicValue	family=9	invocation=0	level=0	stage=2	round=0	group=0	detail=0	atoms=4	bytes=16	challenge_bytes=0
+[verifier] 4	ProofAtoms	family=8	invocation=0	level=0	stage=0	round=0	group=0	detail=64	atoms=64	bytes=256	challenge_bytes=0
+[verifier] 5	FoldResponseNonce	family=104	invocation=0	level=0	stage=0	round=0	group=0	detail=12	atoms=1	bytes=2	challenge_bytes=0
+[verifier] 6	GrindingNonce	family=115	invocation=0	level=0	stage=0	round=0	group=0	detail=4362	atoms=1	bytes=3	challenge_bytes=0
+[verifier] 7	GrindingCheck	family=115	invocation=0	level=0	stage=0	round=0	group=0	detail=4362	atoms=0	bytes=0	challenge_bytes=8
+[verifier] 8	Challenge	family=7	invocation=0	level=0	stage=0	round=0	group=0	detail=0	atoms=0	bytes=0	challenge_bytes=16384
+prover_and_verifier_event_streams_equal=true
+verified=true
+        4.51 real        23.07 user         4.33 sys
+          8596553728  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              825923  page reclaims
+                   0  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+              115938  involuntary context switches
+        462591295613  instructions retired
+        114822672382  cycles elapsed
+          8596511176  peak memory footprint
+exit=0

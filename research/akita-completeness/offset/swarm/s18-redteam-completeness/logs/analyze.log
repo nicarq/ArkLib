@@ -1,0 +1,237 @@
+== full chains (one sample = one candidate chain from a fixed S_2)
+-- chain_alt.log: input alt posconst 1 E(S_2) 381419520 max|packed| 16
+   L2 any out of range      0.000e+00 [0.000e+00, 1.498e-05]   proved rho_2 8.561e-03
+   L3 any out of range      8.453e-02 [8.331e-02, 8.575e-02]   proved pi_3 1.192e-01
+   L3 expected bad coords   0.08840 +- 0.00130   proved pi_3 0.11919  ratio 0.742
+   E(S_4) mean 23508724 sd 55981 max 23766774; (E*_4 - mean)/sd = 18.8
+   Pr[E(S_4) > E*_4]        0.000e+00 [0.000e+00, 1.636e-05]   proved T_4in 8.953e-02
+   L4 one attempt: cap fail 0.000e+00 [0.000e+00, 8.181e-06]; range fail 0.000e+00 [0.000e+00, 8.181e-06] (proved eps 1.571e-04); admitted 1.000e+00 [1.000e+00, 1.000e+00] (proved >= 0.0186); E(S_5)>E*_5 1.365e-05 [5.832e-06, 3.197e-05] (proved 1.049e-03); mean ratio 1.00000; max attempts used 1
+   E(S_5) selected mean 44404546 sd 149865 max 45072359; Pr[> E*_5] 1.638e-05 [5.572e-06, 4.818e-05]  proved 1.467e-03
+   L5 one attempt: cap fail 0.000e+00 [0.000e+00, 8.181e-06]; even fail 1.256e-04 [9.419e-05, 1.675e-04] (proved rbar*even 2.504e-02); odd fail 0.000e+00 [0.000e+00, 8.181e-06] (proved 3.846e-03); admitted 9.999e-01 [9.998e-01, 9.999e-01]; max attempts used 2
+   Markov from the mean: Pr[pi_5(S_5) > theta_5] <= 1.329e-03 (upper limit / theta_5)   proved state term 0.229
+   E(S_T) mean 34501421 sd 131431 max 35069761; Pr[> x_T] 0.000e+00 [0.000e+00, 1.636e-05]; (x_T - mean)/sd = 12.2
+   T one attempt accepted 1.000e+00 [1.000e+00, 1.000e+00] (proved >= 0.0143); max payload bits 166096 of 196608; max attempts used 1
+   chain L2..T failure       8.453e-02 [8.331e-02, 8.575e-02]; plus rho_0 + rho_1 (proved) 0.0878 upper 0.0890   proved B 0.4515
+-- chain_dump_const_64.log: input dump:/tmp/akita-w6/runs/dump_const_64/dump/l3908608.i8 posconst 0 E(S_2) 123422219 max|packed| 16
+   L2 any out of range      0.000e+00 [0.000e+00, 2.995e-04]   proved rho_2 8.561e-03
+   L3 any out of range      7.380e-02 [6.884e-02, 7.909e-02]   proved pi_3 1.192e-01
+   L3 expected bad coords   0.07680 +- 0.00544   proved pi_3 0.11919  ratio 0.644
+   E(S_4) mean 23498691 sd 55173 max 23705741; (E*_4 - mean)/sd = 19.2
+   Pr[E(S_4) > E*_4]        0.000e+00 [0.000e+00, 3.234e-04]   proved T_4in 8.953e-02
+   L4 one attempt: cap fail 0.000e+00 [0.000e+00, 1.617e-04]; range fail 0.000e+00 [0.000e+00, 1.617e-04] (proved eps 1.571e-04); admitted 1.000e+00 [9.998e-01, 1.000e+00] (proved >= 0.0186); E(S_5)>E*_5 0.000e+00 [0.000e+00, 1.617e-04] (proved 1.049e-03); mean ratio 1.00001; max attempts used 1
+   E(S_5) selected mean 44402944 sd 149457 max 44960751; Pr[> E*_5] 0.000e+00 [0.000e+00, 3.234e-04]  proved 1.467e-03
+   L5 one attempt: cap fail 0.000e+00 [0.000e+00, 1.617e-04]; even fail 5.398e-05 [9.529e-06, 3.058e-04] (proved rbar*even 2.504e-02); odd fail 0.000e+00 [0.000e+00, 1.617e-04] (proved 3.846e-03); admitted 9.999e-01 [9.997e-01, 1.000e+00]; max attempts used 2
+   Markov from the mean: Pr[pi_5(S_5) > theta_5] <= 2.425e-03 (upper limit / theta_5)   proved state term 0.229
+   E(S_T) mean 34499725 sd 129989 max 35001916; Pr[> x_T] 0.000e+00 [0.000e+00, 3.234e-04]; (x_T - mean)/sd = 12.3
+   T one attempt accepted 1.000e+00 [9.998e-01, 1.000e+00] (proved >= 0.0143); max payload bits 166096 of 196608; max attempts used 1
+   chain L2..T failure       7.380e-02 [6.884e-02, 7.909e-02]; plus rho_0 + rho_1 (proved) 0.0771 upper 0.0824   proved B 0.4515
+-- chain_dump_dense_s0.log: input dump:/tmp/akita-w6/runs/dump_dense_s0/dump/l3908608.i8 posconst 0 E(S_2) 125630778 max|packed| 16
+   L2 any out of range      0.000e+00 [0.000e+00, 2.995e-04]   proved rho_2 8.561e-03
+   L3 any out of range      8.010e-02 [7.494e-02, 8.558e-02]   proved pi_3 1.192e-01
+   L3 expected bad coords   0.08440 +- 0.00575   proved pi_3 0.11919  ratio 0.708
+   E(S_4) mean 23497557 sd 54668 max 23704347; (E*_4 - mean)/sd = 19.4
+   Pr[E(S_4) > E*_4]        0.000e+00 [0.000e+00, 3.256e-04]   proved T_4in 8.953e-02
+   L4 one attempt: cap fail 0.000e+00 [0.000e+00, 1.628e-04]; range fail 0.000e+00 [0.000e+00, 1.628e-04] (proved eps 1.571e-04); admitted 1.000e+00 [9.998e-01, 1.000e+00] (proved >= 0.0186); E(S_5)>E*_5 0.000e+00 [0.000e+00, 1.628e-04] (proved 1.049e-03); mean ratio 0.99991; max attempts used 1
+   E(S_5) selected mean 44405528 sd 149006 max 45033068; Pr[> E*_5] 0.000e+00 [0.000e+00, 3.256e-04]  proved 1.467e-03
+   L5 one attempt: cap fail 0.000e+00 [0.000e+00, 1.628e-04]; even fail 1.087e-04 [2.981e-05, 3.963e-04] (proved rbar*even 2.504e-02); odd fail 0.000e+00 [0.000e+00, 1.628e-04] (proved 3.846e-03); admitted 9.999e-01 [9.996e-01, 1.000e+00]; max attempts used 2
+   Markov from the mean: Pr[pi_5(S_5) > theta_5] <= 3.143e-03 (upper limit / theta_5)   proved state term 0.229
+   E(S_T) mean 34502716 sd 130783 max 34965626; Pr[> x_T] 0.000e+00 [0.000e+00, 3.256e-04]; (x_T - mean)/sd = 12.2
+   T one attempt accepted 1.000e+00 [9.998e-01, 1.000e+00] (proved >= 0.0143); max payload bits 166057 of 196608; max attempts used 1
+   chain L2..T failure       8.010e-02 [7.494e-02, 8.558e-02]; plus rho_0 + rho_1 (proved) 0.0834 upper 0.0889   proved B 0.4515
+-- chain_dump_dig64_pt_zero.log: input dump:/tmp/akita-w6/runs/dump_dig64_pt_zero/dump/l3908608.i8 posconst 0 E(S_2) 124159965 max|packed| 16
+   L2 any out of range      0.000e+00 [0.000e+00, 2.995e-04]   proved rho_2 8.561e-03
+   L3 any out of range      7.430e-02 [6.932e-02, 7.961e-02]   proved pi_3 1.192e-01
+   L3 expected bad coords   0.07810 +- 0.00554   proved pi_3 0.11919  ratio 0.655
+   E(S_4) mean 23497960 sd 55258 max 23713468; (E*_4 - mean)/sd = 19.2
+   Pr[E(S_4) > E*_4]        0.000e+00 [0.000e+00, 3.236e-04]   proved T_4in 8.953e-02
+   L4 one attempt: cap fail 0.000e+00 [0.000e+00, 1.618e-04]; range fail 0.000e+00 [0.000e+00, 1.618e-04] (proved eps 1.571e-04); admitted 1.000e+00 [9.998e-01, 1.000e+00] (proved >= 0.0186); E(S_5)>E*_5 0.000e+00 [0.000e+00, 1.618e-04] (proved 1.049e-03); mean ratio 1.00001; max attempts used 1
+   E(S_5) selected mean 44402859 sd 150091 max 44947137; Pr[> E*_5] 0.000e+00 [0.000e+00, 3.236e-04]  proved 1.467e-03
+   L5 one attempt: cap fail 0.000e+00 [0.000e+00, 1.618e-04]; even fail 5.401e-05 [9.534e-06, 3.059e-04] (proved rbar*even 2.504e-02); odd fail 0.000e+00 [0.000e+00, 1.618e-04] (proved 3.846e-03); admitted 9.999e-01 [9.997e-01, 1.000e+00]; max attempts used 2
+   Markov from the mean: Pr[pi_5(S_5) > theta_5] <= 2.426e-03 (upper limit / theta_5)   proved state term 0.229
+   E(S_T) mean 34500905 sd 131962 max 34972851; Pr[> x_T] 0.000e+00 [0.000e+00, 3.236e-04]; (x_T - mean)/sd = 12.1
+   T one attempt accepted 1.000e+00 [9.998e-01, 1.000e+00] (proved >= 0.0143); max payload bits 166087 of 196608; max attempts used 1
+   chain L2..T failure       7.430e-02 [6.932e-02, 7.961e-02]; plus rho_0 + rho_1 (proved) 0.0776 upper 0.0829   proved B 0.4515
+-- chain_dump_digset_m16_0.log: input dump:/tmp/akita-w6/runs/dump_digset_m16_0/dump/l3908608.i8 posconst 0 E(S_2) 125094378 max|packed| 16
+   L2 any out of range      0.000e+00 [0.000e+00, 2.995e-04]   proved rho_2 8.561e-03
+   L3 any out of range      7.180e-02 [6.690e-02, 7.703e-02]   proved pi_3 1.192e-01
+   L3 expected bad coords   0.07390 +- 0.00528   proved pi_3 0.11919  ratio 0.620
+   E(S_4) mean 23498585 sd 54910 max 23731126; (E*_4 - mean)/sd = 19.3
+   Pr[E(S_4) > E*_4]        0.000e+00 [0.000e+00, 3.227e-04]   proved T_4in 8.953e-02
+   L4 one attempt: cap fail 0.000e+00 [0.000e+00, 1.614e-04]; range fail 0.000e+00 [0.000e+00, 1.614e-04] (proved eps 1.571e-04); admitted 1.000e+00 [9.998e-01, 1.000e+00] (proved >= 0.0186); E(S_5)>E*_5 0.000e+00 [0.000e+00, 1.614e-04] (proved 1.049e-03); mean ratio 1.00000; max attempts used 1
+   E(S_5) selected mean 44405161 sd 148267 max 44995606; Pr[> E*_5] 0.000e+00 [0.000e+00, 3.227e-04]  proved 1.467e-03
+   L5 one attempt: cap fail 0.000e+00 [0.000e+00, 1.614e-04]; even fail 5.387e-05 [9.509e-06, 3.051e-04] (proved rbar*even 2.504e-02); odd fail 0.000e+00 [0.000e+00, 1.614e-04] (proved 3.846e-03); admitted 9.999e-01 [9.997e-01, 1.000e+00]; max attempts used 1
+   Markov from the mean: Pr[pi_5(S_5) > theta_5] <= 2.419e-03 (upper limit / theta_5)   proved state term 0.229
+   E(S_T) mean 34501483 sd 132559 max 34998559; Pr[> x_T] 0.000e+00 [0.000e+00, 3.227e-04]; (x_T - mean)/sd = 12.0
+   T one attempt accepted 1.000e+00 [9.998e-01, 1.000e+00] (proved >= 0.0143); max payload bits 166063 of 196608; max attempts used 1
+   chain L2..T failure       7.180e-02 [6.690e-02, 7.703e-02]; plus rho_0 + rho_1 (proved) 0.0751 upper 0.0803   proved B 0.4515
+-- chain_dump_reach_v4_k32_per2.log: input dump:/tmp/akita-w6/runs/dump_reach_v4_k32_per2/dump/l3908608.i8 posconst 0 E(S_2) 30312362 max|packed| 16
+   L2 any out of range      0.000e+00 [0.000e+00, 2.995e-04]   proved rho_2 8.561e-03
+   L3 any out of range      7.750e-02 [7.242e-02, 8.290e-02]   proved pi_3 1.192e-01
+   L3 expected bad coords   0.08160 +- 0.00566   proved pi_3 0.11919  ratio 0.685
+   E(S_4) mean 23492871 sd 54469 max 23721307; (E*_4 - mean)/sd = 19.6
+   Pr[E(S_4) > E*_4]        0.000e+00 [0.000e+00, 3.247e-04]   proved T_4in 8.953e-02
+   L4 one attempt: cap fail 0.000e+00 [0.000e+00, 1.624e-04]; range fail 0.000e+00 [0.000e+00, 1.624e-04] (proved eps 1.571e-04); admitted 1.000e+00 [9.998e-01, 1.000e+00] (proved >= 0.0186); E(S_5)>E*_5 0.000e+00 [0.000e+00, 1.624e-04] (proved 1.049e-03); mean ratio 0.99997; max attempts used 1
+   E(S_5) selected mean 44402466 sd 149354 max 44979230; Pr[> E*_5] 0.000e+00 [0.000e+00, 3.247e-04]  proved 1.467e-03
+   L5 one attempt: cap fail 0.000e+00 [0.000e+00, 1.624e-04]; even fail 1.084e-04 [2.973e-05, 3.952e-04] (proved rbar*even 2.504e-02); odd fail 0.000e+00 [0.000e+00, 1.624e-04] (proved 3.846e-03); admitted 9.999e-01 [9.996e-01, 1.000e+00]; max attempts used 2
+   Markov from the mean: Pr[pi_5(S_5) > theta_5] <= 3.134e-03 (upper limit / theta_5)   proved state term 0.229
+   E(S_T) mean 34501742 sd 132068 max 35042036; Pr[> x_T] 0.000e+00 [0.000e+00, 3.247e-04]; (x_T - mean)/sd = 12.1
+   T one attempt accepted 1.000e+00 [9.998e-01, 1.000e+00] (proved >= 0.0143); max payload bits 166019 of 196608; max attempts used 1
+   chain L2..T failure       7.750e-02 [7.242e-02, 8.290e-02]; plus rho_0 + rho_1 (proved) 0.0808 upper 0.0862   proved B 0.4515
+-- chain_dump_single_one.log: input dump:/tmp/akita-w6/runs/dump_single_one/dump/l3908608.i8 posconst 0 E(S_2) 6087119 max|packed| 16
+   L2 any out of range      0.000e+00 [0.000e+00, 2.995e-04]   proved rho_2 8.561e-03
+   L3 any out of range      7.080e-02 [6.594e-02, 7.599e-02]   proved pi_3 1.192e-01
+   L3 expected bad coords   0.07390 +- 0.00535   proved pi_3 0.11919  ratio 0.620
+   E(S_4) mean 23492161 sd 54226 max 23713442; (E*_4 - mean)/sd = 19.7
+   Pr[E(S_4) > E*_4]        0.000e+00 [0.000e+00, 3.223e-04]   proved T_4in 8.953e-02
+   L4 one attempt: cap fail 0.000e+00 [0.000e+00, 1.612e-04]; range fail 0.000e+00 [0.000e+00, 1.612e-04] (proved eps 1.571e-04); admitted 1.000e+00 [9.998e-01, 1.000e+00] (proved >= 0.0186); E(S_5)>E*_5 0.000e+00 [0.000e+00, 1.612e-04] (proved 1.049e-03); mean ratio 0.99999; max attempts used 1
+   E(S_5) selected mean 44404793 sd 150279 max 44942310; Pr[> E*_5] 0.000e+00 [0.000e+00, 3.223e-04]  proved 1.467e-03
+   L5 one attempt: cap fail 0.000e+00 [0.000e+00, 1.612e-04]; even fail 1.076e-04 [2.951e-05, 3.924e-04] (proved rbar*even 2.504e-02); odd fail 0.000e+00 [0.000e+00, 1.612e-04] (proved 3.846e-03); admitted 9.999e-01 [9.996e-01, 1.000e+00]; max attempts used 2
+   Markov from the mean: Pr[pi_5(S_5) > theta_5] <= 3.111e-03 (upper limit / theta_5)   proved state term 0.229
+   E(S_T) mean 34503028 sd 132750 max 34987386; Pr[> x_T] 0.000e+00 [0.000e+00, 3.223e-04]; (x_T - mean)/sd = 12.0
+   T one attempt accepted 1.000e+00 [9.998e-01, 1.000e+00] (proved >= 0.0143); max payload bits 166029 of 196608; max attempts used 1
+   chain L2..T failure       7.080e-02 [6.594e-02, 7.599e-02]; plus rho_0 + rho_1 (proved) 0.0741 upper 0.0793   proved B 0.4515
+-- chain_lat16.log: input lat16 posconst 0 E(S_2) 188971520 max|packed| 16
+   L2 any out of range      0.000e+00 [0.000e+00, 1.498e-04]   proved rho_2 8.561e-03
+   L3 any out of range      7.780e-02 [7.417e-02, 8.159e-02]   proved pi_3 1.192e-01
+   L3 expected bad coords   0.08095 +- 0.00394   proved pi_3 0.11919  ratio 0.679
+   E(S_4) mean 23500896 sd 55446 max 23731459; (E*_4 - mean)/sd = 19.1
+   Pr[E(S_4) > E*_4]        0.000e+00 [0.000e+00, 1.624e-04]   proved T_4in 8.953e-02
+   L4 one attempt: cap fail 0.000e+00 [0.000e+00, 8.121e-05]; range fail 0.000e+00 [0.000e+00, 8.121e-05] (proved eps 1.571e-04); admitted 1.000e+00 [9.999e-01, 1.000e+00] (proved >= 0.0186); E(S_5)>E*_5 0.000e+00 [0.000e+00, 8.121e-05] (proved 1.049e-03); mean ratio 1.00006; max attempts used 1
+   E(S_5) selected mean 44402930 sd 149781 max 45019811; Pr[> E*_5] 0.000e+00 [0.000e+00, 1.624e-04]  proved 1.467e-03
+   L5 one attempt: cap fail 0.000e+00 [0.000e+00, 8.121e-05]; even fail 5.422e-05 [1.487e-05, 1.977e-04] (proved rbar*even 2.504e-02); odd fail 0.000e+00 [0.000e+00, 8.121e-05] (proved 3.846e-03); admitted 9.999e-01 [9.998e-01, 1.000e+00]; max attempts used 2
+   Markov from the mean: Pr[pi_5(S_5) > theta_5] <= 1.568e-03 (upper limit / theta_5)   proved state term 0.229
+   E(S_T) mean 34501987 sd 132460 max 35073315; Pr[> x_T] 0.000e+00 [0.000e+00, 1.624e-04]; (x_T - mean)/sd = 12.1
+   T one attempt accepted 1.000e+00 [9.999e-01, 1.000e+00] (proved >= 0.0143); max payload bits 166085 of 196608; max attempts used 1
+   chain L2..T failure       7.780e-02 [7.417e-02, 8.159e-02]; plus rho_0 + rho_1 (proved) 0.0811 upper 0.0849   proved B 0.4515
+-- chain_m8.log: input const:-8 posconst 1 E(S_2) 440401920 max|packed| 16
+   L2 any out of range      0.000e+00 [0.000e+00, 2.996e-06]   proved rho_2 8.561e-03
+   L3 any out of range      8.590e-02 [8.535e-02, 8.645e-02]   proved pi_3 1.192e-01
+   L3 expected bad coords   0.09043 +- 0.00059   proved pi_3 0.11919  ratio 0.759
+   E(S_4) mean 23511134 sd 59552 max 24005318; (E*_4 - mean)/sd = 17.6
+   Pr[E(S_4) > E*_4]        0.000e+00 [0.000e+00, 3.277e-06]   proved T_4in 8.953e-02
+   L4 one attempt: cap fail 1.094e-06 [3.000e-07, 3.989e-06]; range fail 0.000e+00 [0.000e+00, 1.639e-06] (proved eps 1.571e-04); admitted 1.000e+00 [1.000e+00, 1.000e+00] (proved >= 0.0186); E(S_5)>E*_5 7.111e-06 [4.156e-06, 1.217e-05] (proved 1.049e-03); mean ratio 0.99999; max attempts used 1
+   E(S_5) selected mean 44404223 sd 149677 max 45138315; Pr[> E*_5] 7.658e-06 [3.709e-06, 1.581e-05]  proved 1.467e-03
+   L5 one attempt: cap fail 0.000e+00 [0.000e+00, 1.639e-06]; even fail 1.028e-04 [8.915e-05, 1.186e-04] (proved rbar*even 2.504e-02); odd fail 0.000e+00 [0.000e+00, 1.639e-06] (proved 3.846e-03); admitted 9.999e-01 [9.999e-01, 9.999e-01]; max attempts used 2
+   Markov from the mean: Pr[pi_5(S_5) > theta_5] <= 9.406e-04 (upper limit / theta_5)   proved state term 0.229
+   E(S_T) mean 34501689 sd 131397 max 35119447; Pr[> x_T] 0.000e+00 [0.000e+00, 3.277e-06]; (x_T - mean)/sd = 12.2
+   T one attempt accepted 1.000e+00 [1.000e+00, 1.000e+00] (proved >= 0.0143); max payload bits 166302 of 196608; max attempts used 2
+   chain L2..T failure       8.590e-02 [8.535e-02, 8.645e-02]; plus rho_0 + rho_1 (proved) 0.0892 upper 0.0897   proved B 0.4515
+-- chain_multhalf.log: input mult_half posconst 0 E(S_2) 220077952 max|packed| 16
+   L2 any out of range      0.000e+00 [0.000e+00, 1.498e-04]   proved rho_2 8.561e-03
+   L3 any out of range      7.925e-02 [7.559e-02, 8.308e-02]   proved pi_3 1.192e-01
+   L3 expected bad coords   0.08240 +- 0.00397   proved pi_3 0.11919  ratio 0.691
+   E(S_4) mean 23503133 sd 55808 max 23728672; (E*_4 - mean)/sd = 18.9
+   Pr[E(S_4) > E*_4]        0.000e+00 [0.000e+00, 1.627e-04]   proved T_4in 8.953e-02
+   L4 one attempt: cap fail 0.000e+00 [0.000e+00, 8.134e-05]; range fail 0.000e+00 [0.000e+00, 8.134e-05] (proved eps 1.571e-04); admitted 1.000e+00 [9.999e-01, 1.000e+00] (proved >= 0.0186); E(S_5)>E*_5 0.000e+00 [0.000e+00, 8.134e-05] (proved 1.049e-03); mean ratio 1.00002; max attempts used 1
+   E(S_5) selected mean 44403826 sd 149965 max 45025060; Pr[> E*_5] 0.000e+00 [0.000e+00, 1.627e-04]  proved 1.467e-03
+   L5 one attempt: cap fail 0.000e+00 [0.000e+00, 8.134e-05]; even fail 1.358e-04 [5.799e-05, 3.178e-04] (proved rbar*even 2.504e-02); odd fail 0.000e+00 [0.000e+00, 8.134e-05] (proved 3.846e-03); admitted 9.999e-01 [9.997e-01, 9.999e-01]; max attempts used 2
+   Markov from the mean: Pr[pi_5(S_5) > theta_5] <= 2.520e-03 (upper limit / theta_5)   proved state term 0.229
+   E(S_T) mean 34501006 sd 132850 max 35098280; Pr[> x_T] 0.000e+00 [0.000e+00, 1.627e-04]; (x_T - mean)/sd = 12.0
+   T one attempt accepted 1.000e+00 [9.999e-01, 1.000e+00] (proved >= 0.0143); max payload bits 166010 of 196608; max attempts used 1
+   chain L2..T failure       7.925e-02 [7.559e-02, 8.308e-02]; plus rho_0 + rho_1 (proved) 0.0825 upper 0.0864   proved B 0.4515
+-- chain_p7.log: input const:7 posconst 1 E(S_2) 337182720 max|packed| 14
+   L2 any out of range      0.000e+00 [0.000e+00, 1.498e-05]   proved rho_2 8.561e-03
+   L3 any out of range      8.205e-02 [8.085e-02, 8.326e-02]   proved pi_3 1.192e-01
+   L3 expected bad coords   0.08596 +- 0.00129   proved pi_3 0.11919  ratio 0.721
+   E(S_4) mean 23506940 sd 58003 max 23922584; (E*_4 - mean)/sd = 18.1
+   Pr[E(S_4) > E*_4]        0.000e+00 [0.000e+00, 1.632e-05]   proved T_4in 8.953e-02
+   L4 one attempt: cap fail 0.000e+00 [0.000e+00, 8.159e-06]; range fail 0.000e+00 [0.000e+00, 8.159e-06] (proved eps 1.571e-04); admitted 1.000e+00 [1.000e+00, 1.000e+00] (proved >= 0.0186); E(S_5)>E*_5 1.089e-05 [4.236e-06, 2.801e-05] (proved 1.049e-03); mean ratio 1.00001; max attempts used 1
+   E(S_5) selected mean 44403763 sd 149639 max 45114340; Pr[> E*_5] 1.089e-05 [2.987e-06, 3.972e-05]  proved 1.467e-03
+   L5 one attempt: cap fail 0.000e+00 [0.000e+00, 8.159e-06]; even fail 8.715e-05 [6.174e-05, 1.230e-04] (proved rbar*even 2.504e-02); odd fail 0.000e+00 [0.000e+00, 8.159e-06] (proved 3.846e-03); admitted 9.999e-01 [9.999e-01, 9.999e-01]; max attempts used 2
+   Markov from the mean: Pr[pi_5(S_5) > theta_5] <= 9.755e-04 (upper limit / theta_5)   proved state term 0.229
+   E(S_T) mean 34501973 sd 131465 max 35054324; Pr[> x_T] 0.000e+00 [0.000e+00, 1.632e-05]; (x_T - mean)/sd = 12.1
+   T one attempt accepted 1.000e+00 [1.000e+00, 1.000e+00] (proved >= 0.0143); max payload bits 166197 of 196608; max attempts used 1
+   chain L2..T failure       8.205e-02 [8.085e-02, 8.326e-02]; plus rho_0 + rho_1 (proved) 0.0853 upper 0.0865   proved B 0.4515
+-- chain_pm.log: input pm posconst 0 E(S_2) 388763490 max|packed| 16
+   L2 any out of range      1.000e-04 [2.742e-05, 3.646e-04]   proved rho_2 8.561e-03
+   L3 any out of range      8.566e-02 [8.186e-02, 8.962e-02]   proved pi_3 1.192e-01
+   L3 expected bad coords   0.08956 +- 0.00415   proved pi_3 0.11919  ratio 0.751
+   E(S_4) mean 23509590 sd 54608 max 23734080; (E*_4 - mean)/sd = 19.2
+   Pr[E(S_4) > E*_4]        0.000e+00 [0.000e+00, 1.638e-04]   proved T_4in 8.953e-02
+   L4 one attempt: cap fail 0.000e+00 [0.000e+00, 8.191e-05]; range fail 0.000e+00 [0.000e+00, 8.191e-05] (proved eps 1.571e-04); admitted 1.000e+00 [9.999e-01, 1.000e+00] (proved >= 0.0186); E(S_5)>E*_5 2.734e-05 [4.827e-06, 1.549e-04] (proved 1.049e-03); mean ratio 1.00003; max attempts used 1
+   E(S_5) selected mean 44403958 sd 150436 max 45053416; Pr[> E*_5] 5.469e-05 [9.654e-06, 3.098e-04]  proved 1.467e-03
+   L5 one attempt: cap fail 0.000e+00 [0.000e+00, 8.191e-05]; even fail 2.734e-05 [4.827e-06, 1.549e-04] (proved rbar*even 2.504e-02); odd fail 0.000e+00 [0.000e+00, 8.191e-05] (proved 3.846e-03); admitted 1.000e+00 [9.998e-01, 1.000e+00]; max attempts used 2
+   Markov from the mean: Pr[pi_5(S_5) > theta_5] <= 1.228e-03 (upper limit / theta_5)   proved state term 0.229
+   E(S_T) mean 34501680 sd 131335 max 34987216; Pr[> x_T] 0.000e+00 [0.000e+00, 1.638e-04]; (x_T - mean)/sd = 12.2
+   T one attempt accepted 1.000e+00 [9.999e-01, 1.000e+00] (proved >= 0.0143); max payload bits 166052 of 196608; max attempts used 1
+   chain L2..T failure       8.575e-02 [8.195e-02, 8.971e-02]; plus rho_0 + rho_1 (proved) 0.0890 upper 0.0930   proved B 0.4515
+-- chain_sparse.log: input sparse posconst 0 E(S_2) 14336 max|packed| 16
+   L2 any out of range      0.000e+00 [0.000e+00, 1.498e-04]   proved rho_2 8.561e-03
+   L3 any out of range      7.045e-02 [6.699e-02, 7.408e-02]   proved pi_3 1.192e-01
+   L3 expected bad coords   0.07270 +- 0.00372   proved pi_3 0.11919  ratio 0.610
+   E(S_4) mean 23490161 sd 54369 max 23727996; (E*_4 - mean)/sd = 19.7
+   Pr[E(S_4) > E*_4]        0.000e+00 [0.000e+00, 1.611e-04]   proved T_4in 8.953e-02
+   L4 one attempt: cap fail 0.000e+00 [0.000e+00, 8.057e-05]; range fail 0.000e+00 [0.000e+00, 8.057e-05] (proved eps 1.571e-04); admitted 1.000e+00 [9.999e-01, 1.000e+00] (proved >= 0.0186); E(S_5)>E*_5 0.000e+00 [0.000e+00, 8.057e-05] (proved 1.049e-03); mean ratio 1.00000; max attempts used 1
+   E(S_5) selected mean 44402632 sd 149852 max 45020056; Pr[> E*_5] 0.000e+00 [0.000e+00, 1.611e-04]  proved 1.467e-03
+   L5 one attempt: cap fail 0.000e+00 [0.000e+00, 8.057e-05]; even fail 2.421e-04 [1.274e-04, 4.600e-04] (proved rbar*even 2.504e-02); odd fail 0.000e+00 [0.000e+00, 8.057e-05] (proved 3.846e-03); admitted 9.998e-01 [9.995e-01, 9.999e-01]; max attempts used 2
+   Markov from the mean: Pr[pi_5(S_5) > theta_5] <= 3.648e-03 (upper limit / theta_5)   proved state term 0.229
+   E(S_T) mean 34502697 sd 130715 max 35055912; Pr[> x_T] 0.000e+00 [0.000e+00, 1.611e-04]; (x_T - mean)/sd = 12.2
+   T one attempt accepted 1.000e+00 [9.999e-01, 1.000e+00] (proved >= 0.0143); max payload bits 166078 of 196608; max attempts used 1
+   chain L2..T failure       7.045e-02 [6.699e-02, 7.408e-02]; plus rho_0 + rho_1 (proved) 0.0737 upper 0.0774   proved B 0.4515
+-- chain_uniform.log: input uniform posconst 0 E(S_2) 147877158 max|packed| 16
+   L2 any out of range      0.000e+00 [0.000e+00, 1.498e-04]   proved rho_2 8.561e-03
+   L3 any out of range      7.195e-02 [6.845e-02, 7.561e-02]   proved pi_3 1.192e-01
+   L3 expected bad coords   0.07425 +- 0.00376   proved pi_3 0.11919  ratio 0.623
+   E(S_4) mean 23498512 sd 54919 max 23741074; (E*_4 - mean)/sd = 19.3
+   Pr[E(S_4) > E*_4]        0.000e+00 [0.000e+00, 1.614e-04]   proved T_4in 8.953e-02
+   L4 one attempt: cap fail 0.000e+00 [0.000e+00, 8.070e-05]; range fail 0.000e+00 [0.000e+00, 8.070e-05] (proved eps 1.571e-04); admitted 1.000e+00 [9.999e-01, 1.000e+00] (proved >= 0.0186); E(S_5)>E*_5 2.694e-05 [4.755e-06, 1.526e-04] (proved 1.049e-03); mean ratio 0.99993; max attempts used 1
+   E(S_5) selected mean 44402955 sd 150947 max 45056735; Pr[> E*_5] 5.388e-05 [9.510e-06, 3.051e-04]  proved 1.467e-03
+   L5 one attempt: cap fail 0.000e+00 [0.000e+00, 8.070e-05]; even fail 8.081e-05 [2.748e-05, 2.376e-04] (proved rbar*even 2.504e-02); odd fail 0.000e+00 [0.000e+00, 8.070e-05] (proved 3.846e-03); admitted 9.999e-01 [9.998e-01, 1.000e+00]; max attempts used 2
+   Markov from the mean: Pr[pi_5(S_5) > theta_5] <= 1.884e-03 (upper limit / theta_5)   proved state term 0.229
+   E(S_T) mean 34500974 sd 130968 max 34979333; Pr[> x_T] 0.000e+00 [0.000e+00, 1.614e-04]; (x_T - mean)/sd = 12.2
+   T one attempt accepted 1.000e+00 [9.999e-01, 1.000e+00] (proved >= 0.0143); max payload bits 166152 of 196608; max attempts used 1
+   chain L2..T failure       7.195e-02 [6.845e-02, 7.561e-02]; plus rho_0 + rho_1 (proved) 0.0752 upper 0.0789   proved B 0.4515
+-- chain_w2only.log: input w2only posconst 1 E(S_2) 377487360 max|packed| 16
+   L2 any out of range      0.000e+00 [0.000e+00, 1.498e-05]   proved rho_2 8.561e-03
+   L3 any out of range      8.385e-02 [8.264e-02, 8.507e-02]   proved pi_3 1.192e-01
+   L3 expected bad coords   0.08784 +- 0.00130   proved pi_3 0.11919  ratio 0.737
+   E(S_4) mean 23508718 sd 57270 max 23837001; (E*_4 - mean)/sd = 18.3
+   Pr[E(S_4) > E*_4]        0.000e+00 [0.000e+00, 1.635e-05]   proved T_4in 8.953e-02
+   L4 one attempt: cap fail 0.000e+00 [0.000e+00, 8.175e-06]; range fail 0.000e+00 [0.000e+00, 8.175e-06] (proved eps 1.571e-04); admitted 1.000e+00 [1.000e+00, 1.000e+00] (proved >= 0.0186); E(S_5)>E*_5 5.458e-06 [1.497e-06, 1.990e-05] (proved 1.049e-03); mean ratio 1.00001; max attempts used 1
+   E(S_5) selected mean 44404395 sd 149604 max 45060356; Pr[> E*_5] 5.458e-06 [9.634e-07, 3.092e-05]  proved 1.467e-03
+   L5 one attempt: cap fail 0.000e+00 [0.000e+00, 8.175e-06]; even fail 1.146e-04 [8.480e-05, 1.549e-04] (proved rbar*even 2.504e-02); odd fail 0.000e+00 [0.000e+00, 8.175e-06] (proved 3.846e-03); admitted 9.999e-01 [9.998e-01, 9.999e-01]; max attempts used 2
+   Markov from the mean: Pr[pi_5(S_5) > theta_5] <= 1.228e-03 (upper limit / theta_5)   proved state term 0.229
+   E(S_T) mean 34501922 sd 131732 max 35110037; Pr[> x_T] 0.000e+00 [0.000e+00, 1.635e-05]; (x_T - mean)/sd = 12.1
+   T one attempt accepted 1.000e+00 [1.000e+00, 1.000e+00] (proved >= 0.0143); max payload bits 166129 of 196608; max attempts used 1
+   chain L2..T failure       8.385e-02 [8.264e-02, 8.507e-02]; plus rho_0 + rho_1 (proved) 0.0871 upper 0.0883   proved B 0.4515
+-- chain_zero.log: input zero posconst 1 E(S_2) 0 max|packed| 0
+   L2 any out of range      0.000e+00 [0.000e+00, 1.498e-05]   proved rho_2 8.561e-03
+   L3 any out of range      7.039e-02 [6.927e-02, 7.151e-02]   proved pi_3 1.192e-01
+   L3 expected bad coords   0.07318 +- 0.00119   proved pi_3 0.11919  ratio 0.614
+   E(S_4) mean 23490569 sd 54844 max 23734468; (E*_4 - mean)/sd = 19.5
+   Pr[E(S_4) > E*_4]        0.000e+00 [0.000e+00, 1.611e-05]   proved T_4in 8.953e-02
+   L4 one attempt: cap fail 0.000e+00 [0.000e+00, 8.056e-06]; range fail 0.000e+00 [0.000e+00, 8.056e-06] (proved eps 1.571e-04); admitted 1.000e+00 [1.000e+00, 1.000e+00] (proved >= 0.0186); E(S_5)>E*_5 5.379e-06 [1.475e-06, 1.961e-05] (proved 1.049e-03); mean ratio 1.00002; max attempts used 1
+   E(S_5) selected mean 44404317 sd 149706 max 45051501; Pr[> E*_5] 5.379e-06 [9.494e-07, 3.047e-05]  proved 1.467e-03
+   L5 one attempt: cap fail 0.000e+00 [0.000e+00, 8.056e-06]; even fail 1.129e-04 [8.357e-05, 1.527e-04] (proved rbar*even 2.504e-02); odd fail 0.000e+00 [0.000e+00, 8.056e-06] (proved 3.846e-03); admitted 9.999e-01 [9.998e-01, 9.999e-01]; max attempts used 2
+   Markov from the mean: Pr[pi_5(S_5) > theta_5] <= 1.211e-03 (upper limit / theta_5)   proved state term 0.229
+   E(S_T) mean 34502226 sd 131282 max 35120727; Pr[> x_T] 0.000e+00 [0.000e+00, 1.611e-05]; (x_T - mean)/sd = 12.2
+   T one attempt accepted 1.000e+00 [1.000e+00, 1.000e+00] (proved >= 0.0143); max payload bits 166149 of 196608; max attempts used 1
+   chain L2..T failure       7.039e-02 [6.927e-02, 7.151e-02]; plus rho_0 + rho_1 (proved) 0.0737 upper 0.0748   proved B 0.4515
+-- l23_posvar8.log: input posvar8 posconst 0 E(S_2) 433957560 max|packed| 16
+   L2 any out of range      2.000e-05 [5.485e-06, 7.293e-05]   proved rho_2 8.561e-03
+   L3 any out of range      8.663e-02 [8.490e-02, 8.839e-02]   proved pi_3 1.192e-01
+   L3 expected bad coords   0.09096 +- 0.00188   proved pi_3 0.11919  ratio 0.763
+== fixed adversarial legal S_4, E(S_4) <= E*_4 (one sample = one L4 attempt)
+-- s4_flat.log: E 24109568; admitted 6.457e-01 [6.442e-01, 6.472e-01] (proved >= 0.0186); cap fail 3.543e-01 [3.528e-01, 3.558e-01]; range fail 0.000e+00 [0.000e+00, 7.489e-06] (proved eps 1.571e-04); mean ||z||^2/(31E) 0.99900
+-- s4_pos64.log: E 24180352; admitted 6.440e-01 [6.434e-01, 6.447e-01] (proved >= 0.0186); cap fail 3.560e-01 [3.553e-01, 3.566e-01]; range fail 0.000e+00 [0.000e+00, 1.498e-06] (proved eps 1.571e-04); mean ||z||^2/(31E) 1.00043
+-- s4_tone0.log: E 24370632; admitted 6.407e-01 [6.392e-01, 6.422e-01] (proved >= 0.0186); cap fail 3.593e-01 [3.578e-01, 3.608e-01]; range fail 0.000e+00 [0.000e+00, 7.489e-06] (proved eps 1.571e-04); mean ||z||^2/(31E) 0.99998
+-- s4_tone5.log: E 24524396; admitted 6.378e-01 [6.363e-01, 6.393e-01] (proved >= 0.0186); cap fail 3.622e-01 [3.607e-01, 3.637e-01]; range fail 0.000e+00 [0.000e+00, 7.489e-06] (proved eps 1.571e-04); mean ||z||^2/(31E) 1.00161
+== fixed adversarial legal S_T, E(S_T) <= x_T (one sample = one T attempt)
+-- sT_flat.log: E 32799872; accepted 6.771e-01 [6.757e-01, 6.786e-01] (proved >= 0.0143); max payload bits 234060; mean ||z||^2/(31E) 1.00027
+-- sT_one0.log: E 8398592; accepted 9.911e-01 [9.908e-01, 9.914e-01] (proved >= 0.0143); max payload bits 174464; mean ||z||^2/(31E) 1.00227
+-- sT_tone0.log: E 35952934; accepted 6.365e-01 [6.350e-01, 6.380e-01] (proved >= 0.0143); max payload bits 244816; mean ||z||^2/(31E) 1.00009
+-- sT_tone9.log: E 36052300; accepted 6.359e-01 [6.344e-01, 6.374e-01] (proved >= 0.0143); max payload bits 242421; mean ||z||^2/(31E) 0.99954
+== fixed adversarial legal S_4 -> first admitted L4 attempt -> one L5 attempt (one sample = one selected S_5 and one L5 attempt)
+-- s45_pos4_16.log: E(S_4) 24233216; L4 exhausted 0 of 600000; attempts per selection 1.557; Pr[E(S_5)>E*_5] 0.000e+00 [0.000e+00, 4.993e-06] (proved 1.467e-03); L5 cap fail 0.000e+00 [0.000e+00, 4.993e-06]; even 1.050e-04 [8.208e-05, 1.343e-04] (proved 2.504e-02); odd 0.000e+00 [0.000e+00, 4.993e-06] (proved 3.846e-03)
+-- s45_pos_64.log: E(S_4) 24180352; L4 exhausted 0 of 300000; attempts per selection 1.550; Pr[E(S_5)>E*_5] 0.000e+00 [0.000e+00, 9.986e-06] (proved 1.467e-03); L5 cap fail 0.000e+00 [0.000e+00, 9.986e-06]; even 1.000e-04 [7.005e-05, 1.428e-04] (proved 2.504e-02); odd 0.000e+00 [0.000e+00, 9.986e-06] (proved 3.846e-03)
+-- s45_tone0.log: E(S_4) 24370632; L4 exhausted 0 of 300000; attempts per selection 1.562; Pr[E(S_5)>E*_5] 0.000e+00 [0.000e+00, 9.986e-06] (proved 1.467e-03); L5 cap fail 0.000e+00 [0.000e+00, 9.986e-06]; even 9.667e-05 [6.731e-05, 1.388e-04] (proved 2.504e-02); odd 0.000e+00 [0.000e+00, 9.986e-06] (proved 3.846e-03)
+== largest upper confidence limit per quantity
+   rho_2: 3.6458e-04 (chain_pm.log)
+   pi_3 (any): 8.9617e-02 (chain_pm.log)
+   pi_3 (expected count): 9.3706e-02 (chain_pm.log)
+   T_4in: 3.2561e-04 (chain_dump_dense_s0.log)
+   eps(E*_4) on reached S_4: 1.6282e-04 (chain_dump_dense_s0.log)
+   T_5in energy: 3.2561e-04 (chain_dump_dense_s0.log)
+   L5 even: 4.6001e-04 (chain_sparse.log)
+   L5 odd: 1.6282e-04 (chain_dump_dense_s0.log)
+   B (L2..T simulated + rho_0 + rho_1 proved): 9.2990e-02 (chain_pm.log)

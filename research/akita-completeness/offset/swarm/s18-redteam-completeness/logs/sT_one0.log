@@ -1,0 +1,2 @@
+mode sT spec one:0 n 400000 seed 1112 threads 12 filter_rate 0.7916
+ST E 8398592 (x_T 36098785) attempts 400000 accepted 396436 max_payload_bits 174464 mean ||z||^2/(31E) 1.00227

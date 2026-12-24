@@ -1,0 +1,26 @@
+PASS lift rule base 8 depth 11: b^k >= q, T+1-q >= -M_k, T <= T_k
+PASS lift rule base 16 depth 8: b^k >= q, T+1-q >= -M_k, T <= T_k
+PASS lift rule base 32 depth 7: b^k >= q, T+1-q >= -M_k, T <= T_k
+PASS lift rule base 64 depth 6: b^k >= q, T+1-q >= -M_k, T <= T_k
+PASS lift rule base 2 depth 32: b^k >= q, T+1-q >= -M_k, T <= T_k
+PASS (147) base 8 depth 6 gives [-149796, 112347]
+PASS (147) base 16 depth 3 gives [-2184, 1911]
+PASS (147) base 32 depth 2 gives [-528, 495]
+PASS (147) base 64 depth 2 gives [-2080, 2015]
+PASS L4: 64*13^2*cap = 2^42.932 <= key 2^43 and > key/2
+PASS L5 C1: 64*13^2*cap = 2^43.979 <= key 2^44 and > key/2
+PASS L5 published: 64*13^2*cap = 2^43.842 <= key 2^44 and > key/2
+PASS T: 64*13^2*cap = 2^43.481 <= key 2^44 and > key/2
+PASS largest L5 cap inside key 2^44 is 1,626,496,490
+PASS E_resp width: L5 published and C1 caps both need 31 bits; L4 30 bits
+PASS (87'): 4096*63*63 < q/2
+PASS |z_u^Z| <= 63 + 64*32 = 2111 < q/2 (centred lift used by Corollary 10.26)
+PASS (213) at Q = Q_dig = 2^64 is 2^-126.68 <= 2^-125
+PASS L0: W/|C| = 2^-118.09 < 4095/|E| = 2^-116.00
+PASS L1: W/|C| = 2^-122.84 < 4095/|E| = 2^-116.00
+PASS L2: W/|C| = 2^-124.71 < 4095/|E| = 2^-116.00
+PASS L3: W/|C| = 2^-126.04 < 4095/|E| = 2^-116.00
+PASS L4: W/|C| = 2^-125.00 < 4095/|E| = 2^-116.00
+PASS L5: W/|C| = 2^-125.19 < 4095/|E| = 2^-116.00
+PASS T: W/|C| = 2^-125.68 < 4095/|E| = 2^-116.00
+PASS (215): log2|E| - log2 4096 = 116.0

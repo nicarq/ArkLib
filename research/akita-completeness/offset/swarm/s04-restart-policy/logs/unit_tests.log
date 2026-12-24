@@ -1,0 +1,484 @@
+   Compiling akita-transcript v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-transcript)
+   Compiling akita-sumcheck v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-sumcheck)
+   Compiling akita-challenges v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-challenges)
+   Compiling akita-params v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-params)
+   Compiling akita-types v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-types)
+   Compiling akita-schedules v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-schedules)
+   Compiling akita-config v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-config)
+   Compiling akita-prover v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-prover)
+    Finished `release` profile [optimized] target(s) in 31.93s
+     Running unittests src/lib.rs (target/release/deps/akita_prover-79f60bbfb916a5f5)
+
+running 10 tests
+test protocol::prove::execution::tests::resident_dispatch_checks_both_instance_and_handle_family ... ok
+test protocol::fold_grind::tests::joint_grind_skips_different_group_first_nonces ... ok
+test protocol::prove::fold_kernels::tests::trace_claim_resolution_rejects_inconsistent_terminal_handles ... ok
+test protocol::prove::fold_kernels::tests::trace_claim_resolution_scales_groups_and_binds_terminal_handles ... ok
+test protocol::prove::fold_kernels::tests::trace_claim_resolution_rejects_malformed_reduction_shapes ... ok
+test protocol::prove::suffix::tests::non_zk_eor_mismatch_is_rejected ... ok
+test protocol::fold_grind::tests::packing_draw_rejects_unaudited_family_before_squeeze ... ok
+test protocol::prove::suffix::tests::late_application_batch_rejects_beta_orthogonal_terminal_error ... ok
+test protocol::fold_grind::tests::packing_draw_has_one_subring_value_and_derived_a_view ... ok
+test protocol::ring_relation::prepared_group_tests::prepared_relation_group_rejects_stale_shape_and_claims ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/dispatch_dim.rs (target/release/deps/dispatch_dim-42650029e0d00318)
+
+running 3 tests
+test accepts_real_fp32_adaptive_schedule ... ok
+test accepts_real_fp64_adaptive_schedule ... ok
+test accepts_real_fp128_adaptive_schedule ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/external_backend.rs (target/release/deps/external_backend-00fb995232d7be03)
+
+running 2 tests
+test scope_guard_finishes_once_and_aborts_after_failure_or_early_return ... ok
+test opaque_messages_retain_external_handles_without_storage_requirements ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/opaque_fold_backend.rs (target/release/deps/opaque_fold_backend-6c6c84fecaa41943)
+
+running 1 test
+test public_metadata_and_stage1_claims_are_externally_constructible ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/orchestration_dim.rs (target/release/deps/orchestration_dim-98a40180c3d63c5f)
+
+running 2 tests
+test batched_selection_preserves_typed_schedule_topology ... ok
+test real_presets_validate_against_setup_ring_dimension ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/sumcheck_public_composition.rs (target/release/deps/sumcheck_public_composition-0963fa7d28dd3698)
+
+running 1 test
+test normalized_claim_advance_is_public ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/release/deps/akita_transcript-a23a336e0625a81b)
+
+running 28 tests
+test proof_stream::atom_encoding_tests::atom_bytes_encode_inline_and_spilled_lengths ... ok
+test proof_stream::nonce::tests::rejects_noncanonical_or_overflowing_encodings_and_poisons ... ok
+test proof_stream::nonce::tests::round_trip_is_canonical_and_self_delimiting ... ok
+test proof_stream::atom_encoding_tests::atom_encodings_match_frozen_bytes ... ok
+test proof_stream::tests::bind_instance_absorbs_the_tag_then_a_framed_descriptor ... ok
+test proof_stream::tests::bounded_payload_rejects_over_maximum_input_and_proofs ... ok
+test proof_stream::tests::bounded_payload_round_trips ... ok
+test proof_stream::tests::commitment_digest_has_a_known_answer ... ok
+test proof_stream::tests::commitment_digest_hashes_the_tag_then_the_bytes ... ok
+test proof_stream::tests::extension_groups_and_challenges_replay ... ok
+test proof_stream::tests::empty_groups_make_no_absorb_call ... ok
+test proof_stream::tests::failed_challenge_message_decode_poisons_the_verifier ... ok
+test proof_stream::tests::byte_group_sends_its_bytes_and_absorbs_them_padded_to_a_word ... ok
+test proof_stream::tests::field_group_sends_wire_atoms_and_absorbs_a_padded_word ... ok
+test proof_stream::tests::fold_preview_matches_live_prover_and_verifier ... ok
+test proof_stream::tests::fold_work_rejects_a_diverged_live_channel ... ok
+test proof_stream::tests::fold_preview_zero_bit_work_is_a_no_op ... ok
+test proof_stream::tests::noncanonical_atoms_poison_the_verifier ... ok
+test proof_stream::tests::nonce_is_sent_as_leb128_and_absorbed_as_a_word ... ok
+test proof_stream::tests::public_groups_absorb_one_padded_word_sequence ... ok
+test proof_stream::tests::public_absorption_never_extends_the_argument_string ... ok
+test proof_stream::tests::record_size_overflow_is_rejected_before_receipt ... ok
+test proof_stream::tests::rejected_verifier_draws_no_challenge_message ... ok
+test proof_stream::tests::session_and_statement_are_framed_separately ... ok
+test proof_stream::tests::standalone_and_embedded_sessions_differ ... ok
+test proof_stream::tests::site_bytes_round_trip ... ok
+test proof_stream::tests::tags_are_the_padded_protocol_names ... ok
+test proof_stream::tests::transcript_has_a_known_answer ... ok
+
+test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/release/deps/akita_types-04278691c43248a1)
+
+running 359 tests
+test field_reduction::tests::check_trace_inner_product_k_one_rejects_wrong_opening ... ok
+test field_reduction::tests::fp_ext4_embedding_places_coefficients_in_ring_subfield_basis ... ok
+test field_reduction::tests::fp_ext4_embedding_is_multiplicative_across_ring_dimensions ... ok
+test field_reduction::tests::fp_ext8_embedding_is_multiplicative_across_ring_dimensions ... ok
+test field_reduction::tests::fp_ext8_embedding_places_coefficients_in_ring_subfield_basis ... ok
+test field_reduction::tests::embed_subfield_matches_psi_embed_first_slot ... ok
+test field_reduction::tests::h_exponents_match_power_of_two_subgroups ... ok
+test field_reduction::tests::pre_psi_digit_conversion_is_charged_once_before_physical_a_sizing ... ok
+test field_reduction::tests::check_trace_inner_product_k_one_accepts_correct_opening ... ok
+test field_reduction::tests::psi_embed_constants_only_at_production_ring_size ... ok
+test field_reduction::tests::embed_subfield_scales_packed_slots ... ok
+test field_reduction::tests::psi_embed_constants_only_matches_paper_positions ... ok
+test field_reduction::tests::psi_embed_k_one_is_identity_placement ... ok
+test eor_sites::tests::eor_rejects_argument_lengths_before_reading_proof_atoms ... ok
+test field_reduction::tests::h_exponents_cover_production_ring_subgroups ... ok
+test field_reduction::tests::psi_embed_rejects_wrong_length ... ok
+test field_reduction::tests::check_trace_inner_product_fp_ext4_across_ring_dimensions ... ok
+test field_reduction::tests::subfield_params_validate_extension_degree ... ok
+test field_reduction::tests::ring_subfield_k4_basis_has_chebyshev_multiplication_table ... ok
+test field_reduction::tests::trace_h_k_one_matches_constant_coefficient_trace ... ok
+test field_reduction::tests::psi_trace_inner_product_identity_fp_ext2 ... ok
+test field_reduction::tests::psi_trace_inner_product_identity_fp_ext4 ... ok
+test eor_sites::tests::eor_grammar_roundtrips_without_structured_proof ... ok
+test field_reduction::tests::trace_h_k_one_matches_inner_opening_reduction_shortcut ... ok
+test eor_sites::tests::eor_rejects_truncation_before_final_claims ... ok
+test field_reduction::tests::trace_h_k_one_matches_constant_coefficient_trace_at_production_sizes ... ok
+test field_reduction::tests::trace_h_matches_direct_generator_sum ... ok
+test field_reduction::tests::trace_open_row_rejects_a_row_wider_than_the_ring ... ok
+test field_reduction::tests::trace_open_row_rejects_ring_bits_that_truncate_to_a_valid_shift ... ok
+test fold_sites::tests::fold_site_narrowings_name_the_bad_argument ... ok
+test instance_descriptor::tests::call_section_rejects_oversized_group_count_before_allocation ... ok
+test instance_descriptor::tests::call_section_rejects_mismatched_arity_count_before_allocation ... ok
+test instance_descriptor::tests::call_section_rejects_mismatched_polynomial_count_before_allocation ... ok
+test instance_descriptor::tests::rejects_removed_q16_sis_modulus_profile_tag ... ok
+test instance_descriptor::tests::grinding_binding_has_the_exact_dedicated_descriptor_position ... ok
+test instance_descriptor::tests::descriptor_roundtrip_preserves_typed_schedule_binding ... ok
+test instance_descriptor::tests::descriptor_is_word_aligned_and_rejects_noncanonical_words ... ok
+test instance_descriptor::tests::rejects_noncurrent_descriptor_version ... ok
+test instance_descriptor::tests::ring_relation_mode_changes_plan_and_transcript_preamble_binding ... ok
+test field_reduction::tests::trace_open_row_matches_explicit_subgroup_trace ... ok
+test instance_descriptor::tests::role_local_ring_dimension_changes_plan_binding ... ok
+test instance_descriptor::tests::schedule_selection_is_bound_into_the_current_instance_descriptor ... ok
+test instance_descriptor::tests::setup_section_rejects_a_committed_source_bound_the_digits_cannot_represent ... ok
+test instance_descriptor::tests::setup_section_rejects_mismatched_zk_protocol_feature ... ok
+test instance_descriptor::tests::setup_section_rejects_unknown_compression_policy_tag ... ok
+test instance_descriptor::tests::terminal_sparse_sampler_changes_plan_binding ... ok
+test instance_descriptor::tests::terminal_topology_changes_plan_binding ... ok
+test instance_descriptor::transcript_grinding_binding::tests::binding_roundtrip ... ok
+test instance_descriptor::transcript_grinding_binding::tests::binding_serializes_exact_plan_digest ... ok
+test l2_sites::tests::physical_l2_fixed_claim_vectors_roundtrip ... ok
+test ntt_cache::exact::tests::q128_ifma_plan_prefers_the_i16_tail_within_its_capacity ... ok
+test ntt_cache::limbs::tests::balanced_limbs_recompose_centered_extremes ... ok
+test ntt_cache::tests::exact_cache_selects_ifma52_on_supported_hardware ... ignored, requires AVX-512F/DQ/IFMA hardware or emulation
+test ntt_cache::tests::dense_i8_exact_ifma52_requires_q128_tail_capacity ... ok
+test ntt_cache::tests::prefix_requirements_join_by_maximum_in_one_dimension ... ok
+test ntt_cache::tests::exact_mode_rejects_invalid_bounds ... ok
+test ntt_cache::exact::tests::ifma_rebuild_retains_a_joined_tail_prefix ... ok
+test ntt_cache::tests::compression_selector_admits_only_q128_ladder_dimensions ... ok
+test ntt_cache::prepared_artifact::tests::artifact_rejects_the_wrong_expected_binding ... ok
+test ntt_cache::tests::exact_selector_changes_layout_at_the_strict_capacity_boundary ... ok
+test ntt_cache::tests::q128_6a23801f_selector_accepts_d512 ... ok
+test ntt_cache::prepared_artifact::tests::artifact_rejects_identity_header_and_payload_tampering_without_panicking ... ok
+test ntt_cache::exact::tests::q128_ifma_rebuild_retains_a_joined_tail_prefix_at_the_planned_width ... ok
+test opening_claims::tests::from_root_groups_appends_final_group_after_precommitted_groups ... ok
+test opening_claims::tests::aggregate_opening_layout_preserves_grouped_claim_count_for_eor ... ok
+test opening_claims::tests::groups_own_independent_points ... ok
+test ntt_cache::tests::prepare_materializes_exactly_the_requested_layout ... ok
+test opening_claims::tests::invalid_claim_arguments_name_the_bad_collection_or_index ... ok
+test ntt_cache::tests::q32_exact_cache_uses_mixed_ifma52_when_enabled ... ok
+test opening_claims::tests::layout_digest_binds_group_arity_count_and_order ... ok
+test opening_claims::tests::root_layout_helpers_preserve_group_order_and_lengths ... ok
+test ntt_cache::tests::q64_exact_cache_uses_ifma52_when_enabled ... ok
+test ntt_cache::prepared_artifact::tests::in_place_view_matches_decode_and_rejects_misalignment ... ok
+test opening_claims::tests::zero_sized_claim_counts_reject_total_overflow ... ok
+test ntt_cache::tests::signed_i16_cache_checks_shape_and_digit_class ... ok
+test ntt_cache::prepared_artifact::tests::scalar_q128_artifact_round_trips_without_host_backend_dependence ... ok
+test params_tests::canonical_row_offsets_match_open_coded_layout ... ok
+test ntt_cache::limbs::tests::limb_split_is_planned_when_the_base_capacity_is_exceeded ... ok
+test params_tests::distinct_semantic_depths_size_a_b_and_d_independently ... ok
+test params_tests::precommitted_challenge_l1_mass_counts_magnitude_two_coefficients_twice ... ok
+test params_tests::precommitted_group_tests::group_accessors_reject_absent_caller_indices ... ok
+test params_tests::precommitted_group_tests::group_role_dims_use_group_a_b_and_level_shared_d ... ok
+test params_tests::precommitted_group_tests::multi_group_m_row_count_matches_canonical_layout ... ok
+test params_tests::precommitted_group_tests::multi_group_root_accepts_multi_chunk_witness_layout ... ok
+test params_tests::precommitted_group_tests::multi_group_row_offsets_match_a_before_b_layout ... ok
+test ntt_cache::limbs::tests::limb_split_rejects_mismatched_shapes ... ok
+test params_tests::precommitted_group_tests::opening_d_segment_width_uses_the_method_physical_width ... ok
+test ntt_cache::tests::quotient_tail_planning_and_runtime_selectors_agree_for_all_fields ... ok
+test params_tests::precommitted_group_tests::native_group_dimensions_are_independent_of_final_group_order ... ok
+test params_tests::precommitted_group_tests::precommit_admission_prices_the_consuming_response_chunk_count ... ok
+test params_tests::precommitted_group_tests::precommit_admission_rejects_insufficient_a_and_b_bounds ... ok
+test params_tests::precommitted_group_tests::precommit_admission_rejects_policy_and_basis_mismatches ... ok
+test params_tests::precommitted_group_tests::relation_geometry_supports_mixed_root_opening_methods ... ok
+test params_tests::relation_matrix_row_count_values ... ok
+test params_tests::relation_mode_is_bound_immediately_after_payload_mode ... ok
+test params_tests::relation_row_tests::compression_quotient_rows_are_included_before_evaluation_trace ... ok
+test params_tests::relation_row_tests::evaluation_trace_row_is_last_after_quotient_rows ... ok
+test params_tests::relation_row_tests::multi_group_evaluation_trace_row_matches_quotient_count ... ok
+test params_tests::shared_d_digit_basis_uses_root_opening_basis ... ok
+test params_tests::relation_row_tests::relation_rhs_row_count_matches_level_params ... ok
+test params_tests::with_decomp_derives_exact_live_block_geometry ... ok
+test params_tests::with_layout_keeps_self_ranks ... ok
+test proof::batch::ring_multiplier::tests::base_multiplier_rejects_bad_position_and_empty_functional ... ok
+test proof::batch::ring_multiplier::tests::prepared_subfield_multiplier_uses_full_terminal_functional ... ok
+test proof::batch::ring_multiplier::tests::subfield_multiplier_rejects_bad_shift_without_changing_output ... ok
+test proof::batch::tests::extension_opening_preparation_keeps_exact_live_block_prefix ... ok
+test proof::batch::tests::packed_extension_opening_point_exposes_basis_slots ... ok
+test proof::batch::tests::compact_subfield_multipliers_match_ring_oracle ... ok
+test proof::batch::tests::recursive_extension_opening_preparation_uses_ring_subfield_boundary ... ok
+test proof::coefficient_packing_relation::tests::authority::degree_one_packing_consistency_rhs_must_be_zero ... ok
+test proof::coefficient_packing_relation::tests::authority::public_rhs_accepts_zero_packing_consistency_and_rejects_nonzero_payload ... ok
+test proof::coefficient_packing_relation::tests::e_events_split_planes_at_d_boundaries_without_changing_exponents ... ok
+test proof::coefficient_packing_relation::tests::malformed_authorities_and_exact_overlap_dispatch_by_method ... ok
+test proof::coefficient_packing_relation::tests::packing_and_ambient_challenge_evaluations_cannot_be_substituted_when_h_exceeds_one ... ok
+test proof::coefficient_packing_relation::tests::packing_batch_rejects_claim_range_from_a_different_opening_batch ... ok
+test proof::coefficient_packing_relation::tests::packing_batch_rejects_out_of_range_prepared_point_group ... ok
+test proof::coefficient_packing_relation::tests::packing_rejects_tensor_projected_commitment_source ... ok
+test proof::coefficient_packing_relation::tests::production_extension_degrees_include_exact_overlap_and_h_greater_than_one ... ok
+test proof::coefficient_packing_relation::tests::authority::alpha_and_role_dimensions_are_bound_by_the_shared_plan ... ok
+test proof::coefficient_packing_relation::tests::semantics_bind_partial_blocks_claims_planes_and_positive_q_convention ... ok
+test proof::commitment::committed_group_tests::committed_group_decoding_accepts_only_canonical_coefficient_bounds ... ok
+test proof::commitment::committed_group_tests::commitment_digest_has_a_known_answer ... ok
+test proof::commitment::committed_group_tests::committed_group_reaudits_unchecked_sis_descriptors ... ok
+test proof::commitment::committed_group_tests::committed_group_rejects_commitment_row_count_mismatch ... ok
+test proof::commitment::committed_group_tests::committed_group_rejects_slicing_geometry_mutations_without_panicking ... ok
+test proof::commitment::committed_group_tests::committed_group_serialization_binds_and_validates_profile ... ok
+test proof::commitment::committed_group_tests::committed_group_validation_rejects_an_outer_image_the_ladder_cannot_recompose ... ok
+test proof::commitment::committed_group_tests::deserialized_and_constructed_digests_agree ... ok
+test proof::coefficient_packing_relation::tests::semantic_events_match_an_independent_dense_accumulation ... ok
+test proof::commitment::committed_group_tests::digest_is_recomputed_on_deserialization ... ok
+test proof::commitment::committed_group_tests::noncanonical_commitment_bytes_are_rejected ... ok
+test proof::compression_relation_weights::factored::tests::block_cache_distinguishes_point_offsets_for_same_table ... ok
+test proof::compression_relation_weights::factored::tests::errors_are_canonical ... ok
+test proof::compression_relation_weights::factored::tests::zero_ring_dimension_errors_are_canonical ... ok
+test proof::compression_relation_weights::factored::tests::direct_groups_cover_every_tier ... ok
+test proof::compression_relation_weights::factored::tests::column_groups_match_canonical ... ok
+test proof::compression_relation_weights::factored::tests::zero_row_weight_records_nothing ... ok
+test proof::compression_relation_weights::reduced::tests::reduced_compression_program_covers_every_map_without_quotient_events ... ok
+test proof::compression_relation_weights::tests::negative_binary_support_does_not_factor_restricted_equality ... ok
+test proof::compression_relation_weights::tests::negative_binary_support_restricted_equality_matches_dense_table ... ok
+test proof::compression_relation_weights::reduced::tests::reduced_map_uses_canonical_geometry_at_unaligned_window ... ok
+test proof::relation::tests::assemble_relation_rhs_matches_generate_rhs_for_uniform_dims ... ok
+test proof::compression_relation_weights::tests::sparse_evaluator_matches_dense_materialization ... ok
+test proof::compression_relation_weights::factored::tests::recomposition_groups_match_canonical ... ok
+test proof::relation::tests::fused_relation_claim_matches_full_logical_row_evaluation ... ok
+test proof::relation::tests::group_local_a_b_dims_share_d_in_rhs_and_claim ... ok
+test proof::relation::tests::lifted_relation_claim_matches_base_for_constant_alpha ... ok
+test proof::relation::tests::mixed_role_dims_relation_rhs_coeff_len_matches_per_segment_widths ... ok
+test proof::relation::tests::outer_row_families_are_bijective_slice_row_coordinates ... ok
+test proof::relation::tests::relation_claim_at_dims_matches_uniform_single_d ... ok
+test proof::relation::tests::relation_row_weight_rejects_out_of_domain_index ... ok
+test proof::relation::tests::relation_row_weight_uses_requested_row ... ok
+test proof::relation::tests::rows_allow_group_a_larger_than_final_group_a ... ok
+test proof::coefficient_packing_relation::tests::relation_event_large_batch_matches_dense_oracle ... ok
+test proof::relation_range_image::tests::consistency_row_rejects_a_group_missing_from_supplied_geometry ... ok
+test proof::relation_range_image::tests::consistency_row_rejects_an_absent_group ... ok
+test proof::relation_range_image::tests::l2_virtual_batch_cannot_cancel_the_stage2_constant_at_eta_zero ... ok
+test proof::relation_range_image::tests::l2_virtual_batch_reserves_the_constant_coefficient ... ok
+test proof::relation_range_image::tests::limb_gram_reconstruction_handles_signs_and_block_boundaries ... ok
+test proof::relation_range_image::tests::limb_gram_reconstruction_rejects_integer_overflow ... ok
+test proof::relation_range_image::tests::plan_common_block_ignores_outgoing_repacking ... ok
+test proof::relation_range_image::tests::plan_preserves_global_claim_ranges_in_physical_group_order ... ok
+test proof::compression_relation_weights::tests::sparse_entries_match_dense_materialization ... ok
+test proof::relation_range_image::tests::plan_rejects_domain_and_physical_order_disagreement ... ok
+test proof::relation_range_image::tests::plan_covers_group_chunk_dimension_and_basis_cross_product ... ok
+test proof::relation_range_image::tests::plan_rejects_equal_length_geometry_permutations ... ok
+test proof::ring_relation::tests::ambient_challenges_reject_an_absent_group ... ok
+test proof::ring_relation::tests::multi_group_segment_layout_total_matches_next_w_len ... ok
+test proof::ring_relation::tests::packing_challenge_construction_rejects_malformed_sparse_entries ... ok
+test proof::ring_relation::tests::multi_group_segment_layout_resolves_group_shard_product ... ok
+test proof::ring_relation::tests::packing_instance_emits_all_physical_e_coordinate_planes ... ok
+test proof::ring_relation::tests::relation_instance_rejects_empty_y ... ok
+test proof::ring_relation::tests::relation_segment_layout_uses_same_axis_contract ... ok
+test proof::ring_relation::tests::resolve_multi_chunk_offsets_contiguous_and_cover_blocks ... ok
+test proof::ring_relation::tests::resolve_preserves_empty_chunk_slots ... ok
+test proof::ring_relation::tests::resolve_rejects_bad_chunk_count ... ok
+test proof::ring_relation::tests::resolve_rejects_capacity_overflow ... ok
+test proof::ring_relation::tests::resolve_single_chunk_matches_legacy_offsets ... ok
+test proof::ring_relation::tests::row_ring_embedding_rejects_an_incompatible_ring_dimension ... ok
+test proof::setup::tests::borrowed_setup_is_bounded_by_its_bytes_not_the_copying_decode_cap ... ok
+test proof::setup::tests::borrowed_verifier_setup_matches_decode_and_rejects_misalignment ... ok
+test proof::setup::tests::different_shapes_from_same_flat ... ok
+test proof::setup::tests::flat_derivation_is_deterministic_for_same_seed ... ok
+test proof::setup::tests::flat_derivation_is_independent_of_ring_dimension ... ok
+test proof::setup::tests::flat_derivation_is_prefix_stable ... ok
+test proof::setup::range::tests::ranges_preserve_sampling_and_page_boundaries ... ok
+test proof::setup::tests::flat_derivation_matches_sequential_page_stream ... ok
+test proof::setup::tests::generic_setup_decode_still_rejects_shapes_above_allocation_cap ... ok
+test proof::setup::tests::flat_derivation_is_prefix_stable_across_page_boundary ... ok
+test proof::setup::tests::page_xof_binds_the_field_modulus ... ok
+test proof::setup::tests::setup_seed_validity_is_not_the_generic_decode_allocation_cap ... ok
+test proof::setup::tests::strict_setup_decode_rejects_matrix_shape_before_payload ... ok
+test proof::setup::tests::strict_verifier_setup_decode_rejects_matrix_not_derived_from_seed ... ok
+test proof::setup::tests::strict_verifier_setup_decode_rejects_truncated_seed_prefix_matrix ... ok
+test proof::setup::tests::verifier_setup_rejects_prefix_registry_from_another_public_matrix ... ok
+test proof::setup::tests::paged_derivation_golden_vector ... ok
+test proof::setup_prefix::tests::active_setup_field_len_includes_mixed_role_subcolumns ... ok
+test proof::setup::tests::verifier_setup_prefix_slots_roundtrip ... ok
+test proof::setup_prefix::tests::setup_prefix_coverage_eval_len_rejects_unplanned_level_params ... ok
+test ntt_cache::limbs::tests::limb_split_matches_base_products ... ok
+test proof::setup_prefix::tests::setup_prefix_coverage_eval_len_uses_exact_registry_match ... ok
+test proof::setup_prefix::tests::setup_prefix_params_project_b_width_for_smaller_outer_dimension ... ok
+test proof::setup_prefix::tests::setup_prefix_profile_must_commit_every_ring_in_the_full_domain ... ok
+test proof::setup_prefix::tests::setup_prefix_uses_full_field_digits_for_a_tight_recursive_consumer ... ok
+test proof::setup_prefix::tests::verifier_registry_duplicate_insert_does_not_replace_existing_slot ... ok
+test proof::stage1::tests::digit_range_batching_rejects_mismatched_lengths ... ok
+test proof::stage1::tests::digit_range_plan_exhausts_supported_topologies ... ok
+test proof::stage1::tests::digit_range_plan_rejects_every_nearby_unsupported_basis ... ok
+test proof::stage1::tests::equality_point_owns_every_column_then_ring_permutation ... ok
+test proof::stage1::tests::flat_domain_checks_count_width_and_alignment ... ok
+test proof::stage1::tests::route_authority_derives_exact_headerless_stage1_shapes ... ok
+test proof::tail_segments::tests::certified_terminal_cap_applies_the_wire_representation_limit ... ok
+test proof::tail_segments::tests::decode_terminal_z_rejects_coefficient_above_fold_cap ... ok
+test proof::tail_segments::tests::decode_terminal_z_rejects_trailing_zero_byte_padding ... ok
+test proof::tail_segments::tests::certified_terminal_cap_is_priced_by_the_supplied_challenge_family ... ok
+test proof::tail_segments::tests::direct_terminal_layout_contains_only_z_e_t_planes ... ok
+test proof::tail_segments::tests::recompose_and_split_digits_round_trip ... ok
+test proof::tail_segments::tests::terminal_decoder_rejects_coefficient_outside_i16 ... ok
+test proof::tail_segments::tests::terminal_decoder_uses_one_coding_and_linf_cap ... ok
+test proof::tail_segments::tests::terminal_decoder_without_linf_cap_uses_only_the_signed_wire_range ... ok
+test proof::tail_segments::tests::terminal_layout_validation_rejects_overflow_without_panicking ... ok
+test proof::tail_segments::tests::terminal_response_from_payload_rejects_empty_schedule_groups ... ok
+test proof::tail_segments::tests::terminal_response_wire_round_trip_with_scheduled_z_budget ... ok
+test proof::tail_segments::tests::terminal_cap_has_exactly_one_implementation ... ok
+test proof::tests::direct_witness_shape_rejects_oversized_allocations ... ok
+test proof::tests::flat_ring_vec_checked_decoders_reject_zero_dimension ... ok
+test proof::tests::flat_ring_vec_deserialization_rejects_shape_before_allocation ... ok
+test proof::tests::ring_vec_checked_views_reject_invalid_storage ... ok
+test proof::tests::witness_emission_slice_sink_rejects_span_without_writing ... ok
+test proof::tests::witness_emission_vec_sink_rejects_span_without_writing ... ok
+test proof::coefficient_packing_relation::tests::multigroup::multi_group_semantics_follow_authenticated_root_order_and_claim_ranges ... ok
+test proof_size_tests::tests::planned_level_bytes_follow_successor_padded_relation_domain ... ok
+test proof_size_tests::tests::planned_level_bytes_match_non_offloaded_payload_at_all_bases ... ok
+test proof_size_tests::tests::planned_level_bytes_use_fixed_compressed_d_and_successor_b_payloads ... ok
+test proof_size_tests::tests::planned_level_bytes_match_serialized_l2_payloads ... ok
+test proof_size_tests::tests::planned_l2_bytes_match_small_field_extension_serialization ... ok
+test proof_size_tests::tests::planned_terminal_level_bytes_match_terminal_payload_at_all_bases ... ok
+test proof_size_tests::tests::stage3_payload_is_additive_over_direct_level_bytes ... ok
+test proof_size_tests::tests::stage3_setup_product_bytes_match_serialized_payload ... ok
+test params_tests::precommitted_group_tests::compact_witness_addresses_match_independent_formula_matrix ... ok
+test proof_size_tests::tests::terminal_inner_binding_removes_exactly_the_outer_commitment_bytes ... ok
+test proof_size_tests::tests::test_pricing_helper_rejects_missing_binding_policy ... ok
+test schedule_tests::checked_committed_profile_construction_rejects_invalid_params ... ok
+test schedule_tests::clearing_the_only_setup_prefix_field_changes_the_schedule ... ok
+test schedule_tests::descriptor::borrowed_schedule_descriptor_matches_materialized_schedule ... ok
+test schedule_tests::execution_admission::accepts_level_one_packing ... ok
+test schedule_tests::execution_admission::accepts_packing_geometry_for_every_extension_degree ... ok
+test schedule_tests::execution_admission::accepts_packing_prefix_then_evaluation_trace_prefix ... ok
+test schedule_tests::execution_admission::accepts_single_chunk_level_two_packing ... ok
+test schedule_tests::execution_admission::prefix_at_index_zero_does_not_redefine_the_opening_family ... ok
+test schedule_tests::execution_admission::rejects_evaluation_trace_at_a_multi_chunk_level_one ... ok
+test schedule_tests::execution_admission::rejects_evaluation_trace_at_a_multi_chunk_root ... ok
+test schedule_tests::execution_admission::rejects_extension_recursive_trace_mutated_to_canonical ... ok
+test schedule_tests::execution_admission::rejects_packing_over_tensor_projected_source ... ok
+test schedule_tests::execution_admission::rejects_subring_that_ignores_extension_degree ... ok
+test schedule_tests::execution_admission::rejects_tensor_degree_that_does_not_fit_half_the_a_ring ... ok
+test schedule_tests::execution_admission::rejects_unaudited_recursive_packing_family ... ok
+test schedule_tests::fold_schedule_estimate_separates_direct_and_stage3_payloads ... ok
+test schedule_tests::group_batch_key_allows_independent_precommitted_num_vars ... ok
+test schedule_tests::group_batch_key_allows_mixed_polynomial_counts ... ok
+test schedule_tests::group_batch_key_allows_precommitted_num_vars_equal_to_main ... ok
+test proof::coefficient_packing_relation::tests::relation_event_consumer_matches_dense_oracle ... ok
+test schedule_tests::group_batch_key_identity_binds_ordered_profiles ... ok
+test schedule_tests::group_batch_key_separates_final_arity_from_max_opening_arity ... ok
+test schedule_tests::group_topology::schedule_rejects_mutated_own_profile_without_unwinding ... ok
+test schedule_tests::group_topology::schedule_rejects_root_and_own_prefix_topologies_without_unwinding ... ok
+test schedule_tests::ordered_group_profile_extractor_handles_a_group_without_precommitted_groups ... ok
+test schedule_tests::ordered_group_profile_extractor_preserves_prefix_order ... ok
+test schedule_tests::ordered_group_profile_extractor_rejects_empty_input ... ok
+test schedule_tests::planned_batched_root_bytes_match_non_offloaded_payload_at_all_bases ... ok
+test schedule_tests::planned_extension_reduction_bytes_match_headerless_payload ... ok
+test schedule_tests::planned_level_bytes_match_non_offloaded_payload_at_all_bases ... ok
+test schedule_tests::planned_terminal_level_bytes_match_terminal_payload_at_all_bases ... ok
+test schedule_tests::precommitted_group_profiles_preserve_caller_order ... ok
+test schedule_tests::precommitted_group_profiles_reject_an_empty_prefix ... ok
+test schedule_tests::relation_mode::accepts_reduced_evaluation_suffix_with_independent_payload_phase ... ok
+test schedule_tests::relation_mode::multi_chunk_root_and_level_one_reject_reduced_evaluation ... ok
+test schedule_tests::relation_mode::rejects_quotient_lift_after_reduced_evaluation_cutover ... ok
+test schedule_tests::relation_mode::rejects_reduced_evaluation_without_trace_opening ... ok
+test schedule_tests::relation_mode::rejects_setup_prefix_anywhere_in_reduced_evaluation_suffix ... ok
+test schedule_tests::scalar_schedule_key_accepts_single_group_layout ... ok
+test schedule_tests::relation_mode::single_chunk_root_and_level_one_reject_reduced_evaluation ... ok
+test schedule_tests::schedule_accepts_exact_multi_group_prefix_from_mixed_producer ... ok
+test schedule_tests::schedule_accepts_extended_compressed_prefix ... ok
+test schedule_tests::schedule_accepts_mixed_producer_projecting_to_prefix_dimension ... ok
+test schedule_tests::schedule_accepts_offload_at_uniform_successor_dimension ... ok
+test schedule_tests::schedule_accepts_prefix_commitment_roles_independent_of_consumer_roles ... ok
+test schedule_tests::schedule_accepts_prefix_dimension_independent_of_producer_projection ... ok
+test schedule_tests::schedule_accepts_stage2_points_within_successor_capacity ... ok
+test schedule_tests::schedule_rejects_compression_after_raw_suffix_starts ... ok
+test schedule_tests::schedule_rejects_raw_first_recursive_payload ... ok
+test schedule_tests::schedule_rejects_raw_root_payload ... ok
+test schedule_tests::schedule_rejects_recursive_stage2_point_wider_than_terminal ... ok
+test schedule_tests::schedule_rejects_root_stage2_point_wider_than_successor ... ok
+test schedule_tests::schedule_rejects_setup_prefix_inside_raw_suffix ... ok
+test schedule_tests::schedule_rejects_setup_prefix_that_resumes_compression ... ok
+test schedule_tests::schedule_row_identity_binds_main_opening_method ... ok
+test schedule_tests::schedule_row_identity_binds_profiles_and_expanded_schedule ... ok
+test schedule_tests::schedule_row_identity_binds_setup_prefix_opening_method ... ok
+test schedule_tests::sis_occurrences::covers_precommitted_groups_and_preserves_their_identity_binding ... ok
+test schedule_tests::sis_occurrences::covers_prefix_compressed_raw_terminal_and_l2_routes ... ok
+test schedule_tests::sis_occurrences::rejects_a_structurally_invalid_schedule ... ok
+test schedule_tests::terminal_projection_preserves_the_fixed_inner_matrix ... ok
+test schedule_tests::validate_frozen_precommit_rejects_geometry_mismatch ... ok
+test schedule_tests::validate_frozen_precommit_rejects_unsupported_inner_decomposition ... ok
+test schedule_tests::validate_rejects_zero_dimensions ... ok
+test setup_claims::query::compilation::tests::compilation_budget_rejects_large_index_tables_before_allocation ... ok
+test setup_claims::transport::tests::canonical_native_transport_preserves_the_exact_functional ... ok
+test setup_contribution::geometry::tests::ensure_setup_envelope_rejects_undersized_matrix ... ok
+test setup_contribution::plan::setup_index_weight::projection_tests::role_materialization_rejects_ratio_beyond_relation_address ... ok
+test setup_contribution::plan::setup_index_weight::projection_tests::role_projection_preserves_unaligned_global_relation_lanes ... ok
+test setup_contribution::setup_index_weight::affine_family_tests::affine_compaction_respects_transport_axis_bound ... ok
+test setup_contribution::tests::checked_slice_rejects_out_of_bounds_arguments ... ok
+test setup_contribution::setup_index_weight::affine_family_tests::affine_compaction_keeps_semantic_lanes_and_distinct_scalars ... ok
+test setup_contribution::tests::prepare::prepare_accepts_exact_non_pow2_fold_count ... ok
+test setup_contribution::tests::prepare::prepared_relation_address_clones_share_the_equality_window ... ok
+test stage1_sites::tests::stage1_late_claims_precede_the_interstage_challenge ... ok
+test stage2_sites::tests::stage2_witness_evaluation_is_one_extension_atom ... ok
+test stage3_sites::tests::stage3_public_slot_and_late_prefix_eval_roundtrip ... ok
+test subring_coefficient_packing::tests::opening_point_uses_pack_tail_position_block_order ... ok
+test trace_weight::evaluation_trace::tests::extension_inner_trace_factorization_is_exact ... ok
+test sis_compression_tests::tests::reachable_negative_binary_widths_need_no_exactness_tail ... ok
+test transcript_grinding::replay::tests::fold_candidate_replays_all_groups_as_one_transaction ... ok
+test transcript_grinding::replay::tests::fold_run_cursor_errors_poison_both_replay_roles ... ok
+test transcript_grinding::replay::tests::grinding_finish_rejects_unconsumed_plan ... ok
+test transcript_grinding::replay::tests::grinding_preview_rejects_exhausted_plan_without_mutating_replay ... ok
+test transcript_grinding::replay::tests::grinding_preview_rejects_non_fold_response_query_kind ... ok
+test transcript_grinding::replay::tests::grinding_preview_requires_the_fold_proof_of_work_next ... ok
+test transcript_grinding::replay::tests::grinding_rejects_fold_challenge_coordinate_count_overflow ... ok
+test setup_claims::transport::tests::canonical_transport_rejects_malformed_bounds_and_noncanonical_bytes ... ok
+test transcript_grinding::replay::tests::grinding_roundtrip_uses_inline_canonical_nonces_and_eof ... ok
+test transcript_grinding::replay::tests::grinding_rejects_out_of_range_response_and_incomplete_plan ... ok
+test transcript_grinding::replay::tests::grinding_sumcheck_rejects_unscheduled_invocation ... ok
+test transcript_grinding::replay::tests::grinding_sumcheck_prover_rejects_nonzero_invocation ... ok
+test transcript_grinding::replay::tests::nonce_width_membership_is_total ... ok
+test transcript_grinding::replay::tests::one_grinding_query_can_protect_multiple_draws ... ok
+test transcript_grinding::replay::tests::pending_eof_rejects_trailing_bytes ... ok
+test transcript_grinding::replay::tests::replay_poison_survives_post_advance_allocation_failure ... ok
+test transcript_grinding::replay::tests::query_cursor_errors_poison_both_replay_roles ... ok
+test transcript_grinding::replay::tests::replay_rejection_poisons_the_borrowed_state ... ok
+test transcript_grinding::replay::tests::verifier_accepts_a_valid_nonminimal_two_byte_pow_nonce ... ok
+test witness_scalar_len_tests::tests::grouped_body_sizing_matches_independent_formula_for_every_extension_degree ... ok
+test witness_scalar_len_tests::tests::relation_geometry_distinguishes_equal_width_opening_methods ... ok
+test witness_scalar_len_tests::tests::relation_geometry_rejects_invalid_extension_or_subring_shapes ... ok
+test witness_scalar_len_tests::tests::grouped_body_sizing_matches_materialized_units_for_both_opening_methods ... ok
+test witness_scalar_len_tests::tests::coefficient_packing_sizes_one_multiplane_row_and_smaller_e ... ok
+test witness_scalar_len_tests::tests::response_chunks_keep_uniform_z_width_across_ragged_block_partitions ... ok
+test witness_scalar_len_tests::tests::scalar_live_length_preserves_canonical_input_rejection ... ok
+test witness_scalar_len_tests::tests::scalar_live_length_matches_packing_layout_across_extension_degrees ... ok
+test witness_scalar_len_tests::tests::scalar_live_length_matches_materialized_layout ... ok
+test setup_claims::transport::tests::extension::canonical_transport_preserves_base_field_encoding ... ok
+test setup_claims::transport::tests::extension::canonical_transport_bounds_native_dimensions_by_field_dispatch ... ok
+test setup_contribution::setup_index_weight::affine_family_tests::inherited_query_grid_compacts_without_changing_its_weight ... ok
+test setup_claims::transport::tests::extension::canonical_transport_round_trips_genuine_quartic_values ... ok
+test setup_claims::transport::tests::extension::canonical_transport_round_trips_genuine_quadratic_values ... ok
+test setup_claims::transport::tests::extension::canonical_transport_round_trips_genuine_octic_values ... ok
+test proof::batch::high_half_tests::multiplier_high_half_matches_ordinary_polynomial_oracle ... ok
+test ntt_cache::tests::q128_exact_cache_matches_ring_arithmetic_at_all_ifma_dimensions ... ok
+test ntt_cache::tests::q32_exact_cache_matches_ring_arithmetic_at_all_ifma_dimensions ... ok
+
+test result: ok. 358 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+   Doc-tests akita_prover
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests akita_transcript
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests akita_types
+
+running 2 tests
+test crates/akita-types/src/proof/setup.rs - proof::setup::AkitaVerifierSetup (line 108) - compile fail ... ok
+test crates/akita-types/src/proof/setup.rs - proof::setup::AkitaVerifierSetup (line 117) - compile fail ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+unit exit=0

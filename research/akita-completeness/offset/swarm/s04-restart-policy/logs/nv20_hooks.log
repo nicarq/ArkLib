@@ -1,0 +1,77 @@
+   Compiling akita-transcript v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-transcript)
+   Compiling akita-challenges v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-challenges)
+   Compiling akita-sumcheck v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-sumcheck)
+   Compiling akita-params v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-params)
+   Compiling akita-schedules v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-schedules)
+   Compiling akita-types v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-types)
+   Compiling akita-planner v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-planner)
+   Compiling akita-config v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-config)
+   Compiling akita-prover v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-prover)
+   Compiling akita-verifier v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-verifier)
+   Compiling akita-cpu-backend v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-cpu-backend)
+   Compiling akita-setup v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-setup)
+   Compiling akita-pcs v0.1.0 (/private/tmp/akita-swarm/s04-restart-policy/crates/akita-pcs)
+    Finished `release` profile [optimized] target(s) in 2m 48s
+     Running tests/restart_policy.rs (target/release/deps/restart_policy-10098f701407a833)
+
+running 4 tests
+test forced::capped_windows_restart_on_real_rejections ... [cap=2] phase=0 root_nonce=0 attempts={0: 1, 1: 1, 2: 1, 3: 1, 4: 1, 5: 1} preview_pow_tries=60 preview_pow_expected=96 live_pow_searches=374 live_pow_tries=5308 root_state=Some((256, 0, 0)) replay_matched=false exhausted_level=None
+[cap=2] verified=true phases=1 proof_len=64916 equal_to_unforced=true
+[cap=1] phase=0 root_nonce=0 attempts={0: 1, 1: 1, 2: 1, 3: 1, 4: 1, 5: 1} preview_pow_tries=60 preview_pow_expected=96 live_pow_searches=374 live_pow_tries=5308 root_state=Some((256, 0, 0)) replay_matched=false exhausted_level=None
+[cap=1] verified=true phases=1 proof_len=64916 equal_to_unforced=true
+ok
+test forced::exhausting_every_root_phase_aborts ... [all-phases] phases=256 error=InvalidInput("fold grind exhausted 256 root phases")
+ok
+test forced::proofs_after_forced_restarts_verify ... [unforced] phase=0 root_nonce=0 attempts={0: 1, 1: 1, 2: 1, 3: 1, 4: 1, 5: 1} preview_pow_tries=73 preview_pow_expected=96 live_pow_searches=374 live_pow_tries=8690 root_state=Some((256, 0, 0)) replay_matched=false exhausted_level=None
+[forced level=1 k=1] phase=0 root_nonce=0 attempts={0: 1, 1: 3} preview_pow_tries=84 preview_pow_expected=128 live_pow_searches=47 live_pow_tries=4984 root_state=Some((256, 0, 0)) replay_matched=false exhausted_level=Some(1)
+[forced level=1 k=1] phase=1 root_nonce=1 attempts={0: 1, 1: 1, 2: 1, 3: 1, 4: 1, 5: 1} preview_pow_tries=35 preview_pow_expected=96 live_pow_searches=374 live_pow_tries=4419 root_state=Some((256, 0, 0)) replay_matched=true exhausted_level=None
+[forced level=1 k=1] verified=true phases=2 kept_root_nonce=1 proof_len=64938 unforced_proof_len=64928
+[forced level=1 k=3] phase=0 root_nonce=0 attempts={0: 1, 1: 3} preview_pow_tries=84 preview_pow_expected=128 live_pow_searches=47 live_pow_tries=4984 root_state=Some((256, 0, 0)) replay_matched=false exhausted_level=Some(1)
+[forced level=1 k=3] phase=1 root_nonce=1 attempts={0: 1, 1: 3} preview_pow_tries=39 preview_pow_expected=128 live_pow_searches=47 live_pow_tries=627 root_state=Some((256, 0, 0)) replay_matched=true exhausted_level=Some(1)
+[forced level=1 k=3] phase=2 root_nonce=2 attempts={0: 1, 1: 3} preview_pow_tries=81 preview_pow_expected=128 live_pow_searches=47 live_pow_tries=732 root_state=Some((256, 0, 0)) replay_matched=true exhausted_level=Some(1)
+[forced level=1 k=3] phase=3 root_nonce=3 attempts={0: 1, 1: 1, 2: 1, 3: 1, 4: 1, 5: 1} preview_pow_tries=138 preview_pow_expected=96 live_pow_searches=374 live_pow_tries=8951 root_state=Some((256, 0, 0)) replay_matched=true exhausted_level=None
+[forced level=1 k=3] verified=true phases=4 kept_root_nonce=3 proof_len=64936 unforced_proof_len=64928
+[forced level=2 k=1] phase=0 root_nonce=0 attempts={0: 1, 1: 1, 2: 3} preview_pow_tries=77 preview_pow_expected=88 live_pow_searches=111 live_pow_tries=6611 root_state=Some((256, 0, 0)) replay_matched=false exhausted_level=Some(2)
+[forced level=2 k=1] phase=1 root_nonce=1 attempts={0: 1, 1: 1, 2: 1, 3: 1, 4: 1, 5: 1} preview_pow_tries=35 preview_pow_expected=96 live_pow_searches=374 live_pow_tries=4419 root_state=Some((256, 0, 0)) replay_matched=true exhausted_level=None
+[forced level=2 k=1] verified=true phases=2 kept_root_nonce=1 proof_len=64938 unforced_proof_len=64928
+[forced level=2 k=3] phase=0 root_nonce=0 attempts={0: 1, 1: 1, 2: 3} preview_pow_tries=77 preview_pow_expected=88 live_pow_searches=111 live_pow_tries=6611 root_state=Some((256, 0, 0)) replay_matched=false exhausted_level=Some(2)
+[forced level=2 k=3] phase=1 root_nonce=1 attempts={0: 1, 1: 1, 2: 3} preview_pow_tries=25 preview_pow_expected=88 live_pow_searches=111 live_pow_tries=1450 root_state=Some((256, 0, 0)) replay_matched=true exhausted_level=Some(2)
+[forced level=2 k=3] phase=2 root_nonce=2 attempts={0: 1, 1: 1, 2: 3} preview_pow_tries=68 preview_pow_expected=88 live_pow_searches=111 live_pow_tries=1488 root_state=Some((256, 0, 0)) replay_matched=true exhausted_level=Some(2)
+[forced level=2 k=3] phase=3 root_nonce=3 attempts={0: 1, 1: 1, 2: 1, 3: 1, 4: 1, 5: 1} preview_pow_tries=138 preview_pow_expected=96 live_pow_searches=374 live_pow_tries=8951 root_state=Some((256, 0, 0)) replay_matched=true exhausted_level=None
+[forced level=2 k=3] verified=true phases=4 kept_root_nonce=3 proof_len=64936 unforced_proof_len=64928
+[forced level=3 k=1] phase=0 root_nonce=0 attempts={0: 1, 1: 1, 2: 1, 3: 3} preview_pow_tries=63 preview_pow_expected=96 live_pow_searches=188 live_pow_tries=7390 root_state=Some((256, 0, 0)) replay_matched=false exhausted_level=Some(3)
+[forced level=3 k=1] phase=1 root_nonce=1 attempts={0: 1, 1: 1, 2: 1, 3: 1, 4: 1, 5: 1} preview_pow_tries=35 preview_pow_expected=96 live_pow_searches=374 live_pow_tries=4419 root_state=Some((256, 0, 0)) replay_matched=true exhausted_level=None
+[forced level=3 k=1] verified=true phases=2 kept_root_nonce=1 proof_len=64938 unforced_proof_len=64928
+[forced level=3 k=3] phase=0 root_nonce=0 attempts={0: 1, 1: 1, 2: 1, 3: 3} preview_pow_tries=63 preview_pow_expected=96 live_pow_searches=188 live_pow_tries=7390 root_state=Some((256, 0, 0)) replay_matched=false exhausted_level=Some(3)
+[forced level=3 k=3] phase=1 root_nonce=1 attempts={0: 1, 1: 1, 2: 1, 3: 3} preview_pow_tries=39 preview_pow_expected=96 live_pow_searches=188 live_pow_tries=2747 root_state=Some((256, 0, 0)) replay_matched=true exhausted_level=Some(3)
+[forced level=3 k=3] phase=2 root_nonce=2 attempts={0: 1, 1: 1, 2: 1, 3: 3} preview_pow_tries=52 preview_pow_expected=96 live_pow_searches=188 live_pow_tries=2235 root_state=Some((256, 0, 0)) replay_matched=true exhausted_level=Some(3)
+[forced level=3 k=3] phase=3 root_nonce=3 attempts={0: 1, 1: 1, 2: 1, 3: 1, 4: 1, 5: 1} preview_pow_tries=138 preview_pow_expected=96 live_pow_searches=374 live_pow_tries=8951 root_state=Some((256, 0, 0)) replay_matched=true exhausted_level=None
+[forced level=3 k=3] verified=true phases=4 kept_root_nonce=3 proof_len=64936 unforced_proof_len=64928
+[forced level=4 k=1] phase=0 root_nonce=0 attempts={0: 1, 1: 1, 2: 1, 3: 1, 4: 3} preview_pow_tries=95 preview_pow_expected=104 live_pow_searches=281 live_pow_tries=8035 root_state=Some((256, 0, 0)) replay_matched=false exhausted_level=Some(4)
+[forced level=4 k=1] phase=1 root_nonce=1 attempts={0: 1, 1: 1, 2: 1, 3: 1, 4: 1, 5: 1} preview_pow_tries=35 preview_pow_expected=96 live_pow_searches=374 live_pow_tries=4419 root_state=Some((256, 0, 0)) replay_matched=true exhausted_level=None
+[forced level=4 k=1] verified=true phases=2 kept_root_nonce=1 proof_len=64938 unforced_proof_len=64928
+[forced level=4 k=3] phase=0 root_nonce=0 attempts={0: 1, 1: 1, 2: 1, 3: 1, 4: 3} preview_pow_tries=95 preview_pow_expected=104 live_pow_searches=281 live_pow_tries=8035 root_state=Some((256, 0, 0)) replay_matched=false exhausted_level=Some(4)
+[forced level=4 k=3] phase=1 root_nonce=1 attempts={0: 1, 1: 1, 2: 1, 3: 1, 4: 3} preview_pow_tries=37 preview_pow_expected=104 live_pow_searches=281 live_pow_tries=3392 root_state=Some((256, 0, 0)) replay_matched=true exhausted_level=Some(4)
+[forced level=4 k=3] phase=2 root_nonce=2 attempts={0: 1, 1: 1, 2: 1, 3: 1, 4: 3} preview_pow_tries=51 preview_pow_expected=104 live_pow_searches=281 live_pow_tries=2815 root_state=Some((256, 0, 0)) replay_matched=true exhausted_level=Some(4)
+[forced level=4 k=3] phase=3 root_nonce=3 attempts={0: 1, 1: 1, 2: 1, 3: 1, 4: 1, 5: 1} preview_pow_tries=138 preview_pow_expected=96 live_pow_searches=374 live_pow_tries=8951 root_state=Some((256, 0, 0)) replay_matched=true exhausted_level=None
+[forced level=4 k=3] verified=true phases=4 kept_root_nonce=3 proof_len=64936 unforced_proof_len=64928
+[forced level=5 k=1] phase=0 root_nonce=0 attempts={0: 1, 1: 1, 2: 1, 3: 1, 4: 1, 5: 3} preview_pow_tries=85 preview_pow_expected=112 live_pow_searches=374 live_pow_tries=8690 root_state=Some((256, 0, 0)) replay_matched=false exhausted_level=Some(5)
+[forced level=5 k=1] phase=1 root_nonce=1 attempts={0: 1, 1: 1, 2: 1, 3: 1, 4: 1, 5: 1} preview_pow_tries=35 preview_pow_expected=96 live_pow_searches=374 live_pow_tries=4419 root_state=Some((256, 0, 0)) replay_matched=true exhausted_level=None
+[forced level=5 k=1] verified=true phases=2 kept_root_nonce=1 proof_len=64938 unforced_proof_len=64928
+[forced level=5 k=3] phase=0 root_nonce=0 attempts={0: 1, 1: 1, 2: 1, 3: 1, 4: 1, 5: 3} preview_pow_tries=85 preview_pow_expected=112 live_pow_searches=374 live_pow_tries=8690 root_state=Some((256, 0, 0)) replay_matched=false exhausted_level=Some(5)
+[forced level=5 k=3] phase=1 root_nonce=1 attempts={0: 1, 1: 1, 2: 1, 3: 1, 4: 1, 5: 3} preview_pow_tries=67 preview_pow_expected=112 live_pow_searches=374 live_pow_tries=4419 root_state=Some((256, 0, 0)) replay_matched=true exhausted_level=Some(5)
+[forced level=5 k=3] phase=2 root_nonce=2 attempts={0: 1, 1: 1, 2: 1, 3: 1, 4: 1, 5: 3} preview_pow_tries=63 preview_pow_expected=112 live_pow_searches=374 live_pow_tries=3365 root_state=Some((256, 0, 0)) replay_matched=true exhausted_level=Some(5)
+[forced level=5 k=3] phase=3 root_nonce=3 attempts={0: 1, 1: 1, 2: 1, 3: 1, 4: 1, 5: 1} preview_pow_tries=138 preview_pow_expected=96 live_pow_searches=374 live_pow_tries=8951 root_state=Some((256, 0, 0)) replay_matched=true exhausted_level=None
+[forced level=5 k=3] verified=true phases=4 kept_root_nonce=3 proof_len=64936 unforced_proof_len=64928
+ok
+test unforced_proof_equals_recorded_baseline ... num_vars=20 seed=0 proof_len=64928
+equal to /tmp/akita-swarm/s04-baseline/fp32_dense_nv20_seed0.proof
+num_vars=20 seed=1 proof_len=64916
+equal to /tmp/akita-swarm/s04-baseline/fp32_dense_nv20_seed1.proof
+num_vars=20 seed=2 proof_len=64894
+equal to /tmp/akita-swarm/s04-baseline/fp32_dense_nv20_seed2.proof
+ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 26.70s
+
+RUST_MIN_STACK=268435456 RESTART_NUM_VARS=$nv RESTART_BASELINE_DIR= = cargo    551.73s user 66.57s system 316% cpu 3:15.32 total

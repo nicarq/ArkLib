@@ -1,0 +1,16 @@
+sample 0: L3 exact law: offset-averaged 0.079448  shrink 0.150658  no-offset 0.073589  (includes later-cylinder charge 1.50e-08)
+sample 0: L5 exact shell law, alpha >= 12/25: offset-averaged 0.018731  shrink 0.029951  no-offset 0.017990
+sample 1: L3 exact law: offset-averaged 0.079958  shrink 0.151657  no-offset 0.074057  (includes later-cylinder charge 1.50e-08)
+sample 1: L5 exact shell law, alpha >= 12/25: offset-averaged 0.018434  shrink 0.029486  no-offset 0.017704
+sample 2: L3 exact law: offset-averaged 0.079253  shrink 0.150501  no-offset 0.073380  (includes later-cylinder charge 1.50e-08)
+sample 2: L5 exact shell law, alpha >= 12/25: offset-averaged 0.018614  shrink 0.029806  no-offset 0.017874
+sample 3: L3 exact law: offset-averaged 0.076177  shrink 0.144966  no-offset 0.070490  (includes later-cylinder charge 1.50e-08)
+sample 3: L5 exact shell law, alpha >= 12/25: offset-averaged 0.018294  shrink 0.029294  no-offset 0.017566
+sample 4: L3 exact law: offset-averaged 0.078121  shrink 0.148432  no-offset 0.072320  (includes later-cylinder charge 1.50e-08)
+sample 4: L5 exact shell law, alpha >= 12/25: offset-averaged 0.018503  shrink 0.029628  no-offset 0.017768
+sample 5: L3 exact law: offset-averaged 0.078211  shrink 0.148440  no-offset 0.072425  (includes later-cylinder charge 1.50e-08)
+sample 5: L5 exact shell law, alpha >= 12/25: offset-averaged 0.018884  shrink 0.030227  no-offset 0.018135
+sample 6: L3 exact law: offset-averaged 0.078854  shrink 0.149732  no-offset 0.073011  (includes later-cylinder charge 1.50e-08)
+sample 6: L5 exact shell law, alpha >= 12/25: offset-averaged 0.017831  shrink 0.028577  no-offset 0.017119
+sample 7: L3 exact law: offset-averaged 0.078735  shrink 0.149478  no-offset 0.072905  (includes later-cylinder charge 1.50e-08)
+sample 7: L5 exact shell law, alpha >= 12/25: offset-averaged 0.018208  shrink 0.029173  no-offset 0.017482

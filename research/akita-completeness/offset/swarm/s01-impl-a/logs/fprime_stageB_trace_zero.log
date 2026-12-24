@@ -1,0 +1,8 @@
+input=zero num_vars=30 proof_len_bytes=70730 prove_seconds=0.9
+TMPTRACE verifier level=0 offsets=None window=None placement=None l2=None sum=None
+TMPTRACE verifier level=1 offsets=None window=None placement=None l2=None sum=None
+TMPTRACE verifier level=2 offsets=Some(131072) window=Some((-136, 119)) placement=Some(ResponseCellPlacement { start: 0, row_stride: 384, ring_dimension: 128 }) l2=None sum=Some(-1125413)
+TMPTRACE verifier level=3 offsets=Some(65536) window=Some((-16, 15)) placement=Some(ResponseCellPlacement { start: 0, row_stride: 256, ring_dimension: 128 }) l2=None sum=Some(-31329)
+TMPTRACE verifier level=4 offsets=Some(32768) window=Some((-32, 31)) placement=Some(ResponseCellPlacement { start: 0, row_stride: 256, ring_dimension: 128 }) l2=Some(LimbGram { physical_response_len: 32768, block_len: 4096, limb_count: 2 }) sum=Some(-16872)
+TMPTRACE verifier level=5 offsets=Some(16384) window=Some((-32, 31)) placement=Some(ResponseCellPlacement { start: 0, row_stride: 256, ring_dimension: 128 }) l2=Some(LimbGram { physical_response_len: 16384, block_len: 4096, limb_count: 2 }) sum=Some(-5898)
+input=zero verified=true verify_seconds=0.02

@@ -1,0 +1,54 @@
+## 1. Exact law of the capped sampler
+PASS exhaustive law over 4^8 word tuples (word range 4, q 3, cap 8) equals the closed form
+PASS exhaustive law over 5^8 word tuples (word range 5, q 3, cap 8) equals the closed form
+PASS exhaustive law over 8^4 word tuples (word range 8, q 5, cap 4) equals the closed form
+PASS exhaustive law over 16^3 word tuples (word range 16, q 13, cap 3) equals the closed form
+PASS exhaustive law over 11^5 word tuples (word range 11, q 2, cap 5) equals the closed form
+PASS exhaustive law over 9^4 word tuples (word range 9, q 4, cap 4) equals the closed form
+PASS two consecutive elements of one stream are independent (word range 5, q 3, cap 3): joint count = product of the single counts for all 9 pairs
+PASS two consecutive elements of one stream are independent (word range 4, q 3, cap 4): joint count = product of the single counts for all 9 pairs
+PASS two consecutive elements of one stream are independent (word range 7, q 5, cap 3): joint count = product of the single counts for all 25 pairs
+PASS at q = 2^32 - 99: sum_{i<8} rho^i / 2^32 = (1 - rho^8)/q, the mass of every x >= 99
+PASS fallback word w in [q, 2^32) gives w mod q = w - q in [0, 98], one word per value (99 < q)
+PASS the law sums to 1: 99 values of mass (1-rho^8)/q + rho^8/99 and q - 99 of mass (1-rho^8)/q
+PASS total variation from uniform on Z_q is exactly rho^8 (q - 99)/q
+     log2 rho^8            = -202.965147039
+     log2 TV (one draw)    = -202.965147073
+     log2 (rho^8 - TV)     = -228.3358
+PASS soundness-final.md E0 '(99/2^32)^8 = 2^-202.97' is rho^8 rounded to two places and bounds the exact TV
+PASS completeness-final.md 1.4 'rho^8 (q - 99)/q < 2^-202.965' holds
+     max pointwise ratio p(x) q - 1 = 2^-177.5945 (the 99 low residues); min ratio 1 - 2^-202.9651
+     log2 (D rho^8), D = 91,652,480 = -176.515476
+PASS eps_samp: Pr[some draw falls back] = 1 - (1 - rho^8)^D <= D rho^8 (Bernoulli) = 2^-176.515 (documents' figure, to three places)
+     log2 of the union-bound slack, at most C(D,2) rho^16 = -354.03
+PASS D rho^8 also bounds D times the exact per-draw TV
+PASS E1 table: 619,520 inner offsets per verification and D = 262,528 + 256 * 356,992
+## 2. Totality
+PASS 8 words all 2^32 - 1 give 98 after exactly 8 words
+PASS 7 rejected words then an accepted one give that word, no fallback
+PASS 180,000 random and adversarial 8-word inputs over 9 moduli: output in Z_q, 1 to 8 words read
+## 3. Low digits after adding the offset
+PASS L2: the 256 byte values give each offset of [-136, 119] exactly 1 times, and for every z in [-5000, 5000] the 2 low balanced base-16 digit(s) of z + o take each of the 256 values 1 times
+PASS L3: the 256 byte values give each offset of [-16, 15] exactly 8 times, and for every z in [-5000, 5000] the 1 low balanced base-32 digit(s) of z + o take each of the 32 values 8 times
+PASS L4: the 256 byte values give each offset of [-32, 31] exactly 4 times, and for every z in [-5000, 5000] the 1 low balanced base-64 digit(s) of z + o take each of the 64 values 4 times
+PASS L5: the 256 byte values give each offset of [-32, 31] exactly 4 times, and for every z in [-5000, 5000] the 1 low balanced base-64 digit(s) of z + o take each of the 64 values 4 times
+PASS base 8 (depth 11, lift [-2147483598, 2147483598]): low field digit of a uniform Z_q element is not uniform; exact TV = r(b - r)/(bq) with r = q mod b = 5, = 2^-31.093; with the capped sampler at most 2^-31.093
+PASS base 16 (depth 8, lift [-2290649125, 2004318071]): low field digit of a uniform Z_q element is not uniform; exact TV = r(b - r)/(bq) with r = q mod b = 13, = 2^-30.715; with the capped sampler at most 2^-30.715
+PASS base 32 (depth 7, lift [-2147483598, 2147483598]): low field digit of a uniform Z_q element is not uniform; exact TV = r(b - r)/(bq) with r = q mod b = 29, = 2^-30.557; with the capped sampler at most 2^-30.557
+PASS base 64 (depth 6, lift [-2147483598, 2147483598]): low field digit of a uniform Z_q element is not uniform; exact TV = r(b - r)/(bq) with r = q mod b = 29, = 2^-28.013; with the capped sampler at most 2^-28.013
+PASS x + u mod q is a bijection of u, so x + u has the law of u shifted: same TV from uniform for every x (checked on q = 13 by enumeration)
+## 4. Address encoding
+PASS H_off inputs: 30,000 addresses (d, level, object, group, chunk) give 30,000 distinct inputs, all 84 bytes, so none is a proper prefix of another
+PASS H_dig step inputs for 27 distinct (d, m), including messages that are prefixes of each other, are pairwise not prefix-comparable
+PASS FINDING O1: the creation input T_DIG (32 bytes) is a proper prefix of every H_dig step input (>= 72 bytes); the H_dig input set is not prefix-free
+PASS T_DIG and T_OFF first differ at byte 17 ('d' against 'x'), so no H_dig input is prefix-comparable with an H_off input
+PASS FINDING O2/O3: d depends on message boundaries and on empty absorbs, which the sponge does not see (split, joined and split-with-empty give three digests)
+PASS offsets of a site do not depend on the requested length (window and Z_q, lengths 0, 1, 4095, 4096, 4097, 8192 of 9000)
+PASS FINDING O6: with sequential word use, a rejection moves every later element of the chunk (fixed 8-word slots would not): the known-answer chunk reads 4,097 words for 4,096 elements
+## 5. Agreement with the documents' own script
+PASS final_checks.py defines all eight derivation functions and Q32 = 2^32 - 99
+PASS side digest: same chain value as final_checks.py digest_chain on six messages
+PASS window offsets: same as final_checks.py at L2 (131,072), L3 (65,536), L4 (32,768), L5 (16,384)
+PASS Z_q offsets: same as final_checks.py on (level 1, t, 225,280), (level 0, e, 262,144) and the known-answer chunk with a rejection
+
+ALL PASS

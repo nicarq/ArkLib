@@ -1,0 +1,18 @@
+log2 eps(0)    = -162.050939
+log2 eps_cond  = -162.050939  (B^256 + eps_pow + eps_samp, the per-root term the proof needs)
+Q = 2^0 : log2 (Q+1)eps(0) = -162.05094; log2 eps_dig = -204.223; log2 eps_ad = -162.05094
+Q = 2^40: log2 (Q+1)eps(0) = -122.05094; log2 eps_dig = -175.415; log2 eps_ad = -122.05094
+Q = 2^64: log2 (Q+1)eps(0) = -98.05094; log2 eps_dig = -127.415; log2 eps_ad = -98.05094
+Q = 2^80: log2 (Q+1)eps(0) = -82.05094; log2 eps_dig = -95.415; log2 eps_ad = -82.05080
+PASS eps_ad(2^64) < 2^-98 and eps_ad(2^80) < 2^-82
+largest Q with eps_ad(Q) <= 2^-40: 2^107.707
+largest Q with eps_ad(Q) <= 2^-64: 2^95.566
+one search at g = 12 fails with probability 2^-184.688 (exact (1-2^-g)^(2^(g+7)))
+Q = 2^64 H_FS queries, about 2^52 candidates: attack success about T*p = 2^-132.69
+Q = 2^80 H_FS queries, about 2^68 candidates: attack success about T*p = 2^-116.69
+forking term at Q = 2^30 with Adv <= 2^(30+1-169.07): log2 = -39.03
+forking term at Q = 2^40 with Adv <= 2^(40+1-169.07): log2 = -24.03
+forking term at Q = 2^64 with Adv <= 2^(64+1-169.07): log2 = 11.97
+all checks passed
+): log2 = 11.97
+all checks passed

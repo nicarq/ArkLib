@@ -1,0 +1,24 @@
+base-64 depth-6 field digits: E d^2 per digit ['341.4999982', '341.5000079', '341.5000079', '341.5000079', '341.5000079', '1.4999999']
+  max E d^2 = 341.500007871655 ; top-digit values [-2, -1, 0, 1, 2]
+base-32 depth-7: max E d^2 = 85.500001971 (uniform digit 85.5)
+base-16 depth-8: max E d^2 = 21.499999980 (uniform digit 21.5)
+
+Lemma 7.7: mu_5 = 22,380,544.0 + 402,881.4 + 33,570,816.8 = 56,354,242.20
+1 - g7 = 0.006352636; 31 mu_5 / zeta = 0.348953043; sum = 0.355305679
+
+Lemma 7.9: fixed part 44,244,736.76; m* = 46,689,244.21; V = 81,988,203,604; M = 10,248.0
+Lemma 7.10: x - m* = 847,521.8; Cantelli 1.024492e-01; Bernstein 1.453696e-02; retry 1.666003e-03
+rho_T' = 0.016202960
+
+(1-g7+31mu5/zeta) + rho_T' = 0.371508640  (chain.log: 0.355305679 + 0.016202960)
+P with chain.log's rho_2 and eps_enc = 0.390794420; 1-g8 = 0.007256855
+allowance = 0.587778; (P + 0.58777)^4096 = 2^-128.046
+
+Lemma 7.8 at cap_T: payload bits <= 185875 of 196608
+
+Sensitivity of the terminal term to the fixed part (energy units added to m*):
+  +      0: rho_T' = 0.01620
+  + 50,000: rho_T' = 0.02509
+  +100,000: rho_T' = 0.03837
+  +200,000: rho_T' = 0.08459
+  +400,000: rho_T' = 0.29213

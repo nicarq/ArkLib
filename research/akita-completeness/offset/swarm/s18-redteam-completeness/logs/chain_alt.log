@@ -1,0 +1,11 @@
+input alt posconst 1 E(S_2) 381419520 max|packed| 16
+mode chain spec alt n 200000 seed 1003 threads 12 filter_rate 0.7915
+chains 200000 fail_L2 0 fail_L3 16905 exh_L4 0 exh_L5 0 exh_T 0 completed 183095
+L2 mean_bad_coords 0.000e+00 mean_z2sq 90336.6
+L3 reached 200000 mean_bad_coords 0.088395 sd 0.2977 max 4 any 0.084525
+S4 n 183095 mean 23508724 sd 55981 max 23766774 gt_E4star 0 meanH 1234832
+L4 attempts 366190 cap_fail 0 range_fail 0 admitted 366190 e5_gt_E5star 5 mean_ratio 1.00000 max_used 1
+S5 n 183095 mean 44404546 sd 149865 max 45072359 gt_E5star 3
+L5 attempts 366190 cap_fail 0 even_fail 46 odd_fail 0 admitted 366144 max_used 2
+ST n 183095 mean 34501421 sd 131431 max 35069761 gt_xT 0
+T attempts 366190 accepted 366190 max_payload_bits 166096 max_used 1

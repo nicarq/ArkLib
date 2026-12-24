@@ -1,0 +1,12 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'OffsetDigit.lowDigit_add_mul_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OffsetDigit.lowDigit_bijOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OffsetDigit.twelve_mul_sum_lowDigit_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OffsetDigit.top_add_offset_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OffsetDigit.card_top_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OffsetDigit.sum_top_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OffsetDigit.sum_top_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OffsetDigit.card_offsetPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OffsetDigit.sum_mul_offsetPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OffsetDigit.energy_uncorrelated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OffsetDigit.energy_product' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,39 @@
+root_phases_run=1 prover_output=true
+input=dig64 seed=1 num_vars=30 protocol_version=9 proof_len_bytes=70746 prove_ms=680
+verified=true verify_ms=16
+byte_sweep tampered=61 rejected=61
+offset_limb_tamper level=4 stage=0 start=22400 len=16 flipped_byte=22400 rejected=true
+offset_limb_tamper level=4 stage=0 start=22400 len=16 flipped_byte=22412 rejected=true
+offset_limb_tamper level=4 stage=0 start=22416 len=384 flipped_byte=22416 rejected=true
+offset_limb_tamper level=4 stage=0 start=22416 len=384 flipped_byte=22796 rejected=true
+offset_limb_tamper level=4 stage=0 start=24180 len=32 flipped_byte=24180 rejected=true
+offset_limb_tamper level=4 stage=0 start=24180 len=32 flipped_byte=24208 rejected=true
+offset_limb_tamper level=5 stage=0 start=44929 len=16 flipped_byte=44929 rejected=true
+offset_limb_tamper level=5 stage=0 start=44929 len=16 flipped_byte=44941 rejected=true
+offset_limb_tamper level=5 stage=0 start=44945 len=192 flipped_byte=44945 rejected=true
+offset_limb_tamper level=5 stage=0 start=44945 len=192 flipped_byte=45133 rejected=true
+offset_limb_tamper level=5 stage=0 start=46516 len=32 flipped_byte=46516 rejected=true
+offset_limb_tamper level=5 stage=0 start=46516 len=32 flipped_byte=46544 rejected=true
+offset_limb_tamper cases=12
+negative_control convention=LeafWithoutOffset honest_proof_rejected=true
+negative_control convention=RelationWithoutOffset honest_proof_rejected=true
+negative_control restored_verifier_accepts=true
+        6.40 real        26.24 user         6.47 sys
+          8596619264  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              827828  page reclaims
+                   0  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+              190761  involuntary context switches
+        522985545005  instructions retired
+        136406286758  cycles elapsed
+          8596543944  peak memory footprint
+exit 0

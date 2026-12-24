@@ -1,0 +1,63 @@
+f = 1{u <= 1} (biased up by selection): K=1 p=0.6500 Pr[A']=0.8000
+   (i)  E[f(sel)1{exists}] = 0.400000; formula 0.400000; equal: True
+   (ii) Pr[none] = 0.350000; (1-p)^K = 0.350000; equal: True
+   (iii) ratio bound (Pr[A']/p) sup E_1[f|mask] = 0.615385 >= lhs: True
+   Section 7.3: Pr[A']/p = 1.2308 <= (x+1-g)/(x-eps) = 1.8824: True
+   selection bias: unconditional one-attempt mean of f = 0.500000; selected mean / one-attempt mean = 0.800
+f = (z+1)(4-u)/3: K=1 p=0.6500 Pr[A']=0.8000
+   (i)  E[f(sel)1{exists}] = 1.025000; formula 1.025000; equal: True
+   (ii) Pr[none] = 0.350000; (1-p)^K = 0.350000; equal: True
+   (iii) ratio bound (Pr[A']/p) sup E_1[f|mask] = 3.076923 >= lhs: True
+   Section 7.3: Pr[A']/p = 1.2308 <= (x+1-g)/(x-eps) = 1.8824: True
+   selection bias: unconditional one-attempt mean of f = 1.833333; selected mean / one-attempt mean = 0.559
+f = 1{u <= 1} (biased up by selection): K=2 p=0.6500 Pr[A']=0.8000
+   (i)  E[f(sel)1{exists}] = 0.540000; formula 0.540000; equal: True
+   (ii) Pr[none] = 0.122500; (1-p)^K = 0.122500; equal: True
+   (iii) ratio bound (Pr[A']/p) sup E_1[f|mask] = 0.615385 >= lhs: True
+   Section 7.3: Pr[A']/p = 1.2308 <= (x+1-g)/(x-eps) = 1.8824: True
+   selection bias: unconditional one-attempt mean of f = 0.500000; selected mean / one-attempt mean = 1.080
+f = (z+1)(4-u)/3: K=2 p=0.6500 Pr[A']=0.8000
+   (i)  E[f(sel)1{exists}] = 1.383750; formula 1.383750; equal: True
+   (ii) Pr[none] = 0.122500; (1-p)^K = 0.122500; equal: True
+   (iii) ratio bound (Pr[A']/p) sup E_1[f|mask] = 3.076923 >= lhs: True
+   Section 7.3: Pr[A']/p = 1.2308 <= (x+1-g)/(x-eps) = 1.8824: True
+   selection bias: unconditional one-attempt mean of f = 1.833333; selected mean / one-attempt mean = 0.755
+f = 1{u <= 1} (biased up by selection): K=3 p=0.6500 Pr[A']=0.8000
+   (i)  E[f(sel)1{exists}] = 0.589000; formula 0.589000; equal: True
+   (ii) Pr[none] = 0.042875; (1-p)^K = 0.042875; equal: True
+   (iii) ratio bound (Pr[A']/p) sup E_1[f|mask] = 0.615385 >= lhs: True
+   Section 7.3: Pr[A']/p = 1.2308 <= (x+1-g)/(x-eps) = 1.8824: True
+   selection bias: unconditional one-attempt mean of f = 0.500000; selected mean / one-attempt mean = 1.178
+f = (z+1)(4-u)/3: K=3 p=0.6500 Pr[A']=0.8000
+   (i)  E[f(sel)1{exists}] = 1.509313; formula 1.509313; equal: True
+   (ii) Pr[none] = 0.042875; (1-p)^K = 0.042875; equal: True
+   (iii) ratio bound (Pr[A']/p) sup E_1[f|mask] = 3.076923 >= lhs: True
+   Section 7.3: Pr[A']/p = 1.2308 <= (x+1-g)/(x-eps) = 1.8824: True
+   selection bias: unconditional one-attempt mean of f = 1.833333; selected mean / one-attempt mean = 0.823
+
+field-cell variant: c uniform on {0,1,2}, fixed before the attempts, f = 1{u + c >= 3}
+   c=0: K=3 p=0.6500 Pr[A']=0.8000
+   (i)  E[f(sel)1{exists}] = 0.110437; formula 0.110437; equal: True
+   (ii) Pr[none] = 0.042875; (1-p)^K = 0.042875; equal: True
+   (iii) ratio bound (Pr[A']/p) sup E_1[f|mask] = 0.307692 >= lhs: True
+   Section 7.3: Pr[A']/p = 1.2308 <= (x+1-g)/(x-eps) = 1.8824: True
+   selection bias: unconditional one-attempt mean of f = 0.250000; selected mean / one-attempt mean = 0.442
+   c=1: K=3 p=0.6500 Pr[A']=0.8000
+   (i)  E[f(sel)1{exists}] = 0.368125; formula 0.368125; equal: True
+   (ii) Pr[none] = 0.042875; (1-p)^K = 0.042875; equal: True
+   (iii) ratio bound (Pr[A']/p) sup E_1[f|mask] = 0.615385 >= lhs: True
+   Section 7.3: Pr[A']/p = 1.2308 <= (x+1-g)/(x-eps) = 1.8824: True
+   selection bias: unconditional one-attempt mean of f = 0.500000; selected mean / one-attempt mean = 0.736
+   c=2: K=3 p=0.6500 Pr[A']=0.8000
+   (i)  E[f(sel)1{exists}] = 0.662625; formula 0.662625; equal: True
+   (ii) Pr[none] = 0.042875; (1-p)^K = 0.042875; equal: True
+   (iii) ratio bound (Pr[A']/p) sup E_1[f|mask] = 0.923077 >= lhs: True
+   Section 7.3: Pr[A']/p = 1.2308 <= (x+1-g)/(x-eps) = 1.8824: True
+   selection bias: unconditional one-attempt mean of f = 0.750000; selected mean / one-attempt mean = 0.883
+averaged over c: E[f(sel)1{exists}] = 0.380396 <= (Pr[A']/p) E_(u,c)[f] = 0.615385: True
+
+negative control: cell c redrawn per attempt and read by the range test (y = z + u + c <= 4)
+   one-attempt Pr[c = 0] = 1/3; selected Pr[c = 0] = 0.4133 (biased; a cell keyed after the attempt nonce would need the ratio as well)
+
+randomised instances (exact enumeration, K = 3):
+   200 random instances: identity (i) exact and ratio bound (iii) hold in all

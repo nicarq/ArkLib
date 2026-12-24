@@ -1,0 +1,13 @@
+   Compiling akita-sumcheck v0.1.0 (/private/tmp/akita-swarm/s01-impl-a/crates/akita-sumcheck)
+   Compiling akita-params v0.1.0 (/private/tmp/akita-swarm/s01-impl-a/crates/akita-params)
+   Compiling akita-schedules v0.1.0 (/private/tmp/akita-swarm/s01-impl-a/crates/akita-schedules)
+   Compiling akita-types v0.1.0 (/private/tmp/akita-swarm/s01-impl-a/crates/akita-types)
+   Compiling akita-planner v0.1.0 (/private/tmp/akita-swarm/s01-impl-a/crates/akita-planner)
+   Compiling akita-config v0.1.0 (/private/tmp/akita-swarm/s01-impl-a/crates/akita-config)
+   Compiling akita-prover v0.1.0 (/private/tmp/akita-swarm/s01-impl-a/crates/akita-prover)
+   Compiling akita-verifier v0.1.0 (/private/tmp/akita-swarm/s01-impl-a/crates/akita-verifier)
+   Compiling akita-cpu-backend v0.1.0 (/private/tmp/akita-swarm/s01-impl-a/crates/akita-cpu-backend)
+   Compiling akita-setup v0.1.0 (/private/tmp/akita-swarm/s01-impl-a/crates/akita-setup)
+   Compiling akita-pcs v0.1.0 (/private/tmp/akita-swarm/s01-impl-a/crates/akita-pcs)
+    Finished `release` profile [optimized] target(s) in 1m 57s
+exit=0

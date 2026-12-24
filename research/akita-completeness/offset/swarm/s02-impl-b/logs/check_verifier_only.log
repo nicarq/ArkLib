@@ -1,0 +1,30 @@
+    Checking libc v0.2.189
+    Checking num-traits v0.2.19
+    Checking rand_core v0.6.4
+    Checking tracing-core v0.1.36
+    Checking akita-error v0.1.0 (/private/tmp/akita-swarm/s02-impl-b/crates/akita-error)
+    Checking memchr v2.8.3
+    Checking tracing v0.1.44
+    Checking serde_json v1.0.151
+    Checking cpufeatures v0.3.1
+    Checking jolt-utils v0.1.0 (https://github.com/a16z/jolt?rev=25d87ba68bde9f4a85ac986f5487b2e7b7db2699#25d87ba6)
+    Checking keccak v0.2.2
+    Checking spongefish v0.8.0
+    Checking shake v0.1.0
+    Checking sha3 v0.12.0
+    Checking jolt-algebra v0.1.0 (https://github.com/a16z/jolt?rev=25d87ba68bde9f4a85ac986f5487b2e7b7db2699#25d87ba6)
+    Checking jolt-field v0.1.0 (https://github.com/a16z/jolt?rev=25d87ba68bde9f4a85ac986f5487b2e7b7db2699#25d87ba6)
+    Checking jolt-transcript v0.1.0 (https://github.com/a16z/jolt?rev=25d87ba68bde9f4a85ac986f5487b2e7b7db2699#25d87ba6)
+    Checking jolt-poly v0.1.0 (https://github.com/a16z/jolt?rev=25d87ba68bde9f4a85ac986f5487b2e7b7db2699#25d87ba6)
+    Checking akita-transcript v0.1.0 (/private/tmp/akita-swarm/s02-impl-b/crates/akita-transcript)
+    Checking akita-challenges v0.1.0 (/private/tmp/akita-swarm/s02-impl-b/crates/akita-challenges)
+    Checking akita-serialization v0.1.0 (/private/tmp/akita-swarm/s02-impl-b/crates/akita-serialization)
+    Checking akita-algebra v0.1.0 (/private/tmp/akita-swarm/s02-impl-b/crates/akita-algebra)
+    Checking akita-sumcheck v0.1.0 (/private/tmp/akita-swarm/s02-impl-b/crates/akita-sumcheck)
+    Checking akita-params v0.1.0 (/private/tmp/akita-swarm/s02-impl-b/crates/akita-params)
+    Checking akita-types v0.1.0 (/private/tmp/akita-swarm/s02-impl-b/crates/akita-types)
+    Checking akita-schedules v0.1.0 (/private/tmp/akita-swarm/s02-impl-b/crates/akita-schedules)
+    Checking akita-config v0.1.0 (/private/tmp/akita-swarm/s02-impl-b/crates/akita-config)
+    Checking akita-verifier v0.1.0 (/private/tmp/akita-swarm/s02-impl-b/crates/akita-verifier)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4.52s
+exit 0

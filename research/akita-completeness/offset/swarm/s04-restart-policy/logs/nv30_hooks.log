@@ -1,0 +1,72 @@
+    Finished `release` profile [optimized] target(s) in 0.11s
+     Running tests/restart_policy.rs (target/release/deps/restart_policy-10098f701407a833)
+
+running 4 tests
+test forced::capped_windows_restart_on_real_rejections ... [cap=2] phase=0 root_nonce=0 attempts={0: 1, 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1} preview_pow_tries=605 preview_pow_expected=1136 live_pow_searches=498 live_pow_tries=18969 root_state=Some((256, 0, 0)) replay_matched=false exhausted_level=None
+[cap=2] verified=true phases=1 proof_len=70736 equal_to_unforced=true
+[cap=1] phase=0 root_nonce=0 attempts={0: 1, 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1} preview_pow_tries=605 preview_pow_expected=1136 live_pow_searches=498 live_pow_tries=18969 root_state=Some((256, 0, 0)) replay_matched=false exhausted_level=None
+[cap=1] verified=true phases=1 proof_len=70736 equal_to_unforced=true
+ok
+test forced::exhausting_every_root_phase_aborts ... skipped above 20 variables
+ok
+test forced::proofs_after_forced_restarts_verify ... [unforced] phase=0 root_nonce=0 attempts={0: 1, 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1} preview_pow_tries=234 preview_pow_expected=1136 live_pow_searches=498 live_pow_tries=21712 root_state=Some((256, 0, 0)) replay_matched=false exhausted_level=None
+[forced level=1 k=1] phase=0 root_nonce=0 attempts={0: 1, 1: 3} preview_pow_tries=611 preview_pow_expected=1216 live_pow_searches=57 live_pow_tries=10339 root_state=Some((256, 0, 0)) replay_matched=false exhausted_level=Some(1)
+[forced level=1 k=1] phase=1 root_nonce=1 attempts={0: 1, 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1} preview_pow_tries=939 preview_pow_expected=1136 live_pow_searches=498 live_pow_tries=11057 root_state=Some((256, 0, 0)) replay_matched=true exhausted_level=None
+[forced level=1 k=1] verified=true phases=2 kept_root_nonce=1 proof_len=70780 unforced_proof_len=70751
+[forced level=1 k=3] phase=0 root_nonce=0 attempts={0: 1, 1: 3} preview_pow_tries=611 preview_pow_expected=1216 live_pow_searches=57 live_pow_tries=10339 root_state=Some((256, 0, 0)) replay_matched=false exhausted_level=Some(1)
+[forced level=1 k=3] phase=1 root_nonce=1 attempts={0: 1, 1: 3} preview_pow_tries=1035 preview_pow_expected=1216 live_pow_searches=57 live_pow_tries=540 root_state=Some((256, 0, 0)) replay_matched=true exhausted_level=Some(1)
+[forced level=1 k=3] phase=2 root_nonce=2 attempts={0: 1, 1: 3} preview_pow_tries=442 preview_pow_expected=1216 live_pow_searches=57 live_pow_tries=11123 root_state=Some((256, 0, 0)) replay_matched=true exhausted_level=Some(1)
+[forced level=1 k=3] phase=3 root_nonce=3 attempts={0: 1, 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1} preview_pow_tries=867 preview_pow_expected=1136 live_pow_searches=498 live_pow_tries=15414 root_state=Some((256, 0, 0)) replay_matched=true exhausted_level=None
+[forced level=1 k=3] verified=true phases=4 kept_root_nonce=3 proof_len=70743 unforced_proof_len=70751
+[forced level=2 k=1] phase=0 root_nonce=0 attempts={0: 1, 1: 1, 2: 3} preview_pow_tries=244 preview_pow_expected=1136 live_pow_searches=150 live_pow_tries=19180 root_state=Some((256, 0, 0)) replay_matched=false exhausted_level=Some(2)
+[forced level=2 k=1] phase=1 root_nonce=1 attempts={0: 1, 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1} preview_pow_tries=939 preview_pow_expected=1136 live_pow_searches=498 live_pow_tries=11057 root_state=Some((256, 0, 0)) replay_matched=true exhausted_level=None
+[forced level=2 k=1] verified=true phases=2 kept_root_nonce=1 proof_len=70780 unforced_proof_len=70751
+[forced level=2 k=3] phase=0 root_nonce=0 attempts={0: 1, 1: 1, 2: 3} preview_pow_tries=244 preview_pow_expected=1136 live_pow_searches=150 live_pow_tries=19180 root_state=Some((256, 0, 0)) replay_matched=false exhausted_level=Some(2)
+[forced level=2 k=3] phase=1 root_nonce=1 attempts={0: 1, 1: 1, 2: 3} preview_pow_tries=982 preview_pow_expected=1136 live_pow_searches=150 live_pow_tries=7517 root_state=Some((256, 0, 0)) replay_matched=true exhausted_level=Some(2)
+[forced level=2 k=3] phase=2 root_nonce=2 attempts={0: 1, 1: 1, 2: 3} preview_pow_tries=227 preview_pow_expected=1136 live_pow_searches=150 live_pow_tries=12787 root_state=Some((256, 0, 0)) replay_matched=true exhausted_level=Some(2)
+[forced level=2 k=3] phase=3 root_nonce=3 attempts={0: 1, 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1} preview_pow_tries=867 preview_pow_expected=1136 live_pow_searches=498 live_pow_tries=15414 root_state=Some((256, 0, 0)) replay_matched=true exhausted_level=None
+[forced level=2 k=3] verified=true phases=4 kept_root_nonce=3 proof_len=70743 unforced_proof_len=70751
+[forced level=3 k=1] phase=0 root_nonce=0 attempts={0: 1, 1: 1, 2: 1, 3: 3} preview_pow_tries=222 preview_pow_expected=1128 live_pow_searches=235 live_pow_tries=19692 root_state=Some((256, 0, 0)) replay_matched=false exhausted_level=Some(3)
+[forced level=3 k=1] phase=1 root_nonce=1 attempts={0: 1, 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1} preview_pow_tries=939 preview_pow_expected=1136 live_pow_searches=498 live_pow_tries=11057 root_state=Some((256, 0, 0)) replay_matched=true exhausted_level=None
+[forced level=3 k=1] verified=true phases=2 kept_root_nonce=1 proof_len=70780 unforced_proof_len=70751
+[forced level=3 k=3] phase=0 root_nonce=0 attempts={0: 1, 1: 1, 2: 1, 3: 3} preview_pow_tries=222 preview_pow_expected=1128 live_pow_searches=235 live_pow_tries=19692 root_state=Some((256, 0, 0)) replay_matched=false exhausted_level=Some(3)
+[forced level=3 k=3] phase=1 root_nonce=1 attempts={0: 1, 1: 1, 2: 1, 3: 3} preview_pow_tries=938 preview_pow_expected=1128 live_pow_searches=235 live_pow_tries=8249 root_state=Some((256, 0, 0)) replay_matched=true exhausted_level=Some(3)
+[forced level=3 k=3] phase=2 root_nonce=2 attempts={0: 1, 1: 1, 2: 1, 3: 3} preview_pow_tries=251 preview_pow_expected=1128 live_pow_searches=235 live_pow_tries=13532 root_state=Some((256, 0, 0)) replay_matched=true exhausted_level=Some(3)
+[forced level=3 k=3] phase=3 root_nonce=3 attempts={0: 1, 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1} preview_pow_tries=867 preview_pow_expected=1136 live_pow_searches=498 live_pow_tries=15414 root_state=Some((256, 0, 0)) replay_matched=true exhausted_level=None
+[forced level=3 k=3] verified=true phases=4 kept_root_nonce=3 proof_len=70743 unforced_proof_len=70751
+[forced level=4 k=1] phase=0 root_nonce=0 attempts={0: 1, 1: 1, 2: 1, 3: 1, 4: 3} preview_pow_tries=242 preview_pow_expected=1136 live_pow_searches=312 live_pow_tries=20123 root_state=Some((256, 0, 0)) replay_matched=false exhausted_level=Some(4)
+[forced level=4 k=1] phase=1 root_nonce=1 attempts={0: 1, 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1} preview_pow_tries=939 preview_pow_expected=1136 live_pow_searches=498 live_pow_tries=11057 root_state=Some((256, 0, 0)) replay_matched=true exhausted_level=None
+[forced level=4 k=1] verified=true phases=2 kept_root_nonce=1 proof_len=70780 unforced_proof_len=70751
+[forced level=4 k=3] phase=0 root_nonce=0 attempts={0: 1, 1: 1, 2: 1, 3: 1, 4: 3} preview_pow_tries=242 preview_pow_expected=1136 live_pow_searches=312 live_pow_tries=20123 root_state=Some((256, 0, 0)) replay_matched=false exhausted_level=Some(4)
+[forced level=4 k=3] phase=1 root_nonce=1 attempts={0: 1, 1: 1, 2: 1, 3: 1, 4: 3} preview_pow_tries=940 preview_pow_expected=1136 live_pow_searches=312 live_pow_tries=9694 root_state=Some((256, 0, 0)) replay_matched=true exhausted_level=Some(4)
+[forced level=4 k=3] phase=2 root_nonce=2 attempts={0: 1, 1: 1, 2: 1, 3: 1, 4: 3} preview_pow_tries=237 preview_pow_expected=1136 live_pow_searches=312 live_pow_tries=14122 root_state=Some((256, 0, 0)) replay_matched=true exhausted_level=Some(4)
+[forced level=4 k=3] phase=3 root_nonce=3 attempts={0: 1, 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1} preview_pow_tries=867 preview_pow_expected=1136 live_pow_searches=498 live_pow_tries=15414 root_state=Some((256, 0, 0)) replay_matched=true exhausted_level=None
+[forced level=4 k=3] verified=true phases=4 kept_root_nonce=3 proof_len=70743 unforced_proof_len=70751
+[forced level=5 k=1] phase=0 root_nonce=0 attempts={0: 1, 1: 1, 2: 1, 3: 1, 4: 1, 5: 3} preview_pow_tries=246 preview_pow_expected=1144 live_pow_searches=405 live_pow_tries=20813 root_state=Some((256, 0, 0)) replay_matched=false exhausted_level=Some(5)
+[forced level=5 k=1] phase=1 root_nonce=1 attempts={0: 1, 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1} preview_pow_tries=939 preview_pow_expected=1136 live_pow_searches=498 live_pow_tries=11057 root_state=Some((256, 0, 0)) replay_matched=true exhausted_level=None
+[forced level=5 k=1] verified=true phases=2 kept_root_nonce=1 proof_len=70780 unforced_proof_len=70751
+[forced level=5 k=3] phase=0 root_nonce=0 attempts={0: 1, 1: 1, 2: 1, 3: 1, 4: 1, 5: 3} preview_pow_tries=246 preview_pow_expected=1144 live_pow_searches=405 live_pow_tries=20813 root_state=Some((256, 0, 0)) replay_matched=false exhausted_level=Some(5)
+[forced level=5 k=3] phase=1 root_nonce=1 attempts={0: 1, 1: 1, 2: 1, 3: 1, 4: 1, 5: 3} preview_pow_tries=948 preview_pow_expected=1144 live_pow_searches=405 live_pow_tries=10356 root_state=Some((256, 0, 0)) replay_matched=true exhausted_level=Some(5)
+[forced level=5 k=3] phase=2 root_nonce=2 attempts={0: 1, 1: 1, 2: 1, 3: 1, 4: 1, 5: 3} preview_pow_tries=244 preview_pow_expected=1144 live_pow_searches=405 live_pow_tries=14822 root_state=Some((256, 0, 0)) replay_matched=true exhausted_level=Some(5)
+[forced level=5 k=3] phase=3 root_nonce=3 attempts={0: 1, 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1} preview_pow_tries=867 preview_pow_expected=1136 live_pow_searches=498 live_pow_tries=15414 root_state=Some((256, 0, 0)) replay_matched=true exhausted_level=None
+[forced level=5 k=3] verified=true phases=4 kept_root_nonce=3 proof_len=70743 unforced_proof_len=70751
+[forced level=6 k=1] phase=0 root_nonce=0 attempts={0: 1, 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 3} preview_pow_tries=245 preview_pow_expected=1152 live_pow_searches=498 live_pow_tries=21712 root_state=Some((256, 0, 0)) replay_matched=false exhausted_level=Some(6)
+[forced level=6 k=1] phase=1 root_nonce=1 attempts={0: 1, 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1} preview_pow_tries=939 preview_pow_expected=1136 live_pow_searches=498 live_pow_tries=11057 root_state=Some((256, 0, 0)) replay_matched=true exhausted_level=None
+[forced level=6 k=1] verified=true phases=2 kept_root_nonce=1 proof_len=70780 unforced_proof_len=70751
+[forced level=6 k=3] phase=0 root_nonce=0 attempts={0: 1, 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 3} preview_pow_tries=245 preview_pow_expected=1152 live_pow_searches=498 live_pow_tries=21712 root_state=Some((256, 0, 0)) replay_matched=false exhausted_level=Some(6)
+[forced level=6 k=3] phase=1 root_nonce=1 attempts={0: 1, 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 3} preview_pow_tries=957 preview_pow_expected=1152 live_pow_searches=498 live_pow_tries=11057 root_state=Some((256, 0, 0)) replay_matched=true exhausted_level=Some(6)
+[forced level=6 k=3] phase=2 root_nonce=2 attempts={0: 1, 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 3} preview_pow_tries=248 preview_pow_expected=1152 live_pow_searches=498 live_pow_tries=15749 root_state=Some((256, 0, 0)) replay_matched=true exhausted_level=Some(6)
+[forced level=6 k=3] phase=3 root_nonce=3 attempts={0: 1, 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1} preview_pow_tries=867 preview_pow_expected=1136 live_pow_searches=498 live_pow_tries=15414 root_state=Some((256, 0, 0)) replay_matched=true exhausted_level=None
+[forced level=6 k=3] verified=true phases=4 kept_root_nonce=3 proof_len=70743 unforced_proof_len=70751
+ok
+test unforced_proof_equals_recorded_baseline ... num_vars=30 seed=0 proof_len=70751
+equal to /tmp/akita-swarm/s04-baseline/fp32_dense_nv30_seed0.proof
+num_vars=30 seed=1 proof_len=70736
+equal to /tmp/akita-swarm/s04-baseline/fp32_dense_nv30_seed1.proof
+num_vars=30 seed=2 proof_len=70753
+equal to /tmp/akita-swarm/s04-baseline/fp32_dense_nv30_seed2.proof
+ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 88.99s
+
+RUST_MIN_STACK=268435456 RESTART_NUM_VARS=$nv RESTART_BASELINE_DIR= = cargo    423.24s user 25.97s system 503% cpu 1:29.16 total

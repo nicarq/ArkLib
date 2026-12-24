@@ -1,0 +1,51 @@
+root_phases_run=2 prover_output=true
+input=dig64 seed=1 num_vars=30 protocol_version=9 proof_len_bytes=70719 prove_ms=1327
+verified=true verify_ms=16
+byte_sweep tampered=61 rejected=61
+offset_limb_tamper level=4 stage=0 start=22400 len=16 flipped_byte=22400 rejected=true
+offset_limb_tamper level=4 stage=0 start=22400 len=16 flipped_byte=22412 rejected=true
+offset_limb_tamper level=4 stage=0 start=22416 len=384 flipped_byte=22416 rejected=true
+offset_limb_tamper level=4 stage=0 start=22416 len=384 flipped_byte=22796 rejected=true
+offset_limb_tamper level=4 stage=0 start=24180 len=32 flipped_byte=24180 rejected=true
+offset_limb_tamper level=4 stage=0 start=24180 len=32 flipped_byte=24208 rejected=true
+offset_limb_tamper level=5 stage=0 start=44929 len=16 flipped_byte=44929 rejected=true
+offset_limb_tamper level=5 stage=0 start=44929 len=16 flipped_byte=44941 rejected=true
+offset_limb_tamper level=5 stage=0 start=44945 len=192 flipped_byte=44945 rejected=true
+offset_limb_tamper level=5 stage=0 start=44945 len=192 flipped_byte=45133 rejected=true
+offset_limb_tamper level=5 stage=0 start=46516 len=32 flipped_byte=46516 rejected=true
+offset_limb_tamper level=5 stage=0 start=46516 len=32 flipped_byte=46544 rejected=true
+offset_limb_tamper level=4 stage=0 start=22397 len=16 flipped_byte=22397 rejected=true
+offset_limb_tamper level=4 stage=0 start=22397 len=16 flipped_byte=22409 rejected=true
+offset_limb_tamper level=4 stage=0 start=22413 len=384 flipped_byte=22413 rejected=true
+offset_limb_tamper level=4 stage=0 start=22413 len=384 flipped_byte=22793 rejected=true
+offset_limb_tamper level=4 stage=0 start=24176 len=32 flipped_byte=24176 rejected=true
+offset_limb_tamper level=4 stage=0 start=24176 len=32 flipped_byte=24204 rejected=true
+offset_limb_tamper level=5 stage=0 start=44925 len=16 flipped_byte=44925 rejected=true
+offset_limb_tamper level=5 stage=0 start=44925 len=16 flipped_byte=44937 rejected=true
+offset_limb_tamper level=5 stage=0 start=44941 len=192 flipped_byte=44941 rejected=true
+offset_limb_tamper level=5 stage=0 start=44941 len=192 flipped_byte=45129 rejected=true
+offset_limb_tamper level=5 stage=0 start=46512 len=32 flipped_byte=46512 rejected=true
+offset_limb_tamper level=5 stage=0 start=46512 len=32 flipped_byte=46540 rejected=true
+offset_limb_tamper cases=24
+negative_control convention=LeafWithoutOffset honest_proof_rejected=true
+negative_control convention=RelationWithoutOffset honest_proof_rejected=true
+negative_control restored_verifier_accepts=true
+        7.17 real        34.61 user         9.50 sys
+          8596602880  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              828588  page reclaims
+                   0  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+              286137  involuntary context switches
+        701572305062  instructions retired
+        185023169769  cycles elapsed
+          8596527560  peak memory footprint
+exit 0

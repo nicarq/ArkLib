@@ -1,0 +1,4 @@
+input=dig64 seed=1 num_vars=30 protocol_version=8 proof_len_bytes=70715 prove_ms=887
+verified=true verify_ms=10
+byte_sweep tampered=61 rejected=61
+exit 0

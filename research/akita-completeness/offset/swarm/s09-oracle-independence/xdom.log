@@ -1,0 +1,13 @@
+PASS spongefish Keccak, absorb(136 bytes) + squeeze(32) == SHA3-256(T_DIG)
+     d0 = c8639c791f0d87c78a982522b82edc9af8921bb43b7390e1e055bba6397d368e
+PASS spongefish Keccak on a computed 272-byte input == SHA3-256(T_DIG|d|LE64(96)|m), 2 blocks
+PASS spongefish Keccak, absorb(136 bytes) + squeeze(16384) == SHAKE256(T_OFF|d|l|LE32(j)), 16384 bytes
+PASS init(session_id = T_OFF) + absorb(104 bytes) + squeeze == the same H_off stream
+PASS session-id derivation reproduces the jolt-transcript known answer e4f7c585...
+     standalone session id (v8 tag) = fc350bc82dea485b3a18b31a7845e8a02d8631ed8add01341e45881eaac3757e
+     standalone session id (v9 tag) = 118c6324e2779c456cd57c1795b6f0fb522674811ac2478150b8983d20db248a
+     T_DIG = 616b6974612d7063732f6f66667365742d6469676573742f7639000000000000
+     T_OFF = 616b6974612d7063732f6f66667365742d786f662f7639000000000000000000
+PASS standalone session id (v8 and v9) differs from T_DIG and T_OFF in its first byte
+PASS init(standalone session id) + the same 104 bytes gives another stream
+PASS absorb("abc") and absorb("abc" + 5 zero bytes) squeeze the same bytes from the zero state

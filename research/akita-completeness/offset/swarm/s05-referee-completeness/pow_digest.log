@@ -1,0 +1,4 @@
+eps(0) without eps_coll: 2^-162.050939
+Lemma 1.2: N_d = 2^25.596, eps(0) = 2^-162.050939, below 2^-162.05: True
+literal E0: + every PoW candidate, 6,419,200 x 2^19: N_d = 2^41.614, eps(0) = 2^-162.050512, below 2^-162.05: True
+literal E0 at the code-only hash count 2^42.022: N_d = 2^42.022, eps(0) = 2^-162.050187, below 2^-162.05: True

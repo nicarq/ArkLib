@@ -1,0 +1,119 @@
+## A. Enclosures (independent of budget.py)
+e in [2.718281828459045235360287471352662497757247093699959574966967, 2.718281828459045235360287471352662497757247093699959574966968]
+PASS exp_iv(1) brackets the 60 known decimals of e
+PASS the ln 2 enclosure brackets its 60 known decimals
+PASS widths: ln(10) below 2^-300 absolute, e^-128 below 2^-300 relative
+PASS ln(exp(-128)) contains -128 with width below 2^-290
+
+## B. hr/params.txt regenerated with every exponential checked
+PASS mkparams.main() reproduces hr/params.txt byte for byte (1430 exp enclosures checked)
+PASS all 4,877 real inputs are hex floats of at most 53 bits, so strtod reads them exactly
+
+## C. pi_3, the even bound and K(h): cert_annealed.c (round to nearest, tracked depth) against hr/annealed.c (FE_UPWARD)
+depths: pi_3 91,590, even 131,227, K at most 48,445; relative inflation at most 5.828e-11
+pi_3: certified <= 0.119192182496; hr/l3.log prints 0.119193, finish.read_logs uses 0.119194
+PASS the cited pi_3 = 0.119194 is an upper bound
+PASS the certified pi_3 is within the half unit of the six-decimal print, so the 1e-6 added by finish.read_logs covers printf rounding
+even: certified <= 0.017913083877498; hr/l5.log value 0.017913083876522
+PASS the 53 h values agree
+K(h): certified value above the hr/l5.log value at 53 of 53 points (largest relative excess 2.001e-11); below or equal at 0
+even: certified / hr value - 1 = 5.446e-11
+PASS every FE_UPWARD value of hr/l5.log is at least the round-to-nearest value (consistent with upward rounding in effect)
+software upward rounding (cert_upward.c: TwoSum and fma error terms, no rounding mode):
+PASS its 53 K(h) lines and its EVEN line equal those of hr/l5.log bit for bit, so the cited K(h) and even values are upper bounds
+pi_3 by software upward rounding <= 0.119192182491432
+PASS rounded up to six places it equals the figure printed in hr/l3.log (printf rounds up under FE_UPWARD)
+PASS its three class sums rounded up to six places equal those of hr/l3.log: 0.042247, 0.035581, 0.041366
+PASS the two certified pi_3 values agree to 1e-9 relative
+chosen h at L3: 0.043 x1024, 0.046 x240, 0.047 x1808; hr/l3.log prints '0.044 x1024 0.047 x240 0.048 x1808' (printf rounds each label up one grid step)
+
+## D. Cited inputs of the chain rows
+rho0 = 5,242,880 (exp(-112348^2/(2*297,795,584)) + exp(-149797^2/(2*297,795,584))) in [0.003279282522559746, 0.003279282522559747]
+PASS the cited rho0 = 0.003279282600 is an upper bound
+rho1 = 524,288 (exp(-1912^2/(2*54,560)) + exp(-2185^2/(2*54,560))) in [0.000000001478524806, 0.000000001478524807]
+PASS the cited rho1 = 0.000000001500 is an upper bound
+rho2 = chain.rho2(7/400, 39/2000) <= 0.008487689268415 + 0.000073740115938 = 0.008561429384352 (777 exp enclosures checked)
+PASS the cited rho2 = 0.008561429385 is an upper bound
+PASS archive certificate: alpha = 0.480273907309... >= 12/25
+PASS annulus excess 64 beta / (12/25) = 0.000903012728 <= 0.00091 (beta = 0.000006772595458)
+PASS pool run-out, 8 masks, pool 172: Pr[Bin(172, rate) < 8] in 2^[-80.134575, -80.134574] <= 2^-79
+PASS pool run-out, 7 masks, pool 165: Pr[Bin(165, rate) < 7] in 2^[-79.653550, -79.653549] <= 2^-79
+PASS pool run-out, 5 masks, pool 151: Pr[Bin(151, rate) < 5] in 2^[-79.091045, -79.091044] <= 2^-79
+g_8 = (1 - 2^-79)(1 - 0.00091)^8 >= 0.992743144647991
+g_7 = (1 - 2^-79)(1 - 0.00091)^7 >= 0.993647363749003
+g_5 = (1 - 2^-79)(1 - 0.00091)^5 >= 0.995458273467718
+
+## E. The twelve rows (parameters of v2.log: delta_F 192,871, delta_t 37,656, s 254,883, q 567,090, delta_5 572,607, theta_5 0.126110, x_T 36,098,785)
+original inputs: 8545 exp enclosures checked; eps(E*_4) <= 0.000157055590, a_4 = 0.018801710579, p_4 >= 0.018644654990, rbar_4 <= 1.397642699480, odd <= 0.003845528783, x_5 = 0.127995950570, p_5min >= 0.001885950570
+round-to-nearest inputs: 8545 exp enclosures checked; eps(E*_4) <= 0.000157055590, a_4 = 0.018801710579, p_4 >= 0.018644654990, rbar_4 <= 1.397642699480, odd <= 0.003845528783, x_5 = 0.127995950570, p_5min >= 0.001885950570
+columns: cited (completeness-final.md Section 7); reproduced (v2.evaluate on the stored logs); certified U (software-upward K, even, pi_3 and recomputed rho); certified N (round-to-nearest with tracked depth)
+row                cited      reproduced     certified U     certified N  cited is an upper bound
+rho0      0.003279282600  0.003279282600  0.003279282523  0.003279282523  yes
+rho1      0.000000001500  0.000000001500  0.000000001479  0.000000001479  yes
+rho2      0.008561429385  0.008561429385  0.008561429385  0.008561429385  yes
+pi3       0.119194000000  0.119194000000  0.119192182492  0.119192182496  yes
+T4in      0.089525291961  0.089525291961  0.089525291961  0.089525291961  yes
+T4ex      0.000000000001  0.000000000001  0.000000000001  0.000000000001  yes
+T5in_E    0.001466622266  0.001466622266  0.001466622266  0.001466622266  yes
+T5in_pi   0.229019266418  0.229019266418  0.229019266418  0.229019266429  yes (N is weaker by 0.000000000011)
+T5ex      0.000441711531  0.000441711531  0.000441711531  0.000441711531  yes
+TTin      0.000000000001  0.000000000001  0.000000000001  0.000000000001  yes
+TTex      0.000000000001  0.000000000001  0.000000000001  0.000000000001  yes
+delta     0.000000000001  0.000000000001  0.000000000001  0.000000000001  yes
+PASS with the stored logs every row reproduces the cited twelve digits exactly
+PASS every cited row is an upper bound (certified U <= cited in all twelve rows)
+PASS the cited rows sum to 0.451487605665
+B certified U (sum of the certified U rows)                 <= 0.451485788059
+B certified N (sum of the certified N rows)                 <= 0.451485788074
+B with max(cited, certified N) in every row (weakest)       <= 0.451487605676
+PASS both certified B are <= 0.451487605665 (completeness-final.md Section 7)
+PASS even the weakest figure is <= 0.451487606 (v2 headline)
+PASS and <= 0.451487613 (referee-v2-a's independent figure)
+rows where the round-to-nearest certificate is weaker than the cited value: T5in_pi
+
+## F. B^256
+certified B = 0.451485788059: 256 log2 B in [-293.695365082, -293.695365081]
+weakest B = 0.451487605676: 256 log2 B in [-293.693878216, -293.693878215]
+cited B = 0.451487605665: 256 log2 B in [-293.693878225, -293.693878224]
+PASS ISSUE confirmed: B <= 0.451487605665 gives B^256 <= 2^-293.693 and not 2^-293.694 (the cited figure is rounded to nearest)
+PASS B^256 <= 2^-293.693 also for the weakest B
+PASS B^256 <= 2^-293.694 does hold for the certified B, because the certified pi_3 is below the cited 0.119194
+PASS smallest N with B^N <= 2^-128 is 112 for certified B (exact rational powers)
+PASS smallest N with B^N <= 2^-128 is 112 for cited B (exact rational powers)
+
+## G. eps_pow, eps_samp, eps_coll and eps(0)
+PASS 2^(g+7) ln(1 - 2^-g) <= -128.000000000000 <= -128 for every g in 1..57, so one search fails with probability <= e^-128
+PASS searches = 256 (1 + 6*4096 + 498) = 6,419,200
+e^-128 in [2.5722093726424148268395380836087690806614, 2.5722093726424148268395380836087690806615] x 10^-56
+eps_pow = 6,419,200 e^-128 in [1.6511526404866189256448362866301410482582, 1.6511526404866189256448362866301410482583] x 10^-49
+log2 eps_pow in [-162.051003153400411, -162.051003153400410]
+PASS eps_pow <= 2^-162.051
+PASS eps_pow > 2^-162.0511
+PASS Z_q draws = 262,528 + 256 * 356,992 = 91,652,480
+log2 eps_samp in [-176.515476456359, -176.515476456358]; log2 rho^8 in [-202.965147039364, -202.965147039363]
+PASS eps_samp <= 2^-176.515
+PASS rho^8 <= 2^-202.965
+PASS N_d = 256 * 75,246 + 5 * 6,291,712 = 50,721,536
+log2 eps_coll in [-205.807809801048, -205.807809801047]; log2 N_d in [25.596095099, 25.596095100]
+PASS ISSUE confirmed: eps_coll = N_d^2/2^257 is <= 2^-205.807 and not <= 2^-205.808 (the cited figure is rounded to nearest)
+PASS N_d < 2^25.6
+eps(0) with certified B: log2 in [-162.050939338132220, -162.050939338132219] (lower end drops B^256, which is below 2^-293)
+eps(0) with weakest B: log2 in [-162.050939338132220, -162.050939338132219] (lower end drops B^256, which is below 2^-293)
+eps(0) with cited B: log2 in [-162.050939338132220, -162.050939338132219] (lower end drops B^256, which is below 2^-293)
+PASS eps(0) < 2^-162.05 (headline of Theorem 8.1)
+PASS eps(0) <= 2^-162.050939 (final.log part G)
+NOTE eps(0) <= 2^-162.05094 does NOT hold as an upper bound: the true exponent lies in the interval above, so 2^-162.05094 is the value rounded to five places, slightly below the bound
+PASS the exponent of eps(0) is above -162.05094 (the five-decimal figure rounds the magnitude up)
+(eps_samp + eps_coll + B^256) / eps_pow <= 0.000044234352; eps_pow is 99.995576% of eps(0)
+PASS eps(2^32 - 1) < 2^-129
+(eps(0)) / 2^-161 in [0.482653806444, 0.482653806445]; margin below 2^-129 in units of 2^-161: [0.517346193555, 0.517346193556]
+PASS the margin is 0.5173 x 2^-161 to four places
+PASS eps(2^32) > 2^-129
+largest N_d with eps(0) < 2^-162.05 is at least 4,990,591,960,918: log2 in [42.182348, 42.182349]
+PASS the 2^-162.05 bound holds for every N_d < 2^42.18
+largest N_d with eps(2^32 - 1) < 2^-129 is at least 202,455,892,231,221: log2 in [47.524600, 47.524601]
+PASS the 2^-129 bound holds for every N_d < 2^47.52
+PASS delta = 94/q^4 + 2^32 * 2^-161 <= 1e-12
+
+budget.exp_enc calls checked against the independent enclosure: 19,774; largest relative width of a budget enclosure 3.454e-55
+all checks passed

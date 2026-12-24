@@ -1,0 +1,15 @@
+count laws: total mass over cylinders 0..7 in [0.999999998753, 0.999999998753]; later cylinders weigh 1.248e-09
+row law U16    mass in [0.999999998753, 0.999999998753], max second moment 1173.9779
+row law F16_0  mass in [0.999999998753, 0.999999998753], max second moment 1173.9779
+row law F16_1  mass in [0.999999998753, 0.999999998753], max second moment 1173.9779
+row law F16_2  mass in [0.999999998753, 0.999999998753], max second moment 1173.9779
+row law F16_3  mass in [0.999999998753, 0.999999998753], max second moment 1173.9779
+row law F16_4  mass in [0.999999998753, 0.999999998753], max second moment 1173.9779
+row law F16_5  mass in [0.999999998753, 0.999999998753], max second moment 1173.9779
+row law F16_6  mass in [0.999999998753, 0.999999998753], max second moment 1173.9779
+row law F16_7  mass in [0.999999998753, 0.999999998753], max second moment 1173.9779
+class sums: six field rows (80 positions) 0.042247, five + binary (192) 0.035581, five (240) 0.041366
+later-cylinder charge (some of the 12 masks draws a cylinder >= 8) 1.497e-08
+chosen h: 0.044 x1024 0.047 x240 0.048 x1808
+reference (not a bound): union of P(X+U outside) with the two top rows and the binary row set to 0: 0.072369
+PROVED pi_3 <= 0.119193

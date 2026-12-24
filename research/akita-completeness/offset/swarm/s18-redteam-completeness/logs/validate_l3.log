@@ -1,0 +1,13 @@
+lat16 exit 0
+posvar8 exit 0
+logs/l3_posvar8.log:L3 reached 40000 mean_bad_coords 0.088350 sd 0.2991 max 3 any 0.084100
+dump3 seed 11 -> work/s3_m8_11.bin E(S_3) 22749637
+L3 exact law: offset-averaged 0.079555  shrink 0.150892  no-offset 0.073683  (includes later-cylinder charge 1.50e-08)
+./work/exact l3 work/params/params_l3.txt work/s3_m8_$s.bin  465.61s user 3.85s system 1657% cpu 28.325 total
+q3 attempts 600000 mean_bad_coords 0.079695 sd 0.2826 any 0.076545
+dump3 seed 12 -> work/s3_m8_12.bin E(S_3) 22800885
+L3 exact law: offset-averaged 0.080505  shrink 0.152780  no-offset 0.074553  (includes later-cylinder charge 1.50e-08)
+./work/exact l3 work/params/params_l3.txt work/s3_m8_$s.bin  476.60s user 3.88s system 1892% cpu 25.390 total
+q3 attempts 600000 mean_bad_coords 0.080745 sd 0.2845 any 0.077507
+
+[exited with code 0]

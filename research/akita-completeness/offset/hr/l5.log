@@ -1,0 +1,66 @@
+shell count law: total mass 1.000000000001
+row law U64    mass 1.000000000001 second moment 18526.3751
+row law F64_0  mass 1.000000000001 second moment 18526.3750
+row law F64_1  mass 1.000000000001 second moment 18526.3755
+row law F64_2  mass 1.000000000001 second moment 18526.3755
+row law F64_3  mass 1.000000000001 second moment 18526.3755
+row law F64_4  mass 1.000000000001 second moment 18526.3755
+row law F64_5  mass 1.000000000001 second moment 81.3750
+even positions: one coefficient leaves [-2080,2015] under the shell with probability <= 1.283717e-08
+even positions: dens7 = 170.337920; union over 64*128 coefficients <= 1.791309e-02
+odd positions, field rows only: one coefficient outside with probability <= 3.098245e-29 (reference, top rows set to 0)
+odd K(h) = C+(h) + C-(h) of the three field rows plus u_5, shell law:
+K 0x1.0624dd2f1a9fcp-8 0x1.24cd4a5ea674fp-12
+K 0x1.26e978d4fdf3cp-8 0x1.a73b6d3a1a061p-14
+K 0x1.47ae147ae147bp-8 0x1.36580bc2ff736p-15
+K 0x1.6872b020c49bbp-8 0x1.cd7e7ab46a36ep-17
+K 0x1.89374bc6a7efap-8 0x1.5bc0fa74b7b0ep-18
+K 0x1.a9fbe76c8b43ap-8 0x1.097787b71b6e6p-19
+K 0x1.cac083126e979p-8 0x1.9a724e3e109d1p-21
+K 0x1.eb851eb851eb9p-8 0x1.413b338928e48p-22
+K 0x1.0624dd2f1a9fcp-7 0x1.fce7542f724efp-24
+K 0x1.16872b020c49cp-7 0x1.97e54d53da344p-25
+K 0x1.26e978d4fdf3cp-7 0x1.4abf1b9ddc78fp-26
+K 0x1.374bc6a7ef9dcp-7 0x1.0f4349facc2cp-27
+K 0x1.47ae147ae147bp-7 0x1.c1f9d42b8cf13p-29
+K 0x1.5810624dd2f1bp-7 0x1.795dc5d45f778p-30
+K 0x1.6872b020c49bbp-7 0x1.3ff2a6d7979a2p-31
+K 0x1.78d4fdf3b645bp-7 0x1.1235043fb95e1p-32
+K 0x1.89374bc6a7efap-7 0x1.db0c2d677d579p-34
+K 0x1.999999999999ap-7 0x1.9fdb21426eca4p-35
+K 0x1.a9fbe76c8b43ap-7 0x1.6fdb01f85b9a1p-36
+K 0x1.ba5e353f7cedap-7 0x1.48c5958c910eap-37
+K 0x1.cac083126e979p-7 0x1.28dc3e15ddf3fp-38
+K 0x1.db22d0e560419p-7 0x1.0ec64f2892351p-39
+K 0x1.eb851eb851eb9p-7 0x1.f2f15b0d5eb65p-41
+K 0x1.fbe76c8b43959p-7 0x1.d0495c19d8d92p-42
+K 0x1.0624dd2f1a9fcp-6 0x1.b4516e5b81af6p-43
+K 0x1.0e5604189374cp-6 0x1.9e106634e8abcp-44
+K 0x1.16872b020c49cp-6 0x1.8cc67f896c48ap-45
+K 0x1.1eb851eb851ecp-6 0x1.7fe26db3aa9b1p-46
+K 0x1.26e978d4fdf3cp-6 0x1.76f94a9654c9fp-47
+K 0x1.2f1a9fbe76c8cp-6 0x1.71c1c81362248p-48
+K 0x1.374bc6a7ef9dcp-6 0x1.700dca408c432p-49
+K 0x1.3f7ced916872cp-6 0x1.71cb0dee38667p-50
+K 0x1.47ae147ae147bp-6 0x1.76fedc64d575ap-51
+K 0x1.4fdf3b645a1cbp-6 0x1.7fc7d2f626423p-52
+K 0x1.5810624dd2f1bp-6 0x1.8c5e781f405f9p-53
+K 0x1.604189374bc6bp-6 0x1.9d181bd48cb26p-54
+K 0x1.6872b020c49bbp-6 0x1.b26927e2a0c02p-55
+K 0x1.70a3d70a3d70bp-6 0x1.cceb70b52ee64p-56
+K 0x1.78d4fdf3b645bp-6 0x1.ed657e85c7597p-57
+K 0x1.810624dd2f1aap-6 0x1.0a69c385adf66p-57
+K 0x1.89374bc6a7efap-6 0x1.2239a4bcfc26fp-58
+K 0x1.916872b020c4ap-6 0x1.3eeab4a3ede2p-59
+K 0x1.999999999999ap-6 0x1.6178edebd79ecp-60
+K 0x1.a1cac083126eap-6 0x1.8b21afa399239p-61
+K 0x1.a9fbe76c8b43ap-6 0x1.bd76f5e50c797p-62
+K 0x1.b22d0e560418ap-6 0x1.fa73d55c96086p-63
+K 0x1.ba5e353f7cedap-6 0x1.22500189bda9bp-63
+K 0x1.c28f5c28f5c29p-6 0x1.4f9a45b30816ep-64
+K 0x1.cac083126e979p-6 0x1.872ae9ee7b2a1p-65
+K 0x1.d2f1a9fbe76c9p-6 0x1.cbad9f8701f83p-66
+K 0x1.db22d0e560419p-6 0x1.104bf5558375bp-66
+K 0x1.e353f7ced9169p-6 0x1.4535bce45f485p-67
+K 0x1.eb851eb851eb9p-6 0x1.8786fc41db5e3p-68
+EVEN 0x1.257ceb5ae3fbfp-6

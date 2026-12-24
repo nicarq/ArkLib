@@ -1,0 +1,21 @@
+D128: C(128,31) = 2^98.6214, rank bits 99, candidate bits K = 130
+in-range rate C(128,31)/2^99 = 0.769177
+certified accepted set 2^128.563 of 2^130 candidates: rate 0.369335 (comment: at least 0.3694)
+sizing rate 0.5999 = in-range 0.7692 x predicate 0.78 = 0.6000
+-log2(1-0.5999) = 1.3216 (code uses 1.32)
+2*161*ln2 = 223.193 (code uses 224)
+
+W  pool  chernoff_pool  bytes  P[run out] sizing 0.5999  certified 0.3694  floor 12/25*in-range
+  5   151   390   2456   2^-172.88   2^-79.15   2^-79.09
+  7   165   397   2688   2^-179.94   2^-79.72   2^-79.65
+  8   172   400   2800   2^-183.67   2^-80.20   2^-80.13
+ 12   200   413   3256   2^-199.40   2^-82.95   2^-82.87
+ 30   349   469   5672   2^-303.75   2^-113.85   2^-113.73
+ 64   567   567   9216   2^-431.27   2^-144.32   2^-144.14
+110   692   692  11248   2^-420.42   2^-113.65   2^-113.47
+191   898   898  14600   2^-411.84   2^-79.45   2^-79.28
+192   900   900  14632   2^-411.32   2^-78.97   2^-78.80
+250  1040  1040  16904   2^-407.85   2^-62.09   2^-61.93
+
+This schedule uses W = 8 (L4), 7 (L5), 5 (terminal).
+sum of the three per-attempt run-out bounds at the certified rate: 2^-78.04

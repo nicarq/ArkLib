@@ -1,0 +1,47 @@
+## 1. First 32 bytes of the first permutation input, every rate-136 Keccak use
+PASS session-id derivation reproduces the jolt-transcript known answer
+     fc350bc82dea485b3a18b31a7845e8a02d8631ed8add01341e45881eaac3757e  H_FS standalone, v8 session tag (derived session id)
+     118c6324e2779c456cd57c1795b6f0fb522674811ac2478150b8983d20db248a  H_FS standalone, v9 session tag (derived session id)
+     616b6974612d7063732f6f66667365742d6469676573742f7639000000000000  H_dig, SHA3-256 (T_DIG)
+     616b6974612d7063732f6f66667365742d786f662f7639000000000000000000  H_off, SHAKE256 (T_OFF)
+     616b6974612d7063732f6669656c642d6469676573742f763800000000000000  H_o field digest, SHA3-256, v8
+     616b6974612d7063732f6669656c642d6469676573742f763900000000000000  H_o field digest, SHA3-256, v9
+     616b6974612d7063732f636f6d6d69746d656e742d6469676573742f76380000  commitment digest, SHA3-256, v8
+     616b6974612d7063732f636f6d6d69746d656e742d6469676573742f76390000  commitment digest, SHA3-256, v9
+     0600000000000000646f6d61696e2400000000000000616b6974612f636f6d6d  H_setup, SHAKE256 (LE64(6) | 'domain' | LE64(36) | ...)
+     616b6974612f6772696e64696e672d706c616e2f763100000000000000000000  descriptor digest, grinding plan
+     616b6974612f7363686564756c652d726f772f76330100000000000000000000  descriptor digest, schedule row
+     414b4954412d545255535445442d5343484544554c452d434154414c4f472d56  descriptor digest, catalog
+PASS the 12 leading 32-byte strings are pairwise distinct
+PASS T_DIG and T_OFF differ from every other leading string within the first 1 bytes; T_DIG and T_OFF differ from each other at byte 17
+
+## 2. Shape of the padded inputs of E0
+PASS an H_off input has 84 bytes and pads to one 136-byte block ending 1f 00^50 80
+PASS the creation input T_DIG pads to one block; an update input has at least 72 bytes
+PASS pad06 and pad1F of one message differ (FIPS 202 suffix bits)
+
+## 3. Keccak-f[1600] calls for the offsets of one verification (soundness-final.md E1 table)
+PASS site lengths sum to 619,520 inner and 245,760 response offsets
+     chunks: 168 Z_q + 60 window = 228
+     E0 as specified, no rejected word: 18309 + 1860 = 20169 permutation calls in H_off
+     prefix-keyed stream (design B): between 20169 and 20397 calls
+     E0 worst case, every element reads 8 words: 147677 calls
+
+## 4. Keccak-f[1600] calls to maintain the key, per absorbed message of n bytes
+     n =      8: digest chain floor((72+n)/136)+1 =    1;  streaming (8+n)/136 =    0.118
+     n =     16: digest chain floor((72+n)/136)+1 =    1;  streaming (8+n)/136 =    0.176
+     n =     32: digest chain floor((72+n)/136)+1 =    1;  streaming (8+n)/136 =    0.294
+     n =     64: digest chain floor((72+n)/136)+1 =    2;  streaming (8+n)/136 =    0.529
+     n =    128: digest chain floor((72+n)/136)+1 =    2;  streaming (8+n)/136 =    1.000
+     n =    512: digest chain floor((72+n)/136)+1 =    5;  streaming (8+n)/136 =    3.824
+     n =   4096: digest chain floor((72+n)/136)+1 =   31;  streaming (8+n)/136 =   30.176
+     n =  32768: digest chain floor((72+n)/136)+1 =  242;  streaming (8+n)/136 =  241.000
+PASS the chain costs at least one call per absorb and the stream at most (8+n)/136 + 1 in total
+     Lemma 1.2 bound on prover digest evaluations: 50721536; each is at least one permutation call
+
+## 5. The indifferentiability term N(N+1)/2^513
+     N = 2^42: log2 = -429.000
+     N = 2^64: log2 = -385.000
+     N = 2^80: log2 = -353.000
+     N = 2^100: log2 = -313.000
+     N = 2^128: log2 = -257.000
