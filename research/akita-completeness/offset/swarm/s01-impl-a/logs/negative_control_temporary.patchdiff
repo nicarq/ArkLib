@@ -1,0 +1,20 @@
+364c364
+< index c441af14..96608b0e 100644
+---
+> index c441af14..6449cc68 100644
+392c392
+< +                        let Some(profile) = akita_types::ResponseOffsetProfile::for_fold(root_lp)
+---
+> +                        let Some(profile) = akita_types::ResponseOffsetProfile::for_fold(root_lp).filter(|_| std::env::var_os("TMPK0P").is_none())
+1077c1077
+< index dffdf286..7ba8e5ee 100644
+---
+> index dffdf286..35e576e8 100644
+1112c1112
+< +        response_shift.as_ref().map(|(offsets, _)| offsets),
+---
+> +        response_shift.as_ref().map(|(offsets, _)| offsets).filter(|_| !matches!(std::env::var("TMPK0").as_deref(), Ok("all" | "stage1"))),
+1120c1120
+< +        response_shift,
+---
+> +        response_shift.filter(|_| !matches!(std::env::var("TMPK0").as_deref(), Ok("all" | "stage2"))),

@@ -1,0 +1,1247 @@
+diff --git a/crates/akita-pcs/Cargo.toml b/crates/akita-pcs/Cargo.toml
+index 07274084..37dec918 100644
+--- a/crates/akita-pcs/Cargo.toml
++++ b/crates/akita-pcs/Cargo.toml
+@@ -106,6 +106,7 @@ logging-transcript = [
+ ]
+ response-model-diagnostics = ["akita-cpu-backend/response-model-diagnostics"]
+ compression-weights-crosscheck = ["akita-types/compression-weights-crosscheck"]
++restart-test-hooks = ["akita-prover/restart-test-hooks"]
+ [dependencies]
+ akita-error = { version = "0.1.0", path = "../akita-error" }
+ akita-algebra = { version = "0.1.0", path = "../akita-algebra" }
+@@ -162,6 +163,10 @@ libc = "0.2"
+ name = "integration"
+ path = "tests/integration.rs"
+ 
++[[test]]
++name = "restart_policy"
++path = "tests/restart_policy.rs"
++
+ [[example]]
+ name = "profile"
+ path = "examples/profile/main.rs"
+diff --git a/crates/akita-pcs/tests/restart_policy.rs b/crates/akita-pcs/tests/restart_policy.rs
+new file mode 100644
+index 00000000..79f515b9
+--- /dev/null
++++ b/crates/akita-pcs/tests/restart_policy.rs
+@@ -0,0 +1,362 @@
++#![allow(missing_docs)]
++
++#[path = "../examples/support/workspace_schedules.rs"]
++mod workspace_schedules;
++use workspace_schedules::load_workspace_scheme;
++
++use akita_config::proof_optimized::fp32;
++use akita_cpu_backend::{CpuBackend, DensePoly, GroupContext};
++use akita_error::AkitaError;
++use akita_params::BasisMode;
++use akita_pcs::AkitaCommitmentScheme;
++use akita_prover::SelectedProverOpeningData;
++use akita_types::{CommittedGroup, GroupBatchStatement, OpeningClaims, PolynomialGroupClaims};
++use jolt_field::{CanonicalEncoding, ExtField};
++use std::path::PathBuf;
++use std::sync::Arc;
++
++type Config = fp32::Dense;
++type F = fp32::Field;
++type E = fp32::ExtensionField;
++
++const DOMAIN: &[u8] = b"restart-policy";
++const STACK_SIZE: usize = 256 * 1024 * 1024;
++
++fn num_vars() -> usize {
++    std::env::var("RESTART_NUM_VARS")
++        .ok()
++        .and_then(|value| value.parse().ok())
++        .unwrap_or(20)
++}
++
++fn on_large_stack(test: impl FnOnce() + Send + 'static) {
++    std::thread::Builder::new()
++        .stack_size(STACK_SIZE)
++        .spawn(test)
++        .expect("spawn test thread")
++        .join()
++        .expect("test thread panicked");
++}
++
++struct Fixture {
++    scheme: AkitaCommitmentScheme<Config>,
++    setup: akita_cpu_backend::AkitaProverSetup<F>,
++    backend: Arc<CpuBackend<F, E>>,
++    committed_group: CommittedGroup<F>,
++    private_handle: akita_cpu_backend::CommitmentHandle<F, E>,
++    point: Vec<E>,
++    evaluation: E,
++}
++
++impl Fixture {
++    fn new(num_vars: usize, seed: u128) -> Self {
++        let evaluations: Vec<F> = (0..(1usize << num_vars))
++            .map(|index| {
++                F::from_u128_reduced(
++                    (index as u128 + seed).wrapping_mul(2_654_435_761) % 4_294_967_197,
++                )
++            })
++            .collect();
++        let base_point: Vec<F> = (0..num_vars)
++            .map(|index| F::from_u128_reduced(index as u128 + 2 + seed))
++            .collect();
++        let mut layer = evaluations.clone();
++        let mut active = layer.len();
++        for &coordinate in &base_point {
++            let half = active / 2;
++            for index in 0..half {
++                let low = layer[2 * index];
++                let high = layer[2 * index + 1];
++                layer[index] = low + (high - low) * coordinate;
++            }
++            active = half;
++        }
++        let evaluation = E::lift_base(layer[0]);
++        let point = base_point.iter().map(|&x| E::lift_base(x)).collect();
++        let polynomial = DensePoly::from_field_evals(num_vars, &evaluations).expect("polynomial");
++        let scheme = load_workspace_scheme::<Config>(
++            akita_params::ChunkedWitnessCfg::default_non_chunked(),
++        )
++        .expect("workspace schedule catalog");
++        let setup = scheme.setup_prover(num_vars, 1).expect("setup");
++        let backend = Arc::new(CpuBackend::new(setup.expanded.clone()).expect("backend"));
++        let source = backend.import_source(vec![polynomial]).expect("source");
++        let commit_output = backend
++            .commit(
++                scheme.schedules(),
++                &source,
++                GroupContext::scheduler_without_precommitted_groups(),
++            )
++            .expect("commit");
++        Self {
++            scheme,
++            setup,
++            backend,
++            committed_group: commit_output.committed_group,
++            private_handle: commit_output.private_handle,
++            point,
++            evaluation,
++        }
++    }
++
++    fn prove(&self) -> Result<Vec<u8>, AkitaError> {
++        let claims = OpeningClaims::from_groups(vec![PolynomialGroupClaims::new(
++            self.point.clone(),
++            vec![self.evaluation],
++            self.committed_group.clone(),
++        )?])?;
++        let data = SelectedProverOpeningData::from_committed_claims::<Config>(
++            claims,
++            vec![self.private_handle.clone()],
++            self.scheme.schedules(),
++        )?;
++        self.scheme
++            .batched_prove(&self.setup, data, &self.backend, DOMAIN, BasisMode::Lagrange)
++    }
++
++    fn verify(&self, proof: &[u8]) -> Result<(), AkitaError> {
++        let prover_claims = OpeningClaims::from_groups(vec![PolynomialGroupClaims::new(
++            self.point.clone(),
++            vec![self.evaluation],
++            self.committed_group.clone(),
++        )?])?;
++        let selection = SelectedProverOpeningData::from_committed_claims::<Config>(
++            prover_claims,
++            vec![self.private_handle.clone()],
++            self.scheme.schedules(),
++        )?
++        .selection();
++        let claims = OpeningClaims::from_groups(vec![PolynomialGroupClaims::new(
++            self.point.clone(),
++            vec![self.evaluation],
++            &self.committed_group,
++        )?])?;
++        let verifier = self
++            .scheme
++            .verifier(self.scheme.setup_verifier(&self.setup)?)?;
++        verifier
++            .batched_verify(
++                proof,
++                DOMAIN,
++                GroupBatchStatement::new(selection, claims)?,
++                BasisMode::Lagrange,
++                akita_verifier::SetupPolicy::Check(None),
++            )
++            .map(|_| ())
++    }
++}
++
++/// Verify every proof file in `RESTART_RESTARTED_DIR` recorded for this
++/// number of variables against the seed-0 statement.
++#[test]
++fn recorded_restart_proofs_verify() {
++    on_large_stack(|| {
++        let Some(directory) = std::env::var_os("RESTART_RESTARTED_DIR") else {
++            println!("RESTART_RESTARTED_DIR unset; nothing to verify");
++            return;
++        };
++        let num_vars = num_vars();
++        let prefix = format!("fp32_dense_nv{num_vars}_seed0_level");
++        let fixture = Fixture::new(num_vars, 0);
++        let mut names: Vec<String> = std::fs::read_dir(&directory)
++            .expect("read directory")
++            .map(|entry| entry.expect("entry").file_name().to_string_lossy().into_owned())
++            .filter(|name| name.starts_with(&prefix))
++            .collect();
++        names.sort();
++        for name in &names {
++            let proof = std::fs::read(PathBuf::from(&directory).join(name)).expect("read proof");
++            fixture.verify(&proof).expect("recorded restarted proof verifies");
++            let mut altered = proof.clone();
++            altered[0] ^= 1;
++            assert!(fixture.verify(&altered).is_err());
++            println!("verified {name} len={}", proof.len());
++        }
++        println!("recorded_restart_proofs_verified={}", names.len());
++    });
++}
++
++fn baseline_path(num_vars: usize, seed: u128) -> Option<PathBuf> {
++    let directory = std::env::var_os("RESTART_BASELINE_DIR")?;
++    Some(PathBuf::from(directory).join(format!("fp32_dense_nv{num_vars}_seed{seed}.proof")))
++}
++
++/// With `RESTART_WRITE_BASELINE=1` this records the proof bytes; otherwise it
++/// requires the proof to equal the recorded bytes.
++#[test]
++fn unforced_proof_equals_recorded_baseline() {
++    on_large_stack(|| {
++        let num_vars = num_vars();
++        for seed in [0u128, 1, 2] {
++            let fixture = Fixture::new(num_vars, seed);
++            let proof = fixture.prove().expect("prove");
++            fixture.verify(&proof).expect("verify");
++            let again = fixture.prove().expect("prove again");
++            assert_eq!(proof, again, "prover is not deterministic");
++            println!("num_vars={num_vars} seed={seed} proof_len={}", proof.len());
++            let Some(path) = baseline_path(num_vars, seed) else {
++                println!("RESTART_BASELINE_DIR unset; no baseline comparison");
++                continue;
++            };
++            if std::env::var_os("RESTART_WRITE_BASELINE").is_some() {
++                std::fs::write(&path, &proof).expect("write baseline");
++                println!("wrote {}", path.display());
++            } else {
++                let baseline = std::fs::read(&path).expect("read baseline");
++                assert_eq!(proof, baseline, "proof differs from the unedited prover");
++                println!("equal to {}", path.display());
++            }
++        }
++    });
++}
++
++#[cfg(feature = "restart-test-hooks")]
++mod forced {
++    use super::*;
++    use akita_types::restart_probe::{
++        cap_window, force_exhaustion, take_trace, ForcedExhaustion, PhaseTrace,
++    };
++
++    fn print_trace(label: &str, trace: &[PhaseTrace]) {
++        for (index, phase) in trace.iter().enumerate() {
++            println!(
++                "[{label}] phase={index} root_nonce={} attempts={:?} preview_pow_tries={} preview_pow_expected={} live_pow_searches={} live_pow_tries={} root_state={:?} replay_matched={} exhausted_level={:?}",
++                phase.root_nonce,
++                phase.attempts,
++                phase.preview_pow_tries,
++                phase.preview_pow_expected,
++                phase.live_pow_searches,
++                phase.live_pow_tries,
++                phase.root_state,
++                phase.replay_matched,
++                phase.exhausted_level,
++            );
++        }
++    }
++
++    fn unforced(fixture: &Fixture) -> (Vec<u8>, Vec<PhaseTrace>) {
++        force_exhaustion(None);
++        cap_window(None);
++        let _ = take_trace();
++        let proof = fixture.prove().expect("unforced prove");
++        (proof, take_trace())
++    }
++
++    #[test]
++    fn proofs_after_forced_restarts_verify() {
++        on_large_stack(|| {
++            let num_vars = num_vars();
++            let fixture = Fixture::new(num_vars, 0);
++            let (reference, reference_trace) = unforced(&fixture);
++            print_trace("unforced", &reference_trace);
++            fixture.verify(&reference).expect("verify unforced");
++            let levels: Vec<u32> = reference_trace
++                .last()
++                .expect("one phase")
++                .attempts
++                .keys()
++                .copied()
++                .filter(|level| *level != 0)
++                .collect();
++            assert!(!levels.is_empty());
++            for &level in &levels {
++                for restarts in [1u32, 3] {
++                    force_exhaustion(Some(ForcedExhaustion {
++                        level,
++                        phases: restarts,
++                        window: 3,
++                    }));
++                    let proof = fixture.prove().expect("prove after forced restarts");
++                    let trace = take_trace();
++                    let label = format!("forced level={level} k={restarts}");
++                    print_trace(&label, &trace);
++                    let forced = trace
++                        .iter()
++                        .filter(|phase| phase.exhausted_level == Some(level))
++                        .count();
++                    assert_eq!(forced, restarts as usize);
++                    assert!(trace.len() > restarts as usize);
++                    assert!(trace.iter().skip(1).all(|phase| phase.replay_matched));
++                    assert!(trace.iter().all(|phase| phase.root_state == trace[0].root_state));
++                    let last = trace.last().expect("last phase");
++                    assert_eq!(last.exhausted_level, None);
++                    fixture.verify(&proof).expect("verify after forced restarts");
++                    if let Some(directory) = std::env::var_os("RESTART_RESTARTED_DIR") {
++                        let path = PathBuf::from(directory).join(format!(
++                            "fp32_dense_nv{num_vars}_seed0_level{level}_k{restarts}.proof"
++                        ));
++                        std::fs::write(&path, &proof).expect("write restarted proof");
++                    }
++                    assert_ne!(proof, reference);
++                    println!(
++                        "[{label}] verified=true phases={} kept_root_nonce={} proof_len={} unforced_proof_len={}",
++                        trace.len(),
++                        last.root_nonce,
++                        proof.len(),
++                        reference.len()
++                    );
++                }
++            }
++            let (after, _) = unforced(&fixture);
++            assert_eq!(after, reference, "hooks left state behind");
++        });
++    }
++
++    #[test]
++    fn capped_windows_restart_on_real_rejections() {
++        on_large_stack(|| {
++            let num_vars = num_vars();
++            let fixture = Fixture::new(num_vars, 1);
++            let (reference, _) = unforced(&fixture);
++            for cap in [2u32, 1] {
++                cap_window(Some(cap));
++                let outcome = fixture.prove();
++                let trace = take_trace();
++                cap_window(None);
++                let label = format!("cap={cap}");
++                print_trace(&label, &trace);
++                match outcome {
++                    Ok(proof) => {
++                        fixture.verify(&proof).expect("verify capped");
++                        println!(
++                            "[{label}] verified=true phases={} proof_len={} equal_to_unforced={}",
++                            trace.len(),
++                            proof.len(),
++                            proof == reference
++                        );
++                    }
++                    Err(error) => println!("[{label}] phases={} error={error:?}", trace.len()),
++                }
++            }
++        });
++    }
++
++    #[test]
++    fn exhausting_every_root_phase_aborts() {
++        on_large_stack(|| {
++            let num_vars = num_vars();
++            if num_vars > 20 {
++                println!("skipped above 20 variables");
++                return;
++            }
++            let fixture = Fixture::new(num_vars, 2);
++            let (reference, _) = unforced(&fixture);
++            force_exhaustion(Some(ForcedExhaustion {
++                level: 1,
++                phases: u32::MAX,
++                window: 1,
++            }));
++            let error = fixture.prove().expect_err("every phase exhausts");
++            let trace = take_trace();
++            println!("[all-phases] phases={} error={error:?}", trace.len());
++            assert_eq!(trace.len(), 256);
++            assert!(trace
++                .iter()
++                .enumerate()
++                .all(|(index, phase)| phase.root_nonce as usize == index));
++            assert!(format!("{error:?}").contains("exhausted 256 root phases"));
++            let (after, _) = unforced(&fixture);
++            assert_eq!(after, reference, "backend unusable after an abort");
++        });
++    }
++}
+diff --git a/crates/akita-prover/Cargo.toml b/crates/akita-prover/Cargo.toml
+index 0fdd2aef..16005baf 100644
+--- a/crates/akita-prover/Cargo.toml
++++ b/crates/akita-prover/Cargo.toml
+@@ -64,6 +64,7 @@ logging-transcript = [
+   "akita-params/logging-transcript",
+ ]
+ response-model-diagnostics = []
++restart-test-hooks = ["akita-types/restart-test-hooks"]
+ parallel = [
+   "jolt-poly/parallel",
+   "akita-challenges/parallel",
+diff --git a/crates/akita-prover/src/protocol/fold_grind.rs b/crates/akita-prover/src/protocol/fold_grind.rs
+index c441af14..5c13a71e 100644
+--- a/crates/akita-prover/src/protocol/fold_grind.rs
++++ b/crates/akita-prover/src/protocol/fold_grind.rs
+@@ -12,7 +12,7 @@ use akita_error::AkitaError;
+ use akita_params::OpeningMethod;
+ use akita_params::{
+     CommittedGroupParams, InnerCommitSecurityRoute, OpeningClaimsLayout, TerminalFoldParams,
+-    TerminalResponseShape, FOLD_RESPONSE_ATTEMPTS,
++    TerminalResponseShape,
+ };
+ use akita_types::draw_group_fold_challenges;
+ use akita_types::GrindingReplay;
+@@ -98,7 +98,7 @@ where
+     let point_indices = [0usize];
+     let site = akita_params::GrindingSite::FoldResponse { level };
+     let (nonce, (work, fold_handle, challenges, encoding, diagnostics)) =
+-        first_jointly_accepted_nonce(FOLD_RESPONSE_ATTEMPTS, |nonce| {
++        first_admitted_fold_response(grinding, site, |grinding, nonce| {
+             let mut preview_state = grinding.preview_fold_response(site, nonce)?;
+             let work = preview_state.take_work()?;
+             let mut preview = PreviewFoldDraw::new(&mut preview_state);
+@@ -189,20 +189,43 @@ struct PreparedFoldGrindGroup<'group, G: ?Sized> {
+ }
+ 
+ fn first_jointly_accepted_nonce<T>(
+-    max_grind_attempts: u32,
++    nonces: std::ops::Range<u32>,
+     mut probe: impl FnMut(u32) -> Result<Option<T>, AkitaError>,
+ ) -> Result<(u32, T), AkitaError> {
+-    for nonce in 0..max_grind_attempts {
++    let attempts = nonces.len();
++    for nonce in nonces {
+         if let Some(value) = probe(nonce)? {
+             return Ok((nonce, value));
+         }
+     }
+     Err(AkitaError::InvalidInput(format!(
+-        "fold grind exceeded {} joint attempts",
+-        max_grind_attempts
++        "fold grind exceeded {attempts} joint attempts"
+     )))
+ }
+ 
++/// Search the fold-response window of `site` for the first nonce `probe`
++/// admits. An exhausted window is reported to `grinding`, which decides
++/// whether the restart policy continues with the next root phase.
++fn first_admitted_fold_response<T>(
++    grinding: &mut akita_types::ProverGrinding<'_>,
++    site: akita_params::GrindingSite,
++    mut probe: impl FnMut(&akita_types::ProverGrinding<'_>, u32) -> Result<Option<T>, AkitaError>,
++) -> Result<(u32, T), AkitaError> {
++    let nonces = grinding.fold_response_window(site)?;
++    let admitted = first_jointly_accepted_nonce(nonces, |nonce| {
++        let outcome = probe(grinding, nonce)?;
++        #[cfg(feature = "restart-test-hooks")]
++        if akita_types::restart_probe::rejects_admitted() {
++            return Ok(None);
++        }
++        Ok(outcome)
++    });
++    if admitted.is_err() {
++        grinding.fold_response_exhausted(site);
++    }
++    admitted
++}
++
+ /// Probe every group at its native A dimension as one transcript transaction
+ /// for each candidate nonce.
+ #[allow(clippy::too_many_arguments)]
+@@ -212,7 +235,6 @@ fn replay_multi_group_fold_decompose_witnesses<F, E, B>(
+     level: u32,
+     root_lp: &CommittedGroupParams,
+     groups: &[PreparedFoldGrindGroup<'_, B::PreparedOpeningHandle>],
+-    max_grind_attempts: u32,
+ ) -> Result<Vec<FoldProbeOutput<B::AcceptedFoldHandle>>, AkitaError>
+ where
+     F: Field + CanonicalEncoding + akita_serialization::AkitaSerialize + Ring + Unreduced + 'static,
+@@ -229,7 +251,7 @@ where
+     }
+     let site = akita_params::GrindingSite::FoldResponse { level };
+     let (nonce, (work, mut candidate_outputs)) =
+-        first_jointly_accepted_nonce(max_grind_attempts, |nonce| {
++        first_admitted_fold_response(grinding, site, |grinding, nonce| {
+             let mut candidate_outputs = Vec::with_capacity(groups.len());
+             let mut draws = Vec::with_capacity(groups.len());
+             let work = {
+@@ -444,7 +466,6 @@ where
+         level,
+         root_lp,
+         &prepared_groups,
+-        FOLD_RESPONSE_ATTEMPTS,
+     )
+ }
+ 
+@@ -552,7 +573,7 @@ mod tests {
+     fn joint_grind_skips_different_group_first_nonces() {
+         let group_accepts = [[0, 2], [1, 2]];
+         let mut probed = Vec::new();
+-        let (nonce, ()) = first_jointly_accepted_nonce(4, |nonce| {
++        let (nonce, ()) = first_jointly_accepted_nonce(0..4, |nonce| {
+             probed.push(nonce);
+             Ok(group_accepts
+                 .iter()
+diff --git a/crates/akita-prover/src/protocol/prove/execution.rs b/crates/akita-prover/src/protocol/prove/execution.rs
+index b2fa02c2..3ab583f3 100644
+--- a/crates/akita-prover/src/protocol/prove/execution.rs
++++ b/crates/akita-prover/src/protocol/prove/execution.rs
+@@ -337,82 +337,113 @@ where
+         .first()
+         .ok_or_else(|| AkitaError::Internal("proof schedule has no fold levels".into()))?;
+     let root_executor = registry.slot(root_id)?;
+-    let identity = NEXT_PROOF
+-        .try_update(Ordering::Relaxed, Ordering::Relaxed, |n| n.checked_add(1))
+-        .map_err(|_| AkitaError::Internal("proof identity exhausted".into()))?;
+-    let request = ProofRequest {
+-        setup: expanded,
+-        schedules,
+-        schedule: resolved.schedule(),
+-        layout: claims.opening_layout(),
+-        identity,
+-        setup_batch,
+-    };
+-    for (executor, selected) in registry.slots.iter().zip(&selected) {
+-        if *selected {
+-            executor.prepare_executor(&request)?;
++    let entry = akita_transcript::ChannelMark::take(channel);
++    let mut root_snapshot = None;
++    for root_nonce in 0..akita_types::ROOT_PHASES {
++        if root_nonce > 0 {
++            for slot in &registry.slots {
++                slot.abort();
++            }
++            entry.rewind(channel);
+         }
+-    }
+-    for (level, owner) in owners.iter().enumerate() {
+-        registry.slot(*owner)?.begin_fold(&request, level)?;
+-    }
+-    let mut handoff = FoldHandoff {
+-        registry,
+-        request: &request,
+-        current: root_id,
+-        next: *owners
+-            .get(1)
+-            .ok_or_else(|| AkitaError::Internal("proof schedule has no successor fold".into()))?,
+-        adopted: None,
+-    };
+-    akita_transcript::bind_instance(channel, &descriptor_bytes)?;
+-    let mut grinding = ProverGrinding::new(channel, &grinding_plan);
+-    if let Some((level, statement)) = setup_batch {
+-        akita_types::setup_claims::transcript::bind_outer_statement::<Cfg::Field, Cfg::ExtField, _>(
+-            akita_types::GrindingReplay::state_mut(&mut grinding),
+-            level,
+-            statement,
+-        )?;
+-    }
+-    let (mut public, mut resident) = root_executor.root(
+-        &mut handoff,
+-        &mut grinding,
+-        claims.opening_claims(),
+-        &digests,
+-        &claims.groups,
+-        basis,
+-    )?;
+-    for index in 0..request.schedule.recursive_folds.len() {
+-        let owner = resident.owner;
+-        handoff.current = owner;
+-        handoff.next = *owners
+-            .get(index + 2)
+-            .ok_or_else(|| AkitaError::Internal("resolved route has no successor fold".into()))?;
+-        (public, resident) = registry.slot(owner)?.recursive(
+-            &mut handoff,
+-            &mut grinding,
+-            public,
+-            resident,
+-            index,
+-        )?;
+-    }
+-    let owner = resident.owner;
+-    let levels = public.level + 1;
+-    registry
+-        .slot(owner)?
+-        .terminal(owner, &request, &mut grinding, public, resident)?;
+-    if levels != request.schedule.num_fold_levels() {
+-        return Err(AkitaError::Internal(
+-            "proved fold count differs from schedule".into(),
+-        ));
+-    }
+-    grinding.finish()?;
+-    for (slot, selected) in registry.slots.iter().zip(selected) {
+-        if selected {
+-            slot.finish()?;
++        let identity = NEXT_PROOF
++            .try_update(Ordering::Relaxed, Ordering::Relaxed, |n| n.checked_add(1))
++            .map_err(|_| AkitaError::Internal("proof identity exhausted".into()))?;
++        let request = ProofRequest {
++            setup: expanded,
++            schedules,
++            schedule: resolved.schedule(),
++            layout: claims.opening_layout(),
++            identity,
++            setup_batch,
++        };
++        for (executor, selected) in registry.slots.iter().zip(&selected) {
++            if *selected {
++                executor.prepare_executor(&request)?;
++            }
++        }
++        for (level, owner) in owners.iter().enumerate() {
++            registry.slot(*owner)?.begin_fold(&request, level)?;
++        }
++        let mut handoff = FoldHandoff {
++            registry,
++            request: &request,
++            current: root_id,
++            next: *owners.get(1).ok_or_else(|| {
++                AkitaError::Internal("proof schedule has no successor fold".into())
++            })?,
++            adopted: None,
++        };
++        akita_transcript::bind_instance(channel, &descriptor_bytes)?;
++        let mut grinding = ProverGrinding::with_root_phase(
++            channel,
++            &grinding_plan,
++            root_nonce,
++            &mut root_snapshot,
++        );
++        let phase = (|| {
++            if let Some((level, statement)) = setup_batch {
++                akita_types::setup_claims::transcript::bind_outer_statement::<
++                    Cfg::Field,
++                    Cfg::ExtField,
++                    _,
++                >(
++                    akita_types::GrindingReplay::state_mut(&mut grinding),
++                    level,
++                    statement,
++                )?;
++            }
++            let (mut public, mut resident) = root_executor.root(
++                &mut handoff,
++                &mut grinding,
++                claims.opening_claims(),
++                &digests,
++                &claims.groups,
++                basis,
++            )?;
++            for index in 0..request.schedule.recursive_folds.len() {
++                let owner = resident.owner;
++                handoff.current = owner;
++                handoff.next = *owners.get(index + 2).ok_or_else(|| {
++                    AkitaError::Internal("resolved route has no successor fold".into())
++                })?;
++                (public, resident) = registry.slot(owner)?.recursive(
++                    &mut handoff,
++                    &mut grinding,
++                    public,
++                    resident,
++                    index,
++                )?;
++            }
++            let owner = resident.owner;
++            let levels = public.level + 1;
++            registry
++                .slot(owner)?
++                .terminal(owner, &request, &mut grinding, public, resident)?;
++            if levels != request.schedule.num_fold_levels() {
++                return Err(AkitaError::Internal(
++                    "proved fold count differs from schedule".into(),
++                ));
++            }
++            Ok(())
++        })();
++        match phase {
++            Ok(()) => {}
++            Err(_) if grinding.take_restart_request() => continue,
++            Err(error) => return Err(error),
++        }
++        grinding.finish()?;
++        for (slot, selected) in registry.slots.iter().zip(selected) {
++            if selected {
++                slot.finish()?;
++            }
+         }
++        return Ok(());
+     }
+-    Ok(())
++    Err(AkitaError::InvalidInput(format!(
++        "fold grind exhausted {} root phases",
++        akita_types::ROOT_PHASES
++    )))
+ }
+ 
+ #[cfg(test)]
+diff --git a/crates/akita-prover/src/protocol/prove/opening_reduction.rs b/crates/akita-prover/src/protocol/prove/opening_reduction.rs
+index a9e15909..0dcbfd84 100644
+--- a/crates/akita-prover/src/protocol/prove/opening_reduction.rs
++++ b/crates/akita-prover/src/protocol/prove/opening_reduction.rs
+@@ -143,6 +143,12 @@ where
+         })? {
+             factor *= E::one() - *extra;
+         }
++        if factor.is_zero() && grinding.restarts_on_zero_tensor_factor() {
++            grinding.request_restart();
++            return Err(AkitaError::InvalidInput(
++                "extension-opening reduction drew a zero tensor factor".into(),
++            ));
++        }
+         let point = dispatch_for_field!(
+             ProtocolDispatchSlot::Role(RingRole::Inner),
+             F,
+diff --git a/crates/akita-transcript/src/lib.rs b/crates/akita-transcript/src/lib.rs
+index b4a22b3c..872cfacf 100644
+--- a/crates/akita-transcript/src/lib.rs
++++ b/crates/akita-transcript/src/lib.rs
+@@ -42,7 +42,7 @@ pub use proof_stream::{
+ };
+ pub use proof_stream::{field_digest, receive_field_digest, send_field_digest, FIELD_DIGEST_BYTES};
+ #[cfg(feature = "prover")]
+-pub use proof_stream::{new_prover_channel, FoldPreview, FoldWork};
++pub use proof_stream::{new_prover_channel, ChannelMark, FoldPreview, FoldWork};
+ 
+ /// Sponge backend selected by the active transcript feature.
+ #[cfg(feature = "transcript-blake2b")]
+diff --git a/crates/akita-transcript/src/proof_stream.rs b/crates/akita-transcript/src/proof_stream.rs
+index ddba1e35..9801f1f7 100644
+--- a/crates/akita-transcript/src/proof_stream.rs
++++ b/crates/akita-transcript/src/proof_stream.rs
+@@ -952,6 +952,59 @@ impl FoldWork {
+     }
+ }
+ 
++#[cfg(feature = "prover")]
++static DETACHED_SESSION: LazyLock<SessionId> = LazyLock::new(standalone_session_id);
++
++/// The public state of a prover channel at one instant: its sponge and its
++/// argument string. The prover's private coins are not part of it.
++#[cfg(feature = "prover")]
++pub struct ChannelMark {
++    sponge: crate::TranscriptSponge,
++    argument: Vec<u8>,
++}
++
++#[cfg(feature = "prover")]
++impl ChannelMark {
++    /// Record the public state of `state`.
++    #[must_use]
++    pub fn take(state: &ProverChannel) -> Self {
++        Self {
++            sponge: state.duplex_sponge_state.clone(),
++            argument: state.narg_string().to_vec(),
++        }
++    }
++
++    /// Whether `state` has the recorded argument string and a sponge with the
++    /// recorded fingerprint.
++    #[must_use]
++    pub fn matches(&self, state: &ProverChannel) -> bool {
++        self.argument == state.narg_string()
++            && sponge_fingerprint(&self.sponge) == sponge_fingerprint(&state.duplex_sponge_state)
++    }
++
++    /// Put `state` back to the recorded public state.
++    ///
++    /// # Contract
++    ///
++    /// Spongefish's `ProverState` is not `Clone` and its argument string
++    /// cannot be shortened (spongefish 0.8.0 `src/narg_prover.rs:59-86`), so
++    /// this replaces `state` with a new channel that holds the recorded
++    /// argument string and sponge. The new channel's private coins come from
++    /// a fixed seed: a caller that draws private coins from `state` must not
++    /// rewind it.
++    pub fn rewind(&self, state: &mut ProverChannel) {
++        let mut detached =
++            ProverChannel::new_with_seed(&DETACHED_SESSION, &BytesMsg(Vec::new()), [0; 32]);
++        detached.prover_message_with(
++            &self.argument,
++            |_| [0u8; 0],
++            |argument, out| out.extend_from_slice(argument),
++        );
++        detached.duplex_sponge_state = self.sponge.clone();
++        *state = detached;
++    }
++}
++
+ #[cfg(feature = "prover")]
+ impl FoldPreview {
+     /// Copy the public state and absorb one candidate nonce's word, as the
+@@ -961,9 +1014,8 @@ impl FoldPreview {
+         // The preview draws no private randomness and its sponge is replaced
+         // by the live one, so it takes a fixed seed instead of OS entropy and
+         // derives the session identifier once.
+-        static PREVIEW_SESSION: LazyLock<SessionId> = LazyLock::new(standalone_session_id);
+         let mut detached =
+-            ProverChannel::new_with_seed(&PREVIEW_SESSION, &BytesMsg(Vec::new()), [0; 32]);
++            ProverChannel::new_with_seed(&DETACHED_SESSION, &BytesMsg(Vec::new()), [0; 32]);
+         detached.duplex_sponge_state = state.duplex_sponge_state.clone();
+         let mut state = detached;
+         state.public_message_as(&NonceAtom::new(nonce), |nonce| nonce.word());
+@@ -1000,6 +1052,13 @@ impl FoldPreview {
+         Ok(())
+     }
+ 
++    /// The argument bytes sent by the proof of work that [`grind`](Self::grind)
++    /// found, its counter as LEB128, while the work is not yet taken.
++    #[must_use]
++    pub fn work_argument(&self) -> Option<&[u8]> {
++        self.work.as_ref().map(|work| work.argument.as_slice())
++    }
++
+     /// Take the proof of work found by [`grind`](Self::grind), for
+     /// [`FoldWork::commit`] on the live channel.
+     ///
+diff --git a/crates/akita-types/Cargo.toml b/crates/akita-types/Cargo.toml
+index 46ac3595..3864f7fe 100644
+--- a/crates/akita-types/Cargo.toml
++++ b/crates/akita-types/Cargo.toml
+@@ -56,6 +56,9 @@ logging-transcript = [
+ # evaluation against the per-event evaluation and counts the evaluation tiers.
+ # Native diagnostic builds only; no default feature enables it.
+ compression-weights-crosscheck = []
++# Test-only: force fold-response exhaustion and trace the root phases of the
++# restart policy. No default feature enables it.
++restart-test-hooks = ["prover"]
+ 
+ [dev-dependencies]
+ akita-params = { version = "0.1.0", path = "../akita-params", default-features = false, features = [
+diff --git a/crates/akita-types/src/lib.rs b/crates/akita-types/src/lib.rs
+index 4f51e264..ab213e76 100644
+--- a/crates/akita-types/src/lib.rs
++++ b/crates/akita-types/src/lib.rs
+@@ -106,7 +106,9 @@ pub use transcript_grinding::{
+     GrindingReplay, GrindingSumcheckVerifier, PendingEof, ProofAcceptance, VerifierGrinding,
+ };
+ #[cfg(feature = "prover")]
+-pub use transcript_grinding::{GrindingSumcheckProver, ProverGrinding};
++pub use transcript_grinding::{GrindingSumcheckProver, ProverGrinding, RootSnapshot, ROOT_PHASES};
++#[cfg(feature = "restart-test-hooks")]
++pub use transcript_grinding::restart_probe;
+ 
+ #[cfg(test)]
+ mod schedule_tests;
+diff --git a/crates/akita-types/src/transcript_grinding.rs b/crates/akita-types/src/transcript_grinding.rs
+index 8c142b4a..1cda5be7 100644
+--- a/crates/akita-types/src/transcript_grinding.rs
++++ b/crates/akita-types/src/transcript_grinding.rs
+@@ -6,4 +6,7 @@ pub use replay::{
+     GrindingReplay, GrindingSumcheckVerifier, PendingEof, ProofAcceptance, VerifierGrinding,
+ };
+ #[cfg(feature = "prover")]
+-pub use replay::{GrindingSumcheckProver, ProverGrinding};
++pub use replay::{GrindingSumcheckProver, ProverGrinding, RootSnapshot, ROOT_PHASES};
++#[cfg(feature = "restart-test-hooks")]
++#[path = "transcript_grinding/restart_probe.rs"]
++pub mod restart_probe;
+diff --git a/crates/akita-types/src/transcript_grinding/replay.rs b/crates/akita-types/src/transcript_grinding/replay.rs
+index a52e3cf5..34b7fef2 100644
+--- a/crates/akita-types/src/transcript_grinding/replay.rs
++++ b/crates/akita-types/src/transcript_grinding/replay.rs
+@@ -12,8 +12,8 @@ use akita_transcript::{
+ };
+ #[cfg(feature = "prover")]
+ use akita_transcript::{
+-    nonce_encoded_len, prover_context, send_nonce, FoldPreview, FoldWork, ProverChannel,
+-    ProverTranscript,
++    nonce_encoded_len, prover_context, send_nonce, ChannelMark, FoldPreview, FoldWork,
++    ProverChannel, ProverTranscript,
+ };
+ use std::marker::PhantomData;
+ 
+@@ -258,6 +258,20 @@ impl GrindingReplay for ProverGrinding<'_> {
+         }
+         result
+     }
++
++    fn grinded_ext_challenges<E: ChallengeCodec>(
++        &mut self,
++        site: GrindingSite,
++        count: usize,
++    ) -> Result<Vec<E>, AkitaError> {
++        self.grind_query(site)?;
++        let result = ext_challenges::<E, _>(self.state_mut(), site.site_id(u32::default()), count);
++        if result.is_err() {
++            self.poison();
++            self.request_restart();
++        }
++        result
++    }
+ }
+ 
+ impl<'proof> GrindingReplay for VerifierGrinding<'proof, '_> {
+@@ -281,6 +295,29 @@ impl<'proof> GrindingReplay for VerifierGrinding<'proof, '_> {
+     }
+ }
+ 
++/// Root phases of the restart policy P_256 (completeness-final.md Section
++/// 2.4): the fold-0 nonces `0..ROOT_PHASES` are tried one per phase.
++#[cfg(feature = "prover")]
++pub const ROOT_PHASES: u32 = 256;
++
++/// The state Σ_0 of P_256 (completeness-final.md Section 2.4, P1): the public
++/// channel state and the plan cursor right before fold 0's first attempt.
++#[cfg(feature = "prover")]
++pub struct RootSnapshot {
++    channel: ChannelMark,
++    run_index: usize,
++    run_offset: u64,
++    serialized_nonce_bytes: usize,
++}
++
++#[cfg(feature = "prover")]
++struct RootPhase<'plan> {
++    nonce: u32,
++    snapshot: &'plan mut Option<RootSnapshot>,
++    entered: bool,
++    restart: bool,
++}
++
+ /// Prover-side state paired with exact grinding-plan progress.
+ ///
+ /// The state is borrowed: it is Akita's own standalone channel or a caller's
+@@ -291,6 +328,7 @@ pub struct ProverGrinding<'plan> {
+     cursor: GrindingPlanCursor<'plan>,
+     serialized_nonce_bytes: usize,
+     invalid: bool,
++    root: Option<RootPhase<'plan>>,
+ }
+ 
+ #[cfg(feature = "prover")]
+@@ -303,9 +341,131 @@ impl<'plan> ProverGrinding<'plan> {
+             cursor: GrindingPlanCursor::new(plan),
+             serialized_nonce_bytes: 0,
+             invalid: false,
++            root: None,
+         }
+     }
+ 
++    /// Attach a prover channel to its plan for one root phase of P_256.
++    ///
++    /// The phase tries the single fold-0 nonce `nonce`. The first phase
++    /// stores Σ_0 in `snapshot`; a later phase must reach fold 0 in exactly
++    /// that state. After an error, [`take_restart_request`](Self::take_restart_request)
++    /// tells whether P_256 continues with the next root phase.
++    #[must_use]
++    pub fn with_root_phase(
++        state: &'plan mut ProverChannel,
++        plan: &'plan GrindingPlan,
++        nonce: u32,
++        snapshot: &'plan mut Option<RootSnapshot>,
++    ) -> Self {
++        #[cfg(feature = "restart-test-hooks")]
++        super::restart_probe::begin_phase(nonce);
++        Self {
++            root: Some(RootPhase {
++                nonce,
++                snapshot,
++                entered: false,
++                restart: false,
++            }),
++            ..Self::new(state, plan)
++        }
++    }
++
++    /// Candidate nonces of the fold-response search at `site`.
++    ///
++    /// Without a root phase this is the full window. In a root phase, fold 0
++    /// gets the phase's single nonce, and the call checks the live state
++    /// against Σ_0, or stores Σ_0 in the first phase.
++    ///
++    /// # Errors
++    ///
++    /// Returns [`AkitaError::Internal`] when a root phase reaches fold 0
++    /// twice or in a state other than Σ_0.
++    pub fn fold_response_window(
++        &mut self,
++        site: GrindingSite,
++    ) -> Result<std::ops::Range<u32>, AkitaError> {
++        let full = 0..akita_params::FOLD_RESPONSE_ATTEMPTS;
++        let Some(root) = self.root.as_mut() else {
++            return Ok(full);
++        };
++        if site.level() != 0 {
++            #[cfg(feature = "restart-test-hooks")]
++            return Ok(super::restart_probe::window(site.level(), full));
++            #[cfg(not(feature = "restart-test-hooks"))]
++            return Ok(full);
++        }
++        if root.entered {
++            return Err(AkitaError::Internal(
++                "a root phase reached fold 0 twice".into(),
++            ));
++        }
++        root.entered = true;
++        match root.snapshot.as_ref() {
++            None => {
++                *root.snapshot = Some(RootSnapshot {
++                    channel: ChannelMark::take(self.state),
++                    run_index: self.cursor.run_index,
++                    run_offset: self.cursor.run_offset,
++                    serialized_nonce_bytes: self.serialized_nonce_bytes,
++                });
++            }
++            Some(saved) => {
++                if !saved.channel.matches(self.state)
++                    || saved.run_index != self.cursor.run_index
++                    || saved.run_offset != self.cursor.run_offset
++                    || saved.serialized_nonce_bytes != self.serialized_nonce_bytes
++                {
++                    return Err(AkitaError::Internal(
++                        "root phase reached fold 0 in a state other than the saved one".into(),
++                    ));
++                }
++                #[cfg(feature = "restart-test-hooks")]
++                super::restart_probe::replay_matched();
++            }
++        }
++        #[cfg(feature = "restart-test-hooks")]
++        super::restart_probe::root_state(
++            self.state.narg_string().len(),
++            self.cursor.run_index,
++            self.cursor.run_offset,
++        );
++        Ok(root.nonce..root.nonce.saturating_add(1))
++    }
++
++    /// Record that the fold-response search at `site` admitted no nonce of
++    /// its window. In a root phase past Σ_0 this requests the next phase.
++    pub fn fold_response_exhausted(&mut self, site: GrindingSite) {
++        self.request_restart();
++        #[cfg(feature = "restart-test-hooks")]
++        super::restart_probe::exhausted(site.level());
++        #[cfg(not(feature = "restart-test-hooks"))]
++        let _ = site;
++    }
++
++    /// Request the next root phase for an event that P_256 restarts on. It
++    /// has no effect outside a root phase or before Σ_0.
++    pub fn request_restart(&mut self) {
++        if let Some(root) = self.root.as_mut() {
++            root.restart |= root.entered;
++        }
++    }
++
++    /// Whether a zero tensor factor restarts the phase instead of entering
++    /// the proof: true in a root phase past Σ_0.
++    #[must_use]
++    pub fn restarts_on_zero_tensor_factor(&self) -> bool {
++        self.root.as_ref().is_some_and(|root| root.entered)
++    }
++
++    /// Whether the phase ended on an event that P_256 answers with the next
++    /// root phase. The request is cleared.
++    pub fn take_restart_request(&mut self) -> bool {
++        self.root
++            .as_mut()
++            .is_some_and(|root| std::mem::take(&mut root.restart))
++    }
++
+     fn grind_query_inner(
+         &mut self,
+         site: GrindingSite,
+@@ -340,6 +500,10 @@ impl<'plan> ProverGrinding<'plan> {
+         work(self.state, bits)?;
+         prover_context(self.state, check_record);
+         let nonce_bytes = self.state.narg_string().len() - start;
++        #[cfg(feature = "restart-test-hooks")]
++        if kind == GrindingQueryKind::ProofOfWork {
++            super::restart_probe::live_proof_of_work(bits, &self.state.narg_string()[start..]);
++        }
+         self.serialized_nonce_bytes = self
+             .serialized_nonce_bytes
+             .checked_add(nonce_bytes)
+@@ -447,6 +611,12 @@ impl<'plan> ProverGrinding<'plan> {
+         })?;
+         let mut preview = FoldPreview::new(self.state, counter);
+         preview.grind(bits)?;
++        #[cfg(feature = "restart-test-hooks")]
++        super::restart_probe::preview_attempt(
++            site.level(),
++            bits,
++            preview.work_argument().unwrap_or_default(),
++        );
+         Ok(preview)
+     }
+ 
+diff --git a/crates/akita-types/src/transcript_grinding/restart_probe.rs b/crates/akita-types/src/transcript_grinding/restart_probe.rs
+new file mode 100644
+index 00000000..de341d1f
+--- /dev/null
++++ b/crates/akita-types/src/transcript_grinding/restart_probe.rs
+@@ -0,0 +1,152 @@
++//! Test-only control and trace of the root restart policy P_256.
++//!
++//! Everything here is per thread: it acts on the thread that drives the
++//! prover's fold-response searches.
++
++use std::cell::{Cell, RefCell};
++use std::collections::BTreeMap;
++use std::ops::Range;
++
++/// Force the fold-response search at `level` to exhaust in the first
++/// `phases` root phases that reach it: each of those searches tries `window`
++/// nonces and admits none of them.
++#[derive(Clone, Copy, Debug)]
++pub struct ForcedExhaustion {
++    /// Fold level whose search is forced to exhaust.
++    pub level: u32,
++    /// Number of root phases to exhaust.
++    pub phases: u32,
++    /// Nonces each forced search tries.
++    pub window: u32,
++}
++
++/// What one root phase did.
++#[derive(Clone, Debug, Default, PartialEq, Eq)]
++pub struct PhaseTrace {
++    /// The phase's fold-0 nonce.
++    pub root_nonce: u32,
++    /// Fold-response attempts per level, each a preview with its own proof
++    /// of work.
++    pub attempts: BTreeMap<u32, u32>,
++    /// Sum over previews of `2^bits`, the expected counters per search.
++    pub preview_pow_expected: u64,
++    /// Counters tried by the previews' proof-of-work searches.
++    pub preview_pow_tries: u64,
++    /// Proof-of-work searches run on the live channel.
++    pub live_pow_searches: u32,
++    /// Counters tried by the live searches.
++    pub live_pow_tries: u64,
++    /// The state in which the phase reached fold 0: the argument length and
++    /// the plan cursor's run index and run offset.
++    pub root_state: Option<(usize, usize, u64)>,
++    /// Whether the phase replayed Y_0 and reached fold 0 in the saved Σ_0.
++    pub replay_matched: bool,
++    /// Level whose search exhausted, when the phase ended that way.
++    pub exhausted_level: Option<u32>,
++}
++
++thread_local! {
++    static FORCED: Cell<Option<ForcedExhaustion>> = const { Cell::new(None) };
++    static WINDOW_CAP: Cell<Option<u32>> = const { Cell::new(None) };
++    static REJECTING: Cell<bool> = const { Cell::new(false) };
++    static TRACE: RefCell<Vec<PhaseTrace>> = const { RefCell::new(Vec::new()) };
++}
++
++/// Set or clear the forced exhaustion.
++pub fn force_exhaustion(forced: Option<ForcedExhaustion>) {
++    FORCED.set(forced);
++}
++
++/// Cap the nonce window of every fold after fold 0, leaving admission as it
++/// is. `None` restores the full window.
++pub fn cap_window(cap: Option<u32>) {
++    WINDOW_CAP.set(cap);
++}
++
++/// Take the trace of the phases run since the last call.
++#[must_use]
++pub fn take_trace() -> Vec<PhaseTrace> {
++    TRACE.take()
++}
++
++fn with_phase(record: impl FnOnce(&mut PhaseTrace)) {
++    TRACE.with_borrow_mut(|trace| {
++        if trace.is_empty() {
++            trace.push(PhaseTrace::default());
++        }
++        if let Some(phase) = trace.last_mut() {
++            record(phase);
++        }
++    });
++}
++
++pub(crate) fn begin_phase(root_nonce: u32) {
++    REJECTING.set(false);
++    TRACE.with_borrow_mut(|trace| {
++        trace.push(PhaseTrace {
++            root_nonce,
++            ..PhaseTrace::default()
++        });
++    });
++}
++
++pub(crate) fn window(level: u32, full: Range<u32>) -> Range<u32> {
++    REJECTING.set(false);
++    if let Some(forced) = FORCED.get() {
++        if forced.level == level && forced.phases > 0 {
++            FORCED.set(Some(ForcedExhaustion {
++                phases: forced.phases - 1,
++                ..forced
++            }));
++            REJECTING.set(true);
++            return 0..forced.window.min(full.end);
++        }
++    }
++    match WINDOW_CAP.get() {
++        Some(cap) => 0..cap.min(full.end),
++        None => full,
++    }
++}
++
++/// Whether the current search is a forced exhaustion, which admits nothing.
++#[must_use]
++pub fn rejects_admitted() -> bool {
++    REJECTING.get()
++}
++
++pub(crate) fn preview_attempt(level: u32, bits: u32, argument: &[u8]) {
++    with_phase(|phase| {
++        *phase.attempts.entry(level).or_default() += 1;
++        phase.preview_pow_expected += 1u64 << bits;
++        phase.preview_pow_tries += leb128(argument) + 1;
++    });
++}
++
++pub(crate) fn live_proof_of_work(_bits: u32, argument: &[u8]) {
++    with_phase(|phase| {
++        phase.live_pow_searches += 1;
++        phase.live_pow_tries += leb128(argument) + 1;
++    });
++}
++
++pub(crate) fn root_state(argument_len: usize, run_index: usize, run_offset: u64) {
++    with_phase(|phase| phase.root_state = Some((argument_len, run_index, run_offset)));
++}
++
++pub(crate) fn replay_matched() {
++    with_phase(|phase| phase.replay_matched = true);
++}
++
++pub(crate) fn exhausted(level: u32) {
++    REJECTING.set(false);
++    with_phase(|phase| phase.exhausted_level = Some(level));
++}
++
++fn leb128(bytes: &[u8]) -> u64 {
++    bytes
++        .iter()
++        .enumerate()
++        .fold(0, |value, (index, byte)| {
++            value | (u64::from(byte & 0x7f) << (7 * index))
++        })
++}

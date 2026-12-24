@@ -1,0 +1,127 @@
+diff --git a/crates/akita-transcript/src/lib.rs b/crates/akita-transcript/src/lib.rs
+index b4a22b3c..41309aa3 100644
+--- a/crates/akita-transcript/src/lib.rs
++++ b/crates/akita-transcript/src/lib.rs
+@@ -62,3 +62,29 @@ pub type ProverChannel = jolt_transcript::ProverState<TranscriptSponge>;
+ /// [`reject`] all poison the state, so `check_eof` fails afterwards even when
+ /// the caller drops the error.
+ pub type VerifierChannel<'proof> = spongefish::VerifierState<'proof, TranscriptSponge>;
++
++/// Counters of prover-side transcript absorb and construction sites (measurement only, not part of Akita).
++pub mod absorb_probe {
++    use std::sync::atomic::{AtomicU64, Ordering};
++
++    /// Site names, in counter order.
++    pub const NAMES: [&str; 10] = ["live_channel_new", "send_padded", "length_word", "commit_empty", "preview_new_with_seed", "preview_nonce_word", "preview_grind", "public_nonempty", "send_nonce", "live_grind"];
++    static COUNTS: [AtomicU64; 10] = [const { AtomicU64::new(0) }; 10];
++
++    /// Count one execution of site `index`.
++    pub fn hit(index: usize) {
++        COUNTS[index].fetch_add(1, Ordering::Relaxed);
++    }
++
++    /// Zero every counter.
++    pub fn reset() {
++        for count in &COUNTS {
++            count.store(0, Ordering::Relaxed);
++        }
++    }
++
++    /// Current counts with their names.
++    pub fn snapshot() -> Vec<(&'static str, u64)> {
++        NAMES.iter().zip(&COUNTS).map(|(name, count)| (*name, count.load(Ordering::Relaxed))).collect()
++    }
++}
+diff --git a/crates/akita-transcript/src/proof_stream.rs b/crates/akita-transcript/src/proof_stream.rs
+index ddba1e35..bd12acfa 100644
+--- a/crates/akita-transcript/src/proof_stream.rs
++++ b/crates/akita-transcript/src/proof_stream.rs
+@@ -237,6 +237,7 @@ fn standalone_session_id() -> SessionId {
+ #[cfg(feature = "prover")]
+ #[must_use]
+ pub fn new_prover_channel(session: &[u8]) -> ProverChannel {
++    crate::absorb_probe::hit(0);
+     ProverState::new(&standalone_session_id(), &BytesMsg(session.to_vec()))
+ }
+ 
+@@ -471,6 +472,7 @@ fn send_padded(state: &mut ProverChannel, wire: &[u8]) {
+     if wire.is_empty() {
+         return;
+     }
++    crate::absorb_probe::hit(1);
+     state.prover_message_with(wire, word_padded, |wire, out| out.extend_from_slice(wire));
+ }
+ 
+@@ -606,6 +608,7 @@ pub fn send_bounded_bytes(
+     })?;
+     let (length_record, payload_site) = bounded_bytes_sites(site);
+     prover_context(state, length_record);
++    crate::absorb_probe::hit(2);
+     state.prover_message_with(
+         &len,
+         |len| length_word(*len),
+@@ -942,6 +945,7 @@ impl FoldWork {
+         // so this makes one empty absorb on the live sponge. It cannot reach
+         // the transcript: the next line replaces that sponge with the
+         // preview's.
++        crate::absorb_probe::hit(3);
+         state.prover_message_with(
+             &self.argument,
+             |_| [0u8; 0],
+@@ -962,10 +966,12 @@ impl FoldPreview {
+         // by the live one, so it takes a fixed seed instead of OS entropy and
+         // derives the session identifier once.
+         static PREVIEW_SESSION: LazyLock<SessionId> = LazyLock::new(standalone_session_id);
++        crate::absorb_probe::hit(4);
+         let mut detached =
+             ProverChannel::new_with_seed(&PREVIEW_SESSION, &BytesMsg(Vec::new()), [0; 32]);
+         detached.duplex_sponge_state = state.duplex_sponge_state.clone();
+         let mut state = detached;
++        crate::absorb_probe::hit(5);
+         state.public_message_as(&NonceAtom::new(nonce), |nonce| nonce.word());
+         Self {
+             state,
+@@ -989,6 +995,7 @@ impl FoldPreview {
+             ));
+         }
+         let start = sponge_fingerprint(&self.state.duplex_sponge_state);
++        crate::absorb_probe::hit(6);
+         jolt_transcript::ProverTranscript::grind(&mut self.state, bits)
+             .map_err(|_| AkitaError::InvalidSetup("fold preview proof of work failed".into()))?;
+         self.work = Some(FoldWork {
+diff --git a/crates/akita-transcript/src/proof_stream/channel.rs b/crates/akita-transcript/src/proof_stream/channel.rs
+index e53cd39f..9f31da7c 100644
+--- a/crates/akita-transcript/src/proof_stream/channel.rs
++++ b/crates/akita-transcript/src/proof_stream/channel.rs
+@@ -79,6 +79,7 @@ impl ProofChannel for ProverChannel {
+ 
+     fn public(&mut self, bytes: &[u8]) {
+         if !bytes.is_empty() {
++            crate::absorb_probe::hit(7);
+             self.public_message_as(bytes, word_padded);
+         }
+     }
+diff --git a/crates/akita-transcript/src/proof_stream/nonce.rs b/crates/akita-transcript/src/proof_stream/nonce.rs
+index ac305dd5..6b41e2bf 100644
+--- a/crates/akita-transcript/src/proof_stream/nonce.rs
++++ b/crates/akita-transcript/src/proof_stream/nonce.rs
+@@ -70,6 +70,7 @@ impl NonceAtom {
+ 
+ /// Send one fold-response nonce: its LEB128 wire bytes, absorbed as its word.
+ pub fn send_nonce(state: &mut ProverChannel, value: u32) {
++    crate::absorb_probe::hit(8);
+     state.prover_message_with(
+         &NonceAtom::new(value),
+         |nonce| nonce.word(),
+diff --git a/crates/akita-types/src/transcript_grinding/replay.rs b/crates/akita-types/src/transcript_grinding/replay.rs
+index a52e3cf5..f86f8c56 100644
+--- a/crates/akita-types/src/transcript_grinding/replay.rs
++++ b/crates/akita-types/src/transcript_grinding/replay.rs
+@@ -312,6 +312,7 @@ impl<'plan> ProverGrinding<'plan> {
+         kind: GrindingQueryKind,
+     ) -> Result<(), AkitaError> {
+         self.proof_of_work(site, kind, |state, bits| {
++            akita_transcript::absorb_probe::hit(9);
+             state.grind(bits).map_err(|_| {
+                 AkitaError::Internal("transcript proof of work failed to find a nonce".into())
+             })

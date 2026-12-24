@@ -1,0 +1,132 @@
+0	ATTEMPT	level=0	nonce=0	terminal=0
+1	MSG	level=0	nonce=0	ring_d=64	pm1=31	pm2=10	count=1024	rejection=0	candidate_bits=128	rank_bits=87	rank_space=164489305614305706784189440	pm1_rank_space=1777090076065542336	set_bits=128	candidates=1024	message_len=16384	position_hints=0
+2	PROBE	level=0	nonce=0	terminal=0	D=2048	masks=1024	positions_per_block=512	num_digits=5	log_basis=7	z_len=5242880
+3	ACCEPTPLAN	level=0	neg=149796	pos=112347	l2_cap=None	chunks=0
+4	KEPT	level=0	nonce=0	terminal=0
+5	MSG	level=0	nonce=0	ring_d=64	pm1=31	pm2=10	count=1024	rejection=0	candidate_bits=128	rank_bits=87	rank_space=164489305614305706784189440	pm1_rank_space=1777090076065542336	set_bits=128	candidates=1024	message_len=16384	position_hints=0
+6	TFIELD	level=0	group=0	D_A=2048	D_B=256	blocks=1024	a_rows=1	depth_outer=11	log_basis_outer=3
+7	GROUP	level=0	group=0	d_a=2048	d_b=256	d_d=256	positions_per_block=512	live_blocks=1024	digits_inner=5	log_basis_inner=7	digits_fold=6	digits_open=11	log_basis_open=3	digits_outer=11	log_basis_outer=3	a_rows=1	e_stride=256	e_planes=11264	t_stride=256	t_planes=90112
+8	LAYOUT	level=0	live=57546368	tail=57409536..57546368	mode=QuotientLift	commit_ring=2048	witness_log_basis=3	quotient_depth=Some(11)
+9	UNIT	level=0	group=0	chunk=0	z=0..31457280	e=31457280..34340864	t=34340864..57409536
+10	RROW	level=0	row=0	range=57409536..57412352
+11	RROW	level=0	row=1	range=57412352..57434880
+12	RROW	level=0	row=2	range=57434880..57437696
+13	RROW	level=0	row=3	range=57437696..57440512
+14	RROW	level=0	row=4	range=57440512..57443328
+15	RROW	level=0	row=5	range=57443328..57446144
+16	RROW	level=0	row=6	range=57446144..57448960
+17	RROW	level=0	row=7	range=57448960..57451776
+18	RROW	level=0	row=8	range=57451776..57454592
+19	RROW	level=0	row=9	range=57454592..57457408
+20	RROW	level=0	row=10	range=57457408..57460224
+21	RROW	level=0	row=11	range=57533952..57535360
+22	RROW	level=0	row=12	range=57535360..57536768
+23	RROW	level=0	row=13	range=57544960..57545664
+24	RROW	level=0	row=14	range=57545664..57546368
+25	COMPF	level=0	map=0	group=0	range=57460224..57525760
+26	COMPH	level=0	map=0	range=57525760..57533952
+27	COMPF	level=0	map=1	group=0	range=57536768..57540864
+28	COMPH	level=0	map=1	range=57540864..57544960
+29	NEGBIN	level=0	range=57460224..57533952
+30	NEGBIN	level=0	range=57536768..57544960
+31	ATTEMPT	level=1	nonce=0	terminal=0
+32	MSG	level=1	nonce=0	ring_d=128	pm1=31	pm2=0	count=110	rejection=0	candidate_bits=129	rank_bits=98	rank_space=487523932866731766328239100800	pm1_rank_space=487523932866731766328239100800	set_bits=129	candidates=110	message_len=1776	position_hints=0
+33	SRC	level=1	tag=logical	D=2048	digits=57546368	live=57546368	committed_len=Some(67108864)	ring=Some(2048)	bit_width=3
+34	PROBE	level=1	nonce=0	terminal=0	D=2048	masks=110	positions_per_block=256	num_digits=1	log_basis=3	z_len=524288
+35	ACCEPTPLAN	level=1	neg=2184	pos=1911	l2_cap=None	chunks=0
+36	KEPT	level=1	nonce=0	terminal=0
+37	MSG	level=1	nonce=0	ring_d=128	pm1=31	pm2=0	count=110	rejection=0	candidate_bits=129	rank_bits=98	rank_space=487523932866731766328239100800	pm1_rank_space=487523932866731766328239100800	set_bits=129	candidates=110	message_len=1776	position_hints=0
+38	TFIELD	level=1	group=0	D_A=2048	D_B=256	blocks=110	a_rows=1	depth_outer=8	log_basis_outer=4
+39	GROUP	level=1	group=0	d_a=2048	d_b=256	d_d=256	positions_per_block=256	live_blocks=110	digits_inner=1	log_basis_inner=3	digits_fold=3	digits_open=8	log_basis_open=4	digits_outer=8	log_basis_outer=4	a_rows=1	e_stride=256	e_planes=1760	t_stride=256	t_planes=7040
+40	LAYOUT	level=1	live=3908608	tail=3825664..3908608	mode=QuotientLift	commit_ring=128	witness_log_basis=4	quotient_depth=Some(8)
+41	UNIT	level=1	group=0	chunk=0	z=0..1572864	e=1572864..2023424	t=2023424..3825664
+42	RROW	level=1	row=0	range=3825664..3829760
+43	RROW	level=1	row=1	range=3829760..3846144
+44	RROW	level=1	row=2	range=3846144..3848192
+45	RROW	level=1	row=3	range=3848192..3850240
+46	RROW	level=1	row=4	range=3850240..3852288
+47	RROW	level=1	row=5	range=3852288..3854336
+48	RROW	level=1	row=6	range=3854336..3856384
+49	RROW	level=1	row=7	range=3897344..3898368
+50	RROW	level=1	row=8	range=3898368..3899392
+51	RROW	level=1	row=9	range=3907584..3908096
+52	RROW	level=1	row=10	range=3908096..3908608
+53	COMPF	level=1	map=0	group=0	range=3856384..3889152
+54	COMPH	level=1	map=0	range=3889152..3897344
+55	COMPF	level=1	map=1	group=0	range=3899392..3903488
+56	COMPH	level=1	map=1	range=3903488..3907584
+57	NEGBIN	level=1	range=3856384..3897344
+58	NEGBIN	level=1	range=3899392..3907584
+59	EFIELD	level=1	D=128	rings=30	role_subcolumns=1	depth_open=8	log_basis=4
+60	ATTEMPT	level=2	nonce=0	terminal=0
+61	MSG	level=2	nonce=0	ring_d=128	pm1=31	pm2=0	count=30	rejection=0	candidate_bits=129	rank_bits=98	rank_space=487523932866731766328239100800	pm1_rank_space=487523932866731766328239100800	set_bits=129	candidates=30	message_len=488	position_hints=0
+62	SRC	level=2	tag=committed	D=128	digits=3908608	live=3908608	committed_len=Some(4194304)	ring=Some(128)	bit_width=5
+63	SRC	level=2	tag=logical	D=128	digits=3908608	live=3908608	committed_len=Some(4194304)	ring=Some(128)	bit_width=4
+64	PROBE	level=2	nonce=0	terminal=0	D=128	masks=30	positions_per_block=1024	num_digits=1	log_basis=4	z_len=131072
+65	ACCEPTPLAN	level=2	neg=2184	pos=1911	l2_cap=None	chunks=0
+66	KEPT	level=2	nonce=0	terminal=0
+67	MSG	level=2	nonce=0	ring_d=128	pm1=31	pm2=0	count=30	rejection=0	candidate_bits=129	rank_bits=98	rank_space=487523932866731766328239100800	pm1_rank_space=487523932866731766328239100800	set_bits=129	candidates=30	message_len=488	position_hints=0
+68	TFIELD	level=2	group=0	D_A=128	D_B=128	blocks=30	a_rows=10	depth_outer=8	log_basis_outer=4
+69	GROUP	level=2	group=0	d_a=128	d_b=128	d_d=128	positions_per_block=1024	live_blocks=30	digits_inner=1	log_basis_inner=4	digits_fold=3	digits_open=8	log_basis_open=4	digits_outer=8	log_basis_outer=4	a_rows=10	e_stride=128	e_planes=240	t_stride=128	t_planes=2400
+70	LAYOUT	level=2	live=755712	tail=731136..755712	mode=ReducedEvaluation	commit_ring=128	witness_log_basis=4	quotient_depth=None
+71	UNIT	level=2	group=0	chunk=0	z=0..393216	e=393216..423936	t=423936..731136
+72	COMPF	level=2	map=0	group=0	range=731136..739328
+73	COMPH	level=2	map=0	range=739328..747520
+74	COMPF	level=2	map=1	group=0	range=747520..751616
+75	COMPH	level=2	map=1	range=751616..755712
+76	NEGBIN	level=2	range=731136..747520
+77	NEGBIN	level=2	range=747520..755712
+78	EFIELD	level=2	D=128	rings=12	role_subcolumns=1	depth_open=7	log_basis=5
+79	ATTEMPT	level=3	nonce=0	terminal=0
+80	MSG	level=3	nonce=0	ring_d=128	pm1=31	pm2=0	count=12	rejection=0	candidate_bits=129	rank_bits=98	rank_space=487523932866731766328239100800	pm1_rank_space=487523932866731766328239100800	set_bits=129	candidates=12	message_len=200	position_hints=0
+81	SRC	level=3	tag=committed	D=128	digits=755712	live=755712	committed_len=Some(1048576)	ring=Some(128)	bit_width=5
+82	SRC	level=3	tag=logical	D=128	digits=755712	live=755712	committed_len=Some(1048576)	ring=Some(128)	bit_width=4
+83	PROBE	level=3	nonce=0	terminal=0	D=128	masks=12	positions_per_block=512	num_digits=1	log_basis=4	z_len=65536
+84	ACCEPTPLAN	level=3	neg=528	pos=495	l2_cap=None	chunks=0
+85	KEPT	level=3	nonce=0	terminal=0
+86	MSG	level=3	nonce=0	ring_d=128	pm1=31	pm2=0	count=12	rejection=0	candidate_bits=129	rank_bits=98	rank_space=487523932866731766328239100800	pm1_rank_space=487523932866731766328239100800	set_bits=129	candidates=12	message_len=200	position_hints=0
+87	TFIELD	level=3	group=0	D_A=128	D_B=128	blocks=12	a_rows=8	depth_outer=7	log_basis_outer=5
+88	GROUP	level=3	group=0	d_a=128	d_b=128	d_d=128	positions_per_block=512	live_blocks=12	digits_inner=1	log_basis_inner=4	digits_fold=2	digits_open=7	log_basis_open=5	digits_outer=7	log_basis_outer=5	a_rows=8	e_stride=128	e_planes=84	t_stride=128	t_planes=672
+89	LAYOUT	level=3	live=252416	tail=227840..252416	mode=ReducedEvaluation	commit_ring=128	witness_log_basis=5	quotient_depth=None
+90	UNIT	level=3	group=0	chunk=0	z=0..131072	e=131072..141824	t=141824..227840
+91	COMPF	level=3	map=0	group=0	range=227840..236032
+92	COMPH	level=3	map=0	range=236032..244224
+93	COMPF	level=3	map=1	group=0	range=244224..248320
+94	COMPH	level=3	map=1	range=248320..252416
+95	NEGBIN	level=3	range=227840..244224
+96	NEGBIN	level=3	range=244224..252416
+97	EFIELD	level=3	D=128	rings=8	role_subcolumns=1	depth_open=6	log_basis=6
+98	ATTEMPT	level=4	nonce=0	terminal=0
+99	MSG	level=4	nonce=0	ring_d=128	pm1=31	pm2=0	count=8	rejection=1	candidate_bits=130	rank_bits=99	rank_space=487523932866731766328239100800	pm1_rank_space=487523932866731766328239100800	set_bits=128	candidates=172	message_len=2800	position_hints=0
+100	SRC	level=4	tag=committed	D=128	digits=252416	live=252416	committed_len=Some(262144)	ring=Some(128)	bit_width=6
+101	SRC	level=4	tag=logical	D=128	digits=252416	live=252416	committed_len=Some(262144)	ring=Some(128)	bit_width=5
+102	PROBE	level=4	nonce=0	terminal=0	D=128	masks=8	positions_per_block=256	num_digits=1	log_basis=5	z_len=32768
+103	ACCEPTPLAN	level=4	neg=2080	pos=2015	l2_cap=Some(776026197)	chunks=0
+104	KEPT	level=4	nonce=0	terminal=0
+105	MSG	level=4	nonce=0	ring_d=128	pm1=31	pm2=0	count=8	rejection=1	candidate_bits=130	rank_bits=99	rank_space=487523932866731766328239100800	pm1_rank_space=487523932866731766328239100800	set_bits=128	candidates=172	message_len=2800	position_hints=0
+106	TFIELD	level=4	group=0	D_A=128	D_B=128	blocks=8	a_rows=7	depth_outer=6	log_basis_outer=6
+107	GROUP	level=4	group=0	d_a=128	d_b=128	d_d=128	positions_per_block=256	live_blocks=8	digits_inner=1	log_basis_inner=5	digits_fold=2	digits_open=6	log_basis_open=6	digits_outer=6	log_basis_outer=6	a_rows=7	e_stride=128	e_planes=48	t_stride=128	t_planes=336
+108	LAYOUT	level=4	live=114688	tail=114688..114688	mode=ReducedEvaluation	commit_ring=128	witness_log_basis=6	quotient_depth=None
+109	UNIT	level=4	group=0	chunk=0	z=0..65536	e=65536..71680	t=71680..114688
+110	EFIELD	level=4	D=128	rings=7	role_subcolumns=1	depth_open=6	log_basis=6
+111	ATTEMPT	level=5	nonce=0	terminal=0
+112	MSG	level=5	nonce=0	ring_d=128	pm1=31	pm2=0	count=7	rejection=1	candidate_bits=130	rank_bits=99	rank_space=487523932866731766328239100800	pm1_rank_space=487523932866731766328239100800	set_bits=128	candidates=165	message_len=2688	position_hints=0
+113	SRC	level=5	tag=committed	D=128	digits=114688	live=114688	committed_len=Some(131072)	ring=Some(128)	bit_width=7
+114	SRC	level=5	tag=logical	D=128	digits=114688	live=114688	committed_len=Some(131072)	ring=Some(128)	bit_width=6
+115	PROBE	level=5	nonce=0	terminal=0	D=128	masks=7	positions_per_block=128	num_digits=1	log_basis=6	z_len=16384
+116	ACCEPTPLAN	level=5	neg=2080	pos=2015	l2_cap=Some(1457283367)	chunks=0
+117	KEPT	level=5	nonce=0	terminal=0
+118	MSG	level=5	nonce=0	ring_d=128	pm1=31	pm2=0	count=7	rejection=1	candidate_bits=130	rank_bits=99	rank_space=487523932866731766328239100800	pm1_rank_space=487523932866731766328239100800	set_bits=128	candidates=165	message_len=2688	position_hints=0
+119	TFIELD	level=5	group=0	D_A=128	D_B=128	blocks=7	a_rows=8	depth_outer=6	log_basis_outer=6
+120	GROUP	level=5	group=0	d_a=128	d_b=128	d_d=128	positions_per_block=128	live_blocks=7	digits_inner=1	log_basis_inner=6	digits_fold=2	digits_open=6	log_basis_open=6	digits_outer=6	log_basis_outer=6	a_rows=8	e_stride=128	e_planes=42	t_stride=128	t_planes=336
+121	LAYOUT	level=5	live=81152	tail=81152..81152	mode=ReducedEvaluation	commit_ring=128	witness_log_basis=6	quotient_depth=None
+122	UNIT	level=5	group=0	chunk=0	z=0..32768	e=32768..38144	t=38144..81152
+123	ATTEMPT	level=6	nonce=0	terminal=1
+124	MSG	level=6	nonce=0	ring_d=128	pm1=31	pm2=0	count=5	rejection=1	candidate_bits=130	rank_bits=99	rank_space=487523932866731766328239100800	pm1_rank_space=487523932866731766328239100800	set_bits=128	candidates=151	message_len=2456	position_hints=0
+125	SRC	level=6	tag=committed	D=128	digits=81152	live=81152	committed_len=Some(131072)	ring=Some(128)	bit_width=7
+126	SRC	level=6	tag=logical	D=128	digits=81152	live=81152	committed_len=Some(131072)	ring=Some(128)	bit_width=6
+127	PROBE	level=6	nonce=0	terminal=1	D=128	masks=5	positions_per_block=128	num_digits=1	log_basis=6	z_len=16384
+128	KEPT	level=6	nonce=0	terminal=1	linf_cap=None	l2_cap=Some(1135350370)	z_coords=16384	rice_low_bits=8	payload_bytes=24576
+129	MSG	level=6	nonce=0	ring_d=128	pm1=31	pm2=0	count=5	rejection=1	candidate_bits=130	rank_bits=99	rank_space=487523932866731766328239100800	pm1_rank_space=487523932866731766328239100800	set_bits=128	candidates=151	message_len=2456	position_hints=0
+130	TERMINALPAYLOAD	bytes=20677	rice_low_bits=8	zigzag_width=16	budget=24576	values=16384
+131	DECODEZ	caller_level=6	payload_len=20677	z_coords=16384	z_linf_cap=None	z_rice_low_bits=8	z_payload_bytes=24576

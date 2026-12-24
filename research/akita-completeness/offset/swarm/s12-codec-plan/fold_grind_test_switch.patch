@@ -1,0 +1,21 @@
+diff --git a/crates/akita-prover/src/protocol/fold_grind.rs b/crates/akita-prover/src/protocol/fold_grind.rs
+index c441af14..69b36061 100644
+--- a/crates/akita-prover/src/protocol/fold_grind.rs
++++ b/crates/akita-prover/src/protocol/fold_grind.rs
+@@ -192,8 +192,15 @@ fn first_jointly_accepted_nonce<T>(
+     max_grind_attempts: u32,
+     mut probe: impl FnMut(u32) -> Result<Option<T>, AkitaError>,
+ ) -> Result<(u32, T), AkitaError> {
+-    for nonce in 0..max_grind_attempts {
++    let s12_first_nonce: u32 = std::env::var("S12_FIRST_NONCE")
++        .ok()
++        .and_then(|v| v.parse().ok())
++        .unwrap_or(0);
++    for nonce in s12_first_nonce..max_grind_attempts {
+         if let Some(value) = probe(nonce)? {
++            if std::env::var_os("S12_LOG_NONCE").is_some() {
++                eprintln!("s12_kept_nonce\t{nonce}\tfirst_tried={s12_first_nonce}");
++            }
+             return Ok((nonce, value));
+         }
+     }

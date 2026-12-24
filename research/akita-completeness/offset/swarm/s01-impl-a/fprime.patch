@@ -1,0 +1,2290 @@
+diff --git a/Cargo.lock b/Cargo.lock
+index 5096ea7b..328abb0f 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -259,6 +259,7 @@ dependencies = [
+  "jolt-field",
+  "jolt-transcript",
+  "sha3",
++ "shake",
+  "spongefish",
+ ]
+ 
+diff --git a/crates/akita-cpu-backend/src/opaque/fold.rs b/crates/akita-cpu-backend/src/opaque/fold.rs
+index e309817f..d0d82bfd 100644
+--- a/crates/akita-cpu-backend/src/opaque/fold.rs
++++ b/crates/akita-cpu-backend/src/opaque/fold.rs
+@@ -35,6 +35,7 @@ pub struct CpuAcceptedFold<F: Field> {
+     challenges: akita_challenges::Challenges,
+     manifest: AcceptedFoldManifest,
+     binding: crate::opaque::OperationBinding,
++    response_offsets: Option<akita_types::ResponseOffsets>,
+     _field: PhantomData<F>,
+ }
+ 
+@@ -225,6 +226,12 @@ impl<F: Field> CpuAcceptedFold<F> {
+                     ))
+                 })?,
+         };
++        let shifted = self
++            .response_offsets
++            .as_ref()
++            .map(|offsets| shifted_response(centered, offsets))
++            .transpose()?;
++        let centered = shifted.as_deref().unwrap_or(centered);
+         let (rows, remainder) = centered.as_chunks::<D>();
+         if !remainder.is_empty() {
+             return Err(AkitaError::Internal(format!(
+@@ -410,13 +417,44 @@ where
+     }
+ }
+ 
++/// `y = z + o`, the vector whose balanced digits the fold commits
++/// (`offset/soundness-final.md` E2).
++fn shifted_response(
++    centered: &[i32],
++    offsets: &akita_types::ResponseOffsets,
++) -> Result<Vec<i32>, AkitaError> {
++    if centered.len() != offsets.values().len() {
++        return Err(AkitaError::InvalidSize {
++            expected: offsets.values().len(),
++            actual: centered.len(),
++        });
++    }
++    centered
++        .iter()
++        .zip(offsets.values())
++        .map(|(value, offset)| {
++            value.checked_add(*offset).ok_or_else(|| {
++                AkitaError::InvalidInput("shifted fold response overflows".into())
++            })
++        })
++        .collect()
++}
++
+ fn admit_fold_response(
+     witness: &DecomposeFoldWitness,
+     plan: &ValidatedFoldProbePlan<'_>,
+     observed_l2_sq: &mut Option<u128>,
+ ) -> Result<bool, AkitaError> {
+     let acceptance = plan.acceptance();
+-    let (min, max) = witness.centered_signed_extrema();
++    let (min, max) = match plan.response_offsets() {
++        None => witness.centered_signed_extrema(),
++        Some(offsets) => {
++            let shifted = shifted_response(witness.centered_coeffs_flat(), offsets)?;
++            shifted
++                .iter()
++                .fold((0, 0), |(min, max), value| (min.min(*value), max.max(*value)))
++        }
++    };
+     if (min < 0 && u128::from(min.unsigned_abs()) > acceptance.digit_negative_abs_bound())
+         || (max > 0 && u128::from(max.unsigned_abs()) > acceptance.digit_positive_bound())
+     {
+@@ -605,6 +643,7 @@ where
+                 num_chunks,
+             },
+             binding: crate::opaque::OperationBinding::unbound(),
++            response_offsets: plan.response_offsets().cloned(),
+             _field: PhantomData,
+         })
+     }
+@@ -640,6 +679,7 @@ where
+                 num_chunks,
+             },
+             binding: crate::opaque::OperationBinding::unbound(),
++            response_offsets: None,
+             _field: PhantomData,
+         }
+     }
+diff --git a/crates/akita-cpu-backend/src/opaque/mod.rs b/crates/akita-cpu-backend/src/opaque/mod.rs
+index 523e8cbb..cedc35df 100644
+--- a/crates/akita-cpu-backend/src/opaque/mod.rs
++++ b/crates/akita-cpu-backend/src/opaque/mod.rs
+@@ -423,7 +423,10 @@ where
+             if plan.digit_range() != expected.digit_range_plan()
+                 || plan.domain() != expected.digit_witness_domain()
+                 || plan.witness_len() != expected.witness_layout().live_coeff_len()
+-                || plan.physical() != akita_types::PhysicalResponsePlan::new(level, expected)?
++                || plan
++                    .physical()
++                    .map(|plan| plan.without_response_offsets())
++                    != akita_types::PhysicalResponsePlan::new(level, expected)?
+             {
+                 return Err(AkitaError::InvalidInput(
+                     "Stage 1 policy differs from the retained relation computation".into(),
+@@ -569,8 +572,10 @@ where
+             };
+             if plan.relation().relation_plan != expected.as_ref()
+                 || plan.relation().parameters != parameters
+-                || plan.physical_l2().map(|request| request.plan)
+-                    != akita_types::PhysicalResponsePlan::new(parameters, expected)?.as_ref()
++                || plan
++                    .physical_l2()
++                    .map(|request| request.plan.without_response_offsets())
++                    != akita_types::PhysicalResponsePlan::new(parameters, expected)?
+             {
+                 return Err(AkitaError::InvalidInput(
+                     "Stage 2 policy differs from the retained relation computation".into(),
+diff --git a/crates/akita-cpu-backend/src/opaque/recursive/witness/stage_sessions.rs b/crates/akita-cpu-backend/src/opaque/recursive/witness/stage_sessions.rs
+index 2ada1353..244b8761 100644
+--- a/crates/akita-cpu-backend/src/opaque/recursive/witness/stage_sessions.rs
++++ b/crates/akita-cpu-backend/src/opaque/recursive/witness/stage_sessions.rs
+@@ -376,8 +376,16 @@ where
+             })
+             .transpose()?;
+         lap("additional");
+-        let relation_linear_claim =
+-            plan.relation_claim() + plan.physical_l2_claim() + plan.linear_opening_claim();
++        let response_shift = weights
++            .response_shift
++            .map(|(weights, offsets)| relation_range_image::ResponseShiftTerm::new(weights, offsets))
++            .transpose()?;
++        let relation_linear_claim = plan.relation_claim()
++            + plan.physical_l2_claim()
++            + plan.linear_opening_claim()
++            - response_shift
++                .as_ref()
++                .map_or_else(E::zero, relation_range_image::ResponseShiftTerm::input_claim);
+         let relation_weights = match weights.ordinary {
+             crate::opaque::RelationWeightDescription::QuotientFactored(weights) => {
+                 relation_range_image::RelationWeightOracle::QuotientFactored(weights)
+@@ -462,6 +470,10 @@ where
+             additional,
+             metal_kernels,
+         )?;
++        let prover = match response_shift {
++            Some(term) => prover.with_response_shift(term),
++            None => prover,
++        };
+         lap("prefix");
+         let claim = akita_sumcheck::SumcheckInstanceProver::input_claim(&prover);
+         Ok(Self {
+diff --git a/crates/akita-cpu-backend/src/opaque/relation_weights/stage2.rs b/crates/akita-cpu-backend/src/opaque/relation_weights/stage2.rs
+index 5bcf02cf..d846ab0b 100644
+--- a/crates/akita-cpu-backend/src/opaque/relation_weights/stage2.rs
++++ b/crates/akita-cpu-backend/src/opaque/relation_weights/stage2.rs
+@@ -11,6 +11,10 @@ pub(crate) struct CompiledStage2Weights<E: Field> {
+     pub ordinary: RelationWeightDescription<E>,
+     pub linear: Vec<(usize, E)>,
+     pub binary_intervals: Vec<Range<usize>>,
++    /// `(m_τ, ū)` of (125'), `offset/soundness-final.md` E4: the relation and
++    /// compression weights before the norm binding joins them, and the
++    /// response offsets placed on the low response digit cells.
++    pub response_shift: Option<(Vec<E>, Vec<E>)>,
+ }
+ 
+ impl<E: Field> CompiledStage2Weights<E> {
+@@ -287,15 +291,31 @@ where
+         }
+         Vec::new()
+     };
++    let response_shift = match (instance.response_offsets(), &ordinary) {
++        (None, _) => None,
++        (Some(offsets), RelationWeightDescription::ReducedEvaluations { evaluations, .. }) => {
++            let placement = request.relation_plan.response_low_plane_placement(parameters)?;
++            Some((
++                evaluations.clone(),
++                offsets.placed_table(evaluations.len(), placement)?,
++            ))
++        }
++        (Some(_), RelationWeightDescription::QuotientFactored(_)) => {
++            return Err(AkitaError::Internal(
++                "response offsets need the reduced relation weights".into(),
++            ));
++        }
++    };
+     let mut compiled = CompiledStage2Weights {
+         response_norm: None,
+         ordinary,
+         linear,
+         binary_intervals,
++        response_shift,
+     };
+     if let Some(norm) = plan.physical_l2() {
+-        if akita_types::PhysicalResponsePlan::new(parameters, request.relation_plan)?.as_ref()
+-            != Some(norm.plan)
++        if akita_types::PhysicalResponsePlan::new(parameters, request.relation_plan)?
++            != Some(norm.plan.without_response_offsets())
+         {
+             return Err(AkitaError::Internal(
+                 "physical L2 request differs from its schedule".into(),
+@@ -465,6 +485,7 @@ mod tests {
+             },
+             linear: Vec::new(),
+             binary_intervals: Vec::new(),
++            response_shift: None,
+         };
+         compiled
+             .add_response_norm_weights(response_norm)
+@@ -502,6 +523,7 @@ mod tests {
+             ordinary: RelationWeightDescription::QuotientFactored(factorization),
+             linear: prior,
+             binary_intervals: Vec::new(),
++            response_shift: None,
+         };
+         compiled
+             .add_response_norm_weights(response_norm)
+@@ -519,6 +541,7 @@ mod tests {
+             },
+             linear: Vec::new(),
+             binary_intervals: Vec::new(),
++            response_shift: None,
+         };
+         assert!(matches!(
+             compiled.add_response_norm_weights(vec![extension(2); 3]),
+diff --git a/crates/akita-cpu-backend/src/opaque/sumcheck/relation_range_image/lifecycle.rs b/crates/akita-cpu-backend/src/opaque/sumcheck/relation_range_image/lifecycle.rs
+index 7ceb7686..5a333d6c 100644
+--- a/crates/akita-cpu-backend/src/opaque/sumcheck/relation_range_image/lifecycle.rs
++++ b/crates/akita-cpu-backend/src/opaque/sumcheck/relation_range_image/lifecycle.rs
+@@ -230,6 +230,7 @@ impl<E: Field + Ring + Unreduced> RelationRangeImageProver<E> {
+             input_claim,
+             split_eq,
+             additional_relation_terms,
++            response_shift: None,
+             linear_terms,
+             live_lane_count,
+             lane_bits,
+@@ -243,6 +244,15 @@ impl<E: Field + Ring + Unreduced> RelationRangeImageProver<E> {
+         Ok(Self { phase, state })
+     }
+ 
++    /// Add the response-offset term to a prover built for the claim of the
++    /// remaining terms. Call before the first round.
++    #[must_use]
++    pub(crate) fn with_response_shift(mut self, term: ResponseShiftTerm<E>) -> Self {
++        self.state.input_claim += term.input_claim();
++        self.state.response_shift = Some(term);
++        self
++    }
++
+     /// Return the fully folded witness evaluation after the final round.
+     ///
+     /// Returns an internal error unless the folded suffix contains one field element.
+@@ -305,7 +315,12 @@ impl<E: Field + Ring + Unreduced> RelationRangeImageProver<E> {
+             .additional_relation_terms
+             .as_ref()
+             .map_or(Ok(E::zero()), |terms| terms.final_claim(witness))?;
+-        Ok(virtual_claim + witness * relation_weight + additional)
++        let response_shift = self
++            .state
++            .response_shift
++            .as_ref()
++            .map_or(Ok(E::zero()), ResponseShiftTerm::final_claim)?;
++        Ok(virtual_claim + witness * relation_weight + additional + response_shift)
+     }
+ 
+     pub(super) fn additional_round_message(&self) -> Option<RoundMessage<E>> {
+diff --git a/crates/akita-cpu-backend/src/opaque/sumcheck/relation_range_image/mod.rs b/crates/akita-cpu-backend/src/opaque/sumcheck/relation_range_image/mod.rs
+index 237251b3..399a46df 100644
+--- a/crates/akita-cpu-backend/src/opaque/sumcheck/relation_range_image/mod.rs
++++ b/crates/akita-cpu-backend/src/opaque/sumcheck/relation_range_image/mod.rs
+@@ -356,6 +356,7 @@ struct RelationRoundState<E: Field> {
+     split_eq: GruenSplitEq<E>,
+ 
+     additional_relation_terms: Option<AdditionalRelationTerms<E>>,
++    response_shift: Option<ResponseShiftTerm<E>>,
+     linear_terms: PreparedProverLinearTerms<E>,
+     live_lane_count: usize,
+     lane_bits: usize,
+@@ -368,6 +369,7 @@ struct RelationRoundState<E: Field> {
+ }
+ 
+ mod additional_terms;
++mod response_shift;
+ mod coefficient_packing_terms;
+ mod coefficient_prefix;
+ mod coefficient_round_fold;
+@@ -387,6 +389,7 @@ mod weight_oracle;
+ mod wide_mass;
+ 
+ pub(crate) use additional_terms::AdditionalRelationTerms;
++pub(crate) use response_shift::ResponseShiftTerm;
+ pub(crate) use coefficient_packing_terms::prepare_coefficient_packing_linear_terms;
+ #[allow(unused_imports)]
+ pub(crate) use evaluation_trace::{build_evaluation_trace_weights, PreparedProverLinearTerms};
+diff --git a/crates/akita-cpu-backend/src/opaque/sumcheck/relation_range_image/response_shift.rs b/crates/akita-cpu-backend/src/opaque/sumcheck/relation_range_image/response_shift.rs
+new file mode 100644
+index 00000000..6ae9e1e7
+--- /dev/null
++++ b/crates/akita-cpu-backend/src/opaque/sumcheck/relation_range_image/response_shift.rs
+@@ -0,0 +1,111 @@
++//! The response-offset term `−m_τ·ū` of the Stage-2 polynomial (125'),
++//! `offset/soundness-final.md` E4, realization (b).
++
++use super::RoundMessage;
++use akita_error::AkitaError;
++use jolt_field::solinas::parallel::*;
++use jolt_field::{Field, Fold};
++
++/// `−Σ_x m_τ(x)·ū(x)` as a sumcheck addend: the relation and compression
++/// weights `m_τ` before the norm binding is merged into them, and the public
++/// table `ū` holding `o_u` at the low response digit cell of coefficient `u`.
++pub(crate) struct ResponseShiftTerm<E: Field> {
++    weights: Vec<E>,
++    offsets: Vec<E>,
++}
++
++impl<E: Field> ResponseShiftTerm<E> {
++    pub(crate) fn new(weights: Vec<E>, offsets: Vec<E>) -> Result<Self, AkitaError> {
++        if weights.len() != offsets.len() || !weights.len().is_power_of_two() {
++            return Err(AkitaError::Internal(
++                "response shift tables differ from the Stage 2 domain".into(),
++            ));
++        }
++        Ok(Self { weights, offsets })
++    }
++
++    pub(crate) fn input_claim(&self) -> E {
++        -cfg_iter!(self.weights)
++            .zip(cfg_iter!(self.offsets))
++            .map(|(weight, offset)| *weight * *offset)
++            .sum::<E>()
++    }
++
++    pub(super) fn round_message(&self) -> RoundMessage<E> {
++        let at_one = cfg_chunks!(self.weights, 2)
++            .zip(cfg_chunks!(self.offsets, 2))
++            .map(|(weight, offset)| weight[1] * offset[1])
++            .sum::<E>();
++        let quadratic = cfg_chunks!(self.weights, 2)
++            .zip(cfg_chunks!(self.offsets, 2))
++            .map(|(weight, offset)| (weight[1] - weight[0]) * (offset[1] - offset[0]))
++            .sum::<E>();
++        RoundMessage {
++            at_one: -at_one,
++            quadratic: -quadratic,
++            cubic: E::zero(),
++        }
++    }
++
++    pub(super) fn bind(&mut self, challenge: E)
++    where
++        E: Fold,
++    {
++        akita_sumcheck::fold_evals_in_place(&mut self.weights, challenge);
++        akita_sumcheck::fold_evals_in_place(&mut self.offsets, challenge);
++    }
++
++    pub(super) fn final_claim(&self) -> Result<E, AkitaError> {
++        match (self.weights.as_slice(), self.offsets.as_slice()) {
++            ([weight], [offset]) => Ok(-(*weight * *offset)),
++            _ => Err(AkitaError::Internal(
++                "response shift tables are not fully folded".into(),
++            )),
++        }
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use jolt_field::{ExtField, FpExt4, Prime32Offset99, Ring, Zero};
++
++    type F = Prime32Offset99;
++    type E = FpExt4<F>;
++
++    fn element(seed: u64) -> E {
++        E::from_base_fn(|coordinate| F::from_u64(seed * 31 + 7 * coordinate as u64 + 1))
++    }
++
++    #[test]
++    fn rounds_reduce_the_claim_to_the_folded_product() {
++        let weights: Vec<E> = (0..8).map(element).collect();
++        let offsets: Vec<E> = (0..8).map(|i| E::from_i64(3 - i)).collect();
++        let mut term = ResponseShiftTerm::new(weights.clone(), offsets.clone()).unwrap();
++        let mut claim = term.input_claim();
++        assert_eq!(
++            claim,
++            -weights
++                .iter()
++                .zip(&offsets)
++                .fold(E::zero(), |sum, (weight, offset)| sum + *weight * *offset)
++        );
++        for round in 0..3 {
++            let at_two = -term
++                .weights
++                .chunks(2)
++                .zip(term.offsets.chunks(2))
++                .fold(E::zero(), |sum, (weight, offset)| {
++                    let weight = weight[1] + weight[1] - weight[0];
++                    let offset = offset[1] + offset[1] - offset[0];
++                    sum + weight * offset
++                });
++            let polynomial = term.round_message().into_polynomial(claim);
++            assert_eq!(polynomial.evaluate(E::from_u64(2)), at_two);
++            let challenge = element(100 + round);
++            claim = polynomial.evaluate(challenge);
++            term.bind(challenge);
++        }
++        assert_eq!(term.final_claim().unwrap(), claim);
++    }
++}
+diff --git a/crates/akita-cpu-backend/src/opaque/sumcheck/relation_range_image/round_flow.rs b/crates/akita-cpu-backend/src/opaque/sumcheck/relation_range_image/round_flow.rs
+index 022864ea..0f020b45 100644
+--- a/crates/akita-cpu-backend/src/opaque/sumcheck/relation_range_image/round_flow.rs
++++ b/crates/akita-cpu-backend/src/opaque/sumcheck/relation_range_image/round_flow.rs
+@@ -273,6 +273,9 @@ impl<E: Field + Ring + Unreduced + Fold> SumcheckInstanceProver<E> for RelationR
+         if let Some(additional) = self.additional_round_message() {
+             message.add_assign(additional);
+         }
++        if let Some(shift) = &self.state.response_shift {
++            message.add_assign(shift.round_message());
++        }
+         let polynomial = message.into_polynomial(previous_claim);
+         #[cfg(debug_assertions)]
+         if let Some(at_zero) = self.debug_dense_round_at_zero() {
+@@ -290,6 +293,9 @@ impl<E: Field + Ring + Unreduced + Fold> SumcheckInstanceProver<E> for RelationR
+         if let Some(additional) = &mut self.state.additional_relation_terms {
+             additional.bind(r);
+         }
++        if let Some(shift) = &mut self.state.response_shift {
++            shift.bind(r);
++        }
+         if let Some(prev_norm_poly) = self.state.prev_norm_poly.take() {
+             self.state.prev_norm_claim = prev_norm_poly.evaluate(r);
+         }
+diff --git a/crates/akita-pcs/examples/fprime_e2e.rs b/crates/akita-pcs/examples/fprime_e2e.rs
+new file mode 100644
+index 00000000..f9d7ab5f
+--- /dev/null
++++ b/crates/akita-pcs/examples/fprime_e2e.rs
+@@ -0,0 +1,175 @@
++#![allow(missing_docs)]
++
++#[path = "support/workspace_schedules.rs"]
++mod workspace_schedules;
++use workspace_schedules::load_workspace_scheme;
++
++use akita_config::proof_optimized::fp32;
++use akita_cpu_backend::{CpuBackend, DensePoly, GroupContext};
++use akita_params::BasisMode;
++use akita_prover::SelectedProverOpeningData;
++use akita_types::{GroupBatchStatement, OpeningClaims, PolynomialGroupClaims};
++use jolt_field::{CanonicalEncoding, ExtField};
++use std::sync::Arc;
++use std::time::Instant;
++
++type Config = fp32::Dense;
++type F = fp32::Field;
++type E = fp32::ExtensionField;
++
++const DOMAIN: &[u8] = b"fprime-e2e";
++const Q: u64 = 4_294_967_197;
++
++fn splitmix64(mut value: u64) -> u64 {
++    value = value.wrapping_add(0x9e37_79b9_7f4a_7c15);
++    value = (value ^ (value >> 30)).wrapping_mul(0xbf58_476d_1ce4_e5b9);
++    value = (value ^ (value >> 27)).wrapping_mul(0x94d0_49bb_1331_11eb);
++    value ^ (value >> 31)
++}
++
++fn hash(seed: u64, x: u64) -> u64 {
++    splitmix64(splitmix64(seed.wrapping_mul(0x9e37_79b9_7f4a_7c15) ^ 0x5bad_1234) ^ x)
++}
++
++fn base128_value(digits: &[i64; 5]) -> u64 {
++    let value = digits.iter().rev().fold(0i64, |acc, &digit| acc * 128 + digit);
++    value.rem_euclid(Q as i64) as u64
++}
++
++/// `offset/runs/instrument.patch` generators `dig(64,1)` and `ext(1)`.
++fn structured_value(kind: &str, index: u64) -> u64 {
++    match kind {
++        "random" => hash(1, index) % Q,
++        "zero" => 0,
++        "dig64" => {
++            let mut h = hash(1, index);
++            let mut digits = [0i64; 5];
++            for slot in digits.iter_mut().take(4) {
++                *slot = 64 * ((h % 2) as i64 - 1);
++                h = splitmix64(h);
++            }
++            base128_value(&digits)
++        }
++        "ext" => {
++            let h = hash(1, index);
++            let mut digits = [0i64; 5];
++            for (j, slot) in digits.iter_mut().enumerate() {
++                let high = (h >> j) & 1 == 1;
++                *slot = match (j, high) {
++                    (4, false) => -8,
++                    (4, true) => 7,
++                    (_, false) => -64,
++                    (_, true) => 63,
++                };
++            }
++            base128_value(&digits)
++        }
++        other => panic!("unknown FPRIME_INPUT {other}"),
++    }
++}
++
++fn main() -> Result<(), Box<dyn std::error::Error>> {
++    let nv: usize = std::env::var("FPRIME_NUM_VARS")
++        .ok()
++        .and_then(|s| s.parse().ok())
++        .unwrap_or(30);
++    let kind = std::env::var("FPRIME_INPUT").unwrap_or_else(|_| "random".into());
++    let tamper_stride: usize = std::env::var("FPRIME_TAMPER_STRIDE")
++        .ok()
++        .and_then(|s| s.parse().ok())
++        .unwrap_or(0);
++
++    let evaluations: Vec<F> = (0..(1u64 << nv))
++        .map(|index| F::from_u128_reduced(u128::from(structured_value(&kind, index))))
++        .collect();
++    let base_point: Vec<F> = (0..nv as u64)
++        .map(|i| F::from_u128_reduced(u128::from(hash(7, i) % Q)))
++        .collect();
++    let mut layer = evaluations.clone();
++    let mut active = layer.len();
++    for &x in &base_point {
++        let half = active / 2;
++        for i in 0..half {
++            let lo = layer[2 * i];
++            let hi = layer[2 * i + 1];
++            layer[i] = lo + (hi - lo) * x;
++        }
++        active = half;
++    }
++    let evaluation = E::lift_base(layer[0]);
++    drop(layer);
++    let point: Vec<E> = base_point.iter().map(|&x| E::lift_base(x)).collect();
++    let polynomial = DensePoly::from_field_evals(nv, &evaluations)?;
++    drop(evaluations);
++
++    let scheme =
++        load_workspace_scheme::<Config>(akita_params::ChunkedWitnessCfg::default_non_chunked())?;
++    let setup = scheme.setup_prover(nv, 1)?;
++    let backend = Arc::new(CpuBackend::new(setup.expanded.clone())?);
++    let source = backend.import_source(vec![polynomial])?;
++    let commit_output = backend.commit(
++        scheme.schedules(),
++        &source,
++        GroupContext::scheduler_without_precommitted_groups(),
++    )?;
++    let prover_claims = OpeningClaims::from_groups(vec![PolynomialGroupClaims::new(
++        point.clone(),
++        vec![evaluation],
++        commit_output.committed_group.clone(),
++    )?])?;
++    let prover_data = SelectedProverOpeningData::from_committed_claims::<Config>(
++        prover_claims,
++        vec![commit_output.private_handle.clone()],
++        scheme.schedules(),
++    )?;
++    let selection = prover_data.selection();
++
++    let started = Instant::now();
++    let proof = scheme.batched_prove(&setup, prover_data, &backend, DOMAIN, BasisMode::Lagrange)?;
++    println!(
++        "input={kind} num_vars={nv} proof_len_bytes={} prove_seconds={:.1}",
++        proof.len(),
++        started.elapsed().as_secs_f64()
++    );
++
++    let verifier = scheme.verifier(scheme.setup_verifier(&setup)?)?;
++    let verify = |bytes: &[u8]| {
++        let claims = OpeningClaims::from_groups(vec![PolynomialGroupClaims::new(
++            point.clone(),
++            vec![evaluation],
++            &commit_output.committed_group,
++        )?])?;
++        let statement = GroupBatchStatement::new(selection.clone(), claims)?;
++        verifier.batched_verify(
++            bytes,
++            DOMAIN,
++            statement,
++            BasisMode::Lagrange,
++            akita_verifier::SetupPolicy::Check(None),
++        )
++    };
++    let started = Instant::now();
++    verify(&proof)?;
++    println!("input={kind} verified=true verify_seconds={:.2}", started.elapsed().as_secs_f64());
++
++    if tamper_stride > 0 {
++        let mut tried = 0usize;
++        let mut accepted = Vec::new();
++        for position in (0..proof.len()).step_by(tamper_stride) {
++            let mut tampered = proof.to_vec();
++            tampered[position] ^= 1;
++            tried += 1;
++            if verify(&tampered).is_ok() {
++                accepted.push(position);
++            }
++        }
++        println!(
++            "input={kind} tamper_stride={tamper_stride} tampered_proofs={tried} accepted={} accepted_positions={accepted:?}",
++            accepted.len()
++        );
++        if !accepted.is_empty() {
++            return Err("a tampered proof verified".into());
++        }
++    }
++    Ok(())
++}
+diff --git a/crates/akita-prover/src/backend/plans/mod.rs b/crates/akita-prover/src/backend/plans/mod.rs
+index c902eb8c..1370a8fb 100644
+--- a/crates/akita-prover/src/backend/plans/mod.rs
++++ b/crates/akita-prover/src/backend/plans/mod.rs
+@@ -84,6 +84,7 @@ pub struct ValidatedFoldProbePlan<'a> {
+     log_basis: u32,
+     opening_method: akita_params::OpeningMethod,
+     acceptance: ValidatedFoldAcceptancePlan,
++    response_offsets: Option<&'a akita_types::ResponseOffsets>,
+ }
+ 
+ impl<'a> ValidatedFoldProbePlan<'a> {
+@@ -144,9 +145,44 @@ impl<'a> ValidatedFoldProbePlan<'a> {
+             log_basis,
+             opening_method,
+             acceptance,
++            response_offsets: None,
+         })
+     }
+ 
++    /// Probe the candidate `y = z + o`: the digit bounds admit `y`, the
++    /// squared-L2 cap admits `z`, and the accepted fold commits the digits of
++    /// `y` (`offset/soundness-final.md` E2, R8).
++    ///
++    /// # Errors
++    ///
++    /// Returns [`AkitaError::InvalidInput`] for a chunked response or when
++    /// the offset count differs from the response length.
++    pub fn with_response_offsets(
++        mut self,
++        offsets: Option<&'a akita_types::ResponseOffsets>,
++    ) -> Result<Self, AkitaError> {
++        if let Some(offsets) = offsets {
++            let coefficients = self
++                .num_positions_per_block
++                .checked_mul(self.num_digits)
++                .and_then(|rows| rows.checked_mul(self.ring_dimension));
++            if !matches!(self.geometry, FoldProbeGeometry::Sparse)
++                || coefficients != Some(offsets.values().len())
++            {
++                return Err(AkitaError::InvalidInput(
++                    "response offsets do not fit the fold probe".into(),
++                ));
++            }
++        }
++        self.response_offsets = offsets;
++        Ok(self)
++    }
++
++    /// The offsets `o` added to the candidate response before admission.
++    pub const fn response_offsets(&self) -> Option<&'a akita_types::ResponseOffsets> {
++        self.response_offsets
++    }
++
+     /// Full, unwindowed typed challenge batch.
+     pub const fn challenges(&self) -> &Challenges {
+         self.challenges
+diff --git a/crates/akita-prover/src/protocol/fold_grind.rs b/crates/akita-prover/src/protocol/fold_grind.rs
+index c441af14..96608b0e 100644
+--- a/crates/akita-prover/src/protocol/fold_grind.rs
++++ b/crates/akita-prover/src/protocol/fold_grind.rs
+@@ -49,6 +49,7 @@ impl<G: ?Sized> Clone for FoldGrindGroup<'_, G> {
+ pub(crate) struct FoldProbeOutput<FoldHandle> {
+     pub(crate) fold_handle: FoldHandle,
+     pub(crate) challenges: GroupFoldChallenges,
++    pub(crate) response_offsets: Option<akita_types::ResponseOffsets>,
+     pub(crate) diagnostics: FoldProbeDiagnostics,
+ }
+ 
+@@ -235,6 +236,7 @@ where
+             let work = {
+                 let mut preview_state = grinding.preview_fold_response(site, nonce)?;
+                 let work = preview_state.take_work()?;
++                let fold_key = preview_state.side_digest();
+                 let mut preview = PreviewFoldDraw::new(&mut preview_state);
+                 for prepared_group in groups {
+                     let group = &prepared_group.input;
+@@ -251,7 +253,38 @@ where
+                 let ranges = draws.iter().map(|(g,_)| (root_lp.witness_chunk.num_chunks > 1)
+                     .then(|| root_lp.witness_block_ranges(g.input.group_index, root_lp.witness_chunk.num_chunks)).transpose()
+                 ).collect::<Result<Vec<_>, _>>()?;
+-                let jobs = draws.iter().zip(&ranges).map(|((g,challenges),r)| {
++                let offsets = draws
++                    .iter()
++                    .map(|(g, _)| {
++                        let group = &g.input;
++                        let Some(profile) = akita_types::ResponseOffsetProfile::for_fold(root_lp)
++                        else {
++                            return Ok(None);
++                        };
++                        let coefficient_count = group
++                            .params
++                            .num_positions_per_block()
++                            .checked_mul(group.params.num_digits_inner())
++                            .and_then(|rows| {
++                                rows.checked_mul(
++                                    group.params.inner_commit_matrix_params().ring_dimension(),
++                                )
++                            })
++                            .ok_or_else(|| {
++                                AkitaError::Internal("fold response size overflow".into())
++                            })?;
++                        let group_index = u32::try_from(group.group_index).map_err(|_| {
++                            AkitaError::Internal("fold group index exceeds u32".into())
++                        })?;
++                        Ok::<_, AkitaError>(Some(profile.derive(
++                            fold_key,
++                            level,
++                            group_index,
++                            coefficient_count,
++                        )))
++                    })
++                    .collect::<Result<Vec<_>, _>>()?;
++                let jobs = draws.iter().zip(&ranges).zip(&offsets).map(|(((g,challenges),r),o)| {
+                     let group = &g.input;
+                     let geometry = r.as_deref().map_or(FoldProbeGeometry::Sparse, |chunk_ranges| FoldProbeGeometry::SparseChunked {chunk_ranges});
+                     let plan = akita_params::dispatch_for_field!(ProtocolDispatchSlot::Role(RingRole::Inner), F,
+@@ -259,12 +292,13 @@ where
+                             ValidatedFoldProbePlan::new::<D>(challenges.ambient_a(),group.num_polynomials,group.params.num_live_blocks(),
+                                 geometry,group.params.num_positions_per_block(),group.params.num_digits_inner(),group.params.log_basis_inner(),
+                                 group.params.opening_method(),g.acceptance)
+-                        })?;
++                        })?.with_response_offsets(o.as_ref())?;
+                     Ok::<_,AkitaError>((opening_ctx.proof_context().for_group(group.group_index),group.opening,plan))
+                 }).collect::<Result<Vec<_>,_>>()?;
+                 let outcomes = opening_ctx.backend().probe_opening_batch(&jobs)?;
+                 if outcomes.len()!=draws.len() {return Err(AkitaError::Internal("fold probe batch length mismatch".into()));}
+-                for ((prepared_group,challenges),outcome) in draws.into_iter().zip(outcomes) {
++                drop(jobs);
++                for (((prepared_group,challenges),outcome),response_offsets) in draws.into_iter().zip(outcomes).zip(offsets) {
+                     let group=&prepared_group.input;
+                     let output = match outcome {
+                         FoldProbeOutcome::Rejected => return Ok(None),
+@@ -274,6 +308,7 @@ where
+                         } => FoldProbeOutput {
+                             fold_handle,
+                             challenges,
++                            response_offsets,
+                             diagnostics,
+                         },
+                     };
+diff --git a/crates/akita-prover/src/protocol/prove/fold/mod.rs b/crates/akita-prover/src/protocol/prove/fold/mod.rs
+index 25c69ed5..aea59efb 100644
+--- a/crates/akita-prover/src/protocol/prove/fold/mod.rs
++++ b/crates/akita-prover/src/protocol/prove/fold/mod.rs
+@@ -763,7 +763,7 @@ where
+     )?;
+     lap("switch");
+     let mut run_stage1 = || {
+-        prove_stage1::<F, E, _>(&consumer_ctx, grinding, fold_level, &mut rs, lp, &relation_range_image_plan)
++        prove_stage1::<F, E, _>(&consumer_ctx, grinding, fold_level, &mut rs, lp, &relation_range_image_plan, instance.response_offsets())
+     };
+     let (stage1, packing_events) = match &opening_semantics {
+         OpeningFamily::SubringCoefficientPacking(batch)
+diff --git a/crates/akita-prover/src/protocol/prove/fold/sumcheck.rs b/crates/akita-prover/src/protocol/prove/fold/sumcheck.rs
+index b8366dd0..e2e06bae 100644
+--- a/crates/akita-prover/src/protocol/prove/fold/sumcheck.rs
++++ b/crates/akita-prover/src/protocol/prove/fold/sumcheck.rs
+@@ -161,6 +161,7 @@ pub(super) fn prove_stage1<F, E, B>(
+     rs: &mut RingSwitchOutput<E, B::RelationHandle>,
+     lp: &CommittedGroupParams,
+     plan: &RelationRangeImagePlan,
++    response_offsets: Option<&akita_types::ResponseOffsets>,
+ ) -> Result<Stage1ProveOutput<E>, AkitaError>
+ where
+     F: Field + CanonicalEncoding + akita_serialization::AkitaSerialize + Send + Sync + 'static,
+@@ -195,7 +196,10 @@ where
+         digit_range_equality_col_bits,
+         rs.digit_range_equality_low_variable_count,
+     )?;
+-    let physical_plan = PhysicalResponsePlan::new(lp, plan)?;
++    let physical_plan = match (PhysicalResponsePlan::new(lp, plan)?, response_offsets) {
++        (Some(plan), Some(offsets)) => Some(plan.with_response_offsets(offsets.clone())?),
++        (plan, _) => plan,
++    };
+     let mut equality_coordinates = equality_point.clone().into_coordinates();
+     let stage1_plan = crate::backend::ValidatedStage1Plan::new(
+         plan.digit_range_plan(),
+@@ -376,6 +380,12 @@ where
+                 "stage 1 physical L2 virtual evaluation count differs from plan".into(),
+             ));
+         }
++        // The session proves the norm of the shifted limb `z_0 − o`; the
++        // prover sends the unshifted `z̃_0(r_virt)` and the verifier subtracts
++        // `õ(r_virt)` at the leaf (`offset/soundness-final.md` 6.1, R7).
++        if let Some(low) = virtual_evaluations.first_mut() {
++            *low += physical.response_offset_evaluation(&final_point)?;
++        }
+         akita_types::l2_virtual_evaluations::<F, E, _>(grinding, level, &mut virtual_evaluations)?;
+         (
+             range_image_evaluation,
+diff --git a/crates/akita-prover/src/protocol/ring_relation.rs b/crates/akita-prover/src/protocol/ring_relation.rs
+index bc6ffcb1..bcbb8f4d 100644
+--- a/crates/akita-prover/src/protocol/ring_relation.rs
++++ b/crates/akita-prover/src/protocol/ring_relation.rs
+@@ -350,6 +350,10 @@ impl RingRelationProver {
+                 "fold grind output count differs from opening group count".into(),
+             ));
+         }
++        let response_offsets = match grind_outputs.as_slice() {
++            [output] => output.response_offsets.clone(),
++            _ => None,
++        };
+         let folds = grind_outputs
+             .into_iter()
+             .enumerate()
+@@ -443,7 +447,8 @@ impl RingRelationProver {
+             row_coefficient_rings.clone(),
+             relation_rhs,
+             dims,
+-        )?;
++        )?
++        .with_response_offsets(response_offsets);
+         validate_prepared_relation_groups(
+             &prepared_relation_groups,
+             &lp,
+diff --git a/crates/akita-sumcheck/src/proof_stream.rs b/crates/akita-sumcheck/src/proof_stream.rs
+index 7ef5af56..fb655be5 100644
+--- a/crates/akita-sumcheck/src/proof_stream.rs
++++ b/crates/akita-sumcheck/src/proof_stream.rs
+@@ -964,10 +964,10 @@ mod tests {
+         ];
+         #[cfg(feature = "transcript-keccak")]
+         let expected = [
+-            "40000000000000000000000000000000096a0cc300dbe13a0899338012f8b0ef6f9beda4064dd37b0bff01619a28180c65bc4ab0c6b6a36e2acb67a03dded02b",
+-            "ad19c330c076b80e42e60ca0043eecfbabd8d990e19798d7a10c3a4824eb0fc58afb74d710842e2ce9b2f91b7c327129e0aceef4d7b005b64854bcb8430399a5",
+-            "480000000000000000000000000000008af5f52a7d6f3650b0bb9943e43fe6f8",
+-            "4739ff166c922b06700ebda24c2c74ffeeb68350ad738eb3c1dd55dd8f980ee0",
++            "400000000000000000000000000000009978507258f9c2f45d9de788cdf5fce664566f2d73f3dd410e98bc789e74b5c6938877081f963b44be11c23187df7885",
++            "511d941c56be307d57e73962733dbff9dbc511bdb11ddfd1573212ed6dbecdb48bf66f5c1927d3c86df158fd4d8987c8c2a17e7d8db3ae0c1ed5bf0a3619b4e1",
++            "48000000000000000000000000000000287efafe7bf5fa1284629c91c9648620",
++            "1bba759d443ad8280a6a330badcc6cc728db4d292898e002e81cf203242a8d23",
+         ];
+         assert_eq!(actual, expected);
+     }
+diff --git a/crates/akita-transcript/Cargo.toml b/crates/akita-transcript/Cargo.toml
+index ff472a70..f93f7d38 100644
+--- a/crates/akita-transcript/Cargo.toml
++++ b/crates/akita-transcript/Cargo.toml
+@@ -22,7 +22,14 @@ jolt-transcript = { version = "=0.1.0", git = "https://github.com/a16z/jolt", re
+   "solinas",
+ ] }
+ sha3 = "0.12.0"
+-spongefish = { version = "=0.8.0", default-features = false }
++shake = "0.1.0"
++# Protocol version 9 keys its public offsets by the side digest kept next to
++# the sponge (`offset_oracle::DigestingSponge`). spongefish 0.8.0 exposes the
++# sponge of a prover or verifier state only under `yolocrypto`, so verifier
++# builds enable it too.
++spongefish = { version = "=0.8.0", default-features = false, features = [
++  "yolocrypto",
++] }
+ 
+ [features]
+ default = ["transcript-keccak"]
+diff --git a/crates/akita-transcript/src/lib.rs b/crates/akita-transcript/src/lib.rs
+index b4a22b3c..1209413b 100644
+--- a/crates/akita-transcript/src/lib.rs
++++ b/crates/akita-transcript/src/lib.rs
+@@ -6,6 +6,7 @@
+ //! role-generic [`ProofChannel`].
+ 
+ mod grinding;
++mod offset_oracle;
+ #[cfg(feature = "logging-transcript")]
+ mod logging;
+ mod proof_stream;
+@@ -21,6 +22,10 @@ pub use grinding::{
+     MAX_GRINDING_BITS,
+ };
+ pub use jolt_transcript::{ChallengeCodec, ProverTranscript, VerifierTranscript};
++pub use offset_oracle::{
++    DigestingSponge, OffsetObject, OffsetSite, ResponseOffsetWindow, SideDigest,
++    FIELD_OFFSET_WORD_CAP, OFFSET_CHUNK_COORDINATES, OFFSET_DIGEST_TAG, OFFSET_XOF_TAG,
++};
+ #[cfg(feature = "logging-transcript")]
+ pub use logging::{
+     clear_thread_events, thread_events, thread_proof_ranges, ProofMessageRange, TranscriptEvent,
+@@ -44,13 +49,15 @@ pub use proof_stream::{field_digest, receive_field_digest, send_field_digest, FI
+ #[cfg(feature = "prover")]
+ pub use proof_stream::{new_prover_channel, FoldPreview, FoldWork};
+ 
+-/// Sponge backend selected by the active transcript feature.
++/// Sponge backend selected by the active transcript feature, with the side
++/// digest of protocol version 9 next to it.
+ #[cfg(feature = "transcript-blake2b")]
+-pub type TranscriptSponge = jolt_transcript::Blake2b512;
++pub type TranscriptSponge = DigestingSponge<jolt_transcript::Blake2b512>;
+ 
+-/// Sponge backend selected by the active transcript feature.
++/// Sponge backend selected by the active transcript feature, with the side
++/// digest of protocol version 9 next to it.
+ #[cfg(feature = "transcript-keccak")]
+-pub type TranscriptSponge = spongefish::instantiations::Keccak;
++pub type TranscriptSponge = DigestingSponge<spongefish::instantiations::Keccak>;
+ 
+ /// Prover end of the proof channel. The prover's private coins come from
+ /// SHAKE128.
+diff --git a/crates/akita-transcript/src/offset_oracle.rs b/crates/akita-transcript/src/offset_oracle.rs
+new file mode 100644
+index 00000000..2b55292c
+--- /dev/null
++++ b/crates/akita-transcript/src/offset_oracle.rs
+@@ -0,0 +1,318 @@
++//! Public offsets of protocol version 9: a side digest of the absorbed
++//! messages and a domain-separated XOF keyed by it.
++//!
++//! Specification: `offset/soundness-final.md` E0 (side digest `H_dig`, offset
++//! streams `H_off`, byte window sampler, capped `Z_q` sampler) and R2, R6.
++//! Neither function is ever absorbed into the transcript, and no offset or
++//! digest is read from a proof.
++
++use jolt_transcript::{protocol_tag, TAG_BYTES};
++use sha3::{Digest, Sha3_256};
++use shake::digest::{ExtendableOutput, Update, XofReader};
++use shake::Shake256;
++use spongefish::{DuplexSpongeInit, DuplexSpongeInterface};
++
++/// `T_DIG` of E0.
++pub const OFFSET_DIGEST_TAG: [u8; TAG_BYTES] = protocol_tag(b"akita-pcs/offset-digest/v9");
++
++/// `T_OFF` of E0.
++pub const OFFSET_XOF_TAG: [u8; TAG_BYTES] = protocol_tag(b"akita-pcs/offset-xof/v9");
++
++/// Coordinates of one offset site served by one XOF stream (E0, chunk
++/// `j = floor(i / 4096)`).
++pub const OFFSET_CHUNK_COORDINATES: usize = 4096;
++
++/// Words one `Z_q` offset may read before it takes the last one modulo `q`
++/// (E0, capped sampler).
++pub const FIELD_OFFSET_WORD_CAP: usize = 8;
++
++/// The 32-byte value `d` of E0: SHA3-256 chained over every absorbed message
++/// with its length.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub struct SideDigest([u8; 32]);
++
++impl SideDigest {
++    /// `d := SHA3-256(T_DIG)`, the value at transcript creation.
++    #[must_use]
++    pub fn at_creation() -> Self {
++        Self(Sha3_256::new().chain_update(OFFSET_DIGEST_TAG).finalize().into())
++    }
++
++    /// `d := SHA3-256(T_DIG ‖ d ‖ LE64(|m|) ‖ m)` for one absorbed message `m`.
++    pub fn absorb(&mut self, message: &[u8]) {
++        self.0 = Sha3_256::new()
++            .chain_update(OFFSET_DIGEST_TAG)
++            .chain_update(self.0)
++            .chain_update((message.len() as u64).to_le_bytes())
++            .chain_update(message)
++            .finalize()
++            .into();
++    }
++
++    /// The digest bytes.
++    #[must_use]
++    pub const fn as_bytes(&self) -> &[u8; 32] {
++        &self.0
++    }
++}
++
++/// A transcript sponge with the side digest of E0 next to it.
++///
++/// Every absorb updates the digest with the bytes exactly as absorbed. A
++/// squeeze leaves it unchanged. A clone carries its own copy, so a
++/// proof-of-work candidate absorbed on a clone, or a fold preview built from a
++/// copy of the live sponge, never changes the live digest.
++#[derive(Clone)]
++pub struct DigestingSponge<S> {
++    sponge: S,
++    side_digest: SideDigest,
++}
++
++impl<S> DigestingSponge<S> {
++    /// The side digest after the last absorb.
++    #[must_use]
++    pub const fn side_digest(&self) -> SideDigest {
++        self.side_digest
++    }
++}
++
++impl<S: DuplexSpongeInterface<U = u8>> DuplexSpongeInterface for DigestingSponge<S> {
++    type U = u8;
++
++    fn absorb(&mut self, input: &[u8]) -> &mut Self {
++        self.sponge.absorb(input);
++        self.side_digest.absorb(input);
++        self
++    }
++
++    fn squeeze(&mut self, output: &mut [u8]) -> &mut Self {
++        self.sponge.squeeze(output);
++        self
++    }
++}
++
++impl<S: DuplexSpongeInit<U = u8>> DuplexSpongeInit for DigestingSponge<S> {
++    /// spongefish 0.8.0 `duplex_sponge.rs:327-338`: the session identifier is
++    /// absorbed as ordinary input, so it enters the digest as one message.
++    fn init(session_id: &[u8; 32]) -> Self {
++        let mut side_digest = SideDigest::at_creation();
++        side_digest.absorb(session_id);
++        Self {
++            sponge: S::init(session_id),
++            side_digest,
++        }
++    }
++}
++
++/// Object of an offset site (E0, the `object` word of the site tag).
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++#[repr(u32)]
++pub enum OffsetObject {
++    /// `o^(h)`, the fold-response offset.
++    Response = 1,
++    /// `u_t`, the offset of an inner commitment image `A s`.
++    InnerImage = 2,
++    /// `u_F1`, the offset of the outer image `B x`.
++    OuterImage = 3,
++    /// `u_F2`, the offset of the outer compression image `F_1 û_1`.
++    OuterCompression = 4,
++    /// `u_e`, the offset of an opening value `e`.
++    Opening = 5,
++    /// `u_H1`, the offset of the opening image `D ê`.
++    OpeningImage = 6,
++    /// `u_H2`, the offset of the opening compression image `H_1 v̂_1`.
++    OpeningCompression = 7,
++}
++
++/// One derivation site: a key `d_s` and the tag
++/// `ℓ_s = LE32(level) ‖ LE32(object) ‖ LE32(group) ‖ 0^4`.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub struct OffsetSite {
++    /// `d` at the site's key (E1: `E_h`, `F_h` or `T_{h+1} = F_h`).
++    pub key: SideDigest,
++    /// Fold level whose rows read the offsets.
++    pub level: u32,
++    /// Which value the offsets shift.
++    pub object: OffsetObject,
++    /// Commitment group.
++    pub group: u32,
++}
++
++impl OffsetSite {
++    fn chunk_stream(&self, chunk: usize) -> impl XofReader {
++        let mut xof = Shake256::default();
++        xof.update(&OFFSET_XOF_TAG);
++        xof.update(self.key.as_bytes());
++        xof.update(&self.level.to_le_bytes());
++        xof.update(&(self.object as u32).to_le_bytes());
++        xof.update(&self.group.to_le_bytes());
++        xof.update(&[0u8; 4]);
++        xof.update(&(chunk as u32).to_le_bytes());
++        xof.finalize_xof()
++    }
++
++    /// The first `count` response offsets of this site, coordinate `i` from
++    /// byte `i mod 4096` of chunk `floor(i / 4096)`.
++    #[must_use]
++    pub fn response_offsets(&self, window: ResponseOffsetWindow, count: usize) -> Vec<i32> {
++        let mut offsets = Vec::with_capacity(count);
++        let mut bytes = [0u8; OFFSET_CHUNK_COORDINATES];
++        for (chunk, start) in (0..count).step_by(OFFSET_CHUNK_COORDINATES).enumerate() {
++            let len = OFFSET_CHUNK_COORDINATES.min(count - start);
++            let filled = &mut bytes[..len];
++            self.chunk_stream(chunk).read(filled);
++            offsets.extend(filled.iter().map(|&byte| window.offset_from_byte(byte)));
++        }
++        offsets
++    }
++
++    /// The first `count` offsets of this site in `Z_q` for a modulus below
++    /// `2^32`: within a chunk, each element takes the first 32-bit
++    /// little-endian word below `q`, or the eighth word modulo `q` when eight
++    /// consecutive words are all at least `q`.
++    #[must_use]
++    pub fn field_offsets(&self, modulus: u32, count: usize) -> Vec<u32> {
++        let mut offsets = Vec::with_capacity(count);
++        for (chunk, start) in (0..count).step_by(OFFSET_CHUNK_COORDINATES).enumerate() {
++            let len = OFFSET_CHUNK_COORDINATES.min(count - start);
++            let mut stream = self.chunk_stream(chunk);
++            offsets.extend((0..len).map(|_| capped_field_element(modulus, &mut stream)));
++        }
++        offsets
++    }
++}
++
++fn capped_field_element(modulus: u32, stream: &mut impl XofReader) -> u32 {
++    let mut word = [0u8; 4];
++    for _ in 0..FIELD_OFFSET_WORD_CAP {
++        stream.read(&mut word);
++        if u32::from_le_bytes(word) < modulus {
++            return u32::from_le_bytes(word);
++        }
++    }
++    u32::from_le_bytes(word) % modulus
++}
++
++/// A response-offset window `[low, low + 2^log_width − 1]` with
++/// `log_width ≤ 8`, sampled exactly uniformly from one byte as
++/// `(byte mod 2^log_width) + low` (E0, response sampler).
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub struct ResponseOffsetWindow {
++    low: i32,
++    log_width: u32,
++}
++
++impl ResponseOffsetWindow {
++    /// The window of the low `digits` balanced base-`2^log_basis` digits:
++    /// `[−(b/2)·(b^digits − 1)/(b − 1), (b/2 − 1)·(b^digits − 1)/(b − 1)]`.
++    /// `None` when the window is empty or wider than one byte.
++    #[must_use]
++    pub const fn low_balanced_digits(log_basis: u32, digits: u32) -> Option<Self> {
++        let log_width = log_basis * digits;
++        if log_basis == 0 || digits == 0 || log_width > 8 {
++            return None;
++        }
++        let repunit = ((1i32 << log_width) - 1) / ((1i32 << log_basis) - 1);
++        Some(Self {
++            low: -(1i32 << (log_basis - 1)) * repunit,
++            log_width,
++        })
++    }
++
++    /// Least offset of the window.
++    #[must_use]
++    pub const fn low(&self) -> i32 {
++        self.low
++    }
++
++    /// Greatest offset of the window.
++    #[must_use]
++    pub const fn high(&self) -> i32 {
++        self.low + (1i32 << self.log_width) - 1
++    }
++
++    /// Base-2 logarithm of the number of offsets in the window.
++    #[must_use]
++    pub const fn log_width(&self) -> u32 {
++        self.log_width
++    }
++
++    const fn offset_from_byte(&self, byte: u8) -> i32 {
++        (byte as i32 & ((1i32 << self.log_width) - 1)) + self.low
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    fn site(object: OffsetObject) -> OffsetSite {
++        let mut key = SideDigest::at_creation();
++        key.absorb(b"message");
++        OffsetSite {
++            key,
++            level: 4,
++            object,
++            group: 0,
++        }
++    }
++
++    #[test]
++    fn windows_are_those_of_e0() {
++        let w2 = ResponseOffsetWindow::low_balanced_digits(4, 2).unwrap();
++        let w3 = ResponseOffsetWindow::low_balanced_digits(5, 1).unwrap();
++        let w4 = ResponseOffsetWindow::low_balanced_digits(6, 1).unwrap();
++        assert_eq!((w2.low(), w2.high()), (-136, 119));
++        assert_eq!((w3.low(), w3.high()), (-16, 15));
++        assert_eq!((w4.low(), w4.high()), (-32, 31));
++        assert_eq!(w2.offset_from_byte(0), -136);
++        assert_eq!(w3.offset_from_byte(33), 1 - 16);
++        assert_eq!(w4.offset_from_byte(255), 63 - 32);
++        assert!(ResponseOffsetWindow::low_balanced_digits(5, 2).is_none());
++    }
++
++    #[test]
++    fn digest_frames_messages_by_length() {
++        let mut joined = SideDigest::at_creation();
++        joined.absorb(b"ab");
++        let mut split = SideDigest::at_creation();
++        split.absorb(b"a");
++        split.absorb(b"b");
++        assert_ne!(joined, split);
++        let mut empty = SideDigest::at_creation();
++        empty.absorb(b"");
++        assert_ne!(empty, SideDigest::at_creation());
++    }
++
++    #[test]
++    fn derivation_is_prefix_consistent_across_chunks() {
++        let window = ResponseOffsetWindow::low_balanced_digits(6, 1).unwrap();
++        let long = site(OffsetObject::Response).response_offsets(window, 10_000);
++        let short = site(OffsetObject::Response).response_offsets(window, 4_097);
++        assert_eq!(long[..4_097], short[..]);
++        assert!(long.iter().all(|&o| (-32..=31).contains(&o)));
++        let q = 4_294_967_197;
++        let long = site(OffsetObject::InnerImage).field_offsets(q, 9_000);
++        let short = site(OffsetObject::InnerImage).field_offsets(q, 4_100);
++        assert_eq!(long[..4_100], short[..]);
++        assert!(long.iter().all(|&o| o < q));
++        assert_ne!(
++            site(OffsetObject::InnerImage).field_offsets(q, 8),
++            site(OffsetObject::Opening).field_offsets(q, 8)
++        );
++    }
++
++    struct Repeating(u32);
++
++    impl XofReader for Repeating {
++        fn read(&mut self, buffer: &mut [u8]) {
++            buffer.copy_from_slice(&self.0.to_le_bytes()[..buffer.len()]);
++        }
++    }
++
++    #[test]
++    fn capped_sampler_is_total() {
++        assert_eq!(capped_field_element(7, &mut Repeating(12)), 5);
++        assert_eq!(capped_field_element(7, &mut Repeating(3)), 3);
++    }
++}
+diff --git a/crates/akita-transcript/src/proof_stream.rs b/crates/akita-transcript/src/proof_stream.rs
+index ddba1e35..5278372e 100644
+--- a/crates/akita-transcript/src/proof_stream.rs
++++ b/crates/akita-transcript/src/proof_stream.rs
+@@ -28,7 +28,11 @@ pub use nonce::{nonce_encoded_len, nonce_max_bytes, receive_nonce, send_nonce, N
+ 
+ /// Proof channel and proof-stream format version, named by [`PROTOCOL_TAG`].
+ ///
+-/// Version 8 fixes:
++/// Version 9 fixes everything below and the public offsets of
++/// `offset/soundness-final.md` E0 to E5: the side digest every absorb updates,
++/// the offset streams keyed by it, and the rows that subtract the offsets. A
++/// version 8 verifier never accepts a version 9 proof, and the reverse holds
++/// too.
+ ///
+ /// - **The challenge codec.** Jolt's pooled rejection codec, within total
+ ///   variation `2^-161` of uniform per message; pools of 4-byte fields round
+@@ -52,12 +56,12 @@ pub use nonce::{nonce_encoded_len, nonce_max_bytes, receive_nonce, send_nonce, N
+ /// version and change it when they change: the `OperatorNormRejection`
+ /// constants, the pool rates that set a sparse message's length, and the
+ /// meaning of the coefficient-packing draw domain.
+-pub const PROTOCOL_VERSION: u32 = 8;
++pub const PROTOCOL_VERSION: u32 = 9;
+ 
+ /// Akita protocol tag, absorbed first in every Akita sub-transcript: the
+ /// protocol name, [`PROTOCOL_VERSION`] and the digest hash
+ /// ([`jolt_transcript::DIGEST_HASH`]), zero-padded to 32 bytes:
+-/// `akita-pcs/transcript/v8/sha3`, or `akita-pcs/transcript/v8/keccak` under
++/// `akita-pcs/transcript/v9/sha3`, or `akita-pcs/transcript/v9/keccak` under
+ /// `keccak256-digests`.
+ ///
+ /// Akita absorbs it whether it runs in its own session or inside a caller's.
+@@ -65,22 +69,22 @@ pub const PROTOCOL_VERSION: u32 = 8;
+ /// verifying under the other. The tag does not name the sponge: a different
+ /// sponge is a different hash function and already changes every output.
+ pub const PROTOCOL_TAG: [u8; TAG_BYTES] = protocol_tag(match DIGEST_HASH {
+-    DigestHash::Sha3_256 => b"akita-pcs/transcript/v8/sha3".as_slice(),
+-    DigestHash::Keccak256 => b"akita-pcs/transcript/v8/keccak".as_slice(),
++    DigestHash::Sha3_256 => b"akita-pcs/transcript/v9/sha3".as_slice(),
++    DigestHash::Keccak256 => b"akita-pcs/transcript/v9/keccak".as_slice(),
+ });
+ 
+ /// Spongefish session tag of a standalone Akita proof.
+ pub const STANDALONE_SESSION_TAG: [u8; TAG_BYTES] =
+-    protocol_tag(b"akita-pcs/standalone-session/v8");
++    protocol_tag(b"akita-pcs/standalone-session/v9");
+ 
+ /// Domain tag hashed ahead of a root commitment's canonical bytes.
+-pub const COMMITMENT_DIGEST_TAG: [u8; TAG_BYTES] = protocol_tag(b"akita-pcs/commitment-digest/v8");
++pub const COMMITMENT_DIGEST_TAG: [u8; TAG_BYTES] = protocol_tag(b"akita-pcs/commitment-digest/v9");
+ 
+ /// Byte length of a root-commitment digest.
+ pub const COMMITMENT_DIGEST_LEN: usize = 32;
+ 
+ /// Domain tag stored in every diagnostic context record.
+-pub const CONTEXT_DOMAIN: [u8; 32] = *b"akita-pcs/native-context/v8\0\0\0\0\0";
++pub const CONTEXT_DOMAIN: [u8; 32] = *b"akita-pcs/native-context/v9\0\0\0\0\0";
+ 
+ /// Bytes in one transcript word. Every absorb and every squeeze covers whole
+ /// words, so a sponge over `u64` lanes reproduces the byte sponge exactly.
+@@ -1013,6 +1017,15 @@ impl FoldPreview {
+             .ok_or_else(|| AkitaError::Internal("fold preview has no proof of work".into()))
+     }
+ 
++    /// The preview's side digest: the live digest it copied, then its own
++    /// nonce word and, after [`grind`](Self::grind), the accepted
++    /// proof-of-work counter. This is `F_h` of `offset/soundness-final.md` E1
++    /// for the candidate nonce.
++    #[must_use]
++    pub fn side_digest(&self) -> crate::SideDigest {
++        self.state.duplex_sponge_state.side_digest()
++    }
++
+     /// Squeeze a challenge message of `len` bytes, continuing the squeeze run,
+     /// and decode it.
+     ///
+diff --git a/crates/akita-transcript/src/proof_stream/channel.rs b/crates/akita-transcript/src/proof_stream/channel.rs
+index e53cd39f..6a85c225 100644
+--- a/crates/akita-transcript/src/proof_stream/channel.rs
++++ b/crates/akita-transcript/src/proof_stream/channel.rs
+@@ -4,9 +4,9 @@ use super::{
+     invalid_proof, prover_context, receive_atoms, reject, send_atoms, verifier_context,
+     word_padded, ProtocolContextRecord,
+ };
+-use crate::{ProverChannel, VerifierChannel};
++use crate::{ProverChannel, SideDigest, VerifierChannel};
+ use akita_error::AkitaError;
+-use jolt_transcript::{ChallengeCodec, FieldTranscript};
++use jolt_transcript::{ChallengeCodec, MAX_CHALLENGE_BYTES};
+ use spongefish::{Encoding, FromNarg, Transcript};
+ 
+ /// One party's end of the Akita proof channel.
+@@ -69,6 +69,29 @@ pub trait ProofChannel {
+     ///
+     /// Returns the error in `result`.
+     fn guard<T>(&mut self, result: Result<T, AkitaError>) -> Result<T, AkitaError>;
++
++    /// The side digest of every message absorbed so far
++    /// (`offset/soundness-final.md` E0). Offset sites take their key from it.
++    fn side_digest(&self) -> SideDigest;
++}
++
++/// One codec message of `len` challenges, as jolt-transcript 25d87ba
++/// `transcript.rs:207-226` (`draw_challenges`) draws it: a length the codec
++/// rejects, or a message over [`MAX_CHALLENGE_BYTES`], fails before any
++/// squeeze; an empty message squeezes nothing.
++///
++/// Jolt's `FieldTranscript` is implemented only for its own sealed sponges,
++/// so it cannot serve [`crate::DigestingSponge`], which squeezes exactly the
++/// bytes of the sponge it wraps.
++fn decode_challenge_message<E: ChallengeCodec>(
++    len: usize,
++    squeeze: impl FnOnce(usize) -> Option<Vec<E>>,
++) -> Option<Vec<E>> {
++    let bytes = E::challenge_bytes(len).filter(|&bytes| bytes <= MAX_CHALLENGE_BYTES)?;
++    if len == 0 {
++        return Some(Vec::new());
++    }
++    squeeze(bytes)
+ }
+ 
+ impl ProofChannel for ProverChannel {
+@@ -92,7 +115,10 @@ impl ProofChannel for ProverChannel {
+     }
+ 
+     fn challenges<E: ChallengeCodec>(&mut self, len: usize) -> Result<Vec<E>, AkitaError> {
+-        FieldTranscript::<E>::challenge_vector(self, len).map_err(|_| {
++        decode_challenge_message(len, |bytes| {
++            self.verifier_message_as(bytes, |tape| E::decode_challenges(tape, len))
++        })
++        .ok_or_else(|| {
+             AkitaError::InvalidSetup(
+                 "field challenge codec rejected the message length or exhausted its pool".into(),
+             )
+@@ -110,6 +136,10 @@ impl ProofChannel for ProverChannel {
+     fn guard<T>(&mut self, result: Result<T, AkitaError>) -> Result<T, AkitaError> {
+         result
+     }
++
++    fn side_digest(&self) -> SideDigest {
++        self.duplex_sponge_state.side_digest()
++    }
+ }
+ 
+ impl ProofChannel for VerifierChannel<'_> {
+@@ -136,7 +166,11 @@ impl ProofChannel for VerifierChannel<'_> {
+     }
+ 
+     fn challenges<E: ChallengeCodec>(&mut self, len: usize) -> Result<Vec<E>, AkitaError> {
+-        FieldTranscript::<E>::challenge_vector(self, len).map_err(invalid_proof)
++        let challenges = decode_challenge_message(len, |bytes| {
++            self.verifier_message_as(bytes, |tape| E::decode_challenges(tape, len))
++        });
++        Transcript::check(self, || challenges.is_some()).map_err(invalid_proof)?;
++        challenges.ok_or(AkitaError::InvalidProof)
+     }
+ 
+     fn challenge_message<T>(
+@@ -156,4 +190,8 @@ impl ProofChannel for VerifierChannel<'_> {
+         }
+         result
+     }
++
++    fn side_digest(&self) -> SideDigest {
++        self.duplex_sponge_state.side_digest()
++    }
+ }
+diff --git a/crates/akita-transcript/src/proof_stream/digest.rs b/crates/akita-transcript/src/proof_stream/digest.rs
+index 44609295..9ea32fb0 100644
+--- a/crates/akita-transcript/src/proof_stream/digest.rs
++++ b/crates/akita-transcript/src/proof_stream/digest.rs
+@@ -14,12 +14,12 @@ use super::{
+ pub const FIELD_DIGEST_BYTES: usize = 32;
+ 
+ /// Domain tag hashed ahead of the values of every [`field_digest`].
+-const FIELD_DIGEST_TAG: [u8; TAG_BYTES] = protocol_tag(b"akita-pcs/field-digest/v8");
++const FIELD_DIGEST_TAG: [u8; TAG_BYTES] = protocol_tag(b"akita-pcs/field-digest/v9");
+ 
+ /// Collision-resistant digest of the canonical encoding of `values`.
+ ///
+ /// The digest is [`jolt_transcript::DIGEST_HASH`] of the protocol tag
+-/// `akita-pcs/field-digest/v8` followed by each value's canonical
++/// `akita-pcs/field-digest/v9` followed by each value's canonical
+ /// little-endian bytes, the hash that
+ /// commitment digests use and that the protocol tag names. It is computed
+ /// outside any proof channel, so the prover can bind values the verifier only
+diff --git a/crates/akita-transcript/src/proof_stream/tests.rs b/crates/akita-transcript/src/proof_stream/tests.rs
+index 6928c076..44a869d0 100644
+--- a/crates/akita-transcript/src/proof_stream/tests.rs
++++ b/crates/akita-transcript/src/proof_stream/tests.rs
+@@ -111,14 +111,14 @@ fn tags_are_the_padded_protocol_names() {
+         assert_eq!(&tag[..name.len()], name.as_bytes());
+         assert!(tag[name.len()..].iter().all(|&byte| byte == 0));
+     };
+-    assert_eq!(PROTOCOL_VERSION, 8);
++    assert_eq!(PROTOCOL_VERSION, 9);
+     padded(
+         &PROTOCOL_TAG,
+         &format!("akita-pcs/transcript/v{PROTOCOL_VERSION}/{digest}"),
+     );
+-    padded(&STANDALONE_SESSION_TAG, "akita-pcs/standalone-session/v8");
+-    padded(&COMMITMENT_DIGEST_TAG, "akita-pcs/commitment-digest/v8");
+-    assert_eq!(&CONTEXT_DOMAIN[..27], b"akita-pcs/native-context/v8");
++    padded(&STANDALONE_SESSION_TAG, "akita-pcs/standalone-session/v9");
++    padded(&COMMITMENT_DIGEST_TAG, "akita-pcs/commitment-digest/v9");
++    assert_eq!(&CONTEXT_DOMAIN[..27], b"akita-pcs/native-context/v9");
+ }
+ 
+ /// The standalone session and an embedding caller's session reach different
+@@ -484,7 +484,7 @@ fn transcript_has_a_known_answer() {
+     };
+     #[cfg(feature = "transcript-keccak")]
+     let expected = match DIGEST_HASH {
+-        DigestHash::Sha3_256 => "[FpExt4 { coeffs: [Fp32(1538086018), Fp32(2356685772), Fp32(939000672), Fp32(3159938612)] }, FpExt4 { coeffs: [Fp32(1640874697), Fp32(1035798056), Fp32(3581879581), Fp32(891095212)] }] [54, 72, 90, 56, 239, 211, 128, 30, 12, 80, 158, 176, 19, 198, 95, 96, 222, 120, 215, 81, 16, 223, 98, 231, 87, 39, 214, 184, 63, 131, 16, 17]",
++        DigestHash::Sha3_256 => "[FpExt4 { coeffs: [Fp32(854747508), Fp32(1573603040), Fp32(2975532349), Fp32(2756252736)] }, FpExt4 { coeffs: [Fp32(2228606778), Fp32(1359755244), Fp32(4233129227), Fp32(2241336624)] }] [204, 157, 236, 23, 178, 221, 132, 138, 231, 118, 246, 22, 79, 236, 255, 55, 123, 78, 132, 233, 174, 143, 0, 140, 132, 241, 41, 106, 80, 25, 229, 228]",
+         DigestHash::Keccak256 => "[FpExt4 { coeffs: [Fp32(219517373), Fp32(1460299387), Fp32(770638488), Fp32(354388703)] }, FpExt4 { coeffs: [Fp32(2315217163), Fp32(3996746789), Fp32(1649955996), Fp32(903286857)] }] [45, 189, 119, 79, 141, 42, 244, 166, 109, 51, 121, 195, 225, 65, 69, 175, 160, 233, 76, 180, 209, 158, 20, 150, 31, 42, 189, 172, 221, 107, 54, 59]",
+     };
+     assert_eq!(rendered, expected);
+@@ -495,7 +495,7 @@ fn commitment_digest_has_a_known_answer() {
+     let digest = CommitmentDigest::of_canonical_bytes(b"kat/commitment");
+     let rendered = format!("{:?}", digest.as_bytes());
+     #[cfg(not(feature = "keccak256-digests"))]
+-    let expected = "[176, 17, 105, 186, 141, 114, 82, 250, 9, 177, 167, 124, 5, 5, 89, 33, 111, 209, 20, 247, 89, 5, 169, 150, 223, 1, 26, 197, 206, 26, 216, 200]";
++    let expected = "[237, 15, 98, 61, 105, 153, 71, 195, 235, 26, 52, 244, 73, 236, 101, 86, 126, 165, 38, 57, 60, 205, 70, 183, 74, 19, 84, 70, 236, 118, 195, 221]";
+     #[cfg(feature = "keccak256-digests")]
+     let expected = "[231, 43, 247, 28, 199, 65, 243, 106, 211, 102, 169, 32, 222, 237, 118, 31, 29, 18, 4, 66, 30, 243, 72, 227, 153, 236, 242, 73, 22, 152, 224, 17]";
+     assert_eq!(rendered, expected);
+diff --git a/crates/akita-types/src/lib.rs b/crates/akita-types/src/lib.rs
+index 4f51e264..ef60ee72 100644
+--- a/crates/akita-types/src/lib.rs
++++ b/crates/akita-types/src/lib.rs
+@@ -6,6 +6,7 @@ pub mod field_reduction;
+ mod fold_sites;
+ pub mod instance_descriptor;
+ mod l2_sites;
++mod response_offsets;
+ pub mod ntt_cache;
+ pub mod opening_claims;
+ pub mod proof;
+@@ -33,6 +34,7 @@ pub use instance_descriptor::{
+     TranscriptGrindingBinding,
+ };
+ pub use l2_sites::{l2_prefix, l2_virtual_evaluations};
++pub use response_offsets::{ResponseCellPlacement, ResponseOffsetProfile, ResponseOffsets};
+ pub use ntt_cache::{
+     build_riscv64_scalar_q128_cache_artifact, centered_quotient_requires_i16_tail,
+     centered_quotient_requires_i16_tail_for_field, crt_profile_selectable,
+diff --git a/crates/akita-types/src/proof/commitment.rs b/crates/akita-types/src/proof/commitment.rs
+index bd61a47f..d0871289 100644
+--- a/crates/akita-types/src/proof/commitment.rs
++++ b/crates/akita-types/src/proof/commitment.rs
+@@ -579,7 +579,7 @@ mod committed_group_tests {
+         let rendered = format!("{:?}", group().digest().as_bytes());
+         // The digest hash is Jolt's DigestHasher, independent of the sponge.
+         let expected = match jolt_transcript::DIGEST_HASH {
+-            jolt_transcript::DigestHash::Sha3_256 => "[119, 120, 97, 201, 191, 97, 172, 75, 66, 104, 63, 38, 231, 4, 228, 3, 21, 52, 43, 247, 115, 47, 163, 41, 163, 83, 12, 83, 220, 235, 208, 223]",
++            jolt_transcript::DigestHash::Sha3_256 => "[89, 35, 240, 32, 234, 189, 252, 20, 75, 138, 194, 21, 224, 130, 11, 237, 176, 224, 206, 15, 49, 229, 202, 131, 32, 23, 84, 69, 20, 232, 212, 26]",
+             jolt_transcript::DigestHash::Keccak256 => "[233, 176, 169, 241, 145, 14, 64, 232, 194, 111, 138, 104, 169, 48, 197, 32, 119, 113, 168, 23, 75, 178, 155, 218, 94, 34, 175, 238, 44, 122, 41, 132]",
+         };
+         assert_eq!(rendered, expected);
+diff --git a/crates/akita-types/src/proof/relation_range_image.rs b/crates/akita-types/src/proof/relation_range_image.rs
+index 5278add2..b3b1934a 100644
+--- a/crates/akita-types/src/proof/relation_range_image.rs
++++ b/crates/akita-types/src/proof/relation_range_image.rs
+@@ -6,6 +6,8 @@ use akita_algebra::offset_eq::{EqPairTensorAxis, EqPairTensorFamily};
+ use akita_error::AkitaError;
+ use jolt_field::{Field, Ring};
+ 
++use crate::response_offsets::{ResponseCellPlacement, ResponseOffsets};
++
+ use akita_params::{
+     CommittedGroupParams, DigitRangePlan, FlatBooleanDomain, InnerCommitSecurityRoute,
+     OpeningClaimsLayout, PhysicalL2NormProofShape, RelationAddressGeometry, RelationRowFamily,
+@@ -47,6 +49,7 @@ pub struct PhysicalResponsePlan {
+     ring_dimension: usize,
+     fold_digit_count: usize,
+     fold_basis: usize,
++    response_offsets: Option<ResponseOffsets>,
+ }
+ 
+ impl PhysicalResponsePlan {
+@@ -127,9 +130,90 @@ impl PhysicalResponsePlan {
+             ring_dimension,
+             fold_digit_count,
+             fold_basis,
++            response_offsets: None,
+         }))
+     }
+ 
++    /// Attach this fold's response offsets `o^(h)`. The committed limbs are
++    /// then the digit planes of `y = z + o`, and the norm is taken of
++    /// `z'_0 = z_0 − o`, `z'_a = z_a` for `a ≥ 1`
++    /// (`offset/soundness-final.md` 6.1, (86')).
++    ///
++    /// # Errors
++    ///
++    /// Returns [`AkitaError::InvalidSetup`] when the offset count differs from
++    /// the response length, when the segments are not one row-aligned run, or
++    /// on the direct route, whose admissibility condition (84') this
++    /// implementation does not evaluate.
++    pub fn with_response_offsets(mut self, offsets: ResponseOffsets) -> Result<Self, AkitaError> {
++        let one_aligned_run = matches!(
++            self.segments.as_slice(),
++            [segment] if segment.physical_start == 0
++        );
++        if offsets.values().len() != self.shape.physical_response_len()
++            || !one_aligned_run
++            || matches!(self.shape, PhysicalL2NormProofShape::Direct { .. })
++        {
++            return Err(AkitaError::InvalidSetup(
++                "response offsets do not fit the physical response plan".into(),
++            ));
++        }
++        self.response_offsets = Some(offsets);
++        Ok(self)
++    }
++
++    /// The scheduled plan alone: this plan with no response offsets attached.
++    #[must_use]
++    pub fn without_response_offsets(&self) -> Self {
++        Self {
++            response_offsets: None,
++            ..self.clone()
++        }
++    }
++
++    /// This fold's response offsets, when the level carries them.
++    #[must_use]
++    pub const fn response_offsets(&self) -> Option<&ResponseOffsets> {
++        self.response_offsets.as_ref()
++    }
++
++    /// `õ(point)`: the multilinear extension of `o` placed on the first
++    /// `N_A` cells of the Stage-1 domain in response-coefficient order, zero
++    /// elsewhere. Zero when the level carries no offsets.
++    ///
++    /// # Errors
++    ///
++    /// Returns [`AkitaError::InvalidSetup`] when `point` is not a point of
++    /// the Stage-1 domain.
++    pub fn response_offset_evaluation<E: Field>(&self, point: &[E]) -> Result<E, AkitaError> {
++        let Some(offsets) = &self.response_offsets else {
++            return Ok(E::zero());
++        };
++        if point.len() != self.domain.num_vars() {
++            return Err(AkitaError::InvalidSetup(
++                "response offset point differs from the Stage-1 domain".into(),
++            ));
++        }
++        offsets.evaluate_placed(
++            point,
++            ResponseCellPlacement {
++                start: 0,
++                row_stride: self.ring_dimension,
++                ring_dimension: self.ring_dimension,
++            },
++        )
++    }
++
++    /// Largest absolute value of one entry of limb table `limb` of (86'):
++    /// `B'_0 = max |d − o|` for the shifted low limb, `b/2` otherwise.
++    #[must_use]
++    pub fn limb_abs_bound(&self, limb: usize) -> u128 {
++        match &self.response_offsets {
++            Some(offsets) if limb == 0 => offsets.shifted_low_digit_abs_bound(self.fold_basis),
++            _ => (self.fold_basis / 2) as u128,
++        }
++    }
++
+     /// Scheduled integer norm proof shape.
+     #[must_use]
+     pub const fn shape(&self) -> PhysicalL2NormProofShape {
+@@ -252,6 +336,19 @@ impl PhysicalResponsePlan {
+                             for (value, &digit) in output.iter_mut().zip(&digits) {
+                                 *value = i128::from(digit);
+                             }
++                            if let (0, Some(offsets)) = (limb, &self.response_offsets) {
++                                let row_offsets = offsets
++                                    .values()
++                                    .get(physical_row..physical_row + self.ring_dimension)
++                                    .ok_or_else(|| {
++                                        AkitaError::Internal(
++                                            "L2 limb row exceeds the response offsets".into(),
++                                        )
++                                    })?;
++                                for (value, &offset) in output.iter_mut().zip(row_offsets) {
++                                    *value -= i128::from(offset);
++                                }
++                            }
+                         }
+                     }
+                 }
+@@ -611,6 +708,58 @@ impl RelationRangeImagePlan {
+         self.digit_range_plan
+     }
+ 
++    /// Where the low digit plane of the folded response sits in the witness
++    /// table: the cells `π(u, 0)` that realization (b) of
++    /// `offset/soundness-final.md` E4 shifts by `o_u`.
++    ///
++    /// # Errors
++    ///
++    /// Returns [`AkitaError::InvalidSetup`] unless the witness has one unit
++    /// whose response digits form a grid of `fold digits × ring dimension`
++    /// cells per row.
++    pub fn response_low_plane_placement(
++        &self,
++        params: &CommittedGroupParams,
++    ) -> Result<ResponseCellPlacement, AkitaError> {
++        let ring_dimension = params.d_a();
++        let row_stride = params
++            .num_digits_fold()
++            .checked_mul(ring_dimension)
++            .filter(|stride| *stride != 0)
++            .ok_or_else(|| AkitaError::InvalidSetup("response row stride overflow".into()))?;
++        match self.witness_layout.units() {
++            [unit] if unit.z_range().len().is_multiple_of(row_stride) => {
++                Ok(ResponseCellPlacement {
++                    start: unit.z_range().start,
++                    row_stride,
++                    ring_dimension,
++                })
++            }
++            _ => Err(AkitaError::InvalidSetup(
++                "response offsets need one witness unit with a digit grid".into(),
++            )),
++        }
++    }
++
++    /// Number of folded-response coefficients `N_A` of this fold.
++    ///
++    /// # Errors
++    ///
++    /// As for [`response_low_plane_placement`](Self::response_low_plane_placement).
++    pub fn response_coefficient_count(
++        &self,
++        params: &CommittedGroupParams,
++    ) -> Result<usize, AkitaError> {
++        let placement = self.response_low_plane_placement(params)?;
++        let cells: usize = self
++            .witness_layout
++            .units()
++            .iter()
++            .map(|unit| unit.z_range().len())
++            .sum();
++        Ok(cells / placement.row_stride * placement.ring_dimension)
++    }
++
+     /// Canonical semantic witness layout.
+     #[must_use]
+     pub fn witness_layout(&self) -> &WitnessLayout {
+diff --git a/crates/akita-types/src/proof/ring_relation.rs b/crates/akita-types/src/proof/ring_relation.rs
+index 6487e891..bd4ee636 100644
+--- a/crates/akita-types/src/proof/ring_relation.rs
++++ b/crates/akita-types/src/proof/ring_relation.rs
+@@ -184,6 +184,7 @@ pub struct RingRelationInstance<F: Field> {
+     row_coefficient_rings: RingVec<F>,
+     rhs: RingVec<F>,
+     role_dims: CommitmentRingDims,
++    response_offsets: Option<crate::ResponseOffsets>,
+ }
+ 
+ impl<F: Field + CanonicalEncoding> RingRelationInstance<F> {
+@@ -274,9 +275,24 @@ impl<F: Field + CanonicalEncoding> RingRelationInstance<F> {
+             row_coefficient_rings,
+             rhs,
+             role_dims,
++            response_offsets: None,
+         })
+     }
+ 
++    /// State that the committed response digits are those of `y = z + o` for
++    /// these public offsets, so the relation rows read `z = G ŷ − o`
++    /// (`offset/soundness-final.md` E2, E3).
++    #[must_use]
++    pub fn with_response_offsets(mut self, offsets: Option<crate::ResponseOffsets>) -> Self {
++        self.response_offsets = offsets;
++        self
++    }
++
++    /// The fold's response offsets `o^(h)`, when the level carries them.
++    pub fn response_offsets(&self) -> Option<&crate::ResponseOffsets> {
++        self.response_offsets.as_ref()
++    }
++
+     /// Per-role ring dimensions for this relation statement.
+     pub fn role_dims(&self) -> CommitmentRingDims {
+         self.role_dims
+diff --git a/crates/akita-types/src/response_offsets.rs b/crates/akita-types/src/response_offsets.rs
+new file mode 100644
+index 00000000..c4fd7700
+--- /dev/null
++++ b/crates/akita-types/src/response_offsets.rs
+@@ -0,0 +1,245 @@
++//! Fold-response offsets `o^(h)` of protocol version 9.
++//!
++//! Specification: `offset/soundness-final.md` E0 (window sampler), E1 (key
++//! `F_h`, one site per level), E2 and R8 (the prover commits the digits of
++//! `y = z + o`), E3 (every row reads `z = G ŷ − o`), E4 and R7 (realization
++//! (b) and the shifted norm check), R5 (one vector per fold attempt).
++
++use akita_algebra::eq_poly::EqPolynomial;
++use akita_error::AkitaError;
++use akita_params::{CommittedGroupParams, SisModulusProfileId};
++use akita_transcript::{OffsetObject, OffsetSite, ResponseOffsetWindow, SideDigest};
++use jolt_field::Field;
++use std::sync::Arc;
++
++/// Which fold levels carry a response offset, and in which window.
++///
++/// E1 lists the sites of the fp32 direct schedule: none at the
++/// coefficient-packing levels, `W_2 = [−136, 119]` at base 16 with three fold
++/// digits, `W_3 = [−16, 15]` at base 32 with two, `W_4 = W_5 = [−32, 31]` at
++/// base 64 with two. Those are the quotient-free levels, and each window is
++/// the range of all but the top balanced fold digit. This type applies that
++/// rule to the scope the specification covers: the `2^32 − 99` field, one
++/// commitment group, no chunking.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub struct ResponseOffsetProfile {
++    window: ResponseOffsetWindow,
++}
++
++impl ResponseOffsetProfile {
++    /// The profile of the fold whose parameters are `params`, or `None` when
++    /// the level carries no response offset.
++    #[must_use]
++    pub fn for_fold(params: &CommittedGroupParams) -> Option<Self> {
++        let in_scope = params.ring_relation_mode.is_reduced_evaluation()
++            && params.inner().matrix.sis_modulus_profile() == SisModulusProfileId::Q32Offset99
++            && params.groups().len() == 1
++            && params.witness_chunk.num_chunks == 1;
++        let low_digits = u32::try_from(params.num_digits_fold().checked_sub(1)?).ok()?;
++        let window = ResponseOffsetWindow::low_balanced_digits(
++            params.open().digits.log_basis,
++            low_digits,
++        )?;
++        in_scope.then_some(Self { window })
++    }
++
++    /// The sampling window.
++    #[must_use]
++    pub const fn window(&self) -> ResponseOffsetWindow {
++        self.window
++    }
++
++    /// Derive `o^(h)` for one fold attempt from `F_h`, the side digest after
++    /// the attempt's accepted proof-of-work nonce, in response-coefficient
++    /// order (R3).
++    #[must_use]
++    pub fn derive(
++        &self,
++        fold_key: SideDigest,
++        level: u32,
++        group: u32,
++        coefficient_count: usize,
++    ) -> ResponseOffsets {
++        let site = OffsetSite {
++            key: fold_key,
++            level,
++            object: OffsetObject::Response,
++            group,
++        };
++        ResponseOffsets {
++            window: self.window,
++            values: site.response_offsets(self.window, coefficient_count).into(),
++        }
++    }
++}
++
++/// `o^(h)`: one public integer per folded-response coefficient, in the order
++/// of the response rows (row `n`, coefficient `k` at `n·D + k`).
++#[derive(Clone, Debug, PartialEq, Eq)]
++pub struct ResponseOffsets {
++    window: ResponseOffsetWindow,
++    values: Arc<[i32]>,
++}
++
++/// Where the cells that hold one value per response coefficient sit in a
++/// little-endian Boolean table: coefficient `k` of response row `n` at
++/// `start + n·row_stride + k`.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub struct ResponseCellPlacement {
++    /// Index of row 0, coefficient 0.
++    pub start: usize,
++    /// Distance between the first cells of consecutive rows.
++    pub row_stride: usize,
++    /// Coefficients per response row, a power of two.
++    pub ring_dimension: usize,
++}
++
++impl ResponseOffsets {
++    /// The offsets in response-coefficient order.
++    #[must_use]
++    pub fn values(&self) -> &[i32] {
++        &self.values
++    }
++
++    /// The window the offsets were sampled from.
++    #[must_use]
++    pub const fn window(&self) -> ResponseOffsetWindow {
++        self.window
++    }
++
++    /// Largest `|d − o|` over a balanced base-`basis` digit `d` and an offset
++    /// `o` of the window: `B'_0` of (87'), 63 at base 64.
++    #[must_use]
++    pub fn shifted_low_digit_abs_bound(&self, basis: usize) -> u128 {
++        let half = (basis / 2) as i128;
++        let low = i128::from(self.window.low());
++        let high = i128::from(self.window.high());
++        (-half - high).unsigned_abs().max((half - 1 - low).unsigned_abs())
++    }
++
++    /// The multilinear extension at `point` of the table that holds `o_u` at
++    /// the placed cell of coefficient `u` and zero elsewhere:
++    /// `Σ_u eq(point, cell(u))·o_u`, in one small multiply-accumulate per
++    /// coefficient.
++    ///
++    /// # Errors
++    ///
++    /// Returns [`AkitaError::InvalidSetup`] when the placement is not aligned
++    /// to response rows or does not fit the table of `point`.
++    pub fn evaluate_placed<E: Field>(
++        &self,
++        point: &[E],
++        placement: ResponseCellPlacement,
++    ) -> Result<E, AkitaError> {
++        let ResponseCellPlacement {
++            start,
++            row_stride,
++            ring_dimension,
++        } = placement;
++        let misplaced = || AkitaError::InvalidSetup("response offset placement is malformed".into());
++        if !ring_dimension.is_power_of_two()
++            || !self.values.len().is_multiple_of(ring_dimension)
++            || !start.is_multiple_of(ring_dimension)
++            || !row_stride.is_multiple_of(ring_dimension)
++            || row_stride == 0
++        {
++            return Err(misplaced());
++        }
++        let coefficient_bits = ring_dimension.trailing_zeros() as usize;
++        let (coefficient_point, lane_point) =
++            point.split_at_checked(coefficient_bits).ok_or_else(misplaced)?;
++        let coefficient_eq = EqPolynomial::evals(coefficient_point)?;
++        let lane_eq = EqPolynomial::evals(lane_point)?;
++        let first_lane = start / ring_dimension;
++        let lane_stride = row_stride / ring_dimension;
++        let mut sum = E::zero();
++        for (row, offsets) in self.values.chunks_exact(ring_dimension).enumerate() {
++            let lane = row
++                .checked_mul(lane_stride)
++                .and_then(|lane| lane.checked_add(first_lane))
++                .ok_or_else(misplaced)?;
++            let lane_weight = *lane_eq.get(lane).ok_or_else(misplaced)?;
++            let row_value = offsets
++                .iter()
++                .zip(&coefficient_eq)
++                .fold(E::zero(), |acc, (&offset, &weight)| {
++                    acc + weight * E::from_i64(i64::from(offset))
++                });
++            sum += lane_weight * row_value;
++        }
++        Ok(sum)
++    }
++
++    /// The table of [`evaluate_placed`](Self::evaluate_placed) itself, over a
++    /// domain of `domain_len` cells.
++    ///
++    /// # Errors
++    ///
++    /// Returns [`AkitaError::InvalidSetup`] when a placed cell falls outside
++    /// the domain.
++    pub fn placed_table<E: Field>(
++        &self,
++        domain_len: usize,
++        placement: ResponseCellPlacement,
++    ) -> Result<Vec<E>, AkitaError> {
++        let misplaced = || AkitaError::InvalidSetup("response offset placement is malformed".into());
++        if placement.ring_dimension == 0 || !self.values.len().is_multiple_of(placement.ring_dimension)
++        {
++            return Err(misplaced());
++        }
++        let mut table = vec![E::zero(); domain_len];
++        for (row, offsets) in self.values.chunks_exact(placement.ring_dimension).enumerate() {
++            let first = row
++                .checked_mul(placement.row_stride)
++                .and_then(|cell| cell.checked_add(placement.start))
++                .ok_or_else(misplaced)?;
++            let cells = table
++                .get_mut(first..first + placement.ring_dimension)
++                .ok_or_else(misplaced)?;
++            for (cell, &offset) in cells.iter_mut().zip(offsets) {
++                *cell = E::from_i64(i64::from(offset));
++            }
++        }
++        Ok(table)
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use jolt_field::{Prime32Offset99, Ring};
++
++    type F = Prime32Offset99;
++
++    fn offsets() -> ResponseOffsets {
++        let profile = ResponseOffsetProfile {
++            window: ResponseOffsetWindow::low_balanced_digits(6, 1).unwrap(),
++        };
++        profile.derive(SideDigest::at_creation(), 4, 0, 24)
++    }
++
++    #[test]
++    fn placed_evaluation_is_the_extension_of_the_placed_table() {
++        let offsets = offsets();
++        let placement = ResponseCellPlacement {
++            start: 8,
++            row_stride: 16,
++            ring_dimension: 8,
++        };
++        let table = offsets.placed_table::<F>(64, placement).unwrap();
++        assert_eq!(table[8 + 16 + 3], F::from_i64(i64::from(offsets.values()[8 + 3])));
++        assert!(table[16..24].iter().all(|cell| *cell == F::from_i64(0)));
++        let point: Vec<F> = (0..6).map(|i| F::from_i64(3 * i + 5)).collect();
++        let eq = EqPolynomial::evals(&point).unwrap();
++        let expected = table
++            .iter()
++            .zip(&eq)
++            .fold(F::from_i64(0), |acc, (&cell, &weight)| acc + cell * weight);
++        assert_eq!(offsets.evaluate_placed(&point, placement).unwrap(), expected);
++    }
++
++    #[test]
++    fn shifted_digit_bound_is_63_at_base_64() {
++        assert_eq!(offsets().shifted_low_digit_abs_bound(64), 63);
++    }
++}
+diff --git a/crates/akita-types/src/transcript_grinding/replay.rs b/crates/akita-types/src/transcript_grinding/replay.rs
+index a52e3cf5..c7876115 100644
+--- a/crates/akita-types/src/transcript_grinding/replay.rs
++++ b/crates/akita-types/src/transcript_grinding/replay.rs
+@@ -556,6 +556,15 @@ impl<'proof, 'plan> VerifierGrinding<'proof, 'plan> {
+         }
+     }
+ 
++    /// The side digest of every message absorbed so far
++    /// (`offset/soundness-final.md` E0). Read right after
++    /// [`read_fold_response`](Self::read_fold_response) it is the fold key
++    /// `F_h` of E1.
++    #[must_use]
++    pub fn side_digest(&self) -> akita_transcript::SideDigest {
++        akita_transcript::ProofChannel::side_digest(&*self.state)
++    }
++
+     fn grind_query_inner(
+         &mut self,
+         site: GrindingSite,
+diff --git a/crates/akita-verifier/src/fold/mod.rs b/crates/akita-verifier/src/fold/mod.rs
+index dffdf286..9fe39e57 100644
+--- a/crates/akita-verifier/src/fold/mod.rs
++++ b/crates/akita-verifier/src/fold/mod.rs
+@@ -108,6 +108,7 @@ where
+     let level = prepared.level;
+     let relation_geometry = validate_fold_payloads(&prepared)?;
+     grinding.read_fold_response(akita_params::GrindingSite::FoldResponse { level })?;
++    let fold_key = grinding.side_digest();
+     let group_challenges = derive_multi_group_stage1_challenges::<F, E>(
+         grinding,
+         level,
+@@ -137,6 +138,18 @@ where
+         &prepared.prefix,
+         &rs,
+     )?;
++    let response_shift = akita_types::ResponseOffsetProfile::for_fold(prepared.lp)
++        .map(|profile| {
++            let plan = &relation.range_image_plan;
++            let offsets = profile.derive(
++                fold_key,
++                level,
++                0,
++                plan.response_coefficient_count(prepared.lp)?,
++            );
++            Ok::<_, AkitaError>((offsets, plan.response_low_plane_placement(prepared.lp)?))
++        })
++        .transpose()?;
+     let stage1 = verify_stage1::<F, E>(
+         &rs,
+         prepared.lp,
+@@ -144,6 +157,7 @@ where
+         grinding,
+         level,
+         &prepared.level_layout,
++        response_shift.as_ref().map(|(offsets, _)| offsets),
+     )?;
+     let stage2_span = tracing::info_span!(
+         "stage2_verifier",
+@@ -243,6 +257,7 @@ where
+         opening_semantics,
+         stage2_rounds,
+         fold_setup,
++        response_shift,
+     )?;
+     drop(stage2_span);
+     Ok(FoldVerifyOutput {
+diff --git a/crates/akita-verifier/src/stages/physical_l2_norm.rs b/crates/akita-verifier/src/stages/physical_l2_norm.rs
+index 512d0bba..615d6672 100644
+--- a/crates/akita-verifier/src/stages/physical_l2_norm.rs
++++ b/crates/akita-verifier/src/stages/physical_l2_norm.rs
+@@ -34,6 +34,20 @@ struct PhysicalL2NormVerifier<'a, E: Field> {
+     norm_merge: E,
+ }
+ 
++impl<E: Field + Ring> PhysicalL2NormVerifier<'_, E> {
++    /// The limb evaluations the leaf of (90') multiplies
++    /// (`offset/soundness-final.md` 6.1, R7): the prover's unshifted
++    /// `z̃_a(r_virt)`, with `õ(r_virt)` subtracted from limb 0 only.
++    fn shifted_limb_evaluations(&self, point: &[E]) -> Result<Vec<E>, AkitaError> {
++        let mut limbs = self.virtual_evaluations.to_vec();
++        if self.plan.response_offsets().is_some() {
++            let low = limbs.first_mut().ok_or(AkitaError::InvalidProof)?;
++            *low -= self.plan.response_offset_evaluation(point)?;
++        }
++        Ok(limbs)
++    }
++}
++
+ impl<E: Field + Ring> SumcheckInstanceVerifier<E> for PhysicalL2NormVerifier<'_, E> {
+     fn num_rounds(&self) -> usize {
+         self.plan.domain().num_vars()
+@@ -90,16 +104,11 @@ impl<E: Field + Ring> SumcheckInstanceVerifier<E> for PhysicalL2NormVerifier<'_,
+                     }
+                     block_start_sum = block_end_sum;
+                 }
++                let shifted_limbs = self.shifted_limb_evaluations(point)?;
+                 let mut sum = E::zero();
+                 for ((left, right), selector) in layout.limb_pairs().zip(pair_selectors) {
+-                    let left = *self
+-                        .virtual_evaluations
+-                        .get(left)
+-                        .ok_or(AkitaError::InvalidProof)?;
+-                    let right = *self
+-                        .virtual_evaluations
+-                        .get(right)
+-                        .ok_or(AkitaError::InvalidProof)?;
++                    let left = *shifted_limbs.get(left).ok_or(AkitaError::InvalidProof)?;
++                    let right = *shifted_limbs.get(right).ok_or(AkitaError::InvalidProof)?;
+                     sum += selector * left * right;
+                 }
+                 sum
+@@ -167,7 +176,10 @@ where
+         .validate_integer_soundness(profile, plan.fold_basis(), plan.fold_digit_count())?;
+     match plan.shape() {
+         PhysicalL2NormProofShape::Direct { .. } => {
+-            if !subclaims.is_empty() || virtual_evaluations.len() != 1 || response_l2_sq >= modulus
++            if !subclaims.is_empty()
++                || virtual_evaluations.len() != 1
++                || response_l2_sq >= modulus
++                || plan.response_offsets().is_some()
+             {
+                 return Err(AkitaError::InvalidProof);
+             }
+@@ -179,24 +191,34 @@ where
+             {
+                 return Err(AkitaError::InvalidProof);
+             }
+-            let digit_abs = (plan.fold_basis() / 2) as u128;
+-            let claim_abs_bound = (block_len as u128)
+-                .checked_mul(
+-                    digit_abs
+-                        .checked_mul(digit_abs)
+-                        .ok_or_else(|| AkitaError::InvalidSetup("L2 limb bound overflow".into()))?,
+-                )
+-                .ok_or_else(|| AkitaError::InvalidSetup("L2 limb bound overflow".into()))?;
+             let integers = subclaims
+                 .iter()
+                 .copied()
+                 .map(|claim| centered_lift::<F, E>(claim, profile))
+                 .collect::<Result<Vec<_>, _>>()?;
+-            if integers
+-                .iter()
+-                .any(|value| value.unsigned_abs() > claim_abs_bound)
+-                || reconstruct_l2_sq_from_gram(plan.shape(), plan.fold_basis(), &integers)?
+-                    != response_l2_sq
++            for block in 0..layout.block_ranges().len() {
++                for (left, right) in layout.limb_pairs() {
++                    let claim_abs_bound = (block_len as u128)
++                        .checked_mul(plan.limb_abs_bound(left))
++                        .and_then(|bound| bound.checked_mul(plan.limb_abs_bound(right)))
++                        .ok_or_else(|| AkitaError::InvalidSetup("L2 limb bound overflow".into()))?;
++                    if claim_abs_bound >= modulus / 2 {
++                        return Err(AkitaError::InvalidSetup(
++                            "shifted L2 limb block does not rule out centered-lift ambiguity"
++                                .into(),
++                        ));
++                    }
++                    let claim = layout
++                        .subclaim_index(block, left, right)
++                        .and_then(|index| integers.get(index))
++                        .ok_or(AkitaError::InvalidProof)?;
++                    if claim.unsigned_abs() > claim_abs_bound {
++                        return Err(AkitaError::InvalidProof);
++                    }
++                }
++            }
++            if reconstruct_l2_sq_from_gram(plan.shape(), plan.fold_basis(), &integers)?
++                != response_l2_sq
+             {
+                 return Err(AkitaError::InvalidProof);
+             }
+diff --git a/crates/akita-verifier/src/stages/stage1.rs b/crates/akita-verifier/src/stages/stage1.rs
+index d912fc6d..2c52db33 100644
+--- a/crates/akita-verifier/src/stages/stage1.rs
++++ b/crates/akita-verifier/src/stages/stage1.rs
+@@ -202,6 +202,7 @@ pub(crate) fn verify_stage1<'a, F, E>(
+     grinding: &mut akita_types::VerifierGrinding<'_, '_>,
+     level: u32,
+     layout: &akita_params::NonterminalLevelLayout,
++    response_offsets: Option<&akita_types::ResponseOffsets>,
+ ) -> Result<Stage1Replay<'a, E>, AkitaError>
+ where
+     F: Field + CanonicalEncoding + akita_serialization::AkitaSerialize,
+@@ -234,7 +235,10 @@ where
+             "native Stage 1 replay disagrees with the level grammar".into(),
+         ));
+     }
+-    let physical_plan = PhysicalResponsePlan::new(lp, relation_plan)?;
++    let physical_plan = match (PhysicalResponsePlan::new(lp, relation_plan)?, response_offsets) {
++        (Some(plan), Some(offsets)) => Some(plan.with_response_offsets(offsets.clone())?),
++        (plan, _) => plan,
++    };
+     let physical = physical_plan
+         .as_ref()
+         .map(|plan| {
+diff --git a/crates/akita-verifier/src/stages/stage2.rs b/crates/akita-verifier/src/stages/stage2.rs
+index 1cdbf5cc..7ad4bfba 100644
+--- a/crates/akita-verifier/src/stages/stage2.rs
++++ b/crates/akita-verifier/src/stages/stage2.rs
+@@ -141,9 +141,14 @@ pub(crate) struct AkitaStage2Verifier<'a, F: Field, E: Field> {
+     alpha: E,
+     opening_semantics: Stage2OpeningSemantics<'a, E>,
+     physical_l2_families: Vec<EqPairTensorFamily<E>>,
++    response_shift: Option<ResponseShift>,
+     _marker: std::marker::PhantomData<F>,
+ }
+ 
++/// The fold's response offsets `o^(h)` and the witness cells `π(u, 0)` they
++/// sit on: the table `ū` of realization (b), `offset/soundness-final.md` E4.
++pub(crate) type ResponseShift = (akita_types::ResponseOffsets, akita_types::ResponseCellPlacement);
++
+ /// Replayed inputs for [`AkitaStage2Verifier::new`].
+ pub(crate) struct Stage2VerifierInput<'a, F: Field, E: Field> {
+     /// Stage 2 batching coefficient drawn after Stage 1.
+@@ -173,6 +178,8 @@ pub(crate) struct Stage2VerifierInput<'a, F: Field, E: Field> {
+     pub(crate) physical_l2_claim: E,
+     /// Physical L2 virtualization families.
+     pub(crate) physical_l2_families: Vec<EqPairTensorFamily<E>>,
++    /// Response offsets of this fold, when the level carries them.
++    pub(crate) response_shift: Option<ResponseShift>,
+ }
+ 
+ pub(crate) enum Stage2CompressionOracle<'a, E: Field> {
+@@ -213,6 +220,7 @@ where
+             opening_semantics,
+             physical_l2_claim,
+             physical_l2_families,
++            response_shift,
+         } = input;
+         let num_rounds = col_bits.checked_add(ring_bits).ok_or_else(|| {
+             AkitaError::InvalidSetup("stage-2 variable count overflow".to_string())
+@@ -238,6 +246,7 @@ where
+             alpha,
+             opening_semantics,
+             physical_l2_families,
++            response_shift,
+             _marker: std::marker::PhantomData,
+         })
+     }
+@@ -248,6 +257,25 @@ where
+     F: Field + CanonicalEncoding,
+     E: ExtField<F> + FpExtEncoding<F> + Ring + MulBaseUnreduced<F>,
+ {
++    /// `m_τ(r)·ũ(r)` of (125'), `offset/soundness-final.md` E4: the relation
++    /// and compression weights read `z = G ŷ − o`, so their term is
++    /// `m_τ·(w̃ − ũ)`. The binding, norm, trace and range terms keep `w̃`.
++    fn response_shift_oracle(&self, point: &[E], relation_weight: E) -> Result<E, AkitaError> {
++        let Some((offsets, placement)) = &self.response_shift else {
++            return Ok(E::zero());
++        };
++        let compression_weight = match &self.compression {
++            Stage2CompressionOracle::Raw => E::zero(),
++            Stage2CompressionOracle::QuotientLift { weights, .. } => {
++                weights.evaluate_at_point(point)?
++            }
++            Stage2CompressionOracle::ReducedEvaluation { weights, .. } => {
++                weights.evaluate_at_point(self.setup, point)?
++            }
++        };
++        Ok((relation_weight + compression_weight) * offsets.evaluate_placed(point, *placement)?)
++    }
++
+     #[tracing::instrument(skip_all, name = "stage2_expected_output_claim")]
+     pub(crate) fn expected_output_claim(&self, challenges: &[E]) -> Result<E, AkitaError> {
+         let w_eval = {
+@@ -306,8 +334,9 @@ where
+                 w_eval,
+             )?
+         };
+-        let relation_oracle =
+-            w_eval * (relation_weight + coefficient_packing_weight) + compression_oracle;
++        let relation_oracle = w_eval * (relation_weight + coefficient_packing_weight)
++            + compression_oracle
++            - self.response_shift_oracle(challenges, relation_weight)?;
+         let trace_oracle = match &self.opening_semantics.0 {
+             OpeningFamily::EvaluationTrace(trace) => {
+                 let _span = tracing::info_span!("stage2_trace_oracle").entered();
+@@ -400,6 +429,7 @@ pub(crate) fn validate_stage2_replay<F, E>(
+     opening_semantics: Stage2OpeningSemantics<'_, E>,
+     replay: Stage2RoundReplay<E>,
+     fold_setup: FoldSetup<'_, '_, E>,
++    response_shift: Option<ResponseShift>,
+ ) -> Result<Stage2Output<E>, AkitaError>
+ where
+     F: Field + CanonicalEncoding + AkitaSerialize,
+@@ -436,6 +466,7 @@ where
+         opening_semantics,
+         physical_l2_claim: stage1.physical_l2_claim,
+         physical_l2_families: stage1.physical_l2_families,
++        response_shift,
+     })?;
+ 
+     let expected = stage2_verifier.expected_output_claim(&replay.challenges)?;
+@@ -699,6 +730,7 @@ mod tests {
+                 .unwrap(),
+             physical_l2_claim: E::zero(),
+             physical_l2_families: Vec::new(),
++            response_shift: None,
+         })
+         .unwrap();
+         assert_eq!(

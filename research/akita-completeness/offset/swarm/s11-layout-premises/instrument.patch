@@ -1,0 +1,1020 @@
+diff --git a/crates/akita-challenges/src/lib.rs b/crates/akita-challenges/src/lib.rs
+index 670e388b..c5cfeb56 100644
+--- a/crates/akita-challenges/src/lib.rs
++++ b/crates/akita-challenges/src/lib.rs
+@@ -19,6 +19,7 @@ mod challenges;
+ mod config;
+ mod fold_draw;
+ mod sampler;
++pub mod s11;
+ 
+ pub use challenge::{
+     SparseChallenge, SparseChallengeCoefficients, SparseChallengePositions, INLINE_SPARSE_WEIGHT,
+diff --git a/crates/akita-challenges/src/s11.rs b/crates/akita-challenges/src/s11.rs
+new file mode 100644
+index 00000000..85a85010
+--- /dev/null
++++ b/crates/akita-challenges/src/s11.rs
+@@ -0,0 +1,69 @@
++//! Measurement-only dump helpers for the layout-premise check. Inactive unless `S11_DUMP` is set.
++use std::io::Write;
++use std::sync::atomic::{AtomicU32, AtomicU64, Ordering::Relaxed};
++use std::sync::OnceLock;
++
++pub static LEVEL: AtomicU32 = AtomicU32::new(u32::MAX);
++pub static NONCE: AtomicU32 = AtomicU32::new(u32::MAX);
++pub static SEQ: AtomicU64 = AtomicU64::new(0);
++
++pub fn dir() -> Option<&'static str> {
++    static DIR: OnceLock<Option<String>> = OnceLock::new();
++    DIR.get_or_init(|| std::env::var("S11_DUMP").ok()).as_deref()
++}
++
++pub fn set(level: u32, nonce: u32) {
++    LEVEL.store(level, Relaxed);
++    NONCE.store(nonce, Relaxed);
++}
++
++pub fn level() -> u32 {
++    LEVEL.load(Relaxed)
++}
++
++pub fn nonce() -> u32 {
++    NONCE.load(Relaxed)
++}
++
++pub fn next_seq() -> u64 {
++    SEQ.fetch_add(1, Relaxed)
++}
++
++pub fn write(name: &str, bytes: &[u8]) {
++    if let Some(dir) = dir() {
++        let _ = std::fs::write(format!("{dir}/{name}"), bytes);
++    }
++}
++
++pub fn write_once(name: &str, bytes: impl FnOnce() -> Vec<u8>) {
++    if let Some(dir) = dir() {
++        let path = format!("{dir}/{name}");
++        if !std::path::Path::new(&path).exists() {
++            let _ = std::fs::write(path, bytes());
++        }
++    }
++}
++
++pub fn log(line: &str) {
++    if let Some(dir) = dir() {
++        if let Ok(mut file) = std::fs::OpenOptions::new()
++            .create(true)
++            .append(true)
++            .open(format!("{dir}/log.tsv"))
++        {
++            let _ = writeln!(file, "{}\t{line}", next_seq());
++        }
++    }
++}
++
++pub fn i32s(values: &[i32]) -> Vec<u8> {
++    values.iter().flat_map(|v| v.to_le_bytes()).collect()
++}
++
++pub fn i8s(values: &[i8]) -> Vec<u8> {
++    values.iter().map(|v| *v as u8).collect()
++}
++
++pub fn u64s(values: impl Iterator<Item = u64>) -> Vec<u8> {
++    values.flat_map(|v| v.to_le_bytes()).collect()
++}
+diff --git a/crates/akita-challenges/src/sampler/stream.rs b/crates/akita-challenges/src/sampler/stream.rs
+index 9b2ef22a..99696d8b 100644
+--- a/crates/akita-challenges/src/sampler/stream.rs
++++ b/crates/akita-challenges/src/sampler/stream.rs
+@@ -368,6 +368,26 @@ impl SparseChallengeStream {
+             eprintln!("{text}");
+         }
+ 
++        if crate::s11::dir().is_some() {
++            let (level, nonce) = (crate::s11::level(), crate::s11::nonce());
++            crate::s11::write(&format!("L{level}_n{nonce}_msg.bin"), message);
++            crate::s11::log(&format!(
++                "MSG\tlevel={level}\tnonce={nonce}\tring_d={}\tpm1={}\tpm2={}\tcount={}\trejection={}\tcandidate_bits={}\trank_bits={}\trank_space={}\tpm1_rank_space={}\tset_bits={}\tcandidates={}\tmessage_len={}\tposition_hints={}",
++                self.shell.ring_d,
++                self.shell.config.count_pm1,
++                self.shell.config.count_pm2,
++                self.count,
++                u8::from(self.shell.rejection.is_some()),
++                self.shell.candidate_bits,
++                self.shell.rank_bits,
++                self.shell.rank_space,
++                self.shell.pm1_rank_space,
++                self.shell.set_bits,
++                self.candidates,
++                self.message_len,
++                u8::from(position_hints),
++            ));
++        }
+         let policy =
+             ChallengePolicy::new(self.shell.ring_d, &self.shell.config, self.shell.rejection)?;
+         let binomials = binomial_table(
+diff --git a/crates/akita-cpu-backend/src/opaque/fold.rs b/crates/akita-cpu-backend/src/opaque/fold.rs
+index e309817f..8e3dbb4d 100644
+--- a/crates/akita-cpu-backend/src/opaque/fold.rs
++++ b/crates/akita-cpu-backend/src/opaque/fold.rs
+@@ -138,6 +138,15 @@ where
+             .collect::<Vec<_>>();
+         let payload =
+             akita_params::golomb_rice_encode_vec(&values, self.rice_low_bits, self.zigzag_width)?;
++        akita_challenges::s11::write("terminal_payload.bin", &payload);
++        akita_challenges::s11::log(&format!(
++            "TERMINALPAYLOAD\tbytes={}\trice_low_bits={}\tzigzag_width={}\tbudget={}\tvalues={}",
++            payload.len(),
++            self.rice_low_bits,
++            self.zigzag_width,
++            self.payload_bytes,
++            values.len(),
++        ));
+         if payload.len() > self.payload_bytes {
+             return Err(AkitaError::Internal(
+                 "terminal response exceeds its scheduled payload budget".into(),
+@@ -725,6 +734,42 @@ where
+     }
+ }
+ 
++/// Measurement only: write one attempt's masks and response for the layout-premise check.
++fn s11_dump_attempt<const D: usize>(
++    challenges: &[akita_challenges::SparseChallenge],
++    centered: &[i32],
++    positions_per_block: usize,
++    num_digits: usize,
++    log_basis: u32,
++    terminal: bool,
++) {
++    use akita_challenges::s11;
++    if s11::dir().is_none() {
++        return;
++    }
++    let (level, nonce) = (s11::level(), s11::nonce());
++    let mut text = String::new();
++    for challenge in challenges {
++        let entries = challenge
++            .positions
++            .iter()
++            .zip(challenge.coeffs.iter())
++            .map(|(p, c)| format!("{p}:{c}"))
++            .collect::<Vec<_>>()
++            .join(",");
++        text.push_str(&entries);
++        text.push('\n');
++    }
++    s11::write(&format!("L{level}_n{nonce}_chal.txt"), text.as_bytes());
++    s11::write(&format!("L{level}_n{nonce}_z.i32"), &s11::i32s(centered));
++    s11::log(&format!(
++        "PROBE\tlevel={level}\tnonce={nonce}\tterminal={}\tD={D}\tmasks={}\tpositions_per_block={positions_per_block}\tnum_digits={num_digits}\tlog_basis={log_basis}\tz_len={}",
++        u8::from(terminal),
++        challenges.len(),
++        centered.len(),
++    ));
++}
++
+ pub(crate) fn cpu_terminal_probe<S, F, B, const D: usize>(
+     backend: &B,
+     prepared: Option<&B::PreparedSetup>,
+@@ -750,6 +795,14 @@ where
+             "terminal fold backend returned chunk responses".into(),
+         ));
+     }
++    s11_dump_attempt::<D>(
++        plan.challenges().as_slice(),
++        responses.global.centered_coeffs_flat(),
++        plan.num_positions_per_block(),
++        plan.num_digits(),
++        plan.log_basis(),
++        true,
++    );
+     let Some((fold, observed_l2_sq)) =
+         CpuAcceptedTerminalFold::admit::<B, D>(backend, prepared, responses.global, plan)?
+     else {
+@@ -789,6 +842,25 @@ where
+         }
+     };
+     let responses = backend.decompose_fold_batch(prepared, source, batch_plan)?;
++    s11_dump_attempt::<D>(
++        plan.challenges().as_slice(),
++        responses.global.centered_coeffs_flat(),
++        plan.num_positions_per_block(),
++        plan.num_digits(),
++        plan.log_basis(),
++        false,
++    );
++    {
++        let acceptance = plan.acceptance();
++        akita_challenges::s11::log(&format!(
++            "ACCEPTPLAN\tlevel={}\tneg={}\tpos={}\tl2_cap={:?}\tchunks={}",
++            akita_challenges::s11::level(),
++            acceptance.digit_negative_abs_bound(),
++            acceptance.digit_positive_bound(),
++            acceptance.response_l2_sq_cap(),
++            responses.chunks.as_ref().map_or(0, Vec::len),
++        ));
++    }
+     let mut observed_l2_sq = (plan.acceptance().response_l2_sq_cap().is_some()
+         || response_model_diagnostics_enabled())
+     .then_some(0);
+diff --git a/crates/akita-cpu-backend/src/opaque/recursive/witness/recursive_kernels.rs b/crates/akita-cpu-backend/src/opaque/recursive/witness/recursive_kernels.rs
+index e8a6e549..79b5fbbe 100644
+--- a/crates/akita-cpu-backend/src/opaque/recursive/witness/recursive_kernels.rs
++++ b/crates/akita-cpu-backend/src/opaque/recursive/witness/recursive_kernels.rs
+@@ -34,6 +34,32 @@ macro_rules! impl_cpu_recursive_fold_kernels {
+                 crate::opaque::FoldProbeOutcome<crate::opaque::CpuAcceptedFold<F>>,
+                 AkitaError,
+             > {
++                {
++                    use akita_challenges::s11;
++                    if s11::dir().is_some() {
++                        let level = s11::level();
++                        for (tag, flat) in [("committed", witness.committed.as_ref()), ("logical", Some(&witness.logical))] {
++                            if let Some(flat) = flat {
++                                let name = format!("L{level}_src_{tag}.i8");
++                                let mut fresh = false;
++                                s11::write_once(&name, || {
++                                    fresh = true;
++                                    flat.digits.iter().map(|d| d as u8).collect()
++                                });
++                                if fresh {
++                                    s11::log(&format!(
++                                        "SRC\tlevel={level}\ttag={tag}\tD={D}\tdigits={}\tlive={}\tcommitted_len={:?}\tring={:?}\tbit_width={}",
++                                        flat.digits.len(),
++                                        flat.live_coeff_len,
++                                        flat.committed_coeff_len,
++                                        flat.commitment_ring_dim,
++                                        flat.digits.bit_width(),
++                                    ));
++                                }
++                            }
++                        }
++                    }
++                }
+                 let source = SuffixWitnessBatchView {
+                     polys: vec![witness.committed.as_ref().unwrap_or(&witness.logical)],
+                     _marker: PhantomData,
+@@ -67,6 +93,32 @@ macro_rules! impl_cpu_recursive_fold_kernels {
+                 crate::opaque::FoldProbeOutcome<crate::opaque::CpuAcceptedTerminalFold<F>>,
+                 AkitaError,
+             > {
++                {
++                    use akita_challenges::s11;
++                    if s11::dir().is_some() {
++                        let level = s11::level();
++                        for (tag, flat) in [("committed", witness.committed.as_ref()), ("logical", Some(&witness.logical))] {
++                            if let Some(flat) = flat {
++                                let name = format!("L{level}_src_{tag}.i8");
++                                let mut fresh = false;
++                                s11::write_once(&name, || {
++                                    fresh = true;
++                                    flat.digits.iter().map(|d| d as u8).collect()
++                                });
++                                if fresh {
++                                    s11::log(&format!(
++                                        "SRC\tlevel={level}\ttag={tag}\tD={D}\tdigits={}\tlive={}\tcommitted_len={:?}\tring={:?}\tbit_width={}",
++                                        flat.digits.len(),
++                                        flat.live_coeff_len,
++                                        flat.committed_coeff_len,
++                                        flat.commitment_ring_dim,
++                                        flat.digits.bit_width(),
++                                    ));
++                                }
++                            }
++                        }
++                    }
++                }
+                 let source = SuffixWitnessBatchView {
+                     polys: vec![witness.committed.as_ref().unwrap_or(&witness.logical)],
+                     _marker: PhantomData,
+diff --git a/crates/akita-cpu-backend/src/opaque/witness_build/finalize.rs b/crates/akita-cpu-backend/src/opaque/witness_build/finalize.rs
+index 23d28f8d..5fac8483 100644
+--- a/crates/akita-cpu-backend/src/opaque/witness_build/finalize.rs
++++ b/crates/akita-cpu-backend/src/opaque/witness_build/finalize.rs
+@@ -587,6 +587,25 @@ where
+                             }
+                             blocks.extend(typed_rows.chunks_exact(group_lp.a_rows_len()));
+                         }
++                        if akita_challenges::s11::dir().is_some() {
++                            let level = akita_challenges::s11::level();
++                            let values = blocks
++                                .iter()
++                                .flat_map(|rows| rows.iter())
++                                .flat_map(|ring| ring.coeffs.iter())
++                                .map(|c| c.to_u128_checked().unwrap_or(u128::MAX) as u64);
++                            akita_challenges::s11::write(
++                                &format!("L{level}_g{group_index}_t_field.u64"),
++                                &akita_challenges::s11::u64s(values),
++                            );
++                            akita_challenges::s11::log(&format!(
++                                "TFIELD\tlevel={level}\tgroup={group_index}\tD_A={D_G}\tD_B={D_B}\tblocks={}\ta_rows={}\tdepth_outer={}\tlog_basis_outer={}",
++                                blocks.len(),
++                                group_lp.a_rows_len(),
++                                group_lp.num_digits_outer(),
++                                group_lp.log_basis_outer(),
++                            ));
++                        }
+                         decompose_commit_blocks_into::<F, D_G, D_B>(
+                             &blocks,
+                             group_lp.num_digits_outer(),
+@@ -602,6 +621,37 @@ where
+             .ok_or_else(|| {
+                 AkitaError::Internal("commitment hint coefficient count overflow".into())
+             })?;
++        if akita_challenges::s11::dir().is_some() {
++            let level = akita_challenges::s11::level();
++            akita_challenges::s11::write(
++                &format!("L{level}_g{group_index}_t_hat.i8"),
++                &akita_challenges::s11::i8s(t_hat.digits()),
++            );
++            akita_challenges::s11::write(
++                &format!("L{level}_g{group_index}_e_hat_build.i8"),
++                &akita_challenges::s11::i8s(e_hat.digits()),
++            );
++            akita_challenges::s11::log(&format!(
++                "GROUP\tlevel={level}\tgroup={group_index}\td_a={}\td_b={}\td_d={}\tpositions_per_block={}\tlive_blocks={}\tdigits_inner={}\tlog_basis_inner={}\tdigits_fold={}\tdigits_open={}\tlog_basis_open={}\tdigits_outer={}\tlog_basis_outer={}\ta_rows={}\te_stride={}\te_planes={}\tt_stride={}\tt_planes={}",
++                group_dims.d_a(),
++                group_dims.d_b(),
++                group_dims.d_d(),
++                group_lp.num_positions_per_block(),
++                group_lp.num_live_blocks(),
++                group_lp.num_digits_inner(),
++                group_lp.log_basis_inner(),
++                group_lp.num_digits_fold(),
++                group_lp.num_digits_open(),
++                group_lp.log_basis_open(),
++                group_lp.num_digits_outer(),
++                group_lp.log_basis_outer(),
++                group_lp.a_rows_len(),
++                e_hat.digit_stride(),
++                e_hat.total_planes(),
++                t_hat.digit_stride(),
++                t_hat.total_planes(),
++            ));
++        }
+         lap("t_digits", group_index);
+         let recomposed_inner_rows = if polynomial_count == 1 && std::env::var_os("PGL_KEEP_INNER_ROWS").is_some() {
+             RecombinedRows::Single(inner_relation)
+@@ -754,6 +804,54 @@ where
+         )));
+     }
+     let out = out.finish()?;
++    if akita_challenges::s11::dir().is_some() {
++        use akita_challenges::s11;
++        let level = s11::level();
++        s11::write(
++            &format!("L{level}_built_witness.i8"),
++            &out.iter().map(|d| d as u8).collect::<Vec<u8>>(),
++        );
++        s11::log(&format!(
++            "LAYOUT\tlevel={level}\tlive={}\ttail={:?}\tmode={:?}\tcommit_ring={commitment_ring_dimension}\twitness_log_basis={known_balanced_log_basis}\tquotient_depth={:?}",
++            witness_layout.live_coeff_len(),
++            witness_layout.tail_range(),
++            lp.ring_relation_mode,
++            witness_layout.quotient_depth(),
++        ));
++        for unit in witness_layout.units() {
++            s11::log(&format!(
++                "UNIT\tlevel={level}\tgroup={}\tchunk={}\tz={:?}\te={:?}\tt={:?}",
++                unit.group_index(),
++                unit.chunk_index(),
++                unit.z_range(),
++                unit.e_range(),
++                unit.t_range(),
++            ));
++        }
++        for (index, row) in witness_layout.r_rows().iter().enumerate() {
++            s11::log(&format!("RROW\tlevel={level}\trow={index}\trange={:?}", row.range()));
++        }
++        for layer in witness_layout.compression_layers() {
++            for (group, span) in layer.f_spans() {
++                s11::log(&format!(
++                    "COMPF\tlevel={level}\tmap={}\tgroup={group}\trange={:?}",
++                    layer.map_index(),
++                    span.range()
++                ));
++            }
++            s11::log(&format!(
++                "COMPH\tlevel={level}\tmap={}\trange={:?}",
++                layer.map_index(),
++                layer.h_span().range()
++            ));
++        }
++        for range in witness_layout.compression_alignment_ranges() {
++            s11::log(&format!("ALIGN\tlevel={level}\trange={range:?}"));
++        }
++        for range in witness_layout.negative_binary_support_intervals() {
++            s11::log(&format!("NEGBIN\tlevel={level}\trange={range:?}"));
++        }
++    }
+     lap("tail", 0);
+     #[cfg(test)]
+     let out = super::alignment_gap_tests::fill_alignment_gaps(out, &witness_layout)?;
+diff --git a/crates/akita-cpu-backend/src/opaque/witness_build/prepared_openings.rs b/crates/akita-cpu-backend/src/opaque/witness_build/prepared_openings.rs
+index fc833fec..c0debd8c 100644
+--- a/crates/akita-cpu-backend/src/opaque/witness_build/prepared_openings.rs
++++ b/crates/akita-cpu-backend/src/opaque/witness_build/prepared_openings.rs
+@@ -41,6 +41,21 @@ fn decompose_opening_rows<F: Field + CanonicalEncoding, const D: usize>(
+         .ok_or_else(|| AkitaError::Internal("E digit block width overflow".into()))?;
+     let mut e_hat =
+         DigitBlocks::zeroed(vec![planes_per_semantic; total_rows / role_subcolumns], D)?;
++    if akita_challenges::s11::dir().is_some() {
++        let level = akita_challenges::s11::level();
++        let values = pre_folded_e
++            .iter()
++            .flat_map(|rows| rows.iter())
++            .flat_map(|ring| ring.coeffs.iter())
++            .map(|c| c.to_u128_checked().unwrap_or(u128::MAX) as u64);
++        akita_challenges::s11::write(
++            &format!("L{level}_e_field.u64"),
++            &akita_challenges::s11::u64s(values),
++        );
++        akita_challenges::s11::log(&format!(
++            "EFIELD\tlevel={level}\tD={D}\trings={total_rows}\trole_subcolumns={role_subcolumns}\tdepth_open={depth_open}\tlog_basis={log_basis}"
++        ));
++    }
+     let mut offset = 0usize;
+     for folded_rows in pre_folded_e {
+         for row in *folded_rows {
+@@ -51,6 +66,13 @@ fn decompose_opening_rows<F: Field + CanonicalEncoding, const D: usize>(
+             offset += depth_open;
+         }
+     }
++    if akita_challenges::s11::dir().is_some() {
++        let level = akita_challenges::s11::level();
++        akita_challenges::s11::write(
++            &format!("L{level}_e_hat.i8"),
++            &akita_challenges::s11::i8s(e_hat.digits()),
++        );
++    }
+     Ok(e_hat)
+ }
+ 
+diff --git a/crates/akita-pcs/examples/s11_layout.rs b/crates/akita-pcs/examples/s11_layout.rs
+new file mode 100644
+index 00000000..a20f00a5
+--- /dev/null
++++ b/crates/akita-pcs/examples/s11_layout.rs
+@@ -0,0 +1,456 @@
++#![allow(missing_docs)]
++//! Measurement harness for the layout premises L1 to L17 (30-variable fp32 dense prove).
++//! Not part of the protocol. Dumps go to `$S11_DUMP`.
++
++#[path = "support/workspace_schedules.rs"]
++mod workspace_schedules;
++use workspace_schedules::load_workspace_scheme;
++
++use akita_config::proof_optimized::fp32;
++use akita_cpu_backend::{CpuBackend, DensePoly, GroupContext};
++use akita_params::{BasisMode, TailSegmentGroupLayout};
++use akita_prover::SelectedProverOpeningData;
++use akita_transcript::{ProtocolMessageKind, TranscriptEvent};
++use akita_types::{GroupBatchStatement, OpeningClaims, PolynomialGroupClaims};
++use jolt_field::{CanonicalEncoding, ExtField};
++use std::fmt::Write as _;
++use std::sync::Arc;
++
++type Config = fp32::Dense;
++type F = fp32::Field;
++type E = fp32::ExtensionField;
++
++const DOMAIN: &[u8] = b"s11-layout";
++const Q: u64 = 4_294_967_197;
++
++fn splitmix64(mut value: u64) -> u64 {
++    value = value.wrapping_add(0x9e37_79b9_7f4a_7c15);
++    value = (value ^ (value >> 30)).wrapping_mul(0xbf58_476d_1ce4_e5b9);
++    value = (value ^ (value >> 27)).wrapping_mul(0x94d0_49bb_1331_11eb);
++    value ^ (value >> 31)
++}
++
++fn kind_name(kind: u32) -> &'static str {
++    match kind {
++        k if k == ProtocolMessageKind::PublicValue as u32 => "PublicValue",
++        k if k == ProtocolMessageKind::ProofLength as u32 => "ProofLength",
++        k if k == ProtocolMessageKind::ProofAtoms as u32 => "ProofAtoms",
++        k if k == ProtocolMessageKind::Challenge as u32 => "Challenge",
++        k if k == ProtocolMessageKind::GrindingNonce as u32 => "GrindingNonce",
++        k if k == ProtocolMessageKind::GrindingCheck as u32 => "GrindingCheck",
++        k if k == ProtocolMessageKind::FoldResponseNonce as u32 => "FoldResponseNonce",
++        _ => "Other",
++    }
++}
++
++fn word(site: &[u8; 32], index: usize) -> u32 {
++    u32::from_le_bytes(site[4 * index..4 * index + 4].try_into().unwrap())
++}
++
++fn events_tsv(events: &[TranscriptEvent]) -> String {
++    let mut text =
++        String::from("index\tkind\tfamily\tinvocation\tlevel\tstage\tround\tgroup\tw6\tdetail\tatoms\tbytes\tchallenge_bytes\n");
++    for (index, event) in events.iter().enumerate() {
++        let TranscriptEvent::Context(r) = event;
++        let _ = writeln!(
++            text,
++            "{index}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}",
++            kind_name(r.kind),
++            word(&r.site_id, 0),
++            word(&r.site_id, 1),
++            word(&r.site_id, 2),
++            word(&r.site_id, 3),
++            word(&r.site_id, 4),
++            word(&r.site_id, 5),
++            word(&r.site_id, 6),
++            word(&r.site_id, 7),
++            r.atom_count,
++            r.encoded_bytes,
++            r.challenge_bytes
++        );
++    }
++    text
++}
++
++fn field_of(log: &str, tag: &str, level: Option<u32>, key: &str) -> Option<String> {
++    log.lines().rev().find_map(|line| {
++        let cols: Vec<&str> = line.split('\t').collect();
++        if cols.get(1) != Some(&tag) {
++            return None;
++        }
++        if let Some(level) = level {
++            if !cols.contains(&format!("level={level}").as_str()) {
++                return None;
++            }
++        }
++        cols.iter()
++            .find_map(|c| c.strip_prefix(&format!("{key}=")).map(str::to_string))
++    })
++}
++
++fn balanced_digits(mut v: i64, log_b: u32, out: &mut [i64]) {
++    let b = 1i64 << log_b;
++    for slot in out.iter_mut() {
++        let mut d = v.rem_euclid(b);
++        if d >= b / 2 {
++            d -= b;
++        }
++        *slot = d;
++        v = (v - d) >> log_b;
++    }
++    assert_eq!(v, 0, "value does not fit the digit count");
++}
++
++/// Recompute the root response from the caller's own table with no prover code, then compare.
++fn check_root_fold(dir: &str, evaluations: &[F], log: &str) {
++    const D: usize = 2048;
++    const POSITIONS: usize = 512;
++    const DIGITS: usize = 5;
++    const LOG_B: u32 = 7;
++    let nonce = field_of(log, "KEPT", Some(0), "nonce").expect("kept L0 nonce");
++    let masks: Vec<Vec<(usize, i64)>> =
++        std::fs::read_to_string(format!("{dir}/L0_n{nonce}_chal.txt"))
++            .expect("L0 masks")
++            .lines()
++            .map(|line| {
++                line.split(',')
++                    .map(|entry| {
++                        let (p, c) = entry.split_once(':').unwrap();
++                        (p.parse().unwrap(), c.parse().unwrap())
++                    })
++                    .collect()
++            })
++            .collect();
++    let z_bytes = std::fs::read(format!("{dir}/L0_n{nonce}_z.i32")).expect("L0 response");
++    let z: Vec<i32> = z_bytes
++        .chunks_exact(4)
++        .map(|c| i32::from_le_bytes(c.try_into().unwrap()))
++        .collect();
++    let blocks = masks.len();
++    println!(
++        "L15 root: masks={blocks} z_len={} expected_z_len={}",
++        z.len(),
++        POSITIONS * DIGITS * D
++    );
++    assert_eq!(evaluations.len(), blocks * POSITIONS * D);
++    let threads = std::thread::available_parallelism().map_or(8, usize::from).min(16);
++    let per = POSITIONS.div_ceil(threads);
++    let results: Vec<(Vec<i64>, [i64; DIGITS], [i64; DIGITS], [u64; DIGITS], Vec<u64>)> =
++        std::thread::scope(|scope| {
++            let handles: Vec<_> = (0..threads)
++                .map(|t| {
++                    let masks = &masks;
++                    scope.spawn(move || {
++                        let lo = (t * per).min(POSITIONS);
++                        let hi = ((t + 1) * per).min(POSITIONS);
++                        let mut acc = vec![0i64; (hi - lo) * DIGITS * D];
++                        let mut dmin = [i64::MAX; DIGITS];
++                        let mut dmax = [i64::MIN; DIGITS];
++                        let mut dsq = [0u64; DIGITS];
++                        let mut hist = vec![0u64; 129];
++                        let mut planes = vec![[0i64; D]; DIGITS];
++                        let mut ds = [0i64; DIGITS];
++                        for (b, mask) in masks.iter().enumerate() {
++                            for p in lo..hi {
++                                let base = (b * POSITIONS + p) * D;
++                                for k in 0..D {
++                                    let x = evaluations[base + k].to_u128_checked().unwrap() as u64;
++                                    let centered = if x <= Q / 2 { x as i64 } else { x as i64 - Q as i64 };
++                                    balanced_digits(centered, LOG_B, &mut ds);
++                                    for j in 0..DIGITS {
++                                        planes[j][k] = ds[j];
++                                        dmin[j] = dmin[j].min(ds[j]);
++                                        dmax[j] = dmax[j].max(ds[j]);
++                                        dsq[j] += (ds[j] * ds[j]) as u64;
++                                        hist[(ds[j] + 64) as usize] += 1;
++                                    }
++                                }
++                                for j in 0..DIGITS {
++                                    let out = &mut acc[((p - lo) * DIGITS + j) * D..][..D];
++                                    let plane = &planes[j];
++                                    for &(pos, coeff) in mask {
++                                        for k in 0..D - pos {
++                                            out[k + pos] += coeff * plane[k];
++                                        }
++                                        for k in D - pos..D {
++                                            out[k + pos - D] -= coeff * plane[k];
++                                        }
++                                    }
++                                }
++                            }
++                        }
++                        (acc, dmin, dmax, dsq, hist)
++                    })
++                })
++                .collect();
++            handles.into_iter().map(|h| h.join().unwrap()).collect()
++        });
++    let mut mine = Vec::with_capacity(POSITIONS * DIGITS * D);
++    let mut dmin = [i64::MAX; DIGITS];
++    let mut dmax = [i64::MIN; DIGITS];
++    let mut dsq = [0u64; DIGITS];
++    let mut hist = vec![0u64; 129];
++    for (acc, lo, hi, sq, h) in results {
++        mine.extend(acc);
++        for j in 0..DIGITS {
++            dmin[j] = dmin[j].min(lo[j]);
++            dmax[j] = dmax[j].max(hi[j]);
++            dsq[j] += sq[j];
++        }
++        for (a, b) in hist.iter_mut().zip(h) {
++            *a += b;
++        }
++    }
++    let mut mismatch_pos_major = 0usize;
++    let mut mismatch_digit_major = 0usize;
++    for p in 0..POSITIONS {
++        for j in 0..DIGITS {
++            for k in 0..D {
++                let v = mine[(p * DIGITS + j) * D + k];
++                if i64::from(z[(p * DIGITS + j) * D + k]) != v {
++                    mismatch_pos_major += 1;
++                }
++                if i64::from(z[(j * POSITIONS + p) * D + k]) != v {
++                    mismatch_digit_major += 1;
++                }
++            }
++        }
++    }
++    let zmin = z.iter().min().unwrap();
++    let zmax = z.iter().max().unwrap();
++    println!("L15 root: mismatches with index (p*5+digit)*2048+k = {mismatch_pos_major} of {}", z.len());
++    println!("L15 root: mismatches with index (digit*512+p)*2048+k = {mismatch_digit_major} of {}", z.len());
++    println!("L15 root: own z range = [{}, {}]; prover z range = [{zmin}, {zmax}]", mine.iter().min().unwrap(), mine.iter().max().unwrap());
++    println!("L15 root: digit min per plane = {dmin:?}");
++    println!("L15 root: digit max per plane = {dmax:?}");
++    println!("L15 root: digit square sum per plane = {dsq:?}");
++    let total: u64 = hist.iter().sum();
++    println!(
++        "L15 root: cells={total} cells_at_-64={} cells_at_63={} cells_at_0={} max_abs={}",
++        hist[0],
++        hist[127],
++        hist[64],
++        dmin.iter().map(|v| v.abs()).chain(dmax.iter().map(|v| v.abs())).max().unwrap()
++    );
++    let masked_weight: Vec<usize> = masks.iter().map(Vec::len).collect();
++    println!(
++        "L15 root: mask weight min={} max={}",
++        masked_weight.iter().min().unwrap(),
++        masked_weight.iter().max().unwrap()
++    );
++}
++
++fn check_terminal_codec(dir: &str, log: &str) {
++    let parse_opt = |text: String| -> Option<u128> {
++        text.strip_prefix("Some(")
++            .and_then(|t| t.strip_suffix(')'))
++            .map(|t| t.parse().unwrap())
++    };
++    let level: u32 = log
++        .lines()
++        .rev()
++        .find(|l| l.contains("\tKEPT\t") && l.contains("terminal=1"))
++        .and_then(|l| l.split('\t').find_map(|c| c.strip_prefix("level=")))
++        .expect("terminal level")
++        .parse()
++        .unwrap();
++    let get = |key: &str| field_of(log, "KEPT", Some(level), key).unwrap();
++    let group = TailSegmentGroupLayout {
++        z_coords: get("z_coords").parse().unwrap(),
++        e_field_elems: 0,
++        t_field_elems: 0,
++        z_linf_cap: parse_opt(get("linf_cap")),
++        z_rice_low_bits: get("rice_low_bits").parse().unwrap(),
++        z_payload_bytes: get("payload_bytes").parse().unwrap(),
++    };
++    println!("L14 terminal: level={level} group={group:?} l2_cap={}", get("l2_cap"));
++    let payload = std::fs::read(format!("{dir}/terminal_payload.bin")).expect("terminal payload");
++    let nonce = get("nonce");
++    let z: Vec<i32> = std::fs::read(format!("{dir}/L{level}_n{nonce}_z.i32"))
++        .unwrap()
++        .chunks_exact(4)
++        .map(|c| i32::from_le_bytes(c.try_into().unwrap()))
++        .collect();
++    let decoded = akita_types::decode_terminal_z_golomb_payload(&payload, &group);
++    let honest_ok = decoded
++        .as_ref()
++        .is_ok_and(|values| values.len() == z.len() && values.iter().zip(&z).all(|(a, b)| i32::from(*a) == *b));
++    println!(
++        "L14 terminal: honest payload bytes={} budget={} decodes_to_prover_z={honest_ok}",
++        payload.len(),
++        group.z_payload_bytes
++    );
++    let zigzag = akita_params::golomb_rice_zigzag_width(group.z_linf_cap.unwrap_or(i16::MAX as u128));
++    let encode = |values: &[i64]| akita_params::golomb_rice_encode_vec(values, group.z_rice_low_bits, zigzag);
++    let honest: Vec<i64> = z.iter().map(|v| i64::from(*v)).collect();
++    println!(
++        "L14 terminal: re-encoding the prover z reproduces the payload = {}",
++        encode(&honest).is_ok_and(|bytes| bytes == payload)
++    );
++    let verdict = |name: &str, payload: Result<Vec<u8>, akita_error::AkitaError>, group: &TailSegmentGroupLayout| match payload {
++        Err(error) => println!("L14 terminal: case {name}: encoder refused ({error:?})"),
++        Ok(bytes) => {
++            let outcome = akita_types::decode_terminal_z_golomb_payload(&bytes, group);
++            println!(
++                "L14 terminal: case {name}: bytes={} decoder {}",
++                bytes.len(),
++                if outcome.is_ok() { "ACCEPTED" } else { "refused" }
++            );
++        }
++    };
++    let mut padded = payload.clone();
++    padded.push(0);
++    verdict("trailing zero byte", Ok(padded), &group);
++    let mut wide = group;
++    wide.z_payload_bytes = usize::MAX;
++    let mut truncated = payload.clone();
++    truncated.pop();
++    verdict("one byte short", Ok(truncated), &group);
++    let mut tight = group;
++    tight.z_payload_bytes = payload.len() - 1;
++    verdict("budget one byte below the honest length", Ok(payload.clone()), &tight);
++    let total_bits = akita_params::golomb_rice_total_wire_bits(&honest, group.z_rice_low_bits, zigzag).unwrap();
++    println!("L14 terminal: honest wire bits={total_bits} padding bits={}", payload.len() * 8 - total_bits);
++    if payload.len() * 8 > total_bits {
++        let mut dirty = payload.clone();
++        *dirty.last_mut().unwrap() |= 0x80;
++        verdict("nonzero padding bit (top bit of last byte)", Ok(dirty.clone()), &group);
++        let mut dirty_low = payload.clone();
++        let pad = payload.len() * 8 - total_bits;
++        *dirty_low.last_mut().unwrap() ^= 1 << (8 - pad);
++        verdict("nonzero padding bit (first padding bit, both bit orders tried)", Ok(dirty_low), &group);
++    }
++    for (name, value) in [
++        ("value i16::MAX", i64::from(i16::MAX)),
++        ("value i16::MAX+1", i64::from(i16::MAX) + 1),
++        ("value i16::MIN", i64::from(i16::MIN)),
++        ("value i16::MIN-1", i64::from(i16::MIN) - 1),
++    ] {
++        let mut values = honest.clone();
++        values[0] = value;
++        verdict(&format!("{name} under an unbounded byte budget"), encode(&values), &wide);
++    }
++    if let Some(cap) = group.z_linf_cap {
++        for (name, value) in [("value = cap", cap as i64), ("value = cap+1", cap as i64 + 1), ("value = -cap", -(cap as i64)), ("value = -cap-1", -(cap as i64) - 1)] {
++            let mut values = honest.clone();
++            values[0] = value;
++            let wide_zigzag = akita_params::golomb_rice_zigzag_width(cap);
++            verdict(
++                &format!("{name} under an unbounded byte budget"),
++                akita_params::golomb_rice_encode_vec(&values, group.z_rice_low_bits, wide_zigzag),
++                &wide,
++            );
++        }
++    }
++    let big = vec![i64::from(i16::MAX); honest.len()];
++    verdict("all values i16::MAX against the scheduled budget", encode(&big), &group);
++}
++
++fn main() -> Result<(), Box<dyn std::error::Error>> {
++    let dir = std::env::var("S11_DUMP").expect("set S11_DUMP to an existing directory");
++    let nv = 30usize;
++    let input = std::env::var("S11_INPUT").unwrap_or_else(|_| "random".into());
++    let seed: u64 = std::env::var("S11_SEED").ok().and_then(|s| s.parse().ok()).unwrap_or(1);
++    let evaluations: Vec<F> = match input.as_str() {
++        "random" => (0..(1u64 << nv))
++            .map(|index| F::from_u128_reduced(u128::from(splitmix64(seed.wrapping_mul(0x9e37_79b9_7f4a_7c15) ^ index) % Q)))
++            .collect(),
++        // Block b, position p, coefficient k: nonzero only on the first 16 coefficients of each ring element,
++        // with every base-128 digit equal to -64 or 0 on those coefficients.
++        "structured" => (0..(1u64 << nv))
++            .map(|index| {
++                let (b, p, k) = (index >> 20, (index >> 11) & 511, index & 2047);
++                if k >= 16 {
++                    return F::from_u128_reduced(0);
++                }
++                let mut value: i64 = 0;
++                for digit in (0..4u64).rev() {
++                    let bit = ((b * 31 + p * 7 + k + digit) % 3 == 0) as i64;
++                    value = value * 128 - 64 * bit;
++                }
++                F::from_u128_reduced(value.rem_euclid(Q as i64) as u128)
++            })
++            .collect(),
++        other => panic!("unknown S11_INPUT {other}"),
++    };
++    let nonzero = evaluations.iter().filter(|v| v.to_u128_checked() != Some(0)).count();
++    println!("input={input} seed={seed} num_vars={nv} nonzero={nonzero} of {}", evaluations.len());
++    let point: Vec<E> = (0..nv)
++        .map(|i| {
++            let limbs: Vec<F> = (0..E::DEGREE)
++                .map(|l| F::from_u128_reduced(u128::from(splitmix64(seed ^ 0xabcd_ef01 ^ ((i * 8 + l) as u64)))))
++                .collect();
++            E::from_base_slice(&limbs)
++        })
++        .collect();
++    let mut layer: Vec<E> = evaluations.iter().map(|&v| E::lift_base(v)).collect();
++    let mut active = layer.len();
++    for &x in &point {
++        let half = active / 2;
++        for i in 0..half {
++            let lo = layer[2 * i];
++            let hi = layer[2 * i + 1];
++            layer[i] = lo + (hi - lo) * x;
++        }
++        active = half;
++    }
++    let evaluation = layer[0];
++    drop(layer);
++    let polynomial = DensePoly::from_field_evals(nv, &evaluations)?;
++
++    let scheme = load_workspace_scheme::<Config>(akita_params::ChunkedWitnessCfg::default_non_chunked())?;
++    let setup = scheme.setup_prover(nv, 1)?;
++    let backend = Arc::new(CpuBackend::new(setup.expanded.clone())?);
++    let source = backend.import_source(vec![polynomial])?;
++    let commit_output = backend.commit(
++        scheme.schedules(),
++        &source,
++        GroupContext::scheduler_without_precommitted_groups(),
++    )?;
++    let prover_claims = OpeningClaims::from_groups(vec![PolynomialGroupClaims::new(
++        point.clone(),
++        vec![evaluation],
++        commit_output.committed_group.clone(),
++    )?])?;
++    let prover_data = SelectedProverOpeningData::from_committed_claims::<Config>(
++        prover_claims,
++        vec![commit_output.private_handle.clone()],
++        scheme.schedules(),
++    )?;
++    let selection = prover_data.selection();
++
++    akita_transcript::clear_thread_events();
++    let proof = scheme.batched_prove(&setup, prover_data, &backend, DOMAIN, BasisMode::Lagrange)?;
++    let prover_events = akita_transcript::thread_events();
++    println!("proof_len_bytes={}", proof.len());
++    std::fs::write(format!("{dir}/events_prover.tsv"), events_tsv(&prover_events))?;
++    std::fs::write(format!("{dir}/proof.bin"), &proof)?;
++
++    let prover_log = std::fs::read_to_string(format!("{dir}/log.tsv"))?;
++    std::fs::write(format!("{dir}/log_prover.tsv"), &prover_log)?;
++
++    let verifier = scheme.verifier(scheme.setup_verifier(&setup)?)?;
++    let verifier_claims = OpeningClaims::from_groups(vec![PolynomialGroupClaims::new(
++        point,
++        vec![evaluation],
++        &commit_output.committed_group,
++    )?])?;
++    let statement = GroupBatchStatement::new(selection, verifier_claims)?;
++    akita_transcript::clear_thread_events();
++    akita_challenges::s11::set(9999, 9999);
++    verifier.batched_verify(
++        &proof,
++        DOMAIN,
++        statement,
++        BasisMode::Lagrange,
++        akita_verifier::SetupPolicy::Check(None),
++    )?;
++    let verifier_events = akita_transcript::thread_events();
++    std::fs::write(format!("{dir}/events_verifier.tsv"), events_tsv(&verifier_events))?;
++    println!("prover_and_verifier_event_streams_equal={}", prover_events == verifier_events);
++    println!("verified=true");
++
++    check_terminal_codec(&dir, &prover_log);
++    check_root_fold(&dir, &evaluations, &prover_log);
++    Ok(())
++}
+diff --git a/crates/akita-prover/src/protocol/fold_grind.rs b/crates/akita-prover/src/protocol/fold_grind.rs
+index c441af14..b8f94728 100644
+--- a/crates/akita-prover/src/protocol/fold_grind.rs
++++ b/crates/akita-prover/src/protocol/fold_grind.rs
+@@ -99,6 +99,8 @@ where
+     let site = akita_params::GrindingSite::FoldResponse { level };
+     let (nonce, (work, fold_handle, challenges, encoding, diagnostics)) =
+         first_jointly_accepted_nonce(FOLD_RESPONSE_ATTEMPTS, |nonce| {
++            akita_challenges::s11::set(level, nonce);
++            akita_challenges::s11::log(&format!("ATTEMPT\tlevel={level}\tnonce={nonce}\tterminal=1"));
+             let mut preview_state = grinding.preview_fold_response(site, nonce)?;
+             let work = preview_state.take_work()?;
+             let mut preview = PreviewFoldDraw::new(&mut preview_state);
+@@ -135,6 +137,7 @@ where
+                 ))),
+             }
+         })?;
++    akita_challenges::s11::log(&format!("KEPT\tlevel={level}\tnonce={nonce}\tterminal=1\tlinf_cap={linf_cap:?}\tl2_cap={response_l2_sq_cap:?}\tz_coords={}\trice_low_bits={}\tpayload_bytes={}", expected_group.z_coords, expected_group.z_rice_low_bits, expected_group.z_payload_bytes));
+     grinding.commit_fold_response(site, work)?;
+     let mut live = ProverFoldDraw::new(grinding.state_mut(), level, 0);
+     let live_challenges = live.draw_fold_challenges(&family, params.blocks.live_blocks, 1)?;
+@@ -188,6 +191,18 @@ struct PreparedFoldGrindGroup<'group, G: ?Sized> {
+     acceptance: ValidatedFoldAcceptancePlan,
+ }
+ 
++/// Measurement only: `S11_FORCE_REJECT=level:count,...` discards the first `count` admitted
++/// nonces' probes at a level so that the retry path runs on a real transcript.
++fn s11_forced_reject(level: u32, nonce: u32) -> bool {
++    std::env::var("S11_FORCE_REJECT").ok().is_some_and(|spec| {
++        spec.split(',').any(|item| {
++            item.split_once(':').is_some_and(|(l, n)| {
++                l.trim().parse::<u32>() == Ok(level) && n.trim().parse::<u32>().is_ok_and(|n| nonce < n)
++            })
++        })
++    })
++}
++
+ fn first_jointly_accepted_nonce<T>(
+     max_grind_attempts: u32,
+     mut probe: impl FnMut(u32) -> Result<Option<T>, AkitaError>,
+@@ -230,6 +245,8 @@ where
+     let site = akita_params::GrindingSite::FoldResponse { level };
+     let (nonce, (work, mut candidate_outputs)) =
+         first_jointly_accepted_nonce(max_grind_attempts, |nonce| {
++            akita_challenges::s11::set(level, nonce);
++            akita_challenges::s11::log(&format!("ATTEMPT\tlevel={level}\tnonce={nonce}\tterminal=0"));
+             let mut candidate_outputs = Vec::with_capacity(groups.len());
+             let mut draws = Vec::with_capacity(groups.len());
+             let work = {
+@@ -281,11 +298,16 @@ where
+                 }
+                 work
+             };
++            if s11_forced_reject(level, nonce) {
++                akita_challenges::s11::log(&format!("FORCEDREJECT\tlevel={level}\tnonce={nonce}"));
++                return Ok(None);
++            }
+             candidate_outputs.sort_by_key(|(index,_)| *index);
+             let candidate_outputs: Vec<_> = candidate_outputs.into_iter().map(|(_,v)|v).collect();
+             Ok(Some((work, candidate_outputs)))
+         })?;
+ 
++    akita_challenges::s11::log(&format!("KEPT\tlevel={level}\tnonce={nonce}\tterminal=0"));
+     grinding.commit_fold_response(site, work)?;
+     {
+         let _span = tracing::info_span!("fold_grind_live_replay").entered();
+diff --git a/crates/akita-types/src/proof/tail_segments.rs b/crates/akita-types/src/proof/tail_segments.rs
+index 7ec67af3..6fef6b19 100644
+--- a/crates/akita-types/src/proof/tail_segments.rs
++++ b/crates/akita-types/src/proof/tail_segments.rs
+@@ -192,6 +192,15 @@ pub fn decode_terminal_z_golomb_payload(
+     payload: &[u8],
+     group: &TailSegmentGroupLayout,
+ ) -> Result<Vec<i16>, AkitaError> {
++    akita_challenges::s11::log(&format!(
++        "DECODEZ\tcaller_level={}\tpayload_len={}\tz_coords={}\tz_linf_cap={:?}\tz_rice_low_bits={}\tz_payload_bytes={}",
++        akita_challenges::s11::level(),
++        payload.len(),
++        group.z_coords,
++        group.z_linf_cap,
++        group.z_rice_low_bits,
++        group.z_payload_bytes,
++    ));
+     if payload.len() > group.z_payload_bytes {
+         return Err(AkitaError::InvalidProof);
+     }
+diff --git a/crates/akita-verifier/src/terminal/direct.rs b/crates/akita-verifier/src/terminal/direct.rs
+index 61b56603..e9f71a87 100644
+--- a/crates/akita-verifier/src/terminal/direct.rs
++++ b/crates/akita-verifier/src/terminal/direct.rs
+@@ -302,6 +302,12 @@ where
+                     group_layout,
+                 )?
+             };
++            akita_challenges::s11::log(&format!(
++                "VERIFYTERMINALL2\tcap={:?}\tnorm_of_decoded_values={:?}\tvalues={}",
++                params.response_l2_sq_cap(),
++                akita_params::sis::checked_centered_l2_sq(&z_values),
++                z_values.len(),
++            ));
+             if params.response_l2_sq_cap().is_some_and(|cap| {
+                 akita_params::sis::checked_centered_l2_sq(&z_values).is_none_or(|norm| norm > cap)
+             }) {

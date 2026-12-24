@@ -1,0 +1,10 @@
+[package]
+name = "offset-oracle"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[profile.dev]
+opt-level = 2
