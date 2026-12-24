@@ -186,7 +186,7 @@ def part1():
         "akita-sumcheck/src/proof_stream.rs:325": "verifier: sum-check claim",
         "akita-types/src/setup_claims/transcript.rs:99": "standalone setup-claim transcript, own channel, not at C1",
         "akita-types/src/setup_claims/transcript.rs:115": "standalone setup-claim transcript, own channel, not at C1",
-        "akita-types/src/setup_claims/transcript.rs:132": "standalone setup-claim transcript, own channel, not at C1",
+        "akita-types/src/setup_claims/transcript.rs:132": "bind_outer_statement, absorbs into the outer proof stream only with a setup batch, none at C1",
         "akita-verifier/src/fold/verify.rs:202": "verifier bind_instance",
     }
     verifier = {site for site in found if site.startswith("akita-verifier/")}

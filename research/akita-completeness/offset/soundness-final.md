@@ -622,15 +622,15 @@ Write k = (binding shifted ? 1 : 0) + (leaf subtracts ? 1 : 0).
 |---|---|---|---|---|
 | unshifted | subtracts õ | 1 | ‖G ŷ − o‖² | **chosen (R7)** |
 | shifted | plain | 1 | ‖G ŷ − o‖² | sound. The prover must then send v_0 − õ |
-| shifted | subtracts õ | 2 | ‖G ŷ − 2o‖² | **excluded**: hypothesis C1 fails as written, and the honest prover is rejected |
+| shifted | subtracts õ | 2 | ‖G ŷ − 2o‖² | **excluded**: hypothesis C1 fails as written |
 | unshifted | plain | 0 | ‖G ŷ‖² = ‖y‖² | **excluded**: as for k = 2 |
 
 **What is wrong with k ≠ 1 [proved here; computed, parts 2 and 3].**
 - **The literal hypothesis.** The rows read G ŷ − o, but for k ≠ 1 the check bounds G ŷ − k·o. That is not compatibility condition C1 of Definition 9.2 (line 3965) as written, so Theorem 10.31 and Corollary 10.26 cannot be quoted word for word. The toy shows the literal failure. Under k = 2 it accepts one response whose rows' value has ‖G ŷ − o‖² = 5,146 > S_max = 4,899. The chosen convention rejects that response, and it rejects the prover that runs (90') on z_0 − 2o whatever v_0 it sends.
 - **Not a soundness attack.** Extraction (Corollary 10.26, Theorem 10.31 and P7) reads only the difference of two sibling responses. Siblings share F_h, and E0 ignores challenge values, so they read the same o^(h). Their rows' difference is G(ŷ^1 − ŷ^0) = (G ŷ^1 − k·o) − (G ŷ^0 − k·o). So ‖z^1 − z^0‖ ≤ 2√S_max for k = 0, 1 and 2 alike, and the collision radius 64·13²·S_max is the same in all three cases. Part 2 checks the identity and the bound 4·S_max on accepted sibling pairs for each k, and part 3 checks the radius against the key.
 - **Withdrawn.** An earlier version of this section compared (√S_max + 32√N_A)² with the key and concluded that the extracted collision falls outside I(sch). That figure bounds a single response, and no Module-SIS instance of the reduction reads a single response. The conclusion was wrong. Part 3 now prints the figure only as a single-response bound.
-- **Completeness.** k ≠ 1 rejects the honest prover. Part 2 shows the convention-N prover rejected by the k = 2 and the k = 0 verifier (6 of 6 each), and `completeness-final/accept_toy.log` shows the mixtures rejecting 20 of 20 honest proofs. k = 0 also inflates the honest energy by about N_A·E[o²], about 1.4% of the L4 cap.
-- **Consequence.** R7 fixes k = 1 because the quoted theorems need C1 as written and because completeness needs it. Theorem F uses only k = 1, through R7, P9 and Proposition G3, and none of their proofs uses the withdrawn comparison. A soundness proof for k ≠ 1 might be possible by restating C1 for sibling differences. It is not attempted here.
+- **Completeness gives no reason.** A prover and verifier that agree on any k accept honest proofs (part 2, first loop, passes for k = 0, 1 and 2). Only a mismatch rejects: part 2 shows the convention-N prover rejected by the k = 2 and the k = 0 verifier (6 of 6 each), and `completeness-final/accept_toy.log` shows the mixtures rejecting 20 of 20 honest proofs. k = 0 also inflates the honest energy by about N_A·E[o²], about 1.4% of the L4 cap, which is a cost and not a failure. [run; corrected after `referee-fixes.md`]
+- **Consequence.** R7 fixes k = 1 because the quoted theorems need C1 as written. That is the only reason. Theorem F uses only k = 1, through R7, P9 and Proposition G3, and none of their proofs uses the withdrawn comparison. A soundness proof for k ≠ 1 might be possible by restating C1 for sibling differences. It is not attempted here.
 
 ## 7. G2: the query profile
 
@@ -779,7 +779,7 @@ L5 at C1 has 1.46% of room below the key boundary 1,626,496,490.
 | N1 | Offsets from the sponge state (clone-squeeze) | not proved sound (Section 5.1). Excluded by R6 |
 | N2 | Digest that includes messages after the site | break of the ℓ∞ radii (Section 5.4). Excluded by R6 |
 | N3 | Non-terminating sampler | the maps are not total for every aux (Section 5.4). Excluded by the 8-word cap |
-| N4 | Double subtraction (k = 2) or none (k = 0) | not a soundness break: sibling differences cancel k·o, so the radius is unchanged. It breaks hypothesis C1 as written and rejects the honest prover (Section 6.4). Excluded by R7 |
+| N4 | Double subtraction (k = 2) or none (k = 0) | not a soundness break: sibling differences cancel k·o, so the radius is unchanged. It breaks hypothesis C1 as written, so the quoted theorems do not apply word for word (Section 6.4). Excluded by R7 |
 | N5 | Q_max below the honest count, for example 2^42 under the code-only count | (F) still holds for Q ≤ Q_max, but S2 fails, so the declared λ_FS would not cover provers as strong as the honest one. Excluded by R10 (2^64) |
 | N6 | Adversary finds H_dig collisions | harmless: P13 holds for every aux' (Section 5.3) |
 | N7 | Prover-supplied digest or offsets | the verifier recomputes both (R2). Reading them from the proof is A2b |
@@ -791,7 +791,7 @@ L5 at C1 has 1.46% of room below the key boundary 1,626,496,490.
 - P1, P3 to P10, P12, P16 and P17;
 - Proposition G1.4 (Theorem 10.17 for stages that read offsets from aux', with Good equal to every environment);
 - the digest-collision term 0;
-- Proposition G3 and the 2×2 table, with the corrected reason for excluding k ≠ 1 (Section 6.4: the literal hypothesis C1 and completeness, not a radius outside I(sch));
+- Proposition G3 and the 2×2 table, with the corrected reason for excluding k ≠ 1 (Section 6.4: the literal hypothesis C1, not a radius outside I(sch) and not completeness);
 - the identity of the two bounds at every Q_max;
 - the role of the restart policy;
 - W1 to W3.
