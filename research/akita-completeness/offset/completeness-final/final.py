@@ -5,11 +5,13 @@ soundness-final.md E0 (capped Z_q sampler, digest collisions) and the final epsi
 
 Usage: python3 -I final.py > final.log
 
-Inputs, read only: offset/completeness-v2/v2.log (the C1 terms, rounded up on a 1e-12 grid)
-and offset/completeness-v2/planner/L4x1_L5x1.1_Tx1.tsv (the C1 plan at revision 999b59f0).
+Inputs, read only: offset/completeness-v2/v2.log (the C1 terms, rounded up on a 1e-12 grid),
+offset/completeness-v2/planner/L4x1_L5x1.1_Tx1.tsv (the C1 plan, from revision 999b59f0 plus the archived
+patch pricing/planner-probe.patch) and offset/fixes-final/code_facts.py (the digest count N_d of Lemma 1.2).
 Exact integer and Fraction arithmetic. Floats appear only in printed log2 values, each next to
 the exact inequality it summarizes.
 """
+import importlib.util
 import math
 from decimal import Decimal, getcontext
 import re
@@ -24,6 +26,7 @@ OFF = HERE.parent
 V2LOG = OFF / "completeness-v2" / "v2.log"
 PLAN = OFF / "completeness-v2" / "planner" / "L4x1_L5x1.1_Tx1.tsv"
 PUBLISHED_PLAN = OFF / "completeness-v2" / "planner" / "L4x1_L5x1_Tx1.tsv"
+CODE_FACTS = OFF / "fixes-final" / "code_facts.py"
 
 Q = 2**32 - 99
 HALFQ = Q // 2
@@ -227,6 +230,7 @@ def part_d_hf():
     print(f"   message count: every production field challenge is one grinded_ext_challenges call, which consumes one "
           f"plan entry (replay.rs:42-55, 116-129, 212-221); a plan has < u32::MAX = {limit} expanded entries "
           f"(akita-params transcript_grinding.rs:33-36, 855-861). So M_0 + M_1 <= 2^32 - 1 on one transcript.")
+    print("   K5: at C1 the plan has no entry before FoldResponse {level: 0} (fixes-final/code_facts.log part 3), so M_0 = 0.")
 
 
 def part_e_terms():
@@ -257,7 +261,15 @@ E_SITE = {"L0": 262_144 + 256 + 128, "L1": 56_320 + 256 + 128, "L2": 3_840 + 256
 T_SITE = {"L1": 225_280 + 1_024 + 128, "L2": 38_400 + 256 + 128, "L3": 12_288 + 256 + 128,
           "L4": 7_168, "L5": 7_168}
 RESP_SITE = {"L2": 131_072, "L3": 65_536, "L4": 32_768, "L5": 16_384}
-ND_CITED_LOG2 = 42
+
+
+def digest_count():
+    """N_d of Lemma 1.2: fixes-final/code_facts.py's bound at the C1 plan's proof_bound_bytes."""
+    spec = importlib.util.spec_from_file_location("code_facts", CODE_FACTS)
+    facts = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(facts)
+    proof_bytes = int(re.search(r"^proof_bound_bytes\t(\d+)$", PLAN.read_text(), re.M).group(1))
+    return facts.digest_bound(proof_bytes), proof_bytes
 
 
 def part_f_offsets():
@@ -283,17 +295,17 @@ def part_f_offsets():
           f"phase, T_1..T_5 for the kept attempt only, K4) = {draws:,} = 2^{math.log2(draws):.4f}")
     eps_samp = draws * rho8
     print(f"eps_samp <= {draws:,} rho^8 = 2^{math.log2(eps_samp.numerator) - math.log2(eps_samp.denominator):.3f}")
-    clone_steps = 2 * N_ROOT * (1 + 6 * N_TRY)
-    print(f"preview digest steps (attempt nonce and accepted counter): 2 x 256 x (1 + 6 x 4096) = {clone_steps:,} "
-          f"= 2^{math.log2(clone_steps):.3f}")
-    nd = 2**ND_CITED_LOG2
+    (nd, per_transcript, preview), proof_bytes = digest_count()
+    print(f"Lemma 1.2: N_d <= 256 x {per_transcript:,} live steps per transcript (proof_bound_bytes {proof_bytes:,}) "
+          f"+ {preview:,} preview steps = {nd:,} = 2^{math.log2(nd):.4f}")
+    check(nd == 50_721_536, "N_d <= 50,721,536 (fixes-final/code_facts.log part 1)")
     eps_coll = F(nd * nd, 2**257)
     check(F(nd * (nd - 1), 2) / 2**256 <= eps_coll,
-          f"C(N_d, 2)/2^256 <= N_d^2/2^257 = 2^{2 * ND_CITED_LOG2 - 257} at the cited N_d <= 2^{ND_CITED_LOG2}")
-    return eps_samp, eps_coll
+          f"C(N_d, 2)/2^256 <= N_d^2/2^257 = 2^{2 * math.log2(nd) - 257:.3f}")
+    return eps_samp, eps_coll, nd
 
 
-def part_g_eps(B, searches, eps_samp, eps_coll):
+def part_g_eps(B, searches, eps_samp, eps_coll, nd):
     print("\n## G. Final epsilon (Section 8)")
     lB = math.log2(B.numerator) - math.log2(B.denominator)
     lB256 = 256 * lB
@@ -307,32 +319,56 @@ def part_g_eps(B, searches, eps_samp, eps_coll):
     def total(log_terms):
         return math.log2(sum(2.0 ** t for t in log_terms))
 
-    for label, m0 in (("2^20 (v2 count, not established)", 20.0), ("2^32 (plan limit, established from code)", 32.0),
+    for label, m0 in (("2^20 (v2 count)", 20.0), ("2^32 - 1 (u32 plan limit, K2)", math.log2(2**32 - 1)),
                       ("2^39.5", 39.5)):
         e = total([lB256, lpow, m0 - 161, lsamp, lcoll])
         e_v2 = total([lB256, lpow, lz, m0 - 161, lsamp, lcoll])
-        print(f"M_0 = {label}: eps = B^256 + eps_pow + M_0 2^-161 + eps_samp + eps_coll = 2^{e:.6f}; "
+        print(f"M_0 = {label}: eps(M_0) = B^256 + eps_pow + M_0 2^-161 + eps_samp + eps_coll = 2^{e:.6f}; "
               f"with the v2 pre-loop Z charge 2^{e_v2:.6f}")
+    print(f"M_0 = 0 (K5, read from the plan builder): eps(0) = B^256 + eps_pow + eps_samp + eps_coll = "
+          f"2^{total([lB256, lpow, lsamp, lcoll]):.6f}")
     getcontext().prec = 80
     up = 1 + Decimal(10) ** -60
     exp128_up = Decimal(-128).exp() * up
     b256 = Decimal(B.numerator) ** 256 / Decimal(B.denominator) ** 256 * up
     samp = Decimal(eps_samp.numerator) / Decimal(eps_samp.denominator) * up
     coll = Decimal(eps_coll.numerator) / Decimal(eps_coll.denominator)
-    base = b256 + Decimal(searches) * exp128_up + Decimal(2**32 - 1) / Decimal(2) ** 161
-    eps_exact = base + samp + coll
+    unit = Decimal(1) / Decimal(2) ** 161
+    rest = b256 + Decimal(searches) * exp128_up + samp + coll
+
+    def eps(m0):
+        return rest + Decimal(m0) * unit
+
+    eps0 = eps(0)
+    check(eps0 < Decimal(2) ** Decimal("-162.05"),
+          f"K5 headline: eps(0) = B^256 + 6,419,200 e^-128 + eps_samp + eps_coll < 2^-162.05 "
+          f"(value 2^{math.log2(float(eps0 * Decimal(2) ** 162)) - 162:.6f}; 80-digit decimal with upward factors)")
+    margin0 = Decimal(2) ** Decimal("-162.05") - (rest - coll)
+    nd_max0 = (margin0 * Decimal(2) ** 257).sqrt()
+    check(Decimal(nd) < nd_max0, f"the 2^-162.05 bound holds for every N_d < 2^{math.log2(float(nd_max0)):.3f}; "
+                                 f"Lemma 1.2 gives N_d = 2^{math.log2(nd):.3f}")
+    preview = 5 * N_ROOT * (1 + 6 * N_TRY)
+    per_transcript_max = (nd_max0 - preview) / N_ROOT
+    check(per_transcript_max > Decimal(2) ** 34,
+          f"so the 2^-162.05 bound survives any per-transcript live count below 2^{math.log2(float(per_transcript_max)):.2f} "
+          f"(Lemma 1.2 uses 75,246, from the planner's proof-byte bound)")
+    eps_exact = eps(2**32 - 1)
     check(eps_exact < Decimal(1) / Decimal(2) ** 129,
-          "B^256 + 6,419,200 e^-128 + (2^32 - 1) 2^-161 + eps_samp + 2^-173 < 2^-129 "
+          "K2-only headline: eps(2^32 - 1) = B^256 + 6,419,200 e^-128 + (2^32 - 1) 2^-161 + eps_samp + eps_coll < 2^-129 "
           "(80-digit decimal with upward factors)")
-    margin = Decimal(1) / Decimal(2) ** 129 - base - samp
+    slack = (Decimal(1) / Decimal(2) ** 129 - eps_exact) / unit
+    check(Decimal("0.51") < slack < Decimal("0.52"),
+          f"the K2-only headline has margin {slack:.4f} x 2^-161: it is the u32 plan limit times 2^-161 plus {1 - slack:.4f} x 2^-161")
+    check(eps(2**32) > Decimal(1) / Decimal(2) ** 129, "at M_0 = 2^32 the same sum exceeds 2^-129, so 2^-129 is the plan limit's value")
+    margin = Decimal(1) / Decimal(2) ** 129 - (rest - coll) - Decimal(2**32 - 1) * unit
     nd_max = (margin * Decimal(2) ** 257).sqrt()
-    check(nd_max > Decimal(2) ** 47,
-          f"the 2^-129 headline holds for every digest count N_d <= 2^47 (it needs N_d^2/2^257 < margin, "
-          f"N_d < 2^{math.log2(float(nd_max)):.3f})")
-    e32 = total([lB256, lpow, 32.0 - 161, lsamp, lcoll])
-    check(e32 < -128.999, f"headline: eps < 2^-128.999 at M_0 <= 2^32 (value 2^{e32:.7f})")
+    check(Decimal(nd) < nd_max,
+          f"the 2^-129 bound holds for every digest count N_d < 2^{math.log2(float(nd_max)):.3f}; Lemma 1.2 gives "
+          f"N_d = 2^{math.log2(nd):.3f}")
+    e32 = total([lB256, lpow, math.log2(2**32 - 1) - 161, lsamp, lcoll])
+    check(e32 < -128.999, f"eps(2^32 - 1) < 2^-128.999 (value 2^{e32:.7f})")
     e20 = total([lB256, lpow, -141.0, lsamp, lcoll])
-    check(e20 < -140.999, f"with the unestablished count M_0 <= 2^20: eps < 2^-140.999 (value 2^{e20:.7f})")
+    check(e20 < -140.999, f"with the v2 count M_0 <= 2^20 (superseded by K5): eps < 2^-140.999 (value 2^{e20:.7f})")
     e395 = total([lB256, lpow, 39.5 - 161, lsamp, lcoll])
     check(e395 < -121.4454,
           f"without the vacuous pre-root Z charge, the v2 headline 2^-121.4454 holds for every M_0 <= 2^39.5 "
@@ -349,8 +385,8 @@ def main():
     searches = part_c_nonces()
     part_d_hf()
     B = part_e_terms()
-    eps_samp, eps_coll = part_f_offsets()
-    part_g_eps(B, searches, eps_samp, eps_coll)
+    eps_samp, eps_coll, nd = part_f_offsets()
+    part_g_eps(B, searches, eps_samp, eps_coll, nd)
     print("\nall checks passed" if not FAILS else f"\n{len(FAILS)} FAILED")
     sys.exit(1 if FAILS else 0)
 

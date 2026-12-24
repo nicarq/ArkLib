@@ -22,7 +22,7 @@ This document replaces [soundness.md](soundness.md) and [soundness-fprime.md](so
 - fp32_dense, direct, final 30:1.
 - q = 2^32 − 99 = 4,294,967,197 and E = F_{q^4}, so log2|E| = 127.99999987.
 - Levels: L0 and L1 use coefficient packing with QuotientLift, d_A = 2048. L2 to L5 use evaluation trace with ReducedEvaluation, d = 128. T is the terminal.
-- Proof size: 73,231 bytes.
+- Proof size: 73,231 bytes (planner estimate, from revision 999b59f0 plus the archived probe patch; see Sources).
 
 **C1** keeps the published caps and multiplies only the L5 cap by 1.1:
 
@@ -39,7 +39,9 @@ The schedule has:
 
 **Sources.**
 - The paper is `refs/akita.txt`; line numbers refer to it.
-- Code references are to `/tmp/akita-w2/akita` at 999b59f0b4ba5caa8790d48cb2fd8d14a5e99719. They were read, not executed.
+- Code references are to the sources of revision 999b59f0b4ba5caa8790d48cb2fd8d14a5e99719, as in the pristine checkout `~/.cargo/git/checkouts/akita-deccb47facf8d8da/999b59f`, whose tracked sources are those of HEAD in `/tmp/akita-w2/akita`. They were read, not executed.
+- The planner figures (proof size, caps, MSIS bits, the C1 plan) come from `/tmp/akita-w2/akita` at that revision plus the archived patch `pricing/planner-probe.patch` (7 files, +217 −16), not from the bare revision. The patch adds a probe and flag-gated planner variants, and its one live change, a cap multiplier, is neutral at factor 1.0. At factor 1.0 the patched planner reproduces the schedule rows of the committed artifact exactly (completeness-final.md Section 1.3; `fixes-final/code_facts.log` part 6).
+- F′ and P_256 are not implemented. Every code reference supports the unedited protocol that F′ inherits.
 
 **Numbering.**
 - The brief's "Theorems 10.16/10.17" are Definitions 10.15 and 10.16 and Theorem 10.17 in `refs/akita.txt`.
@@ -50,14 +52,16 @@ The schedule has:
 - **A2.** H_dig (SHA3-256 under the tag T_DIG) and H_off (SHAKE256 under the tag T_OFF) are drawn independently of H_FS.
   - The soundness proof uses only this independence. It holds for every fixed pair (H_dig, H_off).
   - Statements on the completeness side additionally model the two as independent random oracles.
+- **Assumption, not proved (G4).** H_FS (spongefish's Keccak duplex sponge), H_dig (SHA3-256) and H_off (SHAKE256) are three Keccak-based functions. A2 takes them to be independent on the strength of domain separation alone: distinct tags, checked against the domain strings extracted from the sources (part 1), and distinct SHA-3 padding. No indifferentiability or joint domain-separation statement is proved for the three. No term for sponge-state collisions of H_FS is carried, as in the paper. Soundness uses only the independence: (F) holds for every fixed pair (H_dig, H_off). The random-oracle modelling of H_dig and H_off, and the restriction to requests chosen without oracle access, belong to the completeness statement.
 - **A3.** Ordinary Module-SIS is hard at the planner's estimates for every instance in I(sch).
 - **A4.** These inputs are used only for the admissibility condition S2, not by the soundness proof (Definition 9.2, lines 4021 to 4022). They are the honest-count inputs cited from completeness.md 2.6: 498 once-only proof-of-work sites, k_g = 1, and E_plan ≤ 2^16 (the code guarantees only E_plan < 2^32).
 
 **Labels.**
 - **[proved here]**: the proof is in this document, and the scripts check it where they can.
 - **[quoted: result; hypotheses checked]**: a paper result used as stated, after checking the hypotheses that the edit touches.
-- **[computed]**: produced by `soundness-final/final_checks.py` (62 checks, exit 0) or by a script named on the spot.
+- **[computed]**: produced by `soundness-final/final_checks.py` (69 checks, exit 0) or by a script named on the spot.
 - **[assumed: A_i]**: part of the model.
+- **[read]**: a statement read from the paper's text or from the code, used for context (Section 7.5) and not as a proof step.
 
 No step inside the scope carries another label.
 
@@ -71,7 +75,7 @@ No step inside the scope carries another label.
   - m is the word-aligned bytes exactly as absorbed.
   - This covers the protocol and session tags, the schedule digest, the statement, every proof message, every fold attempt nonce and every accepted proof-of-work nonce.
 - Nothing else changes d: not a squeeze, not a challenge value, not an unaccepted proof-of-work candidate, not the 8 proof-of-work check bytes.
-- Cloning the transcript clones d. FoldPreview clones the sponge per attempt (`proof_stream.rs:990-1000`), so each attempt has its own d.
+- Cloning the transcript clones d. `FoldPreview::new` copies the live sponge into a fresh detached channel for each attempt (`proof_stream.rs:960-975`, copy at 967), and under F′ it copies d with it, so each attempt has its own d.
 - Prover and verifier each maintain d. It is never sent.
 - T_DIG := protocol_tag("akita-pcs/offset-digest/v9"). `protocol_tag` zero-pads a name to 32 bytes (`jolt-transcript/src/codec.rs:35`).
 
@@ -81,7 +85,7 @@ No step inside the scope carries another label.
   - a 16-byte tag ℓ_s = LE32(level) ‖ LE32(object) ‖ LE32(group) ‖ 0^4, where the objects are resp 1, t 2, F1 3, F2 4, e 5, H1 6 and H2 7.
 - Coordinate i of the site, in the canonical order of R3, reads chunk j = ⌊i/4096⌋ of the stream X_{s,j} := SHAKE256(T_OFF ‖ d_s ‖ ℓ_s ‖ LE32(j)).
 - T_OFF := protocol_tag("akita-pcs/offset-xof/v9").
-- Neither tag is prefix-comparable with any domain string in the code [computed, part 1].
+- Neither tag is prefix-comparable with any of the 17 domain names that part 1 extracts from the Akita, jolt-transcript and spongefish sources, or with the v9 renamings of the akita-pcs tags (R10), written or zero-padded [computed, part 1]. T_DIG, T_OFF and the v9 tags belong to the unimplemented edit, and none of them occurs in the code.
 
 **Response sampler.** Coordinate i takes byte (i mod 4096) of its chunk and maps it as follows. All three windows are exactly uniform [computed, part 1].
 
@@ -228,8 +232,8 @@ The response read by every row is z := G_{b_z} ŷ − o^(h) at L2 to L5, and z :
 
 Setting:
 - sch is the published fp32_dense direct schedule.
-- sch' is sch with E0 to E5 under R1 to R10, at C1.
-- The model is A1 to A3.
+- sch' is sch with E0 to E5 under R1 to R10, at C1. sch' is a specification and is not implemented.
+- The model is A1 to A3. A2's independence of H_FS from H_dig and H_off, three Keccak-based functions, is assumed on the strength of domain separation and is not proved (Section 0, G4).
 - P* is a classical random-oracle prover that makes at most Q queries to H_FS, the verifier's included. Its queries to H_setup, H_dig and H_off are unbounded and not counted. Its Q_dig queries to the terminal digest oracle enter only ε_dig.
 
 Then there are:
@@ -279,11 +283,11 @@ The checks are in `final_checks.log` part 1: exact windows, the all-rejecting in
 Under A2, H_dig and H_off are drawn independently of H_FS. The setup z and H_o are independent of J by A1.
 
 This is the convention the paper uses for H_setup ("domain separation makes independent", lines 1957 to 1959) and for H_o (Lemma 10.47). The domains really are separate:
-- T_DIG and T_OFF differ from each other and from every domain string in the code [computed, part 1];
+- T_DIG and T_OFF differ from each other and from every domain string extracted from the sources, and from the edit's v9 tags [computed, part 1];
 - SHA3-256 and SHAKE256 differ in their domain padding;
 - neither is the transcript's duplex sponge.
 
-No soundness step uses any distribution of H_dig or H_off (P13).
+No soundness step uses any distribution of H_dig or H_off (P13). The separation above is by tag and padding. No indifferentiability statement for the three Keccak-based functions is proved (Section 0, G4).
 
 **P3. [proved here] Lemma G1.3: keying.**
 
@@ -523,8 +527,8 @@ So (284) holds for every fixed aux', and averaging gives (160) with the first te
 - That term remains in (F), unchanged, because the published code uses last-block digests for t and e (`t_field_elems 4096`, `e_field_elems 512`).
 
 **Completeness side only.**
-- Fresh offsets per attempt need distinct H_off inputs. A collision among the honest prover's N_d digest values costs at most N_d²/2^257. N_d counts the digest steps on the real transcript and its per-attempt clones, which are far fewer than the honest H_FS count.
-- With N_d ≤ 2^42 this is 2^−173. It enters the completeness bound of completeness-v2.md (abort below 2^−121.4454) and not soundness.
+- Fresh offsets per attempt need distinct H_off inputs. A collision among the honest prover's N_d digest values costs at most N_d²/2^257. N_d counts the digest steps on the real transcript and its per-attempt clones.
+- completeness-final.md Lemma 1.2 counts N_d ≤ 50,721,536 < 2^25.6 from the code's absorb sites, so this term is at most 2^−205.8. It enters the completeness bound of completeness-final.md, Theorem 8.1, and not soundness. That bound is ε(M_0), below 2^−162.05 at C1, where no field challenge precedes the root loop, and below 2^−129 from the u32 plan limit alone.
 
 ### 5.4 Counterfactuals
 
@@ -618,23 +622,15 @@ Write k = (binding shifted ? 1 : 0) + (leaf subtracts ? 1 : 0).
 |---|---|---|---|---|
 | unshifted | subtracts õ | 1 | ‖G ŷ − o‖² | **chosen (R7)** |
 | shifted | plain | 1 | ‖G ŷ − o‖² | sound. The prover must then send v_0 − õ |
-| shifted | subtracts õ | 2 | ‖G ŷ − 2o‖² | **wrong** |
-| unshifted | plain | 0 | ‖G ŷ‖² = ‖y‖² | **wrong** |
+| shifted | subtracts õ | 2 | ‖G ŷ − 2o‖² | **excluded**: hypothesis C1 fails as written, and the honest prover is rejected |
+| unshifted | plain | 0 | ‖G ŷ‖² = ‖y‖² | **excluded**: as for k = 2 |
 
-**Why k = 2 is wrong.**
-- The rows read G ŷ − o, but the check bounds G ŷ − 2o. That violates C1 of Definition 9.2.
-- The only bound left on the rows' response is ‖G ŷ − o‖ ≤ √S_max + 32√N_A. The resulting cap is (√S_max + 32√N_A)², which exceeds what the key admits:
-
-  | Level | Cap from the bound | Largest cap for the key |
-  |---|---:|---:|
-  | L4 | 1.132·10^9 | 813,248,245 (key 2^43) |
-  | L5 | 1.948·10^9 | 1,626,496,490 (key 2^44) |
-
-  So the extracted collision falls outside I(sch).
-- The toy check accepts a response with ‖G ŷ − o‖² = 5,146 > S_max = 4,899 under k = 2. The chosen convention rejects that response, and it rejects the prover that runs (90') on z_0 − 2o whatever v_0 it sends.
-- An honest prover is rejected under k = 2 as well.
-
-**Why k = 0 is wrong.** It certifies ‖y‖². That implies the same weaker bound on the rows' response, and it inflates the honest energy by about N_A·E[o²], about 1.4% of the L4 cap.
+**What is wrong with k ≠ 1 [proved here; computed, parts 2 and 3].**
+- **The literal hypothesis.** The rows read G ŷ − o, but for k ≠ 1 the check bounds G ŷ − k·o. That is not compatibility condition C1 of Definition 9.2 (line 3965) as written, so Theorem 10.31 and Corollary 10.26 cannot be quoted word for word. The toy shows the literal failure. Under k = 2 it accepts one response whose rows' value has ‖G ŷ − o‖² = 5,146 > S_max = 4,899. The chosen convention rejects that response, and it rejects the prover that runs (90') on z_0 − 2o whatever v_0 it sends.
+- **Not a soundness attack.** Extraction (Corollary 10.26, Theorem 10.31 and P7) reads only the difference of two sibling responses. Siblings share F_h, and E0 ignores challenge values, so they read the same o^(h). Their rows' difference is G(ŷ^1 − ŷ^0) = (G ŷ^1 − k·o) − (G ŷ^0 − k·o). So ‖z^1 − z^0‖ ≤ 2√S_max for k = 0, 1 and 2 alike, and the collision radius 64·13²·S_max is the same in all three cases. Part 2 checks the identity and the bound 4·S_max on accepted sibling pairs for each k, and part 3 checks the radius against the key.
+- **Withdrawn.** An earlier version of this section compared (√S_max + 32√N_A)² with the key and concluded that the extracted collision falls outside I(sch). That figure bounds a single response, and no Module-SIS instance of the reduction reads a single response. The conclusion was wrong. Part 3 now prints the figure only as a single-response bound.
+- **Completeness.** k ≠ 1 rejects the honest prover. Part 2 shows the convention-N prover rejected by the k = 2 and the k = 0 verifier (6 of 6 each), and `completeness-final/accept_toy.log` shows the mixtures rejecting 20 of 20 honest proofs. k = 0 also inflates the honest energy by about N_A·E[o²], about 1.4% of the L4 cap.
+- **Consequence.** R7 fixes k = 1 because the quoted theorems need C1 as written and because completeness needs it. Theorem F uses only k = 1, through R7, P9 and Proposition G3, and none of their proofs uses the withdrawn comparison. A soundness proof for k ≠ 1 might be possible by restating C1 for sibling differences. It is not attempted here.
 
 ## 7. G2: the query profile
 
@@ -697,6 +693,15 @@ The gap is 7.83 bits under the code-only counts. At any common Q_max ≥ 2^42.02
 
 (189) has the terms k_ring = 4,096 at L0 and L1 over |E|. By (215), λ_eff ≤ 116 − log2(Q_max + 1) for both protocols. So (195) cannot certify the 128-bit transcript target of Table 14 at any Q_max. That target relies on the per-query proof-of-work accounting of Section 10.1, for which the stated bounds "take no credit" (line 4201). This is outside the scope of this document.
 
+### 7.5 The table of 7.2 next to the paper's 128-bit target [read; computed, part 4]
+
+The figures of 7.2 and the paper's 128 measure different quantities.
+- **The paper's 128 is per hash query, with proof of work priced in.** Table 14 (line 10867) states a "128-bit Module-SIS and 128-bit classical-ROM transcript target". (146) (line 4349) sets g = max(0, 128 + ⌈log2 D_alg⌉ − C), so that 2^−g·D_alg·2^−C ≤ 2^−128 for each protected challenge. The code sets `TRANSCRIPT_SECURITY_BITS: u16 = 128` (akita-params `src/transcript_grinding.rs:16`), documented as a loss factor of at most 2^−128 per hash call (`src/transcript_grinding/challenge_order.rs:94-95`) [read; part 4 checks line 16].
+- **The table of 7.2 is an advantage bound at a fixed query budget, with no proof-of-work credit.** The paper says so itself: "The stated bounds take no credit for proof-of-work" (line 4201), and "The budget (195) does not use this factor" (line 4395). Section 10.1's work bound is "not … a complete end-to-end security estimate" (line 9718).
+- **The same numbers per query.** −log2 ε_int is 114.31 to 114.55 bits by (195), and −log2 ϵ_max is 115.81 to 116.00 bits by (211), with ϵ_max ∈ [4095/|E|, 4668/|E|]. The gap to 128 is the work predicate: 4095/|E| = 2^−116.000, and a 12-bit predicate makes it 2^−128.000 [computed, part 4]. With the weights of Remark 10.18 (line 4859), a per-query bound of 2^−128 over Q queries gives about 128 − log2 Q bits, which is 64 at Q = 2^64, for the published and the edited protocol alike.
+- **The edit costs 0 bits on either scale at equal Q_max.** ε_int, ϵ_max and the work bits are properties of the verifier and the schedule, which the edit does not change (P16, P17 and 7.3). Only S2, the least admissible Q_max, moves (7.1).
+- **Reading (50, 2^64).** It is not a downgrade from 128 bits. It is the same verifier on the advantage-at-fixed-budget scale. The paper requires every schedule to record a pair (λ_FS, Q_max) (line 1885), but neither the paper's text nor the code at 999b59f0 records a concrete pair for fp32 [read: a search of the paper for λFS and Qmax and of the code for those names; it agrees with referee-final.md Section 3]. A cover note to the author should say this next to the pair.
+
 ## 8. Corrections W1 to W3
 
 - **W1** (soundness.md Lemma 2.1(c), the u_t line). The correct statement is as follows.
@@ -714,7 +719,7 @@ The gap is 7.83 bits under the code-only counts. At any common Q_max ≥ 2^42.02
 
 **Inventory.**
 - `pricing/security_published.txt` lists 35 instances (0 to 34). 32 of them are at 169.070 bits.
-- `completeness-v2/planner/L4x1_L5x1.1_Tx1.tsv` is the C1 plan. It reports the same bits and a schedule minimum of 169.070.
+- `completeness-v2/planner/L4x1_L5x1.1_Tx1.tsv` is the C1 plan, from the planner at revision 999b59f0 plus the archived probe patch (Section 0, Sources). It reports the same bits and a schedule minimum of 169.070.
 - The referee's independent core-SVP estimate with cost 0.265·b gives 174.1, 196.1 and 196.1 for the three ℓ2 instances (`referee_checks.log` part 1).
 
 | Instances | Role | Norm bound | Bits |
@@ -774,7 +779,7 @@ L5 at C1 has 1.46% of room below the key boundary 1,626,496,490.
 | N1 | Offsets from the sponge state (clone-squeeze) | not proved sound (Section 5.1). Excluded by R6 |
 | N2 | Digest that includes messages after the site | break of the ℓ∞ radii (Section 5.4). Excluded by R6 |
 | N3 | Non-terminating sampler | the maps are not total for every aux (Section 5.4). Excluded by the 8-word cap |
-| N4 | Double subtraction (k = 2) or none (k = 0) | break of C1; the radius falls outside I(sch) (Section 6.4). Excluded by R7 |
+| N4 | Double subtraction (k = 2) or none (k = 0) | not a soundness break: sibling differences cancel k·o, so the radius is unchanged. It breaks hypothesis C1 as written and rejects the honest prover (Section 6.4). Excluded by R7 |
 | N5 | Q_max below the honest count, for example 2^42 under the code-only count | (F) still holds for Q ≤ Q_max, but S2 fails, so the declared λ_FS would not cover provers as strong as the honest one. Excluded by R10 (2^64) |
 | N6 | Adversary finds H_dig collisions | harmless: P13 holds for every aux' (Section 5.3) |
 | N7 | Prover-supplied digest or offsets | the verifier recomputes both (R2). Reading them from the proof is A2b |
@@ -786,7 +791,7 @@ L5 at C1 has 1.46% of room below the key boundary 1,626,496,490.
 - P1, P3 to P10, P12, P16 and P17;
 - Proposition G1.4 (Theorem 10.17 for stages that read offsets from aux', with Good equal to every environment);
 - the digest-collision term 0;
-- Proposition G3 and the 2×2 table;
+- Proposition G3 and the 2×2 table, with the corrected reason for excluding k ≠ 1 (Section 6.4: the literal hypothesis C1 and completeness, not a radius outside I(sch));
 - the identity of the two bounds at every Q_max;
 - the role of the restart policy;
 - W1 to W3.
@@ -818,13 +823,18 @@ L5 at C1 has 1.46% of room below the key boundary 1,626,496,490.
 - Chunked folds (Section 11, Theorem 11.2 with primed aggregate rows).
 - Schedule families (Theorem 10.52) beyond the digest requirement R10.
 - The quantum random-oracle model.
-- Completeness, which is completeness-v2.md's subject, and completeness for adaptive requests (F3).
+- Completeness, which is completeness-final.md's subject (Theorem 8.1), and completeness for adaptive requests (F3).
 - Proof-of-work-credited security (Section 10.1).
 - Any implementation: the code edits, R7's verifier bound, the test vectors and the verifier timing.
 
+**Implementation status.**
+- F′ and P_256 are not implemented. Every code citation in this document supports the unedited protocol that F′ inherits. The side digest, the offsets, the primed rows and R7 exist only in this document, in completeness-final.md and in the toys.
+- The toys (`final_checks.py` parts 1, 2 and 5, `soundness-fprime/rows_check.py`, `completeness-final/accept_toy.py`) cover one fold over small rings or fields. None runs a schedule or a C1 parameter set.
+- The planner figures come from revision 999b59f0 plus the archived probe patch, which is neutral at factor 1.0 (Section 0, Sources).
+
 **Assumed.**
 - A1: the paper's random-oracle model for H_FS, H_setup and H_o.
-- A2: H_dig and H_off independent of H_FS.
+- A2: H_dig and H_off independent of H_FS. These are three Keccak-based functions, and their independence rests on domain separation. No indifferentiability or joint domain-separation statement is proved, and no sponge-state collision term is carried for H_FS, as in the paper (Section 0, G4).
 - A3: Module-SIS hardness at the planner's estimates.
 - A4: the cited honest counts. They enter S2 only, and at 2^64 they hold with 21.98 bits of margin.
 
@@ -835,8 +845,9 @@ L5 at C1 has 1.46% of room below the key boundary 1,626,496,490.
 | Path | Content |
 |---|---|
 | `offset/soundness-final.md` | this document |
-| `offset/soundness-final/final_checks.py`, `.log` | 62 checks, exit 0 (`python3 -I final_checks.py > final_checks.log`). Parts: (1) offset derivation; (2) toy shifted norm check with a real sum-check, four conventions and the k = 2 break; (3) C1 lift bounds and the k = 0, 2 radii; (4) the ε_int bracket, (195), (211), S2 and the 7.78 bits; (5) compression chain; (6) Module-SIS inventory |
+| `offset/soundness-final/final_checks.py`, `.log` | 69 checks, exit 0 (`python3 -I final_checks.py > final_checks.log`). Parts: (1) offset derivation, and the domain strings extracted from the Akita, jolt-transcript and spongefish sources against the edit's tags; (2) toy shifted norm check with a real sum-check, four conventions, the literal C1 failure under k = 2, the k-independent sibling difference, and the honest prover rejected under k ≠ 1; (3) C1 lift bounds and the ℓ2 radii against the keys; (4) the ε_int bracket, (195), (211), S2, the 7.78 bits, and the per-query figures of 7.5; (5) compression chain; (6) Module-SIS inventory. It reads the pristine sources under `~/.cargo` |
+| `offset/fixes-final/CHANGES.md` | the change list for referee-final.md |
 
-Rerun on 2026-12-24, all with exit 0:
+Rerun on 2026-12-24 after the referee-final fixes: `final_checks.py`, exit 0. Earlier on 2026-12-24, all with exit 0:
 - `soundness/cost.py`, `soundness-fprime/rows_check.py`, `soundness-fprime/sis_fprime.py`, `soundness-fprime/qmax.py` and `referee-soundness/referee_checks.py`: output byte-identical to their stored logs;
 - `soundness/algebra_check.py`: it has no stored log.

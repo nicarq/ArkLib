@@ -1,0 +1,5 @@
+colex cylinders: 30, identical to params.txt: True; weight beyond cylinder 7 = 1.247338e-09
+Psi(h): 31 grid points, max relative difference to params.txt 6.89e-06
+Bin_k(h): max relative difference to params.txt 6.33e-15
+digit laws U16, U3, U64, F16_0..7, F64_0..5: max absolute difference to params.txt 5.55e-17
+Psi at h=0.044..0.048: 1.477657, 1.517702, 1.561871, 1.610829, 1.665406

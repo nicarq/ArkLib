@@ -458,11 +458,11 @@ def prove(pub, s, conv="N", bug=None, real="b", cap=CAP):
     if conv == "N":
         def f2(v):
             mt, ww, ub, mb, er, eb = v
-            return (mt * (ww - ub) + mb * ww + gamma * (er + zeta_bin * eb) * ww * (ww + 1)) % P
+            return (mt * (ww - ub) + mb * ww + (gamma * er + zeta_bin * eb) * ww * (ww + 1)) % P
     else:
         def f2(v):
             mt, ww, ub, mb, er, eb = v
-            return ((mt + mb) * (ww - ub) + gamma * (er + zeta_bin * eb) * ww * (ww + 1)) % P
+            return ((mt + mb) * (ww - ub) + (gamma * er + zeta_bin * eb) * ww * (ww + 1)) % P
     msgs2, r2 = sc_prove([m_tau, wm, ubar, mbind, eqrv, eqbin], f2, 3, tr, "stage2")
     vw = mle(wm, r2)
     return {"nonce": nonce, "pow": ctr, "eresp": eresp, "claims": claims, "msgs1": msgs1, "s_claim": s_claim,
@@ -624,7 +624,7 @@ def verify(pub, prf, conv="N", mode="spec", cap=CAP):
         val = mt * (vw - ub) + mb * vw
     else:
         val = (mt + mb) * (vw - ub)
-    val += gamma * (er + zeta_bin * eb) * vw * (vw + 1)
+    val += (gamma * er + zeta_bin * eb) * vw * (vw + 1)
     if val % P != fin2:
         return False, "stage 2 final (125)+(93)"
     if mle(prf["w"], r2) != vw:

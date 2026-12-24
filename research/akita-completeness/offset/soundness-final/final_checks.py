@@ -3,11 +3,13 @@
 Run: python3 -I final_checks.py > final_checks.log
 Exit status 0 means every check passed.
 
-Part 1  G1: reference implementation of the offset derivation (side digest H_dig, XOF H_off, samplers).
-Part 2  G3: toy shifted norm check with a real sum-check of (90'), the binding (92), the four conventions,
-        and the double-subtraction break.
+Part 1  G1: reference implementation of the offset derivation (side digest H_dig, XOF H_off, samplers), and the
+        domain strings extracted from the pristine sources against the two tags of the unimplemented edit.
+Part 2  G3: toy shifted norm check with a real sum-check of (90'), the binding (92), the four conventions, the
+        k = 2 acceptance that breaks hypothesis C1 literally, and the sibling difference that does not see k.
 Part 3  G3: lift bounds and integer ranges at L4, L5 and T for C1.
-Part 4  G2: interactive error bracket from (188)-(194), (195) and (211) against Q_max, S2, the 7.78-bit figure.
+Part 4  G2: interactive error bracket from (188)-(194), (195) and (211) against Q_max, S2, the 7.78-bit figure, and the
+        same figures per hash query against the 128-bit target of (146).
 Part 5  W3: compression binding chain (47'), (48) under equal and unequal offsets.
 Part 6  Module-SIS inventory at C1.
 """
@@ -42,21 +44,63 @@ def protocol_tag(name):
 # ---------------------------------------------------------------------------
 print("## 1. G1: offset derivation")
 
-T_DIG = protocol_tag(b"akita-pcs/offset-digest/v9")
-T_OFF = protocol_tag(b"akita-pcs/offset-xof/v9")
-CODE_DOMAINS = [
-    protocol_tag(b"akita-pcs/transcript/v8/sha3"),
-    protocol_tag(b"akita-pcs/transcript/v8/keccak"),
-    protocol_tag(b"akita-pcs/standalone-session/v8"),
-    protocol_tag(b"akita-pcs/commitment-digest/v8"),
-    protocol_tag(b"akita-pcs/field-digest/v8"),
-    b"akita-pcs/native-context/v8\0\0\0\0\0",
-    b"akita/grinding-plan/v1",
-    b"akita/commitment/public-field-stream",
-]
-check("T_DIG and T_OFF differ from each other and neither is prefix-comparable with any domain string in the code",
-      T_DIG != T_OFF and all(not d.startswith(t[:len(d)]) and not t.startswith(d[:len(t)])
-                             for t in (T_DIG, T_OFF) for d in CODE_DOMAINS))
+EDIT_TAG_NAMES = (b"akita-pcs/offset-digest/v9", b"akita-pcs/offset-xof/v9")
+T_DIG, T_OFF = (protocol_tag(name) for name in EDIT_TAG_NAMES)
+SOURCE_ROOTS = {
+    "akita": os.path.expanduser("~/.cargo/git/checkouts/akita-deccb47facf8d8da/999b59f/crates"),
+    "jolt-transcript": os.path.expanduser("~/.cargo/git/checkouts/jolt-bc4943ecdf5f6930/25d87ba/crates/jolt-transcript/src"),
+    "spongefish": os.path.expanduser("~/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/spongefish-0.8.0/src"),
+}
+DOMAIN_LITERAL = re.compile(rb'b"((?:akita|a16z|irtf)[^"]*)"')
+
+
+def code_domains():
+    """Every byte-string literal naming an akita, a16z or irtf domain in the sources, as {name: [root:file:line]}."""
+    found = {}
+    for label, root in SOURCE_ROOTS.items():
+        for dirpath, dirnames, filenames in os.walk(root):
+            dirnames[:] = sorted(d for d in dirnames if d not in ("tests", "benches", "examples", "target"))
+            for fn in sorted(filenames):
+                if not fn.endswith(".rs") or fn.endswith("tests.rs"):
+                    continue
+                path = os.path.join(dirpath, fn)
+                with open(path, "rb") as fh:
+                    for number, line in enumerate(fh, 1):
+                        if line.lstrip().startswith(b"//"):
+                            continue
+                        for m in DOMAIN_LITERAL.finditer(line):
+                            name = m.group(1).replace(b"\\0", b"\0")
+                            found.setdefault(name, []).append(f"{label}:{os.path.relpath(path, root)}:{number}")
+    return found
+
+
+def tag_forms(name):
+    """The bytes a domain name can take when absorbed: as written, and zero-padded by protocol_tag."""
+    return {name, protocol_tag(name)} if len(name) <= 32 else {name}
+
+
+def prefix_comparable(a, b):
+    return a.startswith(b) or b.startswith(a)
+
+
+CODE_DOMAINS = code_domains()
+for name, sites in sorted(CODE_DOMAINS.items()):
+    print(f"   code domain {name!r}: {', '.join(sites)}")
+HAND_TYPED = {b"akita-pcs/transcript/v8/sha3", b"akita-pcs/transcript/v8/keccak", b"akita-pcs/standalone-session/v8",
+              b"akita-pcs/commitment-digest/v8", b"akita-pcs/field-digest/v8", b"akita-pcs/native-context/v8\0\0\0\0\0",
+              b"akita/grinding-plan/v1", b"akita/commitment/public-field-stream"}
+check(f"{len(CODE_DOMAINS)} domain names extracted from the Akita, jolt-transcript and spongefish sources; they include "
+      f"the 8 of the earlier hand-typed list and {len(set(CODE_DOMAINS) - HAND_TYPED)} it missed",
+      HAND_TYPED <= set(CODE_DOMAINS) and len(CODE_DOMAINS) > len(HAND_TYPED))
+check("neither edit tag name (offset-digest/v9, offset-xof/v9) occurs in the code: both belong to the unimplemented edit",
+      not any(name in CODE_DOMAINS for name in EDIT_TAG_NAMES))
+V9_RENAMES = {name.replace(b"/v8", b"/v9") for name in CODE_DOMAINS if name.startswith(b"akita-pcs/") and b"/v8" in name}
+check(f"the {len(V9_RENAMES)} v9 renamings of the akita-pcs/*/v8 tags (R10: the tags become v9) are not in the code either",
+      not any(name in CODE_DOMAINS for name in V9_RENAMES))
+others = set().union(*(tag_forms(name) for name in set(CODE_DOMAINS) | V9_RENAMES))
+check("T_DIG and T_OFF differ from each other and neither is prefix-comparable with any extracted domain or its v9 "
+      "renaming, written or zero-padded",
+      T_DIG != T_OFF and not any(prefix_comparable(t, d) for t in (T_DIG, T_OFF) for d in others))
 
 
 def digest_step(d, message):
@@ -282,7 +326,8 @@ def energy(z0, z1, o, k):
 
 
 CONVENTIONS = {(0, 1): "binding unshifted, leaf subtracts (chosen)", (1, 0): "binding shifted, leaf plain (sound alternative)",
-               (1, 1): "binding shifted, leaf subtracts (wrong)", (0, 0): "neither (wrong)"}
+               (1, 1): "binding shifted, leaf subtracts (k = 2, not C1 as written)",
+               (0, 0): "neither (k = 0, not C1 as written)"}
 for (bs, ls), label in CONVENTIONS.items():
     k = bs + ls
     ok = True
@@ -302,7 +347,9 @@ z0, z1, o = found
 e1, e2 = energy(z0, z1, o, 1), energy(z0, z1, o, 2)
 s_max = e2
 acc, _ = run_norm_check(z0, z1, o, s_max, 1, 1, prover_k=2, virtual_shift=1, seed=99)
-check(f"break of the wrong convention: it accepts a response with ||G y - o||^2 = {e1} > S_max = {s_max}", acc and e1 > s_max)
+check(f"k = 2 accepts one response whose rows' value has ||G y - o||^2 = {e1} > S_max = {s_max}: hypothesis C1 fails "
+      f"for that response as written (no extraction step reads a single response; see the sibling check below)",
+      acc and e1 > s_max)
 acc, _ = run_norm_check(z0, z1, o, s_max, 0, 1, prover_k=1, virtual_shift=0, seed=99)
 check("the chosen convention rejects the same response: its true energy exceeds S_max", not acc)
 cheats = [run_norm_check(z0, z1, o, s_max, 0, 1, prover_k=2, virtual_shift=vs, seed=99)[0] for vs in (0, 1, 2)]
@@ -311,6 +358,30 @@ cheats = [run_norm_check(z0, z1, o, s_max, 1, 0, prover_k=2, virtual_shift=vs, s
 check("the shifted-binding alternative rejects the same prover, whatever virtual value it sends", not any(cheats))
 acc, ey = run_norm_check(z0, z1, o, energy(z0, z1, o, 0), 0, 0, prover_k=0, virtual_shift=0, seed=7)
 check("no subtraction certifies ||G y||^2, not ||G y - o||^2", acc and ey == energy(z0, z1, o, 0) != e1)
+sibling_ok = {k: True for k in (0, 1, 2)}
+for k in (0, 1, 2):
+    for trial in range(6):
+        o = [RNG.randrange(-4, 4) for _ in range(NA)]
+        pair = [(digits(), digits()) for _ in range(2)]
+        s_max = max(energy(a, b, o, k) for a, b in pair)
+        accepted = all(run_norm_check(a, b, o, s_max, k // 2 if k != 1 else 0, 1 if k else 0, prover_k=k,
+                                      virtual_shift=k // 2 if k != 1 else 0, seed=100 + trial)[0] for a, b in pair)
+        rows = [[x + B * y - w for x, y, w in zip(a, b, o)] for a, b in pair]
+        certified = [[x + B * y - k * w for x, y, w in zip(a, b, o)] for a, b in pair]
+        diff_rows = [u - v for u, v in zip(rows[1], rows[0])]
+        diff_cert = [u - v for u, v in zip(certified[1], certified[0])]
+        sibling_ok[k] &= accepted and diff_rows == diff_cert and sum(x * x for x in diff_rows) <= 4 * s_max
+check("siblings sharing o, both accepted under k = 0, 1 or 2: the rows' difference (G y^1 - o) - (G y^0 - o) equals "
+      "the certified difference (G y^1 - k o) - (G y^0 - k o), so its squared norm is at most 4 S_max for every k",
+      all(sibling_ok.values()))
+honest_rejected = True
+for trial in range(6):
+    z0, z1, o = digits(), digits(), [RNG.randrange(-4, 4) for _ in range(NA)]
+    s_honest = energy(z0, z1, o, 1)
+    for bs, ls in ((1, 1), (0, 0)):
+        honest_rejected &= not run_norm_check(z0, z1, o, s_honest, bs, ls, prover_k=1, virtual_shift=0, seed=200 + trial)[0]
+check("the honest convention-N prover (claims on z0 - o, unshifted v_0) is rejected by the k = 2 and k = 0 verifiers in "
+      "6 of 6 trials each", honest_rejected)
 check("multilinear linearity used at the leaf: (z0 - o)~(r) = z0~(r) - o~(r)",
       all(mle([x - y for x, y in zip(z0, o)], r) == (mle(z0, r) - mle(o, r)) % P
           for r in ([RNG.randrange(P) for _ in range(NV)] for _ in range(5))))
@@ -338,10 +409,13 @@ for lv, n_a in (("L4", 32768), ("L5", 16384)):
     check(f"{lv}: C1 cap {CAPS[lv]} < q and < 2^31 (published E_resp width)", CAPS[lv] < Q32 and CAPS[lv] < 2**31)
 check("T: clear response, integer square sum over 16,384 i16 coordinates < 2^45, no lift, no offset", 16384 * 2**30 < 2**45)
 for lv, n_a, key_log in (("L4", 32768, 43), ("L5", 16384, 44)):
-    largest_cap = 2**key_log // (64 * 13 * 13)
-    k_wrong = (math.sqrt(CAPS[lv]) + 32 * math.sqrt(n_a)) ** 2
-    check(f"{lv}: with k = 0 or k = 2 the rows' response is only bounded by (sqrt(S_max) + 32 sqrt(N_A))^2 = {k_wrong:.4g}, "
-          f"above the largest cap {largest_cap} that key 2^{key_log} admits", k_wrong > largest_cap >= CAPS[lv])
+    radius = 64 * 13 * 13 * CAPS[lv]
+    single = (math.sqrt(CAPS[lv]) + 32 * math.sqrt(n_a)) ** 2
+    print(f"{lv}: one response under k = 0 or 2 obeys only ||G y - o||^2 <= (sqrt(S_max) + 32 sqrt(N_A))^2 = {single:.4g}; "
+          f"no Module-SIS instance of the reduction reads one response")
+    check(f"{lv}: the l2 collision radius 64 * 13^2 * S_max = 2^{math.log2(radius):.3f} <= key 2^{key_log}; it reads S_max "
+          f"only through the sibling difference, whose bound 4 S_max part 2 finds the same for k = 0, 1 and 2",
+          radius <= 2**key_log)
 
 # ---------------------------------------------------------------------------
 print()
@@ -431,6 +505,14 @@ check("at Q_max = 2^128 (Q_max + 1) eps_int(sch) > 1 for both protocols", lam_hi
 check(f"declared profile (lambda_FS, Q_max) = (50, 2^64) meets S3 at the upper end of eps_int: {rows[64][0][0]:.2f} >= 50",
       rows[64][0][0] >= 50)
 check("(215) ceiling: the k_ring term 4096/|E| alone caps lambda_eff at 116 - log2(Q_max + 1)", LOG_E - math.log2(4096) < 116)
+print(f"per hash query (Section 7.5): (195) gives -log2 eps_int in [{lam_lo:.2f}, {lam_hi:.2f}]; (211) gives "
+      f"-log2 eps_max in [{-math.log2(eps_max_hi):.2f}, {-math.log2(eps_max_lo):.2f}]; both protocols alike")
+check("per hash query: 4095/|E| = 2^-116.000, and a 12-bit work predicate makes it 2^-128.000, the per-query target of (146)",
+      abs(-math.log2(eps_max_lo) - 116.0) < 5e-4 and abs(-math.log2(eps_max_lo / 2**12) - 128.0) < 5e-4)
+with open(os.path.join(SOURCE_ROOTS["akita"], "akita-params", "src", "transcript_grinding.rs")) as fh:
+    tsb_line = fh.read().splitlines()[15]
+check("the code's per-query target: akita-params transcript_grinding.rs:16 is `pub const TRANSCRIPT_SECURITY_BITS: u16 = 128;`",
+      tsb_line.strip() == "pub const TRANSCRIPT_SECURITY_BITS: u16 = 128;")
 
 # ---------------------------------------------------------------------------
 print()
