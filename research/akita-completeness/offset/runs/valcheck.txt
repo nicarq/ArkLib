@@ -1,0 +1,3 @@
+level 3: kept nonce 5, predicted successor 23506083, prover 23506083, difference 0
+level 4: kept nonce 7, predicted successor 44245678, prover 44245678, difference 0
+level 5: kept nonce 3, predicted successor 34385414, prover 34385414, difference 0

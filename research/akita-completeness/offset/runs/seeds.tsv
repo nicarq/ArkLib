@@ -1,0 +1,18 @@
+dig64_pt_zero_seed2	dig(64,1)	2	zero	L0 digits in {0,-64}, point zero
+dig64_pt_zero_seed3	dig(64,1)	3	zero	L0 digits in {0,-64}, point zero
+dig64_pt_zero_seed4	dig(64,1)	4	zero	L0 digits in {0,-64}, point zero
+blt8_unif_seed2	blt(8)*unif(1)	2	random	8 of 1024 blocks dense
+blt8_unif_seed3	blt(8)*unif(1)	3	random	8 of 1024 blocks dense
+blt8_unif_seed4	blt(8)*unif(1)	4	random	8 of 1024 blocks dense
+ext_seed2	ext(1)	2	random	every L0 digit extreme, random signs
+ext_seed3	ext(1)	3	random	every L0 digit extreme, random signs
+ext_seed4	ext(1)	4	random	every L0 digit extreme, random signs
+digits_max_seed2	digits(63,63,63,63,7)	2	random	all equal, every L0 digit at max
+digits_max_seed3	digits(63,63,63,63,7)	3	random	all equal, every L0 digit at max
+digits_max_seed4	digits(63,63,63,63,7)	4	random	all equal, every L0 digit at max
+unif_seed2	unif(1)	2	random	control: uniform field elements
+unif_seed3	unif(1)	3	random	control: uniform field elements
+unif_seed4	unif(1)	4	random	control: uniform field elements
+dense_s0_seed2	-	2	random	control: profile dense generator
+dense_s0_seed3	-	3	random	control: profile dense generator
+dense_s0_seed4	-	4	random	control: profile dense generator

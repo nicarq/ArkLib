@@ -1,0 +1,774 @@
+diff --git a/crates/akita-cpu-backend/src/opaque/fold.rs b/crates/akita-cpu-backend/src/opaque/fold.rs
+index e309817f..beb0b924 100644
+--- a/crates/akita-cpu-backend/src/opaque/fold.rs
++++ b/crates/akita-cpu-backend/src/opaque/fold.rs
+@@ -82,6 +82,7 @@ where
+                 return Ok(None);
+             }
+         } else if centered.iter().any(|value| i16::try_from(*value).is_err()) {
++            akita_params::badstats::range_fail();
+             return Ok(None);
+         }
+         let observed_l2_sq = if plan.l2_sq_cap().is_some() || response_model_diagnostics_enabled() {
+@@ -91,7 +92,11 @@ where
+                     "terminal fold response L2 overflow".into(),
+                 ));
+             }
++            if let Some(v) = value {
++                akita_params::badstats::l2(v);
++            }
+             if value.is_some_and(|value| plan.l2_sq_cap().is_some_and(|cap| value > cap)) {
++                akita_params::badstats::cap_fail();
+                 return Ok(None);
+             }
+             value
+@@ -410,6 +415,49 @@ where
+     }
+ }
+ 
++/// Measurement only: decompose the response as the next level does and record the
++/// unpacked and tensor-packed energy of its digit planes and the low-digit histogram.
++fn record_response_planes<const D: usize>(centered: &[i32], plan: &ValidatedFoldProbePlan<'_>) {
++    let acceptance = plan.acceptance();
++    let Some((log_b, digits)) = akita_params::badstats::digit_shape(
++        acceptance.digit_negative_abs_bound(),
++        acceptance.digit_positive_bound(),
++    ) else {
++        return;
++    };
++    let b = 1usize << log_b;
++    let mut low_hist = vec![0u64; b];
++    let mut unpacked = 0u64;
++    let mut packed = 0u64;
++    let mut planes = vec![vec![0i8; D]; digits];
++    let mut ds = vec![0i64; digits];
++    for ring in centered.chunks_exact(D) {
++        for (c, &v) in ring.iter().enumerate() {
++            akita_params::badstats::balanced_digits(i64::from(v), log_b, &mut ds);
++            let low = (ds[0] + (b as i64) / 2).clamp(0, b as i64 - 1) as usize;
++            low_hist[low] += 1;
++            for (t, &d) in ds.iter().enumerate() {
++                unpacked += (d * d) as u64;
++                planes[t][c] = d.clamp(-128, 127) as i8;
++            }
++        }
++        for plane in &planes {
++            if let Ok(p) =
++                akita_types::pack_tensor_base_lift_i8_digits::<D>(plane.iter().copied(), 4, 4)
++            {
++                packed += p.iter().map(|&x| (i64::from(x) * i64::from(x)) as u64).sum::<u64>();
++            }
++        }
++    }
++    akita_params::badstats::set_planes(akita_params::badstats::Planes {
++        log_b,
++        digits,
++        unpacked,
++        packed,
++        low_hist,
++    });
++}
++
+ fn admit_fold_response(
+     witness: &DecomposeFoldWitness,
+     plan: &ValidatedFoldProbePlan<'_>,
+@@ -417,9 +465,11 @@ fn admit_fold_response(
+ ) -> Result<bool, AkitaError> {
+     let acceptance = plan.acceptance();
+     let (min, max) = witness.centered_signed_extrema();
++    akita_params::badstats::extrema(min as i64, max as i64);
+     if (min < 0 && u128::from(min.unsigned_abs()) > acceptance.digit_negative_abs_bound())
+         || (max > 0 && u128::from(max.unsigned_abs()) > acceptance.digit_positive_bound())
+     {
++        akita_params::badstats::range_fail();
+         return Ok(false);
+     }
+     let response_l2_sq_cap = acceptance.response_l2_sq_cap();
+@@ -451,7 +501,12 @@ fn admit_fold_response(
+         return Ok(true);
+     };
+     *observed_l2_sq = Some(total);
+-    Ok(response_l2_sq_cap.is_none_or(|cap| total <= cap))
++    akita_params::badstats::l2(total);
++    let within_cap = response_l2_sq_cap.is_none_or(|cap| total <= cap);
++    if !within_cap {
++        akita_params::badstats::cap_fail();
++    }
++    Ok(within_cap)
+ }
+ 
+ /// Sum per-polynomial decompose-fold witnesses into one response.
+@@ -789,6 +844,9 @@ where
+         }
+     };
+     let responses = backend.decompose_fold_batch(prepared, source, batch_plan)?;
++    if akita_params::badstats::enabled() && responses.chunks.is_none() {
++        record_response_planes::<D>(responses.global.centered_coeffs_flat(), plan);
++    }
+     let mut observed_l2_sq = (plan.acceptance().response_l2_sq_cap().is_some()
+         || response_model_diagnostics_enabled())
+     .then_some(0);
+diff --git a/crates/akita-cpu-backend/src/opaque/recursive/witness/handles_and_relation.rs b/crates/akita-cpu-backend/src/opaque/recursive/witness/handles_and_relation.rs
+index 7fc82e76..72d18779 100644
+--- a/crates/akita-cpu-backend/src/opaque/recursive/witness/handles_and_relation.rs
++++ b/crates/akita-cpu-backend/src/opaque/recursive/witness/handles_and_relation.rs
+@@ -237,6 +237,18 @@ impl CpuWitnessHandle {
+ 
+     #[cfg(feature = "response-model-diagnostics")]
+     pub(crate) fn source_l2_sq<F: Field>(&self) -> Option<u128> {
++        if let Ok(dir) = std::env::var("BAD_DUMP") {
++            for (tag, flat) in [("c", self.committed.as_ref()), ("l", Some(&self.logical))] {
++                if let Some(flat) = flat {
++                    let path = format!("{dir}/{tag}{}.i8", flat.digits.len());
++                    if !std::path::Path::new(&path).exists() {
++                        let bytes: Vec<u8> = flat.digits.iter().map(|d| d as u8).collect();
++                        let _ = std::fs::write(&path, bytes);
++                        eprintln!("BADDUMP {path} live={} committed={:?} ring={:?}", flat.live_coeff_len, flat.committed_coeff_len, flat.commitment_ring_dim);
++                    }
++                }
++            }
++        }
+         crate::opaque::RootPolyMeta::<F>::exact_integer_coeff_l2_sq(
+             self.committed.as_ref().unwrap_or(&self.logical),
+         )
+diff --git a/crates/akita-params/src/badstats.rs b/crates/akita-params/src/badstats.rs
+new file mode 100644
+index 00000000..87d7c519
+--- /dev/null
++++ b/crates/akita-params/src/badstats.rs
+@@ -0,0 +1,111 @@
++//! Measurement counters for the completeness study. Not part of the protocol.
++use std::sync::atomic::{AtomicI64, AtomicU64, Ordering::Relaxed};
++use std::sync::Mutex;
++pub static RANGE_FAIL: AtomicU64 = AtomicU64::new(0);
++pub static CAP_FAIL: AtomicU64 = AtomicU64::new(0);
++pub static ZMIN: AtomicI64 = AtomicI64::new(0);
++pub static ZMAX: AtomicI64 = AtomicI64::new(0);
++pub static L2MAX: AtomicU64 = AtomicU64::new(0);
++pub static L2MIN: AtomicU64 = AtomicU64::new(u64::MAX);
++pub fn extrema(min: i64, max: i64) {
++    ZMIN.fetch_min(min, Relaxed);
++    ZMAX.fetch_max(max, Relaxed);
++    let mut a = ATTEMPT.lock().unwrap();
++    a.reached = true;
++    a.zmin = a.zmin.min(min);
++    a.zmax = a.zmax.max(max);
++}
++pub fn l2(v: u128) {
++    let v = u64::try_from(v).unwrap_or(u64::MAX);
++    L2MAX.fetch_max(v, Relaxed);
++    L2MIN.fetch_min(v, Relaxed);
++    let mut a = ATTEMPT.lock().unwrap();
++    a.reached = true;
++    a.l2 = Some(v);
++}
++pub fn range_fail() {
++    RANGE_FAIL.fetch_add(1, Relaxed);
++    let mut a = ATTEMPT.lock().unwrap();
++    a.reached = true;
++    a.range_fail = true;
++}
++pub fn cap_fail() {
++    CAP_FAIL.fetch_add(1, Relaxed);
++    ATTEMPT.lock().unwrap().cap_fail = true;
++}
++pub fn take() -> (u64, u64, i64, i64, u64, u64) {
++    (
++        RANGE_FAIL.swap(0, Relaxed),
++        CAP_FAIL.swap(0, Relaxed),
++        ZMIN.swap(0, Relaxed),
++        ZMAX.swap(0, Relaxed),
++        L2MIN.swap(u64::MAX, Relaxed),
++        L2MAX.swap(0, Relaxed),
++    )
++}
++
++/// Response digit planes as the next level holds them.
++#[derive(Clone, Debug)]
++pub struct Planes {
++    pub log_b: u32,
++    pub digits: usize,
++    pub unpacked: u64,
++    pub packed: u64,
++    pub low_hist: Vec<u64>,
++}
++
++/// What one fold attempt did, as seen by the admission code.
++#[derive(Clone, Debug, Default)]
++pub struct Attempt {
++    pub reached: bool,
++    pub range_fail: bool,
++    pub cap_fail: bool,
++    pub l2: Option<u64>,
++    pub zmin: i64,
++    pub zmax: i64,
++    pub planes: Option<Planes>,
++}
++
++static ATTEMPT: Mutex<Attempt> = Mutex::new(Attempt {
++    reached: false,
++    range_fail: false,
++    cap_fail: false,
++    l2: None,
++    zmin: 0,
++    zmax: 0,
++    planes: None,
++});
++
++pub fn take_attempt() -> Attempt {
++    std::mem::take(&mut *ATTEMPT.lock().unwrap())
++}
++
++pub fn set_planes(planes: Planes) {
++    ATTEMPT.lock().unwrap().planes = Some(planes);
++}
++
++pub fn enabled() -> bool {
++    std::env::var_os("BAD_PROBES").is_some()
++}
++
++/// Balanced digits of `v` in base `2^log_b`, low digit first; all but the top lie in `[-b/2, b/2)`.
++pub fn balanced_digits(mut v: i64, log_b: u32, out: &mut [i64]) {
++    let b = 1i64 << log_b;
++    let last = out.len() - 1;
++    for slot in out.iter_mut().take(last) {
++        let mut d = v.rem_euclid(b);
++        if d >= b / 2 {
++            d -= b;
++        }
++        *slot = d;
++        v = (v - d) >> log_b;
++    }
++    out[last] = v;
++}
++
++/// The `(log_b, digits)` whose balanced representable interval is exactly `(neg, pos)`.
++pub fn digit_shape(neg: u128, pos: u128) -> Option<(u32, usize)> {
++    (1..=16u32)
++        .flat_map(|log_b| (1..=8usize).map(move |d| (log_b, d)))
++        .find(|&(log_b, d)| crate::sis::balanced_digit_representable_bounds(log_b, d) == (neg, pos))
++}
+diff --git a/crates/akita-params/src/lib.rs b/crates/akita-params/src/lib.rs
+index d529276e..37fece2a 100644
+--- a/crates/akita-params/src/lib.rs
++++ b/crates/akita-params/src/lib.rs
+@@ -1,5 +1,6 @@
+ //! Akita parameter geometry, sizing, schedules, and security policy.
+ 
++pub mod badstats;
+ pub mod commitment_slicing;
+ pub mod compression;
+ pub mod config;
+diff --git a/crates/akita-pcs/examples/profile/workload/badroot.rs b/crates/akita-pcs/examples/profile/workload/badroot.rs
+new file mode 100644
+index 00000000..6001778a
+--- /dev/null
++++ b/crates/akita-pcs/examples/profile/workload/badroot.rs
+@@ -0,0 +1,284 @@
++//! Structured root tables for the completeness study. Measurement only.
++//!
++//! The 30-variable table has index ((b * 512 + p) * 2048 + k): block (row) b < 1024,
++//! position p < 512, coefficient k < 2048. `BAD_ROOT` is a sum of terms separated by '+'.
++//! A term is a product of factors separated by '*'. The value is reduced modulo q = 2^32 - 99.
++//! With `BAD_ROOT` unset the generator of the upstream example is used.
++
++const Q: i128 = 4_294_967_197;
++
++#[inline]
++fn splitmix64(mut value: u64) -> u64 {
++    value = value.wrapping_add(0x9e37_79b9_7f4a_7c15);
++    value = (value ^ (value >> 30)).wrapping_mul(0xbf58_476d_1ce4_e5b9);
++    value = (value ^ (value >> 27)).wrapping_mul(0x94d0_49bb_1331_11eb);
++    value ^ (value >> 31)
++}
++
++#[inline]
++fn hash(seed: u64, x: u64) -> u64 {
++    splitmix64(splitmix64(seed.wrapping_mul(0x9e37_79b9_7f4a_7c15) ^ 0x5bad_1234) ^ x)
++}
++
++#[inline]
++fn unif_field(h: u64) -> i64 {
++    (h % (Q as u64)) as i64
++}
++
++#[inline]
++fn small(h: u64, m: i64) -> i64 {
++    (h % (2 * m as u64 + 1)) as i64 - m
++}
++
++fn digits_value(d: &[i64]) -> i64 {
++    let mut v = 0i64;
++    for &x in d.iter().rev() {
++        v = v * 128 + x;
++    }
++    v
++}
++
++#[derive(Clone, Debug)]
++pub(crate) enum Factor {
++    // block factors
++    BSign(u64),
++    BSignPer(u64, u64),
++    BAlt,
++    BUnif(u64),
++    BSmall(i64, u64),
++    BLt(u64),
++    BEq(u64),
++    BMod(u64, u64),
++    BIn(Vec<u64>),
++    // row factors
++    Unif(u64),
++    RowUnif(u64),
++    Const(i64),
++    Digits(Vec<i64>),
++    Ext(u64),
++    RowExt(u64),
++    Small(i64, u64),
++    RowSmall(i64, u64),
++    Mult(i64, u64),
++    PerK(u64, u64),
++    PerP(u64, u64),
++    PerPK(u64, u64, u64),
++    PerI(u64, u64),
++    ExtPerK(u64, u64),
++    Win(u64, u64),
++    PLt(u64),
++    PEq(u64),
++    PMod(u64, u64),
++    KLt(u64),
++    KEq(u64),
++    KMod(u64, u64),
++    Tile(std::sync::Arc<(usize, usize, usize, Vec<i64>)>),
++    Dig(i64, u64),
++    RowDig(i64, u64),
++    DigSet(u64, Vec<i64>),
++    RowDigSet(u64, Vec<i64>),
++}
++
++/// Five digits, each a multiple of `g`, uniform in the balanced range; the top digit stays in [-8, 7].
++fn dig_value(mut h: u64, g: i64) -> i64 {
++    let mut d = [0i64; 5];
++    for (j, slot) in d.iter_mut().enumerate() {
++        let (lo, hi) = if j == 4 { (-8i64, 7i64) } else { (-64i64, 63i64) };
++        let (ulo, uhi) = (-((-lo) / g), hi / g);
++        let span = (uhi - ulo + 1) as u64;
++        *slot = g * (ulo + (h % span) as i64);
++        h = splitmix64(h);
++    }
++    digits_value(&d)
++}
++
++/// Four low digits drawn from `set`, top digit zero.
++fn digset_value(mut h: u64, set: &[i64]) -> i64 {
++    let mut d = [0i64; 5];
++    for slot in d.iter_mut().take(4) {
++        *slot = set[(h % set.len() as u64) as usize];
++        h = splitmix64(h);
++    }
++    digits_value(&d)
++}
++
++fn ext_value(h: u64) -> i64 {
++    // every digit of the five is -64 or 63; the top digit is -8 or 7 so the word stays in range
++    let mut d = [0i64; 5];
++    for (j, slot) in d.iter_mut().enumerate() {
++        let bit = (h >> j) & 1;
++        *slot = if j == 4 {
++            if bit == 0 { -8 } else { 7 }
++        } else if bit == 0 {
++            -64
++        } else {
++            63
++        };
++    }
++    digits_value(&d)
++}
++
++impl Factor {
++    #[inline]
++    fn eval(&self, b: u64, p: u64, k: u64) -> i64 {
++        let row = p * 2048 + k;
++        let full = (b << 20) | row;
++        match self {
++            Factor::BSign(s) => 1 - 2 * (hash(*s, b) & 1) as i64,
++            Factor::BSignPer(n, s) => 1 - 2 * (hash(*s, b % n) & 1) as i64,
++            Factor::BAlt => 1 - 2 * (b & 1) as i64,
++            Factor::BUnif(s) => unif_field(hash(*s, b)),
++            Factor::BSmall(m, s) => small(hash(*s, b), *m),
++            Factor::BLt(n) => i64::from(b < *n),
++            Factor::BEq(n) => i64::from(b == *n),
++            Factor::BMod(m, r) => i64::from(b % m == *r),
++            Factor::BIn(list) => i64::from(list.contains(&b)),
++            Factor::Unif(s) => unif_field(hash(*s, full)),
++            Factor::RowUnif(s) => unif_field(hash(*s, row)),
++            Factor::Const(v) => *v,
++            Factor::Digits(d) => digits_value(d),
++            Factor::Ext(s) => ext_value(hash(*s, full)),
++            Factor::RowExt(s) => ext_value(hash(*s, row)),
++            Factor::Small(m, s) => small(hash(*s, full), *m),
++            Factor::RowSmall(m, s) => small(hash(*s, row), *m),
++            Factor::Mult(g, s) => g * (unif_field(hash(*s, full)) / g),
++            Factor::PerK(n, s) => unif_field(hash(*s, k % n)),
++            Factor::PerP(n, s) => unif_field(hash(*s, (p % n) * 2048 + k)),
++            Factor::PerPK(np, nk, s) => unif_field(hash(*s, (p % np) * 2048 + k % nk)),
++            Factor::PerI(n, s) => unif_field(hash(*s, full % n)),
++            Factor::ExtPerK(n, s) => ext_value(hash(*s, k % n)),
++            Factor::Win(w, s) => unif_field(hash(*s, (b << 20) | (p * 2048 + k / w))),
++            Factor::PLt(n) => i64::from(p < *n),
++            Factor::PEq(n) => i64::from(p == *n),
++            Factor::PMod(m, r) => i64::from(p % m == *r),
++            Factor::KLt(n) => i64::from(k < *n),
++            Factor::KEq(n) => i64::from(k == *n),
++            Factor::KMod(m, r) => i64::from(k % m == *r),
++            Factor::Dig(g, s) => dig_value(hash(*s, full), *g),
++            Factor::RowDig(g, s) => dig_value(hash(*s, row), *g),
++            Factor::DigSet(s, set) => digset_value(hash(*s, full), set),
++            Factor::RowDigSet(s, set) => digset_value(hash(*s, row), set),
++            Factor::Tile(t) => {
++                let (nb, np, nk, data) = &**t;
++                data[((b as usize % nb) * np + (p as usize % np)) * nk + (k as usize % nk)]
++            }
++        }
++    }
++}
++
++fn parse_factor(text: &str) -> Factor {
++    let text = text.trim();
++    let (name, args) = match text.find('(') {
++        Some(open) => (&text[..open], text[open + 1..text.len() - 1].to_string()),
++        None => (text, String::new()),
++    };
++    if name == "tile" {
++        let body = std::fs::read_to_string(args.trim()).expect("tile file");
++        let nums: Vec<i64> = body.split_whitespace().map(|x| x.parse().expect("tile int")).collect();
++        let (nb, np, nk) = (nums[0] as usize, nums[1] as usize, nums[2] as usize);
++        assert_eq!(nums.len(), 3 + nb * np * nk, "tile size");
++        return Factor::Tile(std::sync::Arc::new((nb, np, nk, nums[3..].to_vec())));
++    }
++    let a: Vec<i64> = args
++        .split(',')
++        .filter(|x| !x.trim().is_empty())
++        .map(|x| x.trim().parse().expect("integer argument"))
++        .collect();
++    let u = |i: usize| a.get(i).copied().unwrap_or(0) as u64;
++    match name {
++        "bsign" => Factor::BSign(u(0)),
++        "bsignper" => Factor::BSignPer(u(0), u(1)),
++        "balt" => Factor::BAlt,
++        "bunif" => Factor::BUnif(u(0)),
++        "bsmall" => Factor::BSmall(a[0], u(1)),
++        "blt" => Factor::BLt(u(0)),
++        "beq" => Factor::BEq(u(0)),
++        "bmod" => Factor::BMod(u(0), u(1)),
++        "bin" => Factor::BIn(a.iter().map(|x| *x as u64).collect()),
++        "unif" => Factor::Unif(u(0)),
++        "rowunif" => Factor::RowUnif(u(0)),
++        "const" => Factor::Const(a[0]),
++        "digits" => Factor::Digits(a.clone()),
++        "ext" => Factor::Ext(u(0)),
++        "rowext" => Factor::RowExt(u(0)),
++        "small" => Factor::Small(a[0], u(1)),
++        "rowsmall" => Factor::RowSmall(a[0], u(1)),
++        "mult" => Factor::Mult(a[0], u(1)),
++        "perk" => Factor::PerK(u(0), u(1)),
++        "perp" => Factor::PerP(u(0), u(1)),
++        "perpk" => Factor::PerPK(u(0), u(1), u(2)),
++        "peri" => Factor::PerI(u(0), u(1)),
++        "extperk" => Factor::ExtPerK(u(0), u(1)),
++        "win" => Factor::Win(u(0), u(1)),
++        "dig" => Factor::Dig(a[0], u(1)),
++        "rowdig" => Factor::RowDig(a[0], u(1)),
++        "digset" => Factor::DigSet(u(0), a[1..].to_vec()),
++        "rowdigset" => Factor::RowDigSet(u(0), a[1..].to_vec()),
++        "plt" => Factor::PLt(u(0)),
++        "peq" => Factor::PEq(u(0)),
++        "pmod" => Factor::PMod(u(0), u(1)),
++        "klt" => Factor::KLt(u(0)),
++        "keq" => Factor::KEq(u(0)),
++        "kmod" => Factor::KMod(u(0), u(1)),
++        other => panic!("unknown BAD_ROOT factor {other}"),
++    }
++}
++
++pub(crate) struct BadRoot {
++    terms: Vec<Vec<Factor>>,
++}
++
++impl BadRoot {
++    pub(crate) fn from_env() -> Option<Self> {
++        let spec = std::env::var("BAD_ROOT").ok()?;
++        let terms = spec
++            .split('+')
++            .map(|term| term.split('*').map(parse_factor).collect())
++            .collect();
++        Some(Self { terms })
++    }
++
++    /// Canonical residue in [0, q) of the table entry at `index`.
++    #[inline]
++    pub(crate) fn value(&self, index: u64) -> u64 {
++        let (b, p, k) = (index >> 20, (index >> 11) & 511, index & 2047);
++        let mut total: i128 = 0;
++        for term in &self.terms {
++            let mut product: i128 = 1;
++            for factor in term {
++                let f = factor.eval(b, p, k);
++                if f == 0 {
++                    product = 0;
++                    break;
++                }
++                product = (product * i128::from(f)).rem_euclid(Q);
++            }
++            total += product;
++        }
++        total.rem_euclid(Q) as u64
++    }
++}
++
++/// Query point selector: `BAD_POINT` = random (default), zero, ones, boolean, base, equal.
++pub(crate) fn point_limbs(kind: &str, coord: usize, limb: usize, random: u128) -> u128 {
++    match kind {
++        "zero" => 0,
++        "ones" => u128::from(limb == 0),
++        "boolean" => {
++            if limb == 0 {
++                random & 1
++            } else {
++                0
++            }
++        }
++        "base" => {
++            if limb == 0 {
++                random
++            } else {
++                0
++            }
++        }
++        "equal" => 0x1234_5678_9abc_def0_u128.wrapping_mul(limb as u128 + 1) + 0 * coord as u128,
++        _ => random,
++    }
++}
+diff --git a/crates/akita-pcs/examples/profile/workload/mod.rs b/crates/akita-pcs/examples/profile/workload/mod.rs
+index b6f616fd..bc315844 100644
+--- a/crates/akita-pcs/examples/profile/workload/mod.rs
++++ b/crates/akita-pcs/examples/profile/workload/mod.rs
+@@ -1,3 +1,4 @@
++mod badroot;
+ mod batched_onehot;
+ mod cache;
+ mod claims;
+diff --git a/crates/akita-pcs/examples/profile/workload/profile_data.rs b/crates/akita-pcs/examples/profile/workload/profile_data.rs
+index a6e78030..cf6f1b84 100644
+--- a/crates/akita-pcs/examples/profile/workload/profile_data.rs
++++ b/crates/akita-pcs/examples/profile/workload/profile_data.rs
+@@ -45,10 +45,18 @@ where
+     FF: CanonicalEncoding + Field,
+     E: ExtField<FF>,
+ {
++    let kind = std::env::var("BAD_POINT").unwrap_or_else(|_| "random".into());
+     (0..nv)
+-        .map(|_| {
++        .map(|coord| {
+             let limbs = (0..E::DEGREE)
+-                .map(|_| FF::from_u128_reduced(rng.gen::<u128>()))
++                .map(|limb| {
++                    FF::from_u128_reduced(super::badroot::point_limbs(
++                        &kind,
++                        coord,
++                        limb,
++                        rng.gen::<u128>(),
++                    ))
++                })
+                 .collect::<Vec<_>>();
+             E::from_base_slice(&limbs)
+         })
+diff --git a/crates/akita-pcs/examples/profile/workload/single_group.rs b/crates/akita-pcs/examples/profile/workload/single_group.rs
+index 9a092779..d5ad1fd8 100644
+--- a/crates/akita-pcs/examples/profile/workload/single_group.rs
++++ b/crates/akita-pcs/examples/profile/workload/single_group.rs
+@@ -284,7 +284,9 @@ pub(crate) fn run_dense_for<FF, const D: usize, Cfg: CommitmentConfig<Field = FF
+     let statement_prepare_start = Instant::now();
+     let statement_prepare_span =
+         tracing::info_span!("profile_dense_prepare_statement", num_vars = nv).entered();
+-    let mut rng = StdRng::seed_from_u64(0xbeef_cafe);
++    let referee_seed: u64 = std::env::var("REFEREE_SEED").ok().and_then(|v| v.parse().ok()).unwrap_or(0);
++    let referee_base: u64 = 0xbeef_cafe_u64.wrapping_add(referee_seed.wrapping_mul(0x9e37_79b9_7f4a_7c15));
++    let mut rng = StdRng::seed_from_u64(referee_base);
+     let original_pt = random_claim_point::<FF, Cfg::ExtField>(nv, &mut rng);
+     let len = 1usize << nv;
+     let decomp = Cfg::decomposition();
+@@ -299,11 +301,18 @@ pub(crate) fn run_dense_for<FF, const D: usize, Cfg: CommitmentConfig<Field = FF
+                     FF::from_u128_reduced(u128::from(lo) | (u128::from(hi) << 64))
+                 })
+                 .collect()
++        } else if let Some(bad) = super::badroot::BadRoot::from_env() {
++            let table: Vec<FF> = cfg_into_iter!(0..len)
++                .map(|index| FF::from_u128_reduced(u128::from(bad.value(index as u64))))
++                .collect();
++            let nonzero = table.iter().filter(|v| **v != FF::zero()).count();
++            eprintln!("BADROOT spec={:?} nonzero={nonzero} of {len}", std::env::var("BAD_ROOT").unwrap());
++            table
+         } else {
+             let mask = (2 * half_bound - 1) as u64;
+             cfg_into_iter!(0..len)
+                 .map(|index| {
+-                    let sampled = (splitmix64(0xbeef_cafe_u64.wrapping_add(index as u64)) & mask)
++                    let sampled = (splitmix64(referee_base.wrapping_add(index as u64)) & mask)
+                         as i64
+                         - half_bound;
+                     FF::from_i64(sampled)
+diff --git a/crates/akita-prover/src/protocol/fold_grind.rs b/crates/akita-prover/src/protocol/fold_grind.rs
+index c441af14..e6976f3e 100644
+--- a/crates/akita-prover/src/protocol/fold_grind.rs
++++ b/crates/akita-prover/src/protocol/fold_grind.rs
+@@ -98,7 +98,7 @@ where
+     let point_indices = [0usize];
+     let site = akita_params::GrindingSite::FoldResponse { level };
+     let (nonce, (work, fold_handle, challenges, encoding, diagnostics)) =
+-        first_jointly_accepted_nonce(FOLD_RESPONSE_ATTEMPTS, |nonce| {
++        first_jointly_accepted_nonce(level, FOLD_RESPONSE_ATTEMPTS, |nonce| {
+             let mut preview_state = grinding.preview_fold_response(site, nonce)?;
+             let work = preview_state.take_work()?;
+             let mut preview = PreviewFoldDraw::new(&mut preview_state);
+@@ -188,19 +188,116 @@ struct PreparedFoldGrindGroup<'group, G: ?Sized> {
+     acceptance: ValidatedFoldAcceptancePlan,
+ }
+ 
++/// `BAD_PROBES` is a comma list indexed by fold level: the number of nonces to probe at
++/// that level even after the first admitted one. `BAD_PICK=level:k` keeps the k-th admitted
++/// nonce (0-based) at that level instead of the first.
+ fn first_jointly_accepted_nonce<T>(
++    level: u32,
+     max_grind_attempts: u32,
+     mut probe: impl FnMut(u32) -> Result<Option<T>, AkitaError>,
+ ) -> Result<(u32, T), AkitaError> {
++    let want: u32 = std::env::var("BAD_PROBES")
++        .ok()
++        .and_then(|v| v.split(',').nth(level as usize).and_then(|x| x.trim().parse().ok()))
++        .unwrap_or(0)
++        .min(max_grind_attempts);
++    let pick: u32 = std::env::var("BAD_PICK")
++        .ok()
++        .and_then(|v| {
++            let (l, k) = v.split_once(':')?;
++            (l.trim().parse::<u32>().ok()? == level).then(|| k.trim().parse().ok())?
++        })
++        .unwrap_or(0);
++    let _ = akita_params::badstats::take();
++    let _ = akita_params::badstats::take_attempt();
++    let mut first: Option<(u32, T)> = None;
++    let mut tried = 0u32;
++    let mut passes = 0u32;
++    let mut hist_all: Vec<u64> = Vec::new();
++    let mut hist_pass: Vec<u64> = Vec::new();
++    let mut shape = (0u32, 0usize);
+     for nonce in 0..max_grind_attempts {
+-        if let Some(value) = probe(nonce)? {
+-            return Ok((nonce, value));
++        let outcome = probe(nonce)?;
++        tried += 1;
++        let passed = outcome.is_some();
++        let att = akita_params::badstats::take_attempt();
++        if let Some(value) = outcome {
++            if passes == pick {
++                first = Some((nonce, value));
++            }
++            passes += 1;
++        }
++        if want > 1 {
++            let (unpacked, packed, low0, lowhalf, lowsq) = match &att.planes {
++                Some(p) => {
++                    let b = p.low_hist.len();
++                    shape = (p.log_b, p.digits);
++                    if hist_all.len() != b {
++                        hist_all = vec![0; b];
++                        hist_pass = vec![0; b];
++                    }
++                    for (i, &c) in p.low_hist.iter().enumerate() {
++                        hist_all[i] += c;
++                        if passed {
++                            hist_pass[i] += c;
++                        }
++                    }
++                    let n: u64 = p.low_hist.iter().sum();
++                    let sq: i64 = p
++                        .low_hist
++                        .iter()
++                        .enumerate()
++                        .map(|(i, &c)| {
++                            let d = i as i64 - (b as i64) / 2;
++                            d * d * c as i64
++                        })
++                        .sum();
++                    (
++                        p.unpacked as i64,
++                        p.packed as i64,
++                        p.low_hist[b / 2] as i64,
++                        p.low_hist[0] as i64,
++                        if n > 0 { sq as f64 / n as f64 } else { -1.0 },
++                    )
++                }
++                None => (-1, -1, -1, -1, -1.0),
++            };
++            eprintln!(
++                "BADATT level={level} nonce={nonce} pass={} reached={} range_fail={} cap_fail={} l2={} zmin={} zmax={} plane_unpacked={unpacked} plane_packed={packed} low0={low0} lowhalf={lowhalf} lowsq={lowsq:.3}",
++                u8::from(passed),
++                u8::from(att.reached),
++                u8::from(att.range_fail),
++                u8::from(att.cap_fail),
++                att.l2.map_or(-1i64, |v| v as i64),
++                att.zmin,
++                att.zmax,
++            );
++        }
++        if first.is_some() && tried >= want {
++            break;
+         }
+     }
+-    Err(AkitaError::InvalidInput(format!(
+-        "fold grind exceeded {} joint attempts",
+-        max_grind_attempts
+-    )))
++    let (range_fail, cap_fail, zmin, zmax, l2min, l2max) = akita_params::badstats::take();
++    eprintln!(
++        "BADPROBE level={level} tried={tried} passes={passes} selected={} pick={pick} range_fail={range_fail} cap_fail={cap_fail} zmin={zmin} zmax={zmax} l2min={l2min} l2max={l2max}",
++        first.as_ref().map_or(-1i64, |(n, _)| i64::from(*n))
++    );
++    if !hist_all.is_empty() {
++        let join = |h: &[u64]| h.iter().map(u64::to_string).collect::<Vec<_>>().join(",");
++        eprintln!(
++            "BADHIST level={level} log_b={} digits={} all={} pass={}",
++            shape.0,
++            shape.1,
++            join(&hist_all),
++            join(&hist_pass)
++        );
++    }
++    first.ok_or_else(|| {
++        AkitaError::InvalidInput(format!(
++            "fold grind exceeded {} joint attempts",
++            max_grind_attempts
++        ))
++    })
+ }
+ 
+ /// Probe every group at its native A dimension as one transcript transaction
+@@ -229,7 +326,7 @@ where
+     }
+     let site = akita_params::GrindingSite::FoldResponse { level };
+     let (nonce, (work, mut candidate_outputs)) =
+-        first_jointly_accepted_nonce(max_grind_attempts, |nonce| {
++        first_jointly_accepted_nonce(level, max_grind_attempts, |nonce| {
+             let mut candidate_outputs = Vec::with_capacity(groups.len());
+             let mut draws = Vec::with_capacity(groups.len());
+             let work = {
+@@ -552,7 +649,7 @@ mod tests {
+     fn joint_grind_skips_different_group_first_nonces() {
+         let group_accepts = [[0, 2], [1, 2]];
+         let mut probed = Vec::new();
+-        let (nonce, ()) = first_jointly_accepted_nonce(4, |nonce| {
++        let (nonce, ()) = first_jointly_accepted_nonce(0, 4, |nonce| {
+             probed.push(nonce);
+             Ok(group_accepts
+                 .iter()
