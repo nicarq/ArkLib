@@ -1,0 +1,1 @@
+python3 -I -B v2.py > ../referee-v2-b/v2.rerun.log  81.18s user 0.05s system 99% cpu 1:21.25 total
