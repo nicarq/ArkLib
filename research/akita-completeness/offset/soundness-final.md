@@ -4,9 +4,9 @@
 
 Twenty independent workers reviewed, attacked, machine-checked and partly implemented the two proofs (`swarm/`). No theorem broke. Section 11.1 lists which report checked what in this document. The end-to-end referee (swarm s06) found no soundness break and required five changes before signing Theorem F. All of them are applied in this revision (change note below). The revised text has not been read again by that referee.
 
-The edit consists of variant Q (inner offsets) and variant F′ (response offsets) under requirements R1 to R11. With it, the fp32_dense direct schedule at configuration C1 is knowledge sound, and its knowledge-error bound is, term for term, the paper's bound evaluated on the published row (the fp32_dense catalog row at 999b59f0, Section 0). That bound is the paper's (210) plus the paper's terminal-digest term (213), with:
+The edit consists of variant Q (inner offsets), variant F′ (response offsets) and, from the revision of 25 December 2026, the exact challenge filter at L4, L5 and T (E7), under requirements R1 to R12. With it, the fp32_dense direct schedule at configuration C1 is knowledge sound, and its knowledge-error bound is, term for term, the paper's bound evaluated on the published row (the fp32_dense catalog row at 999b59f0, Section 0). That bound is the paper's (210) plus the paper's terminal-digest term (213), with:
 
-- ε_int(sch) = 2^−114.48 (between 2^−114.4809 and 2^−114.4793; the ends differ only in |C^acc| at L4, L5 and T);
+- ε_int(sch) = 2^−114.48 (between 2^−114.4809 and 2^−114.4793; the ends differ only in |C^acc| at L4, L5 and T). With the exact filter the three fold terms at L4, L5 and T are evaluated on the exact family, which contains the published one, so each is at most the published term and the bracket is unchanged;
 - the 35 Module-SIS instances of the published row, the weakest at the code's table floor of 169.070 bits, which is a lower bound;
 - a side-digest collision term of 0.
 
@@ -16,7 +16,11 @@ Closing the gaps changed the specification in three places:
 2. **Norm-check convention.** The binding (92) stays unshifted, and the verifier subtracts õ(r_virt) at the leaf of (90) only.
 3. **Fiat-Shamir profile.** The declared profile is (λ_FS, Q_max) = (50, 2^64). Q_max = 2^42 is not admissible under the code-only count of honest queries.
 
-**What is and is not implemented** (details in Section 11.3). Two independent implementations at revision 999b59f0 run the side digest, the offset oracle, the response offsets at L2 to L5 with the verifier's subtraction, and PROTOCOL_VERSION 9: prove and verify at 30 variables on the catalog row. That is the implemented part of the edit only, one arm with a hand-edited L5 cap and the other without it. The inner offsets of variant Q, the schedule-digest binding in a real format, and C1 through the planner are not implemented. The full edit has never run as one piece.
+A fourth change came from the completeness side on 25 December 2026:
+
+4. **Challenge filter.** At L4, L5 and T a candidate is accepted exactly when its operator norm is at most 13 (E7, R12). This replaces the fixed-point predicate of the code, which rejects candidates it cannot decide. Soundness survives with no new error term and no changed constant (referee read s23, verdict "sound with changes"; the changes are the text of this revision).
+
+**What is and is not implemented** (details in Section 11.3). Two independent implementations at revision 999b59f0 run the side digest, the offset oracle, the response offsets at L2 to L5 with the verifier's subtraction, and PROTOCOL_VERSION 9: prove and verify at 30 variables on the catalog row, one arm with a hand-edited L5 cap and the other without it. A third patch, on top of the second arm, adds the inner offsets of variant Q and runs the edit without the exact filter as one piece [run: s22]. Not implemented in any arm: the exact challenge filter, the restart on a zero tensor factor, the schedule-digest binding in a real format, and C1 through the planner. The edit with the exact filter has never run.
 
 This document replaces [soundness.md](soundness.md) and [soundness-fprime.md](soundness-fprime.md) for the direct schedule. It answers the gaps G1 to G3 and the wrong statements W1 to W3 of [referee-soundness.md](referee-soundness.md). Sections 1 and 2 are the normative specification of the edit for this document and for [completeness-final.md](completeness-final.md).
 
@@ -41,13 +45,25 @@ This document replaces [soundness.md](soundness.md) and [soundness-fprime.md](so
 | Size and security wording | Sections 0, 3, 9 | s14 |
 | New Section 13: findings about the paper and the code for the author | Section 13 | coordinator decision D18 |
 
+**Change note (Lean slices, exact filter and inner-offset implementation, 2026-12-25).** Theorem, proposition and step numbers are unchanged. `fixes-final/CHANGES-2.md` lists every change with its reason.
+
+| Change | Where | Source |
+|---|---|---|
+| The exact challenge filter is part of the edit: new E7 and new R12; R10 binds the filter definition | header, Section 0 (Names), Sections 1 and 2, Theorem F setting | s23; lean-plan slice17 |
+| E1 and E2 of Definition 9.2 are re-checked for the exact family; the fold terms of ε_int at L4, L5 and T are at most the published ones | Section 3 table, P14, P17 | s23 |
+| The radii 64·13²·S_max use only ρ(c) ≤ 13, which the exact filter gives by definition | P18, Section 9 | s23 |
+| New trust premise: the implemented predicate equals {ρ ≤ 13} on the shell. The separation bound is argued, not in Lean | Section 11 | s23 |
+| New finding 9: three different accepted families (paper, code, code header) | Section 13 | s23 |
+| O10 is closed: the coordinate order inside each inner-offset site is fixed. Two more specification choices are fixed: the own-group rule and the challenge and basis of row (102') | R3, Section 2.1 | s22, `o10-formulas.txt` |
+| The inner offsets run in code; sizes, verify time and the triggers not implemented | header, Section 0, Section 11.3 | s22 |
+
 ## 0. Scope, model, labels
 
 **Schedule.**
 - fp32_dense, direct, final 30:1.
 - q = 2^32 − 99 = 4,294,967,197 and E = F_{q^4}, so log2|E| = 127.99999987.
 - Levels: L0 and L1 use coefficient packing with QuotientLift, d_A = 2048. L2 to L5 use evaluation trace with ReducedEvaluation, d = 128. T is the terminal.
-- Proof size. The edit adds no message and leaves the planner maximum (73,231 bytes, the catalog row at 999b59f0) and the parser bound (75,163) unchanged. Every measured proof has the response offsets only; no proof with inner offsets exists. Measured on six non-zero inputs over the two arms, proofs are about 70,750 bytes with or without the response offsets: 70,715 to 70,788 bytes unedited and 70,712 to 70,760 edited, each input moving by −32 to +31 bytes [run: s01, s02]. That the inner offsets leave the typical size unchanged is expected from the wire format (offsets are never sent, and the maximum 73,231 is a bound for any terminal response under the cap) but is not measured. An input whose unedited proof is unusually short loses that: the all-zero input has an unedited baseline of 68,505 bytes in arm A and 68,507 in arm B, and 70,730 bytes with the response offsets in both [run: s01, s02, s14]. The length also moves by a few tens of bytes with the kept nonces, which are LEB128-coded: 70,751 bytes unforced, 70,780 after one forced restart and 70,743 after three, on the unedited protocol [run: s04]. 73,231 is the planner figure of the catalog row and a maximum over proofs that pass the terminal cap. It is not a figure of the paper, whose tables list 61.0 KB for a different schedule (lines 7215 and 11044).
+- Proof size. The edit adds no message and leaves the planner maximum (73,231 bytes, the catalog row at 999b59f0) and the parser bound (75,163) unchanged. The first measurements had the response offsets only. Measured on six non-zero inputs over the two arms, proofs are about 70,750 bytes with or without the response offsets: 70,715 to 70,788 bytes unedited and 70,712 to 70,760 edited, each input moving by −32 to +31 bytes [run: s01, s02]. Proofs with the full edit, inner offsets included, are now measured [run: s22]: 70,726, 70,767, 70,727 and 70,758 bytes on random seed 1, random seed 2, the all-zero input and dig64, against 70,788, 70,757, 68,507 and 70,715 unedited. On the three non-zero inputs the full edit moves the size by −62, +10 and +43 bytes. So the inner offsets leave the typical size unchanged, as the wire format predicts (offsets are never sent, and the maximum 73,231 is a bound for any terminal response under the cap). An input whose unedited proof is unusually short loses that: the all-zero input has an unedited baseline of 68,505 bytes in arm A and 68,507 in arm B, and 70,730 bytes with the response offsets in both [run: s01, s02, s14]; with the full edit it has 70,727 bytes, 2,220 above its baseline [run: s22]. The length also moves by a few tens of bytes with the kept nonces, which are LEB128-coded: 70,751 bytes unforced, 70,780 after one forced restart and 70,743 after three, on the unedited protocol [run: s04]. 73,231 is the planner figure of the catalog row and a maximum over proofs that pass the terminal cap. It is not a figure of the paper, whose tables list 61.0 KB for a different schedule (lines 7215 and 11044).
 
 **Published.** The *published row* is the catalog row `artifacts/schedules/fp32_dense.aks` at revision 999b59f0. "Published", said of caps, a plan, instances, alphabets, an interval, a prover, a verifier or the protocol, means the unedited protocol on that row, as the code at that revision runs it. It never means a statement of the paper: a formula, bound, lemma, bad set or argument of the paper is called "the paper's". The paper's own tables list a different schedule (Proof size, above).
 
@@ -68,7 +84,7 @@ The schedule has:
 - The paper is `refs/akita.txt`; line numbers refer to it.
 - Code references are to the sources of revision 999b59f0b4ba5caa8790d48cb2fd8d14a5e99719, as in the pristine checkout `~/.cargo/git/checkouts/akita-deccb47facf8d8da/999b59f`, whose tracked sources are those of HEAD in `/tmp/akita-w2/akita`. The code citations of this document were read. The swarm additionally built and ran that revision, unedited and with parts of the edit (Section 11.3).
 - The planner figures (proof size, caps, MSIS bits, the C1 plan) come from `/tmp/akita-w2/akita` at that revision plus the archived patch `pricing/planner-probe.patch` (7 files, +217 −16), not from the bare revision. The patch adds a probe and flag-gated planner variants, and its one live change, a cap multiplier, is neutral at factor 1.0. At factor 1.0 the patched planner reproduces the schedule rows of the committed artifact exactly (completeness-final.md Section 1.3; `fixes-final/code_facts.log` part 6). A build of the unpatched revision gives identical published, plan and fixed outputs [run: s14]. C1 itself cannot be produced from the bare revision, which has no cap multiplier.
-- The edit as a whole is not implemented. A code reference supports the unedited protocol that the edit inherits, unless it cites a swarm run.
+- The edit as a whole is not implemented: the exact filter of E7 exists in no code. The rest of the edit runs as one piece in one patch [run: s22]. A code reference supports the unedited protocol that the edit inherits, unless it cites a swarm run. A citation of the code's challenge filter supports the pool structure only, not the acceptance predicate.
 
 **Numbering.**
 - The brief's "Theorems 10.16/10.17" are Definitions 10.15 and 10.16 and Theorem 10.17 in `refs/akita.txt`.
@@ -78,8 +94,9 @@ The schedule has:
 - H_side is the side digest oracle of the edit (SHA3-256 under the tag T_SIDE). H_off is the offset oracle (SHAKE256 under the tag T_OFF).
 - H_dig is the paper's terminal digest oracle (lines 3794 to 3796), written H_o with o = dig in Lemma 10.47. ε_dig(Q, Q_dig) of (213) belongs to it. H_dig never means the side digest.
 - C1 is the configuration above. The paper's compatibility condition is written "condition C1 of Definition 9.2".
-- E0 to E6 are the sections of the specification. The paper's extraction conditions E1 to E3 of Definition 9.2 appear only in the table of P14, where they are marked.
-- F′ is the response-offset variant. "The edit" is variant Q plus F′ under R1 to R11. P_256 is the prover's restart policy (E6).
+- E0 to E7 are the sections of the specification. The paper's extraction conditions E1 to E3 of Definition 9.2 appear only in the table of P14, where they are marked.
+- F′ is the response-offset variant. "The edit" is variant Q plus F′ plus the exact challenge filter of E7, under R1 to R12. P_256 is the prover's restart policy (E6).
+- ρ(c) = max_ω |c(ω)| over the roots ω of X^128 + 1 is the operator norm of multiplication by c, the paper's ‖c‖_mul,2. The shell is the set of ternary c ∈ Z[X]/(X^128 + 1) with exactly 31 nonzero coefficients. The *exact family* is {c in the shell : ρ(c) ≤ 13}. The *published family* is what the code's fixed-point predicate accepts.
 
 **Model.**
 - **A1 (the paper's).** H_FS is a classical random oracle on message keys, and the duplex-sponge transcript is modelled as in Section 10.1. H_setup is the domain-separated setup oracle (lines 1957 to 1959), and the terminal digest oracle H_dig is that of Lemma 10.47.
@@ -138,7 +155,7 @@ Sections 1 and 2 are normative for this document and for completeness-final.md. 
   - a digest value d_s, which is d at the site's key (E1);
   - a 16-byte tag ℓ_s = LE32(level) ‖ LE32(object) ‖ LE32(group) ‖ 0^4, where the objects are resp 1, t 2, F1 3, F2 4, e 5, H1 6 and H2 7.
 - **Level field.** ℓ_s carries the level of the object: h for u_t, u_F1 and u_F2 of C_{W,h} (key F_{h−1}), h for u_e, u_H1 and u_H2 (key E_h), and h for o^(h) (key F_h).
-- **Group field.** group is the zero-based index of the commitment group in schedule order. At C1 it is 0 at every site.
+- **Group field.** group is the zero-based index of the commitment group in schedule order. At C1 it is 0 at every site. Which groups carry which objects outside C1 is fixed in Section 2.1 (own-group rule). The group is in the tag and never in the coordinate index.
 - **Domain of the address.** level, object, group and j are below 2^32. Only the sites of the E1 table exist. Object 1 is read only by the window sampler and only at levels 2 to 5. Objects 2 to 7 are read only by the Z_q sampler.
 - **Stream.** X_{s,j} := SHAKE256(T_OFF ‖ d_s ‖ ℓ_s ‖ LE32(j)), read from its first byte. The input is 84 bytes. H_off is SHAKE256 of FIPS 202.
 - **Chunks.** Chunk j serves coordinates 4096j to 4096j + 4095 of the site, so coordinate i reads chunk j = ⌊i/4096⌋. A window chunk reads at most 4,096 bytes and a Z_q chunk at most 131,072. Unread output is discarded. The last chunk may be short. The first n offsets of a site do not depend on the requested length [run: s03].
@@ -167,7 +184,7 @@ This table is normative for this schedule. Informative: both implementation arms
 
 We write Off_s(π) for the offsets of site s on a transcript prefix π. By construction, Off_s(π) is a function of the absorb calls of π and of (H_side, H_off), and of nothing else.
 
-Reference vectors for the digest chain, the streams and both samplers exist in two independent implementations that agree byte for byte, and agree with part 1 of `final_checks.py` [run: s03, 167 vector lines, Rust and Python]. They use synthetic messages and index coordinates 0 to n − 1. They do not cover the coordinate order inside a site (Section 2.1).
+Reference vectors for the digest chain, the streams and both samplers exist in two independent implementations that agree byte for byte, and agree with part 1 of `final_checks.py` [run: s03, 167 vector lines, Rust and Python]. They use synthetic messages and index coordinates 0 to n − 1. They do not cover the coordinate order inside a site, which Section 2.1 now fixes. The implementation of the inner offsets passes three reference-vector tests on the 17-digest chain, 25 Z_q sites (619,520 values) and 8 response-window sites of those vectors [run: s22].
 
 ### E1. Keys and derivation sites
 
@@ -236,7 +253,7 @@ The response read by every row is z := G_{b_z} ŷ − o^(h) at L2 to L5, and z :
 
 Earlier versions called the row K_2 ξ_2 = p "(48)". In the paper, (48) is the depth-0 row M x̂ = p, and K_L ξ̂_L = p is the last relation of (47) (lines 2232 to 2236).
 
-u_e is read by two rows of a level: the fold-evaluation row (102')/(103'') and the scalar row (100')/(101'). Both MUST read the same vector in the same order (R3).
+u_e is read by two rows of a level: the fold-evaluation row (102')/(103'') and the scalar row (100')/(101'). Both MUST read the same vector in the same order (R3). The order is fixed in Section 2.1. Row (102') as displayed does not say which challenge or which basis Pack uses; Section 2.1 fixes both: the canonical challenge in the subring R_s evaluated at α, and one coordinate plane per element β_t of the canonical F_q-basis of F_{q^4}.
 
 **At α, lift route (L0, L1).** In (113) to (115), replace:
 - [t_i](α) by [G t̂_i](α) − u^t_i(α);
@@ -284,7 +301,7 @@ The offset products are unreduced, c_i(α)·u_i(α). The quotients are the paper
   - the per-claim test, `akita-verifier/src/stages/physical_l2_norm.rs:182-197`;
   - block selection and shape validation, `akita-params/src/sis/physical_l2.rs:220-241` and `250-316` (`validate_integer_soundness`), which the verifier calls first, at `physical_l2_norm.rs:166-167`. With B'_0 in place of b/2 on plane 0, this site checks (87') and U'_dir. With only the first site changed, the code would check (87) and U_dir. At C1 the outcome is the same.
 - **Attempt counts.** N_try,h = 4,096 for every response-producing stage, L0 and the terminal included. This is the verifier's accepted nonce width (12 bits), and the plan digest already binds it (`akita-params/src/transcript_grinding.rs:41-55`). The verifier checks only that width (`replay.rs:589-602`) [read: s12]. With the prover forced to start at nonce 5 and at nonce 200, all 7 levels kept that nonce and the unmodified verifier accepted [run: s12].
-- **Schedule digest (R4, R10).** It binds the offset profile, the samplers and tags, the C1 caps and (λ_FS, Q_max) = (50, 2^64). N_try,h is bound today through the plan digest's nonce width (previous item), not by a new field. N = 256 is prover policy and is bound nowhere. The schedule artifact has no field for the new items, so binding them needs a format change; that format, and whether the digest also binds N = 256, are open (Section 2.1).
+- **Schedule digest (R4, R10).** It binds the offset profile, the samplers and tags, the C1 caps and (λ_FS, Q_max) = (50, 2^64). It also binds the challenge-filter definition of E7. The paper's Chal_g already "specifies ... every filter" (line 2425) [read: s23]. N_try,h is bound today through the plan digest's nonce width (previous item), not by a new field. N = 256 is prover policy and is bound nowhere. The schedule artifact has no field for the new items, so binding them needs a format change; that format, and whether the digest also binds N = 256, are open (Section 2.1).
 - **Version.** PROTOCOL_VERSION becomes 9 and every `akita-pcs/…/v8` tag becomes `…/v9`. A v8 verifier then never accepts an edited proof, and the reverse holds too. In the two implementation arms the version change required new values for four (s01) and five (s02) pinned-answer tests [run: s01, s02].
 
 ### E6. Prover: admission, previews and the restart policy
@@ -330,7 +347,21 @@ any field pool failure before the loop: abort
 - N = 256 root phases is prover policy only. P_256 never emits a fold-0 nonce in [256, 4095], which the verifier would accept.
 - The code at 999b59f0 has no zero test on the tensor factor, in prover or verifier [read: s04]. That restart event is specification.
 
-## 2. Normative requirements R1 to R11
+### E7. Exact challenge filter (L4, L5 and T)
+
+Added on 25 December 2026. The completeness proof needs it (completeness-final.md Section 7). The soundness consequences are in P14, P17 and P18.
+
+- **Rule.** At L4, L5 and T a candidate c of the weight-31 ternary shell in Z[X]/(X^128 + 1) is accepted if and only if ρ(c) = max_ω |c(ω)| ≤ 13. No shell element has ρ(c) = 13, so this equals ρ(c) < 13. The pool layout, the candidate order and the run-out rule are unchanged. This replaces the fixed-point predicate of `op_norm.rs` (`accept_strict_parts`), which rejects candidates it cannot decide.
+- **Unchanged.** L0 to L3 use families with no operator-norm rejection, and E7 does not touch them. 13 is Γ for this family: Table 12 of the paper (line 9522) lists d = 128, counts (31, 0), T = 13, and the catalog row uses it at L4, L5 and T.
+- **The predicate is witness independent, deterministic and efficient.** It reads only the candidate. So it is a filter in the paper's sense (line 1374), and the exact family is the largest member of the sandwich (290).
+- **The no-tie fact** [argued: s23]. Let b(X) = 169 − c(X)·c(X^-1) mod (X^128 + 1), an integer polynomial of degree below 128. If b(ω) = 0 at one root ω of X^128 + 1, then X^128 + 1, which is irreducible over Q and is the minimal polynomial of ω, divides b, so b = 0. But the constant coefficient of c(X)·c(X^-1) mod (X^128 + 1) is Σ c_i² = 31, so b has constant coefficient 138. Hence |c(ω)|² ≠ 169 at every root, for every element of the shell. Equivalently: equality at one root would force |c(ω)|² = 169 at all roots, but their mean is 31. So {ρ ≤ 13} = {ρ < 13} on the shell, and the exact test has no tie to break. The same holds for the d = 64 family, where Σ c_i² = 31 + 4·11 = 75 ≠ 324. A tie is possible for other families (a single coefficient m at threshold m), so this fact is stated for the two shipped families only and must not be relied on elsewhere.
+- **Separation bound** [argued: s23; run on samples; not in Lean]. β = 169 − |c(ω)|² lies in the ring of integers of the maximal real subfield of Q(ζ_256), of degree 64. Its norm is a nonzero integer, the product over the 64 real embeddings of 169 − X_k with X_k = |c(ω_k)|². Since 0 ≤ X_k ≤ 31² = 961, each factor has absolute value at most 792. So |β| ≥ 792^-63 = 2^-606.7.
+- **Precision.** With F fractional bits and a table error of e units in the last place, the error in |c(ω)|² is at most about 2^11.5·e·2^-F. F = 640 leaves about 21 bits for e. "640 bits" means 640 fractional bits with a certified table error, not 640 bits in total. At that precision an evaluation cannot be undecided on the two shipped families.
+- **Consensus.** Prover and verifier derive challenges through one function (`draw_fold_challenges`; verifier `fold/challenges.rs:29-31` and `fold/terminal.rs:140`, prover `fold_grind.rs:106, 140`), and no verifier check re-tests the norm [read: s23]. So the change is symmetric when both sides ship the same predicate. It changes challenge derivation on band candidates, and every later candidate index in that pool shifts, so it is a consensus change and is bound by the version and the schedule digest (R10).
+- **The band is two-sided** [read: s23; lean-plan slice17]. The candidates the coded predicate cannot decide include some with ρ slightly above 13, which both filters reject. The lower edge of the band depends on the phase of c(ω): 31 to 43.8 units of 2^-48 below 13.
+- **Test vectors.** The exact branch would fire about once in 10^11 candidates (slice17's figure, not re-measured), so random testing does not reach it. The 47 shell elements of `lean-plan/annulus/witness.json` are test vectors: the exact filter accepts each at every shift, with 169 − ρ² ≥ 2^-38.6, and the coded filter rejects each at some shift [run: s23 `check4b.py`]. Vectors with ρ just above 13 are also needed and do not exist yet.
+
+## 2. Normative requirements R1 to R12
 
 - **R1.** There MUST be no offsets on:
   - the root application commitment;
@@ -343,7 +374,7 @@ any field pool failure before the loop: abort
   - u_F and u_H by slice and row;
   - o^(h) by response coefficient u ∈ [N_A], in the order of π.
 
-  Each successor commitment MUST be keyed once, at its creation site T_{h+1} = F_h. The two rows that read u_e at a level MUST read one vector in one order. The linear order inside an inner-offset site is open (Section 2.1).
+  Each successor commitment MUST be keyed once, at its creation site T_{h+1} = F_h. The two rows that read u_e at a level MUST read one vector in one order. The linear order inside an inner-offset site is the one of Section 2.1 (closed on 25 December 2026).
 - **R4.** The schedule digest MUST bind the offset profile: sites, lengths, tags, windows and samplers.
 - **R5.** There MUST be one vector o^(h) per fold attempt. The A row, the fold row, the norm limbs and the leaf of (90') MUST all read it.
 - **R6.** Offsets MUST be derived as in E0 and E1:
@@ -367,26 +398,95 @@ any field pool failure before the loop: abort
   - the response-offset profile (levels 2 to 5, windows, samplers);
   - the C1 caps;
   - (λ_FS, Q_max) = (50, 2^64);
-  - PROTOCOL_VERSION 9.
+  - PROTOCOL_VERSION 9;
+  - the challenge-filter definition of E7 at L4, L5 and T (the exact predicate ρ(c) ≤ 13, not the fixed-point predicate).
 
   N_try,h = 4,096 for every response-producing stage is the verifier's accepted nonce width. It is bound today through the plan digest's nonce width (E5), and R10 adds no field for it. N = 256 root phases is prover policy: no verifier check reads it, and nothing binds or records it today. The schedule artifact has no field for the offset profile or for (λ_FS, Q_max), so binding these new items needs a format change, which is open (Section 2.1) (D9).
 - **R11.** The 32-byte session identifier that initializes the transcript sponge MUST differ from T_SIDE and T_OFF, and from the first 32 bytes of every other input hashed with SHA3-256 or SHAKE256 by the protocol. The standalone identifier satisfies this [computed, part 1; run: s09, s17]. A caller that runs Akita on its own channel (`proof_stream.rs:253-257`) MUST check it for its identifier, and a verifier MUST reject a session identifier equal to T_SIDE or T_OFF. Without R11 the separation of A2 fails: with the identifier set to T_OFF and 104 chosen bytes, the first squeeze of the transcript is an H_off stream [run: s09, s17].
+- **R12.** The verifier and the prover MUST decide ρ(c) ≤ 13 exactly at L4, L5 and T (E7). An implementation MAY use the fixed-point test first and MUST decide the undecided band with an evaluation of at least 640 fractional bits and certified table error; that evaluation cannot be undecided, since |169 − |c(ω)|²| ≥ 792^-63 [argued: s23]. An undecided result MUST abort and MUST NOT be read as reject. Prover and verifier MUST use the same predicate. No code implements R12.
 
-### 2.1 Open specification choices
+### 2.1 Specification choices: closed and open
 
-These are not fixed by Sections 1 and 2. Each must be fixed before test vectors for the whole edit can exist. None is used by a proof step of this document.
+Three choices were open in the version of 20 December and are closed here. They are fixed by the one implementation of the inner offsets (s22, `o10-formulas.txt`), at fp32 dense, 30 variables, C1; prover and verifier use the same formulas in the logged runs [run: s22]. None is used by a proof step of this document. The remaining open choices follow the closed ones. Each open choice must be fixed before test vectors for the whole edit can exist.
 
-- **OPEN: the linear coordinate order inside an inner-offset site** (s03 O10, s20 B9). R3 names the orders but gives no formula: which index of (g, c, i, t, u) varies fastest, the order at trace levels where (101) has no (t, u) index, whether the group is in the tag alone or also in the index, and the order of coefficients inside a ring element. It can be fixed only against the code when the inner offsets are implemented. The response order (u ∈ [N_A], the order of π) is fixed and runs in both arms.
-- **OPEN: the byte format of the schedule-digest additions** (s20 B13, s01, s02). R4 and R10 say what is bound, not how: no field order, integer width or location is given. One arm appended 84 bytes to the instance descriptor (the two tags, chunk size 4096, word cap 8, N = 256, λ_FS = 50, log2 Q_max = 64). The schedule artifact format has no field for an offset profile, a retry policy or (λ_FS, Q_max), so this is a format change.
+**CLOSED: the linear coordinate order inside an inner-offset site** (s03 O10, s20 B9).
+
+Conventions:
+- A site is (key digest, level tag, object, group). Its offsets are Off[0], ..., Off[len − 1] of the Z_q sampler of E0 in stream order (chunk j covers Off[4096j .. 4096j + 4095]).
+- A coordinate is one Z_q coefficient in the power basis 1, X, X², ... of the ring the value lives in. The offset is added to that coefficient before the decomposition, never to a digit.
+- Every index is row-major (last index fastest). All indices start at 0.
+- For a group at level h: C claims (1 at C1), B live blocks per claim, n_A rows of A, d_A the inner ring dimension (2048 at L0 and L1, 128 at L2 to L5), k = 4 the extension degree, s = 128 the dimension of the challenge subring R_s.
+- The group is in the site tag and never in the coordinate index.
+
+Formulas:
+
+```
+u_t  (object 2, key T_h = F_{h-1}, L1 to L5)
+     len = C·B·n_A·d_A
+     idx(c, i, r, J) = ((c·B + i)·n_A + r)·d_A + J
+     c claim, i block, r row of A, J coefficient of t_{c,i,r} in R_{d_A}
+
+u_e  (object 5, key E_h, L0 to L5)
+     trace levels L2 to L5:    len = C·B·d_A
+                               idx(c, i, J) = (c·B + i)·d_A + J
+     packing levels L0, L1:    len = C·B·k·s
+                               idx(c, i, t, u) = ((c·B + i)·k + t)·s + u
+     J coefficient of e_{c,i} in R_{d_A}; t the plane of the basis element β_t;
+     u the coefficient in R_s
+
+u_F1, u_F2, u_H1, u_H2  (objects 3, 4, 6, 7; keys T_h, T_h, E_h, E_h)
+     len = R·d,  d = 128
+     idx(ρ, j) = ρ·d + j
+     ρ = 0 .. R − 1 runs over the ring elements of the digitized image in
+     relation-row order: u_F1 the B rows of the group (slice-major, then row);
+     u_F2 the rows of the first F map; u_H1 the D rows; u_H2 the rows of the
+     first H map. The terminal images F_2(..), H_2(..) carry no offset.
+```
+
+Both rows that read u_e use the one index above: the consistency row ((102') at L0 and L1, (103'') at L2 to L5) and the scalar opening row ((100') at L0 and L1, (101') at L2 to L5). This is R3. The index ρ in this display is a row index, not the operator norm of E7.
+
+C1 lengths [run: s22]: u_e 262,144 / 56,320 / 3,840 / 1,536 / 1,024 / 896 at L0 to L5; u_t 225,280 / 38,400 / 12,288 / 7,168 / 7,168 at L1 to L5; u_F1 1,024 / 256 / 256 at L1 to L3; u_F2 128; u_H1 256; u_H2 128. These agree with the lengths of E0 and E1.
+
+What the verifier adds to the public target of the fused stage-2 sum-check. Here eq_r = eq(τ_1, r) for relation row r, α is the ring-switch point, v(α) = Σ_j α^j·v[j], and c is the fold challenge in the ambient ring R_{d_A}:
+
+```
+P(c, v) = c(α)·v(α)                        lift route, L0 and L1
+P(c, v) = (c·v mod X^{d_A} + 1)(α)         quotient-free route, L2 to L5
+
+(104') / (104'')   + Σ_r eq_r · Σ_{c,i} P(c_{c,i}, u_t[c,i,r])
+(103'')            + eq_cons · Σ_{c,i} P(c_{c,i}, u_e[c,i])
+(102')             + eq_cons · Σ_{c,i} c_{c,i}(α) · Σ_t β_t · Σ_u α^u · u_e[c,i,t,u]
+(101')             + eq_trace · Σ_c γ_c · Σ_i L_i · Σ_J tr[J] · u_e[c,i,J]
+(100')             + w_scalar · Σ_c γ_c · Σ_i L_i · Σ_t β_t · Σ_u tail_u · u_e[c,i,t,u]
+(105')             − Σ_{B rows ρ} eq_ρ · u_F1[ρ](α)
+(47') for F        − Σ_{rows ρ of F_1} eq_ρ · u_F2[ρ](α)
+(106')             − Σ_{D rows ρ} eq_ρ · u_H1[ρ](α)
+(47') for H        − Σ_{rows ρ of H_1} eq_ρ · u_H2[ρ](α)
+```
+
+γ_c are the claim coefficients, L_i the basis weights of the block part of the opening point, tr the inner trace vector, tail_u the basis weights of the tail part of the point. The signs are those of the row orientation at 999b59f0: the A, consistency and scalar rows carry the recomposed value with weight +1, the B, D and map rows with weight −1. Flipping one sign makes the prover's own final check fail [run: s22, during development].
+
+**CLOSED: which groups carry which objects (own-group rule).** The specification was silent on this. u_t, u_F1 and u_F2 exist only for the level's own group, the one committed at fold h − 1. Its tag is its index at level h, after the preceding groups (setup prefix, precommitted groups). Preceding groups were committed before T_h existed and carry no commitment offsets. u_e has one site per group of the level, with tag the group index. u_H1 and u_H2 have one site per level, with tag 0. At C1 there is one group and every tag is 0, so no number of this document changes. The rule with more than one group is exercised by the workspace tests only, not by the 30-variable runs [run: s22].
+
+**CLOSED: the challenge and the basis of row (102').** In (102') the challenge c_{c,i} is the canonical challenge in the subring R_s, evaluated at α. Pack uses one coordinate plane per element β_t of the canonical F_q-basis of F_{q^4} (`canonical_extension_basis`), t = 0 .. 3, and u is the coefficient index in R_s.
+
+**Not fixed outside C1** [read: `o10-formulas.txt`]: a chunked witness (more than one chunk) was not run; a compression chain with other than two maps is rejected with an error; for fields other than q = 2^32 − 99 the patch derives no inner offsets.
+
+The response order (u ∈ [N_A], the order of π) was already fixed and runs in all arms.
+
+**Still open:**
+
+- **OPEN: the byte format of the schedule-digest additions** (s20 B13, s01, s02). R4 and R10 say what is bound, not how: no field order, integer width or location is given. This now includes the filter definition of E7. One arm appended 84 bytes to the instance descriptor (the two tags, chunk size 4096, word cap 8, N = 256, λ_FS = 50, log2 Q_max = 64). The schedule artifact format has no field for an offset profile, a retry policy or (λ_FS, Q_max), so this is a format change.
 - **OPEN (design choice): whether the schedule digest binds N = 256.** The paper says the digest binds each stage's nonce set and retry rule (lines 1887 to 1889). The code's plan digest binds the nonce width and the 4,096 attempts only. Binding N changes the descriptor on both sides. Not binding it needs no verifier change: an unedited verifier accepts the restart policy's proofs [run: s04]. Soundness does not depend on the choice. S2 is evaluated for the prover policy P_256 with N = 256, bound or not (Section 7).
 - **To confirm against the code:** that no absorb call lies between ṽ and v_pub^(h) (E1), and that the encoding of every Akita message fixes its absorb calls (E0).
+
 ## 3. Theorem and bound
 
 **Theorem F (knowledge soundness of the edited fp32 direct schedule at C1).**
 
 Setting:
 - sch is the fp32_dense direct schedule of the catalog row at 999b59f0.
-- sch' is sch with E0 to E6 under R1 to R11, at C1. sch' is a specification. Parts of it run in code (Section 11.3). The full edit has never run as one piece.
+- sch' is sch with E0 to E7 under R1 to R12, at C1. sch' is a specification. All of it except the exact filter of E7 runs in code as one piece (Section 11.3). sch' with the exact filter has never run.
 - The model is A1 to A3. A2 is the paper's namespace convention. Its instantiation by one sponge function is noted in Section 0 (G4) and needs R11.
 - The fold-challenge stage is the paper's (separately indexed coordinate streams, Section 0).
 - Λ = 1, so Rel_batch^Akita is Rel_eval of (27). The root commitment and its relation are those of the unedited protocol (R1).
@@ -411,14 +511,14 @@ The left side of (F) is the quantity that (210) bounds (lines 6289 to 6294). It 
 
 | Term | The paper's (210), line 6294, with Lemma 10.47, on the published row | Edited sch' at C1 |
 |---|---|---|
-| (Q + 1) ε_int | ε_int(sch) from (194) | the same ε_int(sch) as an expression and in value (P17). ε_int = 2^−114.48 |
+| (Q + 1) ε_int | ε_int(sch) from (194) | the same expression. The fold terms at L4, L5 and T are evaluated on the exact family of E7, which contains the published one, so each is at most its published value. The bracket 2^−114.4809 to 2^−114.4793 is unchanged (P17). ε_int = 2^−114.48 |
 | Δ_setup | at most N_setup·q·2^−w, (36) | the same |
 | Σ Adv_I | 35 instances. The weakest are at the table floor of 169.070 bits | the same 35 instances, keys and bits. The L5 radius at C1 is 2^43.979, inside its key 2^44 (P18) |
 | ε_dig | (213), terminal t and e digests | (213), unchanged (P15) |
 | side-digest collisions | none | 0 (Section 5.3) |
 | Q | H_FS queries, Q ≤ Q_H + Q_ver | the same. H_side and H_off are auxiliary. In the permutation model their evaluations count in N of the instantiation note only |
 
-The two bounds are the same expression with the same values. At a fixed Q_max the edit costs 0 bits.
+The two bounds are the same expression. Every value is the same, except that the fold terms of ε_int at L4, L5 and T can only be smaller under E7; the bracket for ε_int is the same. At a fixed Q_max the edit costs 0 bits.
 
 On the security level: 169.07 is the floor of the code's tables, 0.265·638, a lower bound and not a computed minimum. The paper states a 128-bit per-instance floor (line 9163) [read: s14; computed, part 6].
 
@@ -588,7 +688,7 @@ This is Proposition G1.4 in Section 5.2. It gives (160) with Pr[aux' ∉ Good] =
 
 **P14. [proved here relative to Theorems 10.45 and 10.46, quoted] Root and Fiat-Shamir.**
 
-Λ = 1, so the proof of Theorem 10.46 takes its one-claim branch (lines 6326 to 6329): Proposition 10.44 plus the setup, extraction and Module-SIS steps of Theorem 10.45, which involve no offset (R1). Theorem 10.46 is stated for admissible Akita schedules (line 6284), and sch' has a different verifier, so this is a replay of that branch with the primed lemmas and not a quotation. Extraction-admissibility of sch', with the conditions of Definition 9.2 (not the sections E1 to E6 of this document, and not the configuration C1):
+Λ = 1, so the proof of Theorem 10.46 takes its one-claim branch (lines 6326 to 6329): Proposition 10.44 plus the setup, extraction and Module-SIS steps of Theorem 10.45, which involve no offset (R1). Theorem 10.46 is stated for admissible Akita schedules (line 6284), and sch' has a different verifier, so this is a replay of that branch with the primed lemmas and not a quotation. Extraction-admissibility of sch', with the conditions of Definition 9.2 (not the sections E1 to E7 of this document, and not the configuration C1):
 
 | Condition of Definition 9.2 (lines 3942 to 4022) | sch' |
 |---|---|
@@ -598,9 +698,11 @@ This is Proposition G1.4 in Section 5.2. It gives (160) with Pr[aux' ∉ Good] =
 | Conditions C2 dimensions, alphabets, challenges; C3 shapes | unchanged (rebuilt witness lengths are equal) |
 | Condition C4 certified digits | offset digits use the published alphabets. The response digits are those of y in A_{b⋆} |
 | Conditions C5, C6 | vacuous: no offloaded edge, no setup group |
-| Conditions E1 challenge families, E2 fold-challenge samplers, E3 tree size | unchanged against the published protocol. Offsets are not challenges. See the note on E2 below |
+| Conditions E1 challenge families, E2 fold-challenge samplers, E3 tree size | L0 to L3: unchanged against the published protocol. Offsets are not challenges. L4, L5 and T: the family is the exact family of E7, and E1 is re-checked in the note below. E2: see the note on E2 below. E3: unchanged, since the tree size reads no filter |
 
 S1 holds by P18, and S3 by P19.
+
+**Note on condition E1 for the exact family** [argued: s23, from the paper's Theorem H.2 and lines 1364 to 1368, 9571]. E1 asks for a challenge family of at least 2^128 elements whose pairwise differences are invertible. Cardinality: the published family {ρ < τ_T} is a subset of the exact family {ρ ≤ 13}, and Theorem H.2 gives the published family at least 2^128.563 elements, so the exact family has at least as many. Invertibility of differences is a property of the shell (lines 1364 to 1368, 9571) and holds for every subset of it. Membership is decided by a deterministic, witness-independent predicate (E7). So E1 holds for the exact family.
 
 **Note on condition E2** [read: s08 I4]. E2 and the indexed fold stage of Proposition 10.44 are the paper's model: separately indexed coordinate streams. The code at 999b59f0 squeezes one message per group and, at L4, L5 and T, takes the first accepted candidates of one pool. Neither the published protocol nor the edit meets E2 as written against that code. Theorem F is stated in the paper's model. In the code's form the fold stage is one address of weight ε_cw,h. Then (210) is unchanged, and ϵ_max in (211) is unchanged at this schedule: the largest fold weight is 1024/2^128 = 2^−118.0 at L0, below the ring-reduction weight 4095/|E| = 2^−116.00 [exact: s08; computed, part 4]. This reading is argued. The conditional-sampling condition of Lemma 10.14(ii) was not proved for the pooled message.
 
@@ -621,10 +723,12 @@ The lemma also needs H_dig independent of H_FS, of H_setup and of the other orac
 
 Lemma 10.20 (line 5015) lets B sample (z, O) independently of the embedded matrix, and needs (z, O) independent of the setup S (line 5017). A2 gives that for H_side and H_off. B_I samples H_side and H_off lazily, which simulates them perfectly, at a cost of 865,280 offset evaluations per run. If A2 is read as "fixed concrete functions", B_I simply evaluates them.
 
-**P17. [proved here; computed] ε_int(sch') = ε_int(sch).**
+**P17. [proved here; computed] ε_int(sch') ≤ ε_int(sch), with the same bracket.**
 
-Every term of (188) to (194) is unchanged:
-- |C^acc| (offsets are not challenges);
+Revision of 25 December 2026: the title read "ε_int(sch') = ε_int(sch)". With E7 the accepted family at L4, L5 and T grows, so three fold terms can only shrink. Everything else is equal.
+
+Every term of (188) to (194) is unchanged, with one exception:
+- |C^acc| at L0 to L3 is unchanged (offsets are not challenges). At L4, L5 and T it is the size of the exact family {ρ(c) ≤ 13}, which contains the published family, so W/|C^acc| is at most its published value;
 - k_ring (P4);
 - ⌈log n_h⌉ (same rows);
 - µ'_h (same witness lengths);
@@ -639,7 +743,7 @@ Term by term, ε_int(sch) = 2^−114.48: between 2^−114.4809 and 2^−114.4793
 
 | Input | How it was obtained |
 |---|---|
-| \|C^acc\| | the sampled families: 2^128 at L0 and 2^129 at L1 to L3 (the first 2^K elements of shells of size 2^128.088 and 2^129.621); certified ≥ 2^128 and at most the shell at L4, L5 and T |
+| \|C^acc\| | the sampled families: 2^128 at L0 and 2^129 at L1 to L3 (the first 2^K elements of shells of size 2^128.088 and 2^129.621); certified ≥ 2^128 and at most the shell at L4, L5 and T. Both ends hold for the exact family of E7, which lies between the published family and the shell |
 | W_h, k_ring, µ' | blocks, (186) and witness lengths. µ' = 26, 22, 20, 18, 17, 17 |
 | N^norm | from the code's block_len: 0 at L0 to L3, 24 + 2 at L4, 12 + 2 at L5 |
 | ⌈log n_h⌉ = 4, 4, 5, 5, 4, 4; β = 1 at L0 to L3, 0 at L4 and L5; ε_tensor numerators 42, 38, 34, 32 and 32 at the terminal; ε_grp = 0; ε_batch = 0 | the code's challenge ledger over 519 plan runs, 64 of 64 parameters checked [run: s07] |
@@ -648,13 +752,13 @@ Term by term, ε_int(sch) = 2^−114.48: between 2^−114.4809 and 2^−114.4793
 - The fold terms W/|C^acc| are 1024/2^128, 110/2^129, 30/2^129, 12/2^129 and at most 8/2^128, 7/2^128 and 5/2^128.
 - The k_ring terms at L0 and L1 are 8192/|E|, which is 69.70% of ε_int [exact: s07].
 - An earlier version used the whole shell sizes 2^128.088 and 2^129.621 where (188) asks for the sampled family. That understated the fold terms by 0.0108 bits [exact: s07].
-- **The edit changes no term.** The same script on the C1 plan gives output identical to the published plan's except the title line [run: s07]. The C1 rows differ from the published rows in one field, the L5 cap, and no term of (183) or (188) to (194) reads a cap. This rests on the edited specification as written. No challenge ledger exists for the edited verifier, because it is not implemented in full.
+- **The edit changes no term other than the three fold terms of E7.** The same script on the C1 plan gives output identical to the published plan's except the title line [run: s07]. The C1 rows differ from the published rows in one field, the L5 cap, and no term of (183) or (188) to (194) reads a cap. The script brackets |C^acc| at L4, L5 and T between 2^128 and the shell, and the exact family lies in that bracket, so its output stands for E7 as well. This rests on the edited specification as written. No challenge ledger exists for the edited verifier with the exact filter, because that filter is not implemented.
 
 `final_checks.py` also keeps a generous bracket that takes nothing from the ledger: ε_int ∈ [2^−114.538, 2^−114.297], with caps ⌈log n_h⌉ ≤ 32, β ≤ 1, a b⋆ = 128 tree shape, ε_tensor numerator ≤ 111 and ε_grp numerator ≤ 15 per receiver at the upper end. The term-by-term value lies inside it, and the bracket is common to both protocols.
 
 **P18. [computed; planner bits quoted] I(sch') = I(sch) at C1.**
 
-See Section 9. The ℓ∞ instances read only Δ_f (P7). The three ℓ2 instances read S_max, and their C1 radii are 2^42.932, 2^43.979 and 2^43.481, inside the keys 2^43, 2^44 and 2^44.
+See Section 9. The ℓ∞ instances read only Δ_f (P7). The three ℓ2 instances read S_max, and their C1 radii are 2^42.932, 2^43.979 and 2^43.481, inside the keys 2^43, 2^44 and 2^44. The radii 64·13²·S_max use the challenge family only through ρ(c) ≤ 13 (Corollaries 10.26 and 10.35(ii)). Under E7 this holds by the definition of the filter. The paper's Theorem H.1 about the fixed-point predicate is no longer the source of it.
 
 **P19. [computed] S2 and S3 for the declared profile.**
 
@@ -664,7 +768,7 @@ See Section 7.
 
 The per-search bound of 2^19 hashes is derived from code constants. The least b with |E|·2^b ≥ 4095·2^128 is 12, and the nonce range is 2^(b+7) (`akita-transcript/src/grinding.rs:1-12`) [computed, part 4]. The largest target in C1's plan is g = 12 [run: s12].
 
-**Assembly.** The one-claim branch of the proof of Theorem 10.46, replayed with P12 to P14 and P16 to P18, gives (210) for sch' with the ε_int, Δ_setup and I(sch) of the published row. Lemma 10.47 with P15 adds ε_dig. No step adds a term for H_side or H_off (Section 5.3). This proves (F). □
+**Assembly.** The one-claim branch of the proof of Theorem 10.46, replayed with P12 to P14 and P16 to P18, gives (210) for sch' with the Δ_setup and I(sch) of the published row and an ε_int that is at most the published row's and lies in the same bracket (P17). Lemma 10.47 with P15 adds ε_dig. No step adds a term for H_side or H_off (Section 5.3). This proves (F). □
 
 ## 5. G1: the offset oracle
 
@@ -905,7 +1009,7 @@ The (195) column of 7.2 and the paper's 128 measure different quantities.
 - **The paper's 128 is per hash query, with proof of work priced in.** Table 14 (line 10867) states a "128-bit Module-SIS and 128-bit classical-ROM transcript target". (146) (line 4349) sets g = max(0, 128 + ⌈log2 D_alg⌉ − C), so that 2^−g·D_alg·2^−C ≤ 2^−128 for each protected challenge. The code sets `TRANSCRIPT_SECURITY_BITS: u16 = 128` (akita-params `src/transcript_grinding.rs:16`), documented as a loss factor of at most 2^−128 per hash call (`src/transcript_grinding/challenge_order.rs:94-95`) [read; part 4 checks line 16].
 - **The (195) column is an advantage bound at a fixed query budget, with no proof-of-work credit.** The paper says so itself: "The stated bounds take no credit for proof-of-work" (line 4201), and "The budget (195) does not use this factor" (line 4395). Section 10.1's work bound is "not … a complete end-to-end security estimate" (line 9718).
 - **The same numbers per query.** −log2 ε_int is 114.48 bits by (195), and −log2 ϵ_max is 116.0004 bits by (211) without credit. The gap to 128 is the work predicate: 4095/|E| = 2^−116.000, and a 12-bit predicate makes it 2^−128.000 [computed, part 4]. With the weights of Remark 10.18 (line 4859), a per-query bound of 2^−128 over Q queries gives about 128 − log2 Q bits, which is 64 at Q = 2^64, for the published and the edited protocol alike. That is the last column of 7.2.
-- **The edit costs 0 bits on either scale at equal Q_max.** ε_int, ϵ_max and the work bits are properties of the verifier and the schedule, which the edit does not change (P16, P17 and 7.3). Only S2, the least admissible Q_max, moves (7.1).
+- **The edit costs 0 bits on either scale at equal Q_max.** ε_int, ϵ_max and the work bits are properties of the verifier and the schedule. The edit changes these only through the filter of E7, which can only lower three fold terms of ε_int and leaves its bracket, ϵ_max and the work bits as they are (P16, P17 and 7.3). Only S2, the least admissible Q_max, moves (7.1).
 - **Reading (50, 2^64).** It is not a downgrade from 128 bits. It is the same verifier on the advantage-at-fixed-budget scale. The paper requires every schedule to record a pair (λ_FS, Q_max) (line 1885), but neither the paper's text nor the code at 999b59f0 records a concrete pair for fp32: every occurrence in the paper is symbolic [read: a search of the paper for λFS and Qmax and of the code for those names; s07 agrees]. Section 13 lists this for the author.
 
 ## 8. Corrections W1 to W3
@@ -943,7 +1047,7 @@ The (195) column of 7.2 and the paper's 128 measure different quantities.
 The edit changes no instance:
 - The ℓ∞ radii read Δ_f through sibling differences, in which the offsets cancel (P7).
 - The B, D and compression instances read digit differences in the published alphabets (P5).
-- The ℓ2 radii read S_max, which Proposition G3 certifies for the response the rows read.
+- The ℓ2 radii read S_max, which Proposition G3 certifies for the response the rows read. The factor 13² in them is the bound ρ(c) ≤ 13, which the exact filter of E7 gives by definition (P18).
 
 L5 at C1 uses 98.56% of its key radius. The cap could rise by 1.46%, to 1,626,496,490, before the key changes [exact: s14, s20]. The estimator is called at the key, so the L5 instance is identical before and after the cap change [read and run: s14].
 
@@ -1005,7 +1109,7 @@ L5 at C1 uses 98.56% of its key radius. The cap could rise by 1.46%, to 1,626,49
 - Proposition G1.4 (Theorem 10.17 for stages that read offsets from aux', with Good equal to every environment);
 - the side-digest collision term 0;
 - Proposition G3 and the 2×2 table, with the corrected reason for excluding k ≠ 1 (Section 6.4: condition C1 of Definition 9.2 as written, not a radius outside I(sch) and not completeness);
-- the identity of the two bounds at every Q_max;
+- the identity of the two bounds as expressions at every Q_max, with ε_int at most the published value and in the same bracket (P17);
 - the role of the restart policy;
 - W1 to W3.
 
@@ -1055,16 +1159,19 @@ There is no reduction of sch' to the paper's protocol, and none is possible: the
 - A3: Module-SIS hardness at the planner's estimates.
 - A4: the honest counts. They enter S2 only, and at 2^64 they hold with 21.98 bits of margin.
 - The paper's model of the fold-challenge stage (extraction condition E2 of Definition 9.2).
+- **Filter premise (new with E7).** The implemented predicate at L4, L5 and T equals {ρ(c) ≤ 13} on the shell. P17 and P18 use only that every accepted challenge has ρ(c) ≤ 13 and that every challenge of the published family is accepted. No code implements the exact predicate, so this is a premise about a future implementation and not a checked fact. An implementation that accepts a candidate with ρ(c) > 13 breaks the radii of P18.
 
 **Not established, and not caused by the edit.** A 128-bit Fiat-Shamir level under (195) for either protocol (Section 7.4).
 
 **Not established for the edit.**
+- The separation bound |169 − |c(ω)|²| ≥ 792^-63 of E7 is argued and checked on samples. It is not in Lean. R12 relies on it only for the claim that a 640-bit evaluation always decides. The rule "undecided MUST abort" keeps soundness if the bound were wrong: the filter then fails closed.
+- No run exercises the exact branch. The 47 vectors of `lean-plan/annulus/witness.json` are candidates the two filters decide differently; no vector with ρ just above 13 exists yet [run: s23].
 - That the encoding of every Akita message fixes its absorb calls and that a sponge address determines the list of messages (E0, P1). The first is needed for the honest prover and verifier to agree on d. The second is the key injectivity that A1 assumes for the real sponge. Neither was verified message by message [read: s17 I3; s09 lists A1's key injectivity as not checked].
 - Soundness of any implementation. The tamper and negative-control runs of Section 11.3 are tests, not proofs.
 
 ### 11.1 Verified by
 
-Each line says what an independent swarm report checked in this document at commit efbd142fd, before this merge. Reports are `swarm/<id>/report.md`.
+Each line says what an independent swarm report checked in this document at commit efbd142fd, before the merge of 24 December, unless the line says otherwise. s05 and s06 have not read the revision of 25 December. Reports are `swarm/<id>/report.md`.
 
 | Report | What it checked | Result |
 |---|---|---|
@@ -1074,7 +1181,9 @@ Each line says what an independent swarm report checked in this document at comm
 | s09 oracle independence | the three Keccak constructions against the real crates (`xdom.log`, 8 PASS; `cost_and_prefix.log`, 8 PASS); every place the proofs use independence | no break. The stated ground for A2 was wrong in one point and R11 was missing; both fixed here |
 | s17 red team | nine attack directions with toys (11 and 14 real checks), positive controls firing | no break of Theorem F. I1 to I4 applied. One direction undecided at the text level (the digest unit), closed here by E0 |
 | s20 normative specification | the two documents and the two toy scripts against each other and against the paper, item by item (`spec.md`) | five wording errors or contradictions (B1 to B5), applied. Open choices B9 to B16: closed in E0 and E1 or listed in Section 2.1 |
-| s03 oracle vectors | E0 in two independent implementations with byte-identical vectors; the sampler laws exactly; agreement with part 1 of `final_checks.py` (`props.log`, 41 PASS) | every sampler figure confirmed. O1 to O9, O11, O12 adopted; O10 open |
+| s03 oracle vectors | E0 in two independent implementations with byte-identical vectors; the sampler laws exactly; agreement with part 1 of `final_checks.py` (`props.log`, 41 PASS) | every sampler figure confirmed. O1 to O9, O11, O12 adopted; O10 was open then and is closed by s22 (Section 2.1) |
+| s22 inner offsets (after the merge, 25 December) | the inner offsets of variant Q in real code on top of the second arm; 15 logged runs at 30 variables; the E0 reference vectors of s03 | honest proofs verify; controls reject; O10 and two more choices fixed (Section 2.1); sizes and verify time measured (Section 11.3). It did not read this document's proofs |
+| s23 exact-filter referee (after the merge, 25 December) | the exact filter against P14, P17, P18 and Section 9; the no-tie fact; the separation bound on samples; the 47 witness vectors (`check4b.py`) | no soundness objection to the exact filter. Wording list applied in E7, R10, R12, the table of Section 3, P14, P17, P18 and Section 13 item 9 |
 | s14 size and security | the three size figures, section by section; Module-SIS radii and bits at C1; the probe patch against an unpatched build | numbers hold; wording changed (Section 0, Section 9) |
 | s16 Lean algebra | the row, norm and fused-claim algebra (Section 11.2) | 42 theorems, no defect in the algebra |
 | s01, s02 implementations | parts of the edit in real code at 30 variables (Section 11.3) | honest proofs verify; controls reject; specification gaps applied in E0, E4, E5, E6 |
@@ -1087,7 +1196,7 @@ Three of the former 69 checks of `final_checks.py` were true by construction [re
 
 ### 11.2 Machine-checked in Lean
 
-Three Lean files exist. All are checked from `research/akita-completeness/` with `lean-check.sh`, exit 0, with no `sorry` and no added axiom.
+Three Lean files are named here. All are checked from `research/akita-completeness/` with `lean-check.sh`, exit 0, with no `sorry` and no added axiom. A fourth body of Lean work, `offset/lean-plan/`, was added on 25 December. It covers the abort bound of completeness-final.md (its section "Lean status") and is not used by the soundness proof. Nothing in `lean-plan/` states or proves Theorem F, P17, P18 or the no-tie fact and separation bound of E7.
 
 | File | Covers | Used by this document |
 |---|---|---|
@@ -1117,15 +1226,40 @@ All runs are at Akita revision 999b59f0, fp32 dense, release builds.
 - **Reference vectors for E0** [run: s03], on synthetic messages.
 - **The toys** (`final_checks.py` parts 1, 2 and 5, `soundness-fprime/rows_check.py`, `completeness-final/accept_toy.py`) cover one fold over small rings or fields. None runs a schedule or a C1 parameter set. `accept_toy.py` has the objects t, e, H1 and resp only, so no (105'), no (47'), no scalar row, no lift route, no L2 window and no root loop. `final_checks.py` part 1 derives o^(4), u_t^(5) and u_e^(4) only [read: s20 B7].
 
+- **The inner offsets of variant Q, with everything above, as one piece** [run: s22, one patch on top of the second arm, `swarm/s22-inner-offsets/fprime-full.patch`]. This is the edit without the exact filter of E7. At 30 variables, C1, release build:
+  - Honest proofs verify on four inputs (random seed 1, random seed 2, all-zero, dig64). Every run reports 29 sites, 619,520 inner offsets and 245,760 response offsets, equal to E1.
+  - Verifier controls: a verifier that skips one subtraction rejects the honest proof, for each of the seven row families (Inner, Consistency, ScalarOpening, Outer, OuterChain, Opening, OpeningChain). A verifier whose scalar rows read u_e in another coordinate order than the consistency rows rejects (R3).
+  - Prover controls: a prover that omits one inner offset is stopped in 25 of 25 (level, object) cases. It is stopped by its own final check, not by the verifier. A verifier-side rejection of a proof from a prover that omits an offset and also skips its self-check was not run.
+  - Tampering: 61 of 61 byte changes and 12 of 12 response-limb changes are rejected.
+  - Forced restarts: stage exhaustion at L0, L1, L3 and the terminal, and a forced field-pool failure at L0 and L2, give verifying proofs. Exhaustion at L1 for 256 phases aborts with no output.
+  - Workspace tests: 2,122 passed, 0 failed, 19 ignored. Three of them are the reference-vector tests of E0 (17-digest chain, 25 Z_q sites, 8 response-window sites).
+  - The lowest balanced digits of the inner objects are consistent with uniform on every input (33 chi-square cells, largest outlier p ≈ 0.03). With the inner offsets zeroed they are not, already on random input for u_e at L0.
+
+**Sizes and verify time** [run: s22].
+
+| Input | Unedited (version 8) | Inner offsets zeroed | Full edit without the exact filter |
+|---|---:|---:|---:|
+| random seed 1 | 70,788 | 70,760 | 70,726 |
+| random seed 2 | 70,757 | 70,759 | 70,767 |
+| all-zero | 68,507 | 70,730 | 70,727 |
+| dig64 | 70,715 | 70,746 | 70,758 |
+
+- On random and dig64 inputs the edit is within 62 bytes of the unedited protocol, in both directions. On the all-zero input it is 2,220 bytes larger: the unedited protocol's data-dependent saving disappears. That loss is already present with response offsets alone (70,730).
+- Verify time is about 46 ms, against 8 ms for the unedited binary on the same input. The second arm (response offsets only) measured about 16 ms. The verifier derives u_e twice at trace levels, once per row. Whether the time can be recovered was not examined. Peak memory is about 8.6 GB.
+- These are four inputs and one machine. They are measurements, not bounds.
+
 **Not implemented.**
-- The inner offsets of variant Q: u_t, u_F1, u_F2, u_e, u_H1, u_H2, the primed rows (100') to (106') and (47'), the α-evaluation changes, the Y_r(α) terms, and the capture of the key E_h. The capped Z_q sampler exists and is unit-tested in both arms but has no call site. No run is evidence for or against the inner offsets.
+- The exact challenge filter (E7, R12). Every run above uses the fixed-point predicate of the code. No run is evidence for or against the exact filter.
+- The restart event "tensor factor zero". The code has no zero test on the tensor factor (Section 13, item 8).
+- The restart on a field-pool failure is wired only for draws through `grinded_ext_challenges` [run: s22]. s22 reports that draws inside sum-check rounds bypass it and cites `crates/akita-sumcheck/src/proof_stream.rs:499` and `:641`; those two lines are inside the test module of that file, which starts at line 346 [read, at 999b59f0]. completeness-final.md Section 9 records this. Whether the single-challenge path `grinded_ext_challenge` restarts was not checked.
+- A restart from a real rejection. Every restart that ran was forced.
 - The schedule-digest binding in a real format (R4, R10). One arm appended 84 bytes to the instance descriptor.
 - C1 through the planner. One arm did not apply the cap. The other changed the L5 cap in the 30-variable row of the schedule artifact by hand; the planner and the Module-SIS audit were not rerun on that artifact. The C1 plan figures come from the probe patch (Section 0).
-- The restart events "tensor factor zero" and "field pool failure", and a restart from a real rejection.
+- Inner offsets outside the run configuration: a chunked witness, multi-claim groups at 30 variables, a compression chain with other than two maps (rejected with an error), and fields other than q = 2^32 − 99 (the patch derives no inner offsets there and runs with response offsets only, without a warning).
 - The direct norm route under offsets (84'), which this schedule does not use.
-- The non-default builds (`transcript-blake2b`, `keccak256-digests`).
+- The non-default builds (`transcript-blake2b`, `keccak256-digests`). Their known answers are stale since the second arm.
 
-**The full edit has never run as one piece.** The planner figures come from revision 999b59f0 plus the archived probe patch, which is neutral with its flags off [run: s14].
+**The edit with the exact filter has never run.** The edit without it has run as one piece (s22). The planner figures come from revision 999b59f0 plus the archived probe patch, which is neutral with its flags off [run: s14].
 
 ## 12. Files and reruns
 
@@ -1133,11 +1267,15 @@ All runs are at Akita revision 999b59f0, fp32 dense, release builds.
 |---|---|
 | `offset/soundness-final.md` | this document |
 | `offset/soundness-final/final_checks.py`, `.log` | 88 checks, exit 0 (`python3 -I final_checks.py > final_checks.log`). Parts: (1) offset derivation; the real leading 32 bytes of every hash input against T_SIDE and T_OFF (R11); the digest unit (absorbed form, empty absorb, call boundaries, preview and commit, search copies); siblings under two oracle tables; (2) toy shifted norm check with a real sum-check, four conventions with R7's per-claim bound, the literal failure of condition C1 of Definition 9.2 under k = 2, the sibling bound under every k with a late-key control, and the honest prover rejected under k ≠ 1; (3) C1 lift bounds, the two code sites of the R7 bound, and the ℓ2 radii against the keys; (4) ε_int term by term against a generous bracket, (195), (211) with and without work credit, S2 with E_plan = 1,715, the 7.78 bits, and the per-query figures of 7.5; (5) compression chain; (6) Module-SIS inventory. It reads the pristine sources under `~/.cargo` |
-| `offset/swarm/<id>/report.md` | the twenty swarm reports; `swarm/DECISIONS.md` records how they were merged |
+| `offset/swarm/<id>/report.md` | the swarm reports (twenty at the merge of 24 December, plus s22 and s23); `swarm/DECISIONS.md` records how they were merged |
 | `offset/swarm/s03-oracle-vectors/` | reference implementations and vectors for E0 |
 | `offset/swarm/s16-lean-algebra/Accept.lean` | the Lean file of Section 11.2 |
 | `offset/swarm/s01-impl-a/fprime.patch`, `s02-impl-b/fprime.patch`, `s04-restart-policy/restart-policy.patch` | the code of Section 11.3 |
 | `offset/fixes-final/CHANGES.md` | the change list for referee-final.md |
+| `offset/fixes-final/CHANGES-2.md` | the change list of 25 December 2026 (Lean slices, exact filter, inner-offset implementation) |
+| `offset/swarm/s22-inner-offsets/` | `fprime-full.patch`, `o10-formulas.txt`, the run logs and the report of Section 11.3 |
+| `offset/swarm/s23-exact-filter-referee/` | the referee report on the exact filter and its check scripts |
+| `offset/lean-plan/` | the Lean development for the abort bound of completeness-final.md; not used here |
 
 Rerun on 2026-12-24 after the swarm merge: `final_checks.py`, exit 0, 88 PASS. `swarm/s03-oracle-vectors/python/props.py` still passes against the edited script (41 PASS). Earlier on 2026-12-24, all with exit 0:
 - `soundness/cost.py`, `soundness-fprime/rows_check.py`, `soundness-fprime/sis_fprime.py`, `soundness-fprime/qmax.py` and `referee-soundness/referee_checks.py`: output byte-identical to their stored logs;
@@ -1145,7 +1283,7 @@ Rerun on 2026-12-24 after the swarm merge: `final_checks.py`, exit 0, 88 PASS. `
 
 ## 13. Findings about the paper and the code, for the author
 
-None of these is caused by the edit. Each is stated as far as the named report established it.
+None of these is caused by the edit. Each is stated as far as the named report established it. Item 9 was added on 25 December 2026.
 
 1. **The fold-challenge stream model differs from the code** [read: s08 I4; seen also by s07]. The paper says "coordinate u of a fold challenge reads its draws from its own coordinate stream … No stream depends on the answers of another" (lines 4277 to 4283), requires it in extraction condition E2 (lines 3990 to 3996), and uses it to call the stage indexed (lines 5965 to 5968). The code at 999b59f0 squeezes one message per group from the sponge and, for a filtered family (L4, L5 and T), takes the first accepted candidates of one pool (`akita-challenges/src/sampler/stream.rs:1-30`; `akita-transcript/src/proof_stream.rs:45-50`). So neither the published protocol nor the edit meets E2 as written. If the stage is read as one flat stage with error ε_cw,h per queried key, (210) is unchanged, and ϵ_max in (211) is unchanged at this schedule [exact: s08]. That reading is argued, not proved: the conditional-sampling condition of Lemma 10.14(ii) was not shown for the pooled message.
 2. **Corollary 10.48 cites a "transition closure of Section 12.2" that does not exist** [read: s07]. Line 6429 says the ceiling (215) is enforced by it. "closure" appears nowhere else in the paper, and Section 12.2 mentions neither (195) nor a Fiat-Shamir budget. Nothing in the paper or the code enforces (195) for fp32.
@@ -1155,6 +1293,7 @@ None of these is caused by the edit. Each is stated as far as the named report e
 6. **Adaptive completeness is not addressed** [read: s10]. Definition 3.6 (line 1670) and Theorem 10.9 quantify over fixed requests, and Corollary 10.51 assumes independence of the setup. The unedited protocol has the same open question. What is proved for the edit is in completeness-final.md.
 7. **A verifier needs the spongefish feature `yolocrypto` to read the sponge** [read: s01, s02]. In spongefish 0.8.0 the sponge field of the verifier state is public only under that feature, and jolt-transcript's `FieldTranscript` is sealed to its own sponges. Both arms enabled the feature and re-implemented the challenge draw over `ChallengeCodec`. That re-implementation needs review against jolt's own draw.
 8. **The code omits the paper's θ_g ≠ 0 rejection** [read: s04; confirmed at 999b59f0 by the final check, s21]. The paper's tensor-reduction verifier "rejects if any θ_g is zero" (lines 2477 to 2479; Figure 4 step 0, "V checks θ_g ≠ 0", line 2794), and the fused scalar row relies on it: both sides of (98) are multiplied by the factor, "which the tensor-reduction verifier has checked to be nonzero" (lines 3233 to 3236). The code computes the factor and never tests it: the prover at `akita-prover/src/protocol/prove/opening_reduction.rs:130-153`, the verifier at `akita-verifier/src/stages/opening_claims/extension_claim.rs:419-450`. Its later uses are multiplications only (`stages/opening_claims/mod.rs:64-79`, `fold/terminal.rs:164-180`, akita-params `src/layout/opening_layout.rs:266`). With θ_g = 0 the scaled row no longer constrains that group's opening digits: its left side is 0 whatever ê is, and the target is the prover's own final claims. What this costs the published protocol's soundness was not analysed here. The edit's specification keeps the paper's check, and completeness-final.md Section 6.3 treats both verifiers.
+9. **Three different accepted families at L4, L5 and T** [read and run: s23, Section 13 of its report]. (a) The paper's fixed-point predicate uses ε = 4 and r = 124 (lines 9454 to 9459 and 9562 to 9567). (b) The code uses `eps_root` = 1 and r = 31 (`akita-challenges/src/op_norm.rs:218`). (c) The header of the same file states the exact filter, "accept(c) iff gamma_D(c) <= T" (`op_norm.rs:1, 10`), while the implementation rejects the candidates it cannot decide (`accept_strict_parts`, line 232). The three sets differ on a thin band of candidates near ρ = 13. The code's accepted set is also not invariant under multiplication by X^v, although ρ is: 47 shell elements are accepted at some shifts and rejected at others (`lean-plan/annulus/witness.json`) [run: s23 `check4b.py`]. The exact set {ρ(c) ≤ 13} is the canonical one: it is what the code header states, it is invariant under X^v, and it has no tie on the shell (E7). The edit adopts it. This is not a soundness error: each such set satisfies the sandwich (290), so it lies in {ρ ≤ 13} and contains the family of Theorem H.2 [read: s23]. For the completeness proof they are not (completeness-final.md Section 7).
 
 Further observations from the reports, none needed by Theorem F:
 - The code prices the ring-reduction challenge α at 2d − 1 on every level, so 255 at L2 to L5, where the paper gives k_ring − 1 = 127 [run: s07].

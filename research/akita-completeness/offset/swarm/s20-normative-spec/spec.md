@@ -6,7 +6,14 @@ Sources merged here: `offset/soundness-final.md` (SF) Sections 0 to 2 and 6.1, `
 
 Labels: [read] text or code I opened, [run] a program I ran or a stored log I read, [exact] arithmetic I recomputed, [cited] taken from SF or CF and not reopened, [argued], [guess].
 
-Nothing here is implemented. No offset, no side digest and no restart loop exists in the code at 999b59f0. Every code location below is where the unedited code would change.
+No offset, no side digest and no restart loop exists in the code at 999b59f0. Every code location below is where the unedited code would change.
+
+**Revision of 25 December 2026** (not by worker s20; `fixes-final/CHANGES-2.md` lists every change). The sentence "Nothing here is implemented", which stood here, is no longer true. Three things changed after this document was written:
+1. **The edit without the exact filter runs in code** as one patch on 999b59f0, at 30 variables on C1 [run: s22]. Sizes and verify time are in Part C.
+2. **A third component was added: the exact challenge filter** at L4, L5 and T (new section A15, requirement R12). It is not implemented.
+3. **B9 is closed**, with two further choices that this audit did not list (the own-group rule and the challenge and basis of row (102′)). The formulas are in A2 and B9. They are the ones of `swarm/s22-inner-offsets/o10-formulas.txt`.
+
+Parts A and B are otherwise as s20 wrote them. This document writes T_DIG for the tag that SF and CF now call T_SIDE; the bytes are the same.
 
 ## Possible errors found (details in Part B)
 
@@ -71,7 +78,14 @@ At C1 every fold and the terminal has a proof-of-work entry after the attempt no
 - Coordinate i of a site lies in chunk j = ⌊i/4096⌋.
 - T_OFF := the name `akita-pcs/offset-xof/v9`, zero-padded to 32 bytes.
 - The level in the tag of a T_{h+1} object is h+1, although its key is F_h. [read: SF 8 W1, CF Lemma 5.3′(iii), `final_checks.py` line 185]
-- Coordinate order inside a site (SF R3): u_e by (g, c, i, t, u) of (100); u_t by the A-image order; u_F and u_H by slice and row; o^(h) by response coefficient u ∈ [N_A]. The linear order is not written out further (B9).
+- Coordinate order inside a site (SF R3): u_e by (g, c, i, t, u) of (100); u_t by the A-image order; u_F and u_H by slice and row; o^(h) by response coefficient u ∈ [N_A].
+- **Linear order (closed on 25 December 2026; SF 2.1; [run: s22]).** Every index is row-major and starts at 0. A coordinate is one Z_q coefficient in the power basis of its ring. The offset is added to the coefficient before decomposition. The group is in the tag, never in the index. With C claims, B live blocks, n_A rows of A, d_A the inner ring dimension, k = 4, s = 128, d = 128:
+  - u_t (L1 to L5): len = C·B·n_A·d_A, idx(c, i, r, J) = ((c·B + i)·n_A + r)·d_A + J.
+  - u_e at trace levels (L2 to L5): len = C·B·d_A, idx(c, i, J) = (c·B + i)·d_A + J.
+  - u_e at packing levels (L0, L1): len = C·B·k·s, idx(c, i, t, u) = ((c·B + i)·k + t)·s + u, with t the plane of the element β_t of the canonical F_q-basis of F_{q^4} and u the coefficient in the challenge subring R_s.
+  - u_F1, u_F2, u_H1, u_H2: len = R·d, idx(ρ, j) = ρ·d + j, with ρ over the ring elements of the digitized image in relation-row order (the B rows, slice-major then row; the rows of the first F map; the D rows; the rows of the first H map). The terminal images carry no offset.
+  - Both rows that read u_e use the one index above.
+- **Groups (closed on 25 December 2026; own-group rule).** u_t, u_F1 and u_F2 exist only for the level's own group, the one committed at fold h − 1, with tag its index at level h. u_e has one site per group. u_H1 and u_H2 have one site per level, tag 0. At C1 every tag is 0.
 
 **Who.** Prover and verifier each compute every stream. The proof carries no offset.
 
@@ -320,6 +334,7 @@ The output holds the pre-loop messages and, per stage, only the kept attempt's m
 **New text.**
 - PROTOCOL_VERSION 8 → 9. Every `akita-pcs/…/v8` tag becomes `…/v9`.
 - The schedule digest additionally binds: the offset profile (sites, lengths, tags, windows, samplers), the C1 caps, the policy P_256 (N = 256 root phases, 4,096 attempts), and (λ_FS, Q_max) = (50, 2^64).
+- Added on 25 December 2026: it also binds the challenge-filter definition of A15 (SF R10). SF now treats N = 256 as prover policy that nothing binds today (SF 2.1).
 
 **Who.** Both sides compute the digest. It is absorbed first.
 
@@ -330,11 +345,27 @@ The output holds the pre-loop messages and, per stage, only the kept attempt's m
 **Paper, line 1885:** "Every schedule records a target λFS and a maximum number Qmax of classical queries to the Fiat–Shamir oracle HFS, counting every nonce probe; the security claim covers only adversaries within this count."
 
 **New text.** The edited schedule records (λ_FS, Q_max) = (50, 2^64).
-- (Q_max + 1)·ε_int ≤ 2^−50.31, with ε_int ∈ [2^−114.548, 2^−114.307], the same bracket as the published schedule. [run: `final_checks.log` part 4]
+- (Q_max + 1)·ε_int ≤ 2^−50.31, with ε_int ∈ [2^−114.548, 2^−114.307], the same bracket as the published schedule. [run: `final_checks.log` part 4] (Revision of 25 December: these are the figures of the script as s20 read it. SF now gives ε_int term by term, 2^−114.48, and a generous bracket [2^−114.538, 2^−114.297]. With the exact filter of A15 three fold terms can only fall, inside the same bracket: SF P17.)
 - The honest prover's worst-case query count under P_256 is 2^41.614 (with the cited plan count) or 2^42.022 (code-only count). For the published sequential prover it is 2^33.833 or 2^34.190. So Q_max = 2^42 is not admissible. [cited: SF 7.1; run]
 - Neither the paper nor the code at 999b59f0 records a pair for fp32. [cited: SF 7.5]
 
 **Code.** No field exists. See A13.
+
+## A15. Exact challenge filter (added on 25 December 2026; SF E7, R12)
+
+**Paper, lines 9454 to 9459:** the filter at the families with an operator-norm threshold is a fixed-point predicate ("the fixed-point predicate accepts exactly when U_k ≤ T²∆²"), with ε = 4 and r = 124 at d = 128 (lines 9562 to 9567). The code uses `eps_root` = 1, so r = 31 (`akita-challenges/src/op_norm.rs:218`), and rejects a candidate it cannot decide (`accept_strict_parts`, line 232). The header of that file states "accept(c) iff gamma_D(c) <= T" (`op_norm.rs:1, 10`). [read: s23]
+
+**New text.**
+- At L4, L5 and T a candidate c of the weight-31 ternary shell in Z[X]/(X^128 + 1) is accepted if and only if ρ(c) = max_ω |c(ω)| ≤ 13, with ω over the roots of X^128 + 1. No shell element has ρ(c) = 13, so this equals ρ(c) < 13. The pool layout, the candidate order and the run-out rule are unchanged. L0 to L3 are unchanged.
+- **R12.** The verifier and the prover MUST decide ρ(c) ≤ 13 exactly. An implementation MAY use the fixed-point test first and MUST decide the undecided band with an evaluation of at least 640 fractional bits and certified table error; that evaluation cannot be undecided, since |169 − |c(ω)|²| ≥ 792^-63. An undecided result MUST abort and MUST NOT be read as reject.
+- No tie: 169 − c(X)·c(X^-1) mod (X^128 + 1) has constant coefficient 169 − 31 = 138 ≠ 0, and X^128 + 1 is irreducible over Q, so |c(ω)|² ≠ 169 at every root. [argued: s23]
+- The bound 792^-63 = 2^-606.7 is argued (norm of a nonzero algebraic integer of the real subfield, each of 64 factors at most 792) and checked on samples. It is not in Lean. [argued: s23]
+
+**Who.** Prover and verifier, through the one function that derives fold challenges. The change moves every later candidate index of a pool after a band candidate, so it is a consensus change, bound by the digest (A13).
+
+**Why.** The abort bound of CF Theorem 8.1 is proved in Lean for this filter. For the code's predicate the mask law needs a counting premise on the band (`AnnulusOne`) that is not proved (CF Section 7). Soundness is unaffected by the choice (SF P14, P17, P18).
+
+**Code.** `akita-challenges/src/op_norm.rs` (`accept_strict_parts`). Not implemented. The band is reached about once in 10^11 candidates, so tests need the 47 vectors of `lean-plan/annulus/witness.json` [run: s23] and vectors with ρ just above 13, which do not exist yet.
 
 ---
 
@@ -413,6 +444,19 @@ Each finding gives both quotes. Severity: **E** possible error or contradiction,
 
 ### B9 (O). Coordinate order inside a site
 
+**CLOSED on 25 December 2026** [run: s22, `o10-formulas.txt`]. The answers to the five open points below: (1) row-major, last index fastest, formulas in A2; (2) at trace levels u_e has index (c, i, J) with J the coefficient in R_{d_A}; (3) the group is in the tag only; (4) power basis, coefficient index fastest; (5) yes, the order of π, which already ran in both arms. Two choices that this item did not list were fixed with it: the own-group rule (A2) and, for row (102′), the canonical challenge in R_s evaluated at α with one plane per basis element β_t. The verifier's shifts, with eq the row weights, α the ring-switch point, P(c, v) = c(α)·v(α) at L0 and L1 and P(c, v) = (c·v mod X^{d_A} + 1)(α) at L2 to L5:
+
+```
+(104′) / (104″)    + Σ_r eq_r · Σ_{c,i} P(c_{c,i}, u_t[c,i,r])
+(103″)             + eq_cons · Σ_{c,i} P(c_{c,i}, u_e[c,i])
+(102′)             + eq_cons · Σ_{c,i} c_{c,i}(α) · Σ_t β_t · Σ_u α^u · u_e[c,i,t,u]
+(101′)             + eq_trace · Σ_c γ_c · Σ_i L_i · Σ_J tr[J] · u_e[c,i,J]
+(100′)             + w_scalar · Σ_c γ_c · Σ_i L_i · Σ_t β_t · Σ_u tail_u · u_e[c,i,t,u]
+(105′), (106′), (47′) for F and H:    − Σ_ρ eq_ρ · u[ρ](α)
+```
+
+Signs: the A, consistency and scalar rows carry weight +1, the B, D and map rows −1. Not fixed outside C1: a chunked witness was not run; a chain with other than two maps is rejected; other fields get no inner offsets. The text below is s20's, kept as the record of what was open.
+
 - SF R3: "u_e by (g, c, i, t, u) of (100); u_t by the A-image order; u_F and u_H by slice and row; o^(h) by response coefficient."
 - CF: no statement.
 - Toy A: u_t index `(i * NROW_A + r) * D + k`, u_e index `i * D + k`, u_H1 index `m`, o index `u = j·D + k`.
@@ -426,6 +470,8 @@ Each finding gives both quotes. Severity: **E** possible error or contradiction,
 - All three agree: level h+1. E0 should say it. Toy A uses one level for every object.
 
 ### B11 (O). The exact position of E_h
+
+Note of 25 December 2026: the implementation takes E_h as the side digest immediately before the OpeningPayload send or receive, on both sides. It did not trace every absorb between the public values and that point [read: s22]. The item stays open.
 
 - SF E1: "E_h is d after the last absorb before v_pub^(h): at L0, the preamble and application messages; at L1, L0's handoff v_W; at L2 to L5, ṽ."
 - CF: the same by reference.
@@ -495,7 +541,7 @@ Each finding gives both quotes. Severity: **E** possible error or contradiction,
 
 # Part C. Summary for the author
 
-**What changes.**
+**What changes.** (Item 8 was added on 25 December 2026.)
 1. The transcript keeps a side SHA3-256 digest of every absorbed message. It is never sent.
 2. Before a value is decomposed into digits, the prover adds a public offset. The offsets come from SHAKE256 keyed by the side digest and a site tag. The verifier recomputes them. The proof carries none.
 3. Offsets apply to the Z_q values t, e and the compression images from L0 on (619,520 values), and to the integer fold responses at L2 to L5 (245,760 values, windows of one low digit; two digits at L2). The root commitment, the setup commitments and the terminal have none.
@@ -503,12 +549,13 @@ Each finding gives both quotes. Severity: **E** possible error or contradiction,
 5. The prover admits on y = z + o for the range and on z for the ℓ2 cap. On exhaustion at any later stage it restarts from the next L0 nonce, at most 256 times.
 6. The L5 norm cap rises by 10%, to 1,603,011,704. The L4 and T caps stay.
 7. PROTOCOL_VERSION becomes 9. The schedule records (λ_FS, Q_max) = (50, 2^64).
+8. At L4, L5 and T the fold-challenge filter accepts a candidate exactly when its operator norm is at most 13. The code's fixed-point test rejects the few candidates it cannot decide; the edit decides them exactly (A15).
 
 **What it costs.**
-- Proof bytes: 0 added by count. No offset or digest is sent. The planner prints 73,231 bytes for C1, the published figure. No edited proof has been produced or measured.
+- Proof bytes: 0 added by count. No offset or digest is sent. The planner prints 73,231 bytes for C1, the published figure. Measured on 25 December [run: s22], unedited / full edit without the exact filter: 70,788 / 70,726 and 70,757 / 70,767 (two random inputs), 70,715 / 70,758 (dig64), 68,507 / 70,727 (all-zero). So within 62 bytes on random and dig64 inputs, and 2,220 bytes more on the all-zero input, where the unedited protocol's data-dependent saving disappears.
 - Hash calls, verifier: one SHA3-256 step per absorbed message, over the same bytes the sponge absorbs plus 72 bytes each. A logged unedited 30-variable run has 1,056 absorbing events [run log read; one absorb per event is a guess]. 228 SHAKE256 calls producing at least 2,723,840 bytes, about 20,169 Keccak permutations if squeezed on demand [exact].
-- Verifier arithmetic: 619,520 multiply-accumulates for the inner-offset targets, 245,760 for ũ(r_2), 49,152 for õ(r_virt) [exact counts]. Verifier time was not measured. An earlier note guessed 5 to 10%.
-- Prover time: the same hashing, plus one window stream and two digest steps per attempt at L2 to L5. The expected number of root phases is at most 1/(1 − 0.4515) = 1.83 by the proved bound [exact from B]. Prover time was not measured.
+- Verifier arithmetic: 619,520 multiply-accumulates for the inner-offset targets, 245,760 for ũ(r_2), 49,152 for õ(r_virt) [exact counts]. Verifier time, measured on 25 December [run: s22]: about 46 ms, against 8 ms for the unedited binary on the same input (about 16 ms with response offsets only). The earlier guess of 5 to 10% was wrong. Whether the time can be recovered was not examined.
+- Prover time: the same hashing, plus one window stream and two digest steps per attempt at L2 to L5. The expected number of root phases is at most 1/(1 − 0.4515) = 1.83 by the proved bound [exact from B]. With the exact filter of A15 the Lean-proved bound is B ≤ 0.395613374350, which gives at most 1/(1 − 0.3957) = 1.66. Prover time was not measured; peak memory in the runs of s22 was about 8.6 GB.
 - Fiat-Shamir profile: the bound (210) is unchanged term for term. The honest prover's worst-case query count rises from 2^33.8 to 2^41.6, so the least admissible Q_max rises by 7.8 bits. At any common Q_max ≥ 2^42.022 the edit costs 0 bits.
 - Module-SIS: the same 35 instances and bits, minimum 169.070. L5 uses 98.6% of its key radius.
 
@@ -516,14 +563,14 @@ Each finding gives both quotes. Severity: **E** possible error or contradiction,
 - Acceptance: every proof that P_256 outputs is accepted, for every oracle table (CF Theorem 3.10). Assumes 17 layout facts and 5 codec facts read from the code, and the paper's exact honest identities.
 - Abort: P_256 fails to output a proof with probability below 2^−162.05 at C1 (CF Theorem 8.1). Assumes H_FS, SHA3-256 and SHAKE256 are independent random oracles, a request chosen without oracle access, the same code facts, and bounds cited from earlier archive notes (ρ_0, ρ_1, the mask laws, the encoding charge, 498 proof-of-work sites).
 - Knowledge soundness: the bound is the paper's (210) plus (213), with the same ε_int, Δ_setup and Module-SIS instances (SF Theorem F). Assumes the paper's model and its quoted results (Theorems 10.17, 10.31, 10.45, 10.46 and the lemmas they use), independence of SHA3-256 and SHAKE256 from H_FS, and Module-SIS at the planner's estimates. A digest collision costs soundness nothing.
-- Lean: only the digit laws (11 theorems). Nothing else is formalized.
+- Lean: only the digit laws (11 theorems). Nothing else is formalized. (Revision of 25 December: no longer true. The algebra of acceptance and of the soundness rows is in `Accept.lean`. The abort bound for a Lean model of the fold chain with the exact filter is in `offset/lean-plan/`: all thirteen row statements and the derivation are accepted by Lean in separate files; `theorem81` is accepted with two row hypotheses, each proved in its own file; the single-chain check that removes them is in progress. The precise statement and its trust boundary are in CF, section "Lean status". Acceptance and knowledge soundness remain written proofs.)
 
 **What is not proved.**
-- Nothing is implemented. No edited proof exists. Bytes and times are counts and estimates.
+- Nothing is implemented. No edited proof exists. Bytes and times are counts and estimates. (Revision of 25 December: superseded. The edit without the exact filter is implemented in one patch and its proofs verify at 30 variables [run: s22]. Not implemented: the exact filter (A15), the restart on a zero tensor factor, the schedule-digest binding in a real format, C1 through the planner. The restart on a field-pool failure is wired only for draws through `grinded_ext_challenges`. No proof of the edit with the exact filter exists.)
 - Independence of the three Keccak-based functions is assumed from domain separation. No indifferentiability statement is proved.
 - Completeness for requests chosen with oracle access.
 - A 128-bit Fiat-Shamir level under (195). This fails for the published protocol too: (Q_max + 1)·ε_int with ε_int ≈ 2^−114.4.
 - Offloaded schedules, chunked folds, schedule families, the quantum random-oracle model.
 - The code facts were read, and partly checked on dumps of the unedited prover. They are premises.
 - The toys run one fold on small rings. None runs the L0 and L1 offsets, the scalar row, the compression chain with the oracle, a C1 parameter, or the restart loop.
-- Open specification choices: Part B items B4, B9 to B16. Each must be fixed before test vectors exist.
+- Open specification choices: Part B items B4, B9 to B16. Each must be fixed before test vectors exist. (Revision of 25 December: B9 is closed. SF records B10 to B16 as closed in its E0 and E1 or listed in its Section 2.1 (SF 11.1); this revision did not re-audit them item by item. What SF 2.1 still lists as open: the byte format of the digest additions, now including the filter definition (B13), whether the digest binds N = 256, and the absorb calls around E_h (B11).)
