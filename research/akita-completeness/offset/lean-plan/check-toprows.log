@@ -1,0 +1,23 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'TopRows.esym_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopRows.rademacher_quadratic_mgf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopRows.top_digit_mgf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopRows.mask_row_mgf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopRows.top_rows_mgf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopRows.cert_43' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopRows.cert_46' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopRows.cert_47' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopRows.Psi_le_of_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopRows.suppE_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopRows.pack128' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopRows.top_rows_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopRows.sum_lowPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopRows.low_digits_unbiased' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopRows.bounded_row_mgf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopRows.binary_row_mgf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopRows.binCert_43' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopRows.binCert_46' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopRows.binCert_47' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopRows.binary_row_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+wall 141 s

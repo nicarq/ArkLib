@@ -1,0 +1,15 @@
+command: MATHLIB_PACKAGES=<ArkLib>/.lake/packages bash lean-check.sh offset/lean-plan/Model.lean (from research/akita-completeness)
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'AkitaOffset.Spec.inclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.Spec.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.Spec.all_fail_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.Spec.abort_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.overlap_392' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.cover_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.chain_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.powAny_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.abortBoundIdeal_of_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.abortBound_of_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.abortBound_of_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit code: 0
+wall time: 13 s
