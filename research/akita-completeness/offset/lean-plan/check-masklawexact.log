@@ -1,0 +1,30 @@
+command: MATHLIB_PACKAGES=/Users/nicostudio/develop/Nightstream/external/arklib-handoff/ArkLib/.lake/packages bash lean-check.sh offset/lean-plan/MaskLawExact.lean
+Fri Dec 25 06:32:36 UTC 2026
+41c35802839bb036b5ef33db3a4db54328067b378ab8f94e2fb738808001eab5  offset/lean-plan/MaskLawExact.lean
+a298d17a408af56d01d4d39205ca91ee4f9650c3d1c6b17e427d7e53d1ef84e6  offset/lean-plan/Filter.lean
+30691ac9768a6f26c0d92c4410d22141d558cf2ead7fc67f5d39a7f911f4f223  offset/lean-plan/Terminal.lean
+ccc554f761611d0bc8d6cf059d2752d6990c0aeb8dbb2e18bbfa3fef36f3e415  offset/lean-plan/Colex.lean
+f48a08905f49fc76e5612343677cad09f26ca00fbe5afcf4e41c26b17f207c15  offset/lean-plan/Model.lean
+b82f3bbeb1e61c31199ed9563cbd21d89820f1b1efcb9f4e480842d43a137353  offset/lean-plan/annulus/part0_pool.lean
+46061ea3ccf55d5914873b583e98712fe2de201db903f8bb0a9f20e7b614fcf1  offset/lean-plan/terminal/part4_exhaust.lean
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'AkitaOffset.C1.maskBij' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.mem_outerMasks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.outerMasks_isotropic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.accFloor_le_outerMasks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.outerMasks_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.poolMasks_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.poolMasks_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.runout_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.poolLaw_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.maskLawExact_L4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.maskLawExact_L5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.maskLawExact_T' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.poolMasks_outer_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.runout_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.admT_prob_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.rowTexExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.rowTexExact_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit code: 0
+wall seconds: 86
+forbidden tokens (sorry|axiom|native_decide|ofReduceBool|set_option) in MaskLawExact.lean, outside #print axioms lines: 0

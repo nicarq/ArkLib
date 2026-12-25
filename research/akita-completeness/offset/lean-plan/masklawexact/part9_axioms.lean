@@ -1,0 +1,17 @@
+#print axioms AkitaOffset.C1.maskBij
+#print axioms AkitaOffset.C1.mem_outerMasks
+#print axioms AkitaOffset.C1.outerMasks_isotropic
+#print axioms AkitaOffset.C1.accFloor_le_outerMasks
+#print axioms AkitaOffset.C1.outerMasks_nonempty
+#print axioms AkitaOffset.C1.poolMasks_mem
+#print axioms AkitaOffset.C1.poolMasks_exact
+#print axioms AkitaOffset.C1.runout_le
+#print axioms AkitaOffset.C1.poolLaw_exact
+#print axioms AkitaOffset.C1.maskLawExact_L4
+#print axioms AkitaOffset.C1.maskLawExact_L5
+#print axioms AkitaOffset.C1.maskLawExact_T
+#print axioms AkitaOffset.C1.poolMasks_outer_exact
+#print axioms AkitaOffset.C1.runout_outer
+#print axioms AkitaOffset.C1.admT_prob_of
+#print axioms AkitaOffset.C1.rowTexExact
+#print axioms AkitaOffset.C1.rowTexExact_table
