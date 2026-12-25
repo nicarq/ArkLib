@@ -1,0 +1,25 @@
+command: MATHLIB_PACKAGES=/Users/nicostudio/develop/Nightstream/external/arklib-handoff/ArkLib/.lake/packages bash lean-check.sh offset/lean-plan/L5Range.lean
+Fri Dec 25 07:13:53 UTC 2026
+dca16d54f3f40ea83b307dea94e751677571b41008b119ba9e144e8e54bcd283  offset/lean-plan/L5Range.lean
+3a3596fe5809a1f1f491fa71ba4640aaf09f7af8cbf1df0901be765827e16423  offset/lean-plan/PackedConv.lean
+3e953da6bd2d88096be8180b145fca2edd20c7e2cb900b98e34cf2f08b15972f  offset/lean-plan/TopRows.lean
+41c35802839bb036b5ef33db3a4db54328067b378ab8f94e2fb738808001eab5  offset/lean-plan/MaskLawExact.lean
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'L5Range.even_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L5Range.even_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L5Range.hazard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L5Range.shell_mgf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L5Range.outside_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L5Range.odd_hazard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L5Range.odd_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L5Range.odd_positions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.uPr_markov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.cap5_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.adm5_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.row5exExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.row5exExact_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.row5inSExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.row5inSExact_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit code: 0
+wall seconds: 687
+forbidden tokens (sorry|axiom|native_decide|ofReduceBool|set_option) in L5Range.lean, outside #print axioms lines: 0
