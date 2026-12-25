@@ -1,0 +1,17 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Pi3.chain_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pi3.slice_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pi3.rowR_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pi3.hazard_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pi3.rowGF_le_rowP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pi3.exp_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pi3.h1_spec' depends on axioms: [propext]
+'Pi3.coeff_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pi3.r6_spec' depends on axioms: [propext]
+'Pi3.r5_spec' depends on axioms: [propext]
+'Pi3.total_le' depends on axioms: [propext]
+'Pi3.chk_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 6040.34
+user 5745.55
+sys 252.31
+exit 0
