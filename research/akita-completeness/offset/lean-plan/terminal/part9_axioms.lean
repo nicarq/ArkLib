@@ -1,0 +1,13 @@
+#print axioms AkitaOffset.C1.stage_tail
+#print axioms AkitaOffset.C1.entryT
+#print axioms AkitaOffset.C1.entry5
+#print axioms AkitaOffset.C1.admT_of_cap
+#print axioms AkitaOffset.C1.iso_normSq
+#print axioms AkitaOffset.C1.admT_prob
+#print axioms AkitaOffset.C1.uPr_firstSome_ratio
+#print axioms AkitaOffset.C1.rowTin
+#print axioms AkitaOffset.C1.rowTex
+#print axioms AkitaOffset.C1.rowTin_table
+#print axioms AkitaOffset.C1.rowTex_table
+#print axioms AkitaOffset.C1.row5inE
+#print axioms AkitaOffset.C1.row5inE_dec
