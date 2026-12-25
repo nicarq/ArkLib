@@ -1,0 +1,127 @@
+root_phases_run=2 prover_output=true
+low_digits object=2 log_basis=4 total=527360 distinct=16 cells=16 min_digit=-8 max_digit=7 min_count=32662 max_count=33306 chi_square=12.07 dof=15
+low_digits object=2 log_basis=5 total=24576 distinct=32 cells=32 min_digit=-16 max_digit=15 min_count=713 max_count=822 chi_square=28.26 dof=31
+low_digits object=2 log_basis=6 total=28672 distinct=64 cells=64 min_digit=-32 max_digit=31 min_count=385 max_count=501 chi_square=81.86 dof=63
+low_digits object=3 log_basis=1 total=3072 distinct=2 cells=2 min_digit=-1 max_digit=0 min_count=1511 max_count=1561 chi_square=0.81 dof=1
+low_digits object=4 log_basis=1 total=768 distinct=2 cells=2 min_digit=-1 max_digit=0 min_count=376 max_count=392 chi_square=0.33 dof=1
+low_digits object=5 log_basis=3 total=524288 distinct=8 cells=8 min_digit=-4 max_digit=3 min_count=65002 max_count=66198 chi_square=20.63 dof=7
+low_digits object=5 log_basis=4 total=120320 distinct=16 cells=16 min_digit=-8 max_digit=7 min_count=7400 max_count=7656 chi_square=15.67 dof=15
+low_digits object=5 log_basis=5 total=3072 distinct=32 cells=32 min_digit=-16 max_digit=15 min_count=78 max_count=119 chi_square=30.63 dof=31
+low_digits object=5 log_basis=6 total=3840 distinct=64 cells=64 min_digit=-32 max_digit=31 min_count=46 max_count=78 chi_square=49.33 dof=63
+low_digits object=6 log_basis=1 total=2048 distinct=2 cells=2 min_digit=-1 max_digit=0 min_count=1017 max_count=1031 chi_square=0.10 dof=1
+low_digits object=7 log_basis=1 total=1024 distinct=2 cells=2 min_digit=-1 max_digit=0 min_count=507 max_count=517 chi_square=0.10 dof=1
+input=dig64 seed=1 num_vars=30 protocol_version=9 proof_len_bytes=70690 prove_ms=1493
+verified=true verify_ms=47
+offset_site level=0 object=5 len=262144 derivations=1
+offset_site level=0 object=6 len=256 derivations=1
+offset_site level=0 object=7 len=128 derivations=1
+offset_site level=1 object=2 len=225280 derivations=1
+offset_site level=1 object=3 len=1024 derivations=1
+offset_site level=1 object=4 len=128 derivations=1
+offset_site level=1 object=5 len=56320 derivations=1
+offset_site level=1 object=6 len=256 derivations=1
+offset_site level=1 object=7 len=128 derivations=1
+offset_site level=2 object=1 len=131072 derivations=1
+offset_site level=2 object=2 len=38400 derivations=1
+offset_site level=2 object=3 len=256 derivations=1
+offset_site level=2 object=4 len=128 derivations=1
+offset_site level=2 object=5 len=3840 derivations=2
+offset_site level=2 object=6 len=256 derivations=1
+offset_site level=2 object=7 len=128 derivations=1
+offset_site level=3 object=1 len=65536 derivations=1
+offset_site level=3 object=2 len=12288 derivations=1
+offset_site level=3 object=3 len=256 derivations=1
+offset_site level=3 object=4 len=128 derivations=1
+offset_site level=3 object=5 len=1536 derivations=2
+offset_site level=3 object=6 len=256 derivations=1
+offset_site level=3 object=7 len=128 derivations=1
+offset_site level=4 object=1 len=32768 derivations=1
+offset_site level=4 object=2 len=7168 derivations=1
+offset_site level=4 object=5 len=1024 derivations=2
+offset_site level=5 object=1 len=16384 derivations=1
+offset_site level=5 object=2 len=7168 derivations=1
+offset_site level=5 object=5 len=896 derivations=2
+offset_sites count=29 inner_total=619520 response_total=245760
+byte_sweep tampered=61 rejected=61
+offset_limb_tamper level=4 stage=0 start=22400 len=16 flipped_byte=22400 rejected=true
+offset_limb_tamper level=4 stage=0 start=22400 len=16 flipped_byte=22412 rejected=true
+offset_limb_tamper level=4 stage=0 start=22416 len=384 flipped_byte=22416 rejected=true
+offset_limb_tamper level=4 stage=0 start=22416 len=384 flipped_byte=22796 rejected=true
+offset_limb_tamper level=4 stage=0 start=24180 len=32 flipped_byte=24180 rejected=true
+offset_limb_tamper level=4 stage=0 start=24180 len=32 flipped_byte=24208 rejected=true
+offset_limb_tamper level=5 stage=0 start=44929 len=16 flipped_byte=44929 rejected=true
+offset_limb_tamper level=5 stage=0 start=44929 len=16 flipped_byte=44941 rejected=true
+offset_limb_tamper level=5 stage=0 start=44945 len=192 flipped_byte=44945 rejected=true
+offset_limb_tamper level=5 stage=0 start=44945 len=192 flipped_byte=45133 rejected=true
+offset_limb_tamper level=5 stage=0 start=46516 len=32 flipped_byte=46516 rejected=true
+offset_limb_tamper level=5 stage=0 start=46516 len=32 flipped_byte=46544 rejected=true
+offset_limb_tamper level=4 stage=0 start=22396 len=16 flipped_byte=22396 rejected=true
+offset_limb_tamper level=4 stage=0 start=22396 len=16 flipped_byte=22408 rejected=true
+offset_limb_tamper level=4 stage=0 start=22412 len=384 flipped_byte=22412 rejected=true
+offset_limb_tamper level=4 stage=0 start=22412 len=384 flipped_byte=22792 rejected=true
+offset_limb_tamper level=4 stage=0 start=24175 len=32 flipped_byte=24175 rejected=true
+offset_limb_tamper level=4 stage=0 start=24175 len=32 flipped_byte=24203 rejected=true
+offset_limb_tamper level=5 stage=0 start=44923 len=16 flipped_byte=44923 rejected=true
+offset_limb_tamper level=5 stage=0 start=44923 len=16 flipped_byte=44935 rejected=true
+offset_limb_tamper level=5 stage=0 start=44939 len=192 flipped_byte=44939 rejected=true
+offset_limb_tamper level=5 stage=0 start=44939 len=192 flipped_byte=45127 rejected=true
+offset_limb_tamper level=5 stage=0 start=46510 len=32 flipped_byte=46510 rejected=true
+offset_limb_tamper level=5 stage=0 start=46510 len=32 flipped_byte=46538 rejected=true
+offset_limb_tamper cases=24
+negative_control convention=LeafWithoutOffset honest_proof_rejected=true
+negative_control convention=RelationWithoutOffset honest_proof_rejected=true
+negative_control restored_verifier_accepts=true
+inner_control verifier_skips=Inner honest_proof_rejected=true
+inner_control verifier_skips=Consistency honest_proof_rejected=true
+inner_control verifier_skips=ScalarOpening honest_proof_rejected=true
+inner_control verifier_skips=Outer honest_proof_rejected=true
+inner_control verifier_skips=OuterChain honest_proof_rejected=true
+inner_control verifier_skips=Opening honest_proof_rejected=true
+inner_control verifier_skips=OpeningChain honest_proof_rejected=true
+inner_control scalar_rows_read_u_e_in_another_order honest_proof_rejected=true
+inner_control restored_verifier_accepts=true
+inner_control prover_omits level=0 object=OpeningEvaluation rejected=true rejected_by=prover_self_check
+inner_control prover_omits level=0 object=OpeningDigits rejected=true rejected_by=prover_self_check
+inner_control prover_omits level=0 object=OpeningChain rejected=true rejected_by=prover_self_check
+inner_control prover_omits level=1 object=InnerImage rejected=true rejected_by=prover_self_check
+inner_control prover_omits level=1 object=OuterDigits rejected=true rejected_by=prover_self_check
+inner_control prover_omits level=1 object=OuterChain rejected=true rejected_by=prover_self_check
+inner_control prover_omits level=1 object=OpeningEvaluation rejected=true rejected_by=prover_self_check
+inner_control prover_omits level=1 object=OpeningDigits rejected=true rejected_by=prover_self_check
+inner_control prover_omits level=1 object=OpeningChain rejected=true rejected_by=prover_self_check
+inner_control prover_omits level=2 object=InnerImage rejected=true rejected_by=prover_self_check
+inner_control prover_omits level=2 object=OuterDigits rejected=true rejected_by=prover_self_check
+inner_control prover_omits level=2 object=OuterChain rejected=true rejected_by=prover_self_check
+inner_control prover_omits level=2 object=OpeningEvaluation rejected=true rejected_by=prover_self_check
+inner_control prover_omits level=2 object=OpeningDigits rejected=true rejected_by=prover_self_check
+inner_control prover_omits level=2 object=OpeningChain rejected=true rejected_by=prover_self_check
+inner_control prover_omits level=3 object=InnerImage rejected=true rejected_by=prover_self_check
+inner_control prover_omits level=3 object=OuterDigits rejected=true rejected_by=prover_self_check
+inner_control prover_omits level=3 object=OuterChain rejected=true rejected_by=prover_self_check
+inner_control prover_omits level=3 object=OpeningEvaluation rejected=true rejected_by=prover_self_check
+inner_control prover_omits level=3 object=OpeningDigits rejected=true rejected_by=prover_self_check
+inner_control prover_omits level=3 object=OpeningChain rejected=true rejected_by=prover_self_check
+inner_control prover_omits level=4 object=InnerImage rejected=true rejected_by=prover_self_check
+inner_control prover_omits level=4 object=OpeningEvaluation rejected=true rejected_by=prover_self_check
+inner_control prover_omits level=5 object=InnerImage rejected=true rejected_by=prover_self_check
+inner_control prover_omits level=5 object=OpeningEvaluation rejected=true rejected_by=prover_self_check
+inner_control prover_omission_cases=25
+       24.47 real       227.59 user        58.17 sys
+          8596602880  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              845233  page reclaims
+                   0  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+             1999451  involuntary context switches
+       4920826133787  instructions retired
+       1222857710782  cycles elapsed
+          8596527560  peak memory footprint
+exit_code=0

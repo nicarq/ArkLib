@@ -1,0 +1,80 @@
+root_phases_run=1 prover_output=true
+low_digits object=2 log_basis=4 total=263680 distinct=16 cells=16 min_digit=-8 max_digit=7 min_count=16289 max_count=16683 chi_square=12.95 dof=15
+low_digits object=2 log_basis=5 total=12288 distinct=32 cells=32 min_digit=-16 max_digit=15 min_count=340 max_count=418 chi_square=41.40 dof=31
+low_digits object=2 log_basis=6 total=14336 distinct=64 cells=64 min_digit=-32 max_digit=31 min_count=191 max_count=257 chi_square=66.56 dof=63
+low_digits object=3 log_basis=1 total=1536 distinct=2 cells=2 min_digit=-1 max_digit=0 min_count=754 max_count=782 chi_square=0.51 dof=1
+low_digits object=4 log_basis=1 total=384 distinct=2 cells=2 min_digit=-1 max_digit=0 min_count=183 max_count=201 chi_square=0.84 dof=1
+low_digits object=5 log_basis=3 total=262144 distinct=8 cells=8 min_digit=-4 max_digit=3 min_count=8104 max_count=204861 chi_square=1032924.51 dof=7
+low_digits object=5 log_basis=4 total=60160 distinct=16 cells=16 min_digit=-8 max_digit=7 min_count=3583 max_count=5472 chi_square=839.97 dof=15
+low_digits object=5 log_basis=5 total=1536 distinct=32 cells=32 min_digit=-16 max_digit=15 min_count=35 max_count=61 chi_square=32.75 dof=31
+low_digits object=5 log_basis=6 total=1920 distinct=64 cells=64 min_digit=-32 max_digit=31 min_count=17 max_count=41 chi_square=76.47 dof=63
+low_digits object=6 log_basis=1 total=1024 distinct=2 cells=2 min_digit=-1 max_digit=0 min_count=505 max_count=519 chi_square=0.19 dof=1
+low_digits object=7 log_basis=1 total=512 distinct=2 cells=2 min_digit=-1 max_digit=0 min_count=255 max_count=257 chi_square=0.01 dof=1
+input=random seed=1 num_vars=30 protocol_version=9 proof_len_bytes=70760 prove_ms=760
+verified=true verify_ms=43
+offset_site level=0 object=5 len=262144 derivations=1
+offset_site level=0 object=6 len=256 derivations=1
+offset_site level=0 object=7 len=128 derivations=1
+offset_site level=1 object=2 len=225280 derivations=1
+offset_site level=1 object=3 len=1024 derivations=1
+offset_site level=1 object=4 len=128 derivations=1
+offset_site level=1 object=5 len=56320 derivations=1
+offset_site level=1 object=6 len=256 derivations=1
+offset_site level=1 object=7 len=128 derivations=1
+offset_site level=2 object=1 len=131072 derivations=1
+offset_site level=2 object=2 len=38400 derivations=1
+offset_site level=2 object=3 len=256 derivations=1
+offset_site level=2 object=4 len=128 derivations=1
+offset_site level=2 object=5 len=3840 derivations=2
+offset_site level=2 object=6 len=256 derivations=1
+offset_site level=2 object=7 len=128 derivations=1
+offset_site level=3 object=1 len=65536 derivations=1
+offset_site level=3 object=2 len=12288 derivations=1
+offset_site level=3 object=3 len=256 derivations=1
+offset_site level=3 object=4 len=128 derivations=1
+offset_site level=3 object=5 len=1536 derivations=2
+offset_site level=3 object=6 len=256 derivations=1
+offset_site level=3 object=7 len=128 derivations=1
+offset_site level=4 object=1 len=32768 derivations=1
+offset_site level=4 object=2 len=7168 derivations=1
+offset_site level=4 object=5 len=1024 derivations=2
+offset_site level=5 object=1 len=16384 derivations=1
+offset_site level=5 object=2 len=7168 derivations=1
+offset_site level=5 object=5 len=896 derivations=2
+offset_sites count=29 inner_total=619520 response_total=245760
+byte_sweep tampered=61 rejected=61
+offset_limb_tamper level=4 stage=0 start=22398 len=16 flipped_byte=22398 rejected=true
+offset_limb_tamper level=4 stage=0 start=22398 len=16 flipped_byte=22410 rejected=true
+offset_limb_tamper level=4 stage=0 start=22414 len=384 flipped_byte=22414 rejected=true
+offset_limb_tamper level=4 stage=0 start=22414 len=384 flipped_byte=22794 rejected=true
+offset_limb_tamper level=4 stage=0 start=24177 len=32 flipped_byte=24177 rejected=true
+offset_limb_tamper level=4 stage=0 start=24177 len=32 flipped_byte=24205 rejected=true
+offset_limb_tamper level=5 stage=0 start=44925 len=16 flipped_byte=44925 rejected=true
+offset_limb_tamper level=5 stage=0 start=44925 len=16 flipped_byte=44937 rejected=true
+offset_limb_tamper level=5 stage=0 start=44941 len=192 flipped_byte=44941 rejected=true
+offset_limb_tamper level=5 stage=0 start=44941 len=192 flipped_byte=45129 rejected=true
+offset_limb_tamper level=5 stage=0 start=46512 len=32 flipped_byte=46512 rejected=true
+offset_limb_tamper level=5 stage=0 start=46512 len=32 flipped_byte=46540 rejected=true
+offset_limb_tamper cases=12
+negative_control convention=LeafWithoutOffset honest_proof_rejected=true
+negative_control convention=RelationWithoutOffset honest_proof_rejected=true
+negative_control restored_verifier_accepts=true
+        6.95 real        27.06 user         7.08 sys
+          8596635648  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              828924  page reclaims
+                   0  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+              224037  involuntary context switches
+        560068875847  instructions retired
+        145646589299  cycles elapsed
+          8596560328  peak memory footprint
+exit_code=0

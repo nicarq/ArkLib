@@ -1,0 +1,126 @@
+O10: linear coordinate order inside each inner-offset site
+==========================================================
+
+Status: fixed by the implementation in fprime-full.patch (Akita 999b59f0 + arm B),
+run at fp32 dense, 30 variables, configuration C1. Every formula below is the one
+the prover and the verifier both use in the runs of logs/e2e-*.log. [run]
+
+Conventions
+-----------
+- A site is (key digest, level tag, object, group). Its offsets are the values
+  Off[0], Off[1], ..., Off[len-1] of the Z_q sampler of E0 in stream order
+  (chunk j covers Off[4096 j .. 4096 j + 4095]).
+- "Coordinate" always means one Z_q coefficient, in the power basis
+  1, X, X^2, ... of the ring the value lives in. The offset is added to that
+  coefficient before the decomposition and never to a digit.
+- Every index is "last index fastest" (row-major). All indices start at 0.
+- For a group g at level h:
+    C    number of claims (polynomials) of the group         (1 at C1)
+    B    live blocks per claim
+    n_A  rows of A
+    d_A  inner ring dimension (2048 at L0, L1; 128 at L2 to L5)
+    d_B  outer ring dimension, d_D opening ring dimension     (128)
+    k    extension degree (4), s = d_car challenge-subring dimension (128)
+- The group index is in the site tag, never in the coordinate index. At C1
+  there is one group, tag 0. Outside C1 (run only through the workspace tests):
+    u_t, u_F1, u_F2  exist only for the level's own group, the one committed at
+                     fold h-1; its tag is its index at level h, after the
+                     preceding groups (setup prefix, precommitted groups).
+                     Preceding groups were committed before T_h existed and
+                     carry no commitment offsets.
+    u_e              one site per group of the level, tag = group index.
+    u_H1, u_H2       one site per level, tag 0 (the level has one D image).
+
+Object 2, u_t (key T_h = F_{h-1}, level tag h). Levels 1 to 5.
+---------------------------------------------------------------
+  len  = C * B * n_A * d_A
+  idx(c, i, r, J) = ((c * B + i) * n_A + r) * d_A + J
+    c  claim, i block, r row of A, J coefficient of the row t_{c,i,r} in R_{d_A}.
+  Where the code stores the row as d_A / d_B subcolumns of dimension d_B,
+  J = subcolumn * d_B + j.
+  Prover:  t_hat_{c,i,r} = G^{-1}_{b_outer}( t_{c,i,r} + u_t[c,i,r] ).
+  Row (104') / (104''): see "Rows" below.
+  C1 lengths: 225,280 / 38,400 / 12,288 / 7,168 / 7,168 at L1 .. L5.
+
+Object 5, u_e (key E_h, level tag h). Levels 0 to 5.
+----------------------------------------------------
+  Evaluation-trace levels (L2 to L5):
+    len = C * B * d_A
+    idx(c, i, J) = (c * B + i) * d_A + J
+      J coefficient of the folded opening row e_{c,i} in R_{d_A}
+      (J = subcolumn * d_D + j in D-ring storage).
+  Coefficient-packing levels (L0, L1):
+    len = C * B * k * s
+    idx(c, i, t, u) = ((c * B + i) * k + t) * s + u
+      t  coordinate plane: index of the element beta_t of the canonical
+         F_q-basis of E = F_{q^k} (canonical_extension_basis),
+      u  coefficient in the challenge subring R_s.
+      In D-ring storage the block is k*s/d_D rings and t*s + u = subcolumn*d_D + j.
+  Prover:  e_hat = G^{-1}_{b_open}( e + u_e ), coordinate by coordinate.
+  BOTH rows that read u_e use this one index: the consistency row
+  ((102') at L0, L1; (103'') at L2 to L5) and the scalar opening row
+  ((100') at L0, L1; (101') at L2 to L5).
+  C1 lengths: 262,144 / 56,320 / 3,840 / 1,536 / 1,024 / 896 at L0 .. L5.
+
+Objects 3, 4, 6, 7: u_F1, u_F2 (key T_h) and u_H1, u_H2 (key E_h).
+------------------------------------------------------------------
+  One formula for all four. Let the digitized image be rho = 0 .. R-1 ring
+  elements of dimension d (d = 128), in relation-row order:
+    u_F1: the B rows of the group (RelationRowFamily::Outer, in row order,
+          which is the order of the F-chain source: slice-major, then row),
+    u_F2: the rows of the first F map (CompressionF, map_index 0),
+    u_H1: the D rows (RelationRowFamily::Opening),
+    u_H2: the rows of the first H map (CompressionH, map_index 0).
+    len = R * d
+    idx(rho, j) = rho * d + j
+  Prover:  digits = G^{-1}_{-2}( x + u ), coordinate by coordinate, where x is
+  the image the map digitizes (B t_hat; F_1 of its digits; D e_hat; H_1 of its
+  digits). The bit order inside the negative-binary digits is Akita's and is
+  not part of the offset index.
+  The terminal images p = F_2(..), H_2(..) carry no offset.
+  These objects exist exactly where the level's payload is compressed
+  (L1 to L3 for F, L0 to L3 for H at C1).
+  C1 lengths: u_F1 1,024 / 256 / 256 (L1..L3); u_F2 128; u_H1 256; u_H2 128.
+
+Rows: what the verifier subtracts
+---------------------------------
+The verifier never touches the witness. Each primed row is a shift of the public
+target of the fused stage-2 sum-check (relation claim + opening claim). With
+eq_r = eq(tau1, r) for relation row r, alpha the ring-switch point, and
+v(alpha) = sum_j alpha^j v[j]:
+
+  P(c, v) = c(alpha) * v(alpha)                    quotient-lift route (L0, L1)
+  P(c, v) = (c * v mod X^{d_A} + 1)(alpha)         quotient-free route (L2 .. L5)
+  with c the fold challenge in the ambient ring R_{d_A}.
+
+  (104') / (104'')  + sum_{r} eq_{A row r} * sum_{c,i} P(c_{c,i}, u_t[c,i,r])
+  (103'')           + eq_{cons row} * sum_{c,i} P(c_{c,i}, u_e[c,i])
+  (102')            + eq_{cons row} * sum_{c,i} c_{c,i}(alpha)
+                        * sum_t beta_t * sum_u alpha^u * u_e[c,i,t,u]
+                      (c_{c,i} here is the canonical challenge in R_s)
+  (101')            + eq_{trace row} * sum_c gamma_c * sum_i L_i(block point)
+                        * sum_J tr[J] * u_e[c,i,J]
+                      (gamma claim coefficients, L_i basis weights of the block
+                       part of the opening point, tr the inner trace vector)
+  (100')            + w_scalar * sum_c gamma_c * sum_i L_i(block point)
+                        * sum_t beta_t * sum_u tail_u * u_e[c,i,t,u]
+                      (tail_u basis weights of the tail part of the point)
+  (105')            - sum_{B rows rho} eq_rho * u_F1[rho](alpha)
+  (47') for F       - sum_{rows rho of F_1} eq_rho * u_F2[rho](alpha)
+  (106')            - sum_{D rows rho} eq_rho * u_H1[rho](alpha)
+  (47') for H       - sum_{rows rho of H_1} eq_rho * u_H2[rho](alpha)
+
+The signs are those of Akita's row orientation at 999b59f0 (A, consistency and
+scalar rows carry the recomposed value with weight +1, the B, D and map rows
+with weight -1). Flipping any one of them makes the prover's own final check
+fail. [run, during development]
+
+Not fixed here (outside C1)
+---------------------------
+- More than one group per level: fixed as in "Conventions" and exercised by
+  the workspace tests (setup-prefix and precommitted groups at fp32), not by
+  the 30-variable runs. The specification is silent on which groups carry
+  commitment offsets. [run for the tests named in the report]
+- A chunked witness (num_chunks > 1): not run.
+- A compression chain with other than two maps: rejected with an error.
+- Fields other than q = 2^32 - 99: no inner offsets are derived at all.

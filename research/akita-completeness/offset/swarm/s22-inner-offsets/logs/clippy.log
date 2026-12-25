@@ -1,0 +1,5 @@
+    Checking akita-cpu-backend v0.1.0 (/private/tmp/akita-swarm/s22-inner-offsets/crates/akita-cpu-backend)
+    Checking akita-setup v0.1.0 (/private/tmp/akita-swarm/s22-inner-offsets/crates/akita-setup)
+    Checking akita-pcs v0.1.0 (/private/tmp/akita-swarm/s22-inner-offsets/crates/akita-pcs)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 7.40s
+clippy exit_code=0
