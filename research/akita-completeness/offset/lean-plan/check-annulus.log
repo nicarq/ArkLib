@@ -1,0 +1,26 @@
+command: MATHLIB_PACKAGES=/Users/nicostudio/develop/Nightstream/external/arklib-handoff/ArkLib/.lake/packages bash lean-check.sh offset/lean-plan/Annulus.lean
+Fri Dec 25 06:17:58 UTC 2026
+974d210d16cf550f3018895a807d8c7c890f914bb6c56356dec6cdcc43169d6a  offset/lean-plan/Annulus.lean
+f48a08905f49fc76e5612343677cad09f26ca00fbe5afcf4e41c26b17f207c15  offset/lean-plan/Model.lean
+30691ac9768a6f26c0d92c4410d22141d558cf2ead7fc67f5d39a7f911f4f223  offset/lean-plan/Terminal.lean
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'AkitaAnnulus.firstW_eq_some_iff' depends on axioms: [propext, Quot.sound]
+'AkitaAnnulus.card_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaAnnulus.card_success' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaAnnulus.success_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaAnnulus.pool_inner_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaAnnulus.pool_inner_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaAnnulus.pool_G_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaAnnulus.pool_notG_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaAnnulus.poolMasks_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaAnnulus.poolMasks_inner_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaAnnulus.poolMasks_inner_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaAnnulus.notG_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaAnnulus.notG_le_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaAnnulus.pool_inner_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaAnnulus.poolLaw_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaAnnulus.maskLaw_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaAnnulus.maskLaw_of_eta' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit code: 0
+wall seconds: 5
+forbidden tokens (sorry|axiom|native_decide|ofReduceBool|set_option) in Annulus.lean: 0

@@ -1,0 +1,11 @@
+columns 0 (0 corners), naturals
+real 3.28
+columns 16 (2000 corners), naturals
+real 24.59
+columns 64 (8000 corners), naturals
+real 95.01
+columns 16 (2000 corners), integers
+real 56.02
+columns 64 (8000 corners), integers
+real 197.31
+(baseline with no column: 3.28 s to 7.98 s; other workers were running)
