@@ -1,0 +1,23 @@
+command (from research/akita-completeness): MATHLIB_PACKAGES=/Users/nicostudio/develop/Nightstream/external/arklib-handoff/ArkLib/.lake/packages bash lean-check.sh offset/lean-plan/Layout.lean
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'AkitaOffset.C1.slen_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.chunks_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.adr_inj' depends on axioms: [propext, Quot.sound]
+'AkitaOffset.C1.adr_good' depends on axioms: [propext, Quot.sound]
+'AkitaOffset.C1.adr_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.Wire0.ch_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.Wire0.addr_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.Wire0.preK_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.Wire0.sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.Wire.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.E_C1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.E_C1_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.E_C1_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.E_C1_lab' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.E_C1_pre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.lebWord_inj' depends on axioms: [propext, Quot.sound]
+'AkitaOffset.C1.Wire.nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.hT_C1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.abortBound_C1' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit code: 0
+wall time: 13 s
