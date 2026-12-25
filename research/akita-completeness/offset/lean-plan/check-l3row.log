@@ -1,0 +1,17 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'L3Row.row3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L3Row.rowGF_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L3Row.early_mask_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L3Row.late_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L3Row.fRow_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L3Row.X_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L3Row.X_lo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L3Row.top_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L3Row.hazard_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L3Row.link_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L3Row.class_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L3Row.class_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L3Row.psiN_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L3Row.bin46_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L3Row.bin47_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0, wall 186 s
