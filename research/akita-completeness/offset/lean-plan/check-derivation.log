@@ -1,0 +1,19 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'AkitaOffset.fibre_adaptive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.dig_collision_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.Deriv.derive_fix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.Deriv.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.Samp.uPr_fb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.Samp.samp_bal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.Samp.seqCap_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.Samp.seqBlocks_bal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.Enc.offsets_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.C1Derived_ideal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.Enc.nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.transfer_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.hT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.abortBound_derived' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 9.46
+user 10.21
+sys 2.30
+exit code: 0
