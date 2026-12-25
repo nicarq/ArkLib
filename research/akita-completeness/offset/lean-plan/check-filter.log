@@ -1,0 +1,28 @@
+command (from research/akita-completeness): MATHLIB_PACKAGES=/Users/nicostudio/develop/Nightstream/external/arklib-handoff/ArkLib/.lake/packages bash lean-check.sh offset/lean-plan/Filter.lean
+date: 2026-12-24
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'AkitaFilter.sum_sq_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaFilter.sum_mul_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaFilter.card_mul_sum_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaFilter.sum_coord_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaFilter.level_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaFilter.innerSet_second_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaFilter.innerSet_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaFilter.innerSet_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaFilter.innerSet_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaFilter.card_shell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaFilter.card_poolFail_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaFilter.momentSum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaFilter.moments_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaFilter.alpha' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaFilter.card_annulus_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaFilter.annulusBound_of_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaFilter.inner_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaFilter.inner_ratio_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaFilter.accFloor_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaFilter.pool_runout_L4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaFilter.pool_runout_L5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaFilter.pool_runout_T' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+( timeout 290 /tmp/fchk.sh; )  65.70s user 5.48s system 101% cpu 1:10.37 total
+a298d17a408af56d01d4d39205ca91ee4f9650c3d1c6b17e427d7e53d1ef84e6  Filter.lean
