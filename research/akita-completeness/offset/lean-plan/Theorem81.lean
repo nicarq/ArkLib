@@ -3,14 +3,15 @@ import AxResponseDerivation
 /-! # Theorem 8.1 of `offset/completeness-final.md` for the exact filter: the abort bound
 
 The final assembly. `assembly/build.py` compiles this file after `ModelExact.lean` and the slices
-`SmallTerms`, `EarlyRows`, `ResponseDerivation`, `L3Norm`, `Terminal`, `MaskLawExact`, `L4Attempt`
-and `l5range/partC.lean`, each as a Lean module importing the one before, with every restated
-declaration blanked out. So each row below is a theorem about the one copy of the model in
-`ModelExact.lean`.
+`SmallTerms`, `EarlyRows`, `Terminal`, `MaskLawExact`, `L4Attempt`, `L5Range`, `L3Norm`, `L5Link`,
+`Pi3Rows`, `L3Row` and `ResponseDerivation`, as Lean modules, with every restated declaration
+blanked out. So each row below is a theorem about the one copy of the model in `ModelExact.lean`.
 
-Two rows are hypotheses: `Row3` (π_3, `L3Row.lean`) and `Row5inSExact` (T_5in range state,
-`L5Link.lean`). The thresholds are `E*_4 = 49117995/2`, `E*_5 = 90098125/2`,
-`θ_5 = 12611/100000` and `x_T = 36098785`. -/
+`theorem81` and `theorem81_exact` take the rows `Row3` (π_3) and `Row5inSExact` (T_5in range
+state) as hypotheses. `row3_table` and `row5inSExact_range` prove them from `L3Row.lean` with
+`Pi3Rows.lean` and from `L5Link.lean` with `L5Range.lean`, and `theorem81_final` and
+`theorem81_final_exact` have no row hypothesis. The thresholds are `E*_4 = 49117995/2`,
+`E*_5 = 90098125/2`, `θ_5 = 12611/100000` and `x_T = 36098785`. -/
 
 open Finset
 open scoped Classical
@@ -73,6 +74,37 @@ theorem theorem81_exact (W : WireR) (h3 : Row3 0.119194)
         (fun ω => (C1DerivedR W).runDerived x ω.1 ω.2.1 ω.2.2 = none)
       ≤ Bexact ^ 256 + epsPow + epsSamp + epsColl :=
   (hT_R W x).trans (add_le_add (add_le_add (abort_le_exact h3 h5s x) le_rfl) le_rfl)
+
+/-- The kernel facts of `Pi3Rows.lean` that `L3Row.row3` takes. -/
+theorem pi3Kernel : Pi3.Pi3Kernel :=
+  ⟨fun k hk s => Pi3.coeff_sound k hk (Pi3.chk_all k hk) s, Pi3.total_le, Pi3.rowGF_le_rowP,
+    Pi3.r6_spec, Pi3.r5_spec, Pi3.h1_spec⟩
+
+/-- **Row `π_3`** (`L3Row.row3`). -/
+theorem row3_table : Row3 0.119194 :=
+  L3Row.row3 pi3Kernel
+
+theorem ratio_eq : (1.0083621 : ℝ) = 10083621 / 10 ^ 7 := by norm_num
+
+/-- **Row `T_5in`, range state, for the exact filter** at `E*_4` (`row5inSExact_final`), from the
+two coefficient bounds of `L5Range.lean` and the L4 ratio of `L4Attempt.lean`. -/
+theorem row5inSExact_range :
+    Row5inSExact (49117995 / 2) (12611 / 100000) (17398 / 10 ^ 5) :=
+  row5inSExact_final L5Range.even_coefficient L5Range.odd_coefficient
+    (ratio_eq ▸ l4RatioExact le_rfl)
+
+/-- **Theorem 8.1 at C1 with `M_0 = 0`, for the exact filter.** For every wire layout `W` and
+every request, P_256 with all offsets derived aborts with probability at most
+`B^256 + ε_pow + ε_samp + ε_coll`. -/
+theorem theorem81_final (W : WireR) : AbortBound (C1DerivedR W) :=
+  theorem81 W row3_table row5inSExact_range
+
+/-- The same with `Bexact` in place of the `B` of `Target.lean`. -/
+theorem theorem81_final_exact (W : WireR) (x : (C1DerivedR W).Request) :
+    uPr ((C1DerivedR W).Pre × (C1DerivedR W).Derive × (Fin 256 → (C1DerivedR W).Phase))
+        (fun ω => (C1DerivedR W).runDerived x ω.1 ω.2.1 ω.2.2 = none)
+      ≤ Bexact ^ 256 + epsPow + epsSamp + epsColl :=
+  theorem81_exact W row3_table row5inSExact_range x
 
 end C1
 
@@ -144,5 +176,10 @@ end
 #print axioms AkitaOffset.C1.abortBoundIdeal_exact
 #print axioms AkitaOffset.C1.theorem81
 #print axioms AkitaOffset.C1.theorem81_exact
+#print axioms AkitaOffset.C1.pi3Kernel
+#print axioms AkitaOffset.C1.row3_table
+#print axioms AkitaOffset.C1.row5inSExact_range
+#print axioms AkitaOffset.C1.theorem81_final
+#print axioms AkitaOffset.C1.theorem81_final_exact
 #print axioms AkitaOffset.epsExact_le_rpow
 #print axioms AkitaOffset.eps_le_rpow'

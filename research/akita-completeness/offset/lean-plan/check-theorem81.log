@@ -1,5 +1,5 @@
-Fri Dec 25 02:20:49 CST 2026
-== ModelExact: exit 0, 11 s, 0 declarations blanked, source sha256 348caee6149440bf909349a532faa61c07173c75ba4dd6af0501f2a831bbfd32
+Fri Dec 25 07:55:25 CST 2026
+== ModelExact: exit 0, 11 s, peak 6171 MiB, 0 declarations blanked, source sha256 348caee6149440bf909349a532faa61c07173c75ba4dd6af0501f2a831bbfd32
 'AkitaOffset.Spec.inclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AkitaOffset.Spec.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AkitaOffset.Spec.all_fail_le' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -12,7 +12,7 @@ Fri Dec 25 02:20:49 CST 2026
 'AkitaOffset.abortBound_of_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AkitaOffset.C1.abortBound_of_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
 
-== AxSmallTerms: exit 0, 5 s, 317 declarations blanked, source sha256 4891307fb4d522f9dad4b1e83accbcd24edaa9b65a624f56d307e31dc36f0d52
+== AxSmallTerms: exit 0, 5 s, peak 5741 MiB, 317 declarations blanked, source sha256 4891307fb4d522f9dad4b1e83accbcd24edaa9b65a624f56d307e31dc36f0d52
 'AkitaOffset.Spec.inclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AkitaOffset.Spec.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AkitaOffset.Spec.all_fail_le' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -34,7 +34,7 @@ Fri Dec 25 02:20:49 CST 2026
 'AkitaOffset.C1.block_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AkitaOffset.C1.abort_inclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
 
-== AxEarlyRows: exit 0, 16 s, 30 declarations blanked, source sha256 b631364edfdf07fe74a63bffbdbada96360fec625351f45024ad2c6a3cd2ed94
+== AxEarlyRows: exit 0, 16 s, peak 7505 MiB, 30 declarations blanked, source sha256 b631364edfdf07fe74a63bffbdbada96360fec625351f45024ad2c6a3cd2ed94
 'EarlyRows.row0' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EarlyRows.row1' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EarlyRows.row2' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -49,7 +49,7 @@ Fri Dec 25 02:20:49 CST 2026
 'EarlyRows.cert1' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EarlyRows.cert2' depends on axioms: [propext, Classical.choice, Quot.sound]
 
-== AxTerminal: exit 0, 20 s, 266 declarations blanked, source sha256 30691ac9768a6f26c0d92c4410d22141d558cf2ead7fc67f5d39a7f911f4f223
+== AxTerminal: exit 0, 20 s, peak 6923 MiB, 266 declarations blanked, source sha256 30691ac9768a6f26c0d92c4410d22141d558cf2ead7fc67f5d39a7f911f4f223
 'AkitaOffset.C1.stage_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AkitaOffset.C1.entryT' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AkitaOffset.C1.entry5' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -64,7 +64,7 @@ Fri Dec 25 02:20:49 CST 2026
 'AkitaOffset.C1.row5inE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AkitaOffset.C1.row5inE_dec' depends on axioms: [propext, Classical.choice, Quot.sound]
 
-== AxMaskLawExact: exit 0, 59 s, 465 declarations blanked, source sha256 41c35802839bb036b5ef33db3a4db54328067b378ab8f94e2fb738808001eab5
+== AxMaskLawExact: exit 0, 63 s, peak 8587 MiB, 465 declarations blanked, source sha256 41c35802839bb036b5ef33db3a4db54328067b378ab8f94e2fb738808001eab5
 'AkitaOffset.C1.maskBij' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AkitaOffset.C1.mem_outerMasks' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AkitaOffset.C1.outerMasks_isotropic' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -83,7 +83,7 @@ Fri Dec 25 02:20:49 CST 2026
 'AkitaOffset.C1.rowTexExact' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AkitaOffset.C1.rowTexExact_table' depends on axioms: [propext, Classical.choice, Quot.sound]
 
-== AxL4Attempt: exit 0, 89 s, 763 declarations blanked, source sha256 136141c83a04e126a4875a934398968c7fcc2d0b3199db5edd1964e4859b6dd1
+== AxL4Attempt: exit 0, 83 s, peak 12647 MiB, 763 declarations blanked, source sha256 136141c83a04e126a4875a934398968c7fcc2d0b3199db5edd1964e4859b6dd1
 'AkitaOffset.C1.outerFacts' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AkitaOffset.C1.poolUpperOuter' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AkitaOffset.C1.encoding_charge_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -101,9 +101,19 @@ Fri Dec 25 02:20:49 CST 2026
 'AkitaOffset.C1.row5inEExact' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AkitaOffset.C1.row5inEExact_table' depends on axioms: [propext, Classical.choice, Quot.sound]
 
-== AxL5Rows: exit 0, 4 s, 6 declarations blanked, source sha256 a1d22aab8e3306a39526756744e7e3cd0f47a96fcc744d89885ee8bb63d5841f
+== AxL5RangeAB: exit 0, 596 s, peak 23833 MiB, 0 declarations blanked, source sha256 dca16d54f3f40ea83b307dea94e751677571b41008b119ba9e144e8e54bcd283
+'L5Range.even_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L5Range.even_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L5Range.hazard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L5Range.shell_mgf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L5Range.outside_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L5Range.odd_hazard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L5Range.odd_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L5Range.odd_positions' depends on axioms: [propext, Classical.choice, Quot.sound]
 
-== AxL3Norm: exit 0, 51 s, 261 declarations blanked, source sha256 e67db27ae15d751003ced34ae6abb42f4705bd192ff18174409d817a107368fc
+== AxL5Rows: exit 0, 4 s, peak 5590 MiB, 6 declarations blanked, source sha256 a1d22aab8e3306a39526756744e7e3cd0f47a96fcc744d89885ee8bb63d5841f
+
+== AxL3Norm: exit 0, 50 s, peak 7040 MiB, 261 declarations blanked, source sha256 e67db27ae15d751003ced34ae6abb42f4705bd192ff18174409d817a107368fc
 'AkitaOffset.L3.core' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AkitaOffset.L3.Phi_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AkitaOffset.L3.tv_card' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -111,7 +121,56 @@ Fri Dec 25 02:20:49 CST 2026
 'AkitaOffset.L3.normLaw_z3' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AkitaOffset.L3.row4in' depends on axioms: [propext, Classical.choice, Quot.sound]
 
-== AxResponseDerivation: exit 0, 12 s, 229 declarations blanked, source sha256 f4a4935d17e1a227ca4300b2b5005ae1fc2333f46476845d1bd5aed62f9bdf19
+== AxL5Link: exit 0, 9 s, peak 6131 MiB, 878 declarations blanked, source sha256 ddda9dc3cb8c5d194a5945f2a8ad8463460a4c8bb608a3ad6f04f2c507452d22
+'AkitaOffset.C1.zRow_rowOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.row_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.negMul_sgv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.card_TS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.Df_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.even_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.odd_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.top_energy_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.pool_shell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.cellA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.cellB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.sTop_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.coef_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.coef_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.rangeLink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.row5inSExact_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== AxPi3Rows: exit 0, 6655 s, peak 21063 MiB, 0 declarations blanked, source sha256 f4bb68d46f89946b93944bf567e29d273b54592f995f1d11813ea62076b28f73
+'Pi3.chain_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pi3.slice_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pi3.rowR_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pi3.hazard_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pi3.rowGF_le_rowP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pi3.exp_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pi3.h1_spec' depends on axioms: [propext]
+'Pi3.coeff_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pi3.r6_spec' depends on axioms: [propext]
+'Pi3.r5_spec' depends on axioms: [propext]
+'Pi3.total_le' depends on axioms: [propext]
+'Pi3.chk_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== AxL3Row: exit 0, 142 s, peak 15713 MiB, 454 declarations blanked, source sha256 32d396d82dddc04b610ee679f7e9dcf9ece68100f03e2b6a1ed08831af05c8d2
+'L3Row.row3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L3Row.rowGF_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L3Row.early_mask_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L3Row.late_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L3Row.fRow_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L3Row.X_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L3Row.X_lo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L3Row.top_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L3Row.hazard_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L3Row.link_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L3Row.class_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L3Row.class_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L3Row.psiN_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L3Row.bin46_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L3Row.bin47_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== AxResponseDerivation: exit 0, 11 s, peak 6463 MiB, 229 declarations blanked, source sha256 f4a4935d17e1a227ca4300b2b5005ae1fc2333f46476845d1bd5aed62f9bdf19
 'AkitaOffset.bal_piMap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AkitaOffset.XDeriv.words_fix' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AkitaOffset.XDeriv.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -143,15 +202,36 @@ Fri Dec 25 02:20:49 CST 2026
 'AkitaOffset.C1.abortBound_R' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AkitaOffset.C1.WireR.nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
 
-== Theorem81: exit 0, 3 s, 0 declarations blanked, source sha256 bb2220b1e4ebedea0ba5758ea72190a8f081414094d49b48bb22affc8dc835d8
+== Theorem81: exit 0, 3 s, peak 5589 MiB, 0 declarations blanked, source sha256 6f98bcacf4e72bbbdc53e5e0cff19ab4f0a3218a9ef78fbf7742a06ca0e04869
 'AkitaOffset.C1.rowTinExact_table' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AkitaOffset.C1.abortBoundIdeal_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AkitaOffset.C1.theorem81' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AkitaOffset.C1.theorem81_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.pi3Kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.row3_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.row5inSExact_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.theorem81_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.theorem81_final_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AkitaOffset.epsExact_le_rpow' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AkitaOffset.eps_le_rpow'' depends on axioms: [propext, Classical.choice, Quot.sound]
 
-exit code 0, wall time 268 s
+peak memory of the modules compiled in this run: 23833 MiB (AxL5RangeAB)
+exit code 0, wall time 7667 s
+blanked declarations:
+ModelExact: 0 blanked, 0 with the text of an earlier declaration of that name, 0 without: 
+AxSmallTerms: 317 blanked, 301 with the text of an earlier declaration of that name, 16 without: Request Good5 XE5S XX5 XET cover_rows XX4_le XE5E_le XE5S_le XX5_le XET_le XXT_le chain_le abort_le_of_rows abortBoundIdeal_of_rows C1.abortBound_of_rows
+AxEarlyRows: 30 blanked, 30 with the text of an earlier declaration of that name, 0 without: 
+AxTerminal: 266 blanked, 265 with the text of an earlier declaration of that name, 1 without: Request
+AxMaskLawExact: 465 blanked, 464 with the text of an earlier declaration of that name, 1 without: Request
+AxL4Attempt: 763 blanked, 762 with the text of an earlier declaration of that name, 1 without: Request
+AxL5RangeAB: 0 blanked, 0 with the text of an earlier declaration of that name, 0 without: 
+AxL5Rows: 6 blanked, 5 with the text of an earlier declaration of that name, 1 without: uPr_fst
+AxL3Norm: 261 blanked, 256 with the text of an earlier declaration of that name, 5 without: Var_eq Var_le_E_sq_sub Var_const_mul uniform_E energy_eq
+AxL5Link: 878 blanked, 876 with the text of an earlier declaration of that name, 2 without: Request uPr_fst
+AxPi3Rows: 0 blanked, 0 with the text of an earlier declaration of that name, 0 without: 
+AxL3Row: 454 blanked, 453 with the text of an earlier declaration of that name, 1 without: Request
+AxResponseDerivation: 229 blanked, 227 with the text of an earlier declaration of that name, 2 without: Request count_le
+Theorem81: 0 blanked, 0 with the text of an earlier declaration of that name, 0 without: 
 forbidden words in the compiled sources (sorry, axiom, native_decide, ofReduceBool as code):
        0
-#print axioms lines: 132 with axioms, 0 without any; outside the standard three: 0
+#print axioms lines: 188 with axioms, 0 without any; outside the standard three: 0

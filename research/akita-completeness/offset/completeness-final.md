@@ -63,26 +63,24 @@ No probability or algebra step of this note is argued, outside Section 8.2, whos
 
 Added on 25 December 2026. This section says what Lean accepted, about which object, and what Lean does not see. Its sources are the slice reports `lean-plan/reports/slice01` to `slice24` and, for the assembly, `lean-plan/reports/slice15-assembly.md`.
 
-**Status.** All thirteen row statements and the derivation are accepted by Lean in separate files. `theorem81` (`offset/lean-plan/Theorem81.lean`, checked by `assembly/check.sh`) is accepted with two row hypotheses, each proved in its own file (`L3Row.lean`, `L5Link.lean`). The single-chain check that removes them is in progress, and its result is recorded in `offset/lean-plan/assembly/` when done. [Lean]
+**Status.** `theorem81_final` (`offset/lean-plan/Theorem81.lean`) is accepted by Lean with no row hypothesis. It is checked by `bash offset/lean-plan/assembly/check.sh`, which compiles fourteen modules as one chain over one copy of the model. Two from-scratch runs of that chain exit 0 (7,655 s and 7,667 s) [Lean]. An independent audit of the statement is in `lean-plan/reports/audit-final-statement.md`: faithful, with the caveats listed under "Trust boundary" below. A plain statement with the definitions copied by script is `lean-plan/assembly/STATEMENT.md`.
 
 **The theorem.** Verbatim, in namespace `AkitaOffset.C1`:
 
 ```lean
-theorem theorem81 (W : WireR) (h3 : Row3 0.119194)
-    (h5s : Row5inSExact (49117995 / 2) (12611 / 100000) (17398 / 10 ^ 5)) :
-    AbortBound (C1DerivedR W) :=
-  abortBound_R W (abortBoundIdeal_exact h3 h5s)
+theorem theorem81_final (W : WireR) : AbortBound (C1DerivedR W) :=
+  theorem81 W row3_table row5inSExact_range
 ```
 
 - **In words.** Take any wire layout W and any request x. Draw every oracle answer uniformly and independently. The model's prover P_256 runs on x with every offset derived through the side digest and with the exact filter. It returns no proof with probability at most B^256 + ε_pow + ε_samp + ε_coll. Here B = 0.451487605665, ε_pow = 6,419,200·e^-128, ε_samp = 91,652,480·(99/2^32)^8 and ε_coll = 4,465,382,391,808²/2^257 (`AbortBound`, `lean-plan/Target.lean`). This is the abort bound of Theorem 8.1 at C1 with M_0 = 0 and the count of Lemma 1.2(c).
-- **With the smaller constant.** `theorem81_exact` gives the same statement with B_exact = 0.395613374350 in place of B, under the same two hypotheses.
+- **With the smaller constant.** `theorem81_final_exact` gives the same statement with B_exact = 0.395613374350 in place of B.
 - **The number.** `epsExact_le_rpow` and `eps_le_rpow'` bound both right sides by 2^(−162.05). Lean does not check the further digits of 2^-162.050187; those are exact arithmetic in `final.log` part G.
-- **Check.** `bash offset/lean-plan/assembly/check.sh`, exit 0, 291 s, Lean 4.36.0, warnings as errors. The chain prints 132 `#print axioms` lines, all within propext, Classical.choice and Quot.sound. The compiled sources contain no `sorry`, `axiom`, `native_decide` or `ofReduceBool` (`lean-plan/check-theorem81.log`, slice15).
+- **Check.** `bash offset/lean-plan/assembly/check.sh`, exit 0, 7,667 s from scratch, peak memory about 24 GB, Lean 4.36.0, warnings as errors. The chain prints 188 `#print axioms` lines, all within propext, Classical.choice and Quot.sound. The compiled sources contain no `sorry`, `axiom`, `native_decide` or `ofReduceBool` (`lean-plan/check-theorem81.log`, `lean-plan/reports/slice15b-final-assembly.md`).
 
-**The two hypotheses.**
+**The two rows joined last.** Until the final assembly these were hypotheses h3 and h5s of `theorem81`. `theorem81_final` discharges them as `row3_table` and `row5inSExact_range`.
 - **h3, row π_3.** For every binary layout and every S_2, over uniform field cells of S_3 and one L2 and one L3 attempt, L2 passes and the L3 range test fails with probability at most 0.119194. Lean accepts it as `L3Row.row3` in `L3Row.lean` (exit 0, 186 s). That theorem takes one argument, a structure of six kernel facts, and each of the six is a theorem of `Pi3Rows.lean` (exit 0, 6,040 s) (slice24, slice01).
 - **h5s, row T_5in (range state), exact filter.** For every layout and legal S_4 with E(S_4) ≤ 24,558,997.5, over the field cells of S_5 and 4,096 L4 attempts, the first admitted attempt gives π_5(S_5) > 0.12611 with probability at most 0.17398. Lean accepts it as `row5inSExact_final` in `L5Link.lean` (exit 0, 97 s). That theorem takes three arguments, each a theorem of another checked file: `L5Range.even_coefficient` and `L5Range.odd_coefficient` (`L5Range.lean`, exit 0, 687 s) and `l4RatioExact` (`L4Attempt.lean`) (slice23, slice08, slice22).
-- **What is still to join.** Each slice file is checked alone and restates the model's definitions by script with identical text. The assembly compiles the slices as one module chain over one copy of the model. Eleven of the thirteen rows and the derivation are in that chain today. The two rows above are not yet. Until the result is recorded, read the theorem as printed, with h3 and h5s.
+- **How the files are joined.** Each slice file is also checked alone and restates the model's definitions by script. The assembly compiles every slice over one copy of the model and blanks each restated declaration. Blanking only deletes text, and Lean still checks every use. Two slices needed a name qualified to compile in the chain (`assembly/build.py`, `RENAMES` and `QUALIFY`). No slice file was edited.
 
 **The thirteen row statements and the derivation** [Lean; one file each, exit 0, standard axioms only].
 
@@ -91,11 +89,11 @@ theorem theorem81 (W : WireR) (h3 : Row3 0.119194)
 | ρ_0 | 0.003279282600 | `EarlyRows.row0` | `EarlyRows.lean` |
 | ρ_1 | 0.000000001500 | `EarlyRows.row1` | `EarlyRows.lean` |
 | ρ_2 | 0.008561429385 | `EarlyRows.row2` | `EarlyRows.lean` |
-| π_3 | 0.119194 | `L3Row.row3`, kernel facts from `Pi3Rows.lean` | `L3Row.lean` (hypothesis h3 above) |
+| π_3 | 0.119194 | `L3Row.row3`, kernel facts from `Pi3Rows.lean` | `L3Row.lean` (joined as `row3_table`) |
 | T_4in | 0.089525291961 | `row4in`, from `normLaw_z3` | `L3Norm.lean`, with `L4Entry.lean` |
 | T_4ex | 10^-12 (sharper: 2·10^-34) | `row4exExact_table`, `row4exExact` | `L4Attempt.lean` |
 | T_5in, energy | 0.0010581299 | `row5inEExact` | `L4Attempt.lean` |
-| T_5in, range state | 0.17398 | `row5inSExact_final` | `L5Link.lean` (hypothesis h5s above) |
+| T_5in, range state | 0.17398 | `row5inSExact_final` | `L5Link.lean` (joined as `row5inSExact_range`) |
 | T_5ex | 0.000015239 | `row5exExact_table` | `L5Range.lean` (`l5range/partC.lean`) |
 | T_Tin | 10^-12 (sharper: 9·10^-18) | `rowTin_table`, `rowTinExact_table` | `Terminal.lean`, `Theorem81.lean` |
 | T_Tex | 10^-12 (sharper: 2·10^-26) | `rowTexExact_table`, `rowTexExact` | `MaskLawExact.lean` |
@@ -117,7 +115,9 @@ The twelve rows of B sum to B_exact = 0.395613374350 (`chain_le`). Supporting fi
 2. **Abstract message contents and the absorb-count hypothesis.** The theorem is quantified over `W : WireR`. Its fields are the absorbed form of a message (`Msg`), the attempt nonce (`nonce`, injective), the coordinate orders (`perm`, `wperm`), and the absorbed messages as functions of earlier answers (`head`, `y0`, `body`, `pub`, `ctr`). Lean does not check that any value of them is the byte layout of the code. One field is a numeric hypothesis, `len_le`: the live channel of one root phase makes at most 75,245 non-empty absorbs. That number is read from the code (Lemma 1.2 steps 1 to 4) and is in no specification text. Lean proves `WireR.nonempty`, so the hypotheses are consistent.
 3. **Model against code.** That the model describes the edited protocol at Akita 999b59f0 rests on reading the code and on the run-based audits of L1 to L17 and K1 to K5 (s11, s12, s13), not on Lean. The key order, the tags and the preview prefix are built into the model's definitions.
 4. **The exact filter is not implemented.** The model's filter accepts a mask exactly when ρ(c) ≤ 13. The code at 999b59f0 runs a fixed-point test with a different accepted set, and every run in this archive used that test (s22, s23).
-5. **Non-adaptive request.** The request is fixed before the answers are drawn. A request chosen after oracle queries is not covered.
+5. **Non-adaptive request.** The request is fixed before the answers are drawn. A request chosen after oracle queries is not covered. The written Theorem 8.1 lets the request depend on H_setup and on oracle values outside its root phases. The Lean statement does not, so here it is narrower than the written one.
+6. **The Fiat-Shamir oracle is idealised by construction.** Challenge, proof-of-work and field-pool answers are independent uniform coordinates indexed by phase, stage, attempt, site and counter. They are not an oracle keyed by the absorbed prefix. So V2 Lemma 4.2 (distinct inputs, lazy sampling, product shape) is built into the model's types and is not proved in Lean. H_side and H_off are genuine uniform function tables, and their reduction is proved. This is the one place where the Lean model is easier than the written model M [read, audit].
+7. **Stand-ins inside the model.** The zero-tensor event is "one of the 94 challenge elements is 0 in F_{q^4}", not the real factor formula; the probability bound is the same. The setup scalars are a placeholder that no statement reads. The Rice payload assumes the usual zigzag map. Levels 0 and 1 are abstract: S_1 and S_2 are built by arbitrary request maps into types whose every value is legal, which makes the theorem stronger but says nothing about how those stages are built. C1 and M_0 = 0 are built into the model. No real `WireR` is constructed: the layout hypotheses are shown consistent by a toy value only [read, audit].
 
 ## 0. What this note closes
 
@@ -708,11 +708,11 @@ The table has two value columns. The column "exact filter" is the main line: F�
 | ρ_0 | 0.003279282600 | 0.003279282600 | [Lean] `EarlyRows.row0`. Written proof: cited argument, inputs L15 and L17, arithmetic recomputed (`code_facts.log` part 2) |
 | ρ_1 | 0.000000001500 | 0.000000001500 | [Lean] `EarlyRows.row1`. Written proof: cited argument, inputs L16 and L17 |
 | ρ_2 | 0.008561429385 | 0.008561429385 | [Lean] `EarlyRows.row2`. Written proof in V2 (cited row bound) |
-| π_3 | 0.119194000000 | 0.119194000000 | [Lean] `L3Row.row3` with the kernel facts of `Pi3Rows.lean`; hypothesis h3 of `theorem81` (section "Lean status"). Written proof in HR under L, with correction 1 below |
+| π_3 | 0.119194000000 | 0.119194000000 | [Lean] `L3Row.row3` with the kernel facts of `Pi3Rows.lean`; joined in `theorem81_final` as `row3_table` (section "Lean status"). Written proof in HR under L, with correction 1 below |
 | T_4in | 0.089525291961 | 0.089525291961 | [Lean] `row4in`, `L3Norm.lean`. Written proof in V2 under L, with corrections 3 and 4 |
 | T_4ex | 0.000000000001 | 0.000000000001 | [Lean] `row4exExact_table`; the sharper bound is 2·10^-34 against 6.8·10^-34 |
 | T_5in, energy | 0.001466622266 | 0.001058129900 | [Lean] `row5inEExact`, `L4Attempt.lean`; correction 2 |
-| T_5in, range state | 0.229019266418 | 0.173980000000 | [Lean] `row5inSExact_final`, `L5Link.lean`; hypothesis h5s of `theorem81`; corrections 6 and 7 |
+| T_5in, range state | 0.229019266418 | 0.173980000000 | [Lean] `row5inSExact_final`, `L5Link.lean`; joined in `theorem81_final` as `row5inSExact_range`; corrections 6 and 7 |
 | T_5ex | 0.000441711531 | 0.000015239000 | [Lean] `row5exExact_table`, `L5Range.lean` |
 | T_Tin | 0.000000000001 | 0.000000000001 | [Lean] `rowTin_table`, `Terminal.lean`, for every sandwich filter and so for the exact one; correction 5 |
 | T_Tex | 0.000000000001 | 0.000000000001 | [Lean] `rowTexExact_table`; the sharper bound is 2·10^-26 against 3.9·10^-26 |
@@ -974,7 +974,7 @@ Pr[A wins] ≤ (Q + 1)·ε(0) + ε_side(Q) + Q·√Adv_bind.
 **Not proved.**
 - Completeness against an adversary that can change the polynomial after querying its own request's challenges. Theorem A covers committing adversaries with error (Q + 1)·ε(0) + ε_side(Q), and is not refereed. Outside that class only Proposition B holds, and it is vacuous at Q = 2^64. soundness.md F3's estimate (a guessing term) is not used and is wrong for F′.
 - The annulus premise `AnnulusOne`, on which the sandwich-filter column of Section 7 rests. The main line does not use it.
-- The single-chain Lean check that removes the two row hypotheses of `theorem81` is in progress (section "Lean status").
+- The single-chain Lean check is done: `theorem81_final` has no row hypothesis (section "Lean status").
 - The separation bound |169 − |c(ω)|²| ≥ 792^-63 behind R12's precision rule is argued and run on samples, not in Lean (soundness-final.md E7).
 - The model assumptions: the random-oracle model, A1 for the transcript sponge, the random-permutation model for Keccak-f[1600], and the sponge indifferentiability theorem as quoted.
 - A prove and verify run at C1 with the exact filter, or with the unedited protocol. C1's plan is printed (s12), s02 ran its prefix with the C1 cap, and s22 ran the edit without the exact filter with it.
