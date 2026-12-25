@@ -25,3 +25,10 @@ Quang Dao, author of the Akita polynomial commitment scheme (ePrint 2026/1983), 
 
 ## Hand-back (text; the harness may refuse a report file)
 First line PASS, PARTIAL or BLOCKED. Then: every theorem statement that Lean accepted (names and one-line meaning); what the slice still needs and why; the numbers you proved against the numbers the paper proof uses; any error found; the check command, exit code, wall time, and the axioms printed.
+
+## Addendum for the second batch (base commit c18390b2f)
+- Finished and checked: `Bernstein.lean` (one-sided Bernstein, measure bridge, three tails with variance and range inputs as hypotheses), `TopRows.lean` (hr.md Lemmas 3.1, 3.4, 3.5), `Model.lean` (C1 fold-chain model; `C1.abortBoundIdeal_of_rows` takes the twelve `Row…` bounds and `RowPow`). Reports: offset/lean-plan/reports/slice02-toprows.md and slice04-model.md. Read slice04-model.md in full: it lists the `Row…` interfaces your slice must feed.
+- `Model.lean` is generated from offset/lean-plan/model/part*.lean by model/build.sh. Do not edit either. If your row is one of the `Row…` predicates, aim to prove that exact predicate: restate the needed definitions with identical text (copy with a script, as model/build.sh does) and prove `Row… <table value>`. If you cannot reach the exact predicate, prove the mathematical core over abstract finite laws and state precisely the remaining link to the `Row…` predicate.
+- If a `Row…` predicate is false or unprovable as the model states it (wrong convention, missing hypothesis, too strong a quantifier), say so first with the reason and the corrected statement. Do not weaken silently.
+- The thresholds e4, e5, θ5, xT are free in the assembly. Use the values of completeness-final.md and print the exact rationals you used, so that all slices agree.
+- Still running in this folder: `Pi3Rows.lean` (pi3/), `Filter.lean` (filter/). Do not touch them.
