@@ -1,0 +1,16 @@
+#print axioms AkitaOffset.C1.outerFacts
+#print axioms AkitaOffset.C1.poolUpperOuter
+#print axioms AkitaOffset.C1.encoding_charge_outer
+#print axioms AkitaOffset.C1.encoding_charge_exact
+#print axioms AkitaOffset.C1.encoding_charge_exact_star
+#print axioms AkitaOffset.C1.pool_cap_prob
+#print axioms AkitaOffset.C1.cap4_prob
+#print axioms AkitaOffset.C1.adm4_prob
+#print axioms AkitaOffset.C1.adm4_prob_star
+#print axioms AkitaOffset.C1.row4exExact
+#print axioms AkitaOffset.C1.row4exExact_table
+#print axioms AkitaOffset.C1.l4RatioExact
+#print axioms AkitaOffset.C1.fieldLaw64
+#print axioms AkitaOffset.C1.row5inEExact_of
+#print axioms AkitaOffset.C1.row5inEExact
+#print axioms AkitaOffset.C1.row5inEExact_table

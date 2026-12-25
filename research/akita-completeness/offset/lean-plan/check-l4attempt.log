@@ -1,0 +1,31 @@
+command: MATHLIB_PACKAGES=/Users/nicostudio/develop/Nightstream/external/arklib-handoff/ArkLib/.lake/packages bash lean-check.sh offset/lean-plan/L4Attempt.lean
+Fri Dec 25 07:03:44 UTC 2026
+136141c83a04e126a4875a934398968c7fcc2d0b3199db5edd1964e4859b6dd1  offset/lean-plan/L4Attempt.lean
+41c35802839bb036b5ef33db3a4db54328067b378ab8f94e2fb738808001eab5  offset/lean-plan/MaskLawExact.lean
+d99e5ba41dfb5ab5da0ab6c22e556037316586ce343f3a44f1ff5b5eb5963c57  offset/lean-plan/Encoding.lean
+653702cf0d4c8ac1fe302b9984928660b2ed4c7707cabd0f22e33a255923250d  offset/lean-plan/L4Entry.lean
+0f0f62c553292100759db59c6a1326a768574bf59090c8f2c9dcfa4b610066f7  offset/lean-plan/FieldDigits.lean
+96f05d0301784605368c7f37f1f7dc72cef40d98ba8d3a689f1d0f076d77bea3  offset/lean-plan/encoding/p40_pack.lean
+a19eb3a50ec685794d9c094f1fc24a1cb2f004d2d1d70d85516c252d6ef5a1cc  offset/lean-plan/encoding/p41_model.lean
+04b9df94c07b34668b94d0b16b4f398431dca8bce0a13f58c941f264354d9bc1  offset/lean-plan/encoding/p42_charge.lean
+c766c5ebb3c4a442348b437b1448dab21c30f9a2fcf1c073f79d5c28466d8b56  offset/lean-plan/encoding/p43_links.lean
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'AkitaOffset.C1.outerFacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.poolUpperOuter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.encoding_charge_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.encoding_charge_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.encoding_charge_exact_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.pool_cap_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.cap4_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.adm4_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.adm4_prob_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.row4exExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.row4exExact_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.l4RatioExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.fieldLaw64' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.row5inEExact_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.row5inEExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.row5inEExact_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit code: 0
+wall seconds: 177
+forbidden tokens (sorry|axiom|native_decide|ofReduceBool|set_option) in L4Attempt.lean, outside #print axioms lines: 0
