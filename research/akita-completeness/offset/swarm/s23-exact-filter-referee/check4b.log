@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/Users/nicostudio/develop/Nightstream/external/arklib-handoff/work/akita-completeness/research/akita-completeness/offset/swarm/s23-exact-filter-referee/check4b.py", line 3, in <module>
+    sys.path.insert(0, sys.argv[1])
+                       ~~~~~~~~^^^
+IndexError: list index out of range
