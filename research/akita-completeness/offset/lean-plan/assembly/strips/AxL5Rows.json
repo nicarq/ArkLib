@@ -1,0 +1,38 @@
+[
+{
+"start": 20,
+"end": 30,
+"name": "uPr_fst",
+"sha256": "f474cfd0e1ea4992"
+},
+{
+"start": 56,
+"end": 59,
+"name": "pi5Exact",
+"sha256": "6ccd0381a6305879"
+},
+{
+"start": 63,
+"end": 64,
+"name": "In5Exact",
+"sha256": "45239160abbdcbc1"
+},
+{
+"start": 66,
+"end": 69,
+"name": "Row5exExact",
+"sha256": "e8ccf584f513b282"
+},
+{
+"start": 71,
+"end": 76,
+"name": "Row5inSExact",
+"sha256": "1de2142b2b86f807"
+},
+{
+"start": 223,
+"end": 229,
+"name": "L4RatioExact",
+"sha256": "66e4e6fb253a362f"
+}
+]
