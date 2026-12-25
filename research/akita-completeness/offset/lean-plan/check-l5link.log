@@ -1,0 +1,36 @@
+command: MATHLIB_PACKAGES=/Users/nicostudio/develop/Nightstream/external/arklib-handoff/ArkLib/.lake/packages bash lean-check.sh offset/lean-plan/L5Link.lean
+Fri Dec 25 08:25:08 UTC 2026
+ddda9dc3cb8c5d194a5945f2a8ad8463460a4c8bb608a3ad6f04f2c507452d22  offset/lean-plan/L5Link.lean
+41c35802839bb036b5ef33db3a4db54328067b378ab8f94e2fb738808001eab5  offset/lean-plan/MaskLawExact.lean
+0f0f62c553292100759db59c6a1326a768574bf59090c8f2c9dcfa4b610066f7  offset/lean-plan/FieldDigits.lean
+4b655fa6f5727b22ab7e77f80f13898e98540fe0ee50ad4764cb62fad2229b0a  offset/lean-plan/l5range/part0_header.lean
+b5a2f8d559c6f4a78a6eda2f73678ff12b43216185390386077fab20280e6084  offset/lean-plan/l5range/partA1.lean
+25d80255be0ca9ebd5c4824dac7aaeb1f6ad0c0b0e9d59de09b205a888a31efb  offset/lean-plan/l5range/partA2.lean
+7b733b2944ba44bf2235e8c26ac07ca7c389f6c19a02b875a15b0095ba642de4  offset/lean-plan/l5range/partA3.lean
+9c59833fe373b5277676e701db53e8b74cc33f93c90d74bcc33ce01df6172862  offset/lean-plan/l5range/partA4.lean
+252443068e21c40f1a3d29e5f5297d52a75f4b7f7e8d8bc2447ed20311c429d7  offset/lean-plan/l5range/partB1.lean
+762f7b50d03e3372d9b6172b53be59d9222cf7dd5dcfa5d5e4414df4ebf46d8e  offset/lean-plan/l5range/partB2.lean
+335a9c587039494ba0690d2f17da3e7a6e3194ad4f6482c8c930a6e5f591ca14  offset/lean-plan/l5range/partB3.lean
+a1d22aab8e3306a39526756744e7e3cd0f47a96fcc744d89885ee8bb63d5841f  offset/lean-plan/l5range/partC.lean
+bc5839f0725156568210b8ca6c990d4f786f1fcd13f552eea083a876c544320b  offset/lean-plan/l5range/partZ.lean
+43d3587112214e94c8192398370fef70e5e20d4e8a87546a80c316db36b83792  offset/lean-plan/l4attempt/part1_charge.lean
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'AkitaOffset.C1.zRow_rowOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.row_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.negMul_sgv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.card_TS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.Df_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.even_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.odd_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.top_energy_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.pool_shell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.cellA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.cellB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.sTop_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.coef_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.coef_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.rangeLink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AkitaOffset.C1.row5inSExact_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit code: 0
+wall seconds: 97
+forbidden tokens (sorry|axiom|native_decide|ofReduceBool|set_option) in L5Link.lean, outside #print axioms lines: 0

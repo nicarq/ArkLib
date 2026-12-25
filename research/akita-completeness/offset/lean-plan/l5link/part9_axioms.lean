@@ -1,0 +1,16 @@
+#print axioms AkitaOffset.C1.zRow_rowOf
+#print axioms AkitaOffset.C1.row_fiber
+#print axioms AkitaOffset.C1.negMul_sgv
+#print axioms AkitaOffset.C1.card_TS
+#print axioms AkitaOffset.C1.Df_count
+#print axioms AkitaOffset.C1.even_core
+#print axioms AkitaOffset.C1.odd_core
+#print axioms AkitaOffset.C1.top_energy_le
+#print axioms AkitaOffset.C1.pool_shell
+#print axioms AkitaOffset.C1.cellA
+#print axioms AkitaOffset.C1.cellB
+#print axioms AkitaOffset.C1.sTop_energy
+#print axioms AkitaOffset.C1.coef_even
+#print axioms AkitaOffset.C1.coef_odd
+#print axioms AkitaOffset.C1.rangeLink
+#print axioms AkitaOffset.C1.row5inSExact_final
