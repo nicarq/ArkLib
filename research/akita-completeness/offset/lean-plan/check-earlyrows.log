@@ -1,0 +1,19 @@
+command: MATHLIB_PACKAGES=<ArkLib>/.lake/packages bash lean-check.sh offset/lean-plan/EarlyRows.lean (from research/akita-completeness)
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'EarlyRows.row0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EarlyRows.row1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EarlyRows.row2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EarlyRows.row0_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EarlyRows.row1_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EarlyRows.row2_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EarlyRows.mask31_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EarlyRows.sum_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EarlyRows.sum_colexSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EarlyRows.astar_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EarlyRows.cert0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EarlyRows.cert1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EarlyRows.cert2' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit code: 0
+wall time: 19 s
+sha256 EarlyRows.lean: b631364edfdf07fe74a63bffbdbada96360fec625351f45024ad2c6a3cd2ed94
+false certificates (ρ_0 at 0.0032792825, ρ_1 at 1.478e-9, ρ_2 at 1712285876/(2e11), cylinder count 2^98+1): each rejected, exit 1

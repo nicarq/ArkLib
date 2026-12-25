@@ -1,0 +1,13 @@
+#print axioms EarlyRows.row0
+#print axioms EarlyRows.row1
+#print axioms EarlyRows.row2
+#print axioms EarlyRows.row0_exp
+#print axioms EarlyRows.row1_exp
+#print axioms EarlyRows.row2_exp
+#print axioms EarlyRows.mask31_row
+#print axioms EarlyRows.sum_below
+#print axioms EarlyRows.sum_colexSet
+#print axioms EarlyRows.astar_below
+#print axioms EarlyRows.cert0
+#print axioms EarlyRows.cert1
+#print axioms EarlyRows.cert2
