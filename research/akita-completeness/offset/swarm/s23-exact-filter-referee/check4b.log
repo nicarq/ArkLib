@@ -1,5 +1,10 @@
-Traceback (most recent call last):
-  File "/Users/nicostudio/develop/Nightstream/external/arklib-handoff/work/akita-completeness/research/akita-completeness/offset/swarm/s23-exact-filter-referee/check4b.py", line 3, in <module>
-    sys.path.insert(0, sys.argv[1])
-                       ~~~~~~~~^^^
-IndexError: list index out of range
+max 640-bit table error in ulp vs 900-bit: 0
+code eps_root d=128 q=48: 1  -> code r = 31  paper r (eps=4) = 124
+47 witnesses x 2 shifts: all have rho < 13 exactly at 640 bits; min (169 - rho^2) = 2.3608499073868726e-12 = 2^-38.62
+shifts where paper predicate (eps=4) and code predicate (eps_root) disagree: 47 of 94
+N_{K+/Q}(169-|c|^2): nearest integer has 452 bits (bound 63*log2(792)+7.4=616.3), |frac| ~ 2^-1345, mean X_k = 31.000000, min|169-X_k| = 2^4.41
+N_{K+/Q}(169-|c|^2): nearest integer has 453 bits (bound 63*log2(792)+7.4=616.3), |frac| ~ 2^-1347, mean X_k = 31.000000, min|169-X_k| = 2^5.55
+N_{K+/Q}(169-|c|^2): nearest integer has 452 bits (bound 63*log2(792)+7.4=616.3), |frac| ~ 2^-1348, mean X_k = 31.000000, min|169-X_k| = 2^4.95
+N_{K+/Q}(169-|c|^2): nearest integer has 452 bits (bound 63*log2(792)+7.4=616.3), |frac| ~ 2^-1347, mean X_k = 31.000000, min|169-X_k| = 2^4.69
+N_{K+/Q}(169-|c|^2): nearest integer has 451 bits (bound 63*log2(792)+7.4=616.3), |frac| ~ 2^-1350, mean X_k = 30.999999, min|169-X_k| = 2^3.26
+python3 -I offset/swarm/s23-exact-filter-referee/check4b.py   0.10s user 0.01s system 98% cpu 0.112 total
