@@ -1,0 +1,14 @@
+#print axioms AkitaOffset.Enc.sum_vertex
+#print axioms AkitaOffset.Enc.coord_first
+#print axioms AkitaOffset.Enc.coord_second
+#print axioms AkitaOffset.Enc.chord_min
+#print axioms AkitaOffset.Enc.eps_mono
+#print axioms AkitaOffset.Enc.eps_star
+#print axioms AkitaOffset.Enc.eps_le_cap
+#print axioms AkitaOffset.Enc.charge_total
+#print axioms AkitaOffset.C1.cells_dominated
+#print axioms AkitaOffset.C1.encoding_charge
+#print axioms AkitaOffset.C1.encoding_charge_le
+#print axioms AkitaOffset.C1.encoding_charge_star
+#print axioms AkitaOffset.C1.facts_of_isotropic
+#print axioms AkitaOffset.C1.not_adm4_le
