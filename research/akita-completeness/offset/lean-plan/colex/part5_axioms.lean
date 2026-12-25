@@ -1,0 +1,24 @@
+
+#print axioms ColexLaw.sum_colex_lt
+#print axioms ColexLaw.sum_colexSet_prefix
+#print axioms ColexLaw.card_below_thr
+#print axioms ColexLaw.colex_first_ranks
+#print axioms ColexLaw.colex_first_ranks_suppE
+#print axioms ColexLaw.colexSet_injOn_first
+#print axioms ColexLaw.cyl_multiplicity_le_one
+#print axioms ColexLaw.mem_first_ranks_iff
+#print axioms ColexLaw.signs_fair
+#print axioms ColexLaw.mask31_inRange
+#print axioms ColexLaw.mask31_law
+#print axioms ColexLaw.mask31_rows_law
+#print axioms ColexLaw.incl_count
+#print axioms ColexLaw.suppE_mem
+#print axioms ColexLaw.sum_incl
+#print axioms ColexLaw.incl_eq_budget
+#print axioms ColexLaw.wstar_le
+#print axioms ColexLaw.wstar_attained
+#print axioms ColexLaw.wstar_real
+#print axioms ColexLaw.top56_nat
+#print axioms ColexLaw.top_energy_le
+#print axioms ColexLaw.maskE_sq
+#print axioms ColexLaw.maskE_cross
