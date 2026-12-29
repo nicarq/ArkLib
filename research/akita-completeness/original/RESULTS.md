@@ -65,6 +65,9 @@ in the full experiment.
   estimates and the four-draw estimate, even after clipping. The same
   input forces the proposed capped joint moment above 2⁻⁶⁶. Its required
   upper bound is .739 · 2⁻¹³⁶. These lower bounds concern proof estimates.
+* [The same input](universal/singlefloor.md) puts probability above 2⁻⁹⁹ on
+  a specified column exceeding 72,000. It rules out the maximum test even
+  in isolation, plus the weighted order-statistic and degree-40 estimates.
 * [Three physical replays](diagnostics/physical.md) exhibit the distinction.
   Each has three exceedances and certified admission above .95. The actual
   shortfall is zero at each of these witnesses.
@@ -82,6 +85,7 @@ also needs a C++17 compiler with 128-bit integers.
 ```sh
 python3 -B universal/thirdfloor.py
 python3 -B universal/productfloor.py
+python3 -B universal/singlefloor.py
 python3 -B diagnostics/physical.py
 ```
 

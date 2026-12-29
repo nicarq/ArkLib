@@ -12,7 +12,7 @@ The [block 315 proof](universal/productfloor.md) also rules out replacing
 this expectation by any of eleven short-product bounds or FourDraw. Clipping
 these prices at one still loses too much. Even choosing the smallest of all
 twelve realized prices after seeing the output costs more than 7.2 · 2⁻¹³⁶.
-The [capped joint estimate](universal/productfloor.md#the-capped-joint-estimate-fails-as-well) separately exceeds 2⁻⁶⁶ on this input. These are obstructions to sufficient estimates. None bounds the actual
+The [capped joint estimate](universal/productfloor.md#the-capped-joint-estimate-fails-as-well) separately exceeds 2⁻⁶⁶ on this input. Even the maximum premise alone is false. [A specified column](universal/singlefloor.md) exceeds 72,000 with fresh probability above 2⁻⁹⁹. These are obstructions to sufficient estimates. None bounds the actual
 failure probability from below.
 
 ## The actual finite experiment

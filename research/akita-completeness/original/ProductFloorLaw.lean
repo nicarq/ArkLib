@@ -149,4 +149,44 @@ private theorem mixed {x : ℝ} (h : 0.919 ≤ 2^52 * (2^81 * x)) :
   exact lt_of_lt_of_le (by norm_num : (7.2 : ℝ) < 8 * 0.919)
     (mul_le_mul_of_nonneg_left h (by norm_num))
 
+private def spike (j : TwoTail.Index) (x : Vector) : ℝ :=
+  flag (72000 < TwoTail.column x j)
+
+private theorem spike_nn (j : TwoTail.Index) : ∀ x, 0 ≤ spike j x :=
+  fun _ => flag_nonneg _
+
+private theorem spike_grid {m o c : ℝ} (hm : m ≤ 28672) (ho : o ≤ 14336)
+    (hc : 0 ≤ c) (h : 41696 < 28672 + m + o → 0.999 ≤ 2^38 * c) :
+    0.999 * (64 + m + o - 13088) ≤ 64 * ((29984 / 64 * 2^38) * c) := by
+  by_cases hu : 41696 < 28672 + m + o
+  · linarith only [hm,ho,h hu]
+  linarith only [hc,hu]
+
+private def spikeFloor : ℝ := 1 / 2^99
+
+private theorem coefficient : 2^52 * ((29984 / 64 * 2^38) * spikeFloor) < (0.919 : ℝ) := by
+  norm_num [spikeFloor]
+
+attribute [local irreducible] spikeFloor mean
+
+private theorem spike_total {x : ℝ}
+    (h : 0.919 ≤ 2^52 * ((29984 / 64 * 2^38) * x)) :
+    spikeFloor < x := by
+  have hu := coefficient.trans_le h
+  exact lt_of_mul_lt_mul_left (lt_of_mul_lt_mul_left hu (by norm_num)) (by norm_num)
+
+private theorem first_hit (j : TwoTail.Index) (E G : FreshDraw → Prop)
+    (M O : FreshDraw → ℝ)
+    (start : 0.925 ≤ 2^52 * mass E) (keep : 0.995 * mass E ≤ mass (fun a => E a ∧ G a))
+    (middle : 8400 * mass E ≤ charge E M) (cap : ∀ a, E a → M a ≤ 28672)
+    (opening : 4815 * mass (fun a => E a ∧ G a) ≤ charge (fun a => E a ∧ G a) O)
+    (upper : ∀ a, E a → G a → O a ≤ 14336)
+    (grid : ∀ a, E a → G a → 41696 < 28672 + M a + O a →
+      0.999 ≤ 2^38 * observed (spike j) a) :
+    spikeFloor < firstThree input ThirdFloor.query (fun _ _ x => spike j x) :=
+  spike_total (from_fibers (spike j) E G M O 64 (29984 / 64 * 2^38)
+    (spike_nn j) (by norm_num) (by norm_num) start keep middle cap opening
+    (fun a he hg => spike_grid (cap a he) (upper a he hg)
+      (nonnegative (spike_nn j) a) (grid a he hg)))
+
 end AkitaOriginal.Stock.ProductFloor
