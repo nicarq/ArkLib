@@ -2,6 +2,7 @@ from collections import Counter
 from fractions import Fraction
 from functools import cache
 from itertools import product
+from math import comb
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -134,6 +135,81 @@ def _frontier(layout):
         print(case, result, flush=True)
 
 
+def _pair_reduced():
+    q = 251
+    digits = list(product(range(-2, 2), repeat=4))
+
+    def word(v):
+        return sum(x * 4**i for i, x in enumerate(v))
+
+    field = {word(v) % q: v for v in digits if word(v) > 85 - q}
+    assert len(field) == q
+
+    def complement(v):
+        return tuple((-x) % 4 - 2 for x in v)
+
+    lookup = {v: i for i, v in field.items()}
+    targets = [lookup.get(complement(field[i]), i) for i in range(q)]
+    assert sorted(targets) == list(range(q))
+    pairs = {(x, targets[x]) for x in range(q) if complement(field[x]) in lookup}
+    assert len(pairs) >= q - 5
+    fibers = Counter((x + y) % q for x, y in pairs)
+    assert len(fibers) <= 16 and max(fibers.values()) <= 3**4
+    lines = Counter((a, (y - a * x) % q) for a in range(q) for x, y in pairs)
+    assert max(lines.values()) <= 3**4
+    assert all(n <= 16 for (a, _), n in lines.items() if a != q - 1)
+    print(
+        "reduced coupling",
+        len(pairs),
+        "best affine line",
+        max(lines.values()),
+        "sum fibers",
+        len(fibers),
+    )
+
+
+def _obstruction(layout):
+    offsets = [-8 if i < 64 or i % 4 == 0 else 0 for i in range(128)]
+    assert all(x % 16 == 8 for x in dense.pack(offsets))
+    sums = Counter(
+        a + b for a, b in product(range(-8, 8), repeat=2) if (a + b) % 16 == 8
+    )
+    assert sums == {-8: 9, 8: 7}
+    residues = {
+        sum(x * 16**i for i, x in enumerate(v)) % Q for v in product(sums, repeat=8)
+    }
+    assert len(residues) == 256
+    source = 1 - Fraction(16384 * 99, Q)
+    rho = Fraction(1 << 32, Q)
+    small = Fraction(sum(shift_budget._grid(1, 0)[1][:3800]), 2**512)
+    opening = (1 - 8 * rho**128 * small) ** 30
+    assert 8 * rho**128 * small < 1 and opening > Fraction(7, 20)
+    h = [28672 + 3800 * (j < 240) for j in range(512)]
+    prices = [
+        _bound(case, c, _hist(layout, h))[0]
+        for case, c in [("whole", 1), ("split", 1), ("half", 2)]
+    ]
+    charge = min(1, Fraction(min(prices) - _LIM, 12800000000))
+    budget = Fraction(245, 100 * 2**136)
+    lower = source * opening * charge / 2**129
+    assert charge > Fraction(2, 5) and lower > 7 * budget
+    print("marginal comparison", prices, "profile multiple down", lower // budget)
+    hit = Fraction(9**8, Q)
+    sum_hit = Fraction(256, Q)
+    trials = comb(30, 2) * 128
+    assert hit**32 < Fraction(1, 2**212)
+    for a, t in [(8, 0), (0, 2), (5, 1)]:
+        assert trials * sum_hit**t * hit ** max(0, a - t) / 2**129 < Fraction(1, 2**161)
+    near = trials * comb(32, 12) * hit**12 / 2**129
+    assert near < Fraction(1, 2**165)
+    assert Fraction(1, 2**161) + near + Fraction(1, 2**268) + (
+        7 * rho**2560 + 3 * rho**38400
+    ) / 2**176 + Fraction(1, 2**320) + 1744 * 6 * rho**128 / 2**184 < Fraction(
+        1, 2**160
+    )
+    print("affine comparison", trials, "simultaneous near hits below 2^-165")
+
+
 def _traces(layout, work):
     physical.build(physical.HERE.parent, work, Path(dense.__file__).with_suffix(".cpp"))
     for name, make, run in [
@@ -165,5 +241,7 @@ if __name__ == "__main__":
     _reduced()
     layout = joint._groups()
     _frontier(layout)
+    _pair_reduced()
+    _obstruction(layout)
     with TemporaryDirectory() as tmp:
         _traces(layout, Path(tmp))

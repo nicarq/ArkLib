@@ -418,3 +418,121 @@ and violates the transported low bound on 196 packets, with
 maximum excess 42300. Shift has maximum upper score zero and
 no violations, with largest excess −24719. These counts are
 correlated. The argument charges a union, once, under P.
+
+## Where marginal information provably stops
+
+Consider a relaxation used **only** to test the residual profile
+method. Give two source rows exact independent uniform field words
+*within* each row. Keep independent stock L₂ proposals, independent
+of both rows. Keep the packed low response calculation. Abstract
+away the earlier relation between rows and set the pass and
+uncovered indicators to one. Give the 240 opening cells the law
+of thirty independent uniform field products, also independent
+of the rows. Evaluate the three full-information ceilings above
+with c = 1, 1 and 2 respectively. These are numerical functions of
+the response and opening energies. The relaxed experiment does
+not assert a realizable X₂, opening, rank pattern or uncovered
+Akita history.
+
+The following coupling defeats even the best of these three
+ceilings in this relaxation. For each word of the first row,
+apply a radix-digit involution v ↦ [C−v] to each of its eight
+digits, where C = −8 on single positions and on the lower half,
+and zero elsewhere. Thus, for each logical 128-vector, the packed
+C has all entries 8 modulo 16. The field representatives omit
+99 of the 2³² grid words. Retain every involution pair within the
+field alphabet and fix a word if its partner is omitted. This is
+a permutation, hence the second row has exactly the same product
+law. With probability at least 1−16384 · 99/q there is no omitted
+partner in the entire row. All other response contributions in
+this comparison are zero.
+
+The two independent 129-bit mask words agree with probability
+2⁻¹²⁹. Each decoded mask has 31 taps by
+[unrank_spec](../EarlyColex.lean) and 2⁹⁸ < binom(128,31).
+Multiplying the all-eight vector modulo 16 by any such mask
+leaves it unchanged. Negacyclic signs do not matter at residue
+eight. The two rows together also stay inside the L₂ range by
+2 · 31 · 16 = 992. All 1024 low cells have energy 14336, contributing
+28672 to **every** L3 column since 3 is invertible modulo 512.
+
+Let p₀ be the exact one-cell grid probability of energy below 3800.
+All 240 opening cells have energy at least 3800 with probability
+at least (1−8ρ¹²⁸p₀)³⁰ > .35. At the resulting lower vector H,
+28672 plus 3800 in the first 240 columns, the three numerators
+are 504356222784, 639289794240 and 556867713056. The best price
+in (11) is above .4. All three functions are monotone, so even
+ignoring middle and high energies, the relaxed mean of this price
+exceeds **7B**. Removing another event of mass ε cannot fix this
+gap. This result rules out inferring the required small mean of
+this particular upper bound from these source marginals. It
+says nothing adverse about the actual grouped price or protocol.
+
+## What the true affine law buys, including a constant sum
+
+Now work again in the original experiment. Before the fresh L₂
+proposal, condition on the earlier affine exposure fixing X₁,
+before reading T₁. For two raw packets at the same L₂ columns,
+let X,Y be the 32 field words at the single positions in each.
+The joint law is uniform affine. Let a be the larger of the two
+individual ranks and t the rank of X+Y on this leaf. Neither is
+assumed positive. The probability that all eight digit sums
+are 8 modulo 16 on every one of these words is at most
+
+    (256/q)^t · (9⁸/q)^max(0,a−t).                            (12)
+
+Indeed the integer sums in any digit are −8 or 8, with nine
+and seven choices of the first digit. The resulting 256 field
+sums are distinct. Differences between integer sums of whole
+words are multiples of 16 and strictly below 2q in magnitude,
+so no two different integer sums coincide modulo q. Signed digit
+expansions here are unique by considering the highest differing
+digit. First expose the t independent field sums. On every
+compatible fiber the larger-rank row has at least a−t independent
+scalar readings remaining. Each has at most 9⁸ compatible values.
+This proves (12), including the case of identically fixed sums.
+At t = 0 and a = 32 it gives less than 2⁻²¹². At a = t = 0
+use exact compatibility, which can cost one. No independent
+resampling of X or Y occurs.
+
+For the specific coherent pair mechanism above, multiply by the
+independent proposal equality probability **before** applying
+any pass flags. Union over at most binom(30,2) · 128 packet
+pairs, including the raw last product when available. If t ≥ 2,
+or t = 1 and a ≥ 5, or t = 0 and a ≥ 8, this costs less than
+2⁻¹⁶¹ in total. When a = 32, even matching any twelve of the
+32 words costs below 2⁻¹⁶⁵ including the same union. Apply
+(12) on each twelve-word subset, where the projected larger
+row has rank twelve. Both charges together with all previous
+ones still fit ε. This is a bound on a specified pattern, **not**
+a necessary condition for a high response.
+
+[The prototype](joint_projection.py) also enumerates the
+radix-four, q = 251 case. An exact field permutation matches
+246 of 251 words, while the best affine line with the first
+coordinate free matches 73. The sum takes 16 possible values.
+The stock estimates use integer inequalities, independent of
+this reduced experiment.
+
+## Remaining unrestricted obligation
+
+No field of Retained.Estimates is proved here. The exact goal is
+still exclusion of (9). A sufficient, smaller problem is exclusion
+of (10) with the union above. The residual price in (11) can now
+be evaluated before unknown image readings, from true response
+and opening profiles, the affine decomposition and any fixed
+readings. On paths where that bound saturates, retain the smaller
+exact grouped price if available.
+
+I recommend bounding the joint law of the response and the
+available image projections on the same earlier exposure. Use
+(12)'s order of revealing sums and then surviving coordinates
+for low-digit constraints, conditioning on the actual mask
+relations and charging their frequencies. The missing bound is
+for **all** ways several rows and the remaining digit planes
+can produce a costly profile, including affine offsets that
+leave very few independent coordinates. The marginal example
+explains why separate source tails cannot close this step.
+A proof may instead work directly with (10) where a profile
+bound loses too much. No part of this reasoning changes the
+retained history or downstream probability accounting.
