@@ -935,6 +935,104 @@ private theorem equation_two_of_fractional {ι : Type} [Fintype ι]
   rw [funext (event_max f r covered)]
   exact (event_optimum f r covered B tag w hw).trans h
 
+private def selectedCount (x : Vector) (w : Half → ℝ) (i : ℕ) (b : Half) :=
+  mean fun a => w a * joint x (halves (a,b)) i
+
+private theorem selected_total (x : Vector) (w : Half → ℝ) :
+    (∑ i ∈ range (512 * 128), mean (selectedCount x w i)) =
+      mean fun a => w a * conditional halves x a := by
+  unfold selectedCount
+  rw [sum_mean]
+  simp only [sum_mean, ← mul_sum, sum_joint]
+  rw [commute]
+  simp only [conditional, mean_scale]
+
+private theorem selected_saving (x : Vector) (w : Half → ℝ)
+    (hw : ∀ a, 0 ≤ w a ∧ w a ≤ 1) :
+    mean w - (∑ i ∈ range (512 * 128), mean (selectedCount x w i)) ≤
+      1 - grouped halves x := by
+  rw [selected_total, ← mean_sub, ← optimal_saving halves x, saving_eq]
+  apply mean_mono
+  intro a
+  change w a - w a * conditional halves x a ≤
+    if conditional halves x a ≤ 1 then 1 - conditional halves x a else 0
+  rw [← mul_one_sub]
+  split
+  next h => exact mul_le_of_le_one_left (sub_nonneg.mpr h) (hw a).2
+  next h => exact mul_nonpos_of_nonneg_of_nonpos (hw a).1 (sub_nonpos.mpr (le_of_not_ge h))
+
+private def profileCost {κ : Type} [Fintype κ] (c m : ℕ → κ → ℝ) :=
+  ∑ i ∈ range (512 * 128), ∑ k, c i k * m i k
+
+private def pairedCount (e : Half ≃ Half) (x : Vector) (w : Half → ℝ)
+    (i : ℕ) (b : Half) :=
+  (1/2:ℝ) * (selectedCount x w i b + selectedCount x w i (e b))
+
+private theorem paired_mean (e : Half ≃ Half) (x : Vector) (w : Half → ℝ) (i : ℕ) :
+    mean (pairedCount e x w i) = mean (selectedCount x w i) := by
+  unfold pairedCount
+  rw [mean_scale, mean_add, ← mean_reindex e (selectedCount x w i)]
+  ring
+
+private theorem profile_bound {κ : Type} [Fintype κ] (e : Half ≃ Half)
+    (x : Vector) (w : Half → ℝ) (c m : ℕ → κ → ℝ) (φ : ℕ → κ → Half → ℝ)
+    (hw : ∀ a, 0 ≤ w a ∧ w a ≤ 1)
+    (hc : ∀ i ∈ range (512 * 128), ∀ k, 0 ≤ c i k)
+    (shape : ∀ i ∈ range (512 * 128), ∀ b,
+      pairedCount e x w i b ≤ ∑ k, c i k * φ i k b)
+    (moment : ∀ i ∈ range (512 * 128), ∀ k, mean (φ i k) ≤ m i k) :
+    mean w - profileCost c m ≤ 1 - grouped halves x := by
+  refine le_trans (sub_le_sub_left ?_ _) (selected_saving x w hw)
+  refine sum_le_sum fun i hi => ?_
+  rw [← paired_mean e]
+  refine (mean_mono (shape i hi)).trans ?_
+  rw [← sum_mean univ (fun k b => c i k * φ i k b)]
+  simp only [mean_scale]
+  exact sum_le_sum fun k _ => mul_le_mul_of_nonneg_left (moment i hi k) (hc i hi k)
+
+private theorem split_profile {τ : Type} [Fintype τ] [Nonempty τ]
+    (x : Vector) (g : ℝ) (prices : τ → ℝ)
+    (h : g - mean prices ≤ 1 - grouped halves x) :
+    exactShift x ≤ mean fun t => Retained.deficit 40 (g - prices t) := by
+  rw [exact_shift_eq zeroCoins.1 zeroCoins.2.1]
+  unfold responsePrice groupedPrice Retained.deficit
+  apply max_le
+  · exact (mean_const (α := τ) 0).ge.trans (mean_mono fun t => le_max_left _ _)
+  have he := mean_mono (fun t => le_max_right (0:ℝ) (1 - 40 * (g - prices t)))
+  rw [mean_sub, mean_const, mean_scale, mean_sub, mean_const] at he
+  exact (sub_le_sub_left (mul_le_mul_of_nonneg_left h (by norm_num : (0:ℝ) ≤ 40)) 1).trans he
+
+private theorem equation_two_of_profiles {τ κ : Type} [Fintype τ] [Nonempty τ] [Fintype κ]
+    (f : Coefficients) (r : Query) (covered : History → Prop) (e : Half ≃ Half)
+    (w : History → Half → ℝ) (c m : History → ℕ → κ → ℝ)
+    (φ : History → ℕ → κ → Half → ℝ) (prices : History → τ → ℝ)
+    (hw : ∀ d a, 0 ≤ w d a ∧ w d a ≤ 1)
+    (hc : ∀ d, ∀ i ∈ range (512 * 128), ∀ k, 0 ≤ c d i k)
+    (shape : ∀ d x, ¬ covered d → outcome f r d = some x →
+      ∀ i ∈ range (512 * 128), ∀ b,
+        pairedCount e x (w d) i b ≤ ∑ k, c d i k * φ d i k b)
+    (moment : ∀ d x, ¬ covered d → outcome f r d = some x →
+      ∀ i ∈ range (512 * 128), ∀ k, mean (φ d i k) ≤ m d i k)
+    (allocation : ∀ d x, ¬ covered d → outcome f r d = some x →
+      profileCost (c d) (m d) ≤ mean (prices d))
+    (budget : (mean fun d => if covered d then 0 else
+      paid (fun _ => mean fun t => Retained.deficit 40 (mean (w d) - prices d t))
+        (outcome f r d)) ≤ 2.4542 / 2^136) :
+    (mean fun d => if covered d then 0 else paid exactShift (outcome f r d)) ≤
+      2.4542 / 2^136 := by
+  refine le_trans (mean_mono ?_) budget
+  intro d
+  by_cases h : covered d
+  · simp [h]
+  simp only [h, ↓reduceIte]
+  cases he : outcome f r d with
+  | none => simp [paid]
+  | some x =>
+    apply split_profile x (mean (w d)) (prices d)
+    exact le_trans (sub_le_sub_left (allocation d x h he) _)
+      (profile_bound e x (w d) (c d) (m d) (φ d) (hw d) (hc d)
+        (shape d x h he) (moment d x h he))
+
 private theorem equation_one_remainder (f : Coefficients) (r : Query)
     (covered : History → Prop) (cost : Fin 64 → History → ℝ)
     (bound : ∀ d, (if covered d then paid exactShift (outcome f r d) else 0) ≤
