@@ -14,6 +14,8 @@ UNIT = 10**9
 HERE = Path(__file__).resolve().parent
 LIMIT = 152
 TOTAL = 191
+BINS = 1024
+DEN = 1 << 184
 
 
 def price_table():
@@ -72,7 +74,7 @@ def grid(defect):
     for j in range(1, LIMIT):
         caps[j] = max(caps[j], caps[j - 1])
     assert all(sum(p[e + 1 :]) << (k + 1) <= total for k, e in enumerate(caps))
-    return caps
+    return caps, p
 
 
 def pack(values, planes=8, total=TOTAL):
@@ -86,11 +88,51 @@ def pack(values, planes=8, total=TOTAL):
 
 
 @cache
-def product(defect, n, extra):
-    return pack([PRICE[n * e + extra] for e in grid(defect)])
+def allocation(defect, n, extra):
+    return pack([PRICE[n * e + extra] for e in grid(defect)[0]])
 
 
-def aggregate(d, upper):
+def square(p):
+    raw = int.from_bytes(b"".join(x.to_bytes(48, "little") for x in p), "little")
+    assert sum(p) < 2 * DEN
+    data = (raw * raw).to_bytes(48 * (2 * len(p) - 1), "little")
+    return [
+        (int.from_bytes(data[j : j + 48], "little") + DEN - 1) // DEN
+        for j in range(0, len(data), 48)
+    ]
+
+
+@cache
+def discrete(defect, n, extra, bins=BINS):
+    caps, p = grid(defect)
+    limit = caps[-1]
+    ceiling = PRICE[n * limit + extra]
+    cells = [0] * (bins + 1)
+    for e in range(limit + 1):
+        j = (bins * PRICE[n * e + extra] + ceiling - 1) // ceiling
+        cells[j] += p[e]
+    den = sum(p)
+    h = [(v * DEN + den - 1) // den for v in cells]
+    for _ in range(3):
+        h = square(h)
+    tail = 0
+    for i in range(len(h) - 1, -1, -1):
+        tail += h[i]
+        if (tail << 150) > DEN:
+            return (i * ceiling + bins - 1) // bins
+    raise ValueError("empty energy grid")
+
+
+def ordered(defect, n, extra):
+    caps, _ = grid(defect)
+    out = PRICE[n * caps[-1] + extra]
+    for m in range(2, 9):
+        k = next(k for k in range(LIMIT) if (comb(8, m) << 154) <= 1 << (m * (k + 1)))
+        out += PRICE[n * caps[k] + extra]
+    return out
+
+
+def aggregate(d, upper, product=discrete):
     a = product(d, 5, 14336 if upper else 224)
     b = product(d, 4, 14560 if upper else 448)
     c = product(d, 5, 224)
@@ -98,6 +140,14 @@ def aggregate(d, upper):
 
 
 def check_small():
+    for weights in tuples(range(4), repeat=3):
+        p = [v * (DEN // 10) for v in weights]
+        result = square(p)
+        for k, v in enumerate(result):
+            z = sum(
+                a * b for i, a in enumerate(p) for j, b in enumerate(p) if i + j == k
+            )
+            assert (v - 1) * DEN < z <= v * DEN
     cs = (1, 4, 6, 8, 13)
     for planes in (1, 2, 3, 4):
         for lim in range(1, 10):
@@ -124,31 +174,43 @@ def check_small():
 
 def check():
     check_small()
-    loss = (
-        (8 * F(1, 2**LIMIT) + F(comb(TOTAL + 7, 7), 2**TOTAL))
-        * 300
-        * F(2**32, Q) ** 128
-    )
-    assert loss < F(1, 2**140)
+    density = 300 * F(2**32, Q) ** 128
+    planes = 8 * F(1, 2**LIMIT)
+    costs = [7 * F(1, 2**154), F(comb(TOTAL + 7, 7), 2**TOTAL), F(1, 2**150)]
+    assert all((planes + v) * density < F(1, 2**140) for v in costs)
     print(
         "image exception in units 2^-136, ceiling millionths",
-        -(-loss * 2**136 * 10**6 // 1),
+        -(-(planes + costs[-1]) * density * 2**136 * 10**6 // 1),
     )
-    for d in (0, 8, 16, 24, 28, 30, 31, 32, 40, 64, 96, 128):
+    for d in (0, 8, 16, 24, 31, 32, 33, 34, 35, 40, 64, 96, 128):
         print(
             "rank",
             128 - d,
-            "ceilings x10^6",
-            *[-(-aggregate(d, flag) * 10**6 // 1) for flag in (True, False)],
+            "ceilings x10^6 (order, allocation, bins 256, bins 1024, small opening)",
+            *[
+                -(-c * 10**6 // 1)
+                for c in (
+                    aggregate(d, True, ordered),
+                    aggregate(d, True, allocation),
+                    aggregate(d, True, lambda *a: discrete(*a, bins=256)),
+                    aggregate(d, True),
+                    aggregate(d, False),
+                )
+            ],
             flush=True,
         )
-
-    assert aggregate(31, True) < F(949, 1000) < F(975, 1000) < aggregate(32, True)
-    assert aggregate(0, True) < F(297, 1000)
+    assert (
+        aggregate(31, True, allocation)
+        < F(949, 1000)
+        < F(975, 1000)
+        < aggregate(32, True, allocation)
+    )
+    assert aggregate(34, True) < F(969, 1000) < F(975, 1000) < aggregate(35, True)
+    assert aggregate(0, True) < F(275, 1000)
     assert aggregate(0, False) < F(95, 1000)
     assert aggregate(40, False) < F(49, 100)
     dense = F(
-        44 * product(0, 5, 224) + 19 * product(0, 4, 448) + product(0, 4, 14560),
+        44 * discrete(0, 5, 224) + 19 * discrete(0, 4, 448) + discrete(0, 4, 14560),
         512 * UNIT,
     )
     score = gate(comb(126, 31), 63, 6) * (1 - dense) - F(52129284, 10**9)

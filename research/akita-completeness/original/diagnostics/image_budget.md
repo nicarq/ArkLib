@@ -111,7 +111,8 @@ single-plane cutoff. Apply the density bound to each product and
 sum over 300 products. The total is below .054328 × 2⁻¹³⁶ < 2⁻¹⁴⁰.
 This holds on every earlier part for its own ranks. Integrating over
 the parts with their actual probabilities proves the same uniform
-exception bound for the simultaneous envelopes.
+exception bound for the simultaneous energy envelopes used by the
+integer allocation method below.
 
 ### Turning the envelopes into C
 
@@ -136,13 +137,44 @@ For a column with image energies e₁,…,eₙ, Jensen's inequality gives
 
     P(o + ∑ eᵢ) ≤ (1/n) ∑ P(o + n eᵢ).
 
-For each product of defect d use the dynamic program `pack` to maximize
-∑ P(o+n H(kᵢ)) over its eight planes under the preceding integer
-budget, with the outward rounding. Average the resulting maxima over
-the n products of each group, sum over groups and divide by 512·10⁹
-to obtain C. This argument works for unequal ranks. Constant products
-can instead use their actual eight energies directly. The bits can
-depend on the very same images and setup.
+### Summing the eight plane costs
+
+Let T(e) be the upward-rounded value P(o+n e). Truncate at e* = H(151).
+The chance that any of the eight energies exceeds e* is at most
+8·2⁻¹⁵². Compare three methods on the same one-plane distribution and
+the same allowance of 2⁻¹⁴⁰ over all products.
+
+* **Order statistics.** For the m-th largest energy with 2 ≤ m ≤ 8,
+  take the least k with C(8,m) 2^(−m(k+1)) ≤ 2⁻¹⁵⁴. Exceeding H(k)
+  requires m specified exceedances for one of C(8,m) choices. Sum the
+  T bounds for these seven ranks and the largest at e*.
+* **Integer allocation.** The dynamic program `pack` maximizes
+  ∑ T(H(kᵢ)) under the eight-plane envelope proved above.
+* **Discrete convolution.** Use 1,024 equal subdivisions of [0,T(e*)].
+  For each e ≤ e* round T(e) up to a subdivision endpoint. Retain its
+  original grid mass without renormalizing. Round the bin masses up
+  to multiples of 2⁻¹⁸⁴. Square the polynomial three times, rounding
+  every coefficient up in the same units after each square.
+  Nonnegativity preserves domination throughout. At each multiplication
+  the sum of the input integers is below 2¹⁸⁵, so every convolution
+  coefficient fits the 384-bit radix. Sum the bins from the top down.
+  At the first bin where the cumulative mass exceeds 2⁻¹⁵⁰, charge
+  its index times T(e*)/1024, rounded up. The mass strictly above
+  that bin is at most 2⁻¹⁵⁰. Repeat with 256 subdivisions as a control.
+
+The last method has total exception at most
+
+    300 (2³²/q)¹²⁸ (8·2⁻¹⁵² + 2⁻¹⁵⁰) < .054932 × 2⁻¹³⁶ < 2⁻¹⁴⁰.
+
+Each product has one physical group, so only one choice of n and o per
+product is needed before observing the new values. The alternatives
+also meet the allowance separately. Use 1,024 bins throughout without
+intersecting separately priced events.
+
+Average the product ceilings over the n products of each group, sum
+over groups and divide by 512·10⁹ to obtain C. This works for unequal
+ranks. Constant products can instead use their actual eight energies
+directly. The bits can depend on the very same images and setup.
 
 The [physical layout](../StockFold.lean) gives the following inputs.
 The last column assumes the packed opening energy is at most 224
@@ -164,25 +196,30 @@ The checker gives the following ceilings rounded up. A common rank
 lower bound means one may select exactly that many pivots in each
 product, even when different products coincide.
 
-| Rank per product | Arbitrary opening | Small opening |
-| ---: | ---: | ---: |
-| 128 | .296675 | .094281 |
-| 112 | .541863 | .190270 |
-| 104 | .727844 | .263036 |
-| 97 | .948740 | .347585 |
-| 96 | .985662 | .361547 |
-| 88 | 1.343434 | .489941 |
+The first four columns of results allow arbitrary opening energy.
+The last uses 1,024 subdivisions with the smaller opening allowance.
+
+| Rank | Order statistics | Allocation | 256 bins | 1,024 bins | Small opening |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 128 | .455081 | .296675 | .278171 | .274843 | .090934 |
+| 112 | .928973 | .541863 | .496334 | .490899 | .178959 |
+| 104 | 1.298039 | .727844 | .663192 | .655621 | .242712 |
+| 97 | 1.717564 | .948740 | .866383 | .857479 | .315120 |
+| 96 | 1.786119 | .985662 | .900665 | .892540 | .326995 |
+| 94 | 1.929426 | 1.063586 | .977952 | .968859 | .351839 |
+| 93 | 2.003808 | 1.104177 | 1.019306 | 1.009991 | .364548 |
+| 88 | 2.412781 | 1.343434 | 1.257969 | 1.248255 | .437706 |
 
 In particular the [shift-independent lower bound](forced.md) cannot
-exceed .975 on the rank-97 event except within the stated error,
+exceed .975 on the rank-94 event except within the stated error,
 since even the zero shift gives an upper bound on that minimum. A
-ceiling above .975 at rank 96 gives no converse. These ranks need
+ceiling above .975 at rank 93 gives no converse. These ranks need
 not hold for arbitrary inputs.
 
 On the [dense replay](balance.md) only opening column 200 exceeds 224.
-Using its whole group at the general cap gives C = 1250620507 / 12800000000.
+Using its whole group at the general cap gives C = 6022523061 / 64000000000.
 The certified joint cost bounds Δ from above because B₀ is nonnegative.
-Thus g(1−C)−Δ exceeds .02745, enough even with the reserve. This checks
+Thus g(1−C)−Δ exceeds .02777, enough even with the reserve. This checks
 numerical compatibility on that output, without integrating the shifts
 on the rest of the affine part. The [partial setup example](forced.md)
 shows why C cannot simply be assumed small for every possible exposure.
@@ -195,8 +232,8 @@ shift s and suffix value y the signed indicator is the difference
 of two interval indicators. For s>0 it counts the upper boundary
 (495−s,495] positively and the lower boundary [−528−s,−528) negatively.
 For s<0 interchange the entering and leaving sides. This identity
-also handles overlapping boundary intervals. Keeping the subtraction
-and the common test is essential to retaining the demonstrated savings.
+also handles overlapping boundary intervals. The common test preserves the overlap gain. Keeping the signed
+difference also avoids paying twice for unshifted overflows.
 The sum must be integrated with S under the original shared setup.
 A separate worst-case claim about each observed image pattern is
 already ruled out. No estimate of (1) or of true protocol failure
@@ -204,7 +241,7 @@ follows from the obstruction alone.
 
 Run `python3 -B replay.py /tmp/akita-grouped-check --section grouped_shortfall --section direct_rotations`
 in the parent directory with a fresh output path. The checks include
-reduced exhaustive comparisons of the allocation recurrence and
-omitted-weight distributions, exact grid counts, the integer Fourier
+reduced exhaustive comparisons of the allocation recurrence, rounded
+convolution and omitted-weight distributions, exact grid counts, the integer Fourier
 calculation and the physical replays. The direct rotations section
 regenerates both scalar tables and checks them against the stored files.
