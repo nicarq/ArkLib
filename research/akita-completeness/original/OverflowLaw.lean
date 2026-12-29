@@ -787,6 +787,154 @@ private theorem equation_two_of_classes {ι : Type} [Fintype ι] (f : Coefficien
     · exact le_max_left _ _
     exact le_rfl
 
+private def active (f : Coefficients) (r : Query) (covered : History → Prop)
+    (B : History → Prop) (d : History) :=
+  if covered d ∨ ¬ B d then none else outcome f r d
+
+private def mass (f : Coefficients) (r : Query) (covered B : History → Prop) :=
+  mean fun d => paid (fun _ => 1) (active f r covered B d)
+
+private def eventGain {ι : Type} (f : Coefficients) (r : Query)
+    (covered B : History → Prop) (tag : History → Half → ι) (i : ι) :=
+  mean fun d => paid (fun x => classGain (tag d) x i) (active f r covered B d)
+
+private def eventBill (x : Vector) := 1 - 40 * (1 - grouped halves x)
+
+private theorem event_optimum {ι : Type} [Fintype ι] (f : Coefficients) (r : Query)
+    (covered B : History → Prop) (tag : History → Half → ι)
+    (w : ι → ℝ) (hw : ∀ i, 0 ≤ w i ∧ w i ≤ 1) :
+    (mean fun d => paid eventBill (active f r covered B d)) ≤
+      mass f r covered B - 40 * ∑ i, w i * eventGain f r covered B tag i := by
+  unfold eventGain mass
+  simp only [← mean_scale]
+  rw [sum_mean, ← mean_scale, ← mean_sub]
+  apply mean_mono
+  intro d
+  cases active f r covered B d with
+  | none => simp [paid]
+  | some x =>
+    simp only [paid, eventBill]
+    apply sub_le_sub_left
+    apply mul_le_mul_of_nonneg_left _ (by norm_num)
+    rw [class_sum, ← optimal_saving halves x, saving_eq]
+    apply mean_mono
+    intro a
+    unfold gain
+    split
+    next h => exact mul_le_of_le_one_left (sub_nonneg.mpr h) (hw _).2
+    next h =>
+      exact mul_nonpos_of_nonneg_of_nonpos (hw _).1 (sub_nonpos.mpr (le_of_not_ge h))
+
+private theorem event_exact (f : Coefficients) (r : Query)
+    (covered B : History → Prop) :
+    ∃ tag : History → Half → Bool,
+      mass f r covered B - 40 * bestGain (eventGain f r covered B tag) =
+      mean fun d => paid eventBill (active f r covered B d) := by
+  let tag := fun d a => match active f r covered B d with
+    | none => false
+    | some x => decide (conditional halves x a ≤ 1)
+  refine ⟨tag, ?_⟩
+  apply le_antisymm
+  · have h : eventGain f r covered B tag true ≤ bestGain (eventGain f r covered B tag) :=
+      (le_max_right _ _).trans (single_le_sum (f := fun i =>
+        max 0 (eventGain f r covered B tag i)) (fun _ _ => le_max_left _ _) (mem_univ true))
+    refine le_trans (sub_le_sub_left (mul_le_mul_of_nonneg_left h (by norm_num : (0:ℝ) ≤ 40)) _) ?_
+    unfold mass eventGain
+    rw [← mean_scale, ← mean_sub]
+    apply mean_mono
+    intro d
+    simp only [tag]
+    cases active f r covered B d with
+    | none => simp [paid]
+    | some x =>
+      simp only [paid, classGain, decide_eq_true_eq, eventBill, gain]
+      rw [← optimal_saving halves x, saving_eq]
+  rw [← best_attained]
+  apply event_optimum
+  intro i
+  split <;> norm_num
+
+private theorem small_events {ι : Type} [Nonempty ι] (m ε : ℝ) (y : ι → Bool → ℝ)
+    (h : ε < m → ∃ i, m - 40 * bestGain (y i) ≤ ε) :
+    ∃ i, m - 40 * bestGain (y i) ≤ ε := by
+  rcases lt_or_ge ε m with l | l
+  · exact h l
+  refine ⟨Classical.arbitrary ι, le_trans (sub_le_self _ ?_) l⟩
+  exact mul_nonneg (by norm_num) (sum_nonneg fun _ _ => le_max_left _ _)
+
+private theorem event_limit (f : Coefficients) (r : Query)
+    (covered B : History → Prop) (ε : ℝ)
+    (h : ε < mass f r covered B → ∃ tag : History → Half → Bool,
+      mass f r covered B - 40 * bestGain (eventGain f r covered B tag) ≤ ε) :
+    (mean fun d => paid eventBill (active f r covered B d)) ≤ ε := by
+  obtain ⟨tag, htag⟩ := small_events (mass f r covered B) ε (eventGain f r covered B) h
+  rw [← best_attained] at htag
+  refine le_trans (event_optimum f r covered B tag _ ?_) htag
+  intro i
+  split <;> norm_num
+
+private theorem event_bound (f : Coefficients) (r : Query)
+    (covered B : History → Prop) (d : History) :
+    paid eventBill (active f r covered B d) ≤
+      (if covered d then 0 else paid exactShift (outcome f r d)) := by
+  have eq (x : Vector) : exactShift x = max 0 (eventBill x) :=
+    exact_shift_eq zeroCoins.1 zeroCoins.2.1 x
+  cases ho : outcome f r d with
+  | none => simp [active, ho, paid]
+  | some x =>
+    by_cases c : covered d
+    · simp [active, c, paid]
+    by_cases b : B d
+    · simp only [active, c, b, ho, paid, eq, not_true, or_self, ↓reduceIte]
+      exact le_max_right _ _
+    simp [active, c, b, paid, eq]
+
+private theorem event_max (f : Coefficients) (r : Query)
+    (covered : History → Prop) (d : History) :
+    (if covered d then 0 else paid exactShift (outcome f r d)) =
+      paid eventBill (active f r covered (fun t => 0 < paid eventBill (outcome f r t)) d) := by
+  have eq (x : Vector) : exactShift x = max 0 (eventBill x) :=
+    exact_shift_eq zeroCoins.1 zeroCoins.2.1 x
+  by_cases c : covered d
+  · simp [active, c, paid]
+  cases ho : outcome f r d with
+  | none => simp [active, c, ho, paid]
+  | some x =>
+    have select (v : ℝ) : max 0 v = if 0 < v then v else 0 := by
+      split
+      next h => exact max_eq_right h.le
+      next h => exact max_eq_left (le_of_not_gt h)
+    simp only [active, c, ho, paid, eq, false_or, ↓reduceIte, select]
+    split <;> simp_all only
+
+private theorem equation_two_iff_events (f : Coefficients) (r : Query)
+    (covered : History → Prop) (ε : ℝ) :
+    ((mean fun d => if covered d then 0 else paid exactShift (outcome f r d)) ≤ ε) ↔
+    ∀ B : History → Prop, ε < mass f r covered B →
+      ∃ tag : History → Half → Bool,
+        mass f r covered B - 40 * bestGain (eventGain f r covered B tag) ≤ ε := by
+  constructor
+  · intro h B _
+    obtain ⟨tag, he⟩ := event_exact f r covered B
+    exact ⟨tag, he.le.trans ((mean_mono (event_bound f r covered B)).trans h)⟩
+  intro h
+  rw [funext (event_max f r covered)]
+  apply event_limit
+  apply h
+
+private theorem equation_two_of_fractional {ι : Type} [Fintype ι]
+    (f : Coefficients) (r : Query) (covered : History → Prop)
+    (test : ∀ B : History → Prop, ∃ (tag : History → Half → ι) (w : ι → ℝ),
+      (∀ i, 0 ≤ w i ∧ w i ≤ 1) ∧
+      mass f r covered B - 40 * ∑ i, w i * eventGain f r covered B tag i ≤
+        2.4542 / 2^136) :
+    (mean fun d => if covered d then 0 else paid exactShift (outcome f r d)) ≤
+      2.4542 / 2^136 := by
+  let B := fun d => 0 < paid eventBill (outcome f r d)
+  obtain ⟨tag, w, hw, h⟩ := test B
+  rw [funext (event_max f r covered)]
+  exact (event_optimum f r covered B tag w hw).trans h
+
 private theorem equation_one_remainder (f : Coefficients) (r : Query)
     (covered : History → Prop) (cost : Fin 64 → History → ℝ)
     (bound : ∀ d, (if covered d then paid exactShift (outcome f r d) else 0) ≤

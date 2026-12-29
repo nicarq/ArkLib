@@ -107,6 +107,34 @@ is open. In particular, a low rank or a failed sufficient test does
 not remove any history. No complete field of
 [Retained.Estimates](RetainedBudget.lean) was discharged.
 
+## Fractional tests on the remaining histories
+
+[The fractional calculation](diagnostics/fractional.md) keeps the original
+coverage predicate. For an event of passing uncovered histories with
+unnormalized mass p above ε = 2.4542 × 2⁻¹³⁶, the required integrated
+saving is (p−ε)/40. [Overflow.equation_two_iff_events](OverflowLaw.lean)
+proves equivalence when labels can use the completed history.
+[Overflow.equation_two_of_fractional](OverflowLaw.lean) verifies the
+sufficient weighted comparison, including rank zero. Both are private.
+
+A conditional integer certificate rules out a uniform payment using
+any fractional weights on the old paired maximum before the remaining
+images are read. The fixed fresh proposal alone has mass 2⁻³⁸⁷⁰. A
+response-based weight performed better on a seeded replay. It still
+needs a bound on the actual joint event across the uncovered histories.
+The reduced experiment demonstrates the cost of discarding joint
+constraints. It gives no counterexample for a stock request.
+
+Run the three checks below. The [audit](../../../.audit/l3-fractional.md)
+records the Lean sweep, comparison controls and earlier regression checks.
+
+```sh
+python3 -B replay.py /tmp/akita-l3-fractional --jobs 3 \
+  --section fractional --section response_test --section event_test
+```
+
+## Earlier grouped and shift checks
+
 Run the following in this directory with a fresh output path.
 
 ```sh
@@ -117,7 +145,7 @@ python3 -B replay.py /tmp/akita-l3-grouped --jobs 3 \
 python3 -B diagnostics/balance_bound.py --compare
 ```
 
-The six sections passed. The last command compares five cutoffs using
+The seven sections passed. The last command compares five cutoffs using
 the same arithmetic as the main certificate. It requires a C++20
 compiler with 128-bit integers. The [decision log](../../../.audit/l3-backward.tsv)
 records the checkpoints. The [audit record](../../../.audit/l3-grouped.md)

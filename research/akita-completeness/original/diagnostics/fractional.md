@@ -181,3 +181,118 @@ a proof attempt because it separates masks within a maximum class
 and directly estimates the quantity in the optimal choice of weight.
 The data establish neither a positive saving for this output nor a
 tail bound for the full experiment.
+
+## An exact common-event test for equation (2)
+
+For one request let μ be fresh history mass restricted to passing,
+uncovered histories, **without normalization**. It includes the original
+tape and points. Let ε = 2.4542 × 2⁻¹³⁶. For a set B of histories write
+p = μ(B). For labels i = i(d,a) define
+
+    Lᵢ(B) = ∫_B E_a [1{i(d,a)=i} (1−M_d(a))] dμ(d).
+
+[Overflow.equation_two_iff_events](../OverflowLaw.lean) proves
+
+    (2)  ⟺  for every B with p > ε there is a two-valued label with
+             ∑ᵢ (Lᵢ(B))₊ ≥ (p−ε)/40.
+
+For the forward direction use the sign of 1−M as the label. This attains
+the integral of U for any B. Conversely choose B where 1−40 U > 0.
+Its signed bill is exactly the whole left side of (2). All smaller
+events cost at most their mass. This eliminates the demand for a
+uniform conditional estimate on every earlier part. It does not give
+the inequality for all large events.
+
+[Overflow.equation_two_of_fractional](../OverflowLaw.lean) allows any
+finite label set and ∑ wᵢ Lᵢ(B) in place of the positive parts, with
+weights in [0,1]. Supply zero weights for p ≤ ε. One may choose the
+test after specifying B. In particular, to try the response predictor
+set w = 1{P≤1}. The precise remaining signed comparison for this choice
+on B is
+
+    ∫_B E_a [w (M−P)] dμ ≤ ∫_B E_a (1−P)₊ dμ − (p−ε)/40.
+
+This criterion retains cancellation between groups. One may fall back
+to a different test on all or part of B. The exact equivalence needs
+the freedom to use the completed history in the label. A fixed
+predictor can lose this equivalence.
+
+### A finite upper calculation
+
+Partition earlier observations into h of mass πₕ. On each passing
+uncovered part let u be the remaining uniform affine coordinates.
+For this calculation fix labels depending on h,a and write gₕᵢ for their
+a masses. Use disjoint sets of overflow coordinates j. Let Cₕⱼᵢ(yⱼ)
+bound E_a [1ᵢ E_b Nⱼ] at reading yⱼ(u). A reading must suffice for this
+bound. For example include the full residual tape for a charge
+depending on unknown bits, or bound that charge uniformly over them.
+
+To test all B at once use variables 0 ≤ zₕ(u) ≤ 1. An event has
+z = 1_B. Form pₕ = Eᵤ zₕ and zₕⱼ(y) = Eᵤ[zₕ | yⱼ=y]. Maximize
+
+    ∑ₕ πₕ (pₕ − 40 ∑ᵢ sₕᵢ)
+    sₕᵢ ≥ 0,   sₕᵢ ≥ pₕ gₕᵢ − ∑ⱼ E_y [zₕⱼ(y) Cₕⱼᵢ(y)].
+
+This is a linear program. Its optimum bounds (2) from above. For any
+actual event take the smallest feasible s. Each is at most the
+positive part of the corresponding conditional signed saving. The
+labels may include h, so their positive parts add with weights πₕ.
+The same variables must represent the event in every charge. With
+complete-history labels and exact costs one recovers (2) exactly,
+since the objective after minimizing s is linear in each zₕ(u) and
+the positive part is obtained by selecting its positive coefficients.
+
+Dropping the joint variables and keeping only consistent marginal
+masses enlarges the feasible set. To tighten it, retain the actual
+joint law on a selected tuple of readings. At arbitrary rank this law
+is uniform on its affine image, even for a singleton. A specified tuple
+of values has mass zero if inconsistent and q⁻ʳ otherwise, where r is
+the joint rank restricted to the remaining directions. For scale,
+41,174,638 consistent rank-five point events fit in ε by a union bound.
+A single rank-four point requires prior mass at most .009587 if paid
+at unit cost. These counts say nothing about which points are costly.
+
+### Why marginal ranks can lose the entire allowance
+
+This is a reduced experiment, with **no reachability claim** for Akita.
+Use a uniform quadruple over the stock field, or condition it on the
+sum being one. Both give exactly the same uniform law on every proper
+subset of coordinates. Write t for the indicator that the first
+coordinate is nonzero and k for the number of nonzero remaining
+coordinates. For two equiprobable values of a use
+
+    32 M₁ = 14 + 6t + 6(3−k),    32 M₂ = 40 − 26t.
+
+These are averages of nonnegative integer counts on 32 equiprobable
+suffixes. With w = (1,1/2), 40 times the linear saving equals
+(5/8)(6k+7t−4). It exceeds one everywhere except the origin. At the
+origin both exact gains are nonpositive. The clipped test is therefore
+exact on every subset of the grid, including all rank-zero laws.
+
+On the sum-one hyperplane the price is zero. Every fixed binary test
+costs one at (0,1,0,0) or (1,0,0,0). On the full grid the true price
+is q⁻⁴ > 104 ε. A comparison knowing only all proper subset laws
+cannot distinguish these outcomes. Conditioning can help when it
+exposes a joint linear constraint. Rank loss alone has no fixed sign.
+
+[The exact control](event_test.py) checks all 307 nonempty affine
+subspaces over the binary field, enumerating 75,968 events. The
+unrestricted labels reproduce the price on all 307. Pooling only
+by a before taking positive parts gives a strict gap on ten spaces.
+The script also enumerates the two laws and all three-coordinate
+projections at q = 2,3,5,7. The argument for the stock q is symbolic.
+
+### Remaining obstruction
+
+For the actual uncovered histories we still lack a bound on the
+mass of events with small **response-selected** savings under the
+joint setup. The paired-maximum certificate rules out one uniform
+conditional route. The four-reading control shows why relaxing all
+joint constraints at once can erase enough information to miss ε.
+The next calculation should price the response-selected joint tails
+on the same event, adding joint constraints where a marginal relaxation
+assigns mass to inconsistent or insufficiently likely readings. At
+low rank, use the actual affine relations before pessimistically
+capping individual missing digits. The LP is a mathematical reduction.
+The full-size optimization and a uniform bound over requests remain
+open. The L4–L6 histories and bills are unchanged.

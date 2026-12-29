@@ -157,6 +157,7 @@ SECTIONS = {
     "shared_images": ["diagnostics/shared"],
     "fractional": ["diagnostics/fractional"],
     "response_test": ["diagnostics/response_test"],
+    "event_test": ["diagnostics/event_test"],
     "signed_shifts": ["diagnostics/shift_replay", "diagnostics/shift_budget"],
     "grouped_shortfall": [
         "diagnostics/balance",
