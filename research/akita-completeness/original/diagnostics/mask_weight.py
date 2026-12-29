@@ -1,0 +1,116 @@
+from collections import Counter
+from fractions import Fraction as F
+from itertools import product
+from math import comb
+
+from mask_moment import _DENSITY, _mass, _parity
+
+assert __debug__
+
+
+def _syndrome(groups):
+    size = 128 // groups
+    polys = [[comb(size, i) for i in range(j, size + 1, 2)] for j in (0, 1)]
+
+    def count(odd):
+        coeff = [1] + [0] * 15
+        for i in range(groups):
+            p = polys[int(i < odd)]
+            coeff = [
+                sum(x * coeff[t - j] for j, x in enumerate(p) if j <= t)
+                for t in range(len(coeff))
+            ]
+        return coeff[(31 - odd) // 2]
+
+    return F(max(count(j) for j in range(1, min(32, groups + 1), 2)), 2**98)
+
+
+def _code(step, groups):
+    def even(w):
+        bias = _mass(80, 2 * step, w) / _mass(80, step, w) - 1
+        assert 0 <= bias <= 1
+        size = 128 // groups
+        return ((1 + bias) ** size + (1 - bias) ** size) / 2
+
+    return (even(1) * even(2) ** 3) ** groups
+
+
+def _grid(step):
+    def ratio(w):
+        return _mass(80, step, w) / _mass(80, 1, w)
+
+    return (ratio(1) * ratio(2) ** 3) ** 120
+
+
+def _reference():
+    def ratio(w):
+        return (
+            sum(F(81, 80) ** (2 * w * j * j) for j in range(-8, 8))
+            / 16
+            / _mass(80, 1, w) ** 2
+        )
+
+    rms = (ratio(1) * ratio(2) ** 3) ** 60
+    assert 2**76 < rms < 2**77
+    return rms
+
+
+def _prices():
+    p16, p32, p64 = map(_syndrome, (16, 32, 64))
+    g2, g4, g8, g16 = map(_grid, (2, 4, 8, 16))
+    lead = _code(1, 16)
+    assert lead < 4
+    terms = [
+        (_code(1, 8), p16 / 2),
+        (g2, p32 * 128),
+        (g2 * _code(2, 64), p32),
+        (g4, p64),
+        (g8, F(1, 2**98)),
+        (g16, F(1, 2**129)),
+    ]
+    rms = _reference()
+    assert g2 * _parity(16, F(325, 1000)) ** 5 * rms > 2**35
+    assert g16 * g16 * rms * rms > 2 ** (2 * 63 + 9 * 129)
+    for rows, exponent in [(10, 72), (12, 88), (14, 103)]:
+        total = sum(mass * prob ** (rows // 2) for mass, prob in terms) * _DENSITY ** (
+            2 * rows
+        )
+        print("weighted rows", rows, "error coefficient below 2^-", exponent)
+        assert total < F(1, 2**exponent)
+        if rows == 10:
+            assert 12 < total * rms < 13
+    assert 4 * 128 + 2 ** (80 - 72) <= 1024
+
+
+def _reduced():
+    masks = list(product((1, -1), repeat=3))
+    tested = 0
+    largest = 0
+    for x in product(range(4), repeat=3):
+
+        def key(m, x=x):
+            return sum(i * j for i, j in zip(m, x, strict=True)) % 4
+
+        counts = Counter(map(key, masks))
+        bound = max(counts.values())
+        for pattern in range(1, 256):
+            weights = [int(bool(pattern & (1 << j))) for j in range(8)]
+            sums = Counter()
+            for m, w in zip(masks, weights, strict=True):
+                sums[key(m)] += w
+            value = sum(z * z for z in sums.values())
+            assert value <= bound * sum(weights)
+            largest = max(largest, F(value * 8, bound * sum(weights) ** 2))
+            tested += 1
+    assert tested == 16320 and largest == 2
+    print(
+        "weighted fibers",
+        tested,
+        "largest loss replacing the second moment by the squared mean",
+        largest,
+    )
+
+
+if __name__ == "__main__":
+    _reduced()
+    _prices()

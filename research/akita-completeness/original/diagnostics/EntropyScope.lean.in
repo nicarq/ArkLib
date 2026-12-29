@@ -1147,6 +1147,31 @@ private theorem equation_eighteen_of_moment {J : Type} [Fintype J] [Nonempty J]
       (fun d i j => edge d i j ∧ s d < R d i + R d j) x y
       (2.45 / 2^136 - 1 / 2^160) nonneg detect initial remaining outside)
 
+private theorem weighted_fibers {M K : Type} [Fintype M] [DecidableEq K]
+    (key : M → K) (w : M → ℝ) (b : ℝ)
+    (cap : ∀ m, (∑ n, if key m = key n then (1 : ℝ) else 0) ≤ b) :
+    (∑ m, ∑ n, if key m = key n then w m * w n else 0) ≤ b * ∑ m, w m ^ 2 := by
+  let f := fun m n => (if key m = key n then (1 : ℝ) else 0) * w m ^ 2
+  have one : (∑ m, ∑ n, f m n) ≤ b * ∑ m, w m ^ 2 := by
+    rw [Finset.mul_sum]
+    refine Finset.sum_le_sum fun m _ => ?_
+    unfold f
+    rw [← Finset.sum_mul]
+    exact mul_le_mul_of_nonneg_right (cap m) (sq_nonneg _)
+  have both : (∑ m, ∑ n, if key m = key n then w m * w n else 0) ≤
+      ∑ m, ∑ n, (f m n + f n m) / 2 := by
+    refine Finset.sum_le_sum fun m _ => Finset.sum_le_sum fun n _ => ?_
+    by_cases h : key m = key n
+    · simp only [f, ite_eq_left h, ite_eq_left h.symm, one_mul]
+      nlinarith [sq_nonneg (w m - w n)]
+    · simp [f, h, Ne.symm h]
+  refine le_trans both ?_
+  simp only [← Finset.sum_div, Finset.sum_add_distrib]
+  have flip : (∑ m, ∑ n, f n m) = ∑ m, ∑ n, f m n := Finset.sum_comm
+  rw [flip]
+  linarith only [one]
+
+#print axioms weighted_fibers
 #print axioms block_cauchy
 #print axioms moment_charge
 #print axioms equation_eighteen_of_moment
