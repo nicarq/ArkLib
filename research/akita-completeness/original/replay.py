@@ -161,7 +161,11 @@ SECTIONS = {
     "certificate_frequency": ["diagnostics/certificate_frequency"],
     "entropy_rank": ["diagnostics/entropy_rank"],
     "mask_relations": ["diagnostics/mask_relations", "diagnostics/affine_profile"],
-    "mask_moment": ["diagnostics/mask_moment", "diagnostics/mask_blocks"],
+    "mask_moment": [
+        "diagnostics/mask_moment",
+        "diagnostics/mask_blocks",
+        "diagnostics/mask_bias",
+    ],
     "residual_price": ["diagnostics/residual_price", "diagnostics/residual_tape"],
     "joint_entropy": [
         "diagnostics/joint_entropy",
