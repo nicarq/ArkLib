@@ -196,3 +196,319 @@ response when other rows contribute. Nor does an arbitrary
 rank-128 affine subspace have to contain (14). Bounds (13) and
 (16) remain valid without (14), including rank zero. Neither
 alone gives a small price on all leaves.
+
+## A joint energy test at any rank
+
+The following comparison removes the requirement of a large image
+or an independent response projection on each leaf. **The residual
+energy still has a price.** The comparison is a written deduction.
+The Lean and numerical checks below cover specific parts of it.
+
+### The part of the stock response that is affine before taking digits
+
+Number cells of 128 words from zero. On [level one](../StockSource.lean),
+[foldParts](../StockFold.lean) starts the T₁ digit cells at
+12288 + 3520 = 15808. They end at 29888 exclusive. In row 29
+of X₂ this is column 192. Consistency takes 32 more cells and
+aQuotient 128 more. The rest ends at 3908608/128 = 30536, column
+840. This last interval [352,840) can involve products of tape
+entries with digits of readings of that same tape.
+
+For every physical column j of X₃ choose
+
+    k = 171j mod 512,     t = k if k < 352, otherwise k + 512.
+
+Then 3t mod 512 = j. The entire set of t avoids [352,840) and
+consists of complete eight-plane packets at stride two. After
+the earlier readings determining X₁, both the response and opening
+of X₁ are fixed. Consistency is fixed. The two terms of aQuotient
+are linear in the remaining tape given X₁ and the proposals, so
+expose them modulo q before taking their digits. All nonconstant
+contributions to the chosen low cells 3t are now covered by the
+affine carry law. No exposure of the nonlinear interval is required
+for these cells. This layout argument works for every request and
+all proposed masks. It gives no lower rank bound.
+
+Fix a partition into c nonempty groups of physical columns on this
+early exposure. Each comparison uses k = 0, 1 or 2 selected low
+cells per column (here k is a count). For two, first justify the
+law on both sides, for example by fixing the relevant T₁ words
+on which nonlinear multipliers depend and then their linear
+readings. One can always use a fully fixed side. A group may use
+its own further linear exposure, generators, wrap cover and reveal
+order. Only its **marginal** integral will be used. Choose the
+comparison before revealing the digits to be scored. Never choose
+the best of several tests from the observed score without paying
+for the search.
+
+### How much of a dependent digit can be kept
+
+For step d and residue a, the fresh square has law
+(−8+a+di)², i uniform from 0 to 16/d−1, 0 ≤ a < d.
+Use the step-two grid as the reference. Clip the square **before**
+multiplying by its packing weight.
+
+| Conditional step d | 1 | 2 | 4 | 8 | 16 |
+|---|---:|---:|---:|---:|---:|
+| Cap C(d) | 64 | 64 | 50 | 38 | 22 |
+| Maximum excess per unit weight | 0 | 0 | 14 | 26 | 42 |
+
+For every increasing convex F on [0,64] the mean of F on the
+clipped law is at most its mean on the reference squares. This
+is [low_comparison](EntropyScope.lean.in). On integers through
+64, write F as a constant plus a nonnegative combination of the
+64 functions (x−i)₊ for 0 ≤ i < 64, by taking successive slope
+differences with initial slope zero. The kernel checks every
+hinge at each of the 31 cosets by repeating each class to length
+16. The [integer check](affine_profile.py) also checks failure
+one higher at each nontrivial cap. Thus these are maximal integer
+caps for **this** comparison. At rank zero a fixed square still
+gets up to 22, the reference mean.
+
+For the unclipped variants below with reference step s, require
+d dividing s. Such a class is a mixture of step-s classes. The
+shift r from the reference class in [−8,7] interpolates each
+digit between successive reference digits with the same weights
+1−r/s and r/s. The last right endpoint is 8, with the same square
+as −8. Convexity proves domination after averaging. This includes
+the degenerate grid at −8 for s = 16.
+
+Write Lⱼ for the sum of retained low squares in column j with
+weights 1 on positions divisible by four and 2 elsewhere. These
+are the exact energy weights of [Stock.pack](../StockSource.lean)
+since the two paired outputs have squares summing to twice the
+sum of the input squares. Put all clipping excess in Hⱼ.
+At a fixed guessed wrap and past digits, the conditional steps
+from (13) work for every shift, regardless of other masks. A
+backwards induction over the coordinates and planes therefore
+compares every nonnegative, separately increasing convex test of
+the Lⱼ with the independent reference grid, at cost ρ^dim W.
+Here dim ≤ 110 · 2048 counts free T₁ field words. In the induction
+the reference average over future coordinates preserves monotonicity
+and convexity in the current coordinate. One may expose the entire
+past input plane between planes. Within a plane reveal only the
+preceding output letters, before clipping. The cap depends on the
+fixed subgroup, never on the sampled shift.
+
+### The second exposure on the same tape
+
+Expose the remaining earlier folded data through X₂ by successive
+linear readings as in [the image calculation](joint.md#removing-the-other-image-readings-on-affine-leaves).
+The multipliers are fixed before each reading. At this point T₂
+is affine. There are 300 products in cells [3312,5712), with
+nⱼ = 4 image cells if 80 ≤ j < 240 and 5 elsewhere. In one group
+choose any independent subset of their scalar field readings
+on the translation space. This choice may use the X₂ leaf. Use
+the same subset for all digit planes of a word. Retain the
+following weighted image energy Yⱼ.
+
+* For a chosen field word retain the actual squares of its digits.
+* For every other word retain min(square,43/2) per digit and
+  put the excess in Hⱼ. This includes constants and repeated
+  words. For a bound known before these readings, charge at most
+  85/2 times the weight per omitted digit in Hⱼ.
+
+For a nonnegative increasing convex test, first replace every
+omitted square by 43/2 pointwise. This is the mean square of
+a uniform balanced digit. Jensen permits replacement by
+independent grid squares, even if the omitted readings were
+determined by the chosen ones. Compare just the chosen field
+words to the grid, at cost at most ρ³⁸⁴⁰⁰. There is no rank
+hypothesis, including at rank zero. Dropping the excess from
+the bill as well would be invalid.
+
+An alternative when words repeat is to split the image words in
+each cell into two halves of 16 single and 48 double weights,
+consistently across the planes. Use an independent subset and
+the same clipping rule within each half. The sum of retained
+energies equals the average of the two energies with doubled
+image weights. Convexity of the test in the **vector** of
+column energies bounds the expectation by the average of the
+two comparisons. They can be identical random variables.
+The choice between the whole and half grids is made on the
+early exposure. Neither proof needs independent groups.
+
+### Combining both exposures
+
+Let Eⱼ = Lⱼ + Yⱼ. The rest Hⱼ includes unselected response
+cells, middle and high digits, non-image openings, both clipping
+excesses and up to 224 for a bit cell on [80,272). On a pass
+the corresponding full energy is at most Eⱼ + Hⱼ. This equality
+of low residues with actual low digits only needs to hold on
+passes. On other paths define the score using the same residues
+of the proposed response, regardless of admission.
+
+On the independent low and image grids, round each cell energy
+up in units of 50 and sum the resulting integers Rⱼ. In the
+half comparison double image weights before rounding. At the
+knots 50i use the lower convex hull Gⱼ of the values
+
+    floor(−6 log₂ Pr[Rⱼ ≥ i]).
+
+Linearly interpolate. The hull is nondecreasing. Keep rational
+heights until the deterministic transfer below. Since the actual
+grid energy is at most 50Rⱼ, the fourth-root telescope in
+[tail_score](EntropyScope.lean.in) gives an exponential moment at
+most 4 for 2^(Gⱼ/8) on that grid. All columns of this reference
+grid are independent. The product test is jointly convex as
+an exponential of a sum of convex functions.
+
+For a group g of m columns choose ℓ ≥ ceil(log₂ W) and put
+
+    S_g = ∑_{j in g} Gⱼ(Eⱼ)
+    Z_g = 2^(S_g/8 − 2m − 2 − ℓ).
+
+Given X₂, the mean of Z_g is bounded by its comparison with
+fresh image grids at the observed Lⱼ, times ρ³⁸⁴⁰⁰. This is the
+predictor. Its dependence on L is increasing convex and only
+the early exposure determines its grid. Now apply the low
+comparison to the predictor on that earlier exposure. Since
+ρ^(225280+38400) < 4, the mean of Z_g is at most one, even
+after averaging the true exposure probabilities. In particular
+the choice of image basis later incurs no search penalty.
+
+Pad to 512 scores by zeros. Outside an event of prior probability
+at most 512 · 2⁻¹⁷⁶ = 2⁻¹⁶⁷, Markov and a union bound give
+
+    ∑_g S_g ≤ K = 8 (2·512 + 178c + ∑_g ℓ_g).                  (17)
+
+Together with the earlier charges in [the joint comparison](joint.md)
+and the 2⁻¹⁷⁸ pair bound, this stays below ε = 2⁻¹⁶⁰ by exact
+rational arithmetic in [mask_relations.py](mask_relations.py).
+Conditioning the prior on passing, having a particular rank, or
+being uncovered before applying that sum could invalidate it.
+
+### What still has to be proved
+
+Use [the same direct tables and saturation](joint.md#deterministic-transfer),
+with D = 512 · 10⁹. Put bⱼ(0) = 0 and
+bⱼ(i) = floor Gⱼ(50(i−1)) for 1 ≤ i ≤ ceil((nⱼ+k)14336/50).
+For i = ceil(Eⱼ/50) this is a lower bound even for fractional
+retained energies. For any of the checked nonnegative rates t put
+u = 125000t. Define
+
+    A(H) = min_t [uK + ∑ⱼ max_i (Vⱼ(ceil(Hⱼ/50)+i) − u bⱼ(i))].
+
+Using the realized indices and (17) proves the unsaturated count
+bound A(H)/D or saturation at one. All rates use the same event.
+This step requires no law for H, which can depend on all the
+scored digits. The remaining sufficient inequality is
+
+    E_P[1{passing, uncovered} min(1,(40 A(H)/D−39)₊)]
+        < 2.45 · 2⁻¹³⁶ − 2⁻¹⁶⁰.                               (18)
+
+One can instead retain the exact grouped price wherever it is
+smaller by applying the pointwise restriction (10) directly.
+The energy test need not be sharp there. [equation_eight_of_joint](EntropyScope.lean.in)
+checks the two averages, union charge and implication to (8)
+**conditional** on the prior allowance, score comparisons,
+count bound and strict profile budget. The stock affine exposure,
+grid comparison and direct-table application above are written
+arguments. The Lean kernel separately checks the carry identities,
+the convex low-square comparison, the abstract averaging induction
+and the transfer. It does not yet check a stock instance of (18).
+The link from (8) to later estimates remains [the original one](joint.md#the-pointwise-restriction).
+
+## Numerical separation and the remaining obstruction
+
+The [profile checker](affine_profile.py) uses exact integer histogram
+convolution. The byte width suffices for every
+coefficient since each is at most the product of the total masses.
+The knot score uses the integer bit length of the quotient of sixth
+powers. Rational slopes give the lower hull. Each reported ceiling
+passes A ≤ 499200000000 and the next multiple of 50 fails, for the
+fixed list of rates. These are thresholds of this test only.
+
+| Reference grid | 1 group | 8 groups | 32 groups |
+|---|---:|---:|---:|
+| Image only | 30100 | 29100 | 26100 |
+| One low, step 2 | 25000 | 23700 | 18900 |
+| One low, step 4 | 24500 | 23200 | 18200 |
+| One low, step 8 | 22550 | 21300 | 16750 |
+| One low, step 16 | 15750 | 14750 | 11750 |
+| Two low, step 2 | 19900 | 18250 | 9950 |
+| One low, step 2, image halves | 24400 | 21850 | 11600 |
+
+These entries use ℓ = 0 and bound the **remaining** H, so adding
+a low cell also removes its retained energy from H. With one low,
+step two and one group, 128, 2048 or 8192 bits of wrap cost reduce
+25000 to 24850, 23000 or 15800. A coarse wrap cover can be worse
+than clipping fixed squares after exposing the contributing words.
+
+For a rank comparison, omit t double-weight words in each of the 64
+eight-column image tiles, keeping a joint independent projection on
+the rest. Clipping adds at most 85t per column to H. Compare with
+using the full grid and paying q per missing word, bounded above by
+adding 32 · 64t to ℓ. Either bound works for any affine offsets. The
+table shows how much uniform residual energy can precede this extra
+charge, on the same 50-unit mesh with one low, step two and one group.
+
+| t | 0 | 1 | 2 | 4 | 8 | 16 |
+|---|---:|---:|---:|---:|---:|---:|
+| Clip omitted words | 25000 | 24900 | 24800 | 24650 | 24300 | 23600 |
+| Pay for dimension | 25000 | 23000 | 20750 | 15800 | 6850 | none |
+
+At rank zero the worst possible image excess alone is
+5 · 224 · 85/2 = 47600 on a five-cell column. Thus replacing all
+excesses by their deterministic maxima does not finish (18).
+Actual zero products have zero excess. The two situations must
+remain distinguishable in a proof.
+
+### Stock fixture checks
+
+The [two earlier fixtures](dense.md) have the same X₁. For these
+fixtures only, eight degree-2048 setup slots supply independent
+T₁ words to the chosen side.
+
+    (X₁ row, slot) = (80,237), (89,227), (74,214), (67,235),
+                     (76,239), (77,243), (78,225), (79,233).
+
+The checker reads all 110 entries of each slot in X₁. Each has
+just the constant 1 in the indicated row. The slots miss the
+native inputs. On the root they also miss all nonzero outer
+multipliers in all eight slices. The opening and compressed bits
+vanish as checked in the original fixture. Varying the slots thus
+preserves X₁. In aQuotient at level one their two formal products
+cancel modulo q, since multiplying the unit column by the expanded
+mask gives that mask. They need not preserve the nonlinear suffix.
+
+Fix the other slots for the **low comparison only**. The raw images
+in these eight rows are then independent translated field words.
+Use the images themselves as coordinates, so W = 1. Since the row
+indices represent all classes modulo eight, exactly one of these
+rows supplies each source column. Each mask is a unit and packing
+contains all even increments, hence all conditional steps divide two.
+For the image comparison use the exposure through X₂ from
+[dense.directions](dense.py), which has the verified pivots at the
+two realized prefixes. The predictor for the low comparison depends
+only on the retained low energies, so it can be integrated using
+a different slot exposure afterwards. These partitions need not
+refine one another. Use the same
+fixed step-two test on the entire X₁ leaf with this slot structure.
+The availability of all image pivots at other X₂ prefixes is
+unnecessary because missing words are clipped.
+
+| Trace | max H | upper bound on S | A(H) | direct numerator |
+|---|---:|---:|---:|---:|
+| Dense | 51898 | 26 | 2507947358492 | 285667130122 |
+| Shift | 10795 | 0 | 40677331153 | 168949851 |
+
+The score bound uses the upper knot before convexification.
+Both are below K = 9616. The shift profile clears the threshold.
+Dense illustrates the loss from maximizing over the unknown images.
+Its direct numerator already gives zero shortfall, while (18)
+charges one before pass and coverage indicators. The earlier source
+test also excludes this dense replay. These are checks of the
+comparison, with no estimate of frequency or assertion that
+dense survives the union of exceptions.
+
+**Next obligation.** Bound the joint prior price of actual excesses
+and unscored response digits in (18), or the smaller grouped price
+in (10). I would keep the actual integer contribution on each carry
+step, including the middle and high digits of that same letter,
+and evaluate a conditional price on the surviving image projection
+before maximizing over its energy. The dense trace shows why a
+separate uniform upper bound on H is wasteful. Arbitrary affine
+offsets, nonlinear suffix contributions and the distribution of
+these profiles over the earlier exposure are still essential.
+No unrestricted field of Retained.Estimates is discharged.
