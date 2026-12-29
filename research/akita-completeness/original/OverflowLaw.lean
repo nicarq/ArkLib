@@ -1129,6 +1129,58 @@ private theorem equation_two_of_tables {τ : Type} [Fintype τ]
   | none => simp [paid]
   | some x => exact table_credit x (w d) (credit d) (loss d) (hw d) (hl d) (lower d x hc he)
 
+private theorem mean_of_product {ι : Type} [Fintype ι] [Nonempty ι] (z : ι → ℝ)
+    (hz : ∀ i, 0 ≤ z i) (h : 1 ≤ ∏ i, z i) : 1 ≤ mean z := by
+  have hp : 0 < (Fintype.card ι : ℝ) := by exact_mod_cast Fintype.card_pos
+  have am := Real.geom_mean_le_arith_mean univ (fun _ : ι => 1) z
+    (fun _ _ => zero_le_one) (by simpa using hp) (fun i _ => hz i)
+  simp only [Real.rpow_one, one_mul, sum_const, card_univ, nsmul_eq_mul, mul_one] at am
+  rw [mean, ← mul_sum, mul_comm, ← div_eq_mul_inv]
+  exact (Real.one_le_rpow h (by positivity)).trans am
+
+private theorem equation_two_of_projections {τ ι : Type} [Fintype τ] [Nonempty τ]
+    [Fintype ι] [Nonempty ι] (f : Coefficients) (r : Query) (covered : History → Prop)
+    (w : History → τ → Half → ℝ) (credit : History → τ → ℝ)
+    (z : History → τ → ι → ℝ)
+    (hw : ∀ d a, 0 ≤ mean (fun t => w d t a) ∧ mean (fun t => w d t a) ≤ 1)
+    (hz : ∀ d t i, 0 ≤ z d t i)
+    (projection : ∀ t i, (mean fun d => z d t i) ≤ 1 / 2^147)
+    (lower : ∀ d x, ¬ covered d → outcome f r d = some x → ∀ t,
+      let save := mean (w d t) - ∑ i ∈ range (512 * 128), mean (selectedCount x (w d t) i)
+      credit d t ≤ save ∨ (0 ≤ save ∧ credit d t ≤ 0.037 ∧ 1 ≤ ∏ i, z d t i))
+    (earlier : (mean fun d => if covered d then 0 else
+      paid (fun _ => Retained.deficit 40 (mean (credit d))) (outcome f r d)) ≤
+        2.45 / 2^136) :
+    (mean fun d => if covered d then 0 else paid exactShift (outcome f r d)) ≤
+      2.4542 / 2^136 := by
+  let loss := fun d t => (0.037:ℝ) * mean (z d t)
+  have hl (d : History) (t : τ) : 0 ≤ loss d t :=
+    mul_nonneg (by norm_num) ((mean_const (α := ι) 0).ge.trans (mean_mono (hz d t)))
+  refine equation_two_of_tables f r covered w credit loss hw hl ?_ earlier ?_
+  · intro d x hc hd t
+    rcases lower d x hc hd t with ok | ⟨hs, hu, hp⟩
+    · exact (sub_le_self _ (hl d t)).trans ok
+    have h := mean_of_product (z d t) (hz d t) hp
+    unfold loss
+    linarith only [hs, hu, h]
+  have h (d : History) : 0 ≤ 40 * mean (loss d) :=
+    mul_nonneg (by norm_num) ((mean_const (α := τ) 0).ge.trans (mean_mono (hl d)))
+  refine le_trans (b := mean fun d => 40 * mean (loss d)) (mean_mono ?_) ?_
+  · intro d
+    split
+    · exact h d
+    cases outcome f r d with
+    | none => exact h d
+    | some x => exact le_rfl
+  rw [mean_scale, commute loss]
+  have b (t : τ) : (mean fun d => loss d t) ≤ 0.037 * (1 / 2^147) := by
+    unfold loss
+    rw [mean_scale, commute (fun d i => z d t i)]
+    exact mul_le_mul_of_nonneg_left
+      ((mean_mono (projection t)).trans_eq (mean_const _)) (by norm_num)
+  exact (mul_le_mul_of_nonneg_left ((mean_mono b).trans_eq (mean_const _))
+    (by norm_num : (0:ℝ) ≤ 40)).trans (by norm_num)
+
 private theorem equation_one_remainder (f : Coefficients) (r : Query)
     (covered : History → Prop) (cost : Fin 64 → History → ℝ)
     (bound : ∀ d, (if covered d then paid exactShift (outcome f r d) else 0) ≤

@@ -3,10 +3,11 @@ import subprocess
 from fractions import Fraction as F
 from functools import cache
 from itertools import combinations, product
-from math import comb
+from math import comb, prod
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+import event_test
 import fractional
 import response_test
 import shift_budget
@@ -19,7 +20,6 @@ BIN = 1 << 22
 DEN = 500 * 65536
 SCALE = 1 << 48
 UNIT = 1 << 208
-SAMPLES = 1 << 18
 DEGREE = 7
 
 
@@ -40,7 +40,47 @@ def _price(coeff, energy):
     return -(-cost * BIN // (DEN**DEGREE * SCALE))
 
 
+def _partitions(mask):
+    if not mask:
+        yield ()
+        return
+    for group in range(1, 16):
+        if group & mask == group and group & (mask & -mask):
+            for rest in _partitions(mask ^ group):
+                yield (group, *rest)
+
+
+def _check_joint():
+    spaces = event_test._affine_supports()
+    assert len(spaces) == 307
+    count = unsafe = 0
+    for support in spaces:
+        variable = 0
+        for x in support:
+            variable |= x ^ min(support)
+        for groups in _partitions(variable):
+            if not groups or any(
+                len({x & g for x in support}) != 2 ** g.bit_count() for g in groups
+            ):
+                continue
+            for h in range(1, variable.bit_count() + 1):
+                tail = F(
+                    sum((x & variable).bit_count() >= h for x in support), len(support)
+                )
+                moment = prod(
+                    F(sum(2 ** (x & g).bit_count() for x in support), len(support))
+                    for g in groups
+                )
+                assert moment == F(3, 2) ** variable.bit_count()
+                assert tail ** len(groups) * 2**h <= moment
+                unsafe += tail * 2**h > moment
+                count += 1
+    assert unsafe > 0
+    print("projection checks", count, "independence violations", unsafe, flush=True)
+
+
 def _controls():
+    _check_joint()
     p = F(123, 500)
     for k in range(32):
         assert F(inclusion(range(k)), 2**98) <= p**k
@@ -111,7 +151,7 @@ def _power_lower(exponent, k):
     return value
 
 
-def _charge(g, columns, sets, k, credit):
+def _tilt(g, columns, sets, k, credit):
     powers = [UNIT]
     product_bound = UNIT
     omitted = F(0)
@@ -127,7 +167,22 @@ def _charge(g, columns, sets, k, credit):
         product_bound = -(-product_bound * value // (den * UNIT))
     threshold = ((g - credit) * BIN) // 1
     tail = F(product_bound, _power_lower(threshold, k))
-    return sets * (tail + omitted) * F(2**32, Q) ** (38400 // sets)
+    return tail, omitted
+
+
+def _bits(q):
+    return (q.denominator // q.numerator).bit_length() - 1
+
+
+def _balanced(g, columns, sets, k, credit):
+    tail, omitted = _tilt(g, columns, sets, k, credit)
+    return _bits(sets * (tail + omitted) * F(2**32, Q) ** (38400 // sets))
+
+
+def _whole(g, columns, k, credit):
+    tail, omitted = _tilt(g, columns, 1, k, credit)
+    density = F(2**32, Q) ** 38400
+    return min(_bits(density * tail) // 4, _bits(density * omitted)) - 1
 
 
 def _energies(work):
@@ -144,35 +199,52 @@ def _energies(work):
         yield known + cap, images
 
 
-def _run(work, seed):
+def _run(work, seed, log_n, eighths):
     result = subprocess.check_output(
-        [work / "profile", str(seed)],
+        [work / "profile", str(seed), str(log_n), str(eighths)],
         text=True,
         cwd=work,
         input=" ".join(map(str, response_test._proxy())),
     )
     lines = result.splitlines()
-    g = F(int(lines[0]), SAMPLES)
+    g = F(int(lines[0]), 1 << log_n)
     columns = [tuple(map(int, row.split())) for row in lines[1:]]
     assert len(columns) == 512 and 0 < g <= 1
     assert all(len(row) == DEGREE + 2 and min(row) >= 0 for row in columns)
+    factor = 1 << (log_n - 18)
+    columns = [(e, *(-(-c // factor) for c in coef)) for e, *coef in columns]
     point = 0
     for (fixed, *coef), (cap, images) in zip(columns, _energies(work), strict=True):
         assert fixed == cap
         point += _price(coef, cap + images)
-    assert g - F(point, BIN) >= F(1, 20)
+    assert g - F(point, BIN) >= F(4, 100)
     print(
         "seed",
         seed,
         "selected",
-        int(g * SAMPLES),
+        int(g * (1 << log_n)),
+        "of",
+        1 << log_n,
+        "cutoff in eighths",
+        eighths,
         "rank zero saving down in millionths",
         (g - F(point, BIN)) * 10**6 // 1,
         flush=True,
     )
+    if eighths == 4:
+        if log_n == 18:
+            balanced = _balanced(g, columns, 4, 480, F(1, 40))
+            whole = _whole(g, columns, 100, F(51, 2000))
+            print("balanced .025 bits", balanced, "whole .0255 bits", whole, flush=True)
+            assert whole >= 148
+        else:
+            bits = _balanced(g, columns, 4, 450, F(101, 4000))
+            print("balanced .02525 bits", bits, flush=True)
+            assert bits >= 148
+        return
+    assert log_n == 18 and g - F(point, BIN) >= F(1, 20)
     for sets, k, mills in [(1, 256, 37), (2, 512, 30), (4, 768, 25), (4, 768, 17)]:
-        q = _charge(g, columns, sets, k, F(mills, 1000))
-        bits = (q.denominator // q.numerator).bit_length() - 1
+        bits = _balanced(g, columns, sets, k, F(mills, 1000))
         print(
             "sets", sets, "credit in thousandths", mills, "tail bits", bits, flush=True
         )
@@ -202,4 +274,6 @@ if __name__ == "__main__":
             check=True,
         )
         for seed in [7142, 20260, 97170]:
-            _run(work, seed)
+            _run(work, seed, 18, 5)
+            _run(work, seed, 18, 4)
+        _run(work, 7142, 20, 4)

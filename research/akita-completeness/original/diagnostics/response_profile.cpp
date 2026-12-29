@@ -44,7 +44,7 @@ Mask draw(mt19937_64 &rng) {
   }
   return m;
 }
-bool selected(const Mask &m, Row &out) {
+bool selected(const Mask &m, Row &out, int64_t cutoff) {
   int64_t r = 0;
   for (int j = 0; j < 512; j++) {
     Slot &cell = out[j];
@@ -64,7 +64,7 @@ bool selected(const Mask &m, Row &out) {
     auto t = risk[j < 80 || j >= 240];
     for (int v : cell)
       r += t[abs(v)];
-    if (r > (5LL << 33))
+    if (r > cutoff)
       return false;
   }
   return true;
@@ -73,7 +73,7 @@ bool selected(const Mask &m, Row &out) {
 constexpr int degree = 7;
 constexpr int last = 529;
 constexpr int width = 560;
-constexpr int samples = 1 << 18;
+
 constexpr int streams = 8;
 constexpr int64_t scale = 1LL << 28;
 using Hist = array<uint16_t, width>;
@@ -217,8 +217,13 @@ struct Fit {
 }
 
 int main(int argc, char **argv) {
-  assert(argc == 2);
+  assert(argc == 4);
   int seed = stoi(argv[1]);
+  int logN = stoi(argv[2]);
+  int eighths = stoi(argv[3]);
+  assert((logN == 18 || logN == 20) && (eighths == 4 || eighths == 5));
+  int samples = 1 << logN;
+  int64_t cutoff = int64_t(eighths) << 33;
   check_profile();
   ifstream in("third.i8", ios::binary);
 
@@ -252,19 +257,21 @@ int main(int argc, char **argv) {
     fixedEnergy[j] += 224;
   vector<thread> th;
   for (int h = 0; h < streams; h++)
-    th.emplace_back([h, seed]() {
+    th.emplace_back([h, seed, samples, cutoff]() {
       mt19937_64 rng(seed + h);
       Row out;
       for (int i = 0; i < samples / streams; i++) {
         auto m = draw(rng);
-        if (!selected(m, out))
+        if (!selected(m, out, cutoff))
           continue;
         sizes[h]++;
         for (int j = 0; j < 512; j++)
           for (int r = 0; r < 128; r++) {
             int s = abs(out[j][r]);
             assert(s < width);
-            hist[h][128 * j + r][s]++;
+            auto &count = hist[h][128 * j + r][s];
+            assert(count < UINT16_MAX);
+            count++;
           }
       }
     });

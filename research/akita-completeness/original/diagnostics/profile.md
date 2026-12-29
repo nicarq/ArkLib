@@ -249,3 +249,70 @@ table. To proceed, bound the mean credit over masks on earlier parts
 of nonnegligible mass, retaining their actual joint constraints where
 a balanced partition is too expensive. Further seeded successes alone
 cannot prove (3).
+
+## Keep entire groups when the joint constraints allow it
+
+One can often use two different partitions of exactly the same
+rank-deficient law. Match groups of four eight-column blocks with
+the same n, then fix arbitrary differences between corresponding
+words of the four blocks. There are 20 blocks with n = 4 and 44 with
+n = 5. Each matched tuple retains one free field word. This gives
+rank 9,600. It admits both of the following projections.
+
+* Give one block of each quartet to each set. No column is split.
+* Color corresponding words cyclically across the four blocks,
+  varying the start color equally often within singles and doubles
+  of every product. This gives the balanced t = 4 construction above.
+
+For the first choice it suffices that **within each set** all readings
+are independent, with no constraint between sets. Let Fᵣ be the
+product of the retained factors 1{keptⱼ} L^Aⱼ in set r. Let Bᵣ > 0
+upper bound E Fᵣ by its grid calculation with that set's density cost.
+For T = floor((g−sγ)2²²) an exception on retained bins implies
+∏ Fᵣ ≥ Lᵀ. Thus its probability is at most
+
+    (∏ Bᵣ / Lᵀ)^(1/4).
+
+Indeed, on this event the arithmetic mean of Fᵣ/Bᵣ is at least the
+reciprocal of this bound by AM–GM. The expected arithmetic mean is
+at most one. This argument also works for other counts of sets.
+Here the numerator is the same product as on the full grid with
+density ρ³⁸⁴⁰⁰. The omitted-bin probabilities are added **outside**
+the fourth root. The checker uses the full density even there, and
+subtracts one bit from the smaller of the two bit bounds. No floating
+point root is taken.
+
+[Overflow.mean_of_product and equation_two_of_projections](../OverflowLaw.lean)
+verify a general version of this step. Use each factor scaled to
+2⁻¹⁴⁸ Fᵣ/Bᵣ plus the common omitted-bin indicator, when both charges
+are at most 2⁻¹⁴⁸. Their expectations are at most 2⁻¹⁴⁷. On exceptions
+the product is at least one. Delete the table weights there. This
+discharges the aggregate loss premise given the separate projection
+bounds and pointwise alternatives. Only the mean credit premise (3)
+then remains. At arbitrary rank one can also keep the original
+allocation, or zero credit when neither method qualifies.
+
+On the same three tables restrict P to at most 1/2. The first
+calculation uses k = 480 and the second uses k = 100. Both use
+N = 262,144. The whole-group projection reaches the target on the
+same joint law where the within-column split misses it.
+
+| Seed | Selected | Balanced .025 bits | Whole groups .0255 bits |
+| ---: | ---: | ---: | ---: |
+| 7142 | 24079 | 117 | 154 |
+| 20260 | 24054 | 114 | 151 |
+| 97170 | 24128 | 115 | 152 |
+
+Separately, increase N to 1,048,576 on seed 7142 at the same cutoff
+and use k = 450. Round aggregate coefficients up to 2⁻⁴⁸. The balanced
+test selects 96,462 entries and qualifies at .02525 with 155 bits.
+This works even when repetitions are **within** a column, provided
+each balanced set is jointly free. It gives no guarantee at every
+rank-9,600 projection. For the original stock law, use a table size
+chosen on h or a valid mixture of bounds.
+
+The reduced control enumerates all 307 affine supports on four binary
+readings. For each partition of the nonconstant readings into jointly
+free sets and each positive count threshold it compares the true tail
+to the product bound at L = 2. All 3,524 comparisons passed. Treating
+the sets as independent would understate the tail in nine comparisons.
