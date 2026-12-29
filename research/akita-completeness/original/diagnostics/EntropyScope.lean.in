@@ -1259,6 +1259,101 @@ private theorem equation_eighteen_of_upper {J : Type} [Fintype J] [Nonempty J]
   exact equation_eighteen_of_pairs f r covered a q edge R V s T pos cert
     (upper_budget q _ _ u c comparison cost error outside)
 
+private def bandWeight (w : ℕ → ℝ) (t l : ℕ) : ℝ :=
+  if t = 0 then 1 else if 57344 < t then 0 else (w l - w 0) / (w t - w 0)
+
+private theorem band_weight_bounds (w : ℕ → ℝ) (hw : StrictMono w)
+    (t l : ℕ) (hl : l ≤ 57344) :
+    0 ≤ bandWeight w t l ∧ (t ≤ l → 1 ≤ bandWeight w t l) := by
+  unfold bandWeight
+  split
+  · simp
+  split
+  · simp only [le_refl, true_and]
+    intro h
+    omega
+  next ht _ =>
+    have p := sub_pos.mpr (hw (show 0 < t by omega))
+    exact ⟨div_nonneg (sub_nonneg.mpr (hw.monotone (Nat.zero_le l))) p.le,
+      fun h => (one_le_div p).mpr (by linarith only [hw.monotone h])⟩
+
+private def bandPrice {S : Type} [Fintype S] (part : History → S) (t : S → ℕ)
+    (w : S → ℕ → ℝ) (edge : History → Prop) (l : History → ℕ) : ℝ :=
+  ∑ a, min (cellMean part a (fun d => if edge d then 1 else 0))
+    (cellMean part a (fun d => if edge d then bandWeight (w a) (t a) (l d) else 0))
+
+private def bandHit (p : Prop) : ℝ := if p then 1 else 0
+
+private theorem band_charge {S : Type} [Fintype S] (part : History → S) (t : S → ℕ)
+    (w : S → ℕ → ℝ) (edge : History → Prop) (l a b : History → ℕ)
+    (hw : ∀ z, StrictMono (w z))
+    (layout : ∀ d, edge d → l d ≤ 57344 ∧
+      t (part d) ≤ 58302 + l d - (a d + b d)) :
+    (mean fun d => bandHit (edge d ∧ 1167 < (a d + 49)/50 + (b d + 49)/50))
+      ≤ bandPrice part t w edge l := by
+  let hit := fun d => bandHit (edge d ∧ 1167 < (a d + 49)/50 + (b d + 49)/50)
+  have total : (∑ z, cellMean part z hit) = mean hit := by
+    unfold cellMean
+    rw [sum_mean]
+    simp
+  change mean hit ≤ _
+  rw [← total]
+  unfold bandPrice
+  refine sum_le_sum fun z _ => le_min (mean_mono ?_) (mean_mono ?_)
+  · intro d
+    by_cases e : edge d <;> simp [hit, bandHit, e]
+    split_ifs <;> norm_num
+  intro d
+  by_cases hc : part d = z
+  · subst z
+    by_cases e : edge d
+    · have h := layout d e
+      have he := band_weight_bounds (w (part d)) (hw _) (t (part d)) (l d) (by omega)
+      simp only [hit, bandHit, e, true_and, ↓reduceIte]
+      split
+      · exact he.2 (by omega)
+      exact he.1
+    simp [hit, bandHit, e]
+  simp [hc]
+
+private theorem band_budget {J : Type} [Fintype J] (q : History → ℝ)
+    (event : History → J → J → Prop) (b : ℝ) (cost : pairCost event ≤ pairAllowance)
+    (outside : belowBudget q (b - pairAllowance)) : pairWithin q event b := by
+  unfold pairWithin
+  unfold belowBudget at outside
+  exact (add_lt_add_of_lt_of_le outside cost).trans_eq (sub_add_cancel _ _)
+
+private theorem equation_eighteen_of_bands {J S : Type} [Fintype J] [Nonempty J] [Fintype S]
+    (f : Coefficients) (r : Query) (covered : History → Prop)
+    (a q : History → ℝ) (edge : History → J → J → Prop)
+    (R : History → J → ℕ) (V : History → J → ℕ → ℝ) (T : History → ℝ)
+    (part : J → J → History → S) (t : J → J → S → ℕ) (w : J → J → S → ℕ → ℝ)
+    (l : J → J → History → ℕ)
+    (pos : ∀ d, 0 ≤ q d)
+    (cert : ∀ d, q d < profileBill f r covered a d →
+      (∀ i, ∃ j, edge d i j) ∧ (∀ j, Monotone (V d j)) ∧
+      (∀ i z, z ≤ 1167 →
+        (∑ j, V d j (if edge d i j then min z (1167-z) else z)) ≤ T d) ∧
+      T d < ∑ j, V d j ((R d j + 49)/50))
+    (hw : ∀ i j z, StrictMono (w i j z))
+    (layout : ∀ i j d, edge d i j → l i j d ≤ 57344 ∧
+      t i j (part i j d) ≤ 58302 + l i j d - (R d i + R d j))
+    (cost : (∑ i, ∑ j, bandPrice (part i j) (t i j) (w i j)
+      (fun d => edge d i j) (l i j)) ≤ pairAllowance)
+    (outside : belowBudget q (2.45 / 2^136 - 1 / 2^160 - pairAllowance)) :
+    belowBudget (profileBill f r covered a) (2.45 / 2^136 - 1 / 2^160) := by
+  refine equation_eighteen_of_pairs f r covered a q edge
+    (fun d j => (R d j + 49)/50) V (fun _ => 1167) T pos cert ?_
+  refine band_budget q _ (2.45 / 2^136 - 1 / 2^160) ?_ outside
+  unfold pairCost
+  have h := sum_le_sum (s := univ) fun i _ => sum_le_sum (s := univ) fun j _ =>
+    band_charge (part i j) (t i j) (w i j) (fun d => edge d i j)
+      (l i j) (fun d => R d i) (fun d => R d j) (hw i j) (layout i j)
+  exact h.trans cost
+
+#print axioms equation_eighteen_of_bands
+#print axioms band_weight_bounds
+#print axioms band_charge
 #print axioms equation_eighteen_of_upper
 #print axioms capped_product
 #print axioms upper_envelope

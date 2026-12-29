@@ -25,9 +25,9 @@ def _syndrome(groups):
     return F(max(count(j) for j in range(1, min(32, groups + 1), 2)), 2**98)
 
 
-def _code(step, groups):
+def _code(step, groups, h=80):
     def even(w):
-        bias = _mass(80, 2 * step, w) / _mass(80, step, w) - 1
+        bias = _mass(h, 2 * step, w) / _mass(h, step, w) - 1
         assert 0 <= bias <= 1
         size = 128 // groups
         return ((1 + bias) ** size + (1 - bias) ** size) / 2
@@ -35,11 +35,11 @@ def _code(step, groups):
     return (even(1) * even(2) ** 3) ** groups
 
 
-def _grid(step):
+def _grid(step, h=80, singles=120):
     def ratio(w):
-        return _mass(80, step, w) / _mass(80, 1, w)
+        return _mass(h, step, w) / _mass(h, 1, w)
 
-    return (ratio(1) * ratio(2) ** 3) ** 120
+    return (ratio(1) * ratio(2) ** 3) ** singles
 
 
 def _reference():
@@ -55,9 +55,9 @@ def _reference():
     return rms
 
 
-def _twelve():
+def _twelve(h=80):
     def classes(w):
-        b = _mass(80, 2, w) / _mass(80, 1, w) - 1
+        b = _mass(h, 2, w) / _mass(h, 1, w) - 1
         even = ((1 + b) ** 8 + (1 - b) ** 8) / 2
         odd = ((1 + b) ** 8 - (1 - b) ** 8) / 2
         return even**4 + odd**4
