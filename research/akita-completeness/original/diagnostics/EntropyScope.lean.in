@@ -78,6 +78,67 @@ private theorem equation_two_of_quantiles {ξ : Type} [Fintype ξ] (part : Histo
   exact (conditionalMass h).imp_right fun hh =>
     eligible_of_quantile part h f r covered (u h) hh.1 hh.2.1 hh.2.2
 
+private theorem event_entropy {δ : Type} [Fintype δ] [Nonempty δ] (event : δ → Prop)
+    (B : ℝ) (hb : 0 < B) :
+    (mean fun d => if event d then (1:ℝ) else 0) ≤ B ↔
+    ∀ w : δ → ℝ, (∀ d, 0 ≤ w d) → mean w = 1 → (∀ d, 0 < w d → event d) →
+      -Real.log B ≤ mean fun d => w d * Real.log (w d) := by
+  let p := fun d => if event d then (1:ℝ) else 0
+  have hn (d : δ) : 0 ≤ p d := by unfold p; split <;> norm_num
+  have eq (w : δ → ℝ) (hw : ∀ d, 0 ≤ w d) (support : ∀ d, 0 < w d → event d) :
+      (mean fun d => w d * (Real.log (w d) - Real.log (p d))) =
+        mean fun d => w d * Real.log (w d) := by
+    apply congrArg mean
+    funext d
+    rcases (hw d).eq_or_lt with z | pos
+    · simp only [← z, zero_mul]
+    simp only [p, support d pos, ↓reduceIte, Real.log_one, sub_zero]
+  rw [deficit_entropy p hn hb]
+  constructor
+  · intro h w hw mass support
+    rw [← eq w hw support]
+    exact h w hw mass fun d hd => by simp [p, support d hd]
+  intro h w hw mass support
+  have hs (d : δ) (hd : 0 < w d) : event d := by
+    by_contra no
+    simpa [p, no] using support d hd
+  rw [eq w hw hs]
+  exact h w hw mass hs
+
+private def supportedCost {δ : Type} [Fintype δ] (c bad : δ → Prop) (B : ℝ) :=
+  0 < B ∧ ∀ w : δ → ℝ, (∀ d, 0 ≤ w d) → mean w = 1 →
+    (∀ d, 0 < w d → c d ∧ bad d) →
+    -Real.log B ≤ mean fun d => w d * Real.log (w d)
+
+private theorem cost_mass {δ : Type} [Fintype δ] [Nonempty δ] {c bad : δ → Prop} {B : ℝ}
+    (cost : supportedCost c bad B) :
+    (mean fun d => if c d then (if bad d then (1:ℝ) else 0) else 0) ≤ B := by
+  have mass := (event_entropy (fun d => c d ∧ bad d) B cost.1).mpr cost.2
+  refine le_trans (mean_mono ?_) mass
+  intro d
+  by_cases hd : c d <;> simp only [hd, true_and, false_and, ↓reduceIte, le_refl]
+
+private theorem equation_two_of_two_entropy_bounds {ξ : Type} [Fintype ξ]
+    (part : History → ξ) (f : Coefficients) (r : Query)
+    (covered : History → Prop) (u : ξ → ℝ)
+    (inside : ∀ h, u h = 0 ∨ (0 ≤ u h ∧ u h < 1 ∧
+      supportedCost (fun d => part d = h) (low f r covered (u h))
+        (cellMean part h (fun _ => 1 / 2^148))))
+    (earlier :
+      let p := fun d => if covered d then 0 else
+        paid (fun _ => Retained.deficit 40 (u (part d))) (outcome f r d)
+      ∀ w : History → ℝ, (∀ d, 0 ≤ w d) → mean w = 1 → (∀ d, 0 < w d → 0 < p d) →
+        -Real.log (2.45 / 2^136) ≤ mean fun d => w d * (Real.log (w d) - Real.log (p d))) :
+    (mean fun d => if covered d then 0 else paid exactShift (outcome f r d)) ≤
+      2.4542 / 2^136 := by
+  let _ : Nonempty History := ⟨(zeroCoins.1, zeroCoins.2.1, zeroAttempt 0, zeroAttempt 1, zeroAttempt 2)⟩
+  apply equation_two_of_quantiles part f r covered u _ earlier
+  intro h
+  exact (inside h).imp_right fun hh => ⟨hh.1, hh.2.1, cost_mass hh.2.2⟩
+
+#print axioms event_entropy
+#print axioms equation_two_of_two_entropy_bounds
+#print axioms Entropy.mask_entropy_iff
 #print axioms eligible_of_quantile
 #print axioms quantile_of_eligible
 #print axioms equation_two_of_quantiles

@@ -209,4 +209,82 @@ private theorem tables_of_quantile (v : H → A → ℝ)
     simp [l,bad,z]
   exact Or.inr (all h (gap h (lt_of_not_ge hc)) t p)
 
+omit [Nonempty A] in
+private theorem log_score (w f : A → ℝ) (hw : ∀ a, 0 ≤ w a)
+    (mass : mean w = 1) (hf : ∀ a, 0 < f a) (price : mean f ≤ 1) :
+    (mean fun a => w a * Real.log (f a)) ≤ mean fun a => w a * Real.log (w a) := by
+  have one (a : A) : w a * Real.log (f a) - w a * Real.log (w a) ≤ f a - w a := by
+    rcases (hw a).eq_or_lt with z | pos
+    · simpa [← z] using (hf a).le
+    have h := Real.log_le_sub_one_of_pos (div_pos (hf a) pos)
+    rw [Real.log_div (hf a).ne' pos.ne'] at h
+    have hx := mul_le_mul_of_nonneg_right h pos.le
+    rw [sub_mul, sub_mul, div_mul_cancel₀ _ pos.ne'] at hx
+    linarith only [hx]
+  have h := mean_mono one
+  rw [mean_sub, mean_sub, mass] at h
+  linarith only [h,price]
+
+private theorem score_factor {y u b : ℝ} (hy : 0 ≤ y ∧ y ≤ 1)
+    (hu : 0 ≤ u) (hb : 0 < b) :
+    Real.log (1+b) * y - Real.log (1+b*u) ≤ Real.log ((1+b*y)/(1+b*u)) := by
+  have h := rpow_one_add_le_one_add_mul_self (by linarith : -1 ≤ b) hy.1 hy.2
+  rw [Real.rpow_def_of_pos (by positivity)] at h
+  rw [Real.log_div (by have := hy.1; positivity) (by positivity)]
+  have e := Real.log_le_log (Real.exp_pos _) h
+  rw [Real.log_exp, mul_comm y] at e
+  exact sub_le_sub e le_rfl
+
+private theorem mask_entropy_bound (v : A → ℝ) (hv : ∀ a, 0 ≤ v a ∧ v a ≤ 1)
+    {u b : ℝ} (hu : 0 ≤ u) (hb : 0 < b) (small : mean v ≤ u)
+    (n : ℕ) (w : (Fin n → A) → ℝ) (hw : ∀ t, 0 ≤ w t) (mass : mean w = 1) :
+    (mean fun t => w t * (Real.log (1+b) * (∑ i, v (t i)) - n*Real.log (1+b*u))) ≤
+      mean fun t => w t * Real.log (w t) := by
+  let f := fun a => (1+b*v a)/(1+b*u)
+  have hf (a : A) : 0 < f a := by
+    have := (hv a).1
+    unfold f
+    positivity
+  have h : mean f ≤ 1 := by
+    unfold f
+    simp only [div_eq_inv_mul, mean_scale, mean_add, mean_const]
+    rw [inv_mul_le_iff₀ (by positivity), mul_one]
+    exact add_le_add le_rfl (mul_le_mul_of_nonneg_left small hb.le)
+  have price : (mean fun t : Fin n → A => ∏ i, f (t i)) ≤ 1 := by
+    rw [mean_mul_prod]
+    exact pow_le_one₀ ((mean_const (α := A) 0).ge.trans (mean_mono fun a => (hf a).le)) h
+  refine le_trans (mean_mono ?_) (log_score w _ hw mass
+    (fun t => prod_pos fun _ _ => hf _) price)
+  intro t
+  apply mul_le_mul_of_nonneg_left _ (hw t)
+  rw [Real.log_prod (fun i _ => (hf (t i)).ne')]
+  have hs := sum_le_sum (s := univ) fun i _ => score_factor (hv (t i)) hu hb
+  rw [sum_sub_distrib, ← mul_sum, sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul] at hs
+  exact hs
+
+private theorem mask_entropy_iff (v : A → ℝ) (hv : ∀ a, 0 ≤ v a ∧ v a ≤ 1)
+    {u : ℝ} (hu : 0 ≤ u) :
+    u < mean v ↔ ∃ (n : ℕ) (b : ℝ) (w : (Fin n → A) → ℝ),
+      0 < b ∧ (∀ t, 0 ≤ w t) ∧ mean w = 1 ∧
+      (mean fun t => w t * Real.log (w t)) <
+      mean fun t => w t * (Real.log (1+b) * (∑ i, v (t i)) - n*Real.log (1+b*u)) := by
+  constructor
+  · intro hs
+    have h := (mean_mono fun a => (hv a).2).trans_eq (mean_const _)
+    obtain ⟨b,r,hb,_,left,right⟩ := calibration_gap hu hs h
+    have hr : r < mean v := by
+      apply lt_of_mul_lt_mul_left _ hb.le
+      exact right.trans_le (mul_le_mul_of_nonneg_right
+        (div_le_self hb.le (by linarith)) (hu.trans hs.le))
+    refine ⟨1,b,fun _ => 1,hb,fun _ => zero_le_one,mean_const _,?_⟩
+    have e : (mean fun t : Fin 1 → A => v (t 0)) = mean v := by
+      simpa only [Fin.prod_univ_one, pow_one] using mean_mul_prod 1 v
+    simp only [Real.log_one, one_mul, Fin.sum_univ_one, Nat.cast_one,
+      mean_sub, mean_scale, e, mean_const]
+    exact sub_pos.mpr (left.trans_le (by
+      rw [mul_comm r]
+      exact mul_le_mul_of_nonneg_left hr.le (Real.log_nonneg (by linarith))))
+  rintro ⟨n,b,w,hb,hw,mass,hit⟩
+  exact lt_of_not_ge fun small => hit.not_ge (mask_entropy_bound v hv hu hb small n w hw mass)
+
 end AkitaOriginal.Stock.Entropy

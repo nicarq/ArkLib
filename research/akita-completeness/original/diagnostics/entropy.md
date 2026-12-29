@@ -107,7 +107,12 @@ prove the uniform construction. The [scope check](EntropyScope.lean.in)
 uses the unchanged private definitions to prove both directions
 as Overflow.eligible_of_quantile and Overflow.quantile_of_eligible.
 Overflow.equation_two_of_quantiles takes the sufficient side and (5)
-to the uncovered bill. The [standard check](../check.py) elaborates
+to the uncovered bill. Overflow.event_entropy and
+Overflow.equation_two_of_two_entropy_bounds give the same transfer
+using support-restricted entropy inside each part. Their inner bound
+is written against P with threshold −log(P(h)δ), equivalent to
+−log δ against the conditional law. Use zero credit on empty parts.
+The [standard check](../check.py) elaborates
 that linkage in one temporary Lean source so the research helpers
 remain private. All these are theorems about the comparison. None
 assumes or proves a concrete conditional tail for every request.
@@ -145,3 +150,164 @@ tilted mass, a conditional law costing less than 148 bits supported
 entirely on small true savings. The earlier log deficit penalty is
 still due. This is the remaining unrestricted comparison. It keeps
 the full dependence of the observations on the request.
+
+## What a change of mask law can prove
+
+Fix a bounded score z(a) in [0,1]. Given a table of n entries sampled
+independently from the true first-half mask law Pₐ, let W be any
+alternative law on the entire table. Entries under W may be dependent.
+Write K = KL(W ‖ Pₐⁿ). A comparison used to infer E z > u is
+
+    log(1+b) E_W ∑ᵢ z(aᵢ) − K > n log(1+bu)                 (6)
+
+for some b > 0. [Entropy.mask_entropy_bound and mask_entropy_iff](../EntropyLaw.lean)
+prove that some n, W and b meet (6) **if and only if E z > u**,
+for u ≥ 0. If E z ≤ u, the product of (1+bz)/(1+bu) has expectation
+at most one under the true law. Apply the finite log inequality under
+W and use (1+b)^z ≤ 1+bz. Conversely, take n = 1, the original law
+and sufficiently small b. This removes any need to optimize over
+correlated table laws to decide feasibility at a fixed score. A tilt
+can still make an estimate easier to prove.
+
+For example take the [paired maximum obstruction](fractional.md).
+Group by that statistic, and let zᵢ be the positive part of the
+class-average linear saving before revealing the remaining images.
+The upper bound .023239 for arbitrary weights on these classes with
+eleven groups omitted is an upper bound on E z. Even allowing a
+loss of 65,536 on a setup exception of mass 2⁻¹⁴⁸ adds less than the
+gap to .025. Apply (6) to the adjusted score min(1,zᵢ+65536·2⁻¹⁴⁸)
+when that exception cap holds **within each class**. This precludes
+rescuing the same class scores by changing their frequencies. It
+leaves tests that use variation within classes open. In particular
+a conditional exception cap averaged only over classes cannot be
+carried through an arbitrary reweighting.
+
+### Tilt comparisons on the response tables
+
+On a finite table with selected fraction g and certified saving s,
+bias the selected fraction to a, keeping both conditional empirical
+laws fixed. The empirical saving is at least a·s/g outside the same setup
+exception, since the unselected entries
+have weight zero. This calculation compares changes **from the
+empirical law**. It does not compare the seeded law to the original
+uniform law. The latter step requires information about unsampled
+masks.
+
+For u = .025 and y = a·s/g > u, maximizing
+y log(1+b) − log(1+bu) gives b = (y−u)/(u(1−y)) when y < 1.
+Subtract the binary divergence of a from g. Thus the net allowance in
+bits per entry is d₂(y ‖ u) − d₂(a ‖ g). The entries below are rounded
+down in millionths. They use seed 7142, with N = 2¹⁸ except for the
+.02525 row at 2²⁰. The last row uses the seeded point.
+
+| s | a = g | 1.25g | 1.5g | a = 1 |
+| ---: | ---: | ---: | ---: | ---: |
+| .037 | 3721 | 4353 | −3571 | −2261577 |
+| .030 | 696 | −2356 | −14516 | −2461344 |
+| .0255 | 7 | −2968 | −11561 | −2792864 |
+| .02525 | 1 | −3086 | −11823 | −2802898 |
+| .050 | 14399 | 23199 | 24499 | −1837907 |
+
+[The integer and rational check](entropy_measure.py) brackets log x
+by extracting a power of two, using the first 16 odd powers of
+z = (x−1)/(x+1) on [1,2] and bounding the remainder by
+2 z³³/(33(1−z²)). Conditioning on selection alone fails this
+comparison at the listed credits. A mild tilt can improve the
+margin when s is already high. These signs say nothing about
+nonexistence of better tests.
+
+The reduced check exhausts 19,683 mask products. It also enumerates
+all 307 affine supports on four binary readings. In 242 of 612
+nonempty-support cost comparisons, conditioning uniformly on positive
+deficit is strictly more expensive than tilting by the deficit itself.
+All 921 conditional quantile tests agree with minimizing the support
+maximum. In 294 tests the lower tail has an atom exactly at the budget.
+
+## Rank deficiency on a stock affine slice
+
+Start on the [54-block prefix](dense.md), with the proposal of
+dense.fixture and zero endpoint. The first three trials pass.
+The linear right inverse there leaves 38,400 independent uniform
+field words. On the unrefined slice the mean overflow count exceeds
+6/5, so the earlier test using weight one and marginal overflow
+cannot cover this whole part. A stronger test may still cover it.
+
+Use the [forced event](forced.md) E on 7,680 of those words. These
+are precisely the 60 products for five rows of columns 272 to 367,
+omitting plane 2. Each word must be in W, the 15 allowed values
+spaced by 256 that give digit −8 outside plane 2. This forces 420
+packed cells. The integer convolution lower bound gives, for every a,
+
+    Mₓ(a) ≥ 70758844982301 / 70368744177664 > 1.
+
+Thus Uₓ = 0 on E regardless of all remaining words. No converse
+is claimed. In particular this is an event forcing a unit *grouped
+price*, without any conclusion about true admission.
+
+For the following three refinements order the 7,680 words by physical
+address. Require word i to equal z_{i mod 5} + cᵢ, numbering from zero.
+Only the last five offsets can be nonzero. This imposes 7,675 affine
+constraints, leaving five uniform field variables and all other
+30,720 words free. Every subset has identical rank across refinements
+and each one-word marginal stays uniform. For q = 2³²−99 the exact
+probability of E is the product of the five intersection counts
+|W ∩ (W−cᵢ)| divided by q⁵.
+
+| Last five offsets | Numerator | Consequence of E alone |
+| --- | ---: | --- |
+| 0, 0, 0, 0, 0 | 759375 | Above 2⁻¹⁴⁷, below B |
+| 1792, 1792, 1792, 2816, 3584 | 2048 | Between 2⁻¹⁴⁹ and 2⁻¹⁴⁸ |
+| 0, 0, 0, 0, 1 | 0 | Impossible |
+
+If kept as one active, uncovered part, the first refinement cannot
+earn any positive eligible u. The second gives a useful distinction.
+Mix 99% of its law conditioned on E with 1% of its original law.
+Convexity in the law bounds relative entropy by .99 · 149 = 147.51
+bits. The mean U is at most .01 even if U = 1 everywhere off E.
+Using the worst mean under a 148-bit tilt would therefore charge
+at least .60. Yet E alone fits the exception budget. Whether the
+*entire* low-saving event on this second part fits is unknown.
+The third refinement excludes E, with no bound on other causes of
+low saving. Ranks and marginals alone cannot distinguish the costs
+of this common event.
+
+[The replay](entropy_rank.py) lifts one point of each law and checks
+the actual folds. The counts of matched cells are 420, 420 and 419.
+The distributional calculation uses the affine right inverse, not
+the three example points. Each exact refinement has prior probability
+q⁻⁷⁶⁷⁵ < 2⁻²⁴⁵⁵⁹⁹ **conditional on the free slice**. These examples
+do not provide a lower bound of concern for (4).
+
+### What survives arbitrary further observations
+
+On any preceding affine part, let r be the rank on these specified
+readings. Choose r independent readings. Then P(E) ≤ (15/q)ʳ on
+that part, valid also when r = 0. Rank six suffices to put this
+event alone below δ. At rank five the first refinement attains the
+upper bound. After any further adaptive partition the fraction of
+children by original mass with conditional P(E) > δ is at most
+(15/q)ʳ / δ by averaging. For r ≥ 11 that is below 2⁻¹⁶¹.
+At r = 10 this estimate exceeds B. This calculation is for a fixed
+event chosen before the further observations. It cannot be applied
+to a data-dependent choice among many patterns for free.
+
+## Remaining estimate
+
+The sharp quantity for a fixed earlier partition is the conditional
+lower tail of the true saving, followed by the earlier integral of
+its deficit. A proof of Z₁₄₈ < B uniformly in the request would
+suffice. The examples explain why a uniform conditional claim on
+every refinement fails. They do not decide Z₁₄₈ for the stock law.
+Use the actual affine offsets in evaluating support costs and charge
+the earlier transcript by the conditional rank increments in (5).
+The missing inequality is a lower bound on that earlier cost plus
+the log deficit for laws selecting parts with small conditional
+quantile, including paths where later rank drops to zero. An
+affordable tilt on one specially conditioned leaf cannot settle it.
+
+The variational identities, table construction and transfers above
+are checked in Lean. The physical estimates are written deductions
+with integer checks. The seeded mask comparisons are empirical.
+Neither an unrestricted field of Retained.Estimates nor any failure
+of the original protocol follows. The retained L4 history, first
+passing nonce weights and later estimates are unchanged.

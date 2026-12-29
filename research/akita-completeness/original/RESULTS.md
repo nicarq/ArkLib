@@ -160,6 +160,29 @@ Retained.Estimates has been discharged by these comparisons.
 python3 -B replay.py /tmp/akita-l3-profile --section response_profile --section certificate_frequency
 ```
 
+## Relative entropy and equation (4)
+
+[The entropy argument](diagnostics/entropy.md) removes the fixed-size
+table count. For a positive credit u below one, conditional mass at
+most 2⁻¹⁴⁸ of uncovered passes with true saving ≤ u suffices for
+eligibility. Mass above 2⁻¹⁴⁷ precludes it. This holds at any rank.
+[Overflow.equation_four_iff_entropy](OverflowLaw.lean) gives the
+exact earlier requirement. Every law supported on positive charges
+must pay at least 136 − log₂ 2.45 bits in relative entropy plus mean
+negative log₂ deficit. [The scoped Lean check](diagnostics/EntropyScope.lean.in)
+connects the two entropy bounds to (2).
+
+Three refinements of a single stock slice have the same ranks and
+one-word marginals. Their probabilities of the same forced unit
+price event exceed 2⁻¹⁴⁷, lie below 2⁻¹⁴⁸ and equal zero,
+respectively. The refinements themselves are extremely rare. A bound
+on the earlier distribution of low conditional savings for arbitrary
+requests is still missing. No retained estimate has been discharged.
+
+```sh
+python3 -B replay.py /tmp/akita-l3-entropy --section entropy_rank --section entropy_measure
+```
+
 ## Earlier grouped and shift checks
 
 Run the following in this directory with a fresh output path.
