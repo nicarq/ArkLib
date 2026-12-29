@@ -367,12 +367,12 @@ struct Witness {
   }
 };
 
-void sample(const Packet &x) {
+vector<int> overflow_counts(const Packet &x) {
   ifstream in("sample.bin", ios::binary);
   if (!in)
-    return;
+    return {};
   vector<int16_t> mask(12 * 128), y(512 * 128);
-  int trials = 0, rejected = 0;
+  vector<int> counts;
   while (in.read(reinterpret_cast<char *>(mask.data()),
                  mask.size() * sizeof(int16_t))) {
     fill(y.begin(), y.end(), 0);
@@ -393,10 +393,17 @@ void sample(const Packet &x) {
         }
       }
     }
-    ++trials;
-    rejected += any_of(y.begin(), y.end(),
-                       [](int value) { return value < -528 || value > 495; });
+    counts.push_back(count_if(y.begin(), y.end(), [](int value) {
+      return value < -528 || value > 495;
+    }));
   }
   assert(in.eof() && !in.gcount());
-  cout << "sample " << trials << " rejected " << rejected << endl;
+  return counts;
+}
+
+void sample(const Packet &x) {
+  auto counts = overflow_counts(x);
+  if (!counts.empty())
+    cout << "sample " << counts.size() << " rejected "
+         << counts.size() - count(counts.begin(), counts.end(), 0) << endl;
 }

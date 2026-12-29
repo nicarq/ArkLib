@@ -76,5 +76,5 @@ int main() {
   two.finish();
   save("third.i8", two.layout.value);
   save("images.i64", two.images);
-  sample(two.layout.value);
+  save("counts.i32", overflow_counts(two.layout.value));
 }

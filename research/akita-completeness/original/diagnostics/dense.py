@@ -17,7 +17,7 @@ from polynomial import (
     solve,
     subtract,
 )
-from shared import _cells, _digest, _read, _opening_change
+from shared import _cells, _digest, _opening_change, _read
 
 assert __debug__
 
@@ -301,7 +301,61 @@ def lift(cert, images, target):
     return delta
 
 
-def run(work, n):
+def proposals(work, n, groups):
+    physical.sample(work, n)
+    rng = random.Random(386)
+
+    def masks():
+        return [v for _ in range(6) for v in physical.later(rng.getrandbits(129))]
+
+    with (work / "sample.bin").open("ab") as out:
+        for fixed_first in (True, False):
+            for _ in range(groups):
+                outer = masks()
+                for _ in range(16):
+                    inner = masks()
+                    array("h", outer + inner if fixed_first else inner + outer).tofile(
+                        out
+                    )
+
+
+def report(work, n, groups):
+    counts = _read(work / "counts.i32", "i")
+    assert len(counts) == n + 32 * groups
+    if n:
+        sample = counts[:n]
+        print(
+            "iid",
+            n,
+            "overflow",
+            sum(sample),
+            "rejected",
+            n - sample.count(0),
+            "multiple",
+            sum(v >= 2 for v in sample),
+            "peak",
+            max(sample),
+        )
+    if groups:
+        for label, start in [("response", n), ("suffix", n + groups * 16)]:
+            cell = counts[start : start + groups * 16]
+            print(
+                label,
+                len(cell),
+                "overflow",
+                sum(cell),
+                "rejected",
+                len(cell) - cell.count(0),
+            )
+            for size in (1, 2, 4, 8, 16):
+                clipped = sum(
+                    min(size, sum(cell[k : k + size]))
+                    for k in range(0, len(cell), size)
+                )
+                print("group", size, "clipped", clipped)
+
+
+def run(work, n, groups):
     physical.build(
         physical.HERE.parent, work, Path(__file__).resolve().with_suffix(".cpp")
     )
@@ -311,14 +365,15 @@ def run(work, n):
     rng = random.Random(387)
     target = [rng.randrange(Q) for _ in range(38400)]
     delta = lift(cert, images, target)
-    if n:
-        physical.sample(work, n)
+    if n or groups:
+        proposals(work, n, groups)
     for t, z in delta.items():
         for j, v in enumerate(z):
             setup[128 * t + j] = (setup[128 * t + j] + v) % Q
     assert replay(work, setup, request).tolist() == target
     assert _digest(work / "third.i8") == THIRD
     columns(work)
+    report(work, n, groups)
     print(
         "joint images",
         len(target) // 128,
@@ -331,5 +386,7 @@ def run(work, n):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--samples", type=int, default=0)
+    parser.add_argument("--groups", type=int, default=0)
+    args = parser.parse_args()
     with TemporaryDirectory() as tmp:
-        run(Path(tmp), parser.parse_args().samples)
+        run(Path(tmp), args.samples, args.groups)
