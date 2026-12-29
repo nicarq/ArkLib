@@ -597,6 +597,127 @@ private theorem equation_eight_of_profile (f : Coefficients) (r : Query)
   apply equation_eight_of_core f r covered rare tail
   exact no_fit_of_majorant _ (profileBill f r covered a) one budget
 
+private theorem carry_identity (n : ℕ) (z c : ℕ → ℤ) (v : ℕ → ℤ)
+    (step : ∀ i < n, v i + c i = z i + 16*c (i+1)) :
+    (∑ i ∈ range n, 16^i * v i) + c 0 =
+      (∑ i ∈ range n, 16^i * z i) + 16^n * c n := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [sum_range_succ, sum_range_succ, pow_succ]
+    have h := ih fun i hi => step i (by omega)
+    have add := congrArg (fun v : ℤ => 16^n * v) (step n (by omega))
+    linear_combination h + add
+
+private theorem carry_letter (z v c t : ℤ)
+    (step : v + c = z + 16*t) (lo : -8 ≤ z) (hi : z ≤ 7) :
+    z = (v + c + 8) % 16 - 8 := by omega
+
+private theorem adaptive_grid {D K : Type} [Fintype D] [Nonempty D]
+    (draw : K → D → K) (bill : ℕ → K → ℝ)
+    (bound : ∀ n k, (mean fun u => bill n (draw k u)) ≤ bill (n+1) k)
+    (V : ℕ → K → ℝ) (last : ∀ k, V 0 k ≤ bill 0 k)
+    (recurrence : ∀ n k, V (n+1) k = mean fun u => V n (draw k u)) :
+    ∀ n k, V n k ≤ bill n k := by
+  intro n
+  induction n with
+  | zero => exact last
+  | succ n ih =>
+    intro k
+    rw [recurrence]
+    exact (mean_mono fun u => ih (draw k u)).trans (bound n k)
+
+private theorem score_transfer {D H : Type} [Fintype D] [Fintype H]
+    (tag : D → H) (score predictor : D → ℝ)
+    (conditional : ∀ h,
+      (mean fun d => if tag d = h then score d else 0) ≤
+      mean fun d => if tag d = h then predictor d else 0)
+    (prior : mean predictor ≤ 1) : mean score ≤ 1 := by
+  have total (f : D → ℝ) :
+      (∑ h, mean fun d => if tag d = h then f d else 0) = mean f := by
+    rw [sum_mean]
+    simp
+  have h := sum_le_sum (s := univ) fun h _ => conditional h
+  rw [total,total] at h
+  exact h.trans prior
+
+private def groupCut : ℝ := 2^176
+
+private def smallEvent {D : Type} [Fintype D] (event : D → Prop) :=
+  (mean fun d => if event d then (1:ℝ) else 0) ≤ 1 / 2^160
+
+private theorem group_tail {D I : Type} [Fintype D] [Fintype I]
+    {y : ℝ} (cut : 0 < y)
+    (rare event : D → Prop) (score : I → D → ℝ)
+    (cover : ∀ d, event d → rare d ∨ ∃ i, y ≤ score i d)
+    (pos : ∀ i d, 0 ≤ score i d)
+    (budget : ∀ i, mean (score i) ≤ 1) :
+    (mean fun d => if event d then (1:ℝ) else 0) ≤
+    (mean fun d => if rare d then (1:ℝ) else 0) + (1/y) * Fintype.card I := by
+  have one (d : D) : (if event d then (1:ℝ) else 0) ≤
+      (if rare d then 1 else 0) + (1/y) * ∑ i, score i d := by
+    have nonneg := sum_nonneg (s := univ) (fun i _ => pos i d)
+    split
+    · next h =>
+      rcases cover d h with a | ⟨i,hi⟩
+      · simp only [a, ↓reduceIte]
+        exact le_add_of_nonneg_right (by positivity)
+      have e := hi.trans (single_le_sum (f := fun i => score i d)
+        (fun i _ => pos i d) (mem_univ i))
+      refine le_add_of_nonneg_of_le (by split <;> norm_num) ?_
+      rw [one_div, ← div_eq_inv_mul, le_div_iff₀ cut, one_mul]
+      exact e
+    · split <;> positivity
+  have e := mean_mono one
+  rw [mean_add,mean_scale,← sum_mean] at e
+  have t := sum_le_sum (s := univ) fun i _ => budget i
+  rw [sum_const, card_univ, nsmul_eq_mul, mul_one] at t
+  exact e.trans (add_le_add le_rfl (mul_le_mul_of_nonneg_left t (by positivity)))
+
+private theorem groupCut_pos : 0 < groupCut := by unfold groupCut; positivity
+
+attribute [local irreducible] groupCut
+
+private theorem group_exception {D I : Type} [Fintype D] [Fintype I]
+    (card : Fintype.card I = 512)
+    (rare : D → Prop) (score : I → D → ℝ)
+    (prior : (mean fun d => if rare d then (1:ℝ) else 0) ≤ 1 / 2^160 - 1 / 2^167)
+    (pos : ∀ i d, 0 ≤ score i d)
+    (budget : ∀ i, mean (score i) ≤ 1) :
+    smallEvent (fun d => rare d ∨ ∃ i, groupCut ≤ score i d) := by
+  have h := group_tail (y := groupCut) groupCut_pos rare
+    (fun d => rare d ∨ ∃ i, groupCut ≤ score i d) score (fun _ h => h) pos budget
+  rw [card] at h
+  unfold smallEvent
+  refine h.trans ?_
+  refine (add_le_add prior (le_refl ((1/groupCut)*(512:ℝ)))).trans ?_
+  norm_num [groupCut]
+
+private theorem equation_eight_of_joint {H : Type} [Fintype H]
+    (f : Coefficients) (r : Query) (covered rare : History → Prop) (a : History → ℝ)
+    (tag : History → H) (score predictor : Fin 512 → History → ℝ)
+    (prior : (mean fun d => if rare d then (1:ℝ) else 0) ≤ 1 / 2^160 - 1 / 2^167)
+    (pos : ∀ i d, 0 ≤ score i d)
+    (next : ∀ i h, cellMean tag h (score i) ≤ cellMean tag h (predictor i))
+    (initial : ∀ i, mean (predictor i) ≤ 1)
+    (cap : ∀ d x, ¬rare d → (∀ i, score i d < groupCut) → ¬covered d → outcome f r d = some x →
+      1 ≤ a d ∨ intensity zeroCoins.1 zeroCoins.2.1 x ≤ a d)
+    (budget : belowBudget (profileBill f r covered a) (2.45 / 2^136 - 1 / 2^160)) :
+    strictEntropy (uncoveredPrice f r covered) (2.45 / 2^136) := by
+  have paid (i : Fin 512) : mean (score i) ≤ 1 :=
+    score_transfer tag (score i) (predictor i) (next i) (initial i)
+  apply equation_eight_of_profile f r covered
+    (fun d => rare d ∨ ∃ i, groupCut ≤ score i d) a _ _ budget
+  · change smallEvent (fun d => rare d ∨ ∃ i, groupCut ≤ score i d)
+    exact group_exception (Fintype.card_fin 512) rare score prior pos paid
+  intro d x ok co hx
+  obtain ⟨keep,small⟩ := not_or.mp ok
+  exact cap d x keep (fun i => lt_of_not_ge fun bad => small ⟨i,bad⟩) co hx
+
+#print axioms carry_identity
+#print axioms carry_letter
+#print axioms adaptive_grid
+#print axioms equation_eight_of_joint
 #print axioms tail_score
 #print axioms equation_eight_of_profile
 #print axioms equation_eight_iff

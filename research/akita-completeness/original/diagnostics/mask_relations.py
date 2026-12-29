@@ -164,8 +164,15 @@ def _pair_cut():
     generic = direct(127) + Fraction(1, 2**98) * max(direct(188), reverse(189))
     scalar = Fraction(9**8, Q) ** 32
     assert scalar < Fraction(1, 2**212)
-    assert pairs * (generic + scalar) < Fraction(1, 2**178)
-    assert pairs * (Fraction(2 ** (8 * 48), Q**128) + scalar) < Fraction(1, 2**178)
+    signed = rho * 2**128 / 2 ** (8 * (464 - 255))
+    assert pairs * (generic + signed + scalar) < Fraction(1, 2**178)
+    near = pairs * comb(32, 12) * Fraction(9**8, Q) ** 12 / 2**129
+    density = Fraction(1 << 32, Q)
+    reserve = sum(Fraction(1, 2**bits) for bits in (161, 268, 320, 178, 167))
+    images = (7 * density**2560 + 3 * density**38400) / 2**176
+    earlier = 1744 * 6 * rho / 2**184
+    assert reserve + near + images + earlier < Fraction(1, 2**160)
+    print("combined reserve with 512 group tests below 2^-160")
     print("pair cases", pairs, "width", width, "all-eight union below 2^-178")
     for v in (127, 160, 180, 188, 189, 196, 224, 256):
         best = min(direct(v), reverse(v))
