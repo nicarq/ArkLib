@@ -166,6 +166,7 @@ SECTIONS = {
         "diagnostics/mask_blocks",
         "diagnostics/mask_bias",
         "diagnostics/mask_weight",
+        "diagnostics/mask_sources",
     ],
     "residual_price": ["diagnostics/residual_price", "diagnostics/residual_tape"],
     "joint_entropy": [
