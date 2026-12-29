@@ -142,16 +142,22 @@ between sets. Constants keep their actual values. Three finite tables
 on the paired-maximum example qualify for .037 credit at full rank,
 .030 with balanced half rank and .017 with balanced quarter rank.
 
-[Overflow.equation_two_of_tables](OverflowLaw.lean) is conditional.
-After the certified image exceptions it suffices to bound the mean
-deficit of the average table credit on earlier uncovered parts by
-2.45 × 2⁻¹³⁶. This is [equation (3)](diagnostics/profile.md). Even on
-the example the tables establish no lower bound of the required size
-on their frequency under the uniform law. Equation (2) and every
-remaining field of Retained.Estimates are still open.
+A second calculation on the same quarter-rank law reaches .0255 on
+three tables by keeping whole groups together. A larger table earns
+.02525 with a balanced split even without the whole-group condition.
+
+[Overflow.equation_two_of_certificates](OverflowLaw.lean) reduces
+equation (2) to [a counting test and equation (4)](diagnostics/profile.md#replace-mean-credit-by-counting-qualifying-tables).
+For example, .037 saving on a fraction 2⁻⁹⁷⁴ of uniform tables of
+262,144 entries suffices on an earlier part, provided each qualifying
+table has setup exception at most 2⁻¹⁴⁸. This improves the mean-credit
+condition (3) at that saving. The seeded tables establish no frequency
+of the required size. Bounding the mass and deficits of the remaining
+earlier parts for every request is still open. No field of
+Retained.Estimates has been discharged by these comparisons.
 
 ```sh
-python3 -B replay.py /tmp/akita-l3-profile --section response_profile
+python3 -B replay.py /tmp/akita-l3-profile --section response_profile --section certificate_frequency
 ```
 
 ## Earlier grouped and shift checks

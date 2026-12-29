@@ -1181,6 +1181,189 @@ private theorem equation_two_of_projections {τ ι : Type} [Fintype τ] [Nonempt
   exact (mul_le_mul_of_nonneg_left ((mean_mono b).trans_eq (mean_const _))
     (by norm_num : (0:ℝ) ≤ 40)).trans (by norm_num)
 
+private theorem tilted_sum {n m : ℕ} {b : ℝ} (hb : 0 ≤ b)
+    (v : Fin n → ℝ) (hv : ∀ i, 0 ≤ v i ∧ v i ≤ 1)
+    (hs : (m:ℝ) ≤ ∑ i, v i) :
+    (1+b)^m ≤ ∏ i, (1 + b * v i) := by
+  have h := Real.rpow_le_rpow_of_exponent_le (by linarith : 1 ≤ 1 + b) hs
+  rw [Real.rpow_natCast, Real.rpow_sum_of_nonneg (by positivity)
+    (fun i _ => (hv i).1)] at h
+  refine h.trans (Finset.prod_le_prod₀ ?_ ?_)
+  · intro i _
+    positivity
+  intro i _
+  rw [mul_comm b]
+  exact rpow_one_add_le_one_add_mul_self (by linarith) (hv i).1 (hv i).2
+
+private theorem scarce_tables {δ : Type} [Fintype δ] [Nonempty δ]
+    {n m : ℕ} {b u cap : ℝ} (v : δ → ℝ) (density loss : (Fin n → δ) → ℝ)
+    (hv : ∀ a, 0 ≤ v a ∧ v a ≤ 1) (hb : 0 ≤ b) (hc : 0 ≤ cap)
+    (calibration : 2 * cap * (1 + b*u)^n ≤ (1+b)^m)
+    (mass : mean density = 1) (bound : ∀ t, density t ≤ cap)
+    (hl : ∀ t, 0 ≤ loss t)
+    (qualify : ∀ t, density t ≤ loss t ∨ (m:ℝ) ≤ ∑ i, v (t i)) :
+    u ≤ mean v ∨ 1 ≤ 2 * mean loss := by
+  rcases le_total u (mean v) with good | bad
+  · exact Or.inl good
+  right
+  let f := fun a => 1 + b * v a
+  have hf (a : δ) : 0 ≤ f a := add_nonneg zero_le_one (mul_nonneg hb (hv a).1)
+  have hs (t : Fin n → δ) :
+      (1+b)^m * (density t - loss t) ≤ cap * ∏ i, f (t i) := by
+    rcases qualify t with paid | hit
+    · exact (mul_nonpos_of_nonneg_of_nonpos (by positivity) (sub_nonpos.mpr paid)).trans
+        (mul_nonneg hc (prod_nonneg fun i _ => hf _))
+    rw [mul_comm]
+    exact mul_le_mul ((sub_le_self _ (hl t)).trans (bound t))
+      (tilted_sum hb (fun i => v (t i)) (fun i => hv _) hit) (by positivity) hc
+  have h := mean_mono hs
+  rw [mean_scale, mean_sub, mass, mean_scale, mean_mul_prod] at h
+  have hmu : mean f ≤ 1 + b*u := by
+    unfold f
+    rw [mean_add, mean_const, mean_scale]
+    exact add_le_add le_rfl (mul_le_mul_of_nonneg_left bad hb)
+  have hpos : 0 ≤ mean f := (mean_const (α := δ) 0).ge.trans (mean_mono hf)
+  have h' := h.trans (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hpos hmu n) hc)
+  apply le_of_mul_le_mul_left _ (by positivity : 0 < (1+b)^m)
+  linarith only [h', calibration]
+
+private def benefit (x : Vector) (a : Half) :=
+  1 - min 1 (conditional halves x a)
+
+private def pairedBenefit (e : Half ≃ Half) (x : Vector) (a : Half) :=
+  (1/2:ℝ) * (benefit x a + benefit x (e a))
+
+private theorem benefit_bounds (x : Vector) (a : Half) :
+    0 ≤ benefit x a ∧ benefit x a ≤ 1 := by
+  refine ⟨sub_nonneg.mpr (min_le_left _ _), sub_le_self _ (le_min zero_le_one ?_)⟩
+  unfold conditional
+  refine (mean_const (α := Half) 0).ge.trans (mean_mono ?_)
+  intro b
+  unfold count
+  split <;> positivity
+
+private theorem paired_benefit (e : Half ≃ Half) (x : Vector) :
+    mean (pairedBenefit e x) = 1 - grouped halves x := by
+  unfold pairedBenefit
+  rw [mean_scale, mean_add, ← mean_reindex e (benefit x)]
+  unfold benefit conditional grouped
+  rw [mean_sub, mean_const]
+  ring
+
+private theorem certificate_price (e : Half ≃ Half) (x : Vector)
+    {n m : ℕ} {b u cap : ℝ} (density loss : (Fin n → Half) → ℝ)
+    (hb : 0 ≤ b) (hc : 0 ≤ cap)
+    (calibration : 2 * cap * (1 + b*u)^n ≤ (1+b)^m)
+    (mass : mean density = 1) (bound : ∀ t, density t ≤ cap)
+    (hl : ∀ t, 0 ≤ loss t)
+    (qualify : ∀ t, density t ≤ loss t ∨
+      (m:ℝ) ≤ ∑ i, pairedBenefit e x (t i)) :
+    exactShift x ≤ Retained.deficit 40 u + 2 * mean loss := by
+  have hv (a : Half) : 0 ≤ pairedBenefit e x a ∧ pairedBenefit e x a ≤ 1 := by
+    obtain ⟨h₁,h₂⟩ := benefit_bounds x a
+    obtain ⟨h₃,h₄⟩ := benefit_bounds x (e a)
+    unfold pairedBenefit
+    constructor <;> linarith
+  have h := scarce_tables _ _ _ hv hb hc calibration mass bound hl qualify
+  rw [exact_shift_eq zeroCoins.1 zeroCoins.2.1]
+  unfold responsePrice groupedPrice Retained.deficit
+  rw [← paired_benefit e]
+  have hp := (mean_const (α := Half) 0).ge.trans (mean_mono fun a => (hv a).1)
+  have hz := (mean_const (α := Fin n → Half) 0).ge.trans (mean_mono hl)
+  apply max_le (add_nonneg (le_max_left _ _) (by positivity))
+  rcases h with h | h <;>
+    linarith only [hp, hz, h, le_max_left (0:ℝ) (1-40*u), le_max_right (0:ℝ) (1-40*u)]
+
+private def cellMean {ξ : Type} (part : History → ξ) (h : ξ) (v : History → ℝ) :=
+  mean fun d => if part d = h then v d else 0
+
+private theorem cell_bound {ξ : Type} (part : History → ξ) (h : ξ)
+    (a b : History → ℝ) (hn : ℕ)
+    (density : (Fin hn → Half) → ℝ) (loss : History → (Fin hn → Half) → ℝ)
+    (mass : mean density = 1)
+    (exception : ∀ t, cellMean part h (fun d => loss d t) ≤
+      density t * cellMean part h (fun _ => 1 / 2^148))
+    (localCost : ∀ d, part d = h → a d ≤ b d + 2 * mean (loss d)) :
+    cellMean part h a ≤ cellMean part h b + 2 * cellMean part h (fun _ => 1 / 2^148) := by
+  have ht := mean_mono exception
+  simp only [mul_comm _ (cellMean part h (fun _ => 1 / 2^148)), mean_scale,
+    mass, mul_one] at ht
+  let c := fun t d => if part d = h then loss d t else 0
+  change (mean fun t => mean (c t)) ≤ _ at ht
+  rw [commute c] at ht
+  refine le_trans ?_ (add_le_add le_rfl (mul_le_mul_of_nonneg_left ht
+    (show (0:ℝ) ≤ 2 by norm_num)))
+  unfold cellMean
+  rw [← mean_scale, ← mean_add]
+  apply mean_mono
+  intro d
+  by_cases hd : part d = h
+  · simpa only [c, hd, ↓reduceIte] using localCost d hd
+  simp [c, hd, mean_const]
+
+private def eligible {ξ : Type} (part : History → ξ) (h : ξ)
+    (f : Coefficients) (r : Query) (covered : History → Prop) (u : ℝ) : Prop :=
+  ∃ (n m : ℕ) (b cap : ℝ) (e : Half ≃ Half)
+    (density : (Fin n → Half) → ℝ) (loss : History → (Fin n → Half) → ℝ),
+    0 ≤ b ∧ 0 ≤ cap ∧ 2 * cap * (1 + b*u)^n ≤ (1+b)^m ∧
+    mean density = 1 ∧ (∀ t, density t ≤ cap) ∧ (∀ d t, 0 ≤ loss d t) ∧
+    (∀ t, cellMean part h (fun d => loss d t) ≤
+      density t * cellMean part h (fun _ => 1 / 2^148)) ∧
+    ∀ d x, part d = h → ¬ covered d → outcome f r d = some x → ∀ t,
+      density t ≤ loss d t ∨ (m:ℝ) ≤ ∑ i, pairedBenefit e x (t i)
+
+private theorem equation_two_of_certificates {ξ : Type} [Fintype ξ] (part : History → ξ)
+    (f : Coefficients) (r : Query) (covered : History → Prop) (u : ξ → ℝ)
+    (test : ∀ h, u h = 0 ∨ eligible part h f r covered (u h))
+    (earlier : (mean fun d => if covered d then 0 else
+      paid (fun _ => Retained.deficit 40 (u (part d))) (outcome f r d)) ≤
+        2.45 / 2^136) :
+    (mean fun d => if covered d then 0 else paid exactShift (outcome f r d)) ≤
+      2.4542 / 2^136 := by
+  let _ : Nonempty History := ⟨(zeroCoins.1, zeroCoins.2.1, zeroAttempt 0, zeroAttempt 1, zeroAttempt 2)⟩
+  let a := fun d => if covered d then 0 else paid exactShift (outcome f r d)
+  let b := fun d => if covered d then 0 else
+    paid (fun _ => Retained.deficit 40 (u (part d))) (outcome f r d)
+  have cell (h : ξ) : cellMean part h a ≤
+      cellMean part h b + 2 * cellMean part h (fun _ => 1 / 2^148) := by
+    rcases test h with hu | ⟨n,m,z,cap,e,p,loss,hz,hc,hcal,hp,hbound,hl,he,hq⟩
+    · unfold cellMean
+      refine le_add_of_le_of_nonneg (mean_mono ?_) (mul_nonneg (by norm_num)
+        ((mean_const (α := History) 0).ge.trans (mean_mono ?_)))
+      · intro d
+        by_cases hd : part d = h
+        · simp only [a,b,hd,hu,↓reduceIte]
+          split
+          · exact le_rfl
+          cases outcome f r d with
+          | none => simp only [paid, le_refl]
+          | some x =>
+            have hg := (grouped_bounds halves zeroCoins.1 zeroCoins.2.1 x).2.trans
+              (min_le_left _ _)
+            simp only [paid, exact_shift_eq zeroCoins.1 zeroCoins.2.1 x,
+              responsePrice, groupedPrice, Retained.deficit]
+            exact max_le_max le_rfl (by linarith)
+        simp [hd]
+      intro d
+      split <;> norm_num
+    apply cell_bound part h a b n p loss hp he
+    intro d hd
+    have pos := (mean_const (α := Fin n → Half) 0).ge.trans (mean_mono (hl d))
+    by_cases hcov : covered d
+    · simp [a,b,hcov,pos]
+    simp only [a,b,hcov,hd,↓reduceIte]
+    cases hx : outcome f r d with
+    | none => simpa only [paid, zero_add] using mul_nonneg (by norm_num : (0:ℝ) ≤ 2) pos
+    | some x =>
+      exact certificate_price e x p (loss d) hz hc hcal hp hbound (hl d) (hq d x hd hcov hx)
+  have total (v : History → ℝ) : (∑ h, cellMean part h v) = mean v := by
+    unfold cellMean
+    rw [sum_mean]
+    simp
+  have all := sum_le_sum (s := univ) fun h _ => cell h
+  rw [sum_add_distrib, ← mul_sum, total, total, total, mean_const] at all
+  exact all.trans ((add_le_add earlier le_rfl).trans (by norm_num))
+
 private theorem equation_one_remainder (f : Coefficients) (r : Query)
     (covered : History → Prop) (cost : Fin 64 → History → ℝ)
     (bound : ∀ d, (if covered d then paid exactShift (outcome f r d) else 0) ≤

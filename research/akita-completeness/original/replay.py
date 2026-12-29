@@ -158,6 +158,7 @@ SECTIONS = {
     "fractional": ["diagnostics/fractional"],
     "response_test": ["diagnostics/response_test"],
     "response_profile": ["diagnostics/response_profile"],
+    "certificate_frequency": ["diagnostics/certificate_frequency"],
     "event_test": ["diagnostics/event_test"],
     "signed_shifts": ["diagnostics/shift_replay", "diagnostics/shift_budget"],
     "grouped_shortfall": [

@@ -316,3 +316,112 @@ readings. For each partition of the nonconstant readings into jointly
 free sets and each positive count threshold it compares the true tail
 to the product bound at L = 2. All 3,524 comparisons passed. Treating
 the sets as independent would understate the tail in nine comparisons.
+
+## Replace mean credit by counting qualifying tables
+
+This improves (3) when the test has headroom. No near-unit frequency
+of successful tables is required at high credit. **It remains necessary
+to lower bound their frequency**, including for structured requests.
+Here is the sharper sufficient estimate.
+
+Fix an earlier part h. For a completed x write
+
+    vₓ(a) = ((1−Mₓ(a))₊ + (1−Mₓ(−a))₊)/2.
+
+Then 0 ≤ vₓ ≤ 1 and E_a vₓ = Uₓ. On every table passing the test at
+saving s, outside its own setup exception,
+
+    ∑ᵢ vₓ(aᵢ) ≥ Ns ≥ m,    m = floor(Ns).
+
+Indeed the selected linear saving is a lower bound on the empirical
+mean of the positive parts, even with a choice of weights depending
+on the table. All masks in this calculation use the same completed
+setup. The uniform table entries are independent for analysis only.
+
+For a desired u in [0,1/40] and any b ≥ 0 put
+
+    R = (1+b u)^N / (1+b)^m.
+
+If Uₓ < u then the fraction of all tables with sum at least m is at
+most R. For each 0 ≤ v ≤ 1 use (1+b)^v ≤ 1+bv. The product of these
+linear factors has expectation (1+b Uₓ)^N by independence, and on
+the event is at least (1+b)^m. This argument avoids any assumption
+on independence between the 65,536 coordinates.
+
+Suppose a fraction p ≥ 2R qualify, where qualification is decided on
+h **before** revealing the remaining setup. Take density 1/p on these
+tables and zero elsewhere. If Uₓ < u then at least half of the
+qualifying tables must have an exception at x. Let Lₓ be the fraction
+of qualifying tables with that exception. Hence
+
+    Dₓ ≤ (1−40u)₊ + 2 Lₓ.
+
+Each qualifying table has conditional exception probability at most
+2⁻¹⁴⁸ on h. Therefore E[Lₓ | h] ≤ 2⁻¹⁴⁸, even if all the exceptions
+coincide. There is **no** factor 1/p in this bound. An exception bound
+only on average over all tables without the qualification predicate
+would not suffice. With arbitrary setup rank the eligibility test can
+always revert to u = 0. Such parts pay their entire passing mass.
+
+[Overflow.tilted_sum and scarce_tables](../OverflowLaw.lean) verify the
+product comparison for any bounded benefit, allowing an arbitrary
+density of mean one bounded by a cap with 2 cap R ≤ 1. The proof uses
+the original [mean_mul_prod](../First.lean). Overflow.paired_benefit and
+certificate_price instantiate the benefit for the original masks and
+an arbitrary permutation. Overflow.cell_bound integrates each loss
+over its own part. Overflow.equation_two_of_certificates checks the
+addition on the original History, under eligibility and the bound
+
+    E_h [S 1{uncovered} (1−40u(h))₊] ≤ 2.45 · 2⁻¹³⁶.          (4)
+
+Here and in (3) the average uses the original mass, including S once.
+The reserve now used is just 2⁻¹⁴⁷. No change to the downstream law is
+involved. The pointwise stock histogram calculation and the affine
+probability certificates remain written arguments with integer checks.
+Lean verifies the conditional transfer, including the concentration
+step. It does not assert that a given population meets (4).
+
+[The arithmetic check](certificate_frequency.py) uses integers with
+b = 1/d and u = 1/40. Each last entry f satisfies
+
+    2 d^m (40d+1)^N ≤ f (d+1)^m (40d)^N.
+
+| Table saving s | N | m | d | Sufficient fraction f |
+| ---: | ---: | ---: | ---: | ---: |
+| .037 | 262144 | 9699 | 2 | 2⁻⁹⁷⁴ |
+| .030 | 262144 | 7864 | 5 | 2⁻¹⁸¹ |
+| .0255 | 262144 | 6684 | 50 | .534 |
+| .02525 | 1048576 | 26476 | 100 | .527 |
+| .050 | 262144 | 13107 | 1 | 2⁻³⁷⁶⁷ |
+
+The last row uses zero exception at a fixed point. This route needs no
+.037 cap on s. The dyadic entries are the smallest sufficient powers
+of two at these parameters by this comparison. The decimal entries
+are rounded up in thousandths. The script also exhausts 324 bounded
+four-letter experiments, including pairing and deterministic laws.
+Run `python3 -B replay.py /tmp/akita-frequency --section certificate_frequency`.
+
+### The remaining obstruction
+
+At N = 262,144 the table law has 2^(774N) equiprobable outcomes, since
+each of the six words has 129 bits. Even counting three distinct
+successful tables gives only 3 · 2^(−774N). The tests above leave a
+large gap even at full rank. Pseudorandom seeds do not certify a
+population frequency. On the positive side, full rank now permits
+a factor 2⁹⁷⁴ in the density used to construct successful tables.
+A counting proof can, for example, map every table to a qualifying
+one with at most 2⁹⁷⁴ preimages. At balanced half rank the corresponding
+limit is 2¹⁸¹. A proof using (3) would need much tighter control.
+
+The next target is the distribution of **conditional response
+histograms under the first six masks**. Bound how many tables fail
+a collection of fixed polynomial inequalities chosen on h. Equivalently
+construct a bounded-density law of tables on which those inequalities
+hold. Keep the affine projection calculation for each such histogram.
+Use full groups where their joint projections permit it, and the
+centered word allocation otherwise. For h where the count is too
+small, the earlier integral (4) still needs a bound. A universal
+statement on arbitrary further refinements cannot resolve it, as
+[the forced observation](forced.md) already has D = 1. Its probability
+is far too small to refute completeness. No bound in this note shows
+failure of the protocol.
