@@ -310,3 +310,22 @@ flags or holds in all nine changed code files through 0e2d93246.
 It excluded the mathematical notes. The transcript check used the
 current thread's user request, progress messages and tool records
 starting at 09:26:59 UTC. No unrelated thread was used.
+
+## Review record
+
+The scoped transcript excerpt sent for trail review included the
+dispatch of the comment reviewer. The reviewer returned its verdict
+separately as an agent message. The following is that message from
+the fractional_comments reviewer, also confirmed from the task list.
+
+> No added comments or lint suppressions in the nine changed code files
+> through `0e2d93246`. Reviewed `OverflowLaw.lean`, `replay.py`, and
+> diagnostics files `balance.cpp`, `balance_kernel.hpp`, `event_test.py`,
+> `fractional.cpp`, `fractional.py`, `response_test.cpp`, and
+> `response_test.py`. Skipped `RESULTS.md` and `diagnostics/fractional.md`
+> as requested. Zero deletions, flags, or holds. No files modified.
+
+The trail reviewer checked rows 52 through 59 against the scoped
+transcript and the saved logs. The missing verdict was the only flag.
+The review addressed the evidence trail. No review or sweep supplies
+the missing estimate on the stock histories.
