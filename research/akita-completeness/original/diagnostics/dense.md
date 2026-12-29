@@ -302,3 +302,29 @@ of the resulting shortfall over all earlier passing prefixes for *each*
 fixed request, including prefixes where images have deficient rank.
 The slice calculation shows why proving the stronger marginal comparison
 on every prefix separately cannot resolve that quantity.
+
+## Verification record
+
+From `research/akita-completeness/original`, give each command a fresh
+output directory. The full check can also read a local mirror of the
+pinned dependency sources and verifies their hashes.
+
+```sh
+python3 -I -B check.py /tmp/akita-l3-lean --all --jobs 6
+python3 -B replay.py /tmp/akita-l3-replay --jobs 3 \
+  --section third_floor --section physical_traces --section shared_images \
+  --section uniform_images --section retained --section retry_samples \
+  --section direct_rotations
+```
+
+All listed replay sections passed. The Lean build covered 443 modules.
+The final row-mass and prediction proofs were completed during the build.
+After comparing all prepared local inputs, the one changed module,
+`OverflowLaw`, was rebuilt against the fresh dependencies. It has no
+local importers. The pinned positive and negative comparator controls
+passed again. The final sweep covered 2,747 declarations across 124 local
+modules. The external sweep covered 1,239 declarations across 29 roots.
+Neither found a dependency on an admission or a nonstandard axiom.
+The seven new theorem checks reported only `propext`, `Classical.choice`
+and `Quot.sound`. The comparator was run without a proposed solution.
+The [decision log](../../../../.audit/l3-backward.tsv) records the checkpoints.
