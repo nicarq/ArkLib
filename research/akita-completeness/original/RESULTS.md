@@ -56,6 +56,70 @@ The second command enumerates a reduced shared-setup experiment and checks
 the arithmetic of the budget. It gives no estimate of the rare-event tail
 in the full experiment.
 
+## Current L3 obstruction and next estimate
+
+For the first six masks a let M(x,a) be the expected number of
+overflowing coordinates over the other six masks. Put Q = Eₐ min(1,M).
+The unrestricted target is still
+
+    ∀ f r, firstThree f r (40Q − 39)₊ ≤ 2.5792 × 2⁻¹³⁶.
+
+[Overflow.response_iff_gate](OverflowLaw.lean) gives an equivalent
+test. At each x choose an event A on a. Subtract the sum of the
+probabilities of A **and** each individual overflow from Pr(A).
+The best such difference is exactly 1−Q. This preserves the shared
+setup, the first-passing rule and the three later estimates.
+
+* [A paired sign test](diagnostics/balance.md) certifies 1−Q > .03607
+  at the dense replay, where the unconditional sum of tails exceeds
+  6.88. Both the grouped and true shortfalls vanish there.
+* [A partial setup observation](diagnostics/forced.md) forces Q = 1
+  for every passing L2 proposal even with 240 image products still
+  jointly uniform. Its conditional probability on the earlier slice is
+  below 2⁻²¹⁵⁰⁴⁰. A uniform bound after arbitrary setup observations is
+  impossible. This gives no evidence of actual retry failure.
+* [The suffix estimate](diagnostics/image_budget.md) bounds the mass
+  exceeding a rank-dependent ceiling by 2⁻¹⁴⁰ for any input. At rank
+  at least 94 per product that ceiling is at most .968859 even for the
+  largest opening. It can exceed one at lower rank. No independence
+  between products is assumed. The ceiling concerns only the last six
+  rows with the response rows zeroed for analysis.
+
+These are written proofs with finite arithmetic checks. Lean checks
+the comparison, necessity and budget transfers. In particular
+[Overflow.response_of_shift](OverflowLaw.lean) takes the ceiling
+exception and a second estimate as hypotheses. **The unresolved
+estimate is [equation (1)](diagnostics/image_budget.md)** for the joint
+change in overflow probabilities caused by the first six rows. Its
+allowance is 2.5167 × 2⁻¹³⁶. Integrate it on the original setup, keeping
+the dependence between the shifts, openings and lost ranks. This
+eliminates no complete field of [Retained.Estimates](RetainedBudget.lean).
+
+Run the following in this directory with a fresh output path.
+
+```sh
+python3 -B replay.py /tmp/akita-l3-grouped --jobs 3 \
+  --section grouped_shortfall --section direct_rotations \
+  --section physical_traces --section shared_images \
+  --section uniform_images --section retained
+python3 -B diagnostics/balance_bound.py --compare
+```
+
+The six sections passed. The last command compares five cutoffs using
+the same arithmetic as the main certificate. It requires a C++20
+compiler with 128-bit integers. The [decision log](../../../.audit/l3-backward.tsv)
+records the checkpoints. The [audit record](../../../.audit/l3-grouped.md)
+includes source discovery, the replay logs and the Lean commands.
+
+I compared every prepared local input with the prior 443-module build.
+Only OverflowLaw changed, with no local importers. Its rebuild and
+the positive and negative comparator controls passed. The repeated
+dependency sweep covered 2,775 declarations in 124 research modules.
+The nine new private theorem checks and the original conditional
+transfer use only `propext`, `Classical.choice` and `Quot.sound`.
+The numerical arguments have no Lean instantiation. The comparator
+ran without a proposed solution to the open statement.
+
 ## Where the L3 bound loses information
 
 [One seven-block request](diagnostics/shared.md) rules out estimating L3

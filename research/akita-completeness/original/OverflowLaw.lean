@@ -369,7 +369,7 @@ private theorem saving_eq (e : α × β ≃ Attempt 3) (A : α → Prop) (x : Ve
   · simp only [h, ↓reduceIte, sum_joint, conditional]
   simp [h, mean]
 
-theorem saving_le [Nonempty α] (e : α × β ≃ Attempt 3) (A : α → Prop) (x : Vector) :
+private theorem saving_le [Nonempty α] (e : α × β ≃ Attempt 3) (A : α → Prop) (x : Vector) :
     saving e A x ≤ 1 - grouped e x := by
   rw [saving_eq, grouped]
   conv_rhs => lhs; rw [← mean_const (α := α) 1]
@@ -381,7 +381,7 @@ theorem saving_le [Nonempty α] (e : α × β ≃ Attempt 3) (A : α → Prop) (
   · exact sub_le_sub_left (min_le_right _ _) _
   exact sub_nonneg.mpr (min_le_left _ _)
 
-theorem optimal_saving [Nonempty α] (e : α × β ≃ Attempt 3) (x : Vector) :
+private theorem optimal_saving [Nonempty α] (e : α × β ≃ Attempt 3) (x : Vector) :
     saving e (fun a => conditional e x a ≤ 1) x = 1 - grouped e x := by
   rw [saving_eq, grouped]
   conv_rhs => lhs; rw [← mean_const (α := α) 1]
@@ -394,7 +394,7 @@ theorem optimal_saving [Nonempty α] (e : α × β ≃ Attempt 3) (x : Vector) :
   next h => rw [min_eq_right h]
   next h => rw [min_eq_left (le_of_not_ge h), sub_self]
 
-theorem zero_of_saving [Nonempty α] (e : α × β ≃ Attempt 3) (A : α → Prop)
+private theorem zero_of_saving [Nonempty α] (e : α × β ≃ Attempt 3) (A : α → Prop)
     (u : Tape) (p : Points) (x : Vector) (h : 1/40 ≤ saving e A x) :
     groupedPrice e u p x = 0 := by
   have hi := h.trans (saving_le e A x)
@@ -410,7 +410,7 @@ private theorem firstThree_mono {g j : OutputTest} (f : Coefficients) (r : Query
   exact mean_mono fun u => mean_mono fun p =>
     fresh_mono r 0 (fresh_mono r 1 (fresh_mono r 2 h)) u p (native f)
 
-theorem response_iff_gate (f : Coefficients) (r : Query) :
+private theorem response_iff_gate (f : Coefficients) (r : Query) :
     firstThree f r responsePrice ≤ 2.5792 / 2^136 ↔
     ∃ A, firstThree f r (gatePrice A) ≤ 2.5792 / 2^136 := by
   have nonneg (u : Tape) (p : Points) (x : Vector) : 0 ≤ 1 - grouped halves x :=
@@ -430,7 +430,7 @@ theorem response_iff_gate (f : Coefficients) (r : Query) :
 
 private def forced (x : Vector) : Prop := ∀ a, 1 ≤ conditional halves x a
 
-theorem response_forced (u : Tape) (p : Points) (x : Vector) (h : forced x) :
+private theorem response_forced (u : Tape) (p : Points) (x : Vector) (h : forced x) :
     responsePrice u p x = 1 := by
   have e : grouped halves x = 1 := by
     refine Eq.trans ?_ (mean_const (α := Half) 1)
@@ -439,7 +439,7 @@ theorem response_forced (u : Tape) (p : Points) (x : Vector) (h : forced x) :
   rw [e]
   norm_num
 
-theorem forced_mass (f : Coefficients) (r : Query)
+private theorem forced_mass (f : Coefficients) (r : Query)
     (h : firstThree f r responsePrice ≤ 2.5792 / 2^136) :
     firstThree f r (fun _ _ x => if forced x then 1 else 0) ≤ 2.5792 / 2^136 := by
   refine le_trans (firstThree_mono f r ?_) h
@@ -448,7 +448,7 @@ theorem forced_mass (f : Coefficients) (r : Query)
   next hx => exact (response_forced u p x hx).ge
   exact le_max_left _ _
 
-theorem forced_prefix (r : Query) (u : Tape) (p : Points) (x : Vector)
+private theorem forced_prefix (r : Query) (u : Tape) (p : Points) (x : Vector)
     (h : ∀ (t : Attempt 2) (m : Mask), trial x t = some m →
       forced (next u (level 2) (point r p 2) x m)) :
     freshStep r 2 responsePrice u p x = admission 2 x := by
@@ -522,13 +522,13 @@ private theorem gate_nonneg [Nonempty α] (A : α → Prop) :
   intro a
   split <;> norm_num
 
-theorem response_le_shift (u : Tape) (p : Points) (c : ℝ) (A : Half → Prop) (x : Vector) :
+private theorem response_le_shift (u : Tape) (p : Points) (c : ℝ) (A : Half → Prop) (x : Vector) :
     responsePrice u p x ≤ missCap c x + shiftPrice c A x := by
   exact shift_saving (gate_nonneg A)
     (sub_nonneg.mpr ((grouped_bounds halves u p x).2.trans (min_le_left _ _)))
     (saving_le halves A x)
 
-theorem response_of_shift (f : Coefficients) (r : Query)
+private theorem response_of_shift (f : Coefficients) (r : Query)
     (c : History → ℝ) (A : History → Half → Prop)
     (exception : (mean fun d => paid (missCap (c d)) (outcome f r d)) ≤ 1 / 2^140)
     (shift : (mean fun d => paid (shiftPrice (c d) (A d)) (outcome f r d)) ≤
