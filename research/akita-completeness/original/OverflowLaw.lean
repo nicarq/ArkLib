@@ -111,5 +111,146 @@ theorem obstruction {β : Type} [Fintype β] [Nonempty β] (t : β → Tape)
   have f := h.trans ((mean_mono e).trans_eq (mean_const _))
   norm_num at f
 
+private theorem recover_part (u : Tape) (p : Points) (x : Vector) (a : ℝ)
+    (ha : a ≤ intensity u p x) (hb : a ≤ 9472) :
+    a ≤ 1 + 9472 * price u p x := by
+  by_cases h : intensity u p x ≤ 1
+  · exact (ha.trans h).trans (le_add_of_nonneg_right
+      (mul_nonneg (by norm_num) (le_max_left _ _)))
+  unfold price Retained.deficit
+  rw [max_eq_left (by linarith : 1 - intensity u p x ≤ 0)]
+  norm_num
+  linarith only [hb]
+
+private theorem commute {α β : Type} [Fintype α] [Fintype β] (g : α → β → ℝ) :
+    (mean fun a => mean fun b => g a b) = mean fun b => mean fun a => g a b := by
+  have he := mean_reindex (Equiv.prodComm β α) (fun z => g z.1 z.2)
+  rw [mean_prod_left, mean_prod_left (α := β)] at he
+  exact he
+
+private theorem average_family {α β : Type} [Fintype α] [Fintype β]
+    (unit : ℝ) (pos : 0 < unit) (cost : α → β → ℝ) (flag : α → ℝ)
+    (freq : 520338 * unit ≤ mean flag)
+    (h : ∀ a, (1:ℝ)/47360 * flag a ≤ mean (cost a)) :
+    10 * unit < mean fun b => mean fun a => cost a b := by
+  have bound := mean_mono h
+  rw [mean_scale, commute cost] at bound
+  linarith only [bound, freq, pos]
+
+theorem uniform_obstruction {β : Type} [Fintype β] [Nonempty β] (t : β → Tape)
+    (r : Query) (p : Points) (x : Vector) (unit : ℝ) (pos : 0 < unit)
+    (family : Attempt 2 → Prop)
+    (freq : 520338 * unit ≤ mean fun a => if family a then 1 else 0)
+    (part : Vector → ℝ) (cap : ∀ y, part y ≤ 9472)
+    (sub : ∀ u v y, part y ≤ intensity u v y)
+    (moment : ∀ a : Attempt 2, family a → 6/5 ≤ mean fun b =>
+      paid (fun m => part (next (t b) (level 2) (point r p 2) x m)) (trial x a)) :
+    10 * unit < mean fun b => freshStep r 2 price (t b) p x := by
+  let cost (a : Attempt 2) (b : β) :=
+    paid (fun m => price (t b) p (next (t b) (level 2) (point r p 2) x m)) (trial x a)
+  have h : ∀ a, (1:ℝ)/47360 * (if family a then 1 else 0) ≤ mean (cost a) := by
+    intro a
+    split
+    next ha =>
+      have pointwise : ∀ b, paid (fun m => part (next (t b) (level 2) (point r p 2) x m))
+          (trial x a) ≤ 1 + 9472 * cost a b := by
+        intro b
+        unfold cost
+        cases trial x a with
+        | none => norm_num [paid]
+        | some m => exact recover_part _ _ _ _ (sub _ _ _) (cap _)
+      have he := (moment a ha).trans (mean_mono pointwise)
+      rw [mean_add,mean_const,mean_scale] at he
+      linarith only [he]
+    rw [mul_zero, ← mean_const (α := β) 0]
+    apply mean_mono
+    intro b
+    unfold cost
+    cases trial x a with
+    | none => exact le_rfl
+    | some m => exact le_max_left _ _
+  change 10 * unit < mean fun b => mean fun a => cost a b
+  exact average_family unit pos cost
+    (fun a => if family a then 1 else 0) freq h
+
+variable {α β : Type} [Fintype α] [Fintype β]
+
+def grouped (e : α × β ≃ Attempt 3) (x : Vector) : ℝ :=
+  mean fun a => min 1 (mean fun b => count x (e (a,b)))
+
+def groupedPrice (e : α × β ≃ Attempt 3) : OutputTest := fun _ _ x =>
+  Retained.deficit 40 (1 - grouped e x)
+
+theorem grouped_bounds [Nonempty α] [Nonempty β] (e : α × β ≃ Attempt 3)
+    (u : Tape) (p : Points) (x : Vector) :
+    1 - admission 3 x ≤ grouped e x ∧ grouped e x ≤ min 1 (intensity u p x) := by
+  constructor
+  · unfold admission
+    conv_lhs => lhs; rw [← mean_const (α := Attempt 3) 1]
+    rw [← mean_sub, mean_reindex e, mean_prod_left]
+    apply mean_mono
+    intro a
+    apply le_min
+    · refine le_trans ?_ (mean_const (α := β) 1).le
+      apply mean_mono
+      intro b
+      split <;> norm_num
+    exact mean_mono fun b => rejects x (e (a,b))
+  apply le_min
+  · exact (mean_mono fun a => min_le_left (1:ℝ)
+      (mean fun b => count x (e (a,b)))).trans_eq (mean_const _)
+  unfold intensity
+  rw [mean_reindex e, mean_prod_left]
+  exact mean_mono fun _ => min_le_right _ _
+
+theorem grouped_price_bounds [Nonempty α] [Nonempty β] (e : α × β ≃ Attempt 3)
+    (u : Tape) (p : Points) (x : Vector) :
+    Retained.shortfall u p x ≤ groupedPrice e u p x ∧ groupedPrice e u p x ≤ price u p x := by
+  obtain ⟨ha,hb⟩ := grouped_bounds e u p x
+  obtain ⟨hc,hd⟩ := le_min_iff.mp hb
+  have antitone : Antitone (Retained.deficit 40) := by
+    intro y z hy
+    exact max_le_max le_rfl (sub_le_sub_left (mul_le_mul_of_nonneg_left hy (by norm_num)) _)
+  exact ⟨antitone (by linarith only [ha] : 1 - grouped e x ≤ admission 3 x),
+    antitone (max_le (sub_nonneg.mpr hc) (sub_le_sub_left hd 1))⟩
+
+private theorem fresh_mono {g j : OutputTest} (r : Query) (n : ℕ)
+    (h : ∀ u p x, g u p x ≤ j u p x) (u : Tape) (p : Points) (x : Vector) :
+    freshStep r n g u p x ≤ freshStep r n j u p x := by
+  apply mean_mono
+  intro a
+  cases trial x a with
+  | none => exact le_rfl
+  | some m => exact h _ _ _
+
+theorem third_of_grouped [Nonempty α] [Nonempty β] (e : α × β ≃ Attempt 3)
+    (f : Coefficients) (r : Query)
+    (h : firstThree f r (groupedPrice e) ≤ 2.5792 / 2^136) :
+    firstThree f r Retained.shortfall ≤ 2.5792 / 2^136 := by
+  refine le_trans ?_ h
+  rw [fresh_integral, fresh_integral]
+  exact mean_mono fun u => mean_mono fun p =>
+    fresh_mono r 0 (fresh_mono r 1 (fresh_mono r 2
+      (fun t v x => (grouped_price_bounds e t v x).1))) u p (native f)
+
+private abbrev Half := Fin 6 → Fin (2 ^ bits 3)
+
+private def halves : Half × Half ≃ Attempt 3 :=
+  (Equiv.sumArrowEquivProdArrow (Fin 6) (Fin 6) (Fin (2 ^ bits 3))).symm.trans
+    (Equiv.arrowCongr finSumFinEquiv (Equiv.refl _))
+
+def responsePrice : OutputTest := groupedPrice halves
+
+open Retained in
+theorem challenge_of_response
+    (third : ∀ f r, firstThree f r responsePrice ≤ 2.5792 / 2^136)
+    (later : ∀ f r, ∃ A, law (standard A) f r 4 (bill (standard A) 4) ≤ current 4 ∧
+      law (standard A) f r 5 (failure 5) ≤ current 5 ∧
+      law (standard A) f r 6 (failure 6) ≤ current 6) : Challenge := by
+  apply challenge_of_estimates
+  intro f r
+  obtain ⟨A,h₄,h₅,h₆⟩ := later f r
+  exact ⟨A,third_of_grouped halves f r (third f r),h₄,h₅,h₆⟩
+
 end Overflow
 end AkitaOriginal.Stock
