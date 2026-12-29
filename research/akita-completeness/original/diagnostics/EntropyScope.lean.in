@@ -383,6 +383,139 @@ private theorem exact_of_equation_four {ξ : Type} [Fintype ξ] (part : History 
   rw [sum_add_distrib, total, total, total, mean_const] at all
   exact all.trans (add_le_add earlier le_rfl)
 
+private def strictEntropy {δ : Type} [Fintype δ] (p : δ → ℝ) (B : ℝ) :=
+  ∀ w : δ → ℝ, (∀ d, 0 ≤ w d) → mean w = 1 → (∀ d, 0 < w d → 0 < p d) →
+    -Real.log B < mean fun d => w d * (Real.log (w d) - Real.log (p d))
+
+private def fits {δ : Type} [Fintype δ] (p : δ → ℝ) (B : ℝ) (w : δ → ℝ) :=
+  (∀ d, 0 ≤ w d) ∧ mean w = 1 ∧ ∀ d, B * w d ≤ p d
+
+private theorem fit_of_mass {δ : Type} [Fintype δ] [Nonempty δ]
+    (p : δ → ℝ) (hp : ∀ d, 0 ≤ p d) {B : ℝ} (hB : 0 < B) (big : B ≤ mean p) :
+    ∃ w, fits p B w := by
+  have pos := hB.trans_le big
+  refine ⟨fun d => (mean p)⁻¹ * p d, fun d => mul_nonneg (by positivity) (hp d),
+    (mean_scale _ p).trans (inv_mul_cancel₀ pos.ne'), ?_⟩
+  intro d
+  rw [← mul_assoc]
+  exact (mul_le_mul_of_nonneg_right (mul_inv_le_one_of_le₀ big pos.le) (hp d)).trans_eq
+    (one_mul _)
+
+private theorem strict_iff_no_fit {δ : Type} [Fintype δ] [Nonempty δ]
+    (p : δ → ℝ) (hp : ∀ d, 0 ≤ p d) {B : ℝ} (hB : 0 < B) :
+    strictEntropy p B ↔ ¬ ∃ w, fits p B w := by
+  constructor
+  · rintro cost ⟨w,hw,mass,cap⟩
+    have support (d : δ) (hd : 0 < w d) : 0 < p d := (mul_pos hB hd).trans_le (cap d)
+    have one (d : δ) : w d * (Real.log (w d) - Real.log (p d)) ≤ -Real.log B * w d := by
+      rcases (hw d).eq_or_lt with z | pos
+      · rw [← z,zero_mul,mul_zero]
+      have a := Real.log_le_log (mul_pos hB pos) (cap d)
+      rw [Real.log_mul hB.ne' pos.ne'] at a
+      rw [mul_comm]
+      exact mul_le_mul_of_nonneg_right (by linarith only [a]) pos.le
+    have e := mean_mono one
+    rw [mean_scale,mass,mul_one] at e
+    exact (cost w hw mass support).not_ge e
+  intro no w hw mass support
+  by_cases small : mean p < B
+  · obtain ⟨t,lt,gt⟩ := exists_between small
+    have pos : 0 < t :=
+      lt_of_le_of_lt ((mean_const (α := δ) 0).ge.trans (mean_mono hp)) lt
+    exact (neg_lt_neg (Real.log_lt_log pos gt)).trans_le
+      ((deficit_entropy p hp pos).mp lt.le w hw mass support)
+  exact (no (fit_of_mass p hp hB (le_of_not_gt small))).elim
+
+private theorem strict_iff_mass {δ : Type} [Fintype δ] [Nonempty δ]
+    (p : δ → ℝ) (hp : ∀ d, 0 ≤ p d) {B : ℝ} (hB : 0 < B) :
+    strictEntropy p B ↔ mean p < B := by
+  constructor
+  · intro h
+    by_contra! bad
+    exact (strict_iff_no_fit p hp hB).mp h (fit_of_mass p hp hB bad)
+  intro h
+  apply (strict_iff_no_fit p hp hB).mpr
+  rintro ⟨w,_,mass,cap⟩
+  have e := mean_mono cap
+  rw [mean_scale,mass,mul_one] at e
+  exact h.not_ge e
+
+private def uncoveredPrice (f : Coefficients) (r : Query) (covered : History → Prop)
+    (d : History) := if covered d then 0 else paid exactShift (outcome f r d)
+
+private theorem price_bounds (f : Coefficients) (r : Query) (covered : History → Prop)
+    (d : History) : uncoveredPrice f r covered d ∈ Set.Icc (0:ℝ) 1 := by
+  unfold uncoveredPrice
+  split
+  · simp
+  cases outcome f r d with
+  | none => simp [paid]
+  | some x =>
+    have hg := (grouped_bounds halves zeroCoins.1 zeroCoins.2.1 x).2.trans (min_le_left _ _)
+    simp only [Set.mem_Icc, paid, exact_shift_eq zeroCoins.1 zeroCoins.2.1 x,
+      responsePrice, groupedPrice, Retained.deficit]
+    exact ⟨le_max_left _ _,max_le (by norm_num) (by linarith)⟩
+
+private theorem equation_eight_iff (f : Coefficients) (r : Query)
+    (covered : History → Prop) :
+    strictEntropy (uncoveredPrice f r covered) (2.45 / 2^136) ↔
+    ¬ ∃ w, fits (uncoveredPrice f r covered) (2.45 / 2^136) w := by
+  let _ : Nonempty History := ⟨(zeroCoins.1, zeroCoins.2.1, zeroAttempt 0, zeroAttempt 1, zeroAttempt 2)⟩
+  exact strict_iff_no_fit _ (fun d => (price_bounds f r covered d).1) (by positivity)
+
+private theorem entropy_of_core {δ : Type} [Fintype δ] [Nonempty δ] (p : δ → ℝ)
+    (bounds : ∀ d, p d ∈ Set.Icc (0:ℝ) 1) (rare : δ → Prop)
+    {B ε : ℝ} (posB : 0 < B) (hB : 0 < B - ε)
+    (tail : (mean fun d => if rare d then (1:ℝ) else 0) ≤ ε)
+    (core : ¬ ∃ w, fits (fun d => if rare d then 0 else p d) (B - ε) w) :
+    strictEntropy p B := by
+  let a := fun d => if rare d then 0 else p d
+  have pos (d : δ) : 0 ≤ a d := by
+    unfold a
+    split
+    · exact le_rfl
+    exact (bounds d).1
+  have small : mean a < B - ε :=
+    lt_of_not_ge (fun big => core (fit_of_mass a pos hB big))
+  have v (d : δ) : p d ≤
+      a d + (if rare d then 1 else 0) := by
+    by_cases h : rare d
+    · simpa only [a,h,↓reduceIte,zero_add] using (bounds d).2
+    simp [a,h]
+  apply (strict_iff_mass p (fun d => (bounds d).1)
+    posB).mpr
+  have e := mean_mono v
+  rw [mean_add] at e
+  exact e.trans_lt ((add_lt_add_of_lt_of_le small tail).trans_eq (sub_add_cancel _ _))
+
+attribute [local irreducible] strictEntropy fits mean
+
+private theorem equation_eight_of_core (f : Coefficients) (r : Query)
+    (covered rare : History → Prop)
+    (tail : (mean fun d => if rare d then (1:ℝ) else 0) ≤ 1 / 2^160)
+    (core : ¬ ∃ w, fits (fun d => if rare d then 0 else uncoveredPrice f r covered d)
+      (2.45 / 2^136 - 1 / 2^160) w) :
+    strictEntropy (uncoveredPrice f r covered) (2.45 / 2^136) := by
+  let _ : Nonempty History := ⟨(zeroCoins.1, zeroCoins.2.1, zeroAttempt 0, zeroAttempt 1, zeroAttempt 2)⟩
+  apply entropy_of_core _ (price_bounds f r covered) rare _ _ tail core
+  · norm_num
+  · norm_num
+
+private theorem equation_four_of_eight (f : Coefficients) (r : Query)
+    (covered : History → Prop)
+    (h : strictEntropy (uncoveredPrice f r covered) (2.45 / 2^136)) :
+    ∃ u : History → ℝ, (∀ a, u a = 0 ∨ eligible id a f r covered (u a)) ∧
+      (mean fun d => if covered d then 0 else
+        paid (fun _ => Retained.deficit 40 (u d)) (outcome f r d)) ≤ 2.45 / 2^136 := by
+  let _ : Nonempty History := ⟨(zeroCoins.1, zeroCoins.2.1, zeroAttempt 0, zeroAttempt 1, zeroAttempt 2)⟩
+  apply equation_four_of_exact_lt
+  change mean (uncoveredPrice f r covered) < _
+  rw [← strict_iff_mass _ (fun d => (price_bounds f r covered d).1) (by norm_num)]
+  exact h
+
+#print axioms equation_eight_iff
+#print axioms equation_eight_of_core
+#print axioms equation_four_of_eight
 #print axioms exact_of_equation_four
 #print axioms equation_four_of_exact_lt
 #print axioms event_entropy
