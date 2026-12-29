@@ -647,6 +647,146 @@ private theorem equation_one_of_excess {ι : Type} [Fintype ι]
   | none => simp only [paid, le_refl]
   | some x => exact shift_excess x _ _ _ (hw d) (hm d x h)
 
+private def gain (x : Vector) (a : Half) := 1 - conditional halves x a
+
+private def classGain {ι : Type} (tag : Half → ι) (x : Vector) (i : ι) :=
+  mean fun a => if tag a = i then gain x a else 0
+
+private def bestGain {ι : Type} [Fintype ι] (v : ι → ℝ) :=
+  ∑ i, max 0 (v i)
+
+private theorem best_gain {ι : Type} [Fintype ι] (v w : ι → ℝ)
+    (hw : ∀ i, 0 ≤ w i ∧ w i ≤ 1) :
+    (∑ i, w i * v i) ≤ bestGain v := by
+  refine sum_le_sum fun i _ => ?_
+  rcases le_total (v i) 0 with h | h
+  · exact (mul_nonpos_of_nonneg_of_nonpos (hw i).1 h).trans (le_max_left _ _)
+  exact (mul_le_of_le_one_left h (hw i).2).trans (le_max_right _ _)
+
+private theorem best_attained {ι : Type} [Fintype ι] (v : ι → ℝ) :
+    (∑ i, (if 0 ≤ v i then (1:ℝ) else 0) * v i) = bestGain v := by
+  refine sum_congr rfl fun i _ => ?_
+  split
+  next h => rw [one_mul, max_eq_right h]
+  next h => rw [zero_mul, max_eq_left (le_of_not_ge h)]
+
+private theorem class_sum {ι : Type} [Fintype ι] (tag : Half → ι)
+    (w : ι → ℝ) (x : Vector) :
+    (∑ i, w i * classGain tag x i) = mean fun a => w (tag a) * gain x a := by
+  unfold classGain
+  simp only [← mean_scale]
+  rw [sum_mean]
+  apply congrArg mean
+  funext a
+  simp [mul_ite]
+
+private theorem gain_split {ι : Type} [Fintype ι] (tag : Half → ι) (x : Vector) :
+    1 - grouped halves x = bestGain (classGain tag x) +
+      ∑ i, min (mean fun a => if tag a = i then max 0 (gain x a) else 0)
+        (mean fun a => if tag a = i then max 0 (-gain x a) else 0) := by
+  let p := fun i a => if tag a = i then max 0 (gain x a) else 0
+  let n := fun i a => if tag a = i then max 0 (-gain x a) else 0
+  have h : ∀ i, classGain tag x i = mean (p i) - mean (n i) := by
+    intro i
+    rw [← mean_sub]
+    apply congrArg mean
+    funext a
+    simp only [p,n]
+    split
+    · rcases le_total 0 (gain x a) with l | l
+      · rw [max_eq_right l, max_eq_left (neg_nonpos.mpr l), sub_zero]
+      rw [max_eq_left l, max_eq_right (neg_nonneg.mpr l), zero_sub, neg_neg]
+    simp
+  have e : 1 - grouped halves x = ∑ i, mean (p i) := by
+    rw [sum_mean, grouped]
+    conv_lhs => lhs; rw [← mean_const (α := Half) 1]
+    rw [← mean_sub]
+    apply congrArg mean
+    funext a
+    simp only [p, sum_ite_eq, mem_univ, ↓reduceIte]
+    change 1 - min 1 (conditional halves x a) = max 0 (1 - conditional halves x a)
+    rcases le_total 1 (conditional halves x a) with l | l
+    · rw [min_eq_left l, max_eq_left (sub_nonpos.mpr l), sub_self]
+    rw [min_eq_right l, max_eq_right (sub_nonneg.mpr l)]
+  rw [e, bestGain, ← sum_add_distrib]
+  refine sum_congr rfl fun i _ => ?_
+  change mean (p i) = max 0 (classGain tag x i) + min (mean (p i)) (mean (n i))
+  rw [h]
+  rcases le_total (mean (p i)) (mean (n i)) with l | l
+  · rw [min_eq_left l, max_eq_left (sub_nonpos.mpr l), zero_add]
+  rw [min_eq_right l, max_eq_right (sub_nonneg.mpr l), sub_add_cancel]
+
+private def weightedPrice {ι : Type} [Fintype ι] (tag : Half → ι)
+    (w : ι → ℝ) (x : Vector) :=
+  Retained.deficit 40 (max 0 (∑ i, w i * classGain tag x i))
+
+private theorem early_obstruction {ι : Type} [Fintype ι] (tag : Half → ι)
+    (w : ι → ℝ) (hw : ∀ i, 0 ≤ w i ∧ w i ≤ 1) (X : α → Vector) [Nonempty α]
+    (h : bestGain (fun i => mean fun u => classGain tag (X u) i) ≤ 0.024) :
+    1 / 2^26 ≤ mean fun u => weightedPrice tag w (X u) := by
+  let v := fun u => ∑ i, w i * classGain tag (X u) i
+  have hv : mean v ≤ 0.024 := by
+    refine le_trans ?_ ((best_gain _ w hw).trans h)
+    simp only [← mean_scale]
+    rw [sum_mean]
+  have cheap : ∀ u, (1:ℝ)/40 ≤ v u + 65536 * weightedPrice tag w (X u) := by
+    intro u
+    have lower : -65535 ≤ v u := by
+      unfold v
+      rw [class_sum, ← mean_const (α := Half) (-65535)]
+      apply mean_mono
+      intro a
+      have he : conditional halves (X u) a ≤ 65536 :=
+        (mean_mono fun b => count_upper (X u) (halves (a,b))).trans_eq (mean_const _)
+      have hg : -65535 ≤ gain (X u) a := by unfold gain; linarith only [he]
+      nlinarith only [(hw (tag a)).2, mul_le_mul_of_nonneg_left hg (hw (tag a)).1]
+    change 1 / 40 ≤ v u + 65536 * max 0 (1 - 40 * max 0 (v u))
+    rcases le_total (v u) 0 with l | l
+    · rw [max_eq_left l]
+      norm_num
+      linarith only [lower]
+    rw [max_eq_right l]
+    linarith only [le_max_left (0:ℝ) (1 - 40 * v u), le_max_right (0:ℝ) (1 - 40 * v u)]
+  have total := mean_mono cheap
+  rw [mean_const, mean_add, mean_scale] at total
+  linarith only [total, hv]
+
+private theorem equation_two_of_classes {ι : Type} [Fintype ι] (f : Coefficients)
+    (r : Query) (covered : History → Prop) (tag : History → Half → ι)
+    (budget : (mean fun d => if covered d then 0 else
+      paid (fun x => Retained.deficit 40 (bestGain (classGain (tag d) x)))
+        (outcome f r d)) ≤ 2.4542 / 2^136) :
+    (mean fun d => if covered d then 0 else paid exactShift (outcome f r d)) ≤
+      2.4542 / 2^136 := by
+  refine le_trans (mean_mono ?_) budget
+  intro d
+  by_cases h : covered d
+  · simp only [h, ↓reduceIte, le_refl]
+  simp only [h, ↓reduceIte]
+  cases outcome f r d with
+  | none => simp only [paid, le_refl]
+  | some x =>
+    simp only [paid, exact_shift_eq d.1 d.2.1, responsePrice, groupedPrice]
+    unfold Retained.deficit
+    apply max_le_max le_rfl
+    apply sub_le_sub_left
+    apply mul_le_mul_of_nonneg_left _ (by norm_num)
+    rw [gain_split (tag d) x]
+    apply le_add_of_nonneg_right
+    apply sum_nonneg
+    intro i _
+    apply le_min
+    · refine le_trans (mean_const (α := Half) 0).ge (mean_mono ?_)
+      intro a
+      split
+      · exact le_max_left _ _
+      exact le_rfl
+    refine le_trans (mean_const (α := Half) 0).ge (mean_mono ?_)
+    intro a
+    split
+    · exact le_max_left _ _
+    exact le_rfl
+
 private theorem equation_one_remainder (f : Coefficients) (r : Query)
     (covered : History → Prop) (cost : Fin 64 → History → ℝ)
     (bound : ∀ d, (if covered d then paid exactShift (outcome f r d) else 0) ≤
