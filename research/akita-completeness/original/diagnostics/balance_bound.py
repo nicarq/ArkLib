@@ -127,7 +127,9 @@ def prepare(work):
     x = _read(work / "third.i8", "b").tolist() + [0] * (240 * 128)
     assert len(x) == 12 * 512 * 128 and max(map(abs, x)) <= 16
     cells = [x[i : i + 128] for i in range(0, len(x), 128)]
-    assert all(sum(v * v for v in c) <= 14336 for c in cells)
+    energy = [sum(v * v for v in c) for c in cells]
+    assert max(energy) <= 14336
+    assert [j for j, v in enumerate(energy[3072:3312]) if v > 224] == [200]
     rows_abs = [tuple(map(abs, c)) for c in cells[3072:]]
     hist = [
         [[c.count(v) for v in range(17)] for c in rows_abs[j::512]] for j in range(512)

@@ -458,6 +458,94 @@ theorem forced_prefix (r : Query) (u : Tape) (p : Points) (x : Vector)
   | none => simp [paid]
   | some m => simpa only [paid, reduceCtorEq, ↓reduceIte] using response_forced u p _ (h t m ht)
 
+private abbrev History := Tape × Points × Attempt 0 × Attempt 1 × Attempt 2
+
+private def outcome (f : Coefficients) (r : Query) (d : History) : Option Vector := do
+  let m ← trial (native f) d.2.2.1
+  let x := next d.1 (level 0) (point r d.2.1 0) (native f) m
+  let n ← trial x d.2.2.2.1
+  let y := next d.1 (level 1) (point r d.2.1 1) x n
+  let t ← trial y d.2.2.2.2
+  some (next d.1 (level 2) (point r d.2.1 2) y t)
+
+private theorem response_mean (f : Coefficients) (r : Query) :
+    firstThree f r responsePrice =
+      mean fun d : History => paid (responsePrice d.1 d.2.1) (outcome f r d) := by
+  rw [fresh_integral]
+  simp only [History, mean_prod_left]
+  refine congrArg (@mean Tape _) (funext fun u => ?_)
+  refine congrArg (@mean Points _) (funext fun p => ?_)
+  unfold freshStep
+  refine congrArg (@mean (Attempt 0) _) (funext fun a => ?_)
+  simp only [outcome, Option.bind_eq_bind]
+  cases trial (native f) a with
+  | none => simp [paid, mean_const]
+  | some m =>
+    simp only [paid, Option.bind_some]
+    refine congrArg (@mean (Attempt 1) _) (funext fun b => ?_)
+    cases trial (next u (level 0) (point r p 0) (native f) m) b with
+    | none => simp [mean_const]
+    | some n =>
+      simp only [Option.bind_some]
+      refine congrArg (@mean (Attempt 2) _) (funext fun c => ?_)
+      cases trial (next u (level 1) (point r p 1)
+        (next u (level 0) (point r p 0) (native f) m) n) c <;> rfl
+
+private def baseline (x : Vector) : ℝ :=
+  mean (count (fun i => if i < 6 * 512 * 128 then 0 else x i))
+
+private def missCap (c : ℝ) (x : Vector) : ℝ := if c < baseline x then 1 else 0
+
+private def shiftPrice (c : ℝ) (A : Half → Prop) (x : Vector) : ℝ :=
+  let g := mean fun a => if A a then (1:ℝ) else 0
+  let increase := charge halves A x - g * baseline x
+  Retained.deficit 40 (max 0 (g * (1 - c) - increase))
+
+private theorem shift_saving {g b c s cost : ℝ} (hg : 0 ≤ g) (hs : 0 ≤ s) (h : g - cost ≤ s) :
+    Retained.deficit 40 s ≤ (if c < b then 1 else 0) +
+      Retained.deficit 40 (max 0 (g * (1 - c) - (cost - g * b))) := by
+  split
+  · have bound : Retained.deficit 40 s ≤ 1 :=
+      max_le (by norm_num) (sub_le_self _ (mul_nonneg (by norm_num) hs))
+    exact bound.trans (le_add_of_nonneg_right (le_max_left _ _))
+  next hc =>
+    rw [zero_add]
+    apply max_le_max le_rfl
+    apply sub_le_sub_left
+    apply mul_le_mul_of_nonneg_left _ (by norm_num)
+    apply max_le hs
+    linarith only [h, mul_le_mul_of_nonneg_left (le_of_not_gt hc) hg]
+
+private theorem gate_nonneg [Nonempty α] (A : α → Prop) :
+    0 ≤ mean fun a => if A a then (1:ℝ) else 0 := by
+  refine le_trans (mean_const (α := α) 0).ge (mean_mono ?_)
+  intro a
+  split <;> norm_num
+
+theorem response_le_shift (u : Tape) (p : Points) (c : ℝ) (A : Half → Prop) (x : Vector) :
+    responsePrice u p x ≤ missCap c x + shiftPrice c A x := by
+  exact shift_saving (gate_nonneg A)
+    (sub_nonneg.mpr ((grouped_bounds halves u p x).2.trans (min_le_left _ _)))
+    (saving_le halves A x)
+
+theorem response_of_shift (f : Coefficients) (r : Query)
+    (c : History → ℝ) (A : History → Half → Prop)
+    (exception : (mean fun d => paid (missCap (c d)) (outcome f r d)) ≤ 1 / 2^140)
+    (shift : (mean fun d => paid (shiftPrice (c d) (A d)) (outcome f r d)) ≤
+      2.5167 / 2^136) :
+    firstThree f r responsePrice ≤ 2.5792 / 2^136 := by
+  rw [response_mean]
+  have h : ∀ d : History, paid (responsePrice d.1 d.2.1) (outcome f r d) ≤
+      paid (missCap (c d)) (outcome f r d) +
+        paid (shiftPrice (c d) (A d)) (outcome f r d) := by
+    intro d
+    cases outcome f r d with
+    | none => simp [paid]
+    | some x => exact response_le_shift _ _ _ _ _
+  refine le_trans (mean_mono h) ?_
+  rw [mean_add]
+  exact (add_le_add exception shift).trans (by norm_num)
+
 open Retained in
 theorem challenge_of_response
     (third : ∀ f r, firstThree f r responsePrice ≤ 2.5792 / 2^136)

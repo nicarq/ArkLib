@@ -159,6 +159,7 @@ SECTIONS = {
         "diagnostics/balance",
         "diagnostics/balance_bound",
         "diagnostics/forced",
+        "diagnostics/image_budget",
     ],
     "uniform_images": ["diagnostics/dense", "diagnostics/dense_law"],
     "retry_samples": ["universal/l3retry"],
