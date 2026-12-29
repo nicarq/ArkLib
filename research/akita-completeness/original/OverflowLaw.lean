@@ -343,7 +343,7 @@ private theorem sum_joint (x : Vector) (t : Attempt 3) :
     simp [bad]
   rw [e, sum_const, nsmul_eq_mul, mul_one]
 
-private theorem sum_mean (s : Finset ℕ) (v : ℕ → α → ℝ) :
+private theorem sum_mean {ι : Type} (s : Finset ι) (v : ι → α → ℝ) :
     (∑ i ∈ s, mean (v i)) = mean fun a => ∑ i ∈ s, v i a := by
   simp only [mean, mul_sum]
   rw [sum_comm]
@@ -545,6 +545,118 @@ private theorem response_of_shift (f : Coefficients) (r : Query)
   refine le_trans (mean_mono h) ?_
   rw [mean_add]
   exact (add_le_add exception shift).trans (by norm_num)
+
+private theorem saving_moment (x : Vector) (L : Half → ℝ) (t q : ℝ)
+    (pos : 0 < t) (minor : ∀ a, L a ≤ conditional halves x a)
+    (bound : (mean fun a => (1 - L a + t)^2) ≤ 4 * t * q) :
+    1 - grouped halves x ≤ q := by
+  apply le_of_mul_le_mul_left _ (show 0 < 4 * t by positivity)
+  refine le_trans ?_ bound
+  rw [grouped]
+  conv_lhs => rhs; lhs; rw [← mean_const (α := Half) 1]
+  rw [← mean_sub, ← mean_scale]
+  apply mean_mono
+  intro a
+  change 4 * t * (1 - min 1 (conditional halves x a)) ≤ (1 - L a + t)^2
+  rcases le_total 1 (conditional halves x a) with h | h
+  · rw [min_eq_left h, sub_self, mul_zero]
+    exact sq_nonneg _
+  rw [min_eq_right h]
+  have e := mul_le_mul_of_nonneg_left (sub_le_sub_left (minor a) (1:ℝ))
+    (show 0 ≤ 4 * t by positivity)
+  exact e.trans (by nlinarith only [sq_nonneg (1 - L a - t)])
+
+private theorem moment_cost (u : Tape) (p : Points) (x : Vector) (L : Half → ℝ)
+    (t q c : ℝ) (A : Half → Prop) (pos : 0 < t)
+    (minor : ∀ a, L a ≤ conditional halves x a)
+    (bound : (mean fun a => (1 - L a + t)^2) ≤ 4 * t * q) :
+    1 - 40 * q ≤ missCap c x + shiftPrice c A x := by
+  refine le_trans ?_ (response_le_shift u p c A x)
+  exact le_trans (sub_le_sub_left
+    (mul_le_mul_of_nonneg_left (saving_moment x L t q pos minor bound) (by norm_num)) 1)
+    (le_max_right _ _)
+
+private def exactShift (x : Vector) :=
+  shiftPrice (baseline x) (fun a => conditional halves x a ≤ 1) x
+
+private theorem exact_shift_eq (u : Tape) (p : Points) (x : Vector) :
+    exactShift x = responsePrice u p x := by
+  let A := fun a => conditional halves x a ≤ 1
+  have e : saving halves A x = 1 - grouped halves x := optimal_saving halves x
+  unfold saving at e
+  have h := (grouped_bounds halves u p x).2.trans (min_le_left _ _)
+  unfold exactShift shiftPrice
+  dsimp only
+  unfold responsePrice groupedPrice
+  apply congrArg (Retained.deficit 40)
+  have eq : ∀ g b c : ℝ, g * (1 - c) - (b - g * c) = g - b := by
+    intros
+    ring
+  rw [eq, e, max_eq_right (sub_nonneg.mpr h)]
+
+private def excessBill {ι : Type} [Fintype ι]
+    (w : Half → ℝ) (m : ι → Half → ℝ) (t : ι → ℝ) :=
+  min 1 (max 0 (1 - 40 * (mean w - ∑ i, t i)) +
+    40 * ∑ i, max 0 ((mean fun a => w a * m i a) - t i))
+
+private theorem shift_excess {ι : Type} [Fintype ι] (x : Vector)
+    (w : Half → ℝ) (m : ι → Half → ℝ) (t : ι → ℝ)
+    (hw : ∀ a, 0 ≤ w a ∧ w a ≤ 1)
+    (hm : ∀ a, conditional halves x a ≤ ∑ i, m i a) :
+    exactShift x ≤ excessBill w m t := by
+  have hs : (mean w - ∑ i, mean fun a => w a * m i a) ≤ 1 - grouped halves x := by
+    rw [sum_mean univ (fun i a => w a * m i a), ← mean_sub, grouped]
+    conv_rhs => lhs; rw [← mean_const (α := Half) 1]
+    rw [← mean_sub]
+    apply mean_mono
+    intro a
+    change w a - ∑ i, w a * m i a ≤ 1 - min 1 (conditional halves x a)
+    rw [← mul_sum]
+    have h := mul_le_mul_of_nonneg_left (hm a) (hw a).1
+    rcases le_total 1 (conditional halves x a) with l | l
+    · rw [min_eq_left l]
+      nlinarith only [h, mul_le_mul_of_nonneg_left l (hw a).1]
+    rw [min_eq_right l]
+    nlinarith only [h, mul_le_mul_of_nonneg_right (hw a).2 (sub_nonneg.mpr l)]
+  have hv : ∑ i, mean (fun a => w a * m i a) - ∑ i, t i ≤
+      ∑ i, max 0 ((mean fun a => w a * m i a) - t i) := by
+    rw [← sum_sub_distrib]
+    exact sum_le_sum fun _ _ => le_max_right _ _
+  have hn : 0 ≤ ∑ i, max 0 ((mean fun a => w a * m i a) - t i) :=
+    sum_nonneg fun _ _ => le_max_left _ _
+  rw [exact_shift_eq zeroCoins.1 zeroCoins.2.1]
+  have hq := (grouped_bounds halves zeroCoins.1 zeroCoins.2.1 x).2.trans (min_le_left _ _)
+  unfold responsePrice groupedPrice Retained.deficit excessBill
+  apply le_min
+  · exact max_le (by norm_num) (by linarith only [hq])
+  apply max_le
+  · exact add_nonneg (le_max_left _ _) (mul_nonneg (by norm_num) hn)
+  linarith only [hs, hv, le_max_right (0:ℝ) (1 - 40 * (mean w - ∑ i, t i))]
+
+private theorem equation_one_of_excess {ι : Type} [Fintype ι]
+    (f : Coefficients) (r : Query)
+    (w : History → Half → ℝ) (m : History → ι → Half → ℝ) (t : History → ι → ℝ)
+    (hw : ∀ d a, 0 ≤ w d a ∧ w d a ≤ 1)
+    (hm : ∀ d x, outcome f r d = some x → ∀ a, conditional halves x a ≤ ∑ i, m d i a)
+    (budget : (mean fun d => paid (fun _ => excessBill (w d) (m d) (t d))
+      (outcome f r d)) ≤ 2.5167 / 2^136) :
+    (mean fun d => paid exactShift (outcome f r d)) ≤ 2.5167 / 2^136 := by
+  refine le_trans (mean_mono ?_) budget
+  intro d
+  cases h : outcome f r d with
+  | none => simp only [paid, le_refl]
+  | some x => exact shift_excess x _ _ _ (hw d) (hm d x h)
+
+private theorem response_of_exact (f : Coefficients) (r : Query)
+    (h : (mean fun d => paid exactShift (outcome f r d)) ≤ 2.5167 / 2^136) :
+    firstThree f r responsePrice ≤ 2.5792 / 2^136 := by
+  rw [response_mean]
+  refine le_trans ?_ (h.trans (by norm_num : (2.5167:ℝ) / 2^136 ≤ 2.5792 / 2^136))
+  apply mean_mono
+  intro d
+  cases outcome f r d with
+  | none => simp only [paid, le_refl]
+  | some x => exact (exact_shift_eq d.1 d.2.1 x).ge
 
 open Retained in
 theorem challenge_of_response
