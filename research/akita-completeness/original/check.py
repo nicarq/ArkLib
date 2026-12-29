@@ -90,6 +90,7 @@ LOCAL = {
     "LedgerLaw": ["RetainedLaw"],
     "RetainedBudget": ["LedgerLaw", "PolicyLaw"],
     "OverflowLaw": ["RetainedBudget"],
+    "EntropyLaw": ["OverflowLaw"],
     "SurvivalLaw": ["RetainedBudget", "SevenLaw"],
     "ThirdDeficitLaw": ["OutputLaw"],
     "ThirdFloorLaw": ["TwoTailLaw"],
@@ -424,6 +425,20 @@ def extract_moments(directory):
     return ["ExtractedSigns", "ExtractedFibers"]
 
 
+def _check_entropy_scope(lean, directory, env):
+    scope = directory / "EntropyScope.lean"
+    stock = (directory / source("OverflowLaw")).read_text()
+    analysis = (directory / source("EntropyLaw")).read_text()
+    bridge = (HERE / "diagnostics/EntropyScope.lean.in").read_text()
+    scope.write_text(stock + analysis.removeprefix("import OverflowLaw\n") + bridge)
+    subprocess.run(
+        [lean, "-j2", "-DautoImplicit=false", "-DwarningAsError=true", scope.name],
+        cwd=directory,
+        env=env,
+        check=True,
+    )
+
+
 def check(out, jobs, full, mirror, solution):
     pinned = frozen()
     packages = ARK / ".lake/packages"
@@ -468,6 +483,7 @@ def check(out, jobs, full, mirror, solution):
     )
     build(lean, directory, env, deps, jobs)
     candidate = compare(lean, directory, env, pinned, solution)
+    _check_entropy_scope(lean, directory, env)
     for label, targets in [("external", roots), ("original", list(LOCAL) + candidate)]:
         report = out / (label + ".json")
         flags = [v for target in targets for v in ("--root", target)]

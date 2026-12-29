@@ -1,0 +1,90 @@
+namespace AkitaOriginal.Stock.Overflow
+
+private def low (f : Coefficients) (r : Query) (covered : History → Prop)
+    (u : ℝ) (d : History) : Prop :=
+  ¬ covered d ∧ ∃ x, outcome f r d = some x ∧ 1 - grouped halves x ≤ u
+
+private theorem eligible_of_quantile {ξ : Type} (part : History → ξ) (h : ξ)
+    (f : Coefficients) (r : Query) (covered : History → Prop) (u : ℝ)
+    (hu : 0 ≤ u) (hu' : u < 1)
+    (budget : cellMean part h (fun d => if low f r covered u d then 1 else 0) ≤
+      cellMean part h (fun _ => 1 / 2^148)) :
+    eligible part h f r covered u := by
+  let x := fun d => (outcome f r d).getD (fun _ => 0)
+  let v := fun d => pairedBenefit (Equiv.refl _) (x d)
+  let use := fun d => ¬ covered d ∧ ∃ y, outcome f r d = some y
+  have hv (d : History) (a : Half) : 0 ≤ v d a ∧ v d a ≤ 1 := by
+    obtain ⟨ha,hb⟩ := benefit_bounds (x d) a
+    simp only [v, pairedBenefit, Equiv.refl_apply]
+    constructor <;> linarith only [ha,hb]
+  have test : Entropy.flagged (fun d => part d = h)
+      (fun d => use d ∧ mean (v d) ≤ u) ≤ Entropy.reserve (fun d => part d = h) := by
+    refine le_trans ?_ budget
+    unfold Entropy.flagged cellMean
+    apply mean_mono
+    intro d
+    have he : (use d ∧ mean (v d) ≤ u) ↔ low f r covered u d := by
+      cases hx : outcome f r d <;> simp [low, use, v, x, hx, paired_benefit]
+    simp only [he, le_refl]
+  obtain ⟨n,m,b,c,w,l,hb,hc,cal,hw,hcap,hl,he,cert⟩ :=
+    Entropy.tables_of_quantile v hv _ _ hu hu' test
+  refine ⟨n,m,b,c,Equiv.refl _,w,l,hb,hc,cal,hw,hcap,hl,he,?_⟩
+  intro d y hd hn hy t
+  simpa only [v,x,hy,Option.getD_some] using cert d hd ⟨hn,y,hy⟩ t
+
+private theorem quantile_of_eligible {ξ : Type} (part : History → ξ) (h : ξ)
+    (f : Coefficients) (r : Query) (covered : History → Prop) (u : ℝ)
+    (test : eligible part h f r covered u) :
+    cellMean part h (fun d => if low f r covered u d then 1 else 0) ≤
+      2 * cellMean part h (fun _ => 1 / 2^148) := by
+  obtain ⟨n,m,b,c,e,w,l,hb,hc,cal,hw,hcap,hl,he,cert⟩ := test
+  let a := fun d => if low f r covered u d then (1:ℝ) else 0
+  have one (d : History) (hd : part d = h) : a d ≤ 0 + 2 * mean (l d) := by
+    unfold a
+    split
+    next bad =>
+      obtain ⟨hn,y,hy,hu⟩ := bad
+      have hv (i : Half) : 0 ≤ pairedBenefit e y i ∧ pairedBenefit e y i ≤ 1 := by
+        obtain ⟨h₁,h₂⟩ := benefit_bounds y i
+        obtain ⟨h₃,h₄⟩ := benefit_bounds y (e i)
+        unfold pairedBenefit
+        constructor <;> linarith
+      have z := scarce_tables _ w (l d) hv hb hc cal hw hcap (hl d) (cert d y hd hn hy)
+      rw [paired_benefit] at z
+      rw [zero_add]
+      exact z.resolve_left (not_lt.mpr hu)
+    have pos := (mean_const (α := Fin n → Half) 0).ge.trans (mean_mono (hl d))
+    exact add_nonneg le_rfl (mul_nonneg (by norm_num) pos)
+  have z := cell_bound part h a (fun _ => 0) n w l hw he one
+  have zero : cellMean part h (fun _ => 0) = 0 := by
+    simp only [cellMean, ite_self, mean, mul_zero, sum_const_zero]
+  rw [zero,zero_add] at z
+  exact z
+
+private theorem equation_two_of_quantiles {ξ : Type} [Fintype ξ] (part : History → ξ)
+    (f : Coefficients) (r : Query) (covered : History → Prop) (u : ξ → ℝ)
+    (conditionalMass : ∀ h, u h = 0 ∨ (0 ≤ u h ∧ u h < 1 ∧
+      cellMean part h (fun d => if low f r covered (u h) d then 1 else 0) ≤
+      cellMean part h (fun _ => 1 / 2^148)))
+    (earlier :
+      let p := fun d => if covered d then 0 else
+        paid (fun _ => Retained.deficit 40 (u (part d))) (outcome f r d)
+      ∀ w : History → ℝ, (∀ d, 0 ≤ w d) → mean w = 1 → (∀ d, 0 < w d → 0 < p d) →
+        -Real.log (2.45 / 2^136) ≤ mean fun d => w d * (Real.log (w d) - Real.log (p d))) :
+    (mean fun d => if covered d then 0 else paid exactShift (outcome f r d)) ≤
+      2.4542 / 2^136 := by
+  apply equation_two_of_entropy part f r covered u _ earlier
+  intro h
+  exact (conditionalMass h).imp_right fun hh =>
+    eligible_of_quantile part h f r covered (u h) hh.1 hh.2.1 hh.2.2
+
+#print axioms eligible_of_quantile
+#print axioms quantile_of_eligible
+#print axioms equation_two_of_quantiles
+#print axioms equation_four_iff_entropy
+#print axioms equation_two_of_entropy
+#print axioms equation_one_remainder
+#print axioms response_of_exact
+#print axioms challenge_of_response
+
+end AkitaOriginal.Stock.Overflow

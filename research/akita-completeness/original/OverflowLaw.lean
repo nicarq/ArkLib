@@ -1202,8 +1202,8 @@ private theorem scarce_tables {δ : Type} [Fintype δ] [Nonempty δ]
     (mass : mean density = 1) (bound : ∀ t, density t ≤ cap)
     (hl : ∀ t, 0 ≤ loss t)
     (qualify : ∀ t, density t ≤ loss t ∨ (m:ℝ) ≤ ∑ i, v (t i)) :
-    u ≤ mean v ∨ 1 ≤ 2 * mean loss := by
-  rcases le_total u (mean v) with good | bad
+    u < mean v ∨ 1 ≤ 2 * mean loss := by
+  rcases lt_or_ge u (mean v) with good | bad
   · exact Or.inl good
   right
   let f := fun a => 1 + b * v a
@@ -1264,7 +1264,7 @@ private theorem certificate_price (e : Half ≃ Half) (x : Vector)
     obtain ⟨h₃,h₄⟩ := benefit_bounds x (e a)
     unfold pairedBenefit
     constructor <;> linarith
-  have h := scarce_tables _ _ _ hv hb hc calibration mass bound hl qualify
+  have h := (scarce_tables _ _ _ hv hb hc calibration mass bound hl qualify).imp_left le_of_lt
   rw [exact_shift_eq zeroCoins.1 zeroCoins.2.1]
   unfold responsePrice groupedPrice Retained.deficit
   rw [← paired_benefit e]
