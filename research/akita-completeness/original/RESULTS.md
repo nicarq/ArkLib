@@ -55,3 +55,36 @@ python3 -I -B diagnostics/retained.py
 The second command enumerates a reduced shared-setup experiment and checks
 the arithmetic of the budget. It gives no estimate of the rare-event tail
 in the full experiment.
+
+## What the rank-one inputs rule out
+
+* [Block 1022](universal/thirdfloor.md) gives a probability above 2⁻¹¹⁰
+  for three exceedances. This disproves the proposed count budget. It
+  leaves the admission probability open.
+* [Block 315](universal/productfloor.md) defeats all eleven short-product
+  estimates and the four-draw estimate, even after clipping. The same
+  input forces the proposed capped joint moment above 2⁻⁶⁶. Its required
+  upper bound is .739 · 2⁻¹³⁶. These lower bounds concern proof estimates.
+* [Three physical replays](diagnostics/physical.md) exhibit the distinction.
+  Each has three exceedances and certified admission above .95. The actual
+  shortfall is zero at each of these witnesses.
+
+The counterexamples are written proofs with exact numerical checks.
+[ThirdFloorLaw](ThirdFloorLaw.lean), [ProductFloorLaw](ProductFloorLaw.lean)
+and [CoupledFloorLaw](CoupledFloorLaw.lean) verify the indicated transfers
+in Lean under the stated event, moment and price hypotheses. They do not
+yet derive the hypotheses from the input geometry. None of the four
+estimates above is discharged by ruling out these sufficient conditions.
+
+Reproduce these checks with the following commands. The physical replay
+also needs a C++17 compiler with 128-bit integers.
+
+```sh
+python3 -B universal/thirdfloor.py
+python3 -B universal/productfloor.py
+python3 -B diagnostics/physical.py
+```
+
+[The comparison of all three approaches](reachability.md) explains why
+the next calculation has to use the rejection contribution of the rest
+of the columns before charging a sparse group.
