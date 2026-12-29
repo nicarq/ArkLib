@@ -246,6 +246,43 @@ def _table():
     )
 
 
+def _direct_floor(column, n, known, missing):
+    v = shift_budget._prices(column >= 80)
+    guaranteed = max(0, 3500 * n - 9000 - 128 * missing)
+    return v[min((known + guaranteed + 49) // 50, len(v) - 1)]
+
+
+def _floor_bill(known, missing):
+    return sum(
+        _direct_floor(j, 5 - (80 <= j < 240), h, missing) for j, h in enumerate(known)
+    )
+
+
+def _image_floor():
+    failed = Fraction()
+    for n, m in ((4, 160), (5, 352)):
+        grid = _grid(n, 0, 1, False)
+        threshold = 3500 * n - 9000
+        assert threshold % 50 == 0
+        bad = sum(grid[: threshold // 50 + n])
+        failed += m * Fraction(1 << 32, Q) ** (128 * n) * Fraction(bad, sum(grid))
+    assert failed < Fraction(1, 2**296)
+    print("image lower comparison, union below 2^-296")
+    for missing, level in (
+        (0, 47050),
+        (8, 48050),
+        (16, 49050),
+        (23, 49950),
+        (32, 51100),
+        (64, 54400),
+        (640, 54650),
+    ):
+        below = _floor_bill([level - 50] * 512, missing)
+        above = _floor_bill([level] * 512, missing)
+        assert below < shift_budget.BAND <= above
+        print("uniform direct saturation", missing, level, below, above)
+
+
 def _columns():
     boundary = 29 * 1024
     assert 15808 + 110 * 128 == boundary + 192
@@ -334,6 +371,13 @@ def _trace(work, cols, name, make, run):
         direct,
         flush=True,
     )
+    known = [sum(cells[j:3312:512]) for j in range(512)]
+    floors = [_floor_bill(known, m) for m in (0, 23, 24)]
+    print(name, "direct floor at deficiencies 0, 23 and 24", floors, flush=True)
+    if name == "dense":
+        assert floors[0] >= floors[1] >= shift_budget.BAND > floors[2]
+    else:
+        assert floors[0] < _LIMIT
     assert observed < 8 * (1024 + 178)
     assert direct <= _LIMIT and (price <= _LIMIT) == (name == "shift")
 
@@ -341,6 +385,7 @@ def _trace(work, cols, name, make, run):
 if __name__ == "__main__":
     _controls()
     _clip()
+    _image_floor()
     _table()
     cols = _columns()
     with TemporaryDirectory() as tmp:

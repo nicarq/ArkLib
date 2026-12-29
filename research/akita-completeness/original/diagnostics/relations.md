@@ -502,13 +502,72 @@ test also excludes this dense replay. These are checks of the
 comparison, with no estimate of frequency or assertion that
 dense survives the union of exceptions.
 
-**Next obligation.** Bound the joint prior price of actual excesses
-and unscored response digits in (18), or the smaller grouped price
-in (10). I would keep the actual integer contribution on each carry
-step, including the middle and high digits of that same letter,
-and evaluate a conditional price on the surviving image projection
-before maximizing over its energy. The dense trace shows why a
-separate uniform upper bound on H is wasteful. Arbitrary affine
-offsets, nonlinear suffix contributions and the distribution of
-these profiles over the earlier exposure are still essential.
-No unrestricted field of Retained.Estimates is discharged.
+### Can averaging the direct table on its own fix the gap?
+
+There is a quantitative obstruction for this strategy. It applies
+before the coverage test and allows any image rank. On each X₂
+leaf let Rⱼ be the actual energy in [0,3312) in column j, before
+including any images or suffix bits. Let mⱼ be the number of
+dependent scalar readings among the 128nⱼ words of its image
+products, equal to their number minus their rank. Choose the
+independent projections separately for different columns. Define
+
+    aⱼ = max(0, 3500 nⱼ − 9000 − 128 mⱼ),
+    L = ∑ⱼ Vⱼ(ceil((Rⱼ+aⱼ)/50)).
+
+**Except with conditional probability less than 2⁻²⁹⁶, the full
+direct numerator is at least L.** This lower bound is on an upper
+estimate. It gives no lower bound on actual failure.
+
+Indeed on one column compare only its independent field readings
+to the grid and add independent grid digits for every omitted word.
+If the true image energy is below aⱼ with aⱼ positive, the selected
+energy alone is below it. Every grid completion then has energy
+below 3500nⱼ−9000 because a missing word adds at most 128 to that
+column. Every projected field tuple has the full grid comparison
+at cost at most ρ^(128nⱼ). If aⱼ is zero the bad event is empty.
+Let R⁰ₙ count the n independent grid cell energies individually
+rounded up in units of 50 and summed. At energy strictly below
+3500n−9000 one has R⁰ₙ < (3500n−9000)/50 + n. The checker verifies
+
+    ∑_{n=4,5} count(n) ρ^(128n) Pr[R⁰ₙ < (3500n−9000)/50 + n]
+         < 2⁻²⁹⁶,    count(4) = 160, count(5) = 352.
+
+Use a union bound on the original leaf. Suffix bits can only
+increase the numerator. This proof never multiplies probabilities
+of the different projections.
+
+For the **same earlier observation and L₂ proposal** as dense,
+L = 804696877521 on the verified full-rank slice. Even the
+hypothetical bound mⱼ ≤ 23 would give L ≥ 515955678606 > D.
+Therefore on this slice the conditional mean of the clipped
+direct price is above 1−2⁻²⁹⁶. The exceptional recorded draw is
+compatible with that conclusion. Simply replacing the maximum
+over unknown images by an average of this particular table is
+insufficient on the slice. At the shifted observation L is only
+317772351 at full rank. None of the numbers estimates how likely
+the earlier observations are.
+
+More generally let F be the set L ≥ D. On F the direct price
+saturates apart from the event just bounded. Outside the group
+exception (17), A(H) dominates the full direct numerator.
+Consequently (18) **requires**
+
+    P[passing, uncovered, F] < 2.45 · 2⁻¹³⁶ − 2⁻¹⁶⁰ + 2⁻¹⁶⁷ + 2⁻²⁹⁶.
+
+This remains true if coverage depends on the images, since the
+two unconditional exceptional masses were subtracted before any
+conditioning. It is not a necessary condition for (8). The dense
+prefix is already exceptional in the earlier source test, so its
+existence does not refute even this necessary condition for (18).
+
+**Next obligation.** Keep the actual integer contribution on each
+carry step, including the corresponding middle and high digits.
+Price F under the earlier law first. On expensive profiles where
+a small prior mass cannot be proved, retain the exact grouped
+shortfall in (10), which accounts for overlapping overflows.
+Averaging the direct count alone can lose this gain even with
+every image free. Arbitrary affine offsets, the nonlinear suffix
+and the joint prior mass of the remaining profiles are still
+uncontrolled. No unrestricted field of Retained.Estimates is
+discharged.
