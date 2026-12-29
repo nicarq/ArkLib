@@ -482,13 +482,23 @@ private theorem entropy_of_core {δ : Type} [Fintype δ] [Nonempty δ] (p : δ �
     by_cases h : rare d
     · simpa only [a,h,↓reduceIte,zero_add] using (bounds d).2
     simp [a,h]
-  apply (strict_iff_mass p (fun d => (bounds d).1)
-    posB).mpr
+  apply (strict_iff_mass p (fun d => (bounds d).1) posB).mpr
   have e := mean_mono v
   rw [mean_add] at e
   exact e.trans_lt ((add_lt_add_of_lt_of_le small tail).trans_eq (sub_add_cancel _ _))
 
-attribute [local irreducible] strictEntropy fits mean
+private def belowBudget {δ : Type} [Fintype δ] (p : δ → ℝ) (B : ℝ) :=
+  mean p < B
+
+private theorem no_fit_of_majorant {δ : Type} [Fintype δ] (p v : δ → ℝ)
+    (one : ∀ d, p d ≤ v d) {B : ℝ} (budget : belowBudget v B) :
+    ¬ ∃ w, fits p B w := by
+  rintro ⟨w,_,mass,bound⟩
+  have e := mean_mono fun d => (bound d).trans (one d)
+  rw [mean_scale,mass,mul_one] at e
+  exact (show mean v < B from budget).not_ge e
+
+attribute [local irreducible] strictEntropy fits mean belowBudget
 
 private theorem equation_eight_of_core (f : Coefficients) (r : Query)
     (covered rare : History → Prop)
@@ -513,6 +523,82 @@ private theorem equation_four_of_eight (f : Coefficients) (r : Query)
   rw [← strict_iff_mass _ (fun d => (price_bounds f r covered d).1) (by norm_num)]
   exact h
 
+private theorem tail_factor {x y s : ℝ} (hy : 0 ≤ y) (h : y ≤ x)
+    (hs : 0 ≤ s) (cap : x^3 * s ≤ 1) :
+    (x^4-y^4) * s ≤ 4 * (x-y) := by
+  have hx := hy.trans h
+  have one : y^3 ≤ x^3 := pow_le_pow_left₀ hy h 3
+  have two : x*y^2 ≤ x*x^2 :=
+    mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hy h 2) hx
+  have three := mul_le_mul_of_nonneg_left h (sq_nonneg x)
+  have e : x^3+x^2*y+x*y^2+y^3 ≤ 4*x^3 := by linarith only [one,two,three]
+  calc
+    _ = (x-y) * ((x^3+x^2*y+x*y^2+y^3) * s) := by ring
+    _ ≤ (x-y) * (4*x^3*s) :=
+      mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right e hs) (sub_nonneg.mpr h)
+    _ ≤ (x-y) * (4*1) := by
+      rw [mul_assoc (4:ℝ)]
+      exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left cap (by norm_num))
+        (sub_nonneg.mpr h)
+    _ = _ := by ring
+
+private theorem tail_score (n : ℕ) (x s : ℕ → ℝ) (start : x 0 = 1) (last : x n = 0)
+    (atom : ∀ i < n, 0 ≤ x (i+1) ∧ x (i+1) ≤ x i ∧ 0 ≤ s i ∧ x i ^ 3 * s i ≤ 1) :
+    ∑ i ∈ range n, (x i ^ 4 - x (i+1) ^ 4) * s i ≤ 4 := by
+  calc
+    _ ≤ ∑ i ∈ range n, 4 * (x i - x (i+1)) := by
+      apply sum_le_sum
+      intro i hi
+      obtain ⟨hy,h,hs,cap⟩ := atom i (mem_range.mp hi)
+      exact tail_factor hy h hs cap
+    _ = 4 := by rw [← mul_sum, sum_range_sub' x, start, last]; norm_num
+
+private def profilePrice (a : ℝ) := min 1 (max 0 (40*a-39))
+
+private theorem price_of_profile (x : Vector) (a : ℝ)
+    (cap : 1 ≤ a ∨ intensity zeroCoins.1 zeroCoins.2.1 x ≤ a) :
+    exactShift x ≤ profilePrice a := by
+  have h := (grouped_bounds halves zeroCoins.1 zeroCoins.2.1 x).2
+  have one := h.trans (min_le_left _ _)
+  have small : grouped halves x ≤ a :=
+    cap.elim (fun ha => one.trans ha) (fun ha => (h.trans (min_le_right _ _)).trans ha)
+  rw [exact_shift_eq zeroCoins.1 zeroCoins.2.1]
+  unfold responsePrice groupedPrice Retained.deficit profilePrice
+  exact le_min (max_le (by norm_num) (by linarith only [one]))
+    (max_le_max le_rfl (by linarith only [small]))
+
+private def profileBill (f : Coefficients) (r : Query) (covered : History → Prop)
+    (a : History → ℝ) (d : History) :=
+  if covered d then 0 else paid (fun _ => profilePrice (a d)) (outcome f r d)
+
+attribute [local irreducible] outcome profileBill
+
+private theorem equation_eight_of_profile (f : Coefficients) (r : Query)
+    (covered rare : History → Prop) (a : History → ℝ)
+    (tail : (mean fun d => if rare d then (1:ℝ) else 0) ≤ 1 / 2^160)
+    (cap : ∀ d x, ¬rare d → ¬covered d → outcome f r d = some x →
+      1 ≤ a d ∨ intensity zeroCoins.1 zeroCoins.2.1 x ≤ a d)
+    (budget : belowBudget (profileBill f r covered a) (2.45 / 2^136 - 1 / 2^160)) :
+    strictEntropy (uncoveredPrice f r covered) (2.45 / 2^136) := by
+  have one (d : History) : (if rare d then 0 else uncoveredPrice f r covered d) ≤
+      profileBill f r covered a d := by
+    unfold profileBill uncoveredPrice
+    by_cases co : covered d
+    · simp [co]
+    simp only [co, ↓reduceIte]
+    cases e : outcome f r d with
+    | none => simp [paid]
+    | some x =>
+      by_cases bad : rare d
+      · simp only [bad, ↓reduceIte, paid, profilePrice]
+        exact le_min (by norm_num) (le_max_left _ _)
+      simp only [bad, ↓reduceIte, paid]
+      exact price_of_profile x _ (cap d x bad co e)
+  apply equation_eight_of_core f r covered rare tail
+  exact no_fit_of_majorant _ (profileBill f r covered a) one budget
+
+#print axioms tail_score
+#print axioms equation_eight_of_profile
 #print axioms equation_eight_iff
 #print axioms equation_eight_of_core
 #print axioms equation_four_of_eight

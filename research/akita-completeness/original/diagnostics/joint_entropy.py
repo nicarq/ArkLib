@@ -91,7 +91,11 @@ def _rank():
 def _score(n):
     fixed, mass = shift_budget._grid(n, 0)
     assert fixed == 0 and len(mass) == 14336 * n + 1
-    total = 1 << (512 * n)
+    return _tail(mass)
+
+
+def _tail(mass):
+    total = sum(mass)
     tail = list(accumulate(reversed(mass)))[::-1]
     assert tail[0] == total
     result = [(total**6 // m**6).bit_length() - 1 for m in tail]

@@ -232,3 +232,189 @@ does not certify the affine leaf. These are individual replays,
 with no inference about their frequency. The prior bound and the
 table comparison are written deductions with exact numerical checks,
 separate from the Lean implications above.
+
+## Removing the other image readings on affine leaves
+
+Expose through X₂ on the shared tape by retaining the setup readings
+at each earlier fold, including the quantities needed for suffix
+construction. Conditional on the previous readings the next linear
+map is fixed. Retain the unrounded field values, before digit
+decomposition. The earlier multipliers, pass flags, proposed masks
+and points are then fixed on a uniform affine leaf. As in
+[the earlier conditional comparison](shift_budget.md#a-computable-sufficient-test-on-any-earlier-part),
+T₂ is now affine. One may reveal additional affine readings, paying
+their actual prior law. Do not first restrict this law to the good
+score event. Coverage and all such events can be intersected **after**
+taking the conditional upper bound on exceptional mass.
+
+Fix a partition of the nonconstant scalar image readings on this
+leaf into c sets, each linearly independent on the translation space.
+The partition may depend on the maps and offsets on the leaf.
+It may not depend on the remaining tape. Singleton sets always work.
+Put constant readings into the known energy exactly, using the
+weights 1 and 2 before packing. In particular if the rank is zero
+there are no random scores and all energies are known. There is
+no density loss on constants.
+
+For each set and each physical column it touches, compute one g
+from the appropriate independent grid law. Use the tail counts of
+a single-weight and b double-weight squares for the selected words
+in that column. Denote by mᵢ the number of columns touched by set i
+and by Sᵢ its sum of scores. Let m = ∑ mᵢ. The grid argument gives
+
+    E[2^(Sᵢ/8−2mᵢ) | leaf] ≤ ρ³⁸⁴⁰⁰.
+
+By the arithmetic-geometric mean inequality, for c > 0,
+
+    Pr[∑ Sᵢ > 8(2m+176c) | leaf] ≤ ρ³⁸⁴⁰⁰ 2⁻¹⁷⁶.
+
+Indeed the exponential of the average log score is at most the
+average of these c nonnegative variables. This charges dependence
+through c. It requires no independence between sets. For c = 0
+the strict event is empty. Average over leaves **without** a
+factor for their number. This removes the requirement to have a
+large projected rank on every tile. The cost can still be large
+where there are many repeated readings.
+
+As before take the minimum sum of score bounds for each total rounded
+index. Add the new score allowance to the prior allowance only for
+a comparison which uses both. H now consists of the response,
+non-image opening, bits (bounded by 224 where present), and exact
+constant charges. Three simultaneous comparisons cost in total
+
+    2⁻²⁶⁸ + (7ρ²⁵⁶⁰ + 3ρ³⁸⁴⁰⁰)2⁻¹⁷⁶ < 2⁻¹⁶⁰.
+
+The comparisons below preselect partitions on each leaf and take
+the best resulting bound. One can also optimize a partition from
+the known maps and H before sampling. There is no free search
+over partitions after reading the unknown images.
+
+[Integer checker](joint_projection.py) with three layouts and the
+same numerator threshold 499200000000. Entries give the largest
+uniform ceiling for H accepted on the 50-unit mesh using the tested
+rates. These rows use no constants. Counts are conditional on the
+specified independence within sets.
+
+| Number c of independent sets | Whole tiles | Two equal halves | Prior 90 plus remaining tiles |
+|---:|---:|---:|---:|
+| 1 | 30250 | — | 28800 |
+| 2 | 30100 | 29700 | 28650 |
+| 4 | 29800 | 29450 | 28300 |
+| 8 | 29300 | 28900 | 27650 |
+| 16 | 28150 | 27650 | 27050 |
+| 32 | 26200 | 25350 | 24800 |
+| 64 | 21500 | 21400 | 19550 |
+
+Whole tiles place all readings of each tile together, so m = 512.
+The last column does the same for just the 210 remaining products
+and adds the prior costs of the 90. The middle column splits each
+tile in two, each with half of each weight and in distinct sets,
+so m = 1024. This applies even when the two halves repeat each
+other exactly and the joint rank is halved, provided each set
+separately has independent readings. That example is a statement
+about affine laws. No assertion of reachability is needed. The
+checker also enumerates all 81 two-dimensional linear maps over
+the three-element field with a fixed translation, including rank
+zero and a repeated reading for which multiplying the probabilities
+gives 1/9 in place of 1/3.
+
+For the full-rank affine slices verified by the two right inverses,
+use each replay's actual proposed L₂ mask, zero endpoint and bit
+allowance. The dense caps have maximum 63870 and rounded-up mean
+44305. Whole and split numerators are 15948697088000 and
+16195232801128. The shift caps have maximum 15034 and rounded-up
+mean 9753. The numerators are 26323648646 and 68347237264.
+The latter profile fits even before revealing any of the images.
+The prior probability of the problematic response profiles is
+still essential, even at maximum image rank.
+
+In [Lean](EntropyScope.lean.in), `tail_score` proves the telescoping
+bound with x the fourth root of the inclusive tail and s the score
+factor, assuming x³s ≤ 1 at each atom. `equation_eight_of_profile`
+uses the original price and proves (8) from the prior exception
+bound, the unsaturated count comparison or saturation, and the
+strict mean bound for (11). It does not assume the count is
+bounded by a saturated price. The derivation of the affine and
+grid hypotheses and the table arithmetic remain outside Lean.
+
+## What can already be paid before the response is known
+
+This comparison concerns the remaining H in (11). The dense example
+shows the need to price the response under the earlier law. Use
+[the 128-word marginal lemma](../universal/marginal.md) for each
+T₁[t], 0 ≤ t < 109. There is no comparison here for t = 109.
+The union of its prior exceptional leaves costs less than 2⁻³²⁰.
+At a structural zero skip the test. Otherwise one packet of
+128 field words has the full grid upper comparison at cost ρ¹²⁸.
+The 1744 packets use the eight cells at start + a + 2i, 0 ≤ i < 8,
+a = 0,1 and start = 15808,15824,…,15808+109·128−16. All eight
+use one L₂ mask. This is a union of comparisons, with no product
+of probabilities across packets.
+
+For each nonzero packet take the sum of g₁ on its eight source
+cell energies. A sum above 1600 costs at most ρ¹²⁸ · 2⁻¹⁸⁴
+by the same fourth-root estimate. This test already excludes
+the dense earlier slice regardless of its L₂ proposal.
+
+There is also a bound on the **actual low response** allowing an
+arbitrary dependent contribution from all other rows. Write [v] for
+the balanced residue in [−8,7]. For a packet let z be the contribution
+of its source row after the proposed L₂ mask, and y the contribution
+of all other rows. On a passing response the low digit is [z+y],
+since the admission interval is exactly [−2184,1911] and
+Stock.representative recovers it. Positions i divisible by four have
+weight wᵢ = 1 and all others have weight 2, by Stock.pack. For eight
+cells indexed by l put
+
+    L = ∑ₗᵢ wᵢ [zₗᵢ+yₗᵢ]²,
+    D₀ = ∑ₗ min_{a mod 16} ∑ᵢ wᵢ |[yₗᵢ−a]|.
+
+L is the energy of those eight low response cells at X₃ cell
+indices 3k, k the corresponding X₂ column. On the common good
+event it satisfies all the bounds
+
+    L ≤ min(114688, min_s (cutₛ − 1 + s D₀)).
+
+| s | 4 | 8 | 10 | 12 | 14 |
+|---|---:|---:|---:|---:|---:|
+| cut | 95659 | 76628 | 68501 | 63382 | 61125 |
+| k for base 1+1/k | 31 | 62 | 72 | 75 | 75 |
+
+Proof. Each packed pair on the grid is (a+b,b−a) modulo 16.
+It is uniform on pairs of equal parity with exactly two preimages.
+Conditional on the packed parity vector all lifts are independent
+uniform among their eight options. The same holds for the singles.
+Every stock L₂ mask is invertible modulo 16 on the negacyclic
+ring. Indeed 2⁹⁸ < binom(128,31), so the combinatorial decoder
+selects 31 distinct taps. Modulo 2 the relation is (X+1)¹²⁸
+and the mask evaluates to one at 1. An inverse lifts modulo 16
+by the finite geometric series for a multiple of 2. Hence the
+mask maps each parity coset bijectively to a parity coset.
+Conditioning here is on the comparison grid, before returning
+to the field law.
+
+Define Fₛ(u) = maxₜ ([u+t]²−s|t|) for balanced t. Pointwise, for
+any choice of offsets aₗ,
+
+    L ≤ ∑ₗᵢ wᵢ Fₛ(zₗᵢ+aₗ) + s ∑ₗᵢ wᵢ |[yₗᵢ−aₗ]|.
+
+For base b = 1+1/k define M(w) as the larger of the two parity
+averages of b^(w Fₛ(u)). The integer checker verifies
+
+    ρ¹²⁸ · 2³² · M(1)²⁵⁶ M(2)⁷⁶⁸ < b^cut / 2¹⁸⁴
+
+and failure of the same comparison one unit lower. The 32 bits
+pay for all offsets, so the minimizing offsets can be chosen
+after observing the response. The probability for this test
+per packet and slope is below 2⁻¹⁸⁴. Together with the source
+energy test, add at most 2⁻³²⁰ + 1744 · 6ρ¹²⁸ · 2⁻¹⁸⁴ to
+the previous prior charges, still strictly below ε. The actual
+low response may be arbitrary on all-zero packets, which are
+skipped. No conditional freshness of y is invoked.
+
+[The response replay](joint_response.py) finds 242 nonzero
+packets on each fixture. Dense has maximum source score 2142
+and violates the transported low bound on 196 packets, with
+maximum excess 42300. Shift has maximum upper score zero and
+no violations, with largest excess −24719. These counts are
+correlated. The argument charges a union, once, under P.
