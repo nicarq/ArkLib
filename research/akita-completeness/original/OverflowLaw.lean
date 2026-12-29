@@ -327,6 +327,137 @@ private def halves : Half × Half ≃ Attempt 3 :=
 
 def responsePrice : OutputTest := groupedPrice halves
 
+private def joint (x : Vector) (t : Attempt 3) (i : ℕ) : ℝ :=
+  match masks t with
+  | none => 0
+  | some m => if i ∈ bad (response three x m) then 1 else 0
+
+private theorem sum_joint (x : Vector) (t : Attempt 3) :
+    ∑ i ∈ range (512 * 128), joint x t i = count x t := by
+  obtain ⟨m, h⟩ := sampled t
+  simp only [joint, count, h]
+  rw [← sum_filter]
+  have e : (range (512 * 128)).filter (· ∈ bad (response three x m)) =
+      bad (response three x m) := by
+    ext i
+    simp [bad]
+  rw [e, sum_const, nsmul_eq_mul, mul_one]
+
+private theorem sum_mean (s : Finset ℕ) (v : ℕ → α → ℝ) :
+    (∑ i ∈ s, mean (v i)) = mean fun a => ∑ i ∈ s, v i a := by
+  simp only [mean, mul_sum]
+  rw [sum_comm]
+
+private def charge (e : α × β ≃ Attempt 3) (A : α → Prop) (x : Vector) : ℝ :=
+  ∑ i ∈ range (512 * 128), mean fun a => mean fun b =>
+    if A a then joint x (e (a,b)) i else 0
+
+private def saving (e : α × β ≃ Attempt 3) (A : α → Prop) (x : Vector) : ℝ :=
+  (mean fun a => if A a then 1 else 0) - charge e A x
+
+private def conditional (e : α × β ≃ Attempt 3) (x : Vector) (a : α) : ℝ :=
+  mean fun b => count x (e (a,b))
+
+private theorem saving_eq (e : α × β ≃ Attempt 3) (A : α → Prop) (x : Vector) :
+    saving e A x = mean fun a => if A a then 1 - conditional e x a else 0 := by
+  unfold saving charge
+  rw [sum_mean, ← mean_sub]
+  apply congrArg mean
+  funext a
+  rw [sum_mean]
+  by_cases h : A a
+  · simp only [h, ↓reduceIte, sum_joint, conditional]
+  simp [h, mean]
+
+theorem saving_le [Nonempty α] (e : α × β ≃ Attempt 3) (A : α → Prop) (x : Vector) :
+    saving e A x ≤ 1 - grouped e x := by
+  rw [saving_eq, grouped]
+  conv_rhs => lhs; rw [← mean_const (α := α) 1]
+  rw [← mean_sub]
+  apply mean_mono
+  intro a
+  change (if A a then 1 - conditional e x a else 0) ≤ 1 - min 1 (conditional e x a)
+  split
+  · exact sub_le_sub_left (min_le_right _ _) _
+  exact sub_nonneg.mpr (min_le_left _ _)
+
+theorem optimal_saving [Nonempty α] (e : α × β ≃ Attempt 3) (x : Vector) :
+    saving e (fun a => conditional e x a ≤ 1) x = 1 - grouped e x := by
+  rw [saving_eq, grouped]
+  conv_rhs => lhs; rw [← mean_const (α := α) 1]
+  rw [← mean_sub]
+  apply congrArg mean
+  funext a
+  change (if conditional e x a ≤ 1 then 1 - conditional e x a else 0) =
+    1 - min 1 (conditional e x a)
+  split
+  next h => rw [min_eq_right h]
+  next h => rw [min_eq_left (le_of_not_ge h), sub_self]
+
+theorem zero_of_saving [Nonempty α] (e : α × β ≃ Attempt 3) (A : α → Prop)
+    (u : Tape) (p : Points) (x : Vector) (h : 1/40 ≤ saving e A x) :
+    groupedPrice e u p x = 0 := by
+  have hi := h.trans (saving_le e A x)
+  unfold groupedPrice Retained.deficit
+  exact max_eq_left (by linarith only [hi])
+
+private def gatePrice (A : Vector → Half → Prop) : OutputTest := fun _ _ x =>
+  Retained.deficit 40 (max 0 (saving halves (A x) x))
+
+private theorem firstThree_mono {g j : OutputTest} (f : Coefficients) (r : Query)
+    (h : ∀ u p x, g u p x ≤ j u p x) : firstThree f r g ≤ firstThree f r j := by
+  rw [fresh_integral, fresh_integral]
+  exact mean_mono fun u => mean_mono fun p =>
+    fresh_mono r 0 (fresh_mono r 1 (fresh_mono r 2 h)) u p (native f)
+
+theorem response_iff_gate (f : Coefficients) (r : Query) :
+    firstThree f r responsePrice ≤ 2.5792 / 2^136 ↔
+    ∃ A, firstThree f r (gatePrice A) ≤ 2.5792 / 2^136 := by
+  have nonneg (u : Tape) (p : Points) (x : Vector) : 0 ≤ 1 - grouped halves x :=
+    sub_nonneg.mpr ((grouped_bounds halves u p x).2.trans (min_le_left _ _))
+  constructor
+  · intro h
+    refine ⟨fun x a => conditional halves x a ≤ 1, le_trans (firstThree_mono f r ?_) h⟩
+    intro u p x
+    unfold gatePrice responsePrice groupedPrice
+    rw [optimal_saving, max_eq_right (nonneg u p x)]
+  rintro ⟨A,h⟩
+  refine le_trans (firstThree_mono f r ?_) h
+  intro u p x
+  apply max_le_max le_rfl
+  exact sub_le_sub_left (mul_le_mul_of_nonneg_left
+    (max_le (nonneg u p x) (saving_le halves (A x) x)) (by norm_num)) _
+
+private def forced (x : Vector) : Prop := ∀ a, 1 ≤ conditional halves x a
+
+theorem response_forced (u : Tape) (p : Points) (x : Vector) (h : forced x) :
+    responsePrice u p x = 1 := by
+  have e : grouped halves x = 1 := by
+    refine Eq.trans ?_ (mean_const (α := Half) 1)
+    exact congrArg mean (funext fun a => min_eq_left (h a))
+  unfold responsePrice groupedPrice Retained.deficit
+  rw [e]
+  norm_num
+
+theorem forced_mass (f : Coefficients) (r : Query)
+    (h : firstThree f r responsePrice ≤ 2.5792 / 2^136) :
+    firstThree f r (fun _ _ x => if forced x then 1 else 0) ≤ 2.5792 / 2^136 := by
+  refine le_trans (firstThree_mono f r ?_) h
+  intro u p x
+  split
+  next hx => exact (response_forced u p x hx).ge
+  exact le_max_left _ _
+
+theorem forced_prefix (r : Query) (u : Tape) (p : Points) (x : Vector)
+    (h : ∀ (t : Attempt 2) (m : Mask), trial x t = some m →
+      forced (next u (level 2) (point r p 2) x m)) :
+    freshStep r 2 responsePrice u p x = admission 2 x := by
+  apply congrArg mean
+  funext t
+  cases ht : trial x t with
+  | none => simp [paid]
+  | some m => simpa only [paid, reduceCtorEq, ↓reduceIte] using response_forced u p _ (h t m ht)
+
 open Retained in
 theorem challenge_of_response
     (third : ∀ f r, firstThree f r responsePrice ≤ 2.5792 / 2^136)
