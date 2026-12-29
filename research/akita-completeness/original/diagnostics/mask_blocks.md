@@ -200,3 +200,51 @@ on the full domain. These bounds do not apply to signed Fourier
 cancellation, a capped test, or a bound on the actual attainable
 support. In particular they are limitations of the auxiliary
 comparison and give no lower bound for (27).
+
+## What remains after paying for the low digits
+
+Keep a fixed graph comparison as in [the pair test](residual.md#how-much-of-the-joint-mask-law-is-needed)
+with s = 1167. Only enable edges with a comparison above costing
+at most 6, or with another proved low bound of that size. Pay
+the price of (18) in q₀ on the other parts as in (26). In
+particular disable a whole comparison if certificate (25) or its
+neighbor condition no longer holds. Pay any rank exception there
+once. Enablement can further restrict the subprobability in each
+low comparison, since its integrand is nonnegative. Use fixed
+comparison rows where needed to justify that upper bound.
+
+Let Lₖ and Mₖ be the projected low and middle energies in deletion
+k and H* the undeleted high energy. Put a = 15/16. Use two
+nonnegative scores for each ordered pair, zero off its edge,
+
+    x = meanₖ β^Lₖ / Z₃₀⁴,
+    y = meanₖ β^(Lₖ + Mₖ + a H* − 1125) / Z₃₀⁸.
+
+Let S(u) be the sum of the 512² prior means, without dividing by
+the number of pairs. The low payment established by (31) gives
+S(x) ≤ 6 · 2¹⁸. For the aggregate estimate it suffices that this
+hold on average. The full moment (27) would give S(y) ≤ 2³⁰.
+
+The arithmetic-geometric mean comparison in (27), including its
+integer calibration at h = 600, gives y ≥ 2¹⁶⁸ on a tested pair
+with rᵢ+rⱼ > 1167. Indeed the unrounded sum exceeds 58300 and
+Z₃₀⁸ = Z₂₄₀. Consequently it suffices to prove
+
+    S(min(2¹⁶⁸, (y−512x)₊)) ≤ 2²⁸,                             (32)
+    E q₀ < 2.45 · 2⁻¹³⁶ − 2⁻¹⁶⁰ − 2⁻¹³⁸.                    (33)
+
+The cap applies **after** averaging over deletions. Pointwise, the
+detected pair indicator times 2¹⁶⁸ is at most 512x plus the cost
+in (32). Summing gives 512·6·2¹⁸+2²⁸ = 2³⁰, as required. This is
+an alternative sufficient condition. It avoids an unbounded
+payment on extreme proposals, at the cost of separately budgeting
+the low score. It does not assert that (27) and (32) imply each
+other.
+
+[The Lean bridge](EntropyScope.lean.in) checks `block_cauchy` for
+the two finite second moments, `moment_charge` for the capped
+sum, and `equation_eighteen_of_moment` for the strict transfer to
+(18) given the deterministic certificates, detection, low sum,
+(32) and (33). The numerical, field and Fourier applications are
+written deductions outside Lean. No unconditional field of
+Retained.Estimates follows yet.

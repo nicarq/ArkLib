@@ -1046,6 +1046,110 @@ private theorem equation_eighteen_of_pairs {J : Type} [Fintype J] [Nonempty J]
     (fun d i j => edge d i j ∧ s d < R d i + R d j)
     (2.45 / 2^136 - 1 / 2^160) top pos detect budget
 
+private theorem block_cauchy {D : Type} [Fintype D]
+    (u v : D → ℝ) (a b : ℝ)
+    (left : mean (fun d => u d ^ 2) ≤ a)
+    (right : mean (fun d => v d ^ 2) ≤ b) :
+    (mean fun d => u d * v d) ^ 2 ≤ a * b := by
+  have pos (w : D → ℝ) : 0 ≤ mean (fun d => w d ^ 2) := by
+    unfold mean
+    exact sum_nonneg fun _ _ => by positivity
+  refine le_trans ?_ (mul_le_mul left right (pos v) ((pos u).trans left))
+  unfold mean
+  simp only [← Finset.mul_sum, mul_pow]
+  rw [mul_mul_mul_comm ((Fintype.card D : ℝ)⁻¹) _ ((Fintype.card D : ℝ)⁻¹), ← sq]
+  exact mul_le_mul_of_nonneg_left (sum_mul_sq_le_sq_mul_sq _ u v) (sq_nonneg _)
+
+private def pairTotal {D J : Type} [Fintype D] [Fintype J]
+    (p : D → J → J → ℝ) := ∑ i, ∑ j, mean fun d => p d i j
+
+private def middleExcess (t x y : ℝ) := min t (max 0 (y - 512*x))
+
+private theorem moment_charge {D J : Type} [Fintype D] [Fintype J]
+    (event : D → J → J → Prop) (x y : D → J → J → ℝ)
+    (t : ℝ) (ht : 0 ≤ t) (pos : ∀ d i j, 0 ≤ x d i j)
+    (detect : ∀ d i j, event d i j → t ≤ y d i j) :
+    t * pairCost event ≤ 512 * pairTotal x +
+      pairTotal (fun d i j => middleExcess t (x d i j) (y d i j)) := by
+  have one (d : D) (i j : J) :
+      t * (if event d i j then (1:ℝ) else 0) ≤
+      512 * x d i j + middleExcess t (x d i j) (y d i j) := by
+    have hx := pos d i j
+    unfold middleExcess
+    split
+    · next e =>
+      rw [mul_one, ← sub_le_iff_le_add']
+      have h : t - 512 * x d i j ≤ y d i j - 512 * x d i j := by
+        linarith only [detect d i j e]
+      exact le_min (sub_le_self _ (by positivity)) (h.trans (le_max_right _ _))
+    rw [mul_zero]
+    exact add_nonneg (by positivity) (le_min ht (le_max_left _ _))
+  have localCost (i j : J) := mean_mono fun d => one d i j
+  simp only [mean_scale, mean_add] at localCost
+  have h := sum_le_sum (s := univ) fun i _ =>
+    sum_le_sum (s := univ) fun j _ => localCost i j
+  simp only [sum_add_distrib, ← mul_sum] at h
+  exact h
+
+private def pairThreshold : ℝ := 2^168
+private def pairAllowance : ℝ := 1 / 2^138
+private theorem pairThreshold_pos : 0 < pairThreshold := by unfold pairThreshold; positivity
+
+attribute [local irreducible] pairThreshold pairAllowance
+
+private theorem moment_arithmetic {b p q x y : ℝ}
+    (h : pairThreshold * p ≤ 512 * x + y) (initial : x ≤ 6 * 2^18)
+    (remaining : y ≤ 2^28) (outside : q < b - pairAllowance) : q + p < b := by
+  have hp : p ≤ pairAllowance := by
+    apply (mul_le_mul_iff_right₀ pairThreshold_pos).mp
+    exact (h.trans (add_le_add (mul_le_mul_of_nonneg_left initial (by norm_num))
+      remaining)).trans (by norm_num [pairAllowance, pairThreshold])
+  exact (add_lt_add_of_lt_of_le outside hp).trans_eq (sub_add_cancel _ _)
+
+private theorem moment_budget {D J : Type} [Fintype D] [Fintype J]
+    (q : D → ℝ) (event : D → J → J → Prop) (x y : D → J → J → ℝ)
+    (B : ℝ) (pos : ∀ d i j, 0 ≤ x d i j)
+    (detect : ∀ d i j, event d i j → pairThreshold ≤ y d i j)
+    (initial : pairTotal x ≤ 6 * 2^18)
+    (remaining : pairTotal (fun d i j =>
+      middleExcess pairThreshold (x d i j) (y d i j)) ≤ 2^28)
+    (outside : belowBudget q (B - pairAllowance)) :
+    pairWithin q event B := by
+  have h := moment_charge event x y pairThreshold pairThreshold_pos.le pos detect
+  unfold belowBudget at outside
+  unfold pairWithin
+  exact moment_arithmetic (b := B) (q := mean q) (p := pairCost event)
+    (x := pairTotal x) (y := pairTotal (fun d i j =>
+      middleExcess pairThreshold (x d i j) (y d i j))) h initial remaining outside
+
+attribute [local irreducible] pairTotal
+
+private theorem equation_eighteen_of_moment {J : Type} [Fintype J] [Nonempty J]
+    (f : Coefficients) (r : Query) (covered : History → Prop)
+    (a q : History → ℝ) (edge : History → J → J → Prop)
+    (R : History → J → ℕ) (V : History → J → ℕ → ℝ) (s : History → ℕ) (T : History → ℝ)
+    (x y : History → J → J → ℝ)
+    (pos : ∀ d, 0 ≤ q d)
+    (cert : ∀ d, q d < profileBill f r covered a d →
+      (∀ i, ∃ j, edge d i j) ∧ (∀ j, Monotone (V d j)) ∧
+      (∀ i z, z ≤ s d →
+        (∑ j, V d j (if edge d i j then min z (s d-z) else z)) ≤ T d) ∧
+      T d < ∑ j, V d j (R d j))
+    (nonneg : ∀ d i j, 0 ≤ x d i j)
+    (detect : ∀ d i j, edge d i j ∧ s d < R d i + R d j → pairThreshold ≤ y d i j)
+    (initial : pairTotal x ≤ 6 * 2^18)
+    (remaining : pairTotal (fun d i j =>
+      middleExcess pairThreshold (x d i j) (y d i j)) ≤ 2^28)
+    (outside : belowBudget q (2.45 / 2^136 - 1 / 2^160 - pairAllowance)) :
+    belowBudget (profileBill f r covered a) (2.45 / 2^136 - 1 / 2^160) := by
+  exact equation_eighteen_of_pairs f r covered a q edge R V s T pos cert
+    (moment_budget (D := History) (J := J) q
+      (fun d i j => edge d i j ∧ s d < R d i + R d j) x y
+      (2.45 / 2^136 - 1 / 2^160) nonneg detect initial remaining outside)
+
+#print axioms block_cauchy
+#print axioms moment_charge
+#print axioms equation_eighteen_of_moment
 #print axioms pair_forced
 #print axioms equation_eighteen_of_pairs
 #print axioms tape_coverage
