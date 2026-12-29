@@ -1,0 +1,22 @@
+# One L4 detector schedule for both opening regions
+
+For both L4 fields of [unrestricted.md](../unrestricted.md), delete the entire second opening schedule of matrix tests in [unmarked.md](unmarked.md). Use just its ordinary-opening entries on the two shifted profiles. In particular at a fixed earlier record each profile uses one actual matrix, one square test and one compression, independent of the opening drawn at L3. The tests are on that earlier record, before the prospective tuple. This leaves both ordinary tests, the weak lift, p₃≥1/40 and the earlier comparisons and exclusions. The bounds exp(−90.35) and exp(−75.50) still hold on that measure for every fixed request and ordinary query. No probability for the two remaining matrix tests is obtained here.
+
+## Keeping the detector fixed
+
+Use the two unnormalized opening bounds of [open12.md](open12.md) in their original order. The cut on the actual point, including the dummy convention, precedes all donor replacements. Each bound is applied after dropping any further point restrictions at fixed earlier data and prospective tuple. Thus the two resulting estimates can use different pricing steps. The earlier exclusion below 2⁻¹³⁶ is paid once. Use the ordinary-opening partition in [unmarked.md](unmarked.md) on both parts. For a particular interval let j₀ be its detector step and j its pricing step on ordinary points.
+
+* At j≤60 use the ordinary calculation once with an extra factor 1+exp(−30.91). On the second region the centered opening energy is positive, so its step-60 estimate also applies at j. The ordinary upper price for the opening is at least one. The checker can include this factor even where a larger allowance is already included in the ordinary scalar price.
+* At j>60 use the original ordinary estimate. For the second region keep the same interval, detector step j₀ and compression, pricing at step 60 with the higher-opening scalar allocation of [noM.md](noM.md). Use its opening log −30.91. Keep all chord and mask price parameters at the ordinary settings except for the central interval (4,9.5] of profile 0. On that interval in the second region use trace slope and cost (1.5,4.92), pure slope and cost (0,0), c=1.7 and f=0. The low integral therefore uses λ=0. The signed statistic, contrast bounds and clips are unchanged.
+
+Indeed the pricing rate t at step 60 is at most the original detector rate t₀. In the comparison of the 64 additional products, use the same increase to t₀ as in [maskpower.md](maskpower.md). This uses positivity of the determinant remainder and the maximum over increments for the quadratic. The physical diagonal variation, scalar reinsertion coefficients and interpolation use exactly the ordinary detector, with exterior rate t. In public() of [singleopening.py](singleopening.py) this replaces the old determinant and diagonal charge at detector rate v of step 60 by the one at t₀, adding
+
+    t β (fixed(t₀)[1] − fixed(v)[1])
+
+and using δ=fixed(t₀)[0]. Here β=31/128. The compression argument and its right side use t₀ also in the secant estimate. The powers p′ and ρ′ use the changed δ. The Hölder interpolation of [actualprice.md](actualprice.md) therefore uses fixed parameters on each interval of each calculation. There is no selection of a detector based on the endpoint.
+
+Run singleopening.py after unmarked.py. It records each profile-1 summand at its own pricing step for the high-energy estimate. The 55 pricing and 22 detector tuples stay within both original allowances. There are no new exclusions. All labels, the choice among the 126 products, the earlier marginals and the two fixed-input alternatives are as in unmarked.md.
+
+## Distinguishing the two compression bounds
+
+Even for an unchanged zero-diagonal residual, the high-opening test need not follow formally from the ordinary one. For example take χ=0 and V=.9(U−diag U) on the first central interval of profile 0, with v=0 for the contrast coefficient. It has the required shift symmetry and tr V²≤1.62. At ordinary step 100 the argument is below .052 and G>1.25. The compressed left side is bounded by .9/(1−.052·.9). At higher-opening step 60 the right side on U has G<.852, while V on U is at least .9(1−1/64), already larger. The resolvent can only increase it. Increasing the contrast coefficient subtracts a multiple of Q−diag Q, which cannot reduce the linear compression on U. This example concerns the matrix inequalities alone. It does not assert realization on a particular setup history.

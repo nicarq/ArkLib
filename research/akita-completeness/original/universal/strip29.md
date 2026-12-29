@@ -1,0 +1,26 @@
+# Releasing the six high products of row 29
+
+Fix the stock request, query and returned root proposal. Assume the T₀ lift off the first 640 big slots as in strip15.md. No simultaneous lift of A₀ is required. Denote the native reading by T. Let Y consist of A₀ (the actual quotient) and all nine formal B₀,D₀ products before compression. They are setup-affine at T. Their joint scalar rank d at fixed T is at most 2047+9·511=6646. Write P for U[0,32) in big positions.
+
+On paths where X₁ row 109 has a nonzero multiplier in positions [32,256), the following hold outside joint mass <2⁻²⁵⁵.
+
+1. The complete product T₁[109] has conditional scalar rank at least 1849 given T,Y,P, on the actual affine setup directions.
+2. All six T₂ products of X₂ row 29 in bands 4 through 9 are jointly free at fixed T,Y and the **whole** first 256 big setup slots, with the original mask and point tables. In particular this statement can retain all X₂ and the four low-band images of this row.
+
+The exceptional mass does not include the vanishing condition in the first sentence. This condition costs <2⁻²¹⁹ extra if d≥7 on the paths tested. It also costs at most q^−2048 when native row 1023 is active, including the dense and repeated nonzero cases. Alternatively, if at least one active native packet is eligible in suffixrows.md, it costs at most q^−256 plus that packet's earlier reduction-rank price. These are sufficient alternatives, not assumptions of full native rank. No statement about the four low-band projection ranks is made.
+
+## Incidences on the prior marginal
+
+At T, choose a fixed section of arbitrary setup changes at [32,256) with corrections outside [0,640) restoring T. In particular P is held. Preserving Y on this section costs at most d linear equations, fixed at T. Let L be their dual span on the strip. The true row-109 multiplier s depends only on T,Y,P and the prior request and root proposal. Restrict it to [32,256). All its 2048-word cells have entries in [−4,3]. Each nonzero cell and each nonzero cell difference is a unit by shortness. Its entries at positions 128 through 194 contain the whole root suffix. That suffix determines Y: it includes the upper quotient and the upper B,D terms by injective radix decomposition and the reductions by the 32 binary planes of negBits. Upper and reduced values determine each formal product. This argument needs no injectivity of s in P.
+
+If some nonzero functional λ of T₁[109] annihilates the remaining directions, its pullback via s on the strip lies in L. For nonzero s that pullback cannot vanish. Count pairs of Y and λ for which this can occur at **some** P. Any nonzero member of L has a nonzero functional on at least one big cell. There are ≤8^2048 choices for s on this position. Each fixes λ by the unit assertion, then fixes s on the whole strip because any nonzero difference would be a unit, hence determines Y. Thus there are ≤q^d 8^2048 such pairs. A rank defect of 200 or more at some fixed Y,P with s nonzero gives at least q^200−1 pairs with that Y. Before P, Y is uniform on its d-dimensional affine image. The exceptional mass is at most 8^2048/(q^200−1). This step uses no conditional law of Y at fixed P. A further restriction on the setup through later observations cannot be imposed when using this rank to generate entropy.
+
+For the vanishing alternatives, a zero strip requires Y=0, costing at most q^−d. Its positions 117 through 127 also contain all eleven digit slots of T[1023], individually uniform before T if that native row is active. The reduced B test uses the fact that a zero suffix requires every such reduction to vanish.
+
+## Image projection
+
+At fixed T,Y and the first 256 big slots the entire X₂ is determined by the original tables. Indeed the region for T₁ and the upper quotient ends at 256, B₁,D₁ use at most 224 big positions each and both compression levels fit. For a high band vary only its big positions with local offsets 4 through 11, restoring T by a fixed section outside all ten bands. These changes stay off the first 256 slots. Imposing Y costs at most d equations. Their coefficients on the section are fixed at T. There are no remaining setup observations to preserve.
+
+The target strip consists exactly of the 128 packed cells of T₁[109]. A nonzero dual in any one of the six bands restricts the target strip to ≤2^(8d) possibilities for each of ≤2q^64 small signs and nonzero functionals, by the single-sign argument of suffixrows.md. The strip determines the whole 2048-word product by packing inversion and radix recomposition. On successful first-step leaves each candidate has probability ≤q^−1849 given T,Y,P. We use that probability **before** holding the remainder of the first 256 slots. Thus the additional rank-failure cost is at most 12q^64·2^(8·6646) q^−1849. Only then use the true final affine observations to integrate the six high products. Earlier arrival at L3 can be imposed using the retained tables and X₂. The field-to-digit density for these six products is below 1.001.
+
+Run python3 -B strip29.py for the counts. The incidence is specific to a multiplier containing all determining readings except an uncharged auxiliary variable P, and does not imply rank on the first four bands.

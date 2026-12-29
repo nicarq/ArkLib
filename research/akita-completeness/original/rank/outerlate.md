@@ -1,0 +1,31 @@
+# One earlier projection for all later exterior ranks
+
+Use the hypotheses through the first L3 compression outputs from forward.md, including the ordinary exterior ranks for T₃ and B₂. Assume the latter exterior joint rank with [0,1024) fixed as in exterior_local.md. The following additional test is sufficient for the exterior requirement of prefix.md. It is on the kernel after T₂, the first B₂ and the six exterior T₃ bands have been imposed, **before observing T₃**. No rank of T₄ or T₅ or of any L3 or later response is required in the test.
+
+With [0,1024) fixed, require that this kernel project freely to P while holding G outside P fixed. Here P,G are the lists from outerlate.py, in ordinary setup positions. They have sizes 221,168 and union size 386. P is contained in the five local big slots 1,3,5,7,15 on each of the three width-256 bands numbered 4 through 6. There is no request to vary any position of G outside P. The second B₂ output is corrected afterward beyond 4096 as in next_rank.md, touching none of these addresses or later maps. This is a conditional criterion. Its frequency is unpaid.
+
+On these paths the 24 exterior T₄ products and the second B₃ product are jointly onto in the required kernel except on added mass <2⁻²²². Apply the scalar reduction lemma of halving.md to one row at a time. To add m outputs of a single row, exhibit free setup increments at the same local position in m bands. With all other unexposed pivot positions held fixed, choose lifts by a deterministic linear rule preserving earlier equations. On these directions the test on a dual tuple v has form
+
+    Dv + M(x)v = 0.
+
+The unknown x is a new multiplier cell in all m copies. Distinct short x have invertible differences on both CRT factors. The surviving subspaces in the current candidate space for two distinct x therefore intersect trivially. At most one value fails to halve the current dimension. If the initial dimension is 384, six successful halvings leave at most six. A final independent pivot then costs at most its largest atom times q⁶, by counting the remaining nonzero candidates. All comparisons below use the original adaptive binary and image grids, as in prefix.md. Upcoming multipliers need not be independent of earlier success events. Only the stated pivot variables are varied, discarding indicators after using their implications.
+
+## The four Z₃ rows
+
+Let L be the union of the four lists Z[r] in the checker. Reserve on each band the 28 offsets in L, their high partners, and all the later raw and bit positions. Reserve also J in the first band. Their union is P. For every j in Z[r] use c=128r+j/2. The positions affected by these input columns in the six earlier T₃ bands form G.
+
+For one prospective L3 proposal vary the packed Y₂ input of S₃ row 7 at each c. Within earlier maps these pivots occur only on G in T₃ and below 1024 for the first B₂ output. In particular the first B₂ address of this multiplier is 512·7+c−3312. All three copies of L avoid G. With the other reserved positions fixed the earlier system on the allowed directions is independent of these digits, as is the right side of every lift for a position of L. When a system has no right inverse its test need not be used. This lets us discard the original projection indicator even if it involved the pivot variables. G can intersect a later position in P. Directions for the current test keep every such position fixed.
+
+Each pivot affects its low and high planes on the corresponding Z₃ row. The high partners stay fixed in the setup directions for this step. On passage compute the low plane by the balanced residue as in prefix.md and use that definition even off the passing event. Its atom is at most 2⁻⁵¹². The 28 pivots are at distinct input columns. Add the three products of each row using seven tests. Earlier Z₃ rows use no current or future input column. Every test leaves all subsequent reserved positions free in the enlarged kernel, since its correcting directions have zero coordinates there. Union over 4096 proposals. No later tests need the specific lifted directions used in this calculation, only their rank conclusion.
+
+## The second B₃ and rows 4,5,6
+
+Add the second B₃ product on 1024+J. Each position j uses the unpacked Y₃ cell 352+j, a lower plane. Previous equations do not see these digits. Five halvings leave at most four dimensions in the single-output test, and a sixth pivot finishes the count.
+
+For each k=4,5,6 add its three T₄ products at the seven positions Y[k]. The raw index is p=256k+j−1108, a lower plane in [0,672). Any appearance in the second B₃ reading is at 672+p. This lies either below 1024 or in an even singleton big slot, where all permitted increments vanish. For the latter assertion the checker verifies (p−352) div 16 in {2,4,6,8,10,16,18}, so the actual big slot is this index plus 64 and belongs to PERM of fullrank.py. Earlier T₄ rows do not use these pivots. They are distinct across the seven positions and their own three copies are reserved. Apply the six halvings and final count. For each raw test, including B₃, compare the at most four affected top cells to independent five-choice grids before fixing any other data. The cost is below 2^(4·42) and each fresh lower cell has maximum atom 2⁻⁶⁴⁰ by short injectivity, also for the unpacked B₃ multiplier.
+
+## Binary row 7
+
+The eighteen Y[7] positions each contain a fresh packed binary cell on the comparison grid. The previous T₄ row 6 contains the first twelve binary cells, disjoint from these. The first L3 binary reductions themselves use only the fixed prefix as setup. No other preceding multiplier on these directions uses the eighteen cells. Use eight pairs of tests for halving. If the pair fails to halve relative to its starting dimension, each of its two successive tests failed to halve relative to its own starting dimension. This costs at most 2⁻²⁵⁶ by the conditional atom count. The remaining dimension after eight successful pairs is at most one. The last two tests cost q·2⁻²⁵⁶ at most.
+
+The checker sums these estimates with a factor two for the applicable density comparisons. Return to the original measurement tree between comparisons. Combining this result with middle.md and prefix.md adds only the respective error terms and retains the unpaid earlier rank hypotheses.

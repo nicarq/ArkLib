@@ -1,0 +1,65 @@
+# Low-image projections through the 48 response readings
+
+Use the original experiment of [Challenge.lean](../Challenge.lean), the weak lift, earlier hypotheses and external exclusions of [highplane.md](highplane.md). We extend that comparison to selected **low** T₂ readings as well. In the full case neither sign matrix uses any actual T₂ product. The choice of how many to remove uses the realized direction maps. No projection rank is assumed always to hold, and the empty additional choice is valid for every F.
+
+There is still a moment to prove on the retained exterior. With the moment below, the ordinary comparison gives joint upper bounds exp(−91.16) and exp(−76.95) on the two tiers of highplane.md. A second comparison permits an additional choice on some histories. Using both, with the corresponding moments, gives exp(−90.46)<2⁻¹³⁰ and exp(−76.25)<2⁻¹⁰⁸. These are sufficient conditions, with no estimate here for the mass where the desired ranks occur.
+
+## Direction maps
+
+Let H₀ retain the earlier data through X₂, its selected response and openings, the first 32 big slots, the two substituted fields and all observations needed for the direction maps below other than the explicitly indicated row 9. In particular we can keep X₁. The variations of [lastpair.md](../universal/lastpair.md) preserve it. They fix the root products, root upper product and formal B₀,D₀, with the prefix fixing the compression inputs and outputs. Do not retain other T₂ products, the rest of the setup prefix or the T₃ values in H₀.
+
+Use changes in big slots [32,256), subject to preserving the following readings. Every condition here uses the realized multipliers held at that step.
+
+* Preserve the formal D₀ there. Use the exterior corrections of [response.md](../universal/response.md) outside the ten T₂ bands to preserve T₀, its root upper companion and B₀.
+* Preserve all 110 T₁ products, the upper product with Z₁, formal D₁ and all four formal B₁ products. These are the same affine restrictions as in [transverse.md](../universal/transverse.md). The held prefix suffices for both compression layers through level one and all D₂. Thus X₂, the L2 choices, response and openings, and the binary values at the prescribed substitutions are unchanged. This follows directly from [StockFold.lean](../StockFold.lean).
+* Preserve Z, the 48 T₃ products using X₃ rows 0 through 5. They are linear in the setup since the L2 response already fixes their multipliers. No uniformity of Z is used. All high T₂ products are unchanged because their multipliers and slots [256,640) are fixed.
+
+Call this space K. Let Y be the linear map to the 120 T₂ readings in bands 0 through 3. Write V₀ for the map to the eight T₃ products on X₃ row 9, at fixed row-9 multipliers, and V for their digit energy. Distinguish the following comparisons.
+
+### Ordinary comparison
+
+Choose the high subset as in highplane.md. If this releases a row-9 product, choose any subset L of the 120 low readings such that
+
+    Y_L maps K ∩ ker Y_complement onto its whole target.
+
+Use a deterministic rule based on the direction maps at H₀. The full choice is available if Y on K is onto. When the high subset does not touch row 9, exclude all low row-9 products from L and impose also ker V₀ in this test. In this latter case the realized X₃ row 9 may enter the choice rule since the entire row is retained. No selection may depend on the readings being removed. An empty L always works. For example one may use a fixed ordering to pick a largest admissible subset.
+
+### Optional direct comparison
+
+At fixed Y and all high products, if V₀ on K ∩ ker Y is onto, one can replace the V exponential by its independent field price. The test concerns only direction maps with known multipliers, including X₃ row 9. Uniformity follows on the affine fiber at those multipliers. This step comes after the first 62 products and binary comparisons. None of those products enters row 9. Any unneeded restrictions involving the variable setup coordinates can be dropped on this positive integral. The same upper price works if the energy V is zero, simply by dropping that indicator and using a price at least one.
+
+On this part the high choice needs only the first condition of highplane.md. Choose L by the first displayed test without ker V₀, using H₀. In particular, drop the direct comparison's availability indicator after pricing V, before projecting the chosen images. Use the ordinary comparison on the remaining histories. This option pays for two estimates. It never inserts the direct test in a signed integral.
+
+## Releasing the images
+
+In each case the chosen low outputs are uniform on the true affine leaves through the surviving observations. Indeed all variations are linear with the earlier multipliers fixed, and the displayed surjection gives equal fibers. The unselected images, Z and, when required, the retained V₀ values are preserved. In the ordinary case without a row-9 release the leaves first fix that full row, so the rank rule using it is constant. No disjoint-choice counting factor is needed.
+
+Keep the order of highplane.md. Condition on the whole first 256 slots for the original high and binary comparisons. In the ordinary comparison with a row-9 release, remove V by the upper polynomial of that note on its one specified high product. The contributions of all other products, including the low ones, are merely offsets at this step. The Gaussian clip is pointwise on the full digit range. Thus the non-M low letters, still actual at the V step, can now be extended to their independent grids. More explicitly, hold all M letters fixed, apply the clipped Gaussian comparison on the high fields at fixed low data, then remove the Gaussian clip and integrate on the low comparison. The Gaussian integrand after removing V depends on the variable prefix only through the specified images and retained data. Its coefficients on the new letters are exactly the corresponding linear response map. The determinant calculation therefore applies to all free non-M cells at once. When no V hash is needed use the same argument without the clip.
+
+The M low term uses only M readings and the fixed bits. Hold the selected M products until the conditional Hölder step of highplane.md, taking their **joint** true field marginal in the low factor. Independence here follows by first integrating the selected high fields conditionally at each low state, then the selected low fields through the retained data. In particular any true high fields needed in the M factor can be restored by the very same conditional integral. The preliminary M tests are fixed through these operations. Their direction maps in lastpair.md are computed from the root, earlier products and X₂ before the L2 images. At the final M projection drop all unnecessary indicators, including the rank choices.
+
+The field density already allows all 300 images once. Let nⱼ count **all** newly averaged cells beyond the 62 original donors. Use the corrected quadratic and g(t) of highplane.md with the smaller operator coefficient 3234 proved below, including on M where one may always double the column coefficient. Put the means of just the averaged products into C*. For C₀* take the all-mean matrix with the **full** column counts, doubled on M and without adding U. This is a choice known even before the M comparison. Put C₁*=2C*−C₀*. Other H₀-measurable choices are possible. The identity is on the centered matrices, with the same paired trace restoration as before. When the low choice uses row 9, do not let the actual choice enter C₀*. For the full choice C*=C₀*=C₁*. This is why only one sign integral appears in the full diagnostic.
+
+## Returning to the original trace comparisons
+
+Use Jᵤ=0 in outerplane.md. At the retained marginal, including Z, apply the conditional-good test for the seven-list restriction G as in highplane.md, now averaging also over the selected low outputs. At most 174 readings need reinsertion in the image branch after the 126. The same proof with 174 in place of 54 costs a relative loss below .00015. A product omitted by the affine test cannot be an identically zero reading. Thus the inactive-row saving still applies. Restore the full image comparison on the original 174 readings and drop the selection restrictions.
+
+In the ordinary case with a V release one must additionally account for the fact that the 256-slot prefix is no longer held. Before unbounded pricing, exclude retained states where the conditional mass of either bad setup event of highplane.md exceeds 2⁻²⁶, taking their union. The exclusion is below 2⁻¹⁵³ by Markov. Here average over the true forgotten setup coordinates, including the low outputs. Use also the original bounded-event upper exception when removing V at the beginning. At reinsertion the lower comparison for V now holds with the additional factor 1−2⁻²⁶ by integrating first at each good prefix. On the other prefixes use nonnegativity. All other response weights, including Z, are fixed in that integral. This puts the actual V back on the positive response comparison before the signed argument, exactly as required in highplane.md. The two original setup exceptions and the extra Markov charge together are below 2⁻¹⁵².
+
+If V was retained there is nothing to reinsert on the response branch. In the optional direct case keep its independent upper price and use [allseed.md](../universal/allseed.md) at zero V rate. The old V allowance covers this by convexity. In none of these steps does the rank condition enter the signed cancellation. With the two-line scalar transfer the old positive response estimates apply unchanged. The extra log is below .001 including both reinsertions. Charge the seven-list Markov exclusion at 2⁻¹⁴⁷. [leafplane.py](leafplane.py) checks the arithmetic after highplane.py.
+
+## A smaller operator coefficient
+
+The squared norm of one weighted donor map is at most 3234 for every support and signs. In fact PPᵀ≤2I for the pack map, so it suffices to bound twice the squared norm of weighted convolution by a single mask. In Fourier coordinates the logical weight matrix has blocks 2I−11ᵀ/4 on frequencies spaced by 32. Write sᵢ for the four squared absolute values of the mask evaluation there. The largest eigenvalue of the weighted convolution Gram on this block equals that of (2I−11ᵀ/4) diag(sᵢ), by interchanging the factors. The absolute row sums are at most 1.5 max sᵢ + Σ sᵢ/4.
+
+Let kᵣ be the four counts of mask sites modulo four. At an odd root the signed summands on each residue are distinct rotations on a 64-gon, up to a common phase. Their sum has magnitude at most d(kᵣ)=sin(kᵣπ/64)/sin(π/64), by projection on the sum direction and taking the closest consecutive vertices. The four evaluations are an unnormalized four-point transform of these four sums. Hence max sᵢ≤(Σ d(kᵣ))² and Σ sᵢ≤4Σ d(kᵣ)². The checker enumerates every composition of 31 into four parts, using rational sine intervals to bound 3(Σ d)²+2Σ d² by 3234. Multiple independent donor blocks concatenate, adding these squared norm bounds. The exact trace 12152 per donor is unchanged.
+
+## A conditional version of the exterior moment
+
+The earlier detached moment remains sufficient, with these new matrices. Here is a weaker condition applicable also to highplane.md. Use R, ε and ω as in outerplane.md, with the stated g(t) and scalar choices. Take ν₀ on H₀ to dominate both the M marginal after using its conditional bound and the ordinary exterior projection, with the explicit common charges outside. The original earlier marginal with the independent substituted fields and the allowed common restrictions suffices. Write ν(dH|H₀) for disintegration of the ordinary exterior submeasure relative to ν₀. It can have mass less than one. Require separately at each grade and ordered marks
+
+    ∫ [ ∫ exp(R/(ω ε)) dν(H|H₀) ]^ω dν₀ ≤ 1.
+
+For the optional split use the condition separately for each estimate after dropping the indicated restrictions. Put J=ω ε times the log of the inner integral. Omit zero fibers. In the shifts of outerplane.md add J to the M shift, and J−J/ω to each ordinary shift. This is measurable on the correct sides and the weighted sum of changes is zero. At interpolation the ordinary detached log is now J+(R−J)/ω, so its exponential at reciprocal weight 1/ε integrates conditionally to exp(J/ε). The M interpolation uses only exp(J/ε). This proves the condition, including the partition by scalar line. Jensen shows the earlier moment suffices. If R is already known on H₀, in particular on a full all-mean comparison, the simpler ∫ exp(R/ε) dν₀≤1 suffices.
+
+Run [leafstats.py](leafstats.py) on one runs directory and pass saved outputs to leafplane.py. The full geometry uses 144 columns of count three, 352 of count four off M and sixteen of count four on M. The two identical price profiles in the output represent one sign integral. These are floating diagnostics using the actual binary values at a hypothetical full substitution. They do not check any projection ranks or establish the moment.

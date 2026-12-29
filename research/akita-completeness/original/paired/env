@@ -1,0 +1,9 @@
+export CARGO_TARGET_DIR="$P/target"
+export CARGO_BUILD_JOBS=4
+export CARGO_NET_OFFLINE=true
+export RUST_MIN_STACK=67108864
+export RAYON_NUM_THREADS=4
+export RUSTUP_TOOLCHAIN=1.99.1
+export TMPDIR="$P/tmp"
+export HOME_REAL="$HOME"
+export RUSTFLAGS="-C target-cpu=native"

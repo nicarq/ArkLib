@@ -1,0 +1,43 @@
+# Sixteen groups for 150 products on all five periodic laws
+
+Use the [phase10.md](phase10.md) hypotheses. For any P in {1,2,4,8,16} assume the 1024 native blocks repeat with period P and the defining P blocks have full rank on each big sign. No support or lifting test is needed. Under the original reached law, outside one joint charge below **2⁻⁶⁷⁶**, all nonstructural T₂ products at sources 12,13 and 16 through 28 admit uniform upper comparisons separately within the sixteen groups in [phase150.py](phase150.py). As in [fewer.md](fewer.md), an entry k of a group denotes both eight-column tiles 2k,2k+1. Rows 12,13,16,…,22 use the structural zero tests of [grouped.md](grouped.md). All formulas precede L1 and L2 selection.
+
+Each group has at most one raw product from 16 through 28 per band and at most one earlier opening product from 12,13 per band. Among sources 16 through 22 at most three occur per group, with at most one distinct source in the first four bands. Thus after all late products are removed grouped.md applies. The first pair of indices (2,3) in the script is exceptional in layout. Its products are exactly row 23 in bands 0 through 3 and row 16 in bands 6 through 9. Treat this group separately below. Write T for the P independent native products.
+
+## The other groups
+
+First remove any high row 23 product at fixed setup through big slot 255 and T. The late raw part from 66 through 68 gives the last 320 ordinary cells, or 20 whole big positions. Vary just these positions on the tested band, preserving T. This leaves at least four big slots per sign. The only possible same-band partner is a fixed opening, costing 128 scalar equations. Every multiplier of a retained product is fixed at this exposure.
+
+For sources 24 through 28 now forget the prefix exposure and keep T. Hold the at most 27 T₁ products supplying earlier raw sources and the eleven actual phase readings. Earlier multipliers are thus fixed. All the remaining late T₂ products in this group are jointly free unless a nonzero output functional vanishes on the remaining directions. Pick one band with nonzero functional. Its whole 64 big positions leave at least 64−P−27−11≥10 free big slots per sign before the possible one opening. The other raw products use disjoint bands.
+
+In each of these tests the directions used depend only on T and fixed data. In particular the high row 23 test uses the prescribed prefix freeze, not its values. On the earlier T marginal use phase10.md, which supplies all digits needed for the tested source on the unrestricted grid at density below two, before any other reading is held in the probability calculation. With n free slots on both big signs a functional on s active small signs gives at least n·1024s scalar equations before the extra opening, by the two-sign argument of [suffix.md](suffix.md). Every scalar pivot costs four bits, with at most q^(64s) duals per sign pattern. The smallest surplus exceeds 6000 bits for these tests. No joint independence of the phase lists of different rows is used.
+
+## The high partners of the special group
+
+Write e for the larger of the two big sign ranks of the nine T₁ rows supplying row 16 on ker T. These rows are fixed at the input and root proposal. If e≥6, first release the four row 16 high products at fixed T and prefix. The only restrictions on one such band are the P native equations. The actual segments supplying row 16 have conditional rank at least 1024e before observing the prefix, because on a single pure big sign either half determines a whole product. Apply the projected count of [lowbands.md](lowbands.md) with n=16 and no extra opening. The number of possible digit arrays in failure per sign pattern, including the functional, is at most
+
+    2^max(4096+8192·16, 2048+2·8192+28·5824).
+
+The available 6·32767 bits leave over 15000 net bits. Remove these readings first and drop the prefix observation.
+
+If e≤5, retain these earlier products during the row 23 argument. Hold the generating nine T₁ equations at cost at most five big directions per sign in addition to T, and leave the high bands unchanged. After removing row 23, forget T and the nine readings and use grouped.md on row 16. In either case write H for the earlier generating equations retained on the low directions, empty in the first case. Its added rank on ker T is at most five on each sign.
+
+## Row 23 on the first four bands
+
+When P≤4 take directions supported on the final 20 positions in a tested band. Preserve T,H and T₁[60:69]. This leaves at least 20−4−5−9=2 big positions per sign. As before use the digit law of products 66 through 68 in phase10.md for the price. The extra direction restrictions are determined by T and fixed data, regardless of values of 60 through 65.
+
+When P=8 or 16 use instead the final 28 positions J of each tested band, corresponding to products 65 through 68, with 68 used only in part. Write J* for the union of the four copies of J. Let W be the fixed equations T,H and T₁[60:65]. On J they have rank at most P+5+5 on each sign. We claim the four products 65 through 68 are jointly free through W **even outside J***, on big positions [0,256) minus the entire union.
+
+### A four-row polynomial test
+
+Work over one big sign field of size Q=q^1024. Treat the 11P digit slots d in phase10.md as formal variables over this field. The first half of row 65 is fixed, and every entry at positions c=128,…,255 for t=65,…,68 is d indexed by 256t+c−16768 modulo 11P. For each nonzero four-tuple of row coefficients restrict the resulting map on d to those c outside J*. The observed coordinates contain 60 distinct residues modulo 11P for P=8 and 72 for P=16. On a full period the map splits by residue modulo P. The shift by 256 generates the eleven-cycle on each residue. Convolution on that cycle by a nonzero polynomial of degree at most three has kernel dimension at most one: Q has order five modulo eleven, so the nontrivial eleventh roots have degree five over the sign field. Thus discarding all coordinates not observed leaves rank at least 60−8 or 72−16 respectively.
+
+Membership in the restriction of the W span costs at most P+10 more. Thus for each fixed projective choice of row coefficients a uniform field assignment to d gives dependence with probability at most Q⁻⁴. There are fewer than Q⁴ projective choices. Some assignment therefore gives full four-row rank modulo W, so some four-row minor on the restricted kernel is a nonzero polynomial of total degree at most four.
+
+The field assignment only proves polynomial nonvanishing. To price failure on the actual d, successively take the highest coefficient in each variable with positive degree. Unless that coefficient vanishes, there are at most the current degree many exceptional values of the variable given all other letters. On the original law the one-chunk count of phase10.md bounds the event for each such root by (5·8⁹/q)²⁵⁶. The argument sums over the other digit assignments and never assumes conditional uniformity after their observation. Iterating this bound for the nonzero highest coefficient costs at most the total degree times that price. Use both signs.
+
+### Pricing the actual four products
+
+On the good native fibers first hold W. The claim implies the actual four values at 65 through 68 are uniform field products through W. Their digits on J can use the full independent grid before imposing any later indicators. On the actual leaf preserve the four product readings too. For any proposed nonzero four-band dual pick a band where it is active. Take increments supported in its J through W, with at least 28−P−10≥2 big positions per sign. Correct the four induced changes of the product readings on the complement of J* through W by a fixed linear section. This section depends on T and fixed maps only. At the other three copies of J the setup increments vanish. Elsewhere all row 23 multipliers use only values in W. Thus the exterior corrections supply a fixed offset in the transposed equations and do not reduce the rank on the fresh digits.
+
+For this final test the dual count must account for all four bands if the correction changes their products. A direct way to remove this extra count is to impose the other three low outputs on the corrected increments at cost 384 scalar equations. Their coefficients away from J* are fixed by W, and they see no changes on J*. The remaining transpose rank on the fresh target digits is at least 2·1024s−384. The union therefore uses only the target dual with s active signs, as in the preceding tests. Four bits per pivot suffice. The script includes this estimate and the common polynomial and phase errors.

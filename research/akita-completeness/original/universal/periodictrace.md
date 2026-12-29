@@ -1,0 +1,16 @@
+# Exterior trace for two and four repeated native generators
+
+Use exactly the E_X and reached law of sharpfull.md with P=2 or P=4 as in pairphase.md. The first P native blocks must have full rank on both big signs over the whole tape. Every other block is its periodic copy. There are no support, lift, query or mask restrictions. Run periodictrace.py with the dependencies of sharpfull.py, and pairphase.py. The result is
+
+    log E 1_good exp(96·10⁻⁹(54.25 E_X−1090000000)) ≤ 12.857
+
+on the common submeasure excluding mass below 2⁻¹³⁹. It includes the 512 split mean cells. This is a trace estimate only.
+
+Use the proof of schurtrace.md with the following changes.
+
+* In earlytrace.md for each c the 44 contributing rows still visit eleven distinct digit slots four times each. These slots have indices r+Pi for i=0,…,10 and fixed residue r. For every tap, (8(r+Pi)+g) modulo eleven runs through all planes, where g is the chunk number. Thus the 1024 eligible letters and scalar estimates there apply unchanged. All selected letters are distinct in the whole t vector, and different lanes modulo 16 still depend on disjoint words. Restricting attention to one word allows any subset of its planes, exactly as before. The grid density η^(2048P) changes the log price by less than .0002. The X₁ input-energy bound uses the cap 245000 on all P native readings at cost P·2⁻¹⁶⁰, giving the same total since each occurs 1024/P times.
+* In the D energy and norm estimates T₁[65:109] all have full uniform marginals by marginal.md, since every row contains a whole active product. For T₁[109] use the full marginal of pairphase.md. In particular highraw.md applies with the full threshold 128·22500 in place of 128·77000. One additional 64-frequency price ≤64·2⁻¹⁶¹η²⁰⁴⁸ is covered by the allowance 2⁻¹⁵⁴ below.
+* In the two-plane price W of sharpfull.md include T₁[109] at cohort 5 by the same Cauchy argument used for T₁[65] at cohort 1. The raw cells are in row 29 starting at position 64, so this adds a sixth distinct D mask. Each of these two cohorts needs only one marginal plus a phase10.md comparison. Thus the coefficient combination becomes (3(u+v)+8x+2y)/16. All other arguments including the a priori high-plane Schur and selection prices are unchanged.
+* There are at most eighteen comparisons for the 236 exterior T₂ images. Use up to seven of the response comparisons of pairphase.md, two opening comparisons there, seven comparisons of grouped.md, one comparison of phase150.md for row 23 bands 0 through 3 and the last comparison of pairphase.md for row 29 bands 8 and 9. Pad by one empty list if necessary. Use the image moment of extprice.md with 18 in place of 23. Every density includes only the corresponding comparison and at most 20 field products, so the logarithmic .001 allowance suffices.
+
+The old unconditional exceptions of marginal.md and highraw.md cost below 2⁻¹⁴⁰ and 2⁻¹⁴⁴. The new image tests and phase10.md exceptions, the additional high-product price and any remaining smaller terms cost below 2⁻¹⁵⁴ together. Add P times the X₁ cap exception. The arithmetic checker retains further redundant allowances as well. The two bins use (w,h)=(.62,.28),(.58,.38) with break at 20. No comparison requires joint independence of the different cohorts, image lists or earlier observations.

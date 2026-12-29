@@ -1,0 +1,7 @@
+# Limits of using the printed N tables alone
+
+Here is an abstract comparison showing the need for new information on the law. This comparison is purely about logical implications of the numerical conclusions, with no claim of realizing these data in the experiment.
+
+Give all 512 nonnegative variables N_j the single common value 11,262 on a set of probability 2⁻⁴⁰ and zero elsewhere. On that set the profile-1 S is 35,016,140,016 and Z is .096900140016. Profile-0 Z is .064938313728. Every unweighted nquart table entry is satisfied, since the largest applicable exponent is 28.93. All its and nblocks' joint tilt-plus-radius tables hold trivially since every such threshold is ≥12,000. The exponential tables in nblocks hold too. In profile 1, through slope 400 the expectation is below two and the allowed price is ≥1.38 bits. For slopes 410 through 500 it is at most 1+2^(s·.096901−40), below the displayed allowances. In profile 0 through slope 575 it is below 1.17, from 600 through 650 it is below six, and from 675 through 800 it is below 2¹³. These fit the listed prices. Finally the applicable S and weighted-count entries from ncount.md charge at most 37.50 bits.
+
+Thus no purely numerical recombination of these displayed bounds implies even 41 bits at S>35 billion. This does not limit the unreported integral comparisons in the proofs, nor other structural information from the actual X₂ matrices.

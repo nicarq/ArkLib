@@ -1,0 +1,71 @@
+# A common prior with four setup slots held
+
+This supplies the common prior and the low seed rank part of [freepair](freepair.md). Use the unchanged [fold](../StockFold.lean), the notation of [allseed](allseed.md) and only T onto on big slots [640,2560). No upper or opening lift is assumed. The estimates below are on submeasures without division by any success probability. Run [pin4.py](pin4.py) with the checks of [cut12](cut12.md), [rawpin](rawpin.md) and [fixedseed](fixedseed.md).
+
+Write Y for the 45 T₁ products at indices 65 through 109, U for setup, V for the eight T₃ products on row 9 and Y₉ for the row itself. We keep V and Y₉ throughout this note. The L1 and L2 masks are prospective as in allseed. In particular no release of Y conditional on L2 passage is used. At a fixed nonzero character λ on the 48 response outputs let Π be the [seed map](seedprice.md). Measure its rank d on increments on **[4,256)** holding F=T₁[0:65]. The low rank conclusion for d≤65000 is an absolute bound below 2⁻²⁷⁰⁰ per character before the deterministic weight 2⁸⁸⁷ of freepair. The high rank conclusion is in [trimseed](trimseed.md).
+
+## The prior
+
+Start on actual setup. Observe the first four big slots, T, formal D₀, the upper A₀, the eight formal B₀ readings and the 255 nontrivial scalars of the first root Y compression product. These determine X₁. Observe F, Y₉ and V, D₁ and the first two formal B₁ slices. Each next multiplier is fixed for the observation. In particular the first four slots give both first H compressions once the respective readings are known. The upper A₁, both remaining formal B₁ slices and the first Y compression of L1 have **not** been observed.
+
+Use the [high correction](cut12.md#a-partial-donor-retaining-row-9) at its price below 2⁻⁴⁰⁰. It holds the 38 high products in Y₉ and uses none of the first 256 big slots. The eight extra V equations are on those 256 slots, with coefficients given Y₉. Thus the same correction applies. In particular, to price rank failures after imposing this common test we can drop its indicator after replacing B₀ by independent uniforms at fixed first 256 slots, T,D₀,A₀ and high products of Y₉. This use loses no additive error per character. For example the common rank condition is determined by T and F and uses fixed maps for D₀,A₀. It gives full rank of the B₀ products on the affine fiber of these retained data. The earlier marginal of the first 640 slots and T is a product, so the first 256 slots, F, Y₉ and V jointly are independent of T on that prior. No such claim is made with D₀,A₀ also held. One can drop the indicator and the unused observations in a nonnegative upper estimate, including an absolute envelope for one character. No signed comparison extends T to a larger grid.
+
+For the remaining direction arguments use the fixed T section through slots [640,2560) and impose 2558 scalar equations for D₀,A₀. Repair B₀ last by this high correction. Thus the scalar charge on increments in [16,256) is
+
+    a₁₆=2558+3·511+255+34·128=8698,
+
+including D₁, both early B₁ slices, the root Y compression, the 26 low products of Y₉ and V. On this window the first Y compression of L1 stays fixed for any prescribed reductions of the late products. On [4,256) impose that compression as a **formal** reading for each specified candidate, at another 255 equations, giving a₄=8953. These forms of the two direction spaces are sufficient restrictions, not exact descriptions of all possible changes. The constraints apart from the 2558 are complete sums of products on 128-word chunks, formal or reduced as applicable.
+
+Use the windows of [suffix](suffix.md) with columns 151,152 and [184,195) except 191 removed as justified by [dshift](dshift.md). Enlarge interior windows to start at 16 or 4 as indicated. The earlier estimates of cut12 now give the following common tests at total price below 2⁻³⁰⁰ including the high correction.
+
+1. On [16,256) all Y products are jointly onto even with A₁[128:1920] imposed as an additional output, with no late B₁ reading. The endpoint and interior raw tests save over 3000 bits per sign, the anchor joint test over 500 before rank and proposal counts. These tests are on direction maps before observing Y.
+2. Given Y, on [16,256) the full nontrivial A₁ upper words have deficiency at most 40, again by a test of direction maps before Y. The argument follows below.
+
+There is a separate, later test to use **only in the constant term**. The two reduced late B₁ products can there be added to test 1, at rank failure below 2⁻³⁴⁰⁰⁰ on the earlier Y comparison. This is the same 136-position argument as cut12, with scalar loss a₁₆+4095. It is not a common indicator in a signed expansion.
+
+For the first two tests every coefficient involving row 109 on the varied directions avoids the actual D₀,A₀. D₁ avoids the openings at the changing row and 109. The first root Y compression uses the substituted B₀. None of these tests reads U[4:16] except through the earlier observations. In particular the [16,256) tests do **not** reveal those 12 slots. Other restrictions kept for the response and the bins in [tracecut](tracecut.md) use only earlier observations, prospective coins and these common tests.
+
+## Deficiencies before the two late slices
+
+Test the joint Y and upper duals with the [common Hankel argument](rawpin.md). At anchor 66 on [16,256) there are 211 available positions. A Hankel rank t≥128 has equation rank at least 102t−a₁₆ after preceding products. Use the top-candidate bound with ≤22t top digits. Given t<128 a mismatch at any other interior row has rank at least 1024−t or 2048−t on a slot according as one or two big sign components differ. Use that row last, with at least 101 big positions of surplus, subtract a₁₆ and count the original Hankel dual and that difference. The bound saves over 50000 bits. If all interior duals agree after mask absorption, the remaining 42 interior equations need not be held. In the one combined dual they give fixed offsets. Only F and the two endpoints are still imposed as big equations.
+
+For 41≤t<128 in this matched case take 144 big positions of surplus on the anchor. With a divisor coprime to the small modulus the [whole-slot shortening](complete.md) at width 128 applies to the a₁₆−2558 complete constraints. Subtract 2558 only afterwards, giving
+
+    R=144t−floor((a₁₆−2558)t/128)−2558.
+
+If one small sign divides the divisor then t≥64. As in [pin45](pin45.md) omit that sign of the 34 small equations before shortening, then restore its 34·64=2176 scalars directly. Use a₁₆−2558−2176 inside the floor and subtract another 2176 outside. The other equations are formal. The surplus max(2R,floor((8R−44t)/3))−64t is at least 454. This covers the ordinary Hankel count apart from the factor four. In all cases the sums over ranks, rows, signs, proposal factors and density fit 2⁵⁰. By the pencil argument of rawpin the surviving common sequences of rank ≤40 span at most 40 dimensions. The raw Y projection is already onto, so each annihilating upper dual has unique cancelling Y duals and the claimed deficiency follows.
+
+Two further **incidence prices** on the common prior will be used after orthogonality in trimseed. At fixed Y,A₁ write k₂ for the rank deficiency of formal slice 2 alone, k₂₃ for the two formal late slices jointly, relative to 511 and 1022. These prices hold also with the first Y compression of L1 imposed at any provisional values, since it vanishes as a direction on [16,256). On the actual prior the respective events k₂>28 and k₂₃>68 cost less than 2⁻²²⁸⁰ each. In fact test the stronger deficiencies using only the [16,256) directions. By the same pencil observation applied to each projection of the annihilator separately, failure requires a dual of rank r≥29 or maximum rank r≥35 respectively. The [80,216) test of [seedlarge](seedlarge.md) gives on the fresh Y digits
+
+    R=208r−floor(10746r/128)−2558       for r<64,
+    R=208r−a₁₆−2047                    for r≥64.
+
+The first uses shortening before the 2558, with the full formal product using Z₁. The second uses that its reduction is fixed through Y. Each applicable rank saves ≥2304 bits for slice 2 and ≥2600 for the pair, counting four bits per pivot and 64r or 128r bits for choices, with one exception to the latter calculation. At r=64 the first bound still applies to any attaining slice with divisor coprime to the small modulus. Otherwise an attaining slice has divisor one of two small signs. Use the second bound with at most 2q⁶⁴ choices for that slice. The count factors, rank sums and grid extension fit 2¹⁶. The tests concern the Y digits only, independently of actual upper and late values. One uses the common raw Y comparison before those observations. The tests are **not imposed before expanding** a signed integral.
+
+## A single frequency at d≤65000
+
+Use fixedseed with the following changes. For each provisional pair of late formal values, observe the first formal L1 Y compression J using those reductions and the earlier two. It uses at most 16 slots. Its multiplier is fixed at the candidate and earlier reductions. Observe the endpoints 65,109, Π and the coefficient maps specified below in the needed order. Expand the two equality indicators at this pair. As in fixedseed the sum over provisional values is a normalized average and the sum over additive characters ν is unnormalized. All tests depending on J are per fixed provisional pair. There is no union over candidate values. J is an actual reading in each such experiment, not substituted by a fresh random value.
+
+Take H₂,H₃ of the late duals ν. Their coefficient maps on the 43 interior products use every width-256 chunk in [88,216) and [4,216) respectively, plus the held initial slots. The remaining contribution is one scalar, with fixed coefficients once the endpoints are given. Compute R as the joint increment of those maps after F,Π and e=a₄−511=8442 scalar equations, excluding D₁. As in fixedseed this precedes imposing the endpoint products and the 43 interior equations. The maps for F,Π and those e equations are known on the prior for the raw digit variations. In particular J uses the two early reductions determined by F and the first 256 slots on that prior, and fixed late candidates.
+
+For R≥15700 select this many independent additional tests after those equations. The rawpin estimate at rank 65000+15700 with ordinary charge 8954 gives failure below 2⁻⁴²⁰⁰⁰ for freedom of the 43 interior products through the selected tests. The coefficient of the remaining scalar need not be used in this raw test. On success after fixing both endpoint products, D₁, the one residual scalar, all Y and the upper, the selected tests still have at least
+
+    15700−4096−511−1−2047=9045
+
+independent directions. Here the upper is imposed last and onto through the tests is needed only for the raw interior products. Orthogonality gives the transposed incidence of fixedseed with 9045 fresh four-bit pivots. Summing these two errors over q¹⁰²² choices costs below 2⁻³⁴⁰⁰.
+
+For R<15700 the joint rank of Π and all coefficient maps after F is ≤65000+15700+8442=89142. The same count of possible pairs ν as in fixedseed remains below 2¹²¹⁷⁰. Indeed on the 128 slots [88,216) shorten using only e−2558 complete constraints, then lose 2558. With d≤65000 the lower bound for an individual rank t<128 coprime to both small signs becomes
+
+    8·63t−floor((65000+2(e−2558))t/256)−2558.
+
+It reaches 15700 by t=94. For t≥128 use the full remainder detection and half the intersection dimension before the 2558 as in fixedseed. At t=94,…,127 with an exceptional divisor use the count 8q^(2t−64).
+
+For each such ν retain the complete coefficient maps, Π and the residual scalar. The [rawpin tests](rawpin.md) with the enlarged windows starting at 4 have exactly the same 113,115,157 lower bounds on surplus. This follows by deleting the twelve D₀ positions while adding twelve initial positions. At most 22t top candidates occur. Use the same 2.955-bit estimate on the spanning lower letters for single-sign tests. The new scalar costs are 89142 invariant under 256-word rotation as a kernel and a₄+1=8954 ordinary. The script verifies the single-sign, two-sign, ordinary, mismatch and matched inequalities of rawpin with rank cutoff **240** and net failure below 2⁻¹⁵⁰⁰⁰. In the matched estimate and the ordinary rotation estimate the initial 2558 are charged only as part of the ordinary scalar cost, after the rotations. To price dependence of the residual coefficient on the endpoint values use their earlier comparison on [16,256), which holds on the common test. At fixed earlier readings including J, the endpoints are jointly free since these directions preserve J for every candidate. Drop the rank-success indicator after the endpoint substitution for the rank probability. The endpoint source multipliers used in the direction tests still have their true values and avoid both changing quotients on the tested windows.
+
+With the upper replaced provisionally as in fixedseed, at most 2¹⁵³⁰⁰ common sequences, each of rank below 240, can survive. They determine the same linear twists there by the masks. J has already been observed and contributes no further twist. In particular all remaining translations can be dropped in the periodic Fourier bound after fixing the candidate readings. The three-donor choice and the [cancellation estimate](fixedseed.md#cancellation-with-three-linear-twists) apply verbatim. The extra coefficient addresses in [4,16) are simply among the actual addresses there. The averaged envelope after dropping indicators uses the unrestricted setup marginal just as in that proof. It is essential here that only Y₉ and V, not the high setup positions as values, were retained through the common correction. They do not appear in the envelope after removing translation phases. The prior for the needed first 256 slots projects to the original uniform marginal.
+
+Thus the small R error before the deterministic weight is bounded by
+
+    2^(12170−15000) + 2^(12170+15300+14−249·170).
+
+Together with large R this gives the stated 2⁻²⁷⁰⁰ bound. The signed field calculation uses the exact invalid-word expansion of fixedseed. Independent digit extension by domination alone is used only for nonnegative incidences.

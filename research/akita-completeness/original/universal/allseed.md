@@ -1,0 +1,40 @@
+# The response part of the L4 image estimate on a weak root lift
+
+This is a written argument in the [original uniform-coin experiment](../Challenge.lean). Use the [weak root hypothesis](suffix.md) and an arbitrary ordinary query. The first 65 multipliers F can have any rank or pattern. Keep the two matrix tests of [pairedshape.md](../terminal/pairedshape.md) for the five-row design and the original admission requirement p₃≥1/40. At this scope the bound for the joint event p₄<1/40 is below 2⁻¹³⁰, including the specified opening and mask charges and subject to the prior exclusions below. No T₃ rank test on the input remains. The two matrix hypotheses are **unpriced**. Their averaged replacement requires a new joint estimate. This argument does not cover failure of the root hypothesis.
+
+## Where the 96 products go
+
+Work at a fixed input and returned root proposal. Proceed in the order of [noM.md](../terminal/noM.md). On the original selected paths first use the energy implication for p₄ and charge first L3 success at most 40 against prospective masks. Integrate all twelve L3 openings by [open12.md](../terminal/open12.md). Use [imagehash.md](imagehash.md) through both binary comparisons, with 62 jointly released products and the five primary rows 6,7,8,10,11. This charges the 40 T₃ products of those rows. The other 56 remain actual. Keep the separate comparison on M=[208,224) from [lastpair.md](lastpair.md), and the grade weights in noM.md. Those weights transfer the 48 response products Z and eight row-9 products V into the **response branches** of [linearphase.md](linearphase.md) on the earlier law. Apply the matrix bounds at the indicated mask integrations, before the earlier response estimates. The L2 point estimates and outer Hölder separate the T₂ image charges. The Z,V factors are independent of that point. Do not keep D₂ or the other T₂ observations when integrating the response branches.
+
+In either branch write σ for the rate multiplying the L2 physical response energy. It is at most .096·54.25·10⁻⁶/.88. Center that energy by 1024·9632 and center each of the 56 digit energies by b=115248. Let r≤.000201 and v≤.000224 be the actual Z,V rates from noM.md. On the response branch we obtain the old upper bound times
+
+    (η¹²⁸ M₃(r) exp(−rb))⁴⁸ · (η¹²⁸ M₃(v) exp(−vb))⁸ · (1+10⁻⁷),
+
+with η=2³²/q and M₃ the independent grid moment of one product, omitting density at rate zero. Each bracket without the last enlargement is at least one. The old response upper bound after this centering is also at least one, by the nonnegative prices in linearphase.py. In particular no probability of a qualifying history appears in the denominator.
+
+## A single measure for all frequencies
+
+Take the positive response integral and use the prospective domination of linearphase.md, its root substitution and the comparison of [tilt9.md](tilt9.md) only through the rank tests for the 45 raw products and upper A₁, retaining the true late B₁ readings. Keep their multipliers as specified in that comparison. Do **not** impose either late B₁ test. The earlier tests for these 45 products and upper A₁ depend only on the direction maps before observing the 45 products. Keep the other earlier restrictions used in the bins and phases only if already fixed there. In particular drop the energy and operator restrictions on the late products and the L2 range restriction on the positive integral, using the extensions in [seedprice.md](seedprice.md). The response energy extension uses capped high digits and the Z extension uses uncapped high digits. On passage both agree with the prover. The upper bound for the absolute deterministic weight after centering V, even without subtracting the response center, is 2⁹⁷⁰.
+
+Apply the positive polynomial in seedprice.md to all 48 Z factors. Expand in characters of the field outputs only now. Its Fourier sum of absolute coefficients is at most 2⁷⁸⁷². For a fixed nonzero character take the scalar rank d of its pullback Π on the kernel of F using big slots [16,256). This is determined before the remaining coins.
+
+* At d≤65536 apply [fixedseed.md](fixedseed.md) to this character on the actual fields with the two provisional late readings. It gives at most 2⁻⁹²⁷⁰·2⁹⁷⁰ in absolute value. The earlier rank tests still permit that proof since they do not use the 43 interior values. No late B₁ success indicator is present in the cancellation.
+* At d>65536 hold the whole X₂, the corresponding readings through A₁, both actual late readings, the earlier data and Y₉,V. On this affine leaf Π need **not** be held. With response digits fixed the Z character is linear up to a fixed phase in the setup directions. Its integral vanishes unless the functional vanishes on the directions of [seedlarge.md](seedlarge.md). The preliminary rank tests and the other factors are constant there. Take absolute values before pricing this incidence. That note charges even the late B₁ deficiencies and gives mass below 2⁻⁹⁰⁵⁰ per fixed character.
+
+Thus all nonconstant terms together cost at most 2⁻²⁰⁸ before harmless common density and proposal factors. This uses a weighted sum, with no extra cost for the number of frequencies and no assumption that all of their projection tests hold simultaneously.
+
+## Constant character
+
+The polynomial average for Z costs the independent centered price times at most (1+2⁻³⁰)⁴⁸ by seedprice.md. At fixed earlier data the probability of either late B₁ test failing is below 2⁻³⁵⁴ by [the two late ranks](seedlarge.md#the-two-late-b₁-ranks-on-the-actual-law). On that part, bound the response weight directly by
+
+    exp(σ·1024·(224·192−9632)) < 2²⁹².
+
+This uses the response center. The V weight stays fixed in this estimate. Remove the unneeded indicators and integrate that weight by the prior-prefix estimate of tilt9.md. This is legitimate because the preceding failure bound is uniform at the retained prefix observations including V. In particular this step never multiplies 2⁻³⁵⁴ by the worst-case V weight.
+
+On the rest, both late formal products have their full conditional rank. Integrate them jointly and then drop their rank tests on the nonnegative bound. Restore the two aggregate caps for 65 through 108 as in seedprice.md, charging at most 2⁻²⁵⁰⁰·2⁹⁷⁰ for failures. Apply the response price of linearphase.md with parameter zero and with the V tilt integrated exactly as in tilt9.md, at the current rate v. Only the prior expectation over the actual uniform prefix is used for V, costing at most 1+2⁻³⁹ times its independent centered price. No further test of the first 65 products or of their rank is needed beyond the previously priced bin restrictions.
+
+[allseed.py](allseed.py) sums the errors with a factor eight on additive terms, covering the field and proposal allowances and the relative polynomial error on the constant term. The final extra log is below 10⁻⁷ per response comparison. This is covered even three times by the extra 10⁻⁶ in noM.py. Restoring the centers, that calculation gives a negative log above 90.33. Use the common exclusions of pairedshape.md and noM.md exactly once, including the preliminary through-A₁ comparison of tilt9.md inside the additional 2⁻¹⁴⁰. The earlier weak-lift rank, grid and trace exclusions still belong to the original path budget.
+
+## Scope of the conclusion
+
+The quantitative result is joint with the two matrix tests, including their required measurability at the earlier integrations. If a matrix fails, the bound gives no control over p₄ on that part. An arbitrary exponential surcharge depending on released digits cannot be inserted in the signed comparison. The more general scalar excess in [PairedTilt.lean](../PairedTilt.lean) would need its own treatment in this argument. The proof also uses the weak lift on the specific returned root proposal. No estimate for the mass outside it follows. All comparisons concern the existing prover and verifier with their original parameters. The above calculations have arithmetic checks, without a Lean proof of this full analytic implication.

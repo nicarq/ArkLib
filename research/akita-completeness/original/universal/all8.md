@@ -1,0 +1,47 @@
+# Row 8 on all ten bands, with the first compression retained
+
+This strengthens the row-8 conclusion of suffixrows.md on a different root condition. Suppose that T=T₀ can be corrected off the following union of setup slots, in units of 2048 words.
+
+* Include [0,640) for all ten T₂ bands.
+* Include the runs of all active packets from suffixrows.md, for B₀.
+* Include every slot where the opening digits multiplying D₀ can be nonzero. These digits are fixed by the input and ordinary query.
+
+The full union lies in [0,1408). Correction means that the native image on the other columns equals its image on the whole tape, with no surjectivity requirement. No rank bound, A₀ correction or assumptions of independent B₀ slices are needed. In particular one nonzero native entry outside the union suffices at rank one.
+
+For any such nonzero request the ten T₂ products of X₂ row 8 project **simultaneously** onto all 1280 words on the leaves below, outside joint exceptional mass below 2⁻¹⁸⁰. They therefore have the joint uniform upper comparison of suffixrows.md. The usual L1 selection and field-digit density cost together less than 1.001. The observation on the actual setup retains T, the individual proposed masks, all reduced B₀,D₀ readings, and U[0,32), hence all root compression readings. It does not retain the rest of X₂. The result for the zero input uses the known zero products instead.
+
+## The reduced readings
+
+Take a fixed returned root and T. By the lift, U on the union is free. Use the notation F=red B₀, G=red D₀, Y=(F,G). Their rank d=f+g is the rank f of F plus the rank g added by G. Let m be the rank of Y restricted to variations outside the first 32 slots. Corrections for T off the union affect no formulas here. Hence the projection of ker Y to these first slots has codimension p=d−m. Indeed its image consists of exactly the changes whose Y increments vanish modulo the outside image. All ranks are scalar dimensions.
+
+Both maps are matrices over the degree-256 ring. Thus the ranks are multiples of 128. At least one B slice is nonzero except when the reading on a chosen active packet vanishes, of probability q^−2048. This follows from injectivity of the digit sequence and the individual uniform native reading. Since a nonzero short 256-entry cell is a unit, f≥256 on the remaining paths. Also either f=256 or f≥512 and two whole B slices are jointly free. In fact a two-by-two minor of the eight B rows has integer coefficients after reduction of absolute value ≤2·256·4². If it vanishes on one large sign, every lower and upper coefficient pair has sum of squares zero modulo q and therefore both entries are zero by size. Hence a minor nonzero on one sign is a unit. In the absence of any such minor both sign ranks are one. This reasoning applies to B and D together too. If f=d=256 then either m=0 or m=256 by the same unit fact on any single nonzero cell.
+
+## Price of the first compression
+
+Write V for the first formal B compression, of degree 128, including its high part. Its multiplier stream is the B bits in the first 32 slots. At fixed T,Y this is a linear map on the uniform setup fiber. The ranks in this paragraph are evaluated at fixed T,Y **without yet observing** U[0,32). In the actual T₂ step that prefix will be held.
+
+If m=0, no pricing is needed. Otherwise the following lower bounds t on the rank of V apply outside a small common exception. All choices of active rows are fixed at T.
+
+* When f=d=256, take t=200. Here p=0 so the full setup prefix is available. A single free B slice supplies 64 independent binary polynomials of length 128 on extending its 256 negative field words to 32 bits at density below two. Unless the first two polynomials vanish, choose one such nonzero seed. A homogeneous gcd of degree ≥56 among all 64 requires the other 62 to be divisible by one of at most 2^127 divisors of the seed up to scalar, using homogeneous factorization over the base field. For a given divisor of degree ≥56 this costs at least 56 independent binary pivots per polynomial. A nonzero homogeneous divisor can include powers corresponding to the root at infinity. The formal span of all these polynomials times arbitrary degree-127 forms has dimension 255 minus the gcd degree by upper.md. The exception is thus at most 2(2⁻²⁵⁶+2^(127−62·56)).
+* When f=256 and g>0 take t=128 from the reduced V argument in suffixrows.md, using d≤512 in its binary-pivot count. The union is at most 2(2q^64·2^(512−4096)+q^128·2^(512−8192)).
+* When f≥512 choose two independent B slices, giving 128 independent 128-bit multiplier cells on their grid. Set r=floor((p+190)/64)+1 and t=257−2r. A formal V dual of Hankel rank h imposes at least 128h−p binary equations on these cells, since the prefix projection at fixed Y has codimension p independently of Y's values. Here one uses the full projection in the prefix. Other multiplier cells can depend on the selected ones, so justify the count as follows. Further restrict the prefix changes to be supported on the selected 128 cells. The loss there is still at most p, and all other multipliers disappear. For h≥r, using ≤2q^(2h) duals as in rank/tile.md, this costs at most 4·2^(p−64h) including grid density. Summing gives at most 4·128·2⁻¹⁹⁰. On the remaining paths the annihilator of V has dimension at most 2r−2. Otherwise it contains a nonzero dual with the first and last r−1 coordinates zero. Its first nonzero anti-diagonal has length at least r, with the triangular corner showing rank ≥r. This proves the stated t.
+
+The grids in these estimates are used solely before imposing later observations. In particular the two B slices need not be independent of any other compression input.
+
+## Counting under the degree-256 restrictions
+
+Use all L1 low planes indexed by local big positions u in [32,64) in X₂ row 8. By suffixrows.md on a pass these determine the X₁ suffix entries in columns 182 through 191 via the low response at u=3c−512. Thus they recover the final two full bit planes of F and all but the first 512 coordinates of its plane numbered 29, all bits of G, the high of V and the first thirty low bits of its reduction. A specified observed portion of the multiplier on these slots has mass at most
+
+    2 · 2^−J,     J=2f+max(0,f−512)+32g+30t,
+
+on the good paths at fixed T and prospective mask, before holding Y or the prefix. For F take any f scalar pivots. All have at least two specified bits and at least f−512 have a third. For G take g extra pivots. For V on each successful Y fiber take t scalar pivots among the high and reduced coordinates, which determine V together. Each such pivot has at most four possibilities. Use q rather than 2³² for the individual field denominators, with combined density below two. This recovery also holds if some cells were zero.
+
+Hold Y and the prefix, and consider a nonzero functional on the ten products witnessing a loss. Restrict the variations to the slots [32,64) on one band with nonzero dual, making only the outside corrections of T. The dual pullback on that band belongs to the row space L of Y restricted there. This degree-256 submodule has dimension ≤m. Indeed the setup chunks are full 256-word chunks, and the kernel of the restricted reduced readings is invariant under the signed shift and its inverse. Its orthogonal complement has the same invariance.
+
+For a dual acting on both degree-128 signs, invert the perfect pairing in each cell and undo the packing. At most m scalar pivots in the logical row, each with sixteen choices, suffice. If instead just one small sign is active, the pullback in L is confined to one small sign in every 128-cell. The intersection has dimension at most m/2. To prove this, on each degree-256 sign take a basis of pivot **positions** over that field. Across the signs there are ≤m/128 such positions. The degree-256 projection at each is a sum of its two 128-cell coefficient vectors with coefficient ±ι on the second. It belongs to the same 64-dimensional pure small-sign subspace since both summands do. These projected pivots determine the whole pullback. Now apply the one-sign inversion from suffixrows.md on the ordinary cells, giving ≤256 choices per scalar pivot. Thus in either case at most 2^(4m) candidate restricted source arrays occur for each fixed nonzero band dual.
+
+Consequently the failure price at fixed T on the good paths is at most 20·2^(4096+4m−J) by a union over bands and nonzero duals. The same argument works when m=0 if the observed array is nonzero, but we handle that case directly below. The integer check in all8.py verifies J−4096−4m≥874 over the listed cases with m>0. No assumption is made about s after holding the prefix.
+
+When m=0 use a direct slot argument. A nonzero B slice exists. Taking c=182,183,184 together recovers planes 30 and 31 completely via the three low positions in [32,64). Even one free B slice supplies 256 independent words, so a zero restricted array has probability ≤2·2⁻⁵¹² by the two recovered bits. Otherwise the nonzero restricted entry is a unit. With m=0 all these band positions are free without any Y correction, giving the claimed joint projection.
+
+As in suffixrows.md the rank tests are measured before the relevant uniform readings, and in the final affine comparison all unretained restrictions can be dropped after their pointwise uses. Run python3 -B all8.py alongside suffixrows.py. These are arithmetic checks for the written proof.

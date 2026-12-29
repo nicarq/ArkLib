@@ -1,0 +1,34 @@
+# Moving every repeated-packet L3 image test before T₁
+
+Use [fgrid.md](fgrid.md), [fimages.md](fimages.md) and [flate.md](flate.md) in the original repeated-packet experiment with arbitrary query. In addition to either set of fgrid linear tests, use the following tests on X₁, the selected L1 mask and L1 point, **before observing T₁, either L1 quotient or any L1 outer products**.
+
+* On each high band b≥4 and in each of the eight groups of fimages.md, require the X₂ source rows below 15 appearing in the group on that band to be independent on both small signs. These rows consist of response or opening digits of X₁.
+* On each group use just the products with source below 15 on the first four bands, at most ten outputs in all. Require onto projection on the following K. Allow arbitrary changes on [32,256) with opposite increments at +660. Preserve all T₁ readings, the upper product with the L1 response and the formal D₁ product. All multipliers are known at the stated observation.
+
+Use [fcharge.md](fcharge.md) for the additional energy condition and joint L3 bound. The full T₂ image correction loss, including flate.md, is below 2⁻²⁵⁷. These tests are sufficient and have no probability estimate here. They can fail, for instance when some early rows vanish.
+
+For the low test K one can use the kernel of only 28 large ring equations, followed by at most 2047+511 scalar equations, on 224 large positions. Indeed the sixty low products use fifteen rows, the next five and the eleven interior phases are all fixed by eleven residue sums, and there are two boundaries. Preserving these sums in place of the corresponding readings is a sufficient restriction, possibly stronger than K. After reduction on both large signs use scalar rows for the two additional readings and the tested outputs. Compare the scalar rank increment to 128 times the number of tested outputs. High bands are separated as in flate.md and do not require such scalar projections.
+
+## Restoring B₁ through the early outputs
+
+On K all setup-dependent data earlier than B₁ are preserved, as are all compression readings once the four formal B₁ values are held fixed. It suffices to prove that the four formal B₁ products are onto through the tested low outputs, on K. Indeed then one can first lift a desired low output and subsequently restore every B₁ product. The first 32 positions stay fixed throughout. The new fact needed beyond fgrid.md is that its two graph spaces still project to the four B₁ products **after imposing the at most ten additional small-ring equations**.
+
+For the last pair take exactly thirteen freely projected slots on its graph space, choosing a fixed linear section inside that space. In the resulting 104 length-256 chunks the map testing a dual pair (H₂,H₃) of joint Hankel rank r is the pair of Hankel maps on every chunk, up to an injective embedding from the choice of information set. Impose D₁ and the low outputs, at scalar cost d≤511+1280. All tested output multipliers are determined by X₁ and the L1 data. The eight Y phases have the required grid on this earlier marginal. In fact V is freely variable through X₁ by the same changes with exterior compensation in fgrid.md, requiring only the cyclic exception below 2⁻³⁰⁶⁷. The last-pair restrictions do not use F.
+
+For the first pair take forty freely projected slots from its graph, giving 320 chunks. Impose the last two formal products and the low outputs, d≤1022+1280. The retained maps are fixed over the F variation as in fgrid.md. For either pair at r≥64 the direct dimension subtractions from the original transpose rank suffice. They give at least 104r−1791≥76r for the last pair or 160r−2302≥124r for the first.
+
+## Small ranks
+
+For 1≤r<64 the common degree-r homogeneous divisor G of the corresponding two Hankel kernels is as in [rank/tile.md](../rank/tile.md). For the last pair the kernel in each chunk is exactly the space of multiples of G. For the first pair the same statement holds **jointly** on the graph. Indeed the coefficient equations on any sequence of chunks uₐ are
+
+    H₀uₐ + H₁u_{a+24} = 0
+
+for all integer a, with zero extension as in fgrid.md. A finite Laurent transform therefore gives (H₀+z²⁴H₁)u(z)=0 after choosing the direction of powers in the transform. Over the rational function field the kernel of the pencil is the common kernel extended to that field. To check this, the generic rank is at most r. Its middle-degree kernel must consist of multiples of a single form dividing G by the homogeneous argument of tile.md. Every monic homogeneous divisor of the fixed G has coefficients in the algebraic closure of the constant field. A hypothetical proper divisor giving that kernel would therefore yield a fixed strictly larger kernel on which both H₀ and H₁ vanish separately, contradicting the joint rank. The argument includes factors at infinity by normalization up to scalar. Thus all coefficients of u(z) lie in the common kernel. Divisibility is preserved in both directions under the information-set parametrization since the coordinate maps are scalar linear. This proves the required joint kernel identity.
+
+For either graph let m=104 or 320 denote the number of free chunks. Split each chunk into two length-128 halves. The imposed readings on the m chunks consist of sums of complete formal products and sums of products reduced modulo X¹²⁸+1. In the first case each half can have a longer fixed multiplier, since formal outputs have no degree truncation. In the second case each half has an ordinary ring multiplier. Impose the same restrictions also after the simultaneous rotation (a,b)↦(−b,a) of every chunk. The resulting invariant subspace has dimension at least 256m−2d. By [complete.md](complete.md), applied at widths 256 and 128, the rank of projection modulo G in the original whole chunks is at least
+
+    (256m−2d)r/256.
+
+In detail the joint projections of the original and rotated chunks detect all half-chunk remainders by the rotation identity there. The finite part of G is coprime to both moduli by the factor degrees 64 and 128. A root at infinity is accounted for by the rotated leading zeros. Multiplication by the finite part of G on the shortened half chunks has no spill and preserves the complete restrictions in both directions. The joint rank is therefore at least (256m−2d)r/128 by the convex dimension argument. The two projections have equal rank on the invariant subspace, giving the stated bound on one projection. This is at least 90r or 302r, respectively.
+
+Using four bits per scalar pivot and the two-dual counts in fgrid.md gives the loss asserted at the start by [fprior.py](fprior.py). In this price the two graph failures use separate prior comparisons. In particular no B₁ success indicator is imposed while pricing either graph. This proof controls the true B₁ direction rank through the named products, independently of whether the earlier K test was successful.

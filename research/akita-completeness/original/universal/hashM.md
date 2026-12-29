@@ -1,0 +1,63 @@
+# A separate M marginal when all 640 slots may be revealed
+
+This is a different comparison for the second moment on M=[208,224) of [lastpair.md](lastpair.md). Use the ideal setup, fixed request, ordinary point and returned root proposal of StockSource.lean, StockFold.lean and Challenge.lean. Use the two already independent B₂ replacement fields. Take fixed prospective L1 and L2 masks and points. On this marginal the following original law is within **2⁻¹⁸³** in variation of the auxiliary construction below.
+
+* Retain the **entire first 256 big positions P**, point and mask data, replacement fields and every actual X₃ cell in the sixteen columns M other than the chosen donor cells.
+* The chosen cells come from Y(25,2),Y(25,3) of T₂. In the auxiliary construction these are independent uniform field products, independent of all retained cells. The other cells have their recomputed joint law in the construction. Replacing that marginal by the original marginal would cost at most the same variation once more.
+
+This comparison does **not** keep X₂ or D₂. It does not keep other X₃ columns, the first-passing decisions, or any exterior restrictions needing these data. For nonnegative tests of the retained observable on reached paths first use the prospective proposal comparison at L1 and L2 with its usual selection costs and discard the unused indicators. For bounded events a variation error in the prospective law is then multiplied only by the same selection costs. Equivalently use a common submeasure of the two laws of the observable, discarding at most the stated mass before applying unbounded tests. This provides no bound on events involving the missing data. Any earlier positive integral with a D₂-dependent shift must be reduced to a test of the listed data before applying this result.
+
+## Sufficient local hypotheses
+
+Let T be the native product vector, D the formal root opening product and Q₀ the actual root aQuotient, a **fixed linear** map of the setup for the returned root proposal. Use the exterior B₀ substitution of [localouter.md](localouter.md), keeping T,D,Q₀ and all ten bands. Its sufficient rank test also works measuring e just on the chosen n slots modulo T on [1408,2560). These are the only T changes that must be corrected in that argument. No setup increments on the 640 positions themselves need to be lifted.
+
+Write C for the ordinary positions of X₂ used in the six L2 response rows on M, and V for the big column positions of X₁ used in the preceding responses. Include the complete response source of Y(6,0),Y(6,1).
+
+    C={floor((512r+j)/3) : 0≤r<6, j∈M},
+    V={floor((1024r+c)/48) : 0≤r<12, c∈C} ∪ [128,150),
+    W=[0,256) outside V.
+
+These sizes are 36,88,168. Use native groups of 256 scalar words, occupying eleven consecutive degree-256 digit planes. The following tests are rank increments on linear observations of the original setup. All native groups in each specified set must be jointly onto at fixed values of the other native groups and the additional readings shown. The tests can be checked before setup.
+
+1. In X₁ row 96 take all native groups meeting W. Require this increment at fixed P,D,Q₀ and the high bands 4,5,8,9. It also suffices to take the 24 entire native blocks of [hashM.py](hashM.py) with this property.
+2. In X₁ row 80 take the 62 native groups wholly inside W. Require this increment at fixed P and bands 8,9, **before** holding D,Q₀ or bands 4,5. One may instead use any 21 or more such groups. Indeed 21·256−2558−256≥2048+512.
+
+These conditions allow T revealing all first 640 positions. For example take unit readings at positions 0,…,639 for the first 640 native rows and at 1408,…,1791 for the rest. They come from native coefficients 128^j in the respective five-column groups. The actual Q₀ vanishes because each used native column is exactly a constant unit in its own row, so the formal products in the quotient cancel. D uses no far positions. The first test uses only native blocks above 639 and the second only blocks 337 through 360. The exterior B₀ test uses n=768,e=0 since the chosen exterior columns of T vanish. The example works with arbitrary ordinary query and returned root proposal. No such layout is required by the stated rank tests.
+
+## What is actually read
+
+Use [hashM.py](hashM.py) for the following positions. X₃ rows 0 through 5 on M use exactly C in each X₂ row. Row 6 uses the L2 openings of X₂ rows 26 and 27. Rows 7 through 10 use the eight products in lastpair.md. Row 11 uses ordinary indices 5840 through 5855, the first 16 cells of the second compression's negative V₂ bits. They depend only on the replacement B₂ and P[0:4]. In particular **none use D₂**, which could change elsewhere.
+
+C consists of six runs of length six at 69,240,410,581,752,922. In X₂ row 29 these use, respectively, raw T₁[109], the A₁ quotient, the fourth B₁ upper slice, first B₁ bits, first V₁ high quotient, and padding. They see no consistency quotient, D₁ data or H₁ data. Among the openings seen at C, neither X₁ row 80 nor 96 occurs. All response positions at C and all X₂ row 6 are determined by the X₁ columns V. These readings and the other M products and openings can be computed given the following data, without retaining other observations.
+
+* Take P, D, Q₀, the independent substituted formal B₀, and all native letters except the ones varied below. They determine the whole root suffix. Keep the two Y(12,4:6) products and the setup bands 8,9 for Y(18,8:10). The former products are linear readings independent of the setup values in their **coefficients**, since only fixed rows 0 through 31 and the fixed L1 point enter. The latter multipliers use only P and fixed rows.
+* Use all T₁ products, with entries 96 and 80 substituted in order below, and the independently substituted actual A₁ quotient. Compute the B₁ data actually used from them. The response multipliers for the L2 calculation on M are then determined. The two openings of X₂ rows 26,27 require their complete T₁ products but no response or opening rows of X₂.
+* T₁[80] occupies only X₂ row 25 at ordinary offsets 448 through 575. These miss C. Its only remaining appearances besides Y(25,2:4) are in the reduction of the B₁ slice starting at 55. The upper digits read on M belong to the slice starting at 82. Recompute the first V₁ quotient from the reductions.
+
+Work before selections, with replacement B₂ fields external throughout. First substitute B₀ at its stated charge. Once B₀ has been substituted, unused exterior information can be dropped at each subsequent substitution.
+
+## Releasing T₁[96] and the actual quotient
+
+The key is P on the original uniform setup marginal. The independent input of test 1 is decomposed to eleven-plane letters. Retain all letters outside W in this row and all other letters, including exterior letters of groups crossing the row or column boundaries. For fixed other data the joint map to T₁[96] and the 2047 potentially nonzero A₁ quotient words is an offset plus a bilinear map of P and the unretained letters. Its coefficient map uses only the prospective mask at row 96. No other T₁ reading or required source in V changes as these letters vary.
+
+Here is the conditional collision calculation. At fixed exterior letters draw two independent copies x,x′ of the remaining letters. The conditional input law depends only on those exterior letters of the independent native groups. In particular the pair is independent of P after averaging the remaining data. The offset, even if determined by P and the exterior, cancels. By character orthogonality the expected relative squared deviation from uniform (chi-square divergence) of the 4095 outputs at fixed key and retained data equals the sum over nonzero output duals of the probabilities that the associated key functional vanishes on x−x′. This follows by writing q⁴⁰⁹⁵ times the conditional collision probability minus one, then averaging over P. No assertion of uniform P given the retained data is used.
+
+For each such dual the transpose on a single slot is a Hankel matrix followed by the invertible expanded mask multiplication, as in [suffix.md](suffix.md#the-one-a₁-interval-together-with-product-66). The change of duals from the reduced product and the actual quotient is injective onto the full formal dual. In particular the mask term involving T₁[96] in the actual quotient is included. For Hankel rank r≥1 the same r spanning letter coordinates can be used at every one of the 168 slots. At most 16r of the resulting pivots are top digits by the eleven-plane phases. There are at most 2q^(2r) duals at that rank by [tile.md](../rank/tile.md).
+
+For clarity, fixing x′ leaves a prescribed affine equation system on x. Its conditional probability at any given exterior-letter value is bounded by the largest conditional atom of the linear image, independently of x′. To average this maximum, choose one maximizing right side for each exterior. Count all first-copy words on their original law. After fixing every nonpivot letter the right side is determined and all pivots are prescribed. This works even at boundaries where the exterior includes other digits of the same word. On the full grid use [suffix.md](suffix.md)'s cost at least 8/3 bits per lower pivot and two per top pivot, with density less than two for the entire independent block set. The resulting averaged probability is at most
+
+    2 · 2^(−floor((8·168−2·16)r/3)).
+
+Hence the expected divergence is below 2⁻³⁶⁸, and variation is below 2⁻¹⁸⁴ by Cauchy. Replace the two outputs by independent uniforms, retaining just the earlier data needed above. This estimate is for a prospective mask with odd support, with no condition on its having passed.
+
+## Releasing T₁[80] at fixed high readings
+
+Now use test 2 on the original setup marginal with the previous independent replacements. Drop the unnecessary high bands 4,5, retaining only their two specified opening products. At fixed P, bands 8,9 and the other T values, the selected vector x of native words is uniform. Additionally retain D,Q₀ and Y(12,4:6). These are fixed linear readings of total rank at most 511+2047+256=2814. At each resulting observation the law of x is uniform on a translate of a **fixed** subspace of dimension k≥256 times the number of selected groups minus 2814. This follows by projecting the common kernel of all the readings. The subspace does not depend on any observed values.
+
+Take two independent conditional copies. Equivalently the first is the original x, and the second is x plus an independent uniform vector of this fixed subspace. Thus after averaging the retained data the pair is independent of P by test 2. Only this averaged independence is needed. At fixed retained data the new T₁ product is an offset plus the sum against P of the raw letters of x on the chosen complete groups. If the two x values differ, a slot of digit differences is a nonzero short polynomial and hence a unit on both big signs. The collision probability over P is exactly q⁻²⁰⁴⁸. Equal copies have probability q⁻ᵏ. The averaged relative squared deviation is therefore at most q^(2048−k), and variation at most q^((2048−k)/2)/2. For 62 groups this is below 2⁻¹⁵⁰⁰⁰. Even at 21 groups it is below 2⁻⁸⁰⁰⁰. Replace T₁[80] independently. This second comparison does not condition on a value of the true A₁ quotient.
+
+## The final two donor products
+
+The independent 2048 words of T₁[80] now enter just three required outputs. For the two Y products use the eight positions of the row at big offsets 28 through 35. Their setup slots are [156,164) and [220,228). The reduced B₁ slice uses the eight big positions [200,208). These sets are pairwise disjoint parts of the original uniform P. Every distinct pair of inputs changes a short packed multiplier on the first two maps and a short unpacked multiplier on the third. The nonzero differences are units in their respective rings by shortness. Thus for a distinct pair the joint collision probability over P is q^−(128+128+256). The same calculation replaces all three outputs by independent uniform fields at variation at most q^((512−2048)/2)/2. The offsets from the other products may again depend on P.
+
+Use the independent slice reduction to compute all its appearances in the retained cells, including the V₁ high quotient. The two Y products are now independent even with all the listed data retained. Add the B₀ cost 2⁻⁷³⁷ to the three variation prices. This proves the marginal claim, with no requirement of affine freedom of the high setup at fixed T. It does not establish the separate comparison on the other 496 columns in the fully exposed case.
