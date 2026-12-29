@@ -170,6 +170,89 @@ of (12) uses the actual product of the eight maximal fiber counts
 on each remaining pivot. This handles arbitrary target residues,
 including ones with a trivial bound.
 
+### Keeping both factors of (12) with several masks
+
+Here is an alternative to (16) when simply counting all corrections
+loses too much. It also covers more than two packets. Fix the
+target of the response modulo 16 after subtracting known offsets.
+Take a unit mask M as reference, and arbitrary integer coefficients
+cᵢ, chosen before revealing the affine packet words Xᵢ. Let J
+project a packed vector to the selected logical **single** positions
+in their packed order. Thus J P reads those unpaired coordinates.
+After multiplying the target on each plane by M⁻¹ and applying J,
+the constraint is on
+
+    ∑ᵢ cᵢ J P Dⱼ(Xᵢ) + rⱼ,      rⱼ ∈ C,
+    C = im [ J M⁻¹ (Mᵢ − cᵢ M) P ]ᵢ   modulo 16.
+
+The brackets concatenate the matrices horizontally. The image of
+this block matrix accounts for coincident corrections. A cover of
+the actual projected correction paths smaller than C⁸ is also valid.
+Do not condition the packet distribution on those corrections.
+
+For each candidate path r subtract it from the transformed target.
+At a selected position l let Uₗ(r) be the set of tuples of field
+words (xᵢ) satisfying all eight resulting digit constraints at l.
+Compute two integers on this **one-position** set.
+
+* Aₗ(r) counts possible field values of s = ∑ᵢ cᵢxᵢ.
+* Bᵢₗ(r) is the maximum, over fixed s, of the number of distinct
+  xᵢ in that fiber. Use zero on an empty set.
+
+On the actual affine law let S be the vector of field sums on
+the selected positions. Take a basis I of coordinate readings of
+S, and a basis K of packet coordinates (i,l) on the kernel of S.
+The latter is a basis of the readings restricted to the remaining
+translation space. Both may be chosen separately for each r, with
+no search over the observed values. Then
+
+    Pr[hit] ≤ min(1, ∑_{r ∈ C⁸} ∏_{l ∈ I} Aₗ(r)/q
+                                 · ∏_{(i,l) ∈ K} Bᵢₗ(r)/q).     (16a)
+
+For each guessed path, ignore its consistency condition. The first
+independent uniform coordinates must all land in their sum sets.
+Their realized values determine **all** S. Conditional on them, the
+second coordinates are jointly uniform on the remaining fiber,
+hence the product of the second bounds. This remains valid if
+several of those coordinates belong to one position. Sum these
+unconditional bounds over the cover. Empty products are one.
+An incompatible path can be dropped even at rank zero.
+
+For equal masks and c = (1,1), C is zero. At the all-eight target
+A ≤ 256 and B ≤ 9⁸. A row of rank a supplies at least a−rank(S)
+remaining independent readings, recovering (12). For arbitrary masks
+and arbitrary rank there is no guarantee that (16a) is below one.
+It eliminates the equal-mask restriction on the two-factor count,
+without assuming scalar direction (14).
+
+[path_count](EntropyScope.lean.in) proves this finite counting
+step for any cover and a separate reindexing of the same uniform
+sample for each path. Use the field powers indexed by I and K as
+its first two spaces. Completing their independent linear forms
+to a basis parametrizes the unused coordinates and gives the
+reindexing, including empty pivot sets. Use the Cartesian products
+of allowed values as the two finite sets. The second set may
+depend on the first. For impossible sum tuples take an empty
+second set. The formation of the affine bases, the mask image
+and these Cartesian products on the stock law is a written
+argument, outside this Lean counting lemma.
+
+The [enumeration](mask_relations.py) takes two single positions,
+two or three packets over 13 and two radix-four digits. Use the
+negacyclic ring of degree two. In the three-packet case the field
+packets are (u,v), (au−1+2v,bv+2+u) and (2v,u), with c = (1,1,−1).
+In the two-packet cases omit the last packet and its summand in
+the second packet, and use c = (1,±1). Vary a,b in {−1,0,1} and
+free the first zero, one or two of u,v. Start with scalar masks
+cᵢ and optionally add 2(1+T) to the second mask. The correction
+in one plane is either (0,0) or (2,2) modulo four. For each
+free variable the sum is a pivot if its coefficient is nonzero,
+otherwise use the corresponding first-packet coordinate. All 4691
+observed target counts satisfy (16a). Keeping only the zero path
+fails 37 checks. Among the three-packet cases with a nonzero
+correction matrix, 501 bounds are below one. These finite counts
+test the deduction and supply no stock frequency estimate.
+
 ### Simultaneous stock cost
 
 Under (14) with slope other than ±1, t = 128 for either sign.
@@ -179,7 +262,8 @@ The last two ranges together cost at most the larger bound times
 2⁻⁹⁸. The target may be fixed separately for each mask pair,
 before U. These conclusions include a zero coefficient.
 
-For slope ±1 take a = 1, e = ±1 and W ≤ 2¹²⁸. Unless C = 0,
+For slope ±1 use X itself as U, so a = 1, e = ±1. Only Y can
+wrap, in at most two ways per word, so W ≤ 2¹²⁸. Unless C = 0,
 v ≤ 255 because all integer coefficients have absolute value at
 most two. Use (13) with this smaller W. At C = 0 apply the
 signed (12) on the 32 single positions for the all-eight target.
@@ -483,8 +567,8 @@ For the image comparison use the exposure through X₂ from
 two realized prefixes. The predictor for the low comparison depends
 only on the retained low energies, so it can be integrated using
 a different slot exposure afterwards. These partitions need not
-refine one another. Use the same
-fixed step-two test on the entire X₁ leaf with this slot structure.
+refine one another. Use the same fixed step-two test on the
+entire X₁ leaf with this slot structure.
 The availability of all image pivots at other X₂ prefixes is
 unnecessary because missing words are clipped.
 

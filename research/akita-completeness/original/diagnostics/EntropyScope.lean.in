@@ -597,6 +597,50 @@ private theorem equation_eight_of_profile (f : Coefficients) (r : Query)
   apply equation_eight_of_core f r covered rare tail
   exact no_fit_of_majorant _ (profileBill f r covered a) one budget
 
+private def membership {X : Type} (a : Finset X) (x : X) : ℝ :=
+  if x ∈ a then 1 else 0
+
+private theorem membership_mean {X : Type} [Fintype X] (a : Finset X) :
+    mean (membership a) = (a.card : ℝ) / Fintype.card X := by
+  simp only [mean, membership, mul_ite, mul_one, mul_zero, ← sum_filter]
+  simp [div_eq_mul_inv]
+
+private theorem path_count {D S K Z R : Type}
+    [Fintype D] [Fintype S] [Fintype K] [Fintype Z] [Nonempty Z] [Fintype R]
+    (hit : D → Prop) (e : R → S × K × Z ≃ D)
+    (sums : R → Finset S) (rest : R → S → Finset K) (cap : R → ℕ)
+    (size : ∀ r s, s ∈ sums r → (rest r s).card ≤ cap r)
+    (cover : ∀ d, hit d → ∃ r, ((e r).symm d).1 ∈ sums r ∧
+      ((e r).symm d).2.1 ∈ rest r ((e r).symm d).1) :
+    (mean fun d => if hit d then (1:ℝ) else 0) ≤
+      ∑ r, ((cap r : ℝ) / Fintype.card K) * ((sums r).card / (Fintype.card S : ℝ)) := by
+  let g (r : R) (d : D) :=
+    membership (rest r ((e r).symm d).1) ((e r).symm d).2.1 *
+      membership (sums r) ((e r).symm d).1
+  have pos (d : D) (r : R) : 0 ≤ g r d := by
+    unfold g membership
+    split_ifs <;> norm_num
+  have step (d : D) : (if hit d then (1:ℝ) else 0) ≤ ∑ r, g r d := by
+    split
+    · next h =>
+      obtain ⟨r,a,b⟩ := cover d h
+      have t := single_le_sum (f := fun r => g r d) (fun r _ => pos d r) (mem_univ r)
+      simpa only [g, membership, a, b, ↓reduceIte, mul_one] using t
+    · exact sum_nonneg fun r _ => pos d r
+  have upper := mean_mono step
+  rw [← sum_mean] at upper
+  refine upper.trans (sum_le_sum fun r _ => ?_)
+  rw [mean_reindex (e r), mean_prod_left, ← membership_mean, ← mean_scale]
+  apply mean_mono
+  intro s
+  simp only [g, Equiv.symm_apply_apply, mean_prod_left (α := K) (β := Z), mean_const]
+  by_cases hs : s ∈ sums r
+  · simp only [show membership (sums r) s = 1 by simp [membership, hs], mul_one,
+      membership_mean]
+    gcongr
+    exact size r s hs
+  · simp [membership, hs, mean]
+
 private theorem carry_identity (n : ℕ) (z c : ℕ → ℤ) (v : ℕ → ℤ)
     (step : ∀ i < n, v i + c i = z i + 16*c (i+1)) :
     (∑ i ∈ range n, 16^i * v i) + c 0 =
@@ -795,6 +839,7 @@ private theorem equation_eight_of_joint {H : Type} [Fintype H]
   obtain ⟨keep,small⟩ := not_or.mp ok
   exact cap d x keep (fun i => lt_of_not_ge fun bad => small ⟨i,bad⟩) co hx
 
+#print axioms path_count
 #print axioms carry_identity
 #print axioms carry_letter
 #print axioms low_comparison

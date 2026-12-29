@@ -1,5 +1,6 @@
-from collections import Counter
+from collections import Counter, defaultdict
 from fractions import Fraction
+from functools import cache
 from itertools import product
 from math import comb, gcd, prod
 
@@ -147,6 +148,89 @@ def _small_response():
     )
 
 
+def _signed_projection():
+    q = 13
+    words = _interval(q, 4, 2)
+    digits = {v: _digits(v, 4, 2) for v in words}
+
+    def lift(z):
+        return words.start + (z - words.start) % q
+
+    @cache
+    def fibers(c):
+        f = defaultdict(lambda: defaultdict(set))
+        for p in product(words, repeat=len(c)):
+            target = tuple(
+                sum(a * digits[v][j] for a, v in zip(c, p, strict=True)) % 4
+                for j in range(2)
+            )
+            f[target][_row(c, p) % q].add(p[0])
+        return {r: (len(y), max(map(len, y.values()))) for r, y in f.items()}
+
+    corrections = {
+        tuple(2 * sum(z) % 4 for z in planes)
+        for planes in product(product(range(4), repeat=2), repeat=2)
+    }
+    assert corrections == set(product((0, 2), repeat=2))
+
+    def mass(c, target, offset, pivots):
+        value = 1
+        for i, h in enumerate(pivots):
+            residue = tuple((target[j][i] - offset[j]) % 4 for j in range(2))
+            value *= fibers(c).get(residue, (0, 0))[h]
+        return value
+
+    tested = missed = useful = 0
+    for c in ((1, 1), (1, -1), (1, 1, -1)):
+        for rank in range(3):
+            for a, b in product(range(-1, 2), repeat=2):
+                pivots = [int(1 + c[1] * m == 0) for m in (a, b)[:rank]]
+                for extra in (0, 1):
+                    hist = Counter()
+                    for seed in product(words, repeat=rank):
+                        u, v = seed + (0,) * (2 - rank)
+                        x, y = lift(a * u - 1), lift(b * v + 2)
+                        packet = [(u, v), (x, y)]
+                        if len(c) == 3:
+                            packet[1] = (lift(x + 2 * v), lift(y + u))
+                            packet.append((lift(2 * v), lift(u)))
+                        out = []
+                        for j in range(2):
+                            z, w = (digits[x][j] for x in packet[1])
+                            residual = (2 * extra * (z - w), 2 * extra * (z + w))
+                            out.append(
+                                tuple(
+                                    (
+                                        _row(c, [digits[p[i]][j] for p in packet])
+                                        + residual[i]
+                                    )
+                                    % 4
+                                    for i in range(2)
+                                )
+                            )
+                        hist[tuple(out)] += 1
+                    for target, freq in hist.items():
+                        plain = mass(c, target, (0, 0), pivots)
+                        bound = (
+                            sum(mass(c, target, r, pivots) for r in corrections)
+                            if extra
+                            else plain
+                        )
+                        assert freq <= bound
+                        tested += 1
+                        missed += freq > plain
+                        useful += len(c) == 3 and extra and bound < q**rank
+    assert (tested, missed, useful) == (4691, 37, 501)
+    print(
+        "signed target counts",
+        tested,
+        "omitted correction fails",
+        missed,
+        "informative three-mask corrections",
+        useful,
+    )
+
+
 def _pair_cut():
     pairs = comb(30, 2) * 128
     rho = Fraction(1 << 32, Q) ** 128
@@ -200,4 +284,5 @@ if __name__ == "__main__":
     _small_images()
     _small_response()
     _sum_fibers()
+    _signed_projection()
     _pair_cut()
