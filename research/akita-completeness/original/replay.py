@@ -160,6 +160,7 @@ SECTIONS = {
     "response_profile": ["diagnostics/response_profile"],
     "certificate_frequency": ["diagnostics/certificate_frequency"],
     "entropy_rank": ["diagnostics/entropy_rank"],
+    "joint_entropy": ["diagnostics/joint_entropy"],
     "entropy_measure": ["diagnostics/entropy_measure"],
     "event_test": ["diagnostics/event_test"],
     "signed_shifts": ["diagnostics/shift_replay", "diagnostics/shift_budget"],
