@@ -613,6 +613,87 @@ private theorem carry_letter (z v c t : ℤ)
     (step : v + c = z + 16*t) (lo : -8 ≤ z) (hi : z ≤ 7) :
     z = (v + c + 8) % 16 - 8 := by omega
 
+private def lowSquare (step shift i : ℕ) : ℕ :=
+  let x := (shift + step * i) % 16
+  min ((8 - x)^2 + (x - 8)^2)
+    (if step ≤ 2 then 64 else if step = 4 then 50 else if step = 8 then 38 else 22)
+
+private def hingeTotal (test : ℕ → ℕ) (k : ℕ) : ℕ → ℕ
+  | 0 => 0
+  | n+1 => hingeTotal test k n + (test n - k)
+
+private def allBelow (p : ℕ → Bool) : ℕ → Bool
+  | 0 => true
+  | n+1 => p n && allBelow p n
+
+set_option maxHeartbeats 1200000 in
+private theorem low_check :
+    allBelow (fun j => allBelow (fun a => allBelow (fun k =>
+      decide (hingeTotal (lowSquare (2^j) a) k 16 ≤ hingeTotal (lowSquare 2 0) k 16))
+      64) (2^j)) 5 = true := by decide +kernel
+
+private theorem of_allBelow {p : ℕ → Bool} {n : ℕ} (ok : allBelow p n = true) :
+    ∀ i < n, p i = true := by
+  induction n with
+  | zero => intro i hi; omega
+  | succ n ih =>
+    rw [allBelow, Bool.and_eq_true] at ok
+    intro i hi
+    rcases Nat.eq_or_lt_of_le (Nat.le_of_lt_succ hi) with rfl | h
+    · exact ok.1
+    exact ih ok.2 i h
+
+private theorem hinge_sum (x : ℕ → ℕ) (k n : ℕ) :
+    (∑ i ∈ range n, ((x i - k : ℕ) : ℝ)) = hingeTotal x k n := by
+  induction n with
+  | zero => simp [hingeTotal]
+  | succ n ih => rw [sum_range_succ, ih, hingeTotal, Nat.cast_add]
+
+private def rise (f : ℕ → ℝ) : ℕ → ℝ
+  | 0 => 0
+  | n + 1 => f (n+1) - f n
+
+private theorem by_hinges (f : ℕ → ℝ) (t : ℕ) (ht : t ≤ 64) :
+    f t = f 0 + ∑ k ∈ range 64, (rise f (k+1) - rise f k) * ↑(t-k : ℕ) := by
+  induction t with
+  | zero => simp
+  | succ n ih =>
+    have delta (k : ℕ) : (↑(n+1-k : ℕ) : ℝ) =
+        ↑(n-k : ℕ) + if k < n+1 then 1 else 0 := by
+      split
+      · rw [show n+1-k = (n-k)+1 by omega, Nat.cast_add, Nat.cast_one]
+      · rw [show n+1-k = 0 by omega,show n-k = 0 by omega]
+        simp
+    simp_rw [delta, mul_add, mul_ite, mul_one, mul_zero]
+    rw [sum_add_distrib, ← add_assoc, ← ih (by omega), ← sum_filter]
+    have e : (range 64).filter (fun k => k < n+1) = range (n+1) := by
+      ext k
+      simp only [mem_filter, mem_range]
+      omega
+    rw [e, sum_range_sub, rise, rise]
+    ring
+
+private theorem low_comparison (j a : ℕ) (hj : j < 5) (ha : a < 2^j)
+    (f : ℕ → ℝ) (convex : ∀ k < 64, rise f k ≤ rise f (k+1)) :
+    (∑ i ∈ range 16, f (lowSquare (2^j) a i)) ≤
+      ∑ i ∈ range 16, f (lowSquare 2 0 i) := by
+  have h := of_allBelow (of_allBelow low_check j hj) a ha
+  have rep (s r : ℕ) :
+      (∑ i ∈ range 16, f (lowSquare s r i)) =
+        (∑ _i ∈ range 16, f 0) + ∑ k ∈ range 64,
+          (rise f (k+1) - rise f k) * ↑(hingeTotal (lowSquare s r) k 16) := by
+    have val (i : ℕ) : lowSquare s r i ≤ 64 := by
+      unfold lowSquare
+      exact le_trans (min_le_right _ _) (by split_ifs <;> norm_num)
+    have e := sum_congr (s₁ := range 16) rfl
+      (fun i _ => by_hinges f (lowSquare s r i) (val i))
+    rw [e, sum_add_distrib, sum_comm (s := range 16) (t := range 64)]
+    simp_rw [← mul_sum, hinge_sum]
+  rw [rep,rep]
+  gcongr with k hk
+  · exact sub_nonneg.mpr (convex k (mem_range.mp hk))
+  · exact of_decide_eq_true (of_allBelow h k (mem_range.mp hk))
+
 private theorem adaptive_grid {D K : Type} [Fintype D] [Nonempty D]
     (draw : K → D → K) (bill : ℕ → K → ℝ)
     (bound : ∀ n k, (mean fun u => bill n (draw k u)) ≤ bill (n+1) k)
@@ -716,6 +797,7 @@ private theorem equation_eight_of_joint {H : Type} [Fintype H]
 
 #print axioms carry_identity
 #print axioms carry_letter
+#print axioms low_comparison
 #print axioms adaptive_grid
 #print axioms equation_eight_of_joint
 #print axioms tail_score
