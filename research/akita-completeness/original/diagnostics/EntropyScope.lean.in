@@ -958,6 +958,96 @@ private theorem tape_coverage {D : Type} [Fintype D] [Nonempty D]
   have h := price_or_coverage pass co a y (3785979841772/512000000000) (by norm_num) top on
   linarith only [h,lower,miss]
 
+private theorem pair_forced {J : Type} [Fintype J] [Nonempty J]
+    (edge : J → J → Prop) (R : J → ℕ) (V : J → ℕ → ℝ) (s : ℕ) (T : ℝ)
+    (neighbor : ∀ i, ∃ j, edge i j)
+    (mono : ∀ j, Monotone (V j))
+    (cap : ∀ i x, x ≤ s →
+      (∑ j, V j (if edge i j then min x (s-x) else x)) ≤ T)
+    (miss : T < ∑ j, V j (R j)) :
+    ∃ i j, edge i j ∧ s < R i + R j := by
+  obtain ⟨i, _, top⟩ := exists_max_image univ R univ_nonempty
+  by_contra! h
+  obtain ⟨j,hj⟩ := neighbor i
+  have hi : R i ≤ s := (Nat.le_add_right _ _).trans (h i j hj)
+  apply miss.not_ge
+  refine le_trans (sum_le_sum ?_) (cap i _ hi)
+  intro k hk
+  apply mono
+  have hm := top k hk
+  split
+  · next e => exact le_min hm (by have := h i k e; omega)
+  · exact hm
+
+private def pairCost {D J : Type} [Fintype D] [Fintype J] (event : D → J → J → Prop) :=
+  ∑ i, ∑ j, mean fun d => if event d i j then (1:ℝ) else 0
+
+private theorem pair_average {D J : Type} [Fintype D] [Fintype J]
+    (p q : D → ℝ) (event : D → J → J → Prop)
+    (top : ∀ d, p d ≤ 1) (pos : ∀ d, 0 ≤ q d)
+    (detect : ∀ d, q d < p d → ∃ i j, event d i j) :
+    mean p ≤ mean q + pairCost event := by
+  let w (i j : J) (d : D) : ℝ := if event d i j then 1 else 0
+  have hw (i j d) : 0 ≤ w i j d := by unfold w; split <;> norm_num
+  have single (d : D) : p d ≤ q d + ∑ i, ∑ j, w i j d := by
+    have row (i : J) := sum_nonneg (s := univ) fun j _ => hw i j d
+    by_cases h : q d < p d
+    · obtain ⟨i,j,hit⟩ := detect d h
+      have a := single_le_sum (f := fun k => w i k d) (fun k _ => hw i k d) (mem_univ j)
+      have b := single_le_sum (f := fun k => ∑ l, w k l d) (fun k _ => row k) (mem_univ i)
+      have c : w i j d = 1 := by simp [w, hit]
+      exact le_add_of_nonneg_of_le (pos d) ((top d).trans (c ▸ a.trans b))
+    exact le_add_of_le_of_nonneg (le_of_not_gt h) (sum_nonneg fun i _ => row i)
+  have e := mean_mono single
+  rw [mean_add, ← sum_mean] at e
+  simp_rw [← sum_mean] at e
+  exact e
+
+private def pairWithin {D J : Type} [Fintype D] [Fintype J] (q : D → ℝ)
+    (event : D → J → J → Prop) (B : ℝ) := mean q + pairCost event < B
+
+attribute [local irreducible] pairWithin
+
+private theorem pair_budget {D J : Type} [Fintype D] [Fintype J]
+    (p q : D → ℝ) (event : D → J → J → Prop) (B : ℝ)
+    (top : ∀ d, p d ≤ 1) (pos : ∀ d, 0 ≤ q d)
+    (detect : ∀ d, q d < p d → ∃ i j, event d i j)
+    (budget : pairWithin q event B) : belowBudget p B := by
+  unfold pairWithin at budget
+  unfold belowBudget
+  exact (pair_average p q event top pos detect).trans_lt budget
+
+private theorem equation_eighteen_of_pairs {J : Type} [Fintype J] [Nonempty J]
+    (f : Coefficients) (r : Query) (covered : History → Prop)
+    (a q : History → ℝ) (edge : History → J → J → Prop)
+    (R : History → J → ℕ) (V : History → J → ℕ → ℝ) (s : History → ℕ) (T : History → ℝ)
+    (pos : ∀ d, 0 ≤ q d)
+    (cert : ∀ d, q d < profileBill f r covered a d →
+      (∀ i, ∃ j, edge d i j) ∧ (∀ j, Monotone (V d j)) ∧
+      (∀ i x, x ≤ s d →
+        (∑ j, V d j (if edge d i j then min x (s d-x) else x)) ≤ T d) ∧
+      T d < ∑ j, V d j (R d j))
+    (budget : pairWithin (D := History) (J := J) q
+      (fun d i j => edge d i j ∧ s d < R d i + R d j)
+      (2.45 / 2^136 - 1 / 2^160)) :
+    belowBudget (profileBill f r covered a) (2.45 / 2^136 - 1 / 2^160) := by
+  have top (d) : profileBill f r covered a d ≤ 1 := by
+    unfold profileBill
+    split
+    · norm_num
+    cases outcome f r d with
+    | none => simp [paid]
+    | some x => exact min_le_left _ _
+  have detect (d) (hd : q d < profileBill f r covered a d) :
+      ∃ i j, edge d i j ∧ s d < R d i + R d j := by
+    obtain ⟨nbr, mono, cap, miss⟩ := cert d hd
+    exact pair_forced (edge d) (R d) (V d) (s d) (T d) nbr mono cap miss
+  exact pair_budget (D := History) (J := J) (profileBill f r covered a) q
+    (fun d i j => edge d i j ∧ s d < R d i + R d j)
+    (2.45 / 2^136 - 1 / 2^160) top pos detect budget
+
+#print axioms pair_forced
+#print axioms equation_eighteen_of_pairs
 #print axioms tape_coverage
 #print axioms residual_majorant
 #print axioms equation_eighteen_of_residual

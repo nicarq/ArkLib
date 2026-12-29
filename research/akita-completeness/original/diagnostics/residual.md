@@ -303,3 +303,162 @@ bound, comparison on uncovered passes and failure bound. The
 stock replay, spectral calculation, affine arguments and integer
 table tests are written deductions and numerical checks outside
 Lean. Neither (18) nor (21) has been established without hypotheses.
+
+## How much of the joint mask law is needed?
+
+The next test removes the need for a law of all 512 columns at
+once. It uses two response columns at a time. It can work with
+the original coverage predicate even when some direct certificates
+go unrecognized. Those histories still have to be paid for.
+
+### A deterministic implication at any rank
+
+On a part before drawing the L₂ mask, use the full tape or a
+refinement sufficient to fix X₂, the opening and the image
+energies. They do not depend on the fresh mask, by
+[foldParts](../StockFold.lean). Average this refinement with
+its true mass. Do not condition on passing. Denote the sum of
+the opening energy, actual image energy and bit ceiling by gⱼ.
+Let Rⱼ now include **all six** packed response cells in column j
+and put rⱼ = ceil(Rⱼ/50). For the direct test use
+
+    Wⱼ(x) = Vⱼ(ceil(gⱼ/50) + x).
+
+On passage the sum of these terms at rⱼ is at least the direct
+numerator with bit ceilings. Use the table saturation convention.
+If this sum is at most T the history qualifies for
+[known-image coverage](shift_budget.md#a-computable-sufficient-test-on-any-earlier-part).
+Indeed take w = 1 and use the 64 normalized tile sums as thresholds.
+They sum to at most 39/40 and no column saturates.
+
+For each i choose a nonempty set Nᵢ of other columns. Choose an
+integer s ≥ 0. Verify for every i and 0 ≤ x ≤ s that
+
+    ∑_{j∉Nᵢ} Wⱼ(x) + ∑_{j∈Nᵢ} Wⱼ(min(x,s−x)) ≤ T.             (25)
+
+If no tested pair exceeds s, choose i attaining the largest rᵢ = x.
+Any neighbor proves x ≤ s. Every neighbor has rⱼ ≤ min(x,s−x).
+Monotonicity and (25) give the direct certificate. The implication
+is entirely deterministic. One may also use a fixed primary rate
+with Wⱼ(x) = Fⱼₜ(ceil(cⱼ/50)+x) and limit T−uK when cⱼ bounds the
+nonresponse part of H in the k = 0 design. This version directly
+forces p(A/D) = 0. It does not need recognition by coverage.
+
+Let p₀ be the exact integrand of (18). Disable all edges on parts
+without a certificate and set q₀ = p₀ there. For the direct test
+keep q₀ = p₀ also on histories with ∑ Wⱼ(rⱼ) ≤ T that remain
+uncovered. Set q₀ = 0 elsewhere. The following is sufficient
+for (18) with no change of predicate or exceptional mass.
+
+    E q₀ + ∑_{i,j} P[j∈Nᵢ, rᵢ+rⱼ > s] < B.                     (26)
+
+The sum uses ordered pairs. All its probabilities are under the
+original fresh law. The sets and thresholds may depend on the
+earlier observation. Pair probabilities on failures may be retained
+as upper bounds by extending the response digits. In particular no
+pairwise independence is needed. [The Lean proof](EntropyScope.lean.in)
+checks the maximum argument in `pair_forced` and the strict transfer
+in `equation_eighteen_of_pairs` given the certificates, the implication
+from a positive bill beyond q₀ to a missed limit, and (26).
+
+### Calibrating the test
+
+For the rank-zero observation above and a flat Rⱼ = 19000 the
+primary A is already 513595750399. The direct W still sums to just
+496351821753 at flat Rⱼ = 29150. At 29200 the sum is 500634627177.
+These flat vectors serve only to test the inequalities.
+
+[The checker](residual_tape.py) certifies (25) with s = 1167 and
+up to eleven omitted columns per row **including i**. At each x
+start from all prices at y = min(x,s−x) and add the eleven largest
+differences Wⱼ(x)−Wⱼ(y). The maximum is 496533385902. Smaller
+x below floor(s/2) are covered by monotonicity. Using twelve
+differences raises this upper bound to 510928458215. The allowed
+omissions can include all cyclic distances one and two. This
+avoids comparing responses derived from the same source position
+since the three planes from t land at 3t, 3t+1 and 3t+2 modulo 512.
+The masks are still shared. The observed maxima of Rⱼ and its high
+part were 22058 and 290 respectively.
+
+A detected pair must have Rᵢ+Rⱼ > 58300 since two ceilings sum
+to at most one plus the ceiling of the sum. Here is an exact
+comparison of what one and two columns can tell us. On a
+**reference grid only**, give each column four independent cells
+of uniform digits for its low and middle planes, with the original
+packing weights. If all columns copy the same four cells, the
+probability of a common energy at least 29350 exceeds 2⁻¹¹²,
+already enough to make the W sum reach D with no high digits.
+If each tested pair has eight independent such cells, its low
+and middle energy exceeds 55996 with probability between 2⁻¹⁶⁶
+and 2⁻¹⁶⁵. The latter cutoff allows 2304 more energy for the
+two high parts. Both comparisons use integer coefficients of
+
+    (∑_{a=−8}^7 X^(a²))^n (∑_{a=−8}^7 X^(2a²))^(3n)
+
+at n = 128 and 256. The two models have the same individual
+column distributions. Neither is asserted to be a stock law.
+Marginal comparisons by themselves leave a gap even for (25).
+
+### A smaller sufficient moment on the actual proposals
+
+There is a counting obstruction to transferring the full independent
+grid by a uniform density bound. After fixing X₂, the 30 words of
+129 bits have at most 2³⁸⁷⁰ outcomes. Eight cells of 128 logical
+digits have 2⁴⁰⁹⁶ possible grid points. Even an arbitrary map with
+uniform input needs a density factor at least 2²²⁶ on its support.
+The same bound holds for the unnormalized passing measure if it
+contains even one atom of mass at least 2⁻³⁸⁷⁰. Multiplying the
+reference tail above by that factor gives no useful bound.
+
+Here is one way to ask only for an energy comparison. Keep all
+four high cells of the pair, of combined energy H*. Partition the
+eight other cells into m equal sets, each with the same proportion
+of single and double weights. For example take successive groups
+of eight logical coordinates in each cell for m = 16. Let Lₖ be
+the energy after dropping set k. Write a = (m−1)/m, n = 256a,
+λ = 81/80, and define the reference moment and the actual test
+
+    Zₙ = (E λ^(U²))^n (E λ^(2U²))^(3n),
+    Yᵢⱼ = (1/m) ∑ₖ λ^(Lₖ + a H*),
+
+where U is one uniform balanced digit. The arithmetic-geometric
+mean inequality gives Yᵢⱼ ≥ λ^(a(Rᵢ+Rⱼ)) for every proposal,
+regardless of dependencies. There is no union charge over k.
+For h in the table below the entries are the integer floors of
+
+    log₂(λ^floor(a(58300−2h)) / Zₙ).
+
+The calculation uses integer powers and shifts. The h values
+normalize the test. They impose **no upper bound** on H*.
+
+| Retained low and middle digits | h = 300 | h = 600 | h = 1024 |
+|---:|---:|---:|---:|
+| 1024 | 190 | 180 | 164 |
+| 960 | 178 | 168 | 154 |
+| 896 | 167 | 157 | 144 |
+| 768 | 143 | 135 | 123 |
+
+For example, use s = 1167 on certified parts and disable edges
+on the others. With m = 16 an explicit remaining sufficient
+comparison on the **whole prior**, for arbitrary requests, is
+
+    2⁻¹⁸ ∑_{i,j} E[1{j∈Nᵢ} Yᵢⱼ] ≤ 2¹² λ^1125 Z₂₄₀.             (27)
+
+This pays at most 2^(18+12−168) = 2⁻¹³⁸ in (26), since
+1125 = 1200a. The strict balance E q₀ < B−2⁻¹³⁸ is still needed.
+This example spends no second image exception. If (21) is used
+on the remaining parts its exception must still be paid once.
+
+The 960-digit grid has 3840 bits. This removes the numerical
+support obstruction above to a projected comparison. It gives
+no lower bound on the support under the true law. In particular,
+conditioning on all tap positions leaves only 930 sign bits.
+Bounding the projected density after that conditioning would
+lose at least 2910 bits for a normalized conditional law.
+The recommendation is to attack (27) directly on the summed
+energies, carrying each mask's single support and its signs
+through the two columns, and to keep the original earlier
+weights on histories where this is expensive. A proof of the
+moment on just one earlier observation cannot pay for the
+remainder. Neither (27) nor the balance on q₀ is proved, and
+their failure would not refute (18) or completeness.

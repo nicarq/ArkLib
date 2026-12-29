@@ -181,6 +181,68 @@ def _support(known2):
     )
 
 
+def _coverage_envelope(base, s, skipped):
+    tables = [direct._prices(j >= 80) for j in range(512)]
+    offsets = [_ceil(y, 50) for y in base]
+    assert len(offsets) == len(tables)
+    assert max(offsets) + s < min(map(len, tables))
+    worst = 0
+    for x in range(s // 2, s + 1):
+        y = min(x, s - x)
+        total = 0
+        gaps = []
+        for v, b in zip(tables, offsets, strict=True):
+            total += v[b + y]
+            gaps.append(v[b + x] - v[b + y])
+        worst = max(worst, total + sum(sorted(gaps)[-skipped:]))
+    return worst
+
+
+def _pair_check(known, base, energy):
+    r = Counter(
+        (5 - (80 <= j < 240), j >= 80, _ceil(h + 38000, 100))
+        for j, h in enumerate(known)
+    )
+    flat, _ = profile._bound(0, 1, False, 1, r)
+    assert flat == 513595750399 > direct.BAND
+    edge = _coverage_envelope(base, 1167, 11)
+    wider = _coverage_envelope(base, 1167, 12)
+    assert edge <= residual._THRESHOLD < wider
+    first = sum(direct._prices(j >= 80)[_ceil(b, 50) + 584] for j, b in enumerate(base))
+    last = sum(direct._prices(j >= 80)[_ceil(b, 50) + 587] for j, b in enumerate(base))
+    assert first > residual._THRESHOLD and last >= direct.BAND
+    response = [sum(energy[j:3072:512]) for j in range(512)]
+    high = [
+        sum(energy[i] for i in range(j, 3072, 512) if i % 3 == 2) for j in range(512)
+    ]
+    assert max(response) == 22058 and max(high) == 290
+    print("flat A at 19000", flat, "envelopes", edge, wider, "flat prices", first, last)
+
+
+def _tilt_bits(n, high):
+    def moment(w):
+        return sum(81 ** (w * x * x) * 80 ** (w * (64 - x * x)) for x in range(-8, 8))
+
+    cost = (58300 - 2 * high) * n // 256
+    num = (16 ** (4 * n)) * 81**cost * 80 ** (448 * n - cost)
+    den = (moment(1) * moment(2) ** 3) ** n
+    bits = (num // den).bit_length() - 1
+    assert den << bits < num < den << (bits + 1)
+    return bits
+
+
+def _pair_grid():
+    assert 8 * 128 * 4 - 30 * 129 == 226
+    a = direct._counts(128, 384)
+    b = direct._counts(256, 768)
+    assert sum(a[29350:]) * 2**112 > sum(a)
+    assert sum(b[55997:]) * 2**165 < sum(b) < sum(b[55997:]) * 2**166
+    bits = [[_tilt_bits(n, h) for h in (300, 600, 1024)] for n in (256, 240, 224, 192)]
+    assert bits == [[190, 180, 164], [178, 168, 154], [167, 157, 144], [143, 135, 123]]
+    assert F(512**2 * 2**12, 2**168) == F(1, 2**138)
+    print("unprojected grid loss at least 226 bits, tilt bits", bits)
+
+
 def _profile(x3):
     assert len(x3) == 5904 * 128
     energies = []
@@ -193,10 +255,12 @@ def _profile(x3):
             sum(w * residual._excess(x) for w, x in zip(_WEIGHTS, digits, strict=True))
         )
     known = []
+    base = []
     histogram = Counter()
     price = 0
     for j in range(512):
         bits = 224 * (80 <= j < 272)
+        base.append(bits + sum(energies[3072 + j :: 512]))
         fixed = bits + sum(energies[3072 + j : 3312 : 512])
         fixed2 = 2 * fixed + sum(excess2[3312 + (j - 3312) % 512 : 5712 : 512])
         known.append(fixed2)
@@ -208,6 +272,8 @@ def _profile(x3):
     print("recorded A", a, "direct with bit caps", price, flush=True)
     assert a >= direct.BAND and price < residual._THRESHOLD
     _support(known)
+    _pair_check(known, base, energies)
+    _pair_grid()
 
 
 if __name__ == "__main__":
