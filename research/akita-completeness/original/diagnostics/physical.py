@@ -144,10 +144,10 @@ def recipe(block, slots, selected):
     return " ".join(map(str, header + root + [v for w in one + two for v in later(w)]))
 
 
-def build(base, work):
+def build(base, work, driver="physical.cpp"):
     prefix, sep, _ = (base / "native/source.cpp").read_text().partition("int main(")
     assert sep and "L lv[]" in prefix
-    (work / "combined.cpp").write_text(prefix + (HERE / "physical.cpp").read_text())
+    (work / "combined.cpp").write_text(prefix + (HERE / driver).read_text())
     subprocess.run(
         [
             os.environ.get("CXX", "c++"),
@@ -156,6 +156,8 @@ def build(base, work):
             "-Wall",
             "-Wextra",
             "-Werror",
+            "-I",
+            HERE,
             "combined.cpp",
             "-o",
             "trace",

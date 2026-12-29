@@ -56,6 +56,23 @@ The second command enumerates a reduced shared-setup experiment and checks
 the arithmetic of the budget. It gives no estimate of the rare-event tail
 in the full experiment.
 
+## Where the L3 bound loses information
+
+[One seven-block request](diagnostics/shared.md) rules out estimating L3
+uniformly after fixing the entire tape by summing even the **exact**
+single-coordinate overflow probabilities. At some reached L2 prefix
+that clipped estimate costs more than 2⁻¹⁷ after averaging the fresh
+L2 proposal with its pass indicator. The true shortfall is at most
+this estimate. No lower bound on the true shortfall follows.
+
+[Overflow.price_upper and Overflow.obstruction](OverflowLaw.lean) check
+the comparison and the implication from a first-moment hypothesis. The
+setup directions, coverage and scalar tails are written proofs with
+[finite checks](diagnostics/shared.py). Run
+`python3 -B diagnostics/shared.py --samples 2048` to include the
+separate sampling experiment. A route using marginal tail bounds must
+still average over the setup or exploit overlap between violations.
+
 ## What the rank-one inputs rule out
 
 * [Block 1022](universal/thirdfloor.md) gives a probability above 2⁻¹¹⁰

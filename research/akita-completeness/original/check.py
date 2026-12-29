@@ -89,6 +89,7 @@ LOCAL = {
     "PolicyLaw": ["RetainedLaw"],
     "LedgerLaw": ["RetainedLaw"],
     "RetainedBudget": ["LedgerLaw", "PolicyLaw"],
+    "OverflowLaw": ["RetainedBudget"],
     "SurvivalLaw": ["RetainedBudget", "SevenLaw"],
     "ThirdDeficitLaw": ["OutputLaw"],
     "ThirdFloorLaw": ["TwoTailLaw"],

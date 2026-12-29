@@ -154,6 +154,7 @@ SECTIONS = {
         "universal/singlefloor",
     ],
     "physical_traces": ["diagnostics/physical"],
+    "shared_images": ["diagnostics/shared"],
     "retry_samples": ["universal/l3retry"],
     "retained": ["diagnostics/retained"],
     "pre_mask": ["universal/prescore", "universal/premean"],

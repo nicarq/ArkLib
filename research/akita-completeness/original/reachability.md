@@ -68,6 +68,17 @@ For each atom the sum telescopes to the price at its lower grid endpoint. Equali
 
 For example put mass 2⁻¹³³ at .024 and the rest at 1. This abstract law violates the old 2⁻¹³⁶ floor budget but passes the new L3 test, even using the full .04 charge. Raising the mass to 2⁻¹²⁸ still gives tiny expected retries but exceeds the new loss budget. These examples prove logical separation for admission laws. They do not show how often such scores occur in Akita.
 
+### Why the setup must remain in a first-moment calculation
+
+The [shared setup example](diagnostics/shared.md) realizes all 300 L2
+image products at fixed X₂. After fixing the tape, a bound on the shortfall
+from the exact sum of marginal overflow probabilities can cost more than
+2⁻¹⁷ even after averaging over the fresh L2 proposal. The conditional
+obstruction holds with the original nonce rule. The expectation in the
+third field retains the average over the tape, which is essential for a
+proof using just these sums. Overlap between violations may also allow
+a smaller upper bound on their union.
+
 ## The common rule for all folds
 
 Choose a nonnegative cap K before the current proposal table. It may depend on the request, stage, shared tape, points and current witness. The exact weight is split into
