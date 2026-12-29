@@ -26,6 +26,10 @@ For 1−L ≥ 0 this follows by subtracting 4t(1−L) from the square.
 Otherwise the square is nonnegative. This is an **upper** bound on
 saving, hence a **lower** bound on the price. It tests whether proposed
 sufficient conditions can work.
+[Overflow.saving_moment and moment_cost](../OverflowLaw.lean) assume
+the pointwise minorant, t > 0 and E (1−L+t)² ≤ 4tq. They conclude
+U ≤ q and charge at least 1−40q including the ceiling exception.
+The Gram calculation and the instantiation below are external to Lean.
 
 ## Computing both moments
 
@@ -165,3 +169,7 @@ the unconditional price and none on true exhaustion. The earlier
 conditioning at high B₀. Here even B₀ < 1/2 leaves an obstruction.
 Any proof using this observation order must pay for the probability
 of the observations that fix the shifts and the image values together.
+
+[The matching upper estimate](shift_budget.md) integrates these costly
+refinements back into the earlier affine part. It also specifies which
+histories remain in equation (1).

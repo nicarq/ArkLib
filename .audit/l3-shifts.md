@@ -20,6 +20,37 @@ with the full alphabet for certification. No pilot approximation is
 used as a bound. The exact search varies the number of columns and the
 slope and computes all inclusion rates under the actual colex law.
 
+The following pilot output records requested and available column
+counts, then rounded energy mean and the two standard deviation
+estimates, all per coordinate. The last two estimates used the
+trial inclusion rate 31/126 and its square, replaced by exact count
+bounds for the proof. The variants substituted a uniform seeded
+choice from the listed arrays in the same order as the fixture.
+For the rare mixture use seven copies of −8 and one zero. For
+nozero use −8 to −4 and 4 to 7. For scaled use the even digits.
+These scratch trials did not check surjectivity for the variants.
+
+```text
+binary 25 24 5700 1914 755
+binary 30 24 5700 1914 755
+binary 34 24 5700 1914 755
+rare 25 14 8917 2793 1038
+rare 30 14 8917 2793 1038
+rare 34 14 8917 2793 1038
+extreme 25 25 2277 178 129
+extreme 30 30 2234 170 131
+extreme 34 34 2193 162 114
+nozero 25 25 3335 128 150
+nozero 30 30 3309 123 152
+nozero 34 34 3288 117 149
+quart 25 25 3757 559 400
+quart 30 30 3729 550 401
+quart 34 34 3708 541 400
+scaled 25 25 3201 172 213
+scaled 30 30 3179 166 211
+scaled 34 34 3163 163 210
+```
+
 For the upper bound, using the energy measured at one replay cannot
 justify a claim about all completions. I first tried bounding the
 hidden perturbation separately at each site. The absolute-sum and
@@ -102,7 +133,10 @@ For a new build use `python3 -I -B check.py /tmp/akita-full --jobs 6 --all`
 with an unused path. This run reused the prior full build after checking
 all prepared local inputs. Run the following driver with `python3 -I -B`
 from the original directory, placing it in a fresh scratch directory
-with a `checked` link to the full build. The temporary Scope module
+with a `checked` link to the full build. The recorded run compared
+against a **pre-change** build. To repeat against a fresh build of the
+current sources, change the single delta assertion in this historical
+driver to `assert delta == [], delta`. The temporary Scope module
 prints private dependencies. The rebuilt module itself was used for
 the comparator and sweep. The numeric estimates and affine geometry
 remain external to Lean.
@@ -199,3 +233,43 @@ All requested validation checks passed.
 
 The comment reviewer covered all eight source, replay and note files
 against 85aa458d6. No added comments or suppressions were flagged.
+
+Ruff commands from the original directory were
+`ruff check diagnostics/shift*.py` and
+`ruff format --check diagnostics/shift*.py`.
+
+```text
+ruff 0.17.8
+All checks passed!
+3 files already formatted
+```
+
+The comment review returned the following report.
+
+> Reviewed all eight scoped files against `85aa458d6`. No added code
+> comments, lint suppressions, or commented-out code. Zero deletions,
+> `MUST KILL` flags, or `HOLD` items. Markdown prose and the unchanged
+> `replay.py` docstring were excluded. No files edited.
+
+## Trail review and rerun
+
+The reviewer read the saved evidence and Git history without the full
+conversation. The report identified the description of 45,167 in
+row 46, the fresh-build delta assertion, and the missing lint and
+comment review records. The log correction preserves the original row.
+45,167 bounds the sum of the response, opening and bit energies in
+a column. The scripts use this upper bound throughout.
+
+For the zero-delta rerun I combined the prior checked dependencies
+with the rebuilt OverflowLaw source and artifacts, then ran the
+driver with the fresh-input assertion. This was an incremental check.
+The earlier modules were reused.
+
+```text
+61 matching moments, 32 intervals, inner fraction >= 0.650984185582
+changed local inputs []
+Built 1 modules
+The target is open. Comparator controls passed.
+axiomsweep: check passed (no sorry or non-standard axioms).
+124 modules 2784 declarations
+```

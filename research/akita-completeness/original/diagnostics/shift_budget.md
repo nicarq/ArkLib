@@ -6,7 +6,10 @@ Use C = B₀ and the event M(a) ≤ 1 on each completed X₃. This is a
 permitted choice in [equation (1)](image_budget.md), with no ceiling
 exception. Its price D is exactly (40Q−39)₊ by
 [Overflow.exact_shift_eq](../OverflowLaw.lean). Keep the tighter
-allowance 2.5167 × 2⁻¹³⁶. Let S be the three fresh pass indicators
+allowance 2.5167 × 2⁻¹³⁶. If the earlier ceiling C is kept, replace
+it by min(C,B₀) as allowed there. This only increases the saving
+relative to using B₀, with the same exceptional event as for C.
+Let S be the three fresh pass indicators
 multiplied together. Fix any request and the earlier affine exposure
 through X₂. Include the fresh L2 proposal and point or bound the whole
 range of ones still hidden. Decide whether a part is covered **before**
@@ -63,7 +66,8 @@ when using [the direct tables](../l3/rotation.md).
 
 Here use w = 1. This choice covers a portion of (1). The
 [dense marginal obstruction](dense.md) precludes requiring this
-choice to succeed uniformly. There are 64 groups of eight adjacent
+choice to succeed on every early part. A high conditional price does
+not rule out a small unconditional mean even for that choice. There are 64 groups of eight adjacent
 columns. In each choose a lower bound r on the joint projected scalar
 rank of its n image products, n = 4 in columns 80 to 239 and n = 5
 elsewhere. Write d = 128n−r. Choose r independent scalar coordinates
