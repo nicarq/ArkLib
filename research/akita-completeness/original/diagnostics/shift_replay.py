@@ -8,6 +8,7 @@ from tempfile import TemporaryDirectory
 
 import dense
 import physical
+import shift_budget
 import shift_moments as moments
 from polynomial import Q
 from shared import _digest, _read
@@ -37,7 +38,7 @@ def _trace(work, setup, request):
     return _read(work / "images.i64", "q")
 
 
-def _candidates(work, request):
+def _candidates(work, request, check_profile=False):
     x = _read(work / "prefix.i8", "b")
     y = _read(work / "third.i8", "b")
     taps = [t + i for t in dense.STARTS for i in (0, 1)] + list(range(36, 53))
@@ -63,6 +64,8 @@ def _candidates(work, request):
         ]
 
     images = [response(col(25, k)) for k in range(1024)]
+    if check_profile:
+        shift_budget.profile(col, images, other)
     eligible = {}
     for j in range(272, 512):
         cells = {}
@@ -170,7 +173,7 @@ def replay(work):
     setup, request = _fixture()
     actual = _trace(work, setup, request)
     cert = dense.directions(work)
-    eligible = _candidates(work, request)
+    eligible = _candidates(work, request, check_profile=True)
     columns = _check(eligible)
     target = _targets(columns)
     for t, z in dense.lift(cert, actual, target).items():

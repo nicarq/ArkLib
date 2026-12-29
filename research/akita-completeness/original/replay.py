@@ -155,7 +155,7 @@ SECTIONS = {
     ],
     "physical_traces": ["diagnostics/physical"],
     "shared_images": ["diagnostics/shared"],
-    "signed_shifts": ["diagnostics/shift_replay"],
+    "signed_shifts": ["diagnostics/shift_replay", "diagnostics/shift_budget"],
     "grouped_shortfall": [
         "diagnostics/balance",
         "diagnostics/balance_bound",

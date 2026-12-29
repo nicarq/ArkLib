@@ -84,22 +84,34 @@ setup, the first-passing rule and the three later estimates.
   largest opening. It can exceed one at lower rank. No independence
   between products is assumed. The ceiling concerns only the last six
   rows with the response rows zeroed for analysis.
+* [The shifted lower bound](diagnostics/shifts.md) shows why just
+  controlling the unshifted cost is insufficient. Even on B₀ < 1/2
+  the conditional price plus ceiling exception exceeds 12.8 × 2⁻¹³⁶
+  after a particular partial setup observation. This observation has
+  conditional mass q⁻¹⁴⁷²⁰ on the earlier part.
+* [The shift budget](diagnostics/shift_budget.md) bounds the contribution
+  from a computable union of earlier parts by 2⁻¹⁴⁰, allowing arbitrary
+  projected ranks. Before the 115 image readings, the prescribed L2
+  mask in the preceding example satisfies this test with the other 29
+  masks and every endpoint free. The calculation tolerates 64 missing
+  dimensions per group. It says nothing about the other row 25 words
+  without testing or averaging them.
 
-These are written proofs with finite arithmetic checks. Lean checks
-the comparison, necessity and budget transfers. In particular
-[Overflow.response_of_shift](OverflowLaw.lean) takes the ceiling
-exception and a second estimate as hypotheses. **The unresolved
-estimate is [equation (1)](diagnostics/image_budget.md)** for the joint
-change in overflow probabilities caused by the first six rows. Its
-allowance is 2.5167 × 2⁻¹³⁶. Integrate it on the original setup, keeping
-the dependence between the shifts, openings and lost ranks. This
-eliminates no complete field of [Retained.Estimates](RetainedBudget.lean).
+The finite calculations are written proofs with integer checks.
+[Overflow.equation_one_remainder](OverflowLaw.lean) checks the conditional
+accounting. With the exact baseline and optimal test in
+[equation (1)](diagnostics/image_budget.md) it suffices to bound the
+remaining unnormalized price on uncovered parts by **2.4542 × 2⁻¹³⁶**
+for every request. This [remaining estimate](diagnostics/shift_budget.md)
+is open. In particular, a low rank or a failed sufficient test does
+not remove any history. No complete field of
+[Retained.Estimates](RetainedBudget.lean) was discharged.
 
 Run the following in this directory with a fresh output path.
 
 ```sh
 python3 -B replay.py /tmp/akita-l3-grouped --jobs 3 \
-  --section grouped_shortfall --section direct_rotations \
+  --section signed_shifts --section grouped_shortfall --section direct_rotations \
   --section physical_traces --section shared_images \
   --section uniform_images --section retained
 python3 -B diagnostics/balance_bound.py --compare

@@ -647,6 +647,27 @@ private theorem equation_one_of_excess {ι : Type} [Fintype ι]
   | none => simp only [paid, le_refl]
   | some x => exact shift_excess x _ _ _ (hw d) (hm d x h)
 
+private theorem equation_one_remainder (f : Coefficients) (r : Query)
+    (covered : History → Prop) (cost : Fin 64 → History → ℝ)
+    (bound : ∀ d, (if covered d then paid exactShift (outcome f r d) else 0) ≤
+      ∑ i, cost i d)
+    (bands : ∀ i, mean (cost i) ≤ 1 / 2^146)
+    (rest : (mean fun d => if covered d then 0 else paid exactShift (outcome f r d)) ≤
+      2.4542 / 2^136) :
+    (mean fun d => paid exactShift (outcome f r d)) ≤ 2.5167 / 2^136 := by
+  have h := mean_mono bound
+  rw [← sum_mean] at h
+  have total := h.trans (sum_le_sum fun i _ => bands i)
+  rw [sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul] at total
+  have add := add_le_add total rest
+  rw [← mean_add] at add
+  have split : ∀ (b : Prop) [Decidable b] (v : ℝ),
+      (if b then v else 0) + (if b then 0 else v) = v := by
+    intros
+    split <;> simp
+  simp only [split] at add
+  exact add.trans (by norm_num)
+
 private theorem response_of_exact (f : Coefficients) (r : Query)
     (h : (mean fun d => paid exactShift (outcome f r d)) ≤ 2.5167 / 2^136) :
     firstThree f r responsePrice ≤ 2.5792 / 2^136 := by
