@@ -1312,6 +1312,68 @@ private def eligible {ξ : Type} (part : History → ξ) (h : ξ)
     ∀ d x, part d = h → ¬ covered d → outcome f r d = some x → ∀ t,
       density t ≤ loss d t ∨ (m:ℝ) ≤ ∑ i, pairedBenefit e x (t i)
 
+private theorem deficit_entropy {δ : Type} [Fintype δ] [Nonempty δ]
+    (p : δ → ℝ) (hp : ∀ d, 0 ≤ p d) {B : ℝ} (hB : 0 < B) :
+    mean p ≤ B ↔
+    ∀ w : δ → ℝ, (∀ d, 0 ≤ w d) → mean w = 1 → (∀ d, 0 < w d → 0 < p d) →
+      -Real.log B ≤ mean fun d => w d * (Real.log (w d) - Real.log (p d)) := by
+  constructor
+  · intro h w hw mass support
+    have one (d : δ) : w d - B⁻¹ * p d - Real.log B * w d ≤
+        w d * (Real.log (w d) - Real.log (p d)) := by
+      rcases (hw d).eq_or_lt with z | pos
+      · rw [← z]
+        simp [mul_nonneg (inv_nonneg.mpr hB.le) (hp d)]
+      have pp := support d pos
+      have g := Real.log_le_sub_one_of_pos (div_pos (mul_pos (inv_pos.mpr hB) pp) pos)
+      rw [Real.log_div (by positivity) pos.ne', Real.log_mul (by positivity) pp.ne',
+        Real.log_inv] at g
+      have a := mul_le_mul_of_nonneg_right g pos.le
+      rw [sub_mul, sub_mul, div_mul_cancel₀ _ pos.ne'] at a
+      linarith only [a]
+    have e := mean_mono one
+    rw [mean_sub, mean_sub, mean_scale, mean_scale, mass] at e
+    have a := mul_le_mul_of_nonneg_left h (inv_nonneg.mpr hB.le)
+    rw [inv_mul_cancel₀ hB.ne'] at a
+    linarith only [a, e]
+  intro h
+  by_contra! bad
+  let z := mean p
+  have pos : 0 < z := hB.trans bad
+  let w := fun d => z⁻¹ * p d
+  have hw (d : δ) : 0 ≤ w d := mul_nonneg (by positivity) (hp d)
+  have mass : mean w = 1 := (mean_scale _ p).trans (inv_mul_cancel₀ pos.ne')
+  have support (d : δ) (hd : 0 < w d) : 0 < p d :=
+    pos_of_mul_pos_right hd (inv_nonneg.mpr pos.le)
+  have ht (d : δ) : w d * (Real.log (w d) - Real.log (p d)) = -Real.log z * w d := by
+    rcases (hw d).eq_or_lt with zero | nonzero
+    · rw [← zero, zero_mul, mul_zero]
+    have pp := support d nonzero
+    unfold w
+    rw [Real.log_mul (by positivity) pp.ne', Real.log_inv]
+    ring
+  have hn := h w hw mass support
+  simp only [ht, mean_scale, mass, mul_one] at hn
+  exact (Real.log_lt_log hB bad).not_ge (neg_le_neg_iff.mp hn)
+
+private theorem equation_four_iff_entropy {ξ : Type} (part : History → ξ)
+    (f : Coefficients) (r : Query) (covered : History → Prop) (u : ξ → ℝ) :
+    let p := fun d => if covered d then 0 else
+      paid (fun _ => Retained.deficit 40 (u (part d))) (outcome f r d)
+    mean p ≤ 2.45 / 2^136 ↔
+    ∀ w : History → ℝ, (∀ d, 0 ≤ w d) → mean w = 1 → (∀ d, 0 < w d → 0 < p d) →
+      -Real.log (2.45 / 2^136) ≤ mean fun d => w d * (Real.log (w d) - Real.log (p d)) := by
+  let _ : Nonempty History := ⟨(zeroCoins.1, zeroCoins.2.1, zeroAttempt 0, zeroAttempt 1, zeroAttempt 2)⟩
+  intro p
+  apply deficit_entropy p _ (by norm_num)
+  intro d
+  unfold p
+  split
+  · exact le_rfl
+  cases outcome f r d with
+  | none => exact le_rfl
+  | some x => exact le_max_left _ _
+
 private theorem equation_two_of_certificates {ξ : Type} [Fintype ξ] (part : History → ξ)
     (f : Coefficients) (r : Query) (covered : History → Prop) (u : ξ → ℝ)
     (test : ∀ h, u h = 0 ∨ eligible part h f r covered (u h))
@@ -1363,6 +1425,19 @@ private theorem equation_two_of_certificates {ξ : Type} [Fintype ξ] (part : Hi
   have all := sum_le_sum (s := univ) fun h _ => cell h
   rw [sum_add_distrib, ← mul_sum, total, total, total, mean_const] at all
   exact all.trans ((add_le_add earlier le_rfl).trans (by norm_num))
+
+private theorem equation_two_of_entropy {ξ : Type} [Fintype ξ] (part : History → ξ)
+    (f : Coefficients) (r : Query) (covered : History → Prop) (u : ξ → ℝ)
+    (test : ∀ h, u h = 0 ∨ eligible part h f r covered (u h))
+    (earlier :
+      let p := fun d => if covered d then 0 else
+        paid (fun _ => Retained.deficit 40 (u (part d))) (outcome f r d)
+      ∀ w : History → ℝ, (∀ d, 0 ≤ w d) → mean w = 1 → (∀ d, 0 < w d → 0 < p d) →
+        -Real.log (2.45 / 2^136) ≤ mean fun d => w d * (Real.log (w d) - Real.log (p d))) :
+    (mean fun d => if covered d then 0 else paid exactShift (outcome f r d)) ≤
+      2.4542 / 2^136 := by
+  exact equation_two_of_certificates part f r covered u test
+    ((equation_four_iff_entropy part f r covered u).mpr earlier)
 
 private theorem equation_one_remainder (f : Coefficients) (r : Query)
     (covered : History → Prop) (cost : Fin 64 → History → ℝ)
