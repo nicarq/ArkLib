@@ -177,3 +177,99 @@ unrecognized coverage and all pass flags. The downstream first
 passing law and budgets are unchanged. Only the finite fiber
 inequality and the earlier conditional transfers have Lean proofs
 here. The Fourier and numerical applications are outside Lean.
+
+## A single capped upper mean suffices
+
+The second moment in (37) can be removed entirely. Use the same
+source hypothesis with the following maximum missing digit counts.
+
+| b | 10 | 11 | 12 | 13 | 14 |
+|---|---:|---:|---:|---:|---:|
+| d | 0 | 7 | 11 | 16 | 20 |
+
+First improve (36). Merge v ≥ 396 into the trivial class.
+For each component h = 8a, this requires a modulo two to be
+divisible by (X+1)¹². Modulo X¹⁶+1 this says the parity pattern
+consists of four copies of the same four bits, because
+(X+1)¹² = 1+X⁴+X⁸+X¹². In each group of four equal bits sum the
+products for all even or all odd. In the notation of D(1,16),
+write o_w for the odd version of e_w obtained by subtracting
+instead of adding. The four-cell mass is bounded by
+
+    ((e₁⁴+o₁⁴)(e₂⁴+o₂⁴)³)⁴ < 4.
+
+For v in [392,396) use D(1,8) and 2¹¹ P₃₂ since 416−395 = 21.
+Keep the other five nontrivial terms. Call the resulting error
+coefficient including 4^d in (36) ε. In every column of the table
+
+    ε ≤ ε₀ = (5/8) 2⁻⁷⁶.                                       (38)
+
+[The checker](mask_weight.py) encloses the square root of each
+squared term between consecutive multiples of 2⁻¹⁸⁰ using integer
+square roots. One more missing digit fails this ceiling for
+each b. The v ≥ 400 cut at b = 10 costs more than the entire
+allowance in the argument below. Moving all the way to v ≥ 392
+would raise the leading mass above four.
+
+Take K = 2¹⁷². With A and U as above, on the original probability
+space a sufficient upper estimate on these comparisons is just
+
+    A[g E min(K,U)] ≤ 256.                                      (39)
+
+This uses U itself, including **all** the high energy. Neither
+the low estimate in (31) nor either part of (37) is separately
+required in this argument.
+
+To see why, discard g = 0 terms. For the full fresh mask m let
+v(m) = E[X | observation, G, m] and D(m) = (v(m)−4)₊. Put W = D
+in the refined (36). Since (v−4)D = D², this gives
+
+    g E D² ≤ ε².
+
+If the second moment vanishes the conclusion is immediate.
+Otherwise square and cancel the positive g E D². For u ≥ 0,
+
+    min(K,vu) ≤ 12 min(K,u) + K D²/432.                        (40)
+
+For u ≤ K remove the first 4u. The remainder t is at most K and
+at most Du. For D ≤ 8 take t ≤ 8u. Otherwise
+D(t−8u) ≤ (D−8)t ≤ (D−8)K ≤ D³ K/432 by
+(D−12)²(D+24) ≥ 0. For larger u the cap suffices. Conditional
+expectation of min(K,XU) on G with m fixed is bounded by
+min(K,vU) because both K and vU bound that expectation.
+Consequently
+
+    E[1_G min(K,XU)] ≤ 12g E min(K,U) + K ε²/432.               (41)
+
+There is no union assumption about the deletions. Detection at
+s = 1167 forces the sum over k of XU to be at least 16 · 2¹⁶⁸.
+Since the terms are nonnegative, the sum after capping each at
+**16** · 2¹⁶⁸ is still at least that large. Hence 2¹⁶⁸ times
+the sum of the detected pair probabilities is bounded by the
+sum of the corresponding mean capped scores. Further edge,
+pass and coverage restrictions can be dropped on the upper
+side inside G. Counting all 512² pairs, (39) and (41) give
+
+    2¹⁸ (12 · 256 + K ε₀²/432) < 2³⁰.
+
+This pays at most 2⁻¹³⁸ in (26). The error per pair is at most
+25600/27 < 1024. It is essential to retain the factor 5/8 in
+(38) at these constants. With coefficient one the calculation
+exceeds 4096 per pair. This proves a sufficient replacement for
+(27), without an uncapped joint moment.
+
+For general deficiencies one can keep (41) with the actual ε,
+or take gK when cheaper. Use the true integrated error budget
+2²⁸, including costs of any other pair comparisons. If a whole
+comparison is disabled, pay the residual in q₀. Condition (25)
+on the enabled graphs and (33) remain necessary for this route.
+No claim of (39) for arbitrary histories, or of enough qualifying
+sources, has been made.
+
+[The private Lean scope](EntropyScope.lean.in) checks (40) in
+`capped_product` and `upper_envelope`, the use of the squared
+weighted hypothesis in `upper_only`, and the implication to (18)
+from the total comparison, its two budgets, certificates and
+remainder in `equation_eighteen_of_upper`. The applications to
+the actual keys, conditional expectations and stock observation
+partition above are mathematical arguments outside Lean.

@@ -1,7 +1,7 @@
 from collections import Counter
 from fractions import Fraction as F
 from itertools import product
-from math import comb
+from math import comb, isqrt
 
 from mask_moment import _DENSITY, _mass, _parity
 
@@ -55,6 +55,37 @@ def _reference():
     return rms
 
 
+def _twelve():
+    def classes(w):
+        b = _mass(80, 2, w) / _mass(80, 1, w) - 1
+        even = ((1 + b) ** 8 + (1 - b) ** 8) / 2
+        odd = ((1 + b) ** 8 - (1 - b) ** 8) / 2
+        return even**4 + odd**4
+
+    return (classes(1) * classes(2) ** 3) ** 4
+
+
+def _cap(terms):
+    assert _twelve() < 4 < _code(1, 8)
+    p32 = _syndrome(32)
+    refined = [(_code(1, 8), p32 * 2048), *terms[1:]]
+    k = 2**172
+    tolerance = F(5, 8 * 2**76)
+    assert 12 * 256 + F(k, 432) * tolerance**2 < 4096
+    assert 12 * 256 + F(k, 432) * F(1, 2**76) ** 2 > 4096
+    scale = 2**180
+    for rows, d in [(10, 0), (11, 7), (12, 11), (13, 16), (14, 20)]:
+        lo = 0
+        for mass, p in refined:
+            t = (mass * _DENSITY ** (2 * rows)) ** 2 * p**rows
+            lo += isqrt(scale**2 * t.numerator // t.denominator)
+        assert F((lo + len(refined)) * 4**d, scale) < tolerance
+        assert F(lo * 4 ** (d + 1), scale) > tolerance
+        print("capped upper test rows", rows, "missing digits", d)
+    assert F(k, 432) * (_code(1, 8) * _DENSITY**20 * terms[0][1] ** 5) ** 2 > 4096
+    assert 16 * 2**168 == k and 4096 * 2**18 * 2**138 == 2**168
+
+
 def _prices():
     p16, p32, p64 = map(_syndrome, (16, 32, 64))
     g2, g4, g8, g16 = map(_grid, (2, 4, 8, 16))
@@ -68,6 +99,7 @@ def _prices():
         (g8, F(1, 2**98)),
         (g16, F(1, 2**129)),
     ]
+    _cap(terms)
     rms = _reference()
     assert g2 * _parity(16, F(325, 1000)) ** 5 * rms > 2**35
     assert g16 * g16 * rms * rms > 2 ** (2 * 63 + 9 * 129)

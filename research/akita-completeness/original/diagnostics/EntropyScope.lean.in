@@ -1171,6 +1171,98 @@ private theorem weighted_fibers {M K : Type} [Fintype M] [DecidableEq K]
   rw [flip]
   linarith only [one]
 
+private theorem capped_product {u d k t : ℝ} (hu : 0 ≤ u) (hk : 0 ≤ k)
+    (ht : t ≤ k) (hd : t ≤ d*u) : t ≤ 8*u + k / 432 * d^2 := by
+  by_cases h : d ≤ 8
+  · exact (hd.trans (mul_le_mul_of_nonneg_right h hu)).trans
+      (le_add_of_nonneg_right (by positivity))
+  have hp : 0 < d := by linarith
+  apply (mul_le_mul_iff_right₀ hp).mp
+  have e : (d - 8) * t ≤ (d - 8) * k :=
+    mul_le_mul_of_nonneg_left ht (by linarith)
+  have r := mul_nonneg hk (mul_nonneg (sq_nonneg (d-12)) (show 0 ≤ d+24 by linarith))
+  linarith only [e, r, hd]
+
+private theorem upper_envelope {v u k : ℝ} (hu : 0 ≤ u) (hk : 0 ≤ k) :
+    min k (v*u) ≤ 12 * min k u + k / 432 * (max 0 (v-4))^2 := by
+  rcases le_total k u with h|h
+  · rw [min_eq_left h]
+    exact (min_le_left _ _).trans (le_add_of_le_of_nonneg (by linarith) (by positivity))
+  rw [min_eq_right h]
+  have t := capped_product (t := min k (v*u) - 4*u) (d := max 0 (v-4)) hu hk
+    ((sub_le_self _ (by positivity)).trans (min_le_left _ _))
+    (by
+      have e := mul_le_mul_of_nonneg_right (le_max_right (0:ℝ) (v-4)) hu
+      linarith only [e, min_le_right k (v*u)])
+  linarith only [t]
+
+private theorem upper_only {M : Type} [Fintype M] (v u : M → ℝ) (g k c : ℝ)
+    (hu : ∀ m, 0 ≤ u m) (hg : 0 ≤ g) (hk : 0 ≤ k) (hc : 0 ≤ c)
+    (test : ∀ w : M → ℝ, (∀ m, 0 ≤ w m) →
+      0 ≤ mean (fun m => (v m - 4) * w m) →
+      g * (mean (fun m => (v m - 4) * w m))^2 ≤ c * mean (fun m => w m ^ 2)) :
+    g * mean (fun m => min k (v m * u m)) ≤
+      12 * (g * mean (fun m => min k (u m))) + k / 432 * c := by
+  let w := fun m => max 0 (v m - 4)
+  have e : (fun m => (v m - 4) * w m) = fun m => w m ^ 2 := by
+    funext m
+    unfold w
+    rcases le_total 0 (v m - 4) with h|h
+    · rw [max_eq_right h, sq]
+    · rw [max_eq_left h]
+      ring
+  have pos : 0 ≤ mean (fun m => w m ^ 2) := by
+    unfold mean
+    exact sum_nonneg fun _ _ => by positivity
+  have r := test w (fun m => le_max_left _ _) (by rw [e]; exact pos)
+  rw [e, sq, ← mul_assoc] at r
+  have price : g * mean (fun m => w m ^ 2) ≤ c := by
+    rcases pos.eq_or_lt with h|h
+    · rw [← h, mul_zero]
+      exact hc
+    exact (mul_le_mul_iff_left₀ h).mp r
+  have est := mean_mono fun m => upper_envelope (v := v m) (hu m) hk
+  rw [mean_add, mean_scale, mean_scale] at est
+  refine (mul_le_mul_of_nonneg_left est hg).trans ?_
+  have hp := mul_le_mul_of_nonneg_left price (show 0 ≤ k / 432 by positivity)
+  unfold w at hp
+  linarith only [hp]
+
+private theorem upper_budget {D J : Type} [Fintype D] [Fintype J]
+    (q : D → ℝ) (event : D → J → J → Prop) (B u c : ℝ)
+    (h : pairThreshold * pairCost event ≤ 12 * u + c)
+    (cost : u ≤ 256 * 2^18) (error : c ≤ 2^28)
+    (outside : belowBudget q (B - pairAllowance)) :
+    pairWithin q event B := by
+  unfold belowBudget at outside
+  unfold pairWithin
+  exact moment_arithmetic (b := B) (q := mean q) (p := pairCost event)
+    (x := 12 * u / 512) (y := c) (by linarith only [h])
+    (by linarith only [cost]) error outside
+
+private theorem equation_eighteen_of_upper {J : Type} [Fintype J] [Nonempty J]
+    (f : Coefficients) (r : Query) (covered : History → Prop)
+    (a q : History → ℝ) (edge : History → J → J → Prop)
+    (R : History → J → ℕ) (V : History → J → ℕ → ℝ) (s : History → ℕ) (T : History → ℝ)
+    (u c : ℝ)
+    (pos : ∀ d, 0 ≤ q d)
+    (cert : ∀ d, q d < profileBill f r covered a d →
+      (∀ i, ∃ j, edge d i j) ∧ (∀ j, Monotone (V d j)) ∧
+      (∀ i z, z ≤ s d →
+        (∑ j, V d j (if edge d i j then min z (s d-z) else z)) ≤ T d) ∧
+      T d < ∑ j, V d j (R d j))
+    (comparison : pairThreshold * pairCost
+      (fun d i j => edge d i j ∧ s d < R d i + R d j) ≤ 12 * u + c)
+    (cost : u ≤ 256 * 2^18) (error : c ≤ 2^28)
+    (outside : belowBudget q (2.45 / 2^136 - 1 / 2^160 - pairAllowance)) :
+    belowBudget (profileBill f r covered a) (2.45 / 2^136 - 1 / 2^160) := by
+  exact equation_eighteen_of_pairs f r covered a q edge R V s T pos cert
+    (upper_budget q _ _ u c comparison cost error outside)
+
+#print axioms equation_eighteen_of_upper
+#print axioms capped_product
+#print axioms upper_envelope
+#print axioms upper_only
 #print axioms weighted_fibers
 #print axioms block_cauchy
 #print axioms moment_charge
