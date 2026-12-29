@@ -83,6 +83,57 @@ def _finite_controls():
     print("mask products", checked)
 
 
+def _weighted_loss():
+    checked = 0
+    for v in product((F(0), F(1, 4), F(1, 2), F(1)), repeat=3):
+        x = sum(v) / 3
+        for u, b, n in product((F(1, 4), F(1, 2), F(3, 4)), (1, 3, 7, 32), range(1, 6)):
+            if u < x:
+                continue
+            assert u * ((1 + b * x) ** n - 1) <= x * ((1 + b * u) ** n - 1)
+            for m in range(1, n + 1):
+                cap = F((1 + b) ** m, 2) / (1 + b * u) ** n
+                if cap < 1:
+                    continue
+                p = F(sum(sum(t) >= m for t in product(v, repeat=n)), 3**n)
+                assert 2 * u * cap * p <= x
+                checked += 1
+    assert checked == 1851
+    print("centered products", checked)
+    for k in (2, 4, 16, 64, 1024):
+        n = 40 * (k - 1)
+        count = 2 * k - 1
+        b = 78 * k - 79
+        assert 2 * F(n, count) * (1 + b * _TARGET) == 1 + b
+        assert F(k - 1, n) == _TARGET
+        assert all(
+            sum((t - d) % count >= k - 1 for d in range(count)) == k
+            for t in range(count)
+        )
+        print("boundary ratio", k, F(count, k))
+
+
+def _prices():
+    def deficit(x):
+        return max(0, 1 - 40 * x)
+
+    grid = [F(k, 320) for k in range(321)]
+    for x, u in product(grid, repeat=2):
+        surcharge = 1 - x / (2 * u) if x <= u and u else 0
+        assert deficit(x) <= deficit(u) + (1 - deficit(u)) * surcharge
+    for x, e in product(grid, grid[1:]):
+        u = max(0, min(x, _TARGET) - e)
+        assert u == 0 or 0 < u < x
+        assert deficit(u) <= deficit(x) + 40 * e
+    assert F(100, 4096 * 245) < F(1, 10000)
+    print(
+        "price comparisons",
+        len(grid) ** 2,
+        "credit comparisons",
+        len(grid) * (len(grid) - 1),
+    )
+
+
 def _history_costs():
     passed = 0
     gaps = 0
@@ -142,5 +193,7 @@ def _quantiles():
 if __name__ == "__main__":
     _tilts()
     _finite_controls()
+    _weighted_loss()
+    _prices()
     _history_costs()
     _quantiles()

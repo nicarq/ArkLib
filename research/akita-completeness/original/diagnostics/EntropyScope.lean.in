@@ -32,15 +32,76 @@ private theorem eligible_of_quantile {ξ : Type} (part : History → ξ) (h : ξ
   intro d y hd hn hy t
   simpa only [v,x,hy,Option.getD_some] using cert d hd ⟨hn,y,hy⟩ t
 
+private theorem power_chord {x u b : ℝ} (hx : 0 ≤ x) (hxu : x ≤ u) (hb : 0 ≤ b)
+    (n : ℕ) : u * ((1+b*x)^n-1) ≤ x * ((1+b*u)^n-1) := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    have a := pow_le_pow_left₀ (by positivity : 0 ≤ 1+b*x)
+      (add_le_add_right (mul_le_mul_of_nonneg_left hxu hb) 1) n
+    have hu := hx.trans hxu
+    have t := mul_le_mul_of_nonneg_left a (show 0 ≤ u*b*x by positivity)
+    rw [pow_succ, pow_succ]
+    linarith only [ih,t]
+
+private theorem weighted_loss {δ : Type} [Fintype δ] [Nonempty δ]
+    {n m : ℕ} {b u cap : ℝ} (v : δ → ℝ) (density loss : (Fin n → δ) → ℝ)
+    (hv : ∀ a, 0 ≤ v a ∧ v a ≤ 1) (hb : 0 ≤ b) (hu : 0 < u)
+    (cal : 2 * cap * (1 + b*u)^n ≤ (1+b)^m)
+    (mass : mean density = 1) (bound : ∀ t, density t ≤ cap)
+    (hl : ∀ t, 0 ≤ loss t)
+    (qualify : ∀ t, density t ≤ loss t ∨ (m:ℝ) ≤ ∑ i, v (t i))
+    (small : mean v ≤ u) :
+    2*u - mean v ≤ 2*u * mean loss := by
+  have hc : 1 ≤ cap := mass.symm.le.trans ((mean_mono bound).trans_eq (mean_const cap))
+  have hp := zero_le_one.trans hc
+  have hx := (mean_const (α := δ) 0).ge.trans (mean_mono fun a => (hv a).1)
+  let f := fun a => 1 + b * v a
+  have hm : 0 < (1+b)^m - 1 := by
+    have h := one_le_pow₀ (show 1 ≤ 1+b*u by exact le_add_of_nonneg_right (by positivity)) (n := n)
+    linarith only [cal, hc, mul_le_mul_of_nonneg_left h hp]
+  have hs (t : Fin n → δ) :
+      ((1+b)^m-1) * (density t - loss t) ≤ cap * ((∏ i, f (t i))-1) := by
+    have h : 0 ≤ (∏ i, f (t i))-1 := by
+      have h1 : (∏ _i : Fin n, (1:ℝ)) ≤ ∏ i, f (t i) :=
+        prod_le_prod₀ (fun _ _ => zero_le_one)
+          (fun i _ => le_add_of_nonneg_right (mul_nonneg hb (hv _).1))
+      simp only [prod_const_one] at h1
+      exact sub_nonneg.mpr h1
+    rcases qualify t with paid | hit
+    · exact (mul_nonpos_of_nonneg_of_nonpos hm.le (sub_nonpos.mpr paid)).trans
+        (mul_nonneg hp h)
+    rw [mul_comm]
+    exact mul_le_mul ((sub_le_self _ (hl t)).trans (bound t))
+      (sub_le_sub (tilted_sum hb (fun i => v (t i)) (fun i => hv _) hit) le_rfl) hm.le hp
+  have h := mean_mono hs
+  rw [mean_scale, mean_sub, mass, mean_scale, mean_sub, mean_mul_prod, mean_const] at h
+  have hμ : mean f = 1 + b*mean v := by
+    unfold f
+    rw [mean_add, mean_const, mean_scale]
+  rw [hμ] at h
+  have a := mul_le_mul_of_nonneg_left h (show 0 ≤ 2*u by positivity)
+  have c := mul_le_mul_of_nonneg_left (power_chord hx small hb n) (show 0 ≤ 2*cap by positivity)
+  have d := mul_le_mul_of_nonneg_left cal hx
+  have e := mul_le_mul_of_nonneg_left hc hx
+  apply le_of_mul_le_mul_left _ hm
+  linarith only [a,c,d,e,hx]
+
+private def tailWeight (f : Coefficients) (r : Query) (covered : History → Prop)
+    (u : ℝ) (d : History) :=
+  if low f r covered u d then
+    paid (fun y => (2*u - (1 - grouped halves y)) / u) (outcome f r d)
+  else 0
+
 private theorem quantile_of_eligible {ξ : Type} (part : History → ξ) (h : ξ)
     (f : Coefficients) (r : Query) (covered : History → Prop) (u : ℝ)
-    (test : eligible part h f r covered u) :
-    cellMean part h (fun d => if low f r covered u d then 1 else 0) ≤
+    (pos : 0 < u) (test : eligible part h f r covered u) :
+    cellMean part h (tailWeight f r covered u) ≤
       2 * cellMean part h (fun _ => 1 / 2^148) := by
   obtain ⟨n,m,b,c,e,w,l,hb,hc,cal,hw,hcap,hl,he,cert⟩ := test
-  let a := fun d => if low f r covered u d then (1:ℝ) else 0
+  let a := tailWeight f r covered u
   have one (d : History) (hd : part d = h) : a d ≤ 0 + 2 * mean (l d) := by
-    unfold a
+    unfold a tailWeight
     split
     next bad =>
       obtain ⟨hn,y,hy,hu⟩ := bad
@@ -49,10 +110,11 @@ private theorem quantile_of_eligible {ξ : Type} (part : History → ξ) (h : ξ
         obtain ⟨h₃,h₄⟩ := benefit_bounds y (e i)
         unfold pairedBenefit
         constructor <;> linarith
-      have z := scarce_tables _ w (l d) hv hb hc cal hw hcap (hl d) (cert d y hd hn hy)
-      rw [paired_benefit] at z
-      rw [zero_add]
-      exact z.resolve_left (not_lt.mpr hu)
+      have h := weighted_loss _ w (l d) hv hb pos cal hw hcap (hl d) (cert d y hd hn hy)
+      rw [paired_benefit] at h
+      simp only [hy, paid, zero_add]
+      rw [div_le_iff₀ pos]
+      exact (h hu).trans_eq (by ring)
     have pos := (mean_const (α := Fin n → Half) 0).ge.trans (mean_mono (hl d))
     exact add_nonneg le_rfl (mul_nonneg (by norm_num) pos)
   have z := cell_bound part h a (fun _ => 0) n w l hw he one
@@ -136,6 +198,193 @@ private theorem equation_two_of_two_entropy_bounds {ξ : Type} [Fintype ξ]
   intro h
   exact (inside h).imp_right fun hh => ⟨hh.1, hh.2.1, cost_mass hh.2.2⟩
 
+private theorem with_slack {v B : ℝ} {p : Prop}
+    (k : ∀ ε : ℝ, 0 < ε → B = v + 40 * ε → p) (h : v < B) : p :=
+  k ((B-v)/40) (by linarith) (by ring)
+
+private def credit (x ε : ℝ) := max 0 (min (1/40:ℝ) x - ε)
+
+private theorem credit_gap (x ε : ℝ) (ep : 0 < ε) :
+    let y := credit x ε
+    (y = 0 ∨ (0 < y ∧ y < 1 ∧ y < x)) ∧
+    Retained.deficit 40 y ≤ Retained.deficit 40 x + 40 * ε := by
+  intro y
+  have h : min (1/40:ℝ) x - ε ≤ y := le_max_right _ _
+  constructor
+  · rcases (le_max_left (0:ℝ) (min (1/40:ℝ) x - ε)).eq_or_lt with z | hp
+    · exact Or.inl z.symm
+    refine Or.inr ⟨hp,?_⟩
+    have pos := (lt_max_iff.mp hp).resolve_left (lt_irrefl _)
+    unfold y credit
+    rw [max_eq_right pos.le]
+    constructor <;> linarith [min_le_left (1/40:ℝ) x,min_le_right (1/40:ℝ) x]
+  unfold Retained.deficit
+  apply max_le (add_nonneg (le_max_left _ _) (by positivity))
+  rcases le_total (1/40:ℝ) x with h₁ | h₂
+  · rw [min_eq_left h₁] at h
+    linarith only [h, le_max_left (0:ℝ) (1-40*x)]
+  rw [min_eq_right h₂] at h
+  linarith only [h, le_max_right (0:ℝ) (1-40*x)]
+
+private theorem singleton_mean {δ : Type} [Fintype δ] (h : δ) (A : δ → Prop) (no : ¬ A h) :
+    (mean fun d => if id d = h then (if A d then (1:ℝ) else 0) else 0) ≤
+      (mean fun d => if id d = h then (1:ℝ) / 2^148 else 0) := by
+  apply mean_mono
+  intro d
+  simp only [id_eq]
+  split
+  next e => subst d; simp only [no,↓reduceIte]; positivity
+  exact le_rfl
+
+private theorem above_singleton {X : Type} {o : Option X} {x : X}
+    (hx : o = some x) (v : X → ℝ) (t : ℝ) (hp : 0 < t ∧ t < 1 ∧ t < v x) :
+    ¬ ∃ y, o = some y ∧ v y ≤ t := by
+  rintro ⟨y,hy,le⟩
+  rw [hx] at hy
+  cases hy
+  exact hp.2.2.not_ge le
+
+private theorem singleton_credit (f : Coefficients) (r : Query) (covered : History → Prop)
+    (h : History) (x : Vector) (hx : outcome f r h = some x) (t : ℝ)
+    (ht : t = 0 ∨ (0 < t ∧ t < 1 ∧ t < 1 - grouped halves x)) :
+    t = 0 ∨ eligible id h f r covered t := by
+  rcases ht with z | ok
+  · exact Or.inl z
+  refine Or.inr (eligible_of_quantile id h f r covered t ok.1.le ok.2.1 ?_)
+  have no : ¬low f r covered t h := fun hl =>
+    above_singleton hx (fun y => 1 - grouped halves y) t ok hl.2
+  exact singleton_mean h (low f r covered t) no
+
+private theorem equation_four_of_exact_lt (f : Coefficients) (r : Query)
+    (covered : History → Prop) (B : ℝ) :
+    (mean fun d => if covered d then 0 else paid exactShift (outcome f r d)) < B →
+    ∃ u : History → ℝ, (∀ h, u h = 0 ∨ eligible id h f r covered (u h)) ∧
+      (mean fun d => if covered d then 0 else
+        paid (fun _ => Retained.deficit 40 (u d)) (outcome f r d)) ≤ B := by
+  let _ : Nonempty History := ⟨(zeroCoins.1, zeroCoins.2.1, zeroAttempt 0, zeroAttempt 1, zeroAttempt 2)⟩
+  let a := fun d => if covered d then 0 else paid exactShift (outcome f r d)
+  apply with_slack
+  intro ε ep eq
+  let gain := fun x => credit (1 - grouped halves x) ε
+  let u := fun d => paid gain (outcome f r d)
+  refine ⟨u,?_,?_⟩
+  · intro h
+    cases hx : outcome f r h with
+    | none => exact Or.inl (by simp only [u,hx,paid])
+    | some x =>
+      have e : u h = gain x := by simp only [u,hx,paid]
+      rw [e]
+      exact singleton_credit f r covered h x hx (credit (1 - grouped halves x) ε)
+        (credit_gap (1 - grouped halves x) ε ep).1
+  change B = mean a + 40 * ε at eq
+  refine le_trans ?_ eq.ge
+  rw [← mean_const (α := History) (40 * ε), ← mean_add]
+  apply mean_mono
+  intro d
+  unfold a u
+  split
+  · exact le_add_of_nonneg_right (by positivity)
+  cases hx : outcome f r d with
+  | none => simp only [paid]; exact le_add_of_nonneg_right (by positivity)
+  | some x =>
+    simp only [paid, exact_shift_eq zeroCoins.1 zeroCoins.2.1 x,
+      responsePrice, groupedPrice, Retained.deficit]
+    exact (credit_gap (1 - grouped halves x) ε ep).2
+
+private theorem scalar_gap {x u : ℝ} (hx : 0 ≤ x) (small : x ≤ u) (hu : 0 < u) :
+    Retained.deficit 40 x ≤ Retained.deficit 40 u + (1/2)*((2*u-x)/u) := by
+  unfold Retained.deficit
+  have h : 0 ≤ 2*u-x := by linarith
+  refine max_le (add_nonneg (le_max_left _ _) (by positivity)) ?_
+  rw [← mul_div_assoc, ← sub_le_iff_le_add', le_div_iff₀ hu]
+  have h₁ := mul_le_mul_of_nonneg_right (le_max_right (0:ℝ) (1-40*u)) hu.le
+  have h₂ := mul_le_mul_of_nonneg_right (le_max_left (0:ℝ) (1-40*u)) hu.le
+  rcases le_total u (1/40:ℝ) with low | high
+  · nlinarith only [h₁, mul_le_mul_of_nonneg_left low (sub_nonneg.mpr small),hx]
+  nlinarith only [h₂, mul_le_mul_of_nonneg_left high hx,hx]
+
+private theorem paid_gap (o : Option Vector) (u : ℝ) (cov l : Prop)
+    (ok : l ↔ ¬cov ∧ ∃ x, o = some x ∧ 1 - grouped halves x ≤ u) :
+    (if cov then 0 else paid exactShift o) ≤
+      (if cov then 0 else paid (fun _ => Retained.deficit 40 u) o) +
+      (1/2) * (if 0 < u then
+        if l then
+          paid (fun y => (2*u - (1 - grouped halves y)) / u) o
+        else 0
+      else 0) := by
+  by_cases co : cov
+  · simp [ok,co]
+  cases o with
+  | none => simp [ok,co, paid]
+  | some x =>
+    have he : l ↔ 1 - grouped halves x ≤ u := by
+      constructor
+      · intro hl
+        obtain ⟨_,y,hy,h⟩ := ok.mp hl
+        cases hy
+        exact h
+      intro h
+      exact ok.mpr ⟨co,x,rfl,h⟩
+    simp only [co, he, ↓reduceIte, paid, exact_shift_eq zeroCoins.1 zeroCoins.2.1 x,
+      responsePrice, groupedPrice]
+    have hx := sub_nonneg.mpr ((grouped_bounds halves zeroCoins.1 zeroCoins.2.1 x).2.trans
+      (min_le_left _ _))
+    by_cases small : 1 - grouped halves x ≤ u
+    · by_cases hp : 0 < u
+      · simpa only [hp,small,↓reduceIte] using scalar_gap hx small hp
+      have e := le_antisymm small ((le_of_not_gt hp).trans hx)
+      simp only [hp, ↓reduceIte, e, mul_zero, add_zero, le_refl]
+    have z : Retained.deficit 40 (1 - grouped halves x) ≤ Retained.deficit 40 (u) :=
+      max_le_max le_rfl (by linarith only [small])
+    simp only [small, ↓reduceIte, ite_self, mul_zero, add_zero]
+    exact z
+
+private theorem exact_of_equation_four {ξ : Type} [Fintype ξ] (part : History → ξ)
+    (f : Coefficients) (r : Query) (covered : History → Prop) (u : ξ → ℝ)
+    (test : ∀ h, u h = 0 ∨ eligible part h f r covered (u h))
+    (earlier : (mean fun d => if covered d then 0 else
+      paid (fun _ => Retained.deficit 40 (u (part d))) (outcome f r d)) ≤
+        2.45 / 2^136) :
+    (mean fun d => if covered d then 0 else paid exactShift (outcome f r d)) ≤
+      2.45 / 2^136 + 1 / 2^148 := by
+  let _ : Nonempty History := ⟨(zeroCoins.1, zeroCoins.2.1, zeroAttempt 0, zeroAttempt 1, zeroAttempt 2)⟩
+  let a := fun d => if covered d then 0 else paid exactShift (outcome f r d)
+  let b := fun d => if covered d then 0 else
+    paid (fun _ => Retained.deficit 40 (u (part d))) (outcome f r d)
+  have one (h : ξ) : cellMean part h a ≤
+      cellMean part h b + cellMean part h (fun _ => 1 / 2^148) := by
+    let c := fun d => if 0 < u h then tailWeight f r covered (u h) d else 0
+    have budget : (1/2) * cellMean part h c ≤ cellMean part h (fun _ => 1 / 2^148) := by
+      by_cases hp : 0 < u h
+      · have ok := (test h).resolve_left hp.ne'
+        have z := quantile_of_eligible part h f r covered _ hp ok
+        simp only [c, hp, ↓reduceIte]
+        linarith only [z]
+      simp only [c,hp,↓reduceIte]
+      unfold cellMean
+      rw [← mean_scale]
+      apply mean_mono
+      intro d
+      split <;> norm_num
+    refine le_trans ?_ (add_le_add le_rfl budget)
+    unfold cellMean
+    rw [← mean_scale, ← mean_add]
+    apply mean_mono
+    intro d
+    by_cases hd : part d = h
+    · simp only [hd, ↓reduceIte, a,b,c,tailWeight]
+      exact paid_gap (outcome f r d) (u h) (covered d) (low f r covered (u h) d) Iff.rfl
+    simp [hd]
+  have total (v : History → ℝ) : (∑ h, cellMean part h v) = mean v := by
+    unfold cellMean
+    rw [sum_mean]
+    simp
+  have all := sum_le_sum (s := univ) fun h _ => one h
+  rw [sum_add_distrib, total, total, total, mean_const] at all
+  exact all.trans (add_le_add earlier le_rfl)
+
+#print axioms exact_of_equation_four
+#print axioms equation_four_of_exact_lt
 #print axioms event_entropy
 #print axioms equation_two_of_two_entropy_bounds
 #print axioms Entropy.mask_entropy_iff

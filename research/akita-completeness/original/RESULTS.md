@@ -172,12 +172,19 @@ must pay at least 136 − log₂ 2.45 bits in relative entropy plus mean
 negative log₂ deficit. [The scoped Lean check](diagnostics/EntropyScope.lean.in)
 connects the two entropy bounds to (2).
 
-Three refinements of a single stock slice have the same ranks and
-one-word marginals. Their probabilities of the same forced unit
-price event exceed 2⁻¹⁴⁷, lie below 2⁻¹⁴⁸ and equal zero,
-respectively. The refinements themselves are extremely rare. A bound
-on the earlier distribution of low conditional savings for arbitrary
-requests is still missing. No retained estimate has been discharged.
+The sharper weighted test caps zero-saving mass at 2⁻¹⁴⁸ on
+each part with positive credit. Four refinements of one stock
+slice have identical ranks and individual word distributions.
+One has a forced zero-saving event just 0.0000115% above the
+reserve. The weighted test excludes positive credit there.
+Each refinement has extremely small prior mass.
+
+Let J be the original mean grouped price, zero off uncovered fresh
+passes, and B = 2.45 · 2⁻¹³⁶. With arbitrary analysis refinements, J < B
+suffices for (4). Any eligible solution needs J ≤ B + 2⁻¹⁴⁸.
+This brackets the threshold within 0.01%. The remaining problem is
+to bound J uniformly in the request, including the earlier mass
+of rank-deficient paths. No retained estimate has been discharged.
 
 ```sh
 python3 -B replay.py /tmp/akita-l3-entropy --section entropy_rank --section entropy_measure

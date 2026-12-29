@@ -48,12 +48,21 @@ def _rank_five(work):
     cert = dense.directions(work)
     rng = random.Random(387)
     target = [rng.randrange(Q) for _ in range(38400)]
+    near = [7 * 256] * 4 + [14 * 256]
     shifted = [256 * n for n in (7, 7, 7, 11, 14)]
     for i in selected:
         target[i] = words[0]
-    for shifts, expected in [([0] * 5, 15**5), (shifted, 2048), ([0] * 4 + [1], 0)]:
+    for shifts, expected in [
+        ([0] * 5, 15**5),
+        (near, 4096),
+        (shifted, 2048),
+        ([0] * 4 + [1], 0),
+    ]:
         count = prod(sum((w + c) % Q in words for w in words) for c in shifts)
         assert count == expected
+        if count == 4096:
+            ratio = F(count * 2**148, Q**5)
+            assert 1 < ratio < 1 + F(116, 10**9)
         if count == 2048:
             mass = F(count, Q**5)
             assert F(1, 2**149) < mass < F(1, 2**148)
