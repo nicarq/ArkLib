@@ -1,0 +1,13 @@
+{
+  "namespace": "AkitaOriginal.Stock",
+  "goal": "Challenge",
+  "proof": "solution",
+  "sources": {
+    "Challenge.lean": "dc847f330764a6fbbb5004fe9d96f86d9a0447abea76567488dcd85a55fc4673",
+    "StockSampler.lean": "3162613457fa22474b60621ee4e3934e61ec85ffa398d9645547e35381b61235",
+    "StockSource.lean": "ffba2ef44a9e896e7b93e8cec8e0fb7950a79bf12b6040f65be3ade0f468fcb8",
+    "StockFold.lean": "1e06582a20b97c7cc71bde1a5fcda3a85733dbfcd9b3804ad1b6d065edbb0f49",
+    "Roots.lean": "3d43a2197dc6e99c5ffa557a94957faf0d5983b9deb9ce40a275600fa5d28bf0",
+    "../witness/input/fp32_dense.aks": "aacc57cdf587d2b8ef34673291e7fbfa98fc08eddaccec267e761e3e0a2d981b"
+  }
+}
