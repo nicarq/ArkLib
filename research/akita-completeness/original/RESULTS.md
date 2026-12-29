@@ -133,6 +133,27 @@ python3 -B replay.py /tmp/akita-l3-fractional --jobs 3 \
   --section fractional --section response_test --section event_test
 ```
 
+## Response profiles and joint image constraints
+
+[The profile calculation](diagnostics/profile.md) averages a selected
+response histogram at each rotation before bounding the last six masks.
+It uses sets of jointly independent affine readings, allowing dependence
+between sets. Constants keep their actual values. Three finite tables
+on the paired-maximum example qualify for .037 credit at full rank,
+.030 with balanced half rank and .017 with balanced quarter rank.
+
+[Overflow.equation_two_of_tables](OverflowLaw.lean) is conditional.
+After the certified image exceptions it suffices to bound the mean
+deficit of the average table credit on earlier uncovered parts by
+2.45 × 2⁻¹³⁶. This is [equation (3)](diagnostics/profile.md). Even on
+the example the tables establish no lower bound of the required size
+on their frequency under the uniform law. Equation (2) and every
+remaining field of Retained.Estimates are still open.
+
+```sh
+python3 -B replay.py /tmp/akita-l3-profile --section response_profile
+```
+
 ## Earlier grouped and shift checks
 
 Run the following in this directory with a fresh output path.

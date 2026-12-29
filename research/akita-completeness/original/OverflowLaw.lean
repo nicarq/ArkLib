@@ -974,6 +974,20 @@ private theorem paired_mean (e : Half ≃ Half) (x : Vector) (w : Half → ℝ) 
   rw [mean_scale, mean_add, ← mean_reindex e (selectedCount x w i)]
   ring
 
+private theorem count_profile {κ : Type} [Fintype κ] (e : Half ≃ Half)
+    (x : Vector) (w : Half → ℝ) (c m : ℕ → κ → ℝ) (φ : ℕ → κ → Half → ℝ)
+    (hc : ∀ i ∈ range (512 * 128), ∀ k, 0 ≤ c i k)
+    (shape : ∀ i ∈ range (512 * 128), ∀ b,
+      pairedCount e x w i b ≤ ∑ k, c i k * φ i k b)
+    (moment : ∀ i ∈ range (512 * 128), ∀ k, mean (φ i k) ≤ m i k) :
+    (∑ i ∈ range (512 * 128), mean (selectedCount x w i)) ≤ profileCost c m := by
+  refine sum_le_sum fun i hi => ?_
+  rw [← paired_mean e]
+  refine (mean_mono (shape i hi)).trans ?_
+  rw [← sum_mean univ (fun k b => c i k * φ i k b)]
+  simp only [mean_scale]
+  exact sum_le_sum fun k _ => mul_le_mul_of_nonneg_left (moment i hi k) (hc i hi k)
+
 private theorem profile_bound {κ : Type} [Fintype κ] (e : Half ≃ Half)
     (x : Vector) (w : Half → ℝ) (c m : ℕ → κ → ℝ) (φ : ℕ → κ → Half → ℝ)
     (hw : ∀ a, 0 ≤ w a ∧ w a ≤ 1)
@@ -982,13 +996,8 @@ private theorem profile_bound {κ : Type} [Fintype κ] (e : Half ≃ Half)
       pairedCount e x w i b ≤ ∑ k, c i k * φ i k b)
     (moment : ∀ i ∈ range (512 * 128), ∀ k, mean (φ i k) ≤ m i k) :
     mean w - profileCost c m ≤ 1 - grouped halves x := by
-  refine le_trans (sub_le_sub_left ?_ _) (selected_saving x w hw)
-  refine sum_le_sum fun i hi => ?_
-  rw [← paired_mean e]
-  refine (mean_mono (shape i hi)).trans ?_
-  rw [← sum_mean univ (fun k b => c i k * φ i k b)]
-  simp only [mean_scale]
-  exact sum_le_sum fun k _ => mul_le_mul_of_nonneg_left (moment i hi k) (hc i hi k)
+  exact (sub_le_sub_left (count_profile e x w c m φ hc shape moment) _).trans
+    (selected_saving x w hw)
 
 private theorem split_profile {τ : Type} [Fintype τ] [Nonempty τ]
     (x : Vector) (g : ℝ) (prices : τ → ℝ)
@@ -1032,6 +1041,93 @@ private theorem equation_two_of_profiles {τ κ : Type} [Fintype τ] [Nonempty �
     exact le_trans (sub_le_sub_left (allocation d x h he) _)
       (profile_bound e x (w d) (c d) (m d) (φ d) (hw d) (hc d)
         (shape d x h he) (moment d x h he))
+
+private def occupancy {ι β : Type} [Fintype ι] [Fintype β] (t : ι → β) (a : β) :=
+  mean fun i => if t i = a then (Fintype.card β : ℝ) else 0
+
+private theorem occupancy_mean {ι β : Type} [Fintype ι] [Nonempty ι]
+    [Fintype β] [Nonempty β] [DecidableEq ι] (a : β) :
+    (mean fun t : ι → β => occupancy t a) = 1 := by
+  let v := fun a : β => mean fun t : ι → β => occupancy t a
+  have eq (b : β) : v b = v a := by
+    let e := Equiv.swap a b
+    have iff (x : β) : e x = b ↔ x = a := by
+      rw [show b = e a from (Equiv.swap_apply_left a b).symm, e.apply_eq_iff_eq]
+    unfold v
+    rw [mean_reindex (Equiv.arrowCongr (Equiv.refl ι) e)]
+    apply congrArg mean
+    funext t
+    unfold occupancy
+    apply congrArg mean
+    funext i
+    change (if e (t i) = b then _ else _) = _
+    simp only [iff]
+  have total : (∑ b, v b) = (Fintype.card β : ℝ) := by
+    unfold v occupancy
+    rw [sum_mean]
+    simp only [sum_mean, sum_ite_eq, mem_univ, ↓reduceIte, mean_const]
+  simp only [eq, sum_const, card_univ, nsmul_eq_mul] at total
+  have pos : (Fintype.card β : ℝ) ≠ 0 := by exact_mod_cast Fintype.card_ne_zero
+  exact mul_left_cancel₀ pos (total.trans (mul_one _).symm)
+
+private theorem occupancy_bound {ι β : Type} [Fintype ι] [Nonempty ι]
+    [Fintype β] [Nonempty β] [DecidableEq ι] (w : (ι → β) → β → ℝ)
+    (h : ∀ t a, 0 ≤ w t a ∧ w t a ≤ occupancy t a) (a : β) :
+    0 ≤ mean (fun t => w t a) ∧ mean (fun t => w t a) ≤ 1 := by
+  exact ⟨(mean_const (α := ι → β) 0).ge.trans (mean_mono fun t => (h t a).1),
+    (mean_mono fun t => (h t a).2).trans_eq (occupancy_mean a)⟩
+
+private theorem batch_saving {τ : Type} [Fintype τ]
+    (x : Vector) (w : τ → Half → ℝ)
+    (hw : ∀ a, 0 ≤ mean (fun t => w t a) ∧ mean (fun t => w t a) ≤ 1) :
+    (mean fun t => mean (w t) - ∑ i ∈ range (512 * 128), mean (selectedCount x (w t) i))
+      ≤ 1 - grouped halves x := by
+  have h := selected_saving x (fun a => mean fun t => w t a) hw
+  simp only [selected_total, ← mean_sub] at h ⊢
+  rw [commute]
+  simpa only [mean_sub, mul_comm _ (conditional halves x _), mean_scale] using h
+
+private theorem table_credit {τ : Type} [Fintype τ]
+    (x : Vector) (w : τ → Half → ℝ) (credit loss : τ → ℝ)
+    (hw : ∀ a, 0 ≤ mean (fun t => w t a) ∧ mean (fun t => w t a) ≤ 1)
+    (hl : ∀ t, 0 ≤ loss t)
+    (lower : ∀ t, credit t - loss t ≤
+      mean (w t) - ∑ i ∈ range (512 * 128), mean (selectedCount x (w t) i)) :
+    exactShift x ≤ Retained.deficit 40 (mean credit) + 40 * mean loss := by
+  have hs := (mean_mono lower).trans (batch_saving x w hw)
+  rw [mean_sub] at hs
+  have hn : 0 ≤ mean loss := sum_nonneg fun i _ =>
+    mul_nonneg (by positivity) (hl i)
+  rw [exact_shift_eq zeroCoins.1 zeroCoins.2.1]
+  unfold responsePrice groupedPrice Retained.deficit
+  exact max_le (add_nonneg (le_max_left _ _) (mul_nonneg (by norm_num) hn))
+    (by linarith only [hs, le_max_right (0:ℝ) (1 - 40 * mean credit)])
+
+private theorem equation_two_of_tables {τ : Type} [Fintype τ]
+    (f : Coefficients) (r : Query) (covered : History → Prop)
+    (w : History → τ → Half → ℝ) (credit loss : History → τ → ℝ)
+    (hw : ∀ d a, 0 ≤ mean (fun t => w d t a) ∧ mean (fun t => w d t a) ≤ 1)
+    (hl : ∀ d t, 0 ≤ loss d t)
+    (lower : ∀ d x, ¬ covered d → outcome f r d = some x → ∀ t,
+      credit d t - loss d t ≤ mean (w d t) -
+        ∑ i ∈ range (512 * 128), mean (selectedCount x (w d t) i))
+    (earlier : (mean fun d => if covered d then 0 else
+      paid (fun _ => Retained.deficit 40 (mean (credit d))) (outcome f r d)) ≤
+        2.45 / 2^136)
+    (affine : (mean fun d => if covered d then 0 else
+      paid (fun _ => 40 * mean (loss d)) (outcome f r d)) ≤ 1 / 2^144) :
+    (mean fun d => if covered d then 0 else paid exactShift (outcome f r d)) ≤
+      2.4542 / 2^136 := by
+  have h := add_le_add earlier affine
+  rw [← mean_add] at h
+  refine le_trans (mean_mono ?_) (h.trans (by norm_num))
+  intro d
+  by_cases hc : covered d
+  · simp [hc]
+  simp only [hc, ↓reduceIte]
+  cases he : outcome f r d with
+  | none => simp [paid]
+  | some x => exact table_credit x (w d) (credit d) (loss d) (hw d) (hl d) (lower d x hc he)
 
 private theorem equation_one_remainder (f : Coefficients) (r : Query)
     (covered : History → Prop) (cost : Fin 64 → History → ℝ)

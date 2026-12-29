@@ -126,3 +126,126 @@ The derivation removes a separate hypothesis on the law of unrevealed
 image values given h. It gives no uniform bound on the distribution
 of Hᵢ or of usable independent sets in the earlier folds. L4–L6 and
 the original first-passing law have not changed.
+
+## Which finite tables can pay for the true mask law?
+
+For analysis take the uniform law over **all** ordered tables γ of N
+first halves. For each entry aᵢ give equal mass to aᵢ and its sign
+reverse. The density at a relative to the original uniform law is
+
+    Ωγ(a) = |Half|/(2N) ∑ᵢ (1{aᵢ = a} + 1{−aᵢ = a}).
+
+The mean of this density is exactly one at every a. Indeed each slot
+is uniform and sign reversal is a permutation. Any deletions or
+fractional selections, even after seeing the entire table and setup,
+give weights 0 ≤ Wγ(a) ≤ Ωγ(a), hence Eγ Wγ(a) ≤ 1. A single table
+can have density much larger than one. Its saving by itself gives no
+such lower bound on U. [Overflow.occupancy_mean and
+occupancy_bound](../OverflowLaw.lean) check the unsymmetrized identity
+and domination. Apply the identity at a and −a to obtain the paired
+version.
+
+Choose a credit sγ in [0,.037] on h. Give zero credit and use Wγ = 0
+when no certificate is available. For a proposed positive credit run
+the profile calculation using the table law with its selected entries.
+The paired count calculation is linear in the weights and needs no
+upper bound on the individual density. Accept the credit only if the
+conditional probability that **any** allocated cost exceeds g−sγ is
+at most 2⁻¹⁴⁸. Outside this exception keep the selected weights. On the
+exception delete the table and set loss ℓγ = sγ. Else set ℓγ = 0.
+Then on every completed history
+
+    sγ − ℓγ ≤ E_a Wγ(a)(1−M(a)),
+    D ≤ (1 − 40 Eγ sγ)₊ + 40 Eγ ℓγ.
+
+The second inequality follows by averaging the first before clipping.
+[Overflow.batch_saving, table_credit and equation_two_of_tables](../OverflowLaw.lean)
+prove this transfer and the final addition under their stated
+hypotheses. The conditional mean of the loss term including its factor
+40 is at most 40 · .037 · 2⁻¹⁴⁸ ≤ 2⁻¹⁴⁴ by the eligibility rule.
+The earlier parts have total mass at most one. This leaves exactly
+one sufficient earlier estimate, for each original input and query,
+
+    E_h [S 1{uncovered} (1 − 40 Eγ sγ(h))₊] ≤ 2.45 · 2⁻¹³⁶.    (3)
+
+Here h includes the fresh L2 mask and point. S is the product of fresh
+pass indicators. The choice of credit precedes the remaining image
+readings. No history is removed on a failed test. The two allowances
+sum to 2.45390625 · 2⁻¹³⁶, within (2). In particular .030 credit on
+five sixths of the tables or .037 on 25/37 suffices to give zero
+earlier charge on h. A small fraction of poor tables need not be
+priced at unit cost. This removes the need to certify a uniform
+histogram over all first masks or to prove a 136-bit tail over tables.
+It does **not** bound the mass of earlier parts with inadequate mean
+credit. That is a sufficient obstruction for this approach, without
+implying that the true price is positive on those parts.
+
+## Reproducible calculation on the paired-maximum obstruction
+
+Run `python3 -B replay.py /tmp/akita-l3-profile --section response_profile`
+from the original directory using a fresh destination. Use the
+[earlier affine slice and modified L2 mask](fractional.md), at the
+zero L2 point. The lift leaves 38,400 jointly free image words.
+The full-rank calculation integrates all of them. To test rank loss,
+partition the words into t equal sets so each set contains 32n/t
+single and 96n/t double letters for each group of eight columns,
+with n = 4 in columns 80 through 239 and 5 elsewhere. Any joint law
+uniform on each set suffices. For example match corresponding indices
+across the sets and fix arbitrary differences from the first set.
+This gives rank 38,400/t, including perfectly repeated words at zero
+differences. These refinements are examples constructed on the free
+slice. The calculation does not assert that every rank of the same
+size admits this partition. Rank zero below fixes the seeded lift.
+
+* [The table generator](response_profile.cpp) uses eight streams of
+  mt19937_64 with seeds seed through seed+7. It reranks each support.
+  Each table has N = 262,144 entries before adding the opposite signs.
+  Select P ≤ 5/8 using [the response predictor](fractional.md).
+  Predictor accuracy has no role in the inequality.
+* For each coordinate the histogram of selected magnitudes yields
+  integer 4N Hᵢ(s). Check the counting formula exhaustively for single
+  letters 0 through 559 and shifts 0 through 528, including zero and
+  both asymmetric boundaries. Check every selected magnitude is in
+  range. At s = 529 impose the full selected mass. Monotonicity then
+  covers larger shifts. A floating point fit proposes eight nonnegative
+  coefficients through degree 14. Round in units 1/(4N · 2²⁸) = 2⁻⁴⁸.
+  Evaluate by integer Horner steps rounding down, repair the constant
+  by the maximum shortfall and recheck every inequality. Only then
+  sum the coefficients over rotations.
+* [The numerical bound](response_profile.py) uses the exact recurrence
+  with common denominator (500 · 65536)⁷. In this balanced partition
+  the allocated energy equals the fixed bound plus t times the
+  selected square sum. Use the [integer digit counts](shift_budget.md)
+  for each column, rounding the square sum up to the end of its
+  16-wide bin. Omit bins of mass below 2⁻¹⁷⁰ and add the exact sum
+  of all omitted probabilities. Round each column cost up to an
+  integer Aⱼ in units 2⁻²². For L = 1+1/k bound the exception by
+
+      t (2³²/q)^(38400/t) [∑ⱼ omittedⱼ +
+        ∏ⱼ E_grid(1{keptⱼ} L^Aⱼ) / L^floor((g−sγ)2²²)].
+
+  This is Markov on the retained grid and a union bound elsewhere.
+  Powers and products in the numerator round up at 208 fractional
+  bits. The denominator rounds down. For rank zero use the actual
+  image energies and still cap the compression bits. All calculations
+  here concern the fixed tables only.
+
+Each tail entry b means an upper bound of 2⁻ᵇ at the stated credit.
+The last column is a lower bound on the table saving, before any cap.
+
+| Seed | Selected | t=1, k=256, .037 | t=2, k=512, .030 | t=4, k=768, .025 | t=4, k=768, .017 | Seeded rank zero |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 7142 | 34361 | 158 | 154 | 94 | 156 | .052788 |
+| 20260 | 34408 | 158 | 152 | 92 | 155 | .052645 |
+| 97170 | 34416 | 158 | 153 | 93 | 155 | .052739 |
+
+At quarter rank the test pays .017 and is inconclusive at .025.
+Even universal .017 credit alone would leave .32 in (3). Conversely
+the full and half rank rates would suffice at the fractions given
+above. Three deterministic tables do not establish either fraction.
+The previous bound for the paired maximum concerned the true mask
+law. No comparison of their optimal true savings follows from this
+table. To proceed, bound the mean credit over masks on earlier parts
+of nonnegligible mass, retaining their actual joint constraints where
+a balanced partition is too expensive. Further seeded successes alone
+cannot prove (3).
