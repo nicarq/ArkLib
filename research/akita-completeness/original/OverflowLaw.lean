@@ -137,9 +137,9 @@ private theorem average_family {α β : Type} [Fintype α] [Fintype β]
   rw [mean_scale, commute cost] at bound
   linarith only [bound, freq, pos]
 
-theorem uniform_obstruction {β : Type} [Fintype β] [Nonempty β] (t : β → Tape)
+private theorem of_family {β : Type} [Fintype β] [Nonempty β] (t : β → Tape)
     (r : Query) (p : Points) (x : Vector) (unit : ℝ) (pos : 0 < unit)
-    (family : Attempt 2 → Prop)
+    (family : Attempt 2 → Prop) [DecidablePred family]
     (freq : 520338 * unit ≤ mean fun a => if family a then 1 else 0)
     (part : Vector → ℝ) (cap : ∀ y, part y ≤ 9472)
     (sub : ∀ u v y, part y ≤ intensity u v y)
@@ -172,6 +172,57 @@ theorem uniform_obstruction {β : Type} [Fintype β] [Nonempty β] (t : β → T
   change 10 * unit < mean fun b => mean fun a => cost a b
   exact average_family unit pos cost
     (fun a => if family a then 1 else 0) freq h
+
+private theorem row_mass {ι α : Type} [Fintype ι] [DecidableEq ι] [Fintype α]
+    [Nonempty α] [DecidableEq α] (i : ι) (s : Finset α) :
+    (mean fun a : ι → α => if a i ∈ s then (1:ℝ) else 0) =
+      s.card * (Fintype.card α : ℝ)⁻¹ := by
+  have h := EarlyRows.uE_eval i (fun x => if x ∈ s then (1:ℝ) else 0)
+  rw [mean, ← mul_sum, ← div_eq_inv_mul, ← EarlyRows.uE, h, EarlyRows.uE]
+  rw [← sum_filter, show univ.filter (fun x => x ∈ s) = s by ext; simp]
+  simp [div_eq_mul_inv]
+
+def selected (J : Finset ℕ) (x : Vector) : ℝ :=
+  mean fun a : Attempt 3 =>
+    match masks a with
+    | none => 0
+    | some m => ((J ∩ bad (response three x m)).card : ℝ)
+
+private theorem selected_cap (J : Finset ℕ) (x : Vector) :
+    selected J x ≤ J.card := by
+  refine le_trans ?_ (mean_const (α := Attempt 3) (J.card : ℝ)).le
+  apply mean_mono
+  intro a
+  obtain ⟨m,h⟩ := sampled a
+  rw [h]
+  exact Nat.cast_le.mpr (card_le_card inter_subset_left)
+
+private theorem selected_le (J : Finset ℕ) (u : Tape) (p : Points) (x : Vector) :
+    selected J x ≤ intensity u p x := by
+  apply mean_mono
+  intro a
+  obtain ⟨m,h⟩ := sampled a
+  rw [count,h]
+  exact Nat.cast_le.mpr (card_le_card inter_subset_right)
+
+theorem uniform_obstruction {β : Type} [Fintype β] [Nonempty β] (t : β → Tape)
+    (r : Query) (p : Points) (x : Vector)
+    (s : Finset (Fin (2 ^ bits 2))) (size : s.card = 520338)
+    (J : Finset ℕ) (width : J.card = 9472)
+    (moment : ∀ a : Attempt 2, a ⟨25,by decide⟩ ∈ s → 6/5 ≤ mean fun b =>
+      paid (fun m => selected J (next (t b) (level 2) (point r p 2) x m)) (trial x a)) :
+    5 / (2:ℝ)^128 < mean fun b => freshStep r 2 price (t b) p x := by
+  let unit := (Fintype.card (Fin (2 ^ bits 2)) : ℝ)⁻¹
+  have pos : 0 < unit := inv_pos.mpr (Nat.cast_pos.mpr Fintype.card_pos)
+  have freq := row_mass (⟨25,by decide⟩ : Fin (drawCount 2)) s
+  rw [size, Nat.cast_ofNat] at freq
+  have eq : 5 / (2:ℝ)^128 = 10 * unit := by norm_num [unit, bits]
+  rw [eq]
+  have cap : ∀ y, selected J y ≤ 9472 := by
+    intro y
+    simpa only [width, Nat.cast_ofNat] using selected_cap J y
+  exact of_family t r p x unit pos (fun a => a ⟨25,by decide⟩ ∈ s)
+    freq.ge (selected J) cap (selected_le J) moment
 
 variable {α β : Type} [Fintype α] [Fintype β]
 
@@ -232,6 +283,41 @@ theorem third_of_grouped [Nonempty α] [Nonempty β] (e : α × β ≃ Attempt 3
   exact mean_mono fun u => mean_mono fun p =>
     fresh_mono r 0 (fresh_mono r 1 (fresh_mono r 2
       (fun t v x => (grouped_price_bounds e t v x).1))) u p (native f)
+
+variable {γ : Type} [Fintype γ] [Nonempty γ]
+
+def predictedPrice (e : α × β ≃ Attempt 3) (clip : Vector → α → γ → Prop) :
+    OutputTest := fun _ _ x =>
+  let upper := mean fun a => mean fun c => mean fun b =>
+    if clip x a c then (1:ℝ) else count x (e (a,b))
+  Retained.deficit 40 (1 - min 1 upper)
+
+theorem grouped_le_predicted [Nonempty α] [Nonempty β] (e : α × β ≃ Attempt 3)
+    (clip : Vector → α → γ → Prop) (u : Tape) (p : Points) (x : Vector) :
+    groupedPrice e u p x ≤ predictedPrice e clip u p x := by
+  apply max_le_max le_rfl
+  apply sub_le_sub_left
+  apply mul_le_mul_of_nonneg_left _ (by norm_num)
+  apply sub_le_sub_left
+  refine le_min ((grouped_bounds e u p x).2.trans (min_le_left _ _)) ?_
+  apply mean_mono
+  intro a
+  conv_lhs => rw [← mean_const (α := γ) (min _ _)]
+  apply mean_mono
+  intro c
+  by_cases h : clip x a c
+  · simp only [h, ↓reduceIte, mean_const]
+    exact min_le_left _ _
+  simp only [h, ↓reduceIte]
+  exact min_le_right _ _
+
+theorem firstThree_predicted [Nonempty α] [Nonempty β] (e : α × β ≃ Attempt 3)
+    (clip : Vector → α → γ → Prop) (f : Coefficients) (r : Query) :
+    firstThree f r (groupedPrice e) ≤ firstThree f r (predictedPrice e clip) := by
+  rw [fresh_integral, fresh_integral]
+  exact mean_mono fun u => mean_mono fun p =>
+    fresh_mono r 0 (fresh_mono r 1 (fresh_mono r 2
+      (grouped_le_predicted e clip))) u p (native f)
 
 private abbrev Half := Fin 6 → Fin (2 ^ bits 3)
 

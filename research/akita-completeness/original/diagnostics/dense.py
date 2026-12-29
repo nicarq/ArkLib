@@ -2,6 +2,8 @@ import argparse
 import random
 import subprocess
 from array import array
+from itertools import combinations_with_replacement
+from itertools import product as cartesian
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -319,6 +321,34 @@ def proposals(work, n, groups):
                     )
 
 
+def held_out(counts, size, threshold):
+    total = 0
+    for k in range(0, len(counts), size):
+        group = counts[k : k + size]
+        s = sum(group)
+        total += sum(1 if s - v >= threshold else v for v in group)
+    return total
+
+
+def reduced_experiment():
+    for law in combinations_with_replacement((0, 1, 2, 7), 4):
+        for size in (2, 3, 4):
+            sample = list(cartesian(law, repeat=size))
+            sample_mass = size * len(sample)
+            rejects = sample_mass * (4 - law.count(0)) // 4
+            grouped = sample_mass * min(4, sum(law)) // 4
+            clipped = sum(min(size, sum(block)) for block in sample)
+            assert rejects <= clipped <= grouped
+            for threshold in (1, size - 1, 2 * (size - 1)):
+                predicted = sum(held_out(block, size, threshold) for block in sample)
+                assert grouped <= predicted
+                direct = sum(
+                    (1 if sum(block[:-1]) >= threshold else block[-1])
+                    for block in sample
+                )
+                assert predicted == size * direct
+
+
 def report(work, n, groups):
     counts = _read(work / "counts.i32", "i")
     assert len(counts) == n + 32 * groups
@@ -353,9 +383,18 @@ def report(work, n, groups):
                     for k in range(0, len(cell), size)
                 )
                 print("group", size, "clipped", clipped)
+                if size > 1:
+                    print(
+                        "held out",
+                        *[
+                            held_out(cell, size, t)
+                            for t in (1, size - 1, 2 * (size - 1))
+                        ],
+                    )
 
 
 def run(work, n, groups):
+    reduced_experiment()
     physical.build(
         physical.HERE.parent, work, Path(__file__).resolve().with_suffix(".cpp")
     )

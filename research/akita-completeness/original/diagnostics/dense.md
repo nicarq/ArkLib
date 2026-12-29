@@ -210,3 +210,95 @@ The empirical clipped mean is biased downward by concavity. Size 1 is
 just the rejection count. The direction of the difference favors fixing
 the response masks first. Only the population inequality is an upper
 bound. The size of the correction is still unknown for arbitrary X₃.
+
+### A bound with a separate evaluation draw
+
+At fixed x split the actual twelve 129-bit mask words into the first
+six a and the remaining six b. Both halves are independent under the
+fresh proposal law. Define
+
+    M(x,a) = Eᵦ N(x,a,b)
+    Q(x)   = Eₐ min(1,M(x,a))
+    D(x)   = (1−40(1−Q(x)))₊.
+
+[Overflow.grouped_bounds and grouped_price_bounds](../OverflowLaw.lean)
+prove, for any product reindexing of the attempt space,
+
+    1−p₃ ≤ Q ≤ min(1,λ),      (1−40p₃)₊ ≤ D ≤ U.
+
+Indeed, on each group the rejection indicator has mean at most one
+and at most M. The price is increasing in that upper bound. This step
+requires no rank assumption, independence between cells, or change to
+the first-passing table. The first six masks give `responsePrice`.
+
+Now let an independent auxiliary draw c decide, using only x,a,c,
+whether to charge 1 or N(x,a,b). For each a,c the mean over the fresh b
+is either 1 or M. Both dominate min(1,M). Thus the average of these
+charges is an upper bound on Q. It can be capped at 1 after averaging.
+[Overflow.grouped_le_predicted and firstThree_predicted](../OverflowLaw.lean)
+prove the comparisons at fixed x and after the three fresh passing
+indicators. The auxiliary draw is only an integration variable.
+
+[The check](dense.py) uses k−1 pilot suffix draws for c and charges 1 if
+their total count is at least k−1. Rotate which of the k draws is held
+out. The raw score is unbiased for the expectation of this rule because
+the chosen test draw is independent of its pilots given x,a. The k scores
+are dependent. Neither their realized average nor its positive part is a
+rigorous bound. As a reduced control the script enumerates all 35 unordered
+four-atom laws with counts drawn from {0,1,2,7}, with repetitions. For
+k=2,3,4 it checks both sides of the grouped bound and equality of the
+mean held-out score with the separately evaluated rule.
+
+Run `python3 -B diagnostics/dense.py --samples 4096 --groups 512`.
+The following scores have denominator 8,192 before capping. The three
+columns per split charge 1 at pilot totals of at least 1, k−1 or 2(k−1).
+All other pilots charge the count on the evaluation draw.
+
+| k | Response fixed, 1 | k−1 | 2(k−1) | Other half fixed, 1 | k−1 | 2(k−1) |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2 | 5872 | 5872 | 5919 | 34030 | 34030 | 45868 |
+| 4 | 6381 | 5321 | 5698 | 13698 | 24214 | 35121 |
+| 8 | 7074 | 5183 | 5555 | 8427 | 16438 | 25876 |
+| 16 | 7649 | 5108 | 5480 | 8192 | 10934 | 17747 |
+
+The ungrouped totals are 59,886 and 61,090. At k=16 the ordinary clipped
+totals are 5,014 and 8,077. Only the response-first split shows substantial
+room below .975 in both diagnostics. This supports a direction for analysis
+without certifying even the fixed witness at that threshold.
+
+## Remaining unrestricted estimate
+
+[Overflow.uniform_obstruction](../OverflowLaw.lean) proves the transfer
+for a finite tape slice given a set of 520,338 words in row 25, a set
+of 9,472 coordinates and a lower bound of 6/5 on the selected mean
+for each such proposal, with the L2 pass indicator. It derives the
+frequency from the actual attempt type via `EarlyRows.uE_eval`, proves
+the cap and domination, and concludes a conditional price above
+5 × 2⁻¹²⁸. The slice, the two set constructions with their cardinalities
+and the selected mean calculation are written proofs with finite checks.
+They have not been instantiated in Lean.
+
+[Overflow.challenge_of_response](../OverflowLaw.lean) needs
+
+    ∀ f r, firstThree f r responsePrice ≤ 2.5792 × 2⁻¹³⁶
+
+plus precisely the other three fields in [Retained.Estimates](../RetainedBudget.lean).
+It eliminates any requirement to bound U, any admission cutoff and the
+maximum and third-exceedance hypotheses. It discharges none of the four
+fields. Directly proving the smaller true shortfall remains sufficient.
+
+For the next estimate, keep the average over earlier setup observations.
+Try first to bound the contribution from the response masks for which
+M is large. For the remaining groups, the cost is linear in individual
+tails with fixed response shifts. Equivalently choose a measurable rule H
+for charging one and bound
+
+    Pr[H | x] + ∑ᵢ Pr[overflow at i and H does not hold | x].
+
+An H based on the first six masks and separate pilot draws qualifies.
+The second term must retain the intersection. Replacing it by the full
+marginals loses the overlap gain. The unresolved quantity is the average
+of the resulting shortfall over all earlier passing prefixes for *each*
+fixed request, including prefixes where images have deficient rank.
+The slice calculation shows why proving the stronger marginal comparison
+on every prefix separately cannot resolve that quantity.

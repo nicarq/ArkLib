@@ -79,6 +79,13 @@ third field retains the average over the tape, which is essential for a
 proof using just these sums. Overlap between violations may also allow
 a smaller upper bound on their union.
 
+[The uniform-image example](diagnostics/dense.md) strengthens this
+obstruction. Even averaging over a full-rank conditional image law
+can leave a marginal charge above five times the entire budget. The
+remaining options include averaging the cost over earlier observations
+or bounding overlap before summing. [OverflowLaw](OverflowLaw.lean)
+formalizes the latter comparison for a product split of the L3 mask.
+
 ## The common rule for all folds
 
 Choose a nonnegative cap K before the current proposal table. It may depend on the request, stage, shared tape, points and current witness. The exact weight is split into

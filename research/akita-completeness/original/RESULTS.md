@@ -73,6 +73,39 @@ setup directions, coverage and scalar tails are written proofs with
 separate sampling experiment. A route using marginal tail bounds must
 still average over the setup or exploit overlap between violations.
 
+## What changes when all 300 images are uniform
+
+[The 54-block example](diagnostics/dense.md) rules out one more shortcut.
+Fixing certain linear observations through X₂ leaves **all 38,400 image
+words jointly uniform**. Every L2 proposal passes. On this conditional
+slice, even after averaging the remaining setup and all L2 masks, the
+price from summing exact coordinate tails exceeds five times 2⁻¹²⁸.
+This is a written proof with finite checks. The slice can be extremely
+rare. It gives no lower bound on the true shortfall. In Lean,
+[Overflow.uniform_obstruction](OverflowLaw.lean) checks the transfer
+given the two set sizes and the selected overflow moment hypothesis.
+
+**Recommendation.** Keep the [backward accounting](reachability.md).
+For a fresh L3 mask, condition on the six response rows a. Before
+averaging over a, cap the mean overflow count over the remaining rows
+at one. [Overflow.grouped_price_bounds](OverflowLaw.lean) proves that
+the resulting price lies between the true shortfall and the older
+marginal price for every input. It handles repeated overflows on the
+same proposal. The replay recorded 24,581 overflows on 2,269 rejected
+proposals out of 4,096. The measured advantage of the response-first
+order is experimental.
+
+[Overflow.challenge_of_response](OverflowLaw.lean) checks the conditional
+implication to the original statement. The missing L3 hypothesis is the
+uniform fresh bound for this grouped price, or directly for the smaller
+shortfall. No bound on the distribution of costly prefixes has been
+proved. The L4–L6 hypotheses are unchanged.
+
+```sh
+python3 -B replay.py /tmp/akita-images --section uniform_images
+python3 -B diagnostics/dense.py --samples 4096 --groups 512
+```
+
 ## What the rank-one inputs rule out
 
 * [Block 1022](universal/thirdfloor.md) gives a probability above 2⁻¹¹⁰
