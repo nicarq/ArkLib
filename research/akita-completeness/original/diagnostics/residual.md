@@ -137,3 +137,169 @@ test (1+x+y)⁴ to the mean of (1+2x)⁴ and (1+2y)⁴ using field
 representatives in [0,4]. This holds on every law. Replacing both
 readings by independent uniforms directly underestimates the test
 in 48 cases. Fixed readings have to stay in the known profile.
+
+## Why the coverage indicator cannot be discarded on every earlier part
+
+Here the primary profile is **exactly** the k = 0, one-group comparison
+above. In particular the clipping rule in (18) still assigns some
+energy to a grid even for a fixed image word. Use 224 for the bit
+ceiling wherever present. There is a reachable rank-zero observation
+through X₂ on which, over the actual fresh L₂ proposal,
+
+    E[1{passing} p(A(H)/D) | observation] > 1/256.              (22)
+
+This is a lower bound on the price **before coverage**. It is neither
+an estimate for all designs of A nor an unconditional lower bound
+violating (18). Its purpose is to distinguish an earlier-mass problem
+from a uniform conditional estimate.
+
+### A rank-zero exposure in the original folds
+
+Use [the fixed tape and point generator](physical.hpp) in
+[the replay](residual_tape.cpp) and the decoded masks from
+[the checker](residual_tape.py). For 0 ≤ r < 1024 let
+
+    b = 315 r mod 1024,
+    s = r for r < 640,    s = 640 + 5(r−640) otherwise.
+
+In native block b put the monomial X in big slot s. This comes
+from the one coefficient at 2048(512b + floor(s/5)) + 1 of
+value 128^(s mod 5) by [Stock.native](../StockSource.lean).
+The b form a permutation. The slots are distinct. At ordinary
+query zero the root opening vanishes since the monomial has
+offset one in the first group of 32 coefficients. Each root
+image is X times its slot in the negacyclic ring, hence reveals
+that entire slot. The root response also uses only the one
+source in each active slot. The driver combines these disjoint
+response blocks before computing the quotient and suffix.
+
+Retain the ordinary sequential observations through X₂, in
+particular the unrounded root images. For the given earlier
+proposals the first two response ranges are [−2,2] and
+[−350,413]. The first 640 big slots are known. They comprise
+exactly the 10 · 1024 · 128 scalar entries used in T₂. Thus every
+image reading has rank zero on this leaf. All actual image digits
+are known even before the fresh L₂ mask. Hold the L₂ endpoint
+as well. This leaves the original 30 independent 129-bit proposal
+words. The probability of this particular earlier observation
+is at most q^(−640·2048) from the root readings alone. We never
+charge a fresh allowance to each observation.
+
+### A lower estimate using all the L₂ proposals
+
+Let cⱼ be the fixed opening, bit ceiling and fixed image excess in
+column j. Let Rⱼ be the packed energy of its **two low and two
+middle response cells**, ignoring both high cells. Extend the low
+and middle digits to all integer responses by periodicity, including
+on failures. Thus 0 ≤ Rⱼ ≤ 57344, and on passage Hⱼ ≥ cⱼ + Rⱼ.
+The checker proves the two numerical conditions
+
+    E Rⱼ ≥ 19040 for every j,   Pr[L₂ fails] < 1/10000.        (23)
+
+The following gives the derivation from the integer checks.
+For a fixed rotation z of a response column use frequencies
+exp(2πihz/256). At one row and fixed support, averaging the 31
+independent signs multiplies the corresponding cosines. The
+absolute values for v and −v coincide, including at the negacyclic
+wrap. At frequencies h = 1,…,64 set
+
+    m = dist(hv,128ℤ),
+    d(v) = floor(65536 m²/(3321+m²))/65536.
+
+The absolute cosine is at most 1−d(v). Indeed
+cos θ ≤ exp(−θ²/2) on [0,π/2], by integrating tan θ ≥ θ
+and taking the endpoint by continuity. Use π > 3.1415 and
+exp(x) ≥ 1+x at θ = πm/128.
+
+The initial colex segment of length 2⁹⁸ decomposes by the largest
+chosen taps. The first three cylinders have optional (n,k)
+equal to (126,31), (122,30), (121,29). This follows by successively
+subtracting binom(n,k) in [unrank](../StockSampler.lean).
+Let η be the remaining fraction, less than 1/800. In each
+cylinder discard the forced factors in absolute value.
+For nonnegative entries the mean product on k distinct sites
+is at most the kth power of their mean. This follows by
+pairwise averaging, which increases the elementary symmetric
+sum at fixed total. At least 121 sites remain and k/n ≥ 29/121.
+For any rotation let b be 29/121 times the sum of the smallest
+121 values of d in the row. The row characteristic has modulus
+at most
+
+    min(1, η + 1/(1+b+b²/2+b³/6)).
+
+This follows from (1−x)^k ≤ exp(−kx). The checker rounds these
+bounds and each successive multiplication **up** at scale 2⁴⁰.
+For every column, multiplying the 30 bounds gives at most .0052
+at h = 1 and 10⁻⁸ at h = 2,…,64. These estimates also apply at
+frequencies congruent to ±h modulo 128.
+
+At h = 128 the signs do not help. At least 27 rows in every
+column have at least eight odd and eight even entries each.
+In any of the first three cylinders fix an optional pair of
+opposite parity. Supports selecting exactly one of that pair
+cancel in pairs, giving an absolute bound
+1−2k(n−k)/(n(n−1)) < .64. Including η, the full frequency costs
+at most .65²⁷.
+
+Each digit square has mean 43/2 over a full period and every
+normalized Fourier coefficient has modulus at most 43/2 by
+the triangle inequality. The low square has nonzero modes
+only at multiples of 16. The middle square uses the whole
+period. Thus the two expected squares, even at different source
+columns, sum to at least
+
+    43 − (43/2) (4 · .0052 + (252+16) · 10⁻⁸ + 2 · .65²⁷).
+
+There are 448 weight units in each pair of like planes.
+This proves the first bound in (23) with room to spare, without
+independence of the low and middle digits. For the second, the
+sum over rows of their 31 largest squares is at most 84126 at
+every column. Conditional on the support use cosh x ≤ exp(x²/2)
+termwise and the exponential Markov inequality. A violation
+requires magnitude at least 1912. The resulting union bound
+2¹⁸ exp(−1912²/(2·84126)) < 1/10000 is checked by lower Taylor
+sums for the exponential.
+
+### Simultaneous lower bound for all primary rates
+
+For each column choose a nonnegative slope sⱼ. For each t let
+
+    dⱼₜ = min_r (Vⱼ(r)−50sⱼr) + max_l (50sⱼl−u bⱼ(l)).
+
+Use all 0 ≤ r ≤ 1600 + max l. The checker confirms
+cⱼ+57344 ≤ 80000. Substituting r = ceil((cⱼ+Rⱼ)/50)+l shows
+Fⱼₜ(ceil(Hⱼ/50)) ≥ sⱼ(cⱼ+Rⱼ) + dⱼₜ on passes. After taking
+the minimum over **all** rates this gives A(H) ≥ Y, where
+
+    Y = min_t (uK + ∑ⱼ (dⱼₜ+sⱼcⱼ)) + ∑ⱼ sⱼRⱼ.
+
+The common slopes matter. Taking a separate expectation before
+the rate minimum would have the wrong direction. The checker
+chooses slopes by rounding a difference of F at rate 96 near
+the nominal energy cⱼ + 19264. This affects only sharpness.
+For the replay, the intercept is −1113204798228 and ∑sⱼ is
+85435000. Hence E Y ≥ 513477601772 and Y ≤ U = 3785979841772.
+
+Since U ≥ D, on a pass p(A/D) ≥ (Y−T)/(U−T). The right side
+is always at most one. Taking expectations and subtracting the
+failure allowance in (23) gives (22). In particular
+
+    1/256 < E[1{passing, uncovered} p(A/D) | observation]
+            + Pr[passing, covered | observation].              (24)
+
+The recorded third proposal passes with range [−742,779].
+Its A equals 566365259946, above D. Its direct numerator using
+actual images and the bit ceilings is 74067819281, below T.
+It qualifies for a zero charge if the original coverage test
+uses the known image values. The example therefore cannot
+justify a lower bound on the uncovered price.
+
+[The Lean check](EntropyScope.lean.in) proves `residual_majorant`
+for the deterministic second comparison and
+`equation_eighteen_of_residual` for (21) implying the original
+strict bill in (18), given the score calibration and comparison.
+`tape_coverage` verifies (24) given the numerical mean, upper
+bound, comparison on uncovered passes and failure bound. The
+stock replay, spectral calculation, affine arguments and integer
+table tests are written deductions and numerical checks outside
+Lean. Neither (18) nor (21) has been established without hypotheses.

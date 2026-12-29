@@ -839,6 +839,128 @@ private theorem equation_eight_of_joint {H : Type} [Fintype H]
   obtain ⟨keep,small⟩ := not_or.mp ok
   exact cap d x keep (fun i => lt_of_not_ge fun bad => small ⟨i,bad⟩) co hx
 
+private theorem residual_majorant {J : Type} [Fintype J] (F Y L : J → ℝ)
+    (u v K A : ℝ) (hv : 0 ≤ v)
+    (cost : A ≤ u + ∑ j, F j)
+    (one : ∀ j, F j - v * Y j ≤ L j)
+    (limit : (∑ j, Y j) ≤ K) :
+    A ≤ u + v * K + ∑ j, L j := by
+  have h := sum_le_sum (s := univ) fun j _ => one j
+  rw [sum_sub_distrib, ← mul_sum] at h
+  linarith only [h, cost, mul_le_mul_of_nonneg_left limit hv]
+
+private theorem price_step {a b z ε : ℝ}
+    (hz : 0 ≤ z) (hε : 0 < ε) (step : ε*z < 1 → a ≤ b) :
+    profilePrice a ≤ profilePrice b + ε*z := by
+  by_cases paid : ε*z < 1
+  · refine le_add_of_le_of_nonneg ?_ (mul_nonneg hε.le hz)
+    unfold profilePrice
+    have h := step paid
+    gcongr
+  · unfold profilePrice
+    exact (min_le_left _ _).trans ((le_of_not_gt paid).trans
+      (le_add_of_nonneg_left (le_min zero_le_one (le_max_left _ _))))
+
+private theorem residual_step (f : Coefficients) (r : Query) (covered : History → Prop)
+    (a b z : History → ℝ) {ε : ℝ} (hε : 0 < ε) (pos : ∀ d, 0 ≤ z d)
+    (step : ∀ d x, ¬covered d → outcome f r d = some x → ε * z d < 1 → a d ≤ b d) :
+    ∀ d, profileBill f r covered a d ≤ profileBill f r covered b d + ε*z d := by
+  intro d
+  have nonneg := mul_nonneg hε.le (pos d)
+  unfold profileBill
+  by_cases co : covered d
+  · simpa only [co, ↓reduceIte, zero_add] using nonneg
+  simp only [co, ↓reduceIte]
+  cases e : outcome f r d with
+  | none => simpa only [paid, zero_add] using nonneg
+  | some x => exact price_step (pos d) hε (step d x co e)
+
+private theorem residual_average {D : Type} [Fintype D] {ε B : ℝ}
+    (p q z : D → ℝ) (hε : 0 ≤ ε)
+    (one : ∀ d, p d ≤ q d + ε * z d) (cal : mean z ≤ 1)
+    (budget : belowBudget q (B - ε)) : belowBudget p B := by
+  have h := mean_mono one
+  rw [mean_add, mean_scale] at h
+  unfold belowBudget at *
+  have e := mul_le_mul_of_nonneg_left cal hε
+  linarith only [h, budget, e]
+
+private theorem residual_bound {H : Type} [Fintype H] {B ε : ℝ} (h : 0 < ε)
+    (f : Coefficients) (r : Query) (covered : History → Prop)
+    (a b z predictor : History → ℝ) (tag : History → H)
+    (pos : ∀ d, 0 ≤ z d)
+    (next : ∀ h, cellMean tag h z ≤ cellMean tag h predictor)
+    (initial : mean predictor ≤ 1)
+    (step : ∀ d x, ¬covered d → outcome f r d = some x → ε*z d < 1 → a d ≤ b d)
+    (budget : belowBudget (profileBill f r covered b) (B - ε)) :
+    belowBudget (profileBill f r covered a) B := by
+  have hstep := residual_step f r covered a b z h pos step
+  have hs := score_transfer tag z predictor next initial
+  exact residual_average _ _ z h.le hstep hs budget
+
+private def residualCut : ℝ := 1 / 2^168
+
+private theorem residualCut_pos : 0 < residualCut := by unfold residualCut; positivity
+
+attribute [local irreducible] residualCut
+
+private theorem equation_eighteen_of_residual {H : Type} [Fintype H]
+    (f : Coefficients) (r : Query) (covered : History → Prop)
+    (a b z predictor : History → ℝ) (tag : History → H)
+    (pos : ∀ d, 0 ≤ z d)
+    (next : ∀ h, cellMean tag h z ≤ cellMean tag h predictor)
+    (initial : mean predictor ≤ 1)
+    (step : ∀ d x, ¬covered d → outcome f r d = some x → residualCut*z d < 1 → a d ≤ b d)
+    (budget : belowBudget (profileBill f r covered b) (2.45 / 2^136 - 1 / 2^160 - residualCut)) :
+    belowBudget (profileBill f r covered a) (2.45 / 2^136 - 1 / 2^160) := by
+  exact residual_bound (B := 2.45 / 2^136 - 1 / 2^160) residualCut_pos f r covered
+    a b z predictor tag pos next initial step budget
+
+private theorem charge_line {a y u : ℝ} (hu : 1 ≤ u) (top : y ≤ u) (use : y ≤ a) :
+    y ≤ 39/40 + (u-39/40)*profilePrice a := by
+  unfold profilePrice
+  rcases le_total 1 (max 0 (40*a-39)) with h | h
+  · rw [min_eq_left h, mul_one]
+    linarith only [top]
+  rw [min_eq_right h]
+  have m := mul_le_mul_of_nonneg_right (show (1:ℝ)/40 ≤ u-39/40 by linarith only [hu])
+    (le_max_left (0:ℝ) (40*a-39))
+  linarith only [m, use, le_max_right (0:ℝ) (40*a-39)]
+
+private theorem price_or_coverage {D : Type} [Fintype D] [Nonempty D]
+    (pass co : D → Prop) (a y : D → ℝ) (u : ℝ) (hu : 1 ≤ u)
+    (top : ∀ d, y d ≤ u) (on : ∀ d, pass d → ¬co d → y d ≤ a d) :
+    mean y ≤ 39/40 + (u-39/40) *
+      ((mean fun d => if pass d ∧ ¬co d then profilePrice (a d) else 0) +
+       (mean fun d => if pass d ∧ co d then (1:ℝ) else 0) +
+       (mean fun d => if pass d then (0:ℝ) else 1)) := by
+  rw [← mean_add, ← mean_add, ← mean_scale, ← mean_const (α := D) (39/40), ← mean_add]
+  simp only [mean_const]
+  apply mean_mono
+  intro d
+  by_cases hp : pass d
+  · by_cases hc : co d
+    · simp [hp,hc]
+      linarith only [top d]
+    · simpa only [hp,hc,not_false_eq_true,and_self,true_and,↓reduceIte,add_zero] using
+        charge_line hu (top d) (on d hp hc)
+  · simp [hp]
+    linarith only [top d]
+
+private theorem tape_coverage {D : Type} [Fintype D] [Nonempty D]
+    (pass co : D → Prop) (a y : D → ℝ)
+    (top : ∀ d, y d ≤ 3785979841772/512000000000)
+    (on : ∀ d, pass d → ¬co d → y d ≤ a d)
+    (lower : 513477601772/512000000000 ≤ mean y)
+    (miss : (mean fun d => if pass d then (0:ℝ) else 1) ≤ 1/10000) :
+    1/256 < (mean fun d => if pass d ∧ ¬co d then profilePrice (a d) else 0) +
+      (mean fun d => if pass d ∧ co d then (1:ℝ) else 0) := by
+  have h := price_or_coverage pass co a y (3785979841772/512000000000) (by norm_num) top on
+  linarith only [h,lower,miss]
+
+#print axioms tape_coverage
+#print axioms residual_majorant
+#print axioms equation_eighteen_of_residual
 #print axioms path_count
 #print axioms carry_identity
 #print axioms carry_letter

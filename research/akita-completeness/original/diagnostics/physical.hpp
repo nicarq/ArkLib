@@ -105,7 +105,13 @@ template <class T>
 Product product(const vector<T> &x, int d, int cols, int row,
                 const vector<int> &slots) {
   assert(x.size() == slots.size() * d);
-  assert(x.size() <= size_t(numeric_limits<I>::max() / (2 * 1300 * Q)));
+  const U limit = U(numeric_limits<I>::max()) / (2 * Q);
+  U mass = 0;
+  for (I v : x) {
+    assert(-1300 <= v && v <= 1300);
+    mass += abs(v);
+    assert(mass <= limit);
+  }
   Words a(2 * d, 0);
   for (size_t c = 0; c < slots.size(); ++c) {
     assert(0 <= slots[c] && slots[c] < cols);
@@ -117,7 +123,6 @@ Product product(const vector<T> &x, int d, int cols, int row,
       if (!v)
         continue;
       live = true;
-      assert(abs(v) <= 1300);
       for (int k = 0; k < d; ++k)
         a[i + k] += v * u[start + k];
     }
