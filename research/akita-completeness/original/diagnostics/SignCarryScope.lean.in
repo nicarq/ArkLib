@@ -1,0 +1,55 @@
+namespace AkitaOriginal.Stock.Overflow
+
+private theorem sign_carry_digits (y low mid high : ℤ)
+    (decomp : y = low + 16 * mid + 256 * high)
+    (lo : -8 ≤ low) (lo' : low ≤ 7) (mi : -8 ≤ mid) (mi' : mid ≤ 7) :
+    (y + 8) % 16 - 8 = low ∧ (y + 136) / 16 % 16 - 8 = mid ∧
+    y % 4 = low % 4 ∧ ∀ z : ℤ, (y - z) % 256 = (low + 16 * mid - z) % 256 := by
+  refine ⟨by omega, by omega, by omega, ?_⟩
+  intro z
+  omega
+
+set_option exponentiation.threshold 400 in
+private theorem sign_pair {D : Type} [Fintype D] [Nonempty D]
+    (p : D → ℝ) (a : ℝ) (bad : a ≤ 1 / 2^177 + mean p)
+    (pairs : (mean fun x => p x ^ 2) ≤ (1 / 2^172) * mean p + 1 / 2^350) :
+    a ≤ 1 / 2^177 + (1 / 2^172 + 1 / 2^175) := by
+  refine bad.trans (add_le_add_right (offset_collision p _ _ (by norm_num) (by norm_num) ?_) _)
+  exact pairs.trans (le_of_eq (by norm_num))
+
+private theorem sign_label {D Z : Type} [Fintype D] [Fintype Z]
+    (f : D → ℝ) (label : D → Z) (q : Z → ℝ) (c p : ℝ)
+    (hc : 0 ≤ c) (hp : 0 ≤ p) (hq : ∀ z, 0 ≤ q z) (total : ∑ z, q z ≤ 1)
+    (cap : ∀ z, (mean fun d => if label d = z then (1:ℝ) else 0) ≤ p)
+    (point : ∀ d, f d ≤ c * q (label d)) (pay : c * p ≤ 1 / 2^152) :
+    mean f ≤ 1 / 2^152 := by
+  have h := mean_mono point
+  rw [mean_scale] at h
+  refine h.trans ((mul_le_mul_of_nonneg_left ?_ hc).trans pay)
+  have m := sum_le_sum (s := univ) fun z _ => mul_le_mul_of_nonneg_left (cap z) (hq z)
+  simp_rw [← mean_scale] at m
+  rw [sum_mean, ← sum_mul] at m
+  have u := m.trans ((mul_le_mul_of_nonneg_right total hp).trans (one_mul p).le)
+  simpa [mul_ite] using u
+
+set_option maxRecDepth 16384 in
+private theorem sign_debit {D : Type} [Fintype D]
+    (charge paid rest : D → ℝ) (gate : Fin 9 → D → ℝ)
+    (upper : ∀ d, charge d ≤ paid d + (512 * 511) * (∑ i, gate i d) + rest d)
+    (labels : mean paid ≤ 1 / 2^152)
+    (groups : ∀ i, mean (gate i) ≤ 1 / 2^177 + (1 / 2^172 + 1 / 2^175))
+    (last : mean rest < 4061 / 2^150) :
+    mean charge < 2031 / 2^149 := by
+  have h := mean_mono upper
+  rw [mean_add, mean_add, mean_scale, ← sum_mean] at h
+  have g := sum_le_sum (s := univ) fun i _ => groups i
+  rw [sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul] at g
+  norm_num only [Nat.cast_ofNat] at g
+  linarith only [h, g, labels, last]
+
+#print axioms sign_carry_digits
+#print axioms sign_pair
+#print axioms sign_label
+#print axioms sign_debit
+
+end AkitaOriginal.Stock.Overflow
