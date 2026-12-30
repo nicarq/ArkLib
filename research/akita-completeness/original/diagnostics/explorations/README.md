@@ -16,3 +16,6 @@ The last column records what the method eliminates or why it stops. Written dedu
 | 2 | [04](04.md) | Limit | Even optimal single linear Cantelli pays at least 1/1025 on nonempty events. |
 | 2 | [05](05.md) | Conditional | Walsh levels plus total variance control a price miss with a rigorous remainder. |
 | 2 | [06](06.md) | Payment | List packing prices excess over the eighth nearby charge at less than 2⁻¹⁵⁰. The nearby charge remains. |
+| 3 | [07](07.md) | Relaxation | Closing a cycle changes the price despite identical 155-column marginals for unconstrained coefficients. |
+| 3 | [08](08.md) | Payment | Matched conditional increments cost at most 2044/2¹⁵⁰. Unmatched hits need a prior bound. |
+| 3 | [09](09.md) | Payment | Vanishing minors pay for small rank with large local image dimensions, leaving the other ranks. |
