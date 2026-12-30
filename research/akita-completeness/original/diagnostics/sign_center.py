@@ -10,14 +10,13 @@ from shift_budget import _prices
 
 assert __debug__
 
-_SCALE = 1000**31
 _MEAN = 23196
 _CHARGE = 8400
 _CEILING = 17920
 
 
-def _atoms(u):
-    k = 31 - u
+def _atoms(u, taps):
+    k = taps - u
     for a in range(u + 1):
         for b in range(k + 1):
             multiplicity = comb(u, a) * comb(k, b) * 2**b
@@ -27,12 +26,12 @@ def _atoms(u):
     yield (2**k - 1) * 2**u, 8 * 708**u * 1000**k
 
 
-def _moment(u, rate):
-    den = _SCALE * rate.denominator
-    count = 2 ** (62 - u)
+def _moment(u, rate, taps=31):
+    den = 1000**taps * rate.denominator
+    count = 2 ** (2 * taps - u)
     total = count * den
     used = 0
-    for n, value in _atoms(u):
+    for n, value in _atoms(u, taps):
         q, r = divmod(value * rate.numerator, den)
         total += n * (((den + r) << q) - den)
         used += n

@@ -48,3 +48,31 @@ On every retained edge the [existing allowance](sign_score.md#a-common-constrain
 The expectation on the remaining histories still needs a bound. The argument excludes incompatible demands, including across different sign continuations, but many continuations of one edge may make the same small demand. The grid loss above can be reserved by targeting (4056−1/32)/2¹⁵⁰ on the remainder. All charges stay before first-passing selection. Coverage, q₀, the separate (33) estimate, later stages and proof size are unchanged.
 
 Run `python3 -B diagnostics/survivor_mean.py` from original. It checks all pairs of radix digits, 4096 reduced tap triples, five candidate rates and all scalar high values using symmetry. The grid argument is a written deduction.
+
+## Pairing the two low positions of one column
+
+The two low positions are t = 171j mod 512 and t+512. **One donor at each can suffice.** Choose before setup, given points and a passing root proposal. Use any of the following comparisons for two donor products.
+
+* For two indices in [65,109) containing complete active packets use [dualpair](../universal/dualpair.md). Opposite positions have indices differing by 4 modulo 8. In the range 1 through 43 such gaps are never divisible by 11. Within a group the positive gap is a multiple of eight at most 40, again admissible.
+* For one such late row and one nonzero fixed row below 65 use the [early and late proof](../universal/orbits.md). Its span count uses a fixed earlier row and a complete packet. The same-residue condition there is for placement at one site. Neither the rank count nor integration uses equality of residues, so the argument applies across positions as well.
+* For two fixed rows below 65 use linear independence on each of the two field components. On each component the two linear functionals on the single uniform setup are surjective together. These are sufficient comparisons only. No rank is imposed on other rows or the remaining image.
+
+Define eⱼ using the **actual** two low excesses. For one predetermined pair across positions the two packed cells are dominated jointly by independent digit grids with factor below 1.001, after the common exceptions. Fix both supports before integration. Even a repeated mask row causes no problem. Each site bound averages just its own donor signs, and each input variable is in one donor cell. Thus the same two Hölder steps with n = 2 and 31 taps at rate 211/128 give
+
+    eⱼ ≤ 6762                                            except for mass < 2⁻¹⁷⁸.
+
+An alternative uses one predetermined pair **within** each available group of positions. Keep both cosine products in the conditional mean. The two rows here are distinct, so the factors multiply. There are 62 taps at a site and at most 30 complete packed pairs among them. Each input coefficient is still tapped exactly 31 times. Thus the Hölder loads 62 and 124 stay the same. Use n ≤ 128, replace 31 by 62 in the site moments and in the parity count, and take rate 413/128. This gives
+
+    ∑ over the group (Dₜ − 4928)₊ ≤ 3358                  except for mass < 2⁻¹⁷⁴.
+
+These are marginal uses of the joint law. No probabilities of different groups are multiplied. Include one comparison per column and one per group, wherever available. Include also all single-grid costs above. Their combined exceptional mass is below
+
+    2⁻¹⁶⁸ + 65·44·2⁻⁴⁰⁹⁵⁸ + 2⁻³²⁰ + 229·2⁻¹⁸¹ + 512·2⁻¹⁷⁸ + 9·2⁻¹⁷⁴ < 2⁻¹⁶⁷.
+
+The first term is common to all late pairs. Selection is before setup, so no union over root proposals or query points is needed. Intersecting the good events keeps the nonnegative bounds valid. This charges less than 2 units of 2⁻¹⁵⁰ in E K, including the previous 1/32 allowance.
+
+Call a column covered if it has a comparison across its two positions or within both their groups. Then eⱼ ≤ 6762. Every edge with two covered endpoints starts at least **406** below 58302. Its sign path must have A(h) > 406 at each prescribed tilt. This discharges the high-start alternative on these endpoints. For all other columns retain the assigned grid bounds, including 9408 for each unassigned cell. In particular neither a missing donor nor a zero row is discarded from the average.
+
+Counting native blocks i with [16768+11i,16768+11(i+1)) inside a late row gives 112, 123, 134, 134, 134, 112, 112, 112 blocks by residue modulo eight. At least 913 active blocks leave fewer than 112 inactive. Hence each residue has an eligible late donor and every column has the comparison across positions. This sufficient count allows rank one. The test itself also applies below that count.
+
+The remaining target is E[K on the intersection of good events] ≤ 4054/2¹⁵⁰, with every uncovered edge included. Even covered edges can gain 406 on a sign path. Bounding their frequency together with the actual offsets and gates remains open. The [private Lean checks](SurvivorMean.lean) prove the high square inequality for every integer, the weighted average given a reversing permutation and the raw second moment, the demand and gap arithmetic given the mean bounds, and the final addition given both mass estimates. They do not formalize the grid comparisons, the two Hölder steps or the remaining expectation. The checker above also tests the placement, rates and joint cost exactly.
