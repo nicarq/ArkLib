@@ -4,3 +4,6 @@ Start at `6a00f00fb`. Each [assignment](methods.tsv) concerns the actual fresh s
 
 | Batch | Note | Scope | Result and remaining obligation |
 |---|---|---|---|
+| 1 | [01](01.md) | Cap | Paired packed inputs bound the effect of a flip. The resulting allowance is too large for typical index ranges. |
+| 1 | [02](02.md) | Conditional | Ordered suffixes can share a sign by fractional weights. The conditional cumulants remain. |
+| 1 | [03](03.md) | Payment | Exact raw third differences force a cap on large low differences after a separate grid charge. |
