@@ -47,6 +47,55 @@ private theorem sign_debit {D : Type} [Fintype D]
   norm_num only [Nat.cast_ofNat] at g
   linarith only [h, g, labels, last]
 
+private theorem sign_square (b d k : ℤ) :
+    8 ∣ (b - 2*d - 16*k)^2 - (b^2 + 4*(1-b)*d) := by
+  obtain ⟨u, h⟩ : ∃ u : ℤ, d = 2*u ∨ d = 2*u+1 := by
+    exact ⟨d / 2, by omega⟩
+  rcases h with h | h
+  · refine ⟨32*k^2 - 4*k*(b-2*d) + u*(2*u-1), ?_⟩
+    rw [h]
+    ring
+  · refine ⟨32*k^2 - 4*k*(b-2*d) + u*(2*u+1), ?_⟩
+    rw [h]
+    ring
+
+private theorem sign_energy {I : Type} [Fintype I] (w b d k : I → ℤ) :
+    8 ∣ (∑ i, w i * (b i - 2*d i - 16*k i)^2) -
+      ((∑ i, w i * (b i)^2) + 4 * ∑ i, w i * (1-b i) * d i) := by
+  rw [mul_sum, ← sum_add_distrib, ← sum_sub_distrib]
+  apply dvd_sum
+  intro i _
+  convert dvd_mul_of_dvd_right (sign_square (b i) (d i) (k i)) (w i) using 1
+  ring
+
+private theorem sign_uniform {D Z : Type} [AddCommGroup D] [AddCommGroup Z]
+    [Fintype D] [Fintype Z] (f : D →+ Z) (onto : Function.Surjective f) (z : Z) :
+    (mean fun d => if f d = z then (1:ℝ) else 0) = 1 / Fintype.card Z := by
+  let hit : Z → D → ℝ := fun y d => if f d = y then 1 else 0
+  have eq (y : Z) : mean (hit y) = mean (hit z) := by
+    obtain ⟨a, ha⟩ := onto (y-z)
+    rw [mean, mean, ← mul_sum, ← mul_sum]
+    congr 1
+    rw [← Equiv.sum_comp (Equiv.addRight a) (hit y)]
+    apply sum_congr rfl
+    intro d _
+    have e : f (d+a) = y ↔ f d = z := by
+      rw [map_add, ha, add_comm]
+      exact ⟨fun h => add_left_cancel (h.trans (sub_add_cancel y z).symm),
+        fun h => by rw [h, sub_add_cancel]⟩
+    simp only [hit, Equiv.coe_addRight, e]
+  have total : (∑ y, mean (hit y)) = 1 := by
+    rw [sum_mean]
+    simp [hit, mean_const]
+  simp_rw [eq] at total
+  rw [sum_const, card_univ, nsmul_eq_mul] at total
+  exact (eq_div_iff (by positivity : (Fintype.card Z : ℝ) ≠ 0)).mpr
+    ((mul_comm _ _).trans total)
+
+#print axioms sign_square
+#print axioms sign_energy
+#print axioms sign_uniform
+
 #print axioms sign_carry_digits
 #print axioms sign_pair
 #print axioms sign_label
