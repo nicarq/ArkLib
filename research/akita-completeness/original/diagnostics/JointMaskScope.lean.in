@@ -323,6 +323,63 @@ private theorem factor_energy {I J X : Type} [Fintype I] [Fintype J]
     (fun j x y => w j * (square16 ((digit i j y).val + 16 - (digit i j x).val) : ℝ))
     (fun j => Factored.scale (w j) (hw j) (factor16 (digit i j)))) 2)
 
+private theorem paired_masks {X D A : Type}
+    [Fintype D] [Nonempty D] [Fintype A] [Nonempty A]
+    {K : X → X → ℝ} (h : Factored K) (x : D → A → X) (o : D → X)
+    (w : D → A → ℝ) (c : D → A → A → ℝ) (n : ℕ) (a k p g : ℝ)
+    (ha : 0 ≤ a) (hp : 0 < p) (hk : 0 ≤ k) (hg : 0 < g) (gap : g + k / p = a^2)
+    (b : ∀ d i, 0 ≤ w d i ∧ w d i ≤ 1) (hc : ∀ d i j, 0 ≤ c d i j)
+    (inside : ∀ d, (∀ i, w d i = 0) ∨ (K (o d) (o d) = 1 ∧
+      (∀ i, a * w d i ≤ w d i * K (x d i) (o d)) ∧
+      (∀ i j, c d i j ≤ K (x d i) (x d j)) ∧
+      (∀ i, (mean fun j => K (x d i) (x d j) - c d i j) ≤ k)))
+    (grid : (mean fun d => mean fun i => mean fun j => c d i j ^ (n+1)) < p^2 * g^(n+1)) :
+    (mean fun d => mean (w d)) < p := by
+  have square := conditional_square_estimate h x o w c n a k p g ha hp hk hg gap b hc inside grid
+  have line (d : D) : (2*p) * mean (w d) ≤ (mean (w d))^2 + p^2 := by
+    linarith only [sq_nonneg (mean (w d) - p)]
+  have y := mean_mono line
+  rw [mean_scale, mean_add, mean_const] at y
+  apply lt_of_mul_lt_mul_left _ (show 0 ≤ 2*p by positivity)
+  linarith only [square, y]
+
+private theorem source_test_limit {J : Type} [Fintype J] (v c charge : J → ℝ)
+    (u z T : ℝ) (pos : 0 ≤ u) (single : ∀ j, v j - u * charge j ≤ c j)
+    (bound : ∑ j, charge j ≤ z) (miss : T < ∑ j, v j) :
+    T < (∑ j, c j) + u * z := by
+  have h := sum_le_sum (s := univ) fun j _ => single j
+  rw [sum_sub_distrib, ← mul_sum] at h
+  linarith only [h,miss,mul_le_mul_of_nonneg_left bound pos]
+
+private theorem source_debit {D : Type} [Fintype D]
+    (needed use : D → Prop) (m bad : D → ℝ) (test : Fin 9 → D → ℝ)
+    (cap : ∀ d, m d ≤ 2^18) (hn : ∀ d, 0 ≤ bad d) (ht : ∀ i d, 0 ≤ test i d)
+    (force : ∀ d, needed d → use d → 1 ≤ bad d + ∑ i, test i d)
+    (earlier : mean bad ≤ 1/2^168 + 1/2^180)
+    (perGroup : ∀ i, mean (test i) ≤ 1/2^170) :
+    (mean fun d => if needed d then m d else 0) ≤
+      (mean fun d => if needed d ∧ ¬use d then m d else 0) + 1/2^148 := by
+  have one (d : D) : (if needed d then m d else 0) ≤
+      (if needed d ∧ ¬use d then m d else 0) + 2^18 * (bad d + ∑ i, test i d) := by
+    by_cases h : needed d ∧ use d
+    · simp only [h.1, h.2, not_true_eq_false, and_false, ↓reduceIte, zero_add]
+      exact (cap d).trans (le_mul_of_one_le_right (by norm_num) (force d h.1 h.2))
+    have same : needed d ∧ ¬use d ↔ needed d := by tauto
+    simp only [same]
+    exact le_add_of_nonneg_right (mul_nonneg (by norm_num) (add_nonneg (hn d)
+      (sum_nonneg fun i _ => ht i d)))
+  have h := mean_mono one
+  rw [mean_add, mean_scale, mean_add, ← sum_mean] at h
+  refine h.trans (add_le_add le_rfl ?_)
+  have bound := sum_le_sum (s := univ) fun i _ => perGroup i
+  rw [sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul] at bound
+  exact (mul_le_mul_of_nonneg_left (add_le_add earlier bound) (by norm_num :
+    (0:ℝ) ≤ 2^18)).trans (by norm_num)
+
+#print axioms paired_masks
+#print axioms source_test_limit
+#print axioms source_debit
+
 #print axioms factor_energy
 #print axioms conditional_square_estimate
 #print axioms full_price

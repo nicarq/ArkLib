@@ -124,13 +124,19 @@ def _ceiling(z, cap, u):
     return (value * 2000 + u * cap * den + 2000 * den - 1) // (2000 * den)
 
 
-def _measure(x, e, u, late=False):
-    assert len(x) == 30 * 1024 * 128 and len(e) == 5904
+def _offsets(e):
+    assert len(e) == 5904
     z = []
     for j in range(512):
         g = 224 * (80 <= j < 272) + sum(e[j + 3072 : 5712 : 512])
         y = sum(e[t] for t in range(j, 3072, 512) if t % 3)
         z.append((g + 49) // 50 + (y + 49) // 50)
+    return z
+
+
+def _measure(x, e, u, late=False):
+    assert len(x) == 30 * 1024 * 128
+    z = _offsets(e)
     edges, cap = _graph(x)
     if late:
         cap = sum((b - a) * _JOINT[b - a] for a, b in _GROUPS)

@@ -169,6 +169,7 @@ SECTIONS = {
         "diagnostics/joint_blocks",
         "diagnostics/joint_grid",
         "diagnostics/joint_masks",
+        "diagnostics/joint_sources",
     ],
     "mask_moment": [
         "diagnostics/mask_moment",

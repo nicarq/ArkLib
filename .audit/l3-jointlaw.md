@@ -90,3 +90,23 @@ of earlier mass available even when the final conditional law is
 fixed. The charge in (55) uses the maximum count on exceptions.
 It says nothing about how often the actual offsets and upper
 energies violate (56).
+
+## Two products per group without a rank assumption
+
+[The pair test](../research/akita-completeness/original/diagnostics/joint_sources.md)
+computes the cost of equal supports for both masks and the
+270th moment on the other draws. It works with either two late
+products at distinct phases, one fixed nonzero and one late,
+or two independent fixed multipliers. Counting only the first
+case gives a sufficient cutoff of 936 active blocks with no
+native rank requirement. (57) removes a part of (51) at cost
+at most 2⁻¹⁴⁸. Three new full fold replays expose certificate
+slack in the graph cap alone for every rate and verify the new
+bound in those same histories. The replay at native rank 640
+retains zero free rank at the image step. The observed direct
+prices are below the limit in all three cases. Neither their
+sampled values nor the improvement in the bound gives a prior
+estimate outside C₂. The 72 axiom reports and the separate
+frozen comparator and sweep passed after the three new private
+lemmas. The application to the original stochastic law is
+written and numerical.
