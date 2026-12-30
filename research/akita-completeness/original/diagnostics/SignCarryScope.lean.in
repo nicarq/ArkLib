@@ -271,4 +271,29 @@ private theorem sign_projection_limit {D L : Type} [Fintype D] [Fintype L] [None
 
 #print axioms sign_projection_limit
 
+private theorem sign_moment_floor {I D : Type} [Fintype I] [Fintype D]
+    (basis : I → D → ℝ) (coeff : I → ℝ) (target : D) (charge p weight : D → ℝ)
+    (cost : ∀ s, 0 ≤ charge s) (majorant : ∀ s, charge s ≤ p s)
+    (expand : ∀ s, p s = ∑ i, coeff i * basis i s)
+    (positive : ∀ s, 0 ≤ weight s)
+    (moments : ∀ i, ∑ s, weight s * basis i s = mean (basis i)) :
+    weight target * charge target ≤ mean p := by
+  have exactness (w : D → ℝ) :
+      ∑ s, w s * p s = ∑ i, coeff i * ∑ s, w s * basis i s := by
+    simp_rw [expand, mul_sum]
+    rw [sum_comm]
+    apply sum_congr rfl
+    intro i _
+    apply sum_congr rfl
+    intro s _
+    ring
+  have single := single_le_sum (f := fun s => weight s * p s)
+    (fun s _ => mul_nonneg (positive s) ((cost s).trans (majorant s))) (mem_univ target)
+  refine ((mul_le_mul_of_nonneg_left (majorant target) (positive target)).trans single).trans ?_
+  rw [exactness weight, mean, exactness (fun _ => (Fintype.card D : ℝ)⁻¹)]
+  simp_rw [moments, mean]
+  exact le_rfl
+
+#print axioms sign_moment_floor
+
 end AkitaOriginal.Stock.Overflow
