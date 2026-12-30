@@ -28,3 +28,6 @@ The last column records what the method eliminates or why it stops. Written dedu
 | 6 | [16](16.md) | Payment | Predictable carry lists cost little when the low map loses enough signs. |
 | 6 | [17](17.md) | Structural | The 128-word comparison rules out three isolated letters under the specified restriction except for a paid tail. |
 | 6 | [18](18.md) | Payment | Quadratic elimination gives a finite projected drift test at any positive tilt. |
+| 7 | [19](19.md) | Duality | Two label collisions give a sharp bound on low-rank mass if both moments are known. |
+| 7 | [20](20.md) | Identity | Sorted degree tails suffice within an ordered price list. The cost of summing the lists remains. |
+| 7 | [21](21.md) | Pruning | Joint digit hulls improve on separate digit maxima. The [stock lower bound](projection.md) still applies. |
