@@ -1,0 +1,60 @@
+namespace AkitaOriginal.Stock.Overflow
+attribute [local irreducible] mean pairCost pairAllowance
+
+private abbrev CreditBase := Tape × Points × Attempt 0
+
+private theorem credit_transfer (f : History → ℝ) (r : CreditBase → ℝ)
+    (w : CreditBase → Attempt 1 → ℝ) (p : ℝ)
+    (rn : ∀ z, 0 ≤ r z)
+    (cap : ∀ z, mean (w z) ≤ p)
+    (last : ∀ u a b c,
+      (mean fun t : Attempt 2 => f (u,a,b,c,t)) ≤ r (u,a,b) * w (u,a,b) c) :
+    mean f ≤ p * mean r := by
+  rw [← mean_scale]
+  simp only [History, CreditBase, mean_prod_left]
+  refine mean_mono fun u => mean_mono fun a => mean_mono fun b => ?_
+  have h := mean_mono fun c => last u a b c
+  rw [mean_scale] at h
+  exact h.trans ((mul_le_mul_of_nonneg_left (cap _) (rn _)).trans_eq (mul_comm _ _))
+
+private abbrev CreditSlot := Fin 9 × Fin 6
+
+private theorem credit_debit
+    (m rest bad : History → ℝ) (f : CreditSlot → History → ℝ)
+    (r : CreditSlot → CreditBase → ℝ) (w : CreditSlot → CreditBase → Attempt 1 → ℝ)
+    (p : CreditSlot → ℝ)
+    (rn : ∀ i z, 0 ≤ r i z) (cap : ∀ i z, mean (w i z) ≤ p i)
+    (last : ∀ i u a b c,
+      (mean fun t : Attempt 2 => f i (u,a,b,c,t)) ≤ r i (u,a,b) * w i (u,a,b) c)
+    (grid : ∀ i, p i * mean (r i) ≤ 1 / 2^169)
+    (earlier : mean bad ≤ 1 / 2^168 + 1 / 2^180)
+    (debit : ∀ d, m d ≤ rest d + 512 * 511 * (bad d + ∑ i, f i d)) :
+    mean m ≤ mean rest + 1 / 2^145 := by
+  have cost (i : CreditSlot) : mean (f i) ≤ 1 / 2^169 :=
+    (credit_transfer _ _ _ _ (rn i) (cap i) (last i)).trans (grid i)
+  have s := sum_le_sum (s := univ) fun i _ => cost i
+  rw [sum_const, card_univ, Fintype.card_prod, Fintype.card_fin, Fintype.card_fin,
+    nsmul_eq_mul] at s
+  have h := mean_mono debit
+  rw [mean_add, mean_scale, mean_add, ← sum_mean] at h
+  refine h.trans (add_le_add le_rfl ?_)
+  exact (mul_le_mul_of_nonneg_left (add_le_add earlier s)
+    (by norm_num : (0:ℝ) ≤ 512 * 511)).trans (by norm_num)
+
+set_option maxRecDepth 4096 in
+private theorem credit_count {J : Type} [Fintype J] (gate : History → Prop)
+    (edge : History → J → J → Prop) (R : History → J → ℕ) (m rest : History → ℝ)
+    (cover : ∀ d, gate d →
+      (∑ i, ∑ j, if edge d i j ∧ 58302 ≤ R d i + R d j then (1:ℝ) else 0) ≤ m d)
+    (paid : (mean fun d => if gate d then m d else 0) ≤ mean rest + 1 / 2^145)
+    (unpaid : mean rest + 1 / 2^145 < pairAllowance) :
+    pairCost (fun d i j => (gate d ∧ edge d i j) ∧ 58302 ≤ R d i + R d j) <
+      pairAllowance := by
+  apply counted_rows gate edge R m cover
+  exact lt_of_le_of_lt paid unpaid
+
+#print axioms credit_transfer
+#print axioms credit_debit
+#print axioms credit_count
+
+end AkitaOriginal.Stock.Overflow

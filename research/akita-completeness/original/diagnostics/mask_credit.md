@@ -134,3 +134,29 @@ the low load on these exclusions. It leaves the price misses and the
 remaining upper response energies, including the middle digits, on the
 true law. The separate (33) and every field of Retained.Estimates remain
 as before. These are written deductions and exact arithmetic checks.
+
+## Lean scope and audit
+
+[MaskCreditScope.lean.in](MaskCreditScope.lean.in) is included by
+`check.py` in the existing entropy check. On the original History,
+`credit_transfer` integrates a final proposal bound against a test
+of the first later proposal at fixed tape, points and root. For the
+H application take w to be the earlier credit indicator on good data,
+r the nonnegative sum over modes divided by the Markov denominator,
+and f the joint exceptional indicator. Set all three to zero where
+the comparison is unused. The unit and deterministic cases need
+no inverse of a zero probability. For the unused-row extension,
+average the earlier test over unused masks to define w.
+
+`credit_debit` combines the 54 tests given those conditional and grid
+bounds and the pointwise count debit. `credit_count` applies
+`counted_rows` to the residual estimate. After this debit it suffices
+to prove a strict residual mean below 127 / 2¹⁴⁵. No Lean proof of
+this last estimate or the stock Fourier, operator and numerical
+hypotheses is supplied. The incremental audit compared all prepared
+local inputs to the existing cache, rebuilt OverflowLaw and EntropyLaw,
+ran the frozen comparator, elaborated the combined scope with warnings
+as errors, and swept the original 125 modules. The comparator still
+reports the target open. All 107 scoped axiom reports used only
+propext, Classical.choice and Quot.sound. The separate sweep found
+no sorry or non-standard dependencies among 2854 declarations.
