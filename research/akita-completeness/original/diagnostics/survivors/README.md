@@ -48,3 +48,6 @@ The target is E[K] ≤ 4056/2¹⁵⁰ after the [score tests](../sign_score.md) 
 | 14 | [40](40.md) | Payment | Odd coefficients across mask rows force large sign movement at fixed earlier data. Sparse cells remain. |
 | 14 | [41](41.md) | Structure | Count exact native packet overlap thresholds. Uncertified residues stay in the average. |
 | 14 | [42](42.md) | Obstruction | Sparse setup bets must pay for extreme completions on the same coins. Their incidence is unknown. |
+| 15 | [43](43.md) | Conditional | A large edge probability constrains word biases. The hit need not bias any one word. |
+| 15 | [44](44.md) | Conditional | Price shifts separate the mixed second moment from two marginal terms. Their costs remain. |
+| 15 | [45](45.md) | Structure | Overlapping label projections bound compatible sign counts. The earlier multiplicities remain. |
