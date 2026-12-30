@@ -230,4 +230,45 @@ private theorem sign_list_price (r h : ℕ) (allowed :
 
 #print axioms sign_list_price
 
+set_option maxRecDepth 8192 in
+private theorem sign_projection_limit {D L : Type} [Fintype D] [Fintype L] [Nonempty D]
+    (leaf : D → L) (good : D → ℝ) (price : L → ℝ)
+    (mass : 2047 / 2048 < mean good) (nonneg : ∀ l, 0 ≤ price l)
+    (possible : ∀ s, good s ≤ 1)
+    (small : ∀ l, price l < 251462 →
+      (mean fun s => if leaf s = l then good s else 0) ≤ 1 / 2^234) :
+    251462 * (2047 / 2048 - Fintype.card L / 2^234) <
+      mean (fun s => price (leaf s)) := by
+  let part := fun (l : L) s => if leaf s = l then 251462 * good s - price l else 0
+  have cap (l : L) : mean (part l) ≤ 251462 / 2^234 := by
+    by_cases h : price l < 251462
+    · have b := mul_le_mul_of_nonneg_left (small l h) (by norm_num : (0:ℝ) ≤ 251462)
+      rw [← mean_scale, ← mul_div_assoc, mul_one] at b
+      refine (mean_mono ?_).trans b
+      intro s
+      by_cases e : leaf s = l
+      · simpa [part, e] using nonneg l
+      simp [part, e]
+    have h0 : mean (part l) ≤ mean (fun _ : D => (0:ℝ)) := by
+      apply mean_mono
+      intro s
+      unfold part
+      split
+      · linarith only [possible s, h]
+      exact le_rfl
+    rw [mean_const] at h0
+    exact h0.trans (by positivity)
+  have total := sum_le_sum (s := univ) (fun l _ => cap l)
+  have eq : ∑ l, mean (part l) = 251462 * mean good - mean (fun s => price (leaf s)) := by
+    rw [← mean_scale, ← mean_sub]
+    unfold mean
+    rw [sum_comm]
+    apply sum_congr rfl
+    intro s _
+    simp [part, mul_ite]
+  rw [eq, sum_const, card_univ, nsmul_eq_mul] at total
+  linarith only [total, mass]
+
+#print axioms sign_projection_limit
+
 end AkitaOriginal.Stock.Overflow

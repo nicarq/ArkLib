@@ -29,3 +29,11 @@ Weight the two squares exactly as in the stock placement at 3t and 3t+1 modulo 5
 ## Reproduction
 
 Run `python3 -B diagnostics/sign_projection.py` from the original challenge directory. It rebuilds the two earlier folds with [the stock replay](../residual_tape.py), checks both trace hashes, counts the absolute coefficients of each negacyclic shift and evaluates [the actual direct tables and all graph tests](../band_rows.py). The fixed opening and images are reused only where independent of the fresh signs. These are integer calculations and a written proof. No stock hypothesis is discharged. A useful computation needs either cross-letter dependence or a budget for whole groups of signs.
+
+## Stopping early
+
+Give each terminal leaf of an adaptive tree a nonnegative price p at least the largest feasible minimum count on scalar completions with U above T, ignoring other gates. A leaf priced below 251462 either contains no good assignment or fixes more than 234 signs. Its original good mass is at most 2⁻²³⁴. Thus with N leaves,
+
+    E p > 251462 (2047/2048 − N/2²³⁴).
+
+The private Lean lemma [`sign_projection_limit`](../SignCarryScope.lean.in) proves this implication from the good mass, the per-leaf bound, nonnegativity and an indicator bounded above by one. It applies to arbitrary finite labels. The numerical inputs above and the interpretation as a decision tree are outside Lean. This conditional lower bound applies to the relaxed computation for the fixed earlier data and supports. An average over earlier data can afford to leave this particular leaf expensive.
