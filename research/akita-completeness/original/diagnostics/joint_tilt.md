@@ -41,7 +41,7 @@ Four bases do not suffice for (A) in general. Fix the parity of four signs to be
 
 ## Charging the actual three digits together
 
-Use the five-block label test to pay for large raw responses jointly with low digit classes. For nonnegative site weights W written as a diagonal matrix, take a scale S with
+Use the five-block label test to pay for large raw responses jointly with low digit classes. For nonnegative site weights W written as a diagonal matrix, take a scale S > 0 with
 
     D = I − W^(1/2) CCᵀ W^(1/2)/S positive definite.
 
@@ -53,13 +53,13 @@ To verify this, average exp(⟨g,W^(1/2)Y⟩/√S) over an independent vector of
 
 Let d be the number of labels equal to one, and n = binom(r,d). Fixing d determines a set of exactly n labels. For each d we can choose S before reading any other information. If p/q is a positive lower bound on det(D), put
 
-    b = 372 − 2r + ceil(log₂(n²q/p)),    Qd = floor(694 S b / 1000).
+    b = 372 − 2r + ceil(log₂(n²q/p)),    Qd = 694 S b / 1000.
 
 The integer b is nonnegative since r ≤ 186. By (B) and 0.694 > log 2, the probability of this d **and** Q > Qd is at most
 
     (n/2ʳ) sqrt(q/p) exp(−0.694 b/2) ≤ 2⁻¹⁸⁶.
 
-One may minimize the bound over any certified scales, with no union over scales. The scale minimizing Qd depends only on d and the pre-sign data. Use at most 187 slots for d = 0,…,r. For example in the [existing budget](movement.md#pricing-nearly-maximal-lows-without-a-rank-assumption) keep 30400 common tests, 2180 stopped schedules per ordered edge, the previous weighted test and this new family per edge. Their total is 32768. Delete violations on the corresponding charged edges. Equivalently fix this allocation when forming M. No earlier core argument is applied to the deleted set. There is no assumption that an arbitrary formerly defined M has the same distribution after this choice.
+Only when Q is integer-valued may we replace Qd by its floor. This holds for the integer diagonal weights used below. For real weights retain the real threshold. One may minimize the bound over any certified scales, with no union over scales. The scale minimizing Qd depends only on d and the pre-sign data. Use at most 187 slots for d = 0,…,r. For example in the [existing budget](movement.md#pricing-nearly-maximal-lows-without-a-rank-assumption) keep 30400 common tests, 2180 stopped schedules per ordered edge, the previous weighted test and this new family per edge. Their total is 32768. Delete violations on the corresponding charged edges. Equivalently fix this allocation when forming M. No earlier core argument is applied to the deleted set. There is no assumption that an arbitrary formerly defined M has the same distribution after this choice.
 
 This discharges the contribution above these joint caps within the two earlier units. The remaining claim is still **E[M] ≤ 4054/2¹⁵⁰** on the earlier good submeasure with these tests selected. This is a sufficient condition for the original E[K] bound. All unreached or gated-out charges stay zero. No change is made to the shared setup, coverage, q₀, either price test, graph, first-passing weights, (33) or the later histories.
 
@@ -107,7 +107,7 @@ These two bounds need no independence of the columns.
 
 ### Diagonal raw costs
 
-Given the true lows, use Y′ = ℓ+128 at every site. This gives middle −8 and high 1. The smallest raw variance Vᵢ = ∑ₖ Cᵢₖ² across all 131072 sites is 21280. Every synthetic square is at most 135² < 21280. Hence for every nonnegative diagonal W, Q′ ≤ tr(WCCᵀ). This clears **every** raw upper cap above derived from (B) at the root with these raw coordinates and diagonal W, including caps depending on the selected labels. Indeed −S log det(D) ≥ tr(WCCᵀ) by −log(1−x) ≥ x, and 372−2r ≥ 0. Rounding down does not exclude an integer Q′ below the real cap. The example does not address nondiagonal costs or bounds conditional on a later sign prefix.
+Given the true lows, use Y′ = ℓ+128 at every site. This gives middle −8 and high 1. The smallest raw variance Vᵢ = ∑ₖ Cᵢₖ² across all 131072 sites is 21280. Every synthetic square is at most 135² < 21280. Hence for every nonnegative diagonal W, Q′ ≤ tr(WCCᵀ). This clears **every** raw upper cap above derived from (B) at the root with these raw coordinates and diagonal W, including caps depending on the selected labels. Indeed −S log det(D) ≥ tr(WCCᵀ) by −log(1−x) ≥ x, and 372−2r ≥ 0. For integer diagonal weights, rounding down does not exclude an integer Q′ below the real cap. The example does not address nondiagonal costs or bounds conditional on a later sign prefix.
 
 At the one sign assignment in the replay the genuine price is 75208853047. Substitution gives 2096497245441 and a minimum count of 251462. These large values occur only in the relaxation.
 
@@ -132,3 +132,37 @@ Draw the low vector with its actual joint law. Independently use one common Bern
 The two examples discard the equation Y = C ε across sites. That is a real restriction even before passage. On this tape [the signed low-energy equations](sign_energy.md) have rank 929 with the all-ones direction in their kernel, and an odd raw row supplies the missing bit via the low residue modulo four. Thus the full set of lows already fixes the sign assignment here. Even at the replayed sign assignment the first substitution differs from the true price, and the second construction admits different middle values for a fixed low vector. At lower ranks the fiber can be larger and must be retained with its actual weight.
 
 This proves a limitation of inferring the joint bill from those statistics. It gives no lower bound on the stock bill or exhaustion. In particular the earlier tape and supports are fixed, the rest of D has not been established, and the first proposal on the true replay is not assigned the synthetic price. A sufficient next estimate must either integrate away the expensive earlier data or use additional shared-sign constraints. A natural use of (A) is a projection chosen after the low labels, involving several positions simultaneously. A separate scalar upper cap at every site cannot replace that calculation.
+
+## A joint projection that excludes two synchronized choices
+
+One can strengthen the comparison and then exclude part of it using the actual shared signs. In the construction of (C), assign probability 1/64 each to the following two **common** outcomes. Every site takes ℓ+128 in the first and ℓ−128 in the second. Both have middle −8, and the high digits are respectively 1 and 0. Both clear the diagonal raw caps since 136² < 21280. These outcomes can be included within the common 1/20 event while retaining the same true one-site laws.
+
+Here are the quantitative details. For either y = ℓ±128, the true conditional atom at y given its own low has mass above 1/64. Use Fourier inversion modulo 1024 on the parity class of size 512, with squared distances now to 512ℤ. In the expression for 512 times the residue mass, the constant term is one. The two frequency-one terms together contribute at least 2·(3/8)·(5/8). Indeed the product of cosines is at least 1−π²Vᵢ/(2·512²) > 3/8 and the phase cosine is above 5/8 since |y| ≤ 136. Use π² < 10 and cos x ≥ 1−x²/2. For frequency two the phase is within π·16/512 of a cosine zero, so the loss for those terms is at most 2/10.
+
+The checked minima of the squared distances summed over taps at frequencies 3,4,5 are 191520, 340480, 532000, and at frequencies 6 through 256 they are at least 766080. Thus the total remaining loss is below 2/20 + 2/100 + 2/20³ + 502/20⁴ by exp(3) > 20 and exp(5) > 100. Divide by 512 and subtract 2/20⁴ for other lifts. Their magnitudes are at least 888 and 888² > 24·32586. The result is greater than 1/512. Dividing by the low probability proves the atom bound.
+
+Remove the two submasses of size 1/64 from each conditional P. In the remainder, reserve a further 1/20−2/64 from G, available by (C), by scaling down its remaining mass on G proportionally. Use the same four branch probabilities everywhere and draw from the normalized remainders. This preserves the proof with probability above 1/200. The two synchronized branches alone give probability above 1/320 for the simultaneous price and count event. They cannot occur in the original law, as the following check shows.
+
+### Shared sign constraints
+
+Use all 131072 rows of the actual matrix C. For any vector a fixed before signs the following bound holds with zero payment, at every rank.
+
+    |aᵀ(ℓ + 16m + 256h)| ≤ ‖Cᵀa‖₁.                               (D)
+
+For a equal to the all-ones vector the right side on the first replay is 32709718, larger than 136·131072. To reduce this allowance, compute b = Cᵀ1 and give site i weight one if (Cb)ᵢ ≤ 8000000 and zero otherwise. This drops the sites contributing most to the squared norm of the original projection. The cutoff was chosen by comparing fixed thresholds on the earlier data only.
+
+The resulting 43875 sites give ‖Cᵀa‖₁ = 2677294, strictly below 120·43875. On either synchronized branch every chosen letter has the same sign and magnitude at least 120. So (D) excludes both. This is a comparison of constraints, not a new payment for an already impossible event. It does not exclude all possible joint middle-digit excursions.
+
+### Less extreme projections
+
+Use (A) with u a scalar multiple of Cᵀa. For V = ‖Cᵀa‖² > 0, the usual two-sided exponential argument gives
+
+    Pr(|aᵀY| ≥ t | Z=z) ≤ 2 exp(−t²/(2V)),    t ≥ 0.
+
+The private Lean lemma `projection_tail` proves this inequality for a finite weighted sum under the exponential hypothesis and positive V. At V = 0 the projection is identically zero. For each label with d ones we can choose a different vector a. Remove hits satisfying this tail test at a positive threshold with
+
+    1000 t² ≥ 2·694 V (187−r+ceil(log₂ binom(r,d))).
+
+After multiplying by the mass binom(r,d)/2ʳ this costs at most 2⁻¹⁸⁶ per d. The bound uses one chosen vector for each exact label, with no maximization after seeing the other signs. For example at the above 43875 sites, V = 10908773206. Taking t to be an integer multiple of the number of sites, the least positive multipliers from this test at d = 0, 1, 4, 45, 91 and 183 are respectively 6, 10, 16, 35, 38 and 6.
+
+For **both** new families reserve 187 slots each per edge, including the rank-zero fallback. Use 1993 stopped schedules per edge in place of 2180, leaving the 30400 common and one weighted-residue allowance. The total stays 32768. This discharges detected joint signed movements as well as the quadratic costs. The estimate for the remaining M still has to handle cancellation, untested directions, and the earlier masses jointly with all gates. These arguments supply no uniform low-rank success probability.

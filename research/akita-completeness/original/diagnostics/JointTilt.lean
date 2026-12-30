@@ -176,4 +176,35 @@ private theorem tilted_atoms {ι : Type} [Fintype ι] (u : Fin 5 × ι → ℝ)
   simp only [tilt_abs, le_refl]
 
 #print axioms tilted_atoms
+
+private theorem projection_tail {Ω : Type} [Fintype Ω]
+    (w x : Ω → ℝ) (hw : ∀ a, 0 ≤ w a) (V t : ℝ) (hV : 0 < V) (ht : 0 ≤ t)
+    (mgf : ∀ u : ℝ, ∑ a, w a * exp (u * x a) ≤ exp (u ^ 2 * V / 2)) :
+    (∑ a, if t ≤ |x a| then w a else 0) ≤ 2 * exp (-(t^2 / (2*V))) := by
+  let q := t / V
+  have hq : 0 ≤ q := div_nonneg ht hV.le
+  have major (a : Ω) :
+      (if t ≤ |x a| then w a else 0) * exp (q*t) ≤
+        w a * exp (q*x a) + w a * exp (-q*x a) := by
+    have hw' := hw a
+    split
+    next h =>
+      refine le_trans (b := w a * exp (q * |x a|)) (mul_le_mul_of_nonneg_left ?_ hw') ?_
+      · exact exp_le_exp.mpr (mul_le_mul_of_nonneg_left h hq)
+      · rw [← mul_add]
+        apply mul_le_mul_of_nonneg_left _ hw'
+        rcases le_total 0 (x a) with h'|h'
+        · rw [abs_of_nonneg h']
+          exact le_add_of_nonneg_right (exp_pos _).le
+        · rw [abs_of_nonpos h', mul_neg, neg_mul]
+          exact le_add_of_nonneg_left (exp_pos _).le
+    next => rw [zero_mul]; positivity
+  have h := sum_le_sum (s := univ) (fun a _ ↦ major a)
+  rw [← Finset.sum_mul, Finset.sum_add_distrib] at h
+  refine (mul_le_mul_iff_left₀ (exp_pos (q*t))).mp ?_
+  refine (h.trans (add_le_add (mgf q) (mgf (-q)))).trans ?_
+  rw [neg_sq, ← two_mul, mul_assoc, ← exp_add]
+  exact le_of_eq (by unfold q; congr 2; field_simp; ring)
+
+#print axioms projection_tail
 end AkitaOriginal.Stock.Overflow

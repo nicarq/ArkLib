@@ -18,6 +18,10 @@ The [50 sign investigations](diagnostics/movements/README.md) start with fixed i
 
 On the first rank-zero replay [all 130816 two-site marginals](diagnostics/movement.md#even-a-sum-of-arbitrary-pair-functions-has-a-floor) for columns 0 and 1 are unchanged after fixing the first 806 of 930 signs. On the dense lift this reduction fails. Neither replay estimates the frequency of a charged edge. To control M, keep the earlier weights and bound joint low, middle and high changes on the same sign completions. The price alone can be high on a previously paid grid.
 
+The [ten joint-digit investigations](diagnostics/planes/README.md) led to [a conditional exponential bound](diagnostics/joint_tilt.md). Five disjoint bases of sign indices allow selected low residues to inform a joint raw projection without increasing its quadratic bound. With no eligible label rows use the unconditional comparison. The label rank and residual image rank are distinct. This pays for detected signed and quadratic excursions within the two earlier units. E[M] ≤ 4054/2¹⁵⁰ remains open with the stated allocation.
+
+On the first replay, [a comparison law](diagnostics/joint_tilt.md#where-the-missing-dependence-matters) preserves the entire low vector in distribution and every individual signed digit triple, yet can make many columns expensive at once. A projection over 43875 sites rules out two synchronized branches of that law using the actual shared signs. This is a limitation of the available statistics. It gives no lower bound on honest-prover exhaustion.
+
 ## What Lean proves
 
 * [`Seven.failure_eq`](SevenLaw.lean) adds the seven reached exhaustion masses
