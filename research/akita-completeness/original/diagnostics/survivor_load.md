@@ -34,3 +34,18 @@ For endpoints i,j choose t > 0 with eᵢ + eⱼ ≤ 13930−t. Then the true sta
 Indeed the first inequality at g follows from A(g) > g. Lowering g to t decreases the left side and increases each summand. The second follows by dropping the linear alternative. One may always take t = 1130 on covered pairs. The [Lean check](SurvivorMean.lean) proves the revised arithmetic and both implications under the stated hypotheses. In particular the statistic still uses the original gap, with no new tilt or union cost. This is a restriction on the path, not a tail estimate for its frequency.
 
 Run `python3 -B diagnostics/survivor_load.py` from original. The exact check compares all 792 nonempty colex prefixes of weight five on twelve sites, enumerates the stock histogram, and compares eight candidate rates per row of the table. The grid integrations remain written arguments.
+
+## Why the endpoint budget alone stops short
+
+Here is a sharp limitation of the endpoint information. It also bounds how many edges can evade a given movement test. For n columns with nonnegative excesses of total at most B and each at most P, consider edges whose endpoint excess sums to at least 2h. For P < 2h call a column heavy if its excess is at least h. There are k ≤ B/h such columns. Sort their excesses x₁ ≥ … ≥ xₖ. Every other column with d > 0 heavy neighbors spends at least 2h−x_d. There are no light-light edges. Thus the number of unordered pairs is at most
+
+    binom(k,2) + min(k(n−k), floor(max over 1 ≤ d ≤ k of
+                   d (B−(k−d)h−d x_d)/(2h−x_d))).
+
+For k = 0 use zero. Indeed the best ratio d/(2h−x_d) times the remaining budget bounds all cross edges, and the heavy columns have already spent at least d x_d + (k−d)h. Each displayed ratio with its budget is monotone or constant in x_d. Check h and min(P,(B−(k−d)h)/d). This general test never requires a rank condition. If the individual cap is unavailable one can revert to [the total budget](survivors/01.md) or simply count all pairs.
+
+At one eligible whole grid for each physical group, take B = 61875, P = 13750, n = 512. Even a grid crossing a row boundary uses at most one support per endpoint position. For h = 6965 the formula gives at most 382. Only k = d = 2 can exceed 381. If x₂ ≤ 13749 using that smaller endpoint in the d = 2 ratio gives fewer than 381 cross edges. Otherwise less than 34377 remains, each light neighbor costs at least 180, and there are at most 190 such neighbors. Thus at most **381 unordered pairs** start at or above 58302. In particular only 762 ordered charges can avoid the positive-gap test for this reason. For h = 6920 the formula gives 764 unordered pairs. Outside these pairs the sign movement inequalities hold with t = 90 on every K hit. These are counts on the same earlier data and support, including across sign completions.
+
+The 381 bound is sharp for the nine single-group caps alone. The [exact construction](survivor_pairs.py) assigns excess 13750 to two columns and 180 to 190 other columns. It splits each across its actual two low positions so all nine budgets hold. Put the hypothetical starting means at their caps. The two heavy columns match each other and every one of the 190 light columns. This is an extremizer of the inequalities only. A real X₂ and its setup are not supplied. In particular the construction ignores any additional pair comparisons, sign paths, graph and price restrictions. It supplies **no lower bound on K**.
+
+Run `python3 -B diagnostics/survivor_pairs.py` from original to check the endpoint calculation, all 1716 sorted six-column vectors in the reduced instance and the physical assignment.
