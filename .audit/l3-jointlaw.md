@@ -1,0 +1,42 @@
+# Unrestricted L3 under the joint law
+
+Run `l3-jointlaw-20261230T082146Z` continues from `960c77a75`
+on `akita-offset-completeness`. [Rows 155 onward](l3-backward.tsv)
+record this run. Rows 2 through 154 span 2026-12-29T06:44:20Z to
+2026-12-30T07:26:10Z. The preceding run starts at row 140.
+
+Use the strict version of [(45)](../research/akita-completeness/original/diagnostics/mask_bands.md),
+with its [least count on the required domain](../research/akita-completeness/original/diagnostics/band_rows.md).
+Keep the original price outside D, including the separate (33).
+The relevant statistic depends on one tape and on the actual masks
+shared across positions. An upper bound on an ungated pair, or the
+product of two marginal laws, would address a different statistic.
+
+## Source checks and scope
+
+I ran the following queries through the IACR search skill. All three
+returned the linked paper first. In each case I checked the PDF against
+the catalog SHA-256 before consulting the indicated passage.
+
+* Denseon, limit 22, `formal exact probabilistic analysis finite probability generating functions computing distributions of dependent random variables lattice coefficient tail errors correctness`.
+  Graphify, limit 12, `Formally Verified Correctness Bounds lattice probability independence tail convolution moment generating function`.
+  [Barbosa et al.](https://eprint.iacr.org/2025/1562),
+  [snapshot pp. 10 and 12](http://192.168.1.112:8765/v1/papers/2025/1562/pdf?snapshot=eb35bcb9a32a60e63f04334d13165b98e56f0b1ccc560a5e6c7896dcb0132ab2#page=10),
+  `33b9e0eeeb278f50ebfaae5f3b18eb4d156317a2c55c3253abd3b6297da53e6d`.
+  Use convolution only where the variables being combined have a
+  product law. Distinguish a verified comparison from the external
+  numerical evaluation of its terms.
+* Graphify, limit 20, `Akita completeness Theorem 10.9 coefficient process rejection probability honest prover retries`.
+  [Akita](https://eprint.iacr.org/2026/1983),
+  [snapshot pp. 73–74](http://192.168.1.112:8765/v1/papers/2026/1983/pdf?snapshot=eb35bcb9a32a60e63f04334d13165b98e56f0b1ccc560a5e6c7896dcb0132ab2#page=73),
+  `f35c9a3ae56b515789ab8ce90267d34f60785454ef0c75bfcf1470712278d5b5`.
+  Take the retry power at fixed history. Keep exceptional mass in
+  the prior average. For downstream selection use the local Lean
+  first-passing law throughout.
+
+The methods suggested by [generating functions](https://proceedings.neurips.cc/paper_files/paper/2023/file/0747af6f877c0cb555fea595f01b0e83-Paper-Conference.pdf)
+and [weighted enumeration](https://web.cs.ucla.edu/~guyvdb/papers/KimmigJAL16.pdf)
+suggest retaining any variable used twice until both uses have
+been accounted for. In particular, condition on the common mask
+before combining the cells of a comparison grid. None of the
+papers supplies the missing estimate for the stock experiment.
