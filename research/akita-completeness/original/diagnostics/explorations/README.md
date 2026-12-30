@@ -1,0 +1,15 @@
+# Unrestricted L3 research ledger
+
+The [assignments](methods.tsv) partition methods, not probability mass. Each linked note gives a deduction, its limitations, search terms and a reduced check. Read the Python block before running it with Python 3.12 from the parent directory. The research baseline is `154b85ee3`. Denseon and Graphify searches are leads only.
+
+The target is [(75)](../sign_carry.md), the residual sufficient for [(45)](../mask_bands.md). Keep the shared setup, the original fresh attempts, the passing indicators and the exact directed minimum on required histories. Preserve the separate [(33) payment](../band_fit.md), first-passing law and all downstream costs. Entries are alternative tests or obstructions. No budgets in this ledger may be added without a disjoint allocation. A reduced separation constrains the tested technique only. No experiment establishes an unrestricted tail bound.
+
+## Results
+
+The last column records what the method eliminates or why it stops. Written deductions have no Lean status unless explicitly identified. Each check was replayed independently of its author.
+
+| Batch | Note | Scope | Finding |
+|---|---|---|---|
+| 1 | [01](01.md) | Conditional | Reversal pairs isolate the asymmetric correction. The enlarged event still needs pricing. |
+| 1 | [02](02.md) | Relaxation | Dual weights and low values lose carry alignment for unconstrained coefficient rows. |
+| 1 | [03](03.md) | Complexity | Direct carry incidence has width 31a on the stated setup event. Compression remains open. |
