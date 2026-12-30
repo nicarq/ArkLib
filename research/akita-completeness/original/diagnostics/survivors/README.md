@@ -30,3 +30,6 @@ The target is E[K] ≤ 4056/2¹⁵⁰ after the [score tests](../sign_score.md) 
 | 8 | [22](22.md) | Conditional | Integrate penalized matchings without repeatedly spending the same endpoint budget. Deficits remain. |
 | 8 | [23](23.md) | Payment | For small label groups remove charges without local sign alternatives at fixed row weights. Dense lists remain. |
 | 8 | [24](24.md) | Payment | Gaussian minors bound new scalar packet relations. Native relations still persist. |
+| 9 | [25](25.md) | Payment | Two opening variables give a sharp fiber count on spanning leaves. Other leaves and unlisted values remain. |
+| 9 | [26](26.md) | Payment | Bound prescribed transverse intersections of determinant tests. Rank-deficient tangencies remain. |
+| 9 | [27](27.md) | Sharper grid | Count parity pairs by shifts to reduce the single-grid caps. Sign deviations remain. |
