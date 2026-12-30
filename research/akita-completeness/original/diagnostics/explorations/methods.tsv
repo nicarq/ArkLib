@@ -1,0 +1,50 @@
+01	Walsh cancellation of global sign complements with asymmetric digit ties
+02	Fourier expansion of affine kernel indicators using the dual weight distribution
+03	Exact sign carry propagation with a path decomposition of the incidence graph
+04	Cantelli bounds from pairwise independent residue rows and optimal weighting
+05	Hypercontractivity for the low-degree Walsh projection with rigorous remainder
+06	List size by Hamming ball packing of compatible masks at fixed syndrome
+07	Generating functions for joint adjacent middle and high energies with cyclic closure
+08	Martingale certificate from branchwise conditional mean using partial sign exposure
+09	Counting low-rank sign histories by vanishing minors using independent earlier packets
+10	Convex ordering of paired opposite carries with a shared translation
+11	Fractional covers of reused support variables via Finner for the actual sign graph
+12	Krawtchouk linear programming for tail counts in a binary affine code
+13	Rank-free modulo 16 lifting of the energy observation beyond parity
+14	Signed characteristic of colex supports via elementary symmetric recurrences
+15	Tensor train lower bounds for cyclic response convolution by flattening ranks
+16	Conditional mutual information chain rule for predicting carries from residues
+17	Random restrictions exposing isolated signs in multiple response cells
+18	Exponential moment for projected drift conditioned on the actual support Gram
+19	Nonuniform local budgets by exact disintegration over rank strata
+20	Minimum hit aggregation using directed threshold graph degree sequences
+21	Price potential via a convex hull of feasible three-digit squared energies
+22	Pairwise independent shift averaging using orthogonal arrays of the sign kernel
+23	Multiset enumeration of identical integer response columns by grouped generating functions
+24	Exact conditional Gaussian comparison for truncated sign squares via convex majorants
+25	Uniform remainder bounds for low harmonic truncation of the middle digit
+26	Entropy contraction across a random subset of shared mask rows
+27	Singular covariance handling by effective rank and determinant trace expansion
+28	Sequential probability ratios for sign prefixes at a fixed target energy
+29	Dual certificate on differences with intercept optimized jointly over all translations
+30	Two-level permutation averaging for colex rank cylinders and signs
+31	Combinatorial entropy cost from disjoint unsatisfied threshold predicates
+32	Integral tail decomposition over the least ordered count with sharp rounding
+33	Mixed-radix carry paths using a finite automaton for additions of row contributions
+34	Separation oracle for data-dependent optimal graph without independence
+35	Tilted binomial anti-concentration for repeated scalar mask coefficients
+36	Conditional orthogonal polynomial bounds on a lattice of possible prices
+37	Exchangeable-pair drift certificate by flipping a supported sign
+38	Joint small-ball test for two codeword translations sharing all masks
+39	Bonferroni inversion for detection of multiple hits before row optimization
+40	Affine support restrictions for the earlier opening polynomial at a random point
+41	Parity checks from the packing pair symmetries in each shifted cell
+42	Stochastic domination after conditioning on the first-passing history via exact mass
+43	Density correction for carrying all eight planes in the same field word
+44	Cyclic Cauchy averaging across the four-window phase classes with common origin
+45	Dynamic allocation of conditional risks from earlier observable nonnegative scores
+46	Low-rank zonotope counting for real response vectors projected from signs
+47	Jensen gap bounds for nonuniform image offsets with the actual lookup saturation
+48	Kernel size bounds using simultaneous zero constraints on signed rotations over integers
+49	Discrete convex transport of low and middle marginal histograms with forbidden carries
+50	Threshold certificate via the least cost of covering costly sign subcubes by verified leaves
