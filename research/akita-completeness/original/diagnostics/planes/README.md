@@ -7,3 +7,6 @@ The ten [assignments](methods.tsv) start from `db1e4014f`. Each uses the actual 
 | 1 | [01](01.md) | A common raw quadratic penalty requires only 19 even and 18 odd letters. It still permits incompatible signs. |
 | 1 | [02](02.md) | The asymmetric range fixes the orientation of extreme letters. Many smaller magnitudes keep both orientations. |
 | 1 | [03](03.md) | Conditional counts eliminate incompatible maxima. A bound on all surviving joint counts is still needed. |
+| 2 | [04](04.md) | A zero projection leaves three independent signs for low residues. This pays a particular large excursion at a separate cost. |
+| 2 | [05](05.md) | Clipping off passage reduces a movement bound. The backwards recursion has exponential size without compression. |
+| 2 | [06](06.md) | Pairing taps can certify dependence bounds through fractional matching. A cover of all charged edges is missing. |

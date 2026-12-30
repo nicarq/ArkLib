@@ -1,3 +1,4 @@
 ts	phase	decision	why	evidence	result
 2026-12-30T21:31:35Z	plan	Assign ten distinct approaches to joint digit control	Preserve the earlier submeasure including rank zero	research/akita-completeness/original/diagnostics/planes/methods.tsv	Use four batches and one replay per method
 2026-12-30T21:36:47Z	test	Replay batch 1	Distinguish deductions from reduced evidence	research/akita-completeness/original/diagnostics/planes/README.md	check joint digit penalties and feasible carry orientations
+2026-12-30T21:36:47Z	test	Replay batch 2	Distinguish deductions from reduced evidence	research/akita-completeness/original/diagnostics/planes/README.md	test conditional residues clipping and tap pair weights
