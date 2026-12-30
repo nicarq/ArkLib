@@ -16,3 +16,6 @@ Start at `6a00f00fb`. Each [assignment](methods.tsv) concerns the actual fresh s
 | 4 | [10](10.md) | Conditional | A swap-boundary identity controls positive-gap plateaux on fixed row slices. |
 | 4 | [11](11.md) | Payment | Weighted overlaps force consistent sign orientations for selected extremes. Other digit movements remain. |
 | 4 | [12](12.md) | Structure | Opposite phases bound moments on Hamming spheres, leaving a joint Fourier sum. |
+| 5 | [13](13.md) | Payment | A fixed-norm comparison with 930 equal coefficients saves 21 bits at order 200. Smaller highs remain. |
+| 5 | [14](14.md) | Cap | Match the suffix distribution against its reflected residues to reduce middle carry costs. |
+| 5 | [15](15.md) | Structure | Two pending residues preserve joint feasibility in cyclic column pricing. Reachable digit triples still matter. |
