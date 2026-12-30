@@ -1284,14 +1284,14 @@ private def bandPrice {S : Type} [Fintype S] (part : History → S) (t : S → �
 
 private def bandHit (p : Prop) : ℝ := if p then 1 else 0
 
-private theorem band_charge {S : Type} [Fintype S] (part : History → S) (t : S → ℕ)
-    (w : S → ℕ → ℝ) (edge : History → Prop) (l a b : History → ℕ)
+private theorem band_indicator {S : Type} [Fintype S] (part : History → S) (t : S → ℕ)
+    (w : S → ℕ → ℝ) (edge : History → Prop) (l : History → ℕ) (event : History → Prop)
     (hw : ∀ z, StrictMono (w z))
     (layout : ∀ d, edge d → l d ≤ 57344 ∧
-      t (part d) ≤ 58302 + l d - (a d + b d)) :
-    (mean fun d => bandHit (edge d ∧ 1167 < (a d + 49)/50 + (b d + 49)/50))
+      (event d → t (part d) ≤ l d)) :
+    (mean fun d => bandHit (edge d ∧ event d))
       ≤ bandPrice part t w edge l := by
-  let hit := fun d => bandHit (edge d ∧ 1167 < (a d + 49)/50 + (b d + 49)/50)
+  let hit := fun d => bandHit (edge d ∧ event d)
   have total : (∑ z, cellMean part z hit) = mean hit := by
     unfold cellMean
     rw [sum_mean]
@@ -1311,10 +1311,22 @@ private theorem band_charge {S : Type} [Fintype S] (part : History → S) (t : S
       have he := band_weight_bounds (w (part d)) (hw _) (t (part d)) (l d) (by omega)
       simp only [hit, bandHit, e, true_and, ↓reduceIte]
       split
-      · exact he.2 (by omega)
+      · next hhit => exact he.2 (h.2 hhit)
       exact he.1
     simp [hit, bandHit, e]
   simp [hc]
+
+private theorem band_charge {S : Type} [Fintype S] (part : History → S) (t : S → ℕ)
+    (w : S → ℕ → ℝ) (edge : History → Prop) (l a b : History → ℕ)
+    (hw : ∀ z, StrictMono (w z))
+    (layout : ∀ d, edge d → l d ≤ 57344 ∧
+      t (part d) ≤ 58302 + l d - (a d + b d)) :
+    (mean fun d => bandHit (edge d ∧ 1167 < (a d + 49)/50 + (b d + 49)/50))
+      ≤ bandPrice part t w edge l := by
+  refine band_indicator part t w edge l _ hw ?_
+  intro d e
+  obtain ⟨hl,ht⟩ := layout d e
+  exact ⟨hl, by omega⟩
 
 private theorem band_budget {J : Type} [Fintype J] (q : History → ℝ)
     (event : History → J → J → Prop) (b : ℝ) (cost : pairCost event ≤ pairAllowance)

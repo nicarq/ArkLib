@@ -1,0 +1,138 @@
+namespace AkitaOriginal.Stock.Overflow
+
+private def jump (t : ℕ) (ε : ℝ) (l : ℕ) := bandHit (t ≤ l) + ε * l
+
+private theorem jump_strict (t : ℕ) {ε : ℝ} (pos : 0 < ε) :
+    StrictMono (jump t ε) := by
+  intro a b h
+  refine add_lt_add_of_le_of_lt ?_ (mul_lt_mul_of_pos_left (by exact_mod_cast h) pos)
+  unfold bandHit
+  split_ifs <;> norm_num
+  omega
+
+private theorem jump_bound {ε : ℝ} (pos : 0 < ε) (t l : ℕ) (hl : l ≤ 57344) :
+    bandWeight (jump t ε) t l ≤ bandHit (t ≤ l) + ε * 57344 := by
+  have h : 0 ≤ bandHit (t ≤ l) := by unfold bandHit; split <;> norm_num
+  unfold bandWeight
+  split
+  · next eq => simp [eq, bandHit, pos.le]
+  split
+  · exact add_nonneg h (by positivity)
+  next ht _ =>
+    have w0 : jump t ε 0 = 0 := by simp [jump, bandHit, ht]
+    rw [w0, sub_zero, sub_zero]
+    have one : 1 ≤ jump t ε t := by simp [jump, bandHit]; positivity
+    have p : 0 < jump t ε t := zero_lt_one.trans_le one
+    refine (div_le_iff₀ p).mpr (le_trans ?_ (le_mul_of_one_le_right
+      (add_nonneg h (by positivity)) one))
+    exact add_le_add le_rfl (mul_le_mul_of_nonneg_left (by exact_mod_cast hl) pos.le)
+
+private theorem raw_floor {S : Type} [Fintype S] (part : History → S) (t : S → ℕ)
+    (w : S → ℕ → ℝ) (edge : History → Prop) (l r : History → ℕ)
+    (hw : ∀ z, StrictMono (w z))
+    (layout : ∀ d, edge d → l d ≤ 57344 ∧ t (part d) ≤ 58302 + l d - r d) :
+    (mean fun d => bandHit (edge d ∧ 58302 ≤ r d)) ≤ bandPrice part t w edge l := by
+  refine band_indicator part t w edge l _ hw ?_
+  intro d e
+  obtain ⟨hl,ht⟩ := layout d e
+  exact ⟨hl, by omega⟩
+
+private theorem raw_ceiling {S : Type} [Fintype S] (part : History → S) (t : S → ℕ)
+    (edge : History → Prop) (l r : History → ℕ)
+    (layout : ∀ d, edge d → l d ≤ 57344 ∧ t (part d) = 58302 + l d - r d)
+    {ε : ℝ} (pos : 0 < ε) :
+    bandPrice part t (fun z => jump (t z) ε) edge l ≤
+      (mean fun d => bandHit (edge d ∧ 58302 ≤ r d)) + ε * 57344 := by
+  let _ : Nonempty History := ⟨(zeroCoins.1, zeroCoins.2.1, zeroAttempt 0, zeroAttempt 1, zeroAttempt 2)⟩
+  let v := fun d => if edge d then bandWeight (jump (t (part d)) ε) (t (part d)) (l d) else 0
+  have total : (∑ z, cellMean part z v) = mean v := by
+    unfold cellMean
+    rw [sum_mean]
+    simp
+  refine le_trans (b := mean v) ?_ ?_
+  · rw [← total]
+    unfold bandPrice
+    refine sum_le_sum fun z _ => le_trans (min_le_right _ _) (mean_mono ?_)
+    intro d
+    by_cases h : part d = z <;> simp [v, h]
+  rw [← mean_const (α := History) (ε * 57344), ← mean_add]
+  refine mean_mono fun d => ?_
+  by_cases e : edge d
+  · obtain ⟨hl,ht⟩ := layout d e
+    have h : t (part d) ≤ l d ↔ 58302 ≤ r d := by omega
+    simpa only [v, e, ↓reduceIte, true_and, h] using jump_bound pos (t (part d)) (l d) hl
+  simp [v, e, bandHit, pos.le]
+
+private theorem strict_band_fit {J S : Type} [Fintype J] [Fintype S]
+    (edge : History → J → J → Prop) (R : History → J → ℕ)
+    (part : J → J → History → S) (t : J → J → S → ℕ) (l : J → J → History → ℕ)
+    (layout : ∀ i j d, edge d i j → l i j d ≤ 57344 ∧
+      t i j (part i j d) = 58302 + l i j d - (R d i + R d j)) (b : ℝ) :
+    (∃ w : J → J → S → ℕ → ℝ, (∀ i j z, StrictMono (w i j z)) ∧
+      (∑ i, ∑ j, bandPrice (part i j) (t i j) (w i j)
+        (fun d => edge d i j) (l i j)) < b) ↔
+      pairCost (fun d i j => edge d i j ∧ 58302 ≤ R d i + R d j) < b := by
+  let p := fun i j => mean fun d => bandHit (edge d i j ∧ 58302 ≤ R d i + R d j)
+  let h := ∑ i, ∑ j, p i j
+  change _ ↔ h < b
+  constructor
+  · rintro ⟨w,hw,hb⟩
+    refine lt_of_le_of_lt (sum_le_sum fun i _ => sum_le_sum fun j _ => ?_) hb
+    exact raw_floor (part i j) (t i j) (w i j) (fun d => edge d i j) (l i j)
+      (fun d => R d i + R d j) (hw i j) (fun d e =>
+        ⟨(layout i j d e).1,(layout i j d e).2.le⟩)
+  intro hb
+  let n : ℝ := Fintype.card J
+  let ε := (b - h) / (n*n*57344 + 1)
+  have pos : 0 < ε := div_pos (sub_pos.mpr hb) (by unfold n; positivity)
+  refine ⟨fun i j z => jump (t i j z) ε, fun i j z => jump_strict _ pos, ?_⟩
+  have bound (i j) := raw_ceiling (part i j) (t i j) (fun d => edge d i j)
+    (l i j) (fun d => R d i + R d j) (layout i j) pos
+  refine lt_of_le_of_lt (sum_le_sum fun i _ => sum_le_sum fun j _ => bound i j) ?_
+  simp only [sum_add_distrib, sum_const, card_univ, nsmul_eq_mul]
+  change h + n * (n * (ε * 57344)) < b
+  have eq : ε * (n*n*57344 + 1) = b - h := div_mul_cancel₀ _
+    (by unfold n; positivity)
+  linarith only [eq,pos]
+
+attribute [local irreducible] pairCost profileBill pairAllowance belowBudget bandPrice
+
+private theorem equation_eighteen_of_joint_count {J S : Type} [Fintype J] [Nonempty J] [Fintype S]
+    (f : Coefficients) (r : Query) (covered : History → Prop)
+    (a q : History → ℝ) (edge : History → J → J → Prop)
+    (R : History → J → ℕ) (V : History → J → ℕ → ℝ) (T : History → ℝ)
+    (part : J → J → History → S) (t : J → J → S → ℕ) (l : J → J → History → ℕ)
+    (pos : ∀ d, 0 ≤ q d)
+    (cert : ∀ d, q d < profileBill f r covered a d →
+      (∀ i, ∃ j, edge d i j) ∧ (∀ j, Monotone (V d j)) ∧
+      (∀ i z, z ≤ 1167 →
+        (∑ j, V d j (if edge d i j then min z (1167-z) else z)) ≤ T d) ∧
+      T d < ∑ j, V d j ((R d j + 49)/50))
+    (layout : ∀ i j d, q d < profileBill f r covered a d → edge d i j →
+      l i j d ≤ 57344 ∧ t i j (part i j d) = 58302 + l i j d - (R d i + R d j))
+    (cost : pairCost (fun d i j => (q d < profileBill f r covered a d ∧ edge d i j) ∧
+      58302 ≤ R d i + R d j) < pairAllowance)
+    (outside : belowBudget q (2.45 / 2^136 - 1 / 2^160 - pairAllowance)) :
+    belowBudget (profileBill f r covered a) (2.45 / 2^136 - 1 / 2^160) := by
+  let use := fun d i j => q d < profileBill f r covered a d ∧ edge d i j
+  have exactPart : ∀ i j d, use d i j → l i j d ≤ 57344 ∧
+      t i j (part i j d) = 58302 + l i j d - (R d i + R d j) := by
+    intro i j d e
+    exact layout i j d e.1 e.2
+  have fit := (strict_band_fit use R part t l exactPart pairAllowance).mpr cost
+  let w := Classical.choose fit
+  have hw := (Classical.choose_spec fit).1
+  have hb := (Classical.choose_spec fit).2
+  refine equation_eighteen_of_bands f r covered a q use R V T part t w l pos ?_ hw ?_ hb.le outside
+  · intro d h
+    simpa only [use, h, true_and] using cert d h
+  intro i j d e
+  exact ⟨(exactPart i j d e).1, (exactPart i j d e).2.le⟩
+
+#print axioms equation_eighteen_of_joint_count
+#print axioms strict_band_fit
+#print axioms raw_floor
+#print axioms raw_ceiling
+#print axioms jump_strict
+
+end AkitaOriginal.Stock.Overflow
