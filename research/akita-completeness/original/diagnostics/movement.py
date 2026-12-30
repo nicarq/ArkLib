@@ -133,6 +133,7 @@ def _experiment(work, dense, exe):
     price = _costs(g, rows[0])
     assert price == (409307275505 if dense else 75208853047)
     print("dense" if dense else "first", price)
+    results = []
     for name, order in (("suffix", _BASE + _TAIL), ("reversed", _BASE[::-1] + _TAIL)):
         y = _path(exe, x, words, order)
         _verify_suffix(y, rows)
@@ -141,6 +142,11 @@ def _experiment(work, dense, exe):
             quote, drift, (bound, rate) = _bound(p)
             assert (bound < _T) == (not dense)
             print(name, quote, drift, bound, rate, flush=True)
+            results.append(bound)
+    assert results == (
+        [1287243494814, 1285146149951, 1286538591490, 1379002601764, 1376609448672, 1378500609920]
+        if dense else [80983742059, 79861679561, 80237140747, 81227287219, 80289324694, 80683956065]
+    )
     if dense:
         _dense_floor(x, words, g)
         words[25] |= 2**31 - 1
@@ -152,7 +158,10 @@ def _experiment(work, dense, exe):
         )
         for p in _quotes(y, g):
             assert p[-1, 0] == 1130082988467
-            print("high", *_bound(p), flush=True)
+            initial, drift, estimate = _bound(p)
+            print("high", initial, drift, estimate, flush=True)
+            results.append(estimate[0])
+        assert results[-3:] == [3634493792012, 3629160767385, 3632788476869]
 
 
 def _run():

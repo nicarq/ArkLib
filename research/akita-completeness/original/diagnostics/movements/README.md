@@ -54,3 +54,15 @@ Start at `6a00f00fb`. Each [assignment](methods.tsv) concerns the actual fresh s
 | 16 | [48](48.md) | Structure | Two intervening bands constrain marginal large letters. A common gate bound remains |
 | 17 | [49](49.md) | Structure | A single bounded switch lowers many prices wherever both endpoints have mean bounds |
 | 17 | [50](50.md) | Alternative | Count and rejection caps alone require 653 retry triples for one additional unit |
+
+## Which estimates enter the budget
+
+The [combined argument](../movement.md) retains the good submeasure from [survivor_load](../survivor_load.md) and uses one shared budget of 32768 tests. It pays for detected price changes, stopped cell increments and a weighted residue test. The last test uses one slot. E[M] ≤ 4054/2¹⁵⁰ is still open. For an edge with no positive gap, no detected movement or insufficient rank, carry the remaining charge. Keep first-passing amplification and later costs exactly as before.
+
+The table records individual proposals. Payment and alternative rows with separate allowances are **not cumulative**. In particular [41](41.md), [43](43.md), [44](44.md) and [50](50.md) spend additional units in their own variants. [40](40.md) motivates keeping the exact ceiling. [42](42.md) would need a new bound on rare squared changes. [49](49.md) concerns covered edges only. None supplies an estimate of the whole remaining expectation.
+
+The measured obstruction is strongest for tests using only one or two low letters per term. Even if the majorant is required only on actual sign completions, the last 124 signs can preserve every pair marginal in the tested columns. The next useful test should include the other digits on the same signs or use a joint constraint on more letters. Discarding the common earlier weights is ruled out for the direct price by the [dense calculation](../movement.md#a-genuine-fixed-image-obstruction-to-dropping-earlier-costs).
+
+## Reproduction
+
+From original, run `python3 -I -B diagnostics/movements/replay.py` to check the ledger and execute each of the 50 blocks from diagnostics. Run `python3 -B diagnostics/movement.py` with NumPy and C++20 for the actual fold computations. The small checks do not establish applicability to the stock prior. The [discovery record](discovery.tsv) retains the queries and returned paper identifiers for Denseon and Graphify via the IACR skill. These are discovery aids only. No mathematical claim here depends on a search result.

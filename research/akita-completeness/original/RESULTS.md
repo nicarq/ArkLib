@@ -12,7 +12,11 @@ The [50-method ledger](diagnostics/explorations/README.md) identifies the remain
 
 The [next 50 investigations](diagnostics/survivors/README.md) concern that same count K. The [earlier grid and support bounds](diagnostics/survivor_load.md) cost less than 2/2¹⁵⁰ in its expectation. They leave a sufficient target of 4054/2¹⁵⁰ on the original good submeasure. At every rank the remaining calculation must keep uncovered columns and sign movements that pass the new bounds. This last estimate is open.
 
-The [155-column example](diagnostics/survivor_obstruction.md) shows precisely which projected information can lose the joint price. The two constructed distributions violate a constraint of the actual signed sums. They supply no evidence of protocol failure. The next calculation should retain the common donor coefficients on each earlier leaf, especially the sign-only price when the remaining setup image has rank zero.
+The [155-column example](diagnostics/survivor_obstruction.md) shows precisely which projected information can lose the joint price. The two constructed distributions violate a constraint of the actual signed sums. They supply no evidence of protocol failure.
+
+The [50 sign investigations](diagnostics/movements/README.md) start with fixed images under the actual earlier folds. [Stopping at the first score crossing](diagnostics/movement.md) and the [weighted residue count](diagnostics/movement.md#pricing-nearly-maximal-lows-without-a-rank-assumption) remove detected movements and extreme low energies within the earlier two units. The unresolved estimate is E[M] ≤ 4054/2¹⁵⁰ on the original good submeasure, including all uncovered and rank-deficient cases. The private Lean checks cover the abstract score, budget and limitations on majorants. Applying them to the stock signs is a written deduction.
+
+On the first rank-zero replay [all 130816 two-site marginals](diagnostics/movement.md#even-a-sum-of-arbitrary-pair-functions-has-a-floor) for columns 0 and 1 are unchanged after fixing the first 806 of 930 signs. On the dense lift this reduction fails. Neither replay estimates the frequency of a charged edge. To control M, keep the earlier weights and bound joint low, middle and high changes on the same sign completions. The price alone can be high on a previously paid grid.
 
 ## What Lean proves
 

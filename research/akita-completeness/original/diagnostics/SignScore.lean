@@ -270,6 +270,44 @@ private theorem additive_floor {I Ω : Type} [Fintype I] [Fintype Ω]
 
 #print axioms additive_floor
 
+private theorem leaf_capacity (f : List Bool → ℝ) (hf : ∀ x, 0 ≤ f x)
+    (p t : List Bool) :
+    f (t ++ p) ≤ 2^t.length * branchMean f t.length p := by
+  have nonneg (n : ℕ) (x : List Bool) : 0 ≤ branchMean f n x := by
+    induction n generalizing x with
+    | zero => exact hf x
+    | succ n ih => exact div_nonneg (add_nonneg (ih _) (ih _)) (by norm_num)
+  induction t using List.reverseRecOn generalizing p with
+  | nil => simp [branchMean]
+  | append_singleton t b ih =>
+    rw [List.append_assoc, List.singleton_append, List.length_append,
+        List.length_singleton, pow_succ, branchMean]
+    refine (ih (b :: p)).trans ?_
+    rw [mul_assoc, mul_div_cancel₀ _ (by norm_num : (2 : ℝ) ≠ 0)]
+    apply mul_le_mul_of_nonneg_left _ (by positivity)
+    cases b
+    · exact le_add_of_nonneg_left (nonneg _ _)
+    · exact le_add_of_nonneg_right (nonneg _ _)
+
+#print axioms leaf_capacity
+
+private theorem compare_bound (a : ℝ) (h : 1 ≤ (2 : ℝ) ^ (124 : ℕ) * a) : (4054 : ℝ) / 2^150 < a := by
+  norm_num at h ⊢
+  linarith only [h]
+
+#print axioms compare_bound
+
+private theorem pair_floor (f : List Bool → ℝ) (hf : ∀ x, 0 ≤ f x)
+    (p t : List Bool) (n : ℕ) (ht : t.length = n)
+    (a : ℝ) (flat : branchMean f n p = a)
+    (hit : 1 ≤ f (t ++ p)) :
+    1 ≤ (2 : ℝ) ^ n * a := by
+  have h := hit.trans (leaf_capacity f hf p t)
+  rw [ht, flat] at h
+  exact h
+
+#print axioms pair_floor
+
 private theorem price_budget (oldBad paid remaining total : ℝ)
     (earlier : oldBad ≤ (512 * 511) * ((1/2^168 : ℝ) + (65 * 44)/2^40958 + 1/2^320 +
       229/2^181 + 512/2^178 + 9/2^174 + 36/2^177 + 2^17/2^188))

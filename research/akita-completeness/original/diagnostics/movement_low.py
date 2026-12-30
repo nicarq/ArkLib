@@ -1,4 +1,6 @@
 from itertools import product
+from math import comb
+from random import Random
 
 import numpy as np
 
@@ -51,7 +53,7 @@ def _reserve(x, words):
         verified |= cover[i]
     assert verified == suffix
     print("low", len(widths), widths[-2:], "greedy", len(chosen), flush=True)
-    return len(widths), widths[-1], len(chosen)
+    return len(widths), widths[-2:], len(chosen)
 
 
 def _pair_depths(x, words):
@@ -88,18 +90,34 @@ def _pair_depths(x, words):
         missing[live] = True
     width = None if missing.any() else depth
     print("pairs", width, int(missing.sum()), flush=True)
-    return width, int(missing.sum())
+    return (width, int(missing.sum())), matrix
+
+
+def _rank(rows):
+    pivots = {}
+    for row in np.packbits(rows % 2, axis=1):
+        v = int.from_bytes(row.tobytes(), "little")
+        while v:
+            i = v.bit_length() - 1
+            if i not in pivots:
+                pivots[i] = v
+                break
+            v ^= pivots[i]
+    return len(pivots)
+
+
+def _mul(a, b):
+    v = 0
+    for _ in range(3):
+        if a & 1:
+            v ^= b
+        a >>= 1
+        b = (b << 1) ^ (11 if b & 4 else 0)
+    return v
+
 
 def _check_sharpness():
-    def mul(a, b):
-        v = 0
-        for _ in range(3):
-            if a & 1:
-                v ^= b
-            a >>= 1
-            b = (b << 1) ^ (11 if b & 4 else 0)
-        return v
-    rows = [[x] + [y ^ mul(s, x) for s in range(8)] for x, y in product(range(8), repeat=2)]
+    rows = [[x] + [y ^ _mul(s, x) for s in range(8)] for x, y in product(range(8), repeat=2)]
     for i in range(9):
         for j in range(i):
             assert len({(r[i], r[j]) for r in rows}) == 64
@@ -109,8 +127,47 @@ def _check_sharpness():
     assert 3585 * 4054 < 2**24
 
 
+def _relaxed(parity):
+    table = np.array([[_mul(a, b) for a in range(8)] for b in range(8)])
+    assert all(sorted(row) == list(range(8)) for row in table[1:])
+    seed = np.array(list(product(range(8), repeat=4)))
+    forms = np.array(list(product(range(8), repeat=3)))
+    out = np.broadcast_to(seed[:, :1], (4096, 512)).copy()
+    for i in range(3):
+        out ^= table[seed[:, i+1, None], forms[None, :, i]]
+    weights = np.tile([1, 2, 2, 2], 128)
+    rng = Random(69)
+    results = []
+    for shift in (4, np.array([rng.randrange(8) for _ in range(512)])):
+        low = (2*(out ^ shift) + parity + 8) % 16 - 8
+        energy = (low*low) @ weights
+        results.append((int(energy.max()), int((energy >= 33642).sum())))
+    assert results == [(50654, 2), (22106, 0)]
+    print("pair relaxations", results, flush=True)
+
+
 def _check_low(x, words, dense):
     _test_triples()
     _check_sharpness()
-    assert _reserve(x, words) == ((930, 129756, 828) if dense else (106, 0, 56))
-    assert _pair_depths(x, words) == ((None, 130753) if dense else (124, 0))
+    assert _reserve(x, words) == ((930, [129763, 129756], 828) if dense else (106, [2, 0], 56))
+    stats, matrix = _pair_depths(x, words)
+    assert stats == ((None, 130753) if dense else (124, 0))
+
+    parity = matrix.sum(axis=0) % 2
+    even = matrix.T[parity == 0]
+    ranks = (len(even), _rank(even), _rank(matrix.T), _rank(even[:, :124]))
+    print("letter ranks", ranks, flush=True)
+    assert ranks == ((425, 65, 112, 0) if dense else (257, 257, 512, 124))
+    if not dense:
+        _relaxed(parity)
+        assert _rank(np.column_stack([even[:, :124], even.sum(axis=1)//2])) == 125
+        assert sum(comb(257, t) for t in range(13)) <= 2**71
+        assert sum(comb(257, t) for t in range(14)) > 2**71
+        assert 2**124 * 4054 < 2**150
+        weights = np.tile([1, 2, 2, 2], 128)[parity == 0].tolist()
+        assert weights.count(1) == 64 and weights.count(2) == 193
+        counts = [1]
+        for w in weights:
+            counts = [a+b for a, b in zip(counts + [0]*w, [0]*w + counts)]
+        assert sum(counts[:21]) <= 2**71 < sum(counts[:22])
+        assert 50654 - 21*28 == 50066
