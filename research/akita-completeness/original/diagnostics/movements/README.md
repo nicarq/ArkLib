@@ -22,3 +22,6 @@ Start at `6a00f00fb`. Each [assignment](methods.tsv) concerns the actual fresh s
 | 6 | [16](16.md) | Structure | Negative cycles reduce the joint upper price from two-sign differences. Their presence is unpriced. |
 | 6 | [17](17.md) | Cap | Couple opposite tap increments across the endpoint letters before applying absolute values. |
 | 6 | [18](18.md) | Payment | Swap signs in different rows at shared physical taps. The remaining orientation classes still need bounds. |
+| 7 | [19](19.md) | Conditional | Column variance and over-cap price tails yield separate tests. Their joint costs remain. |
+| 7 | [20](20.md) | Payment | Live raw rows limit short lists of possible outputs. Low-rank fibers still contribute. |
+| 7 | [21](21.md) | Payment | Large movement relative to remaining conditional variance has a separate charge. Large variance remains. |
