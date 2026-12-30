@@ -34,3 +34,6 @@ The last column records what the method eliminates or why it stops. Written dedu
 | 8 | [22](22.md) | Limit | Orthogonal arrays give a floor for quadratic majorants within a parity fiber. |
 | 8 | [23](23.md) | Payment | Occupancy moments limit the mass of short lists of grouped sign counts at fixed row activity. |
 | 8 | [24](24.md) | Conditional | Removing the sign diagonal gives an indefinite quadratic with a cubic Gaussian comparison. |
+| 9 | [25](25.md) | Limit | Omitting any nonzero terminal frequency in a low-pass truncation costs over 100 units per column with uniform correction. |
+| 9 | [26](26.md) | Identity | A subspace ratio gives the sharp contraction for random row projections of a label. |
+| 9 | [27](27.md) | Payment | Two traces price high-digit hits with a determinant bound valid at singular covariance. |
