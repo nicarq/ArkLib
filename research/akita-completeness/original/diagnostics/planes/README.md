@@ -13,3 +13,4 @@ The ten [assignments](methods.tsv) start from `db1e4014f`. Each uses the actual 
 | 3 | [07](07.md) | A small step range makes lower digits determine high digits. Wide steps remain. |
 | 3 | [08](08.md) | Positive minimum row cost requires groups of responders. Their shared probability remains. |
 | 3 | [09](09.md) | Conditional covariance certifies one extreme joint threshold at extra cost. Smaller energies remain. |
+| 4 | [10](10.md) | A stopping score can hand over to conditional counting. The exact dense local peak is 24949, while the earlier grid excludes the replay. |
