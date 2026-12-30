@@ -1,0 +1,107 @@
+namespace AkitaOriginal.Stock.Overflow
+
+private theorem graph_omissions {J : Type} [Fintype J] (edge : J → Prop) (v : J → ℕ)
+    (cost : (∑ j, v j) ≤ 499200000000)
+    (miss : ∀ j, ¬edge j → 12910340046 ≤ v j) :
+    (∑ j, if edge j then 0 else 1) ≤ (38 : ℕ) := by
+  have each (j : J) : 12910340046 * (if edge j then 0 else 1) ≤ v j := by
+    split
+    · simp
+    · next h => simpa using miss j h
+  have t := sum_le_sum (s := univ) fun j _ => each j
+  rw [← mul_sum] at t
+  omega
+
+private theorem unavoidable_hits {J : Type} [Fintype J] (edge hit : J → J → Prop)
+    (self : ∀ i, ¬edge i i) (diag : ∀ i, ¬hit i i)
+    (miss : ∀ i, ∑ j, (if edge i j then 0 else 1) ≤ (38 : ℕ))
+    (active : (∑ i, if ∃ j, hit i j then 1 else 0) = (326 : ℕ))
+    (allHits : (∑ i, ∑ j, if hit i j then 1 else 0) = (77618 : ℕ)) :
+    65556 ≤ ∑ i, ∑ j, if hit i j ∧ edge i j then 1 else (0 : ℕ) := by
+  have row (i : J) :
+      (∑ j, if hit i j then 1 else 0) ≤
+        (∑ j, if hit i j ∧ edge i j then 1 else 0) + 37 * (if ∃ j, hit i j then 1 else (0:ℕ)) := by
+    by_cases h : ∃ j, hit i j
+    · have one (j : J) : (if hit i j then 1 else 0) + (if j = i then 1 else 0) ≤
+          (if hit i j ∧ edge i j then 1 else 0) + (if edge i j then 0 else (1:ℕ)) := by
+        by_cases eq : j = i
+        · subst j
+          simp [diag i,self i]
+        by_cases e : edge i j <;> by_cases t : hit i j <;> simp [e,t,eq]
+      have r := sum_le_sum (s := univ) fun j _ => one j
+      rw [sum_add_distrib, sum_add_distrib] at r
+      simp only [sum_ite_eq', mem_univ, ↓reduceIte] at r
+      rw [ite_eq_left h]
+      have m := miss i
+      omega
+    push Not at h
+    simp [h]
+  have h := sum_le_sum (s := univ) fun i _ => row i
+  rw [sum_add_distrib, ← mul_sum, active, allHits] at h
+  omega
+
+private theorem count_on_slice {D : Type} [Fintype D]
+    (good covered : D → Prop) (q m : D → ℝ)
+    (pos : ∀ d, 0 ≤ q d ∧ 0 ≤ m d)
+    (force : ∀ d, good d → ¬covered d → q d < 1 → 65556 ≤ m d)
+    (mass : 1 / 32 < mean fun d => if good d then 1 else 0) :
+    65556 / 32 < mean m +
+      65556 * ((mean fun d => if good d ∧ covered d then 1 else 0) + mean q) := by
+  have one (d : D) : 65556 * (if good d then 1 else 0) ≤
+      m d + 65556 * ((if good d ∧ covered d then 1 else 0) + q d) := by
+    have hp := pos d
+    by_cases g : good d
+    · by_cases c : covered d
+      · simp only [g,c, and_self, ↓reduceIte]
+        linarith
+      simp only [g,c, and_false, ↓reduceIte]
+      rcases lt_or_ge (q d) 1 with h | h
+      · linarith [force d g c h]
+      · linarith
+    simp only [g, false_and, ↓reduceIte]
+    linarith
+  have s := mean_mono one
+  rw [mean_scale,mean_add,mean_scale,mean_add] at s
+  linarith only [s,mass]
+
+private theorem mean_count_small (k : ℕ) (p : ℝ) (h : 65556 * p ≤ 1 / 2^k) :
+    p < 1 / 2^(k+16) := by
+  apply (mul_lt_mul_iff_right₀ (by norm_num : (0:ℝ) < 65556)).mp
+  apply lt_of_le_of_lt h
+  rw [pow_add, ← mul_div_assoc, mul_one, div_lt_div_iff₀ (by positivity) (by positivity),
+    one_mul, mul_comm (65556:ℝ)]
+  exact mul_lt_mul_of_pos_left (by norm_num) (by positivity)
+
+private theorem large_count_budget {J S : Type} [Fintype J] [Fintype S]
+    (event : History → Prop) (edge : History → J → J → Prop) (R : History → J → ℕ)
+    (part : J → J → History → S) (t : J → J → S → ℕ) (l : J → J → History → ℕ)
+    (w : J → J → S → ℕ → ℝ) (hw : ∀ i j z, StrictMono (w i j z))
+    (layout : ∀ i j d, edge d i j → l i j d ≤ 57344 ∧
+      t i j (part i j d) ≤ 58302 + l i j d - (R d i + R d j))
+    (count : ∀ d, event d → 65556 ≤
+      ∑ i, ∑ j, bandHit (edge d i j ∧ 58302 ≤ R d i + R d j))
+    (cost : (∑ i, ∑ j, bandPrice (part i j) (t i j) (w i j)
+      (fun d => edge d i j) (l i j)) ≤ pairAllowance) :
+    65556 * (mean fun d => if event d then 1 else 0) ≤ pairAllowance := by
+  have floor : (∑ i, ∑ j, mean fun d =>
+      bandHit (edge d i j ∧ 58302 ≤ R d i + R d j)) ≤ pairAllowance :=
+    (sum_le_sum fun i _ => sum_le_sum fun j _ =>
+      raw_floor (part i j) (t i j) (w i j) (fun d => edge d i j) (l i j)
+        (fun d => R d i + R d j) (hw i j) (layout i j)).trans cost
+  simp_rw [sum_mean] at floor
+  have one (d : History) : 65556 * (if event d then (1:ℝ) else 0) ≤
+      ∑ i, ∑ j, bandHit (edge d i j ∧ 58302 ≤ R d i + R d j) := by
+    split
+    · next h => simpa using count d h
+    · rw [mul_zero]
+      exact sum_nonneg fun i _ => sum_nonneg fun j _ => by unfold bandHit; split <;> norm_num
+  rw [← mean_scale]
+  exact (mean_mono one).trans floor
+
+#print axioms mean_count_small
+#print axioms graph_omissions
+#print axioms unavoidable_hits
+#print axioms count_on_slice
+#print axioms large_count_budget
+
+end AkitaOriginal.Stock.Overflow

@@ -142,3 +142,34 @@ the original digit inequality. The 78 reports, comparator and
 separate stock sweep passed. The nine band replays passed.
 The library validation at cece95722 also passed with 28354
 declarations from 1506 modules.
+
+## What happens when both price tests are enforced?
+
+[The conditional obstruction](../research/akita-completeness/original/diagnostics/joint_gate.md)
+uses the actual dense setup observation. At first I lower
+bounded a subset of sign words with Z above 5200, used a
+supporting line and tried Chebyshev. The resulting probability
+above 1/2000 left most of the mask mass unused. Exact support
+ordering and the recurrence gave more than .03038 at the old
+threshold. Taking 5098 retains all 77618 required raw hits of
+the lower profile and raises the probability above .03320.
+The grid test uses fourth centered moments of two sums and
+a union bound on their failures. Both d = 0 and 1 suffice for
+the claimed joint bound. The same two-sided shift at d = 2
+no longer sufficed in my prototype.
+
+The affine observation is attained. I also replayed all 300
+image products fixed to a common target, at residual rank zero.
+Both cases require at least 65556 hits on a set of conditional
+mass above 1/32 if those histories are payable via the graph.
+This retains the price gate, unlike the earlier ungated test.
+A conditional bill outside the graph or a valid independent
+coverage argument enters explicitly in (62). The original
+distribution of earlier observations remains crucial.
+
+I split the Lean count on History and the scalar power
+comparison after a recursion limit combining them by tactic.
+All 83 dependency reports passed and the original comparator
+controls and stock sweep passed again. The ten band checks and
+both uniform-image checks passed. The large count is necessary
+on the stated payable event. Its prior frequency is open.
