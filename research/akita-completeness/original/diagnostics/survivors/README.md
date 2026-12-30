@@ -21,3 +21,6 @@ The target is E[K] ≤ 4056/2¹⁵⁰ after the [score tests](../sign_score.md) 
 | 5 | [13](13.md) | Conditional | Cover expensive offset cells with different independent pivots. Projection costs remain. |
 | 5 | [14](14.md) | Demand | Sort letter multiplicities by sign prefix to bound the number of compatible hits. Joint alignment remains. |
 | 5 | [15](15.md) | Conditional | Use elementary symmetric prices on sparse affine projections. The projected moments still need bounds. |
+| 6 | [16](16.md) | Demand | Large stars force center excess after a matching charge. Low-demand edges remain. |
+| 6 | [17](17.md) | Payment | Prune sparse sign and support rectangles for a separate charge. Frequent rectangles remain. |
+| 6 | [18](18.md) | Demand | Missing groups reduce the high mean. Even the best relaxed maximum exceeds the threshold. |
