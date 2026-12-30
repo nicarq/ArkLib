@@ -43,3 +43,6 @@ The last column records what the method eliminates or why it stops. Written dedu
 | 11 | [31](31.md) | Payment | Triangular independence pays sparse charges across adaptive affine subspaces. |
 | 11 | [32](32.md) | Identity | Seventeen thresholds give the sharp factor two for the integer count using tails alone. |
 | 11 | [33](33.md) | Algorithm | Affine suffix spans characterize minimal carry states at a fixed residue and row order. |
+| 12 | [34](34.md) | Algorithm | A separating mixture certifies row costs zero and one and bounds larger costs within nine. |
+| 12 | [35](35.md) | Payment | The tilted scalar cutoff matters on passing letters only when the maximum coefficient is at most four. |
+| 12 | [36](36.md) | Conditional | Adjacent integer roots improve a polynomial bound on the price lattice given suitable moments. |
