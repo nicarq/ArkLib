@@ -14,3 +14,11 @@ Baseline `a2d3d36bf`. Each note distinguishes a mathematical deduction from a fi
 | 3 | [08](08.md) | Conditional Cauchy–Schwarz retains all residues. Factor enumeration can still be exponential. |
 | 3 | [09](09.md) | High digits certify 623819 more crossings for all other signs on an earlier excluded tape. No conclusion on surviving mass. |
 | 4 | [10](10.md) | Overlapping subcubes can share one budget. Finding a cheap cover on surviving histories remains open. |
+
+## Decision
+
+Use the [conditional comparison](../prefix_count.md) with one stopping budget. Method 04 can price specific joint demands. Method 07 explains why the two planes on a shared site should retain the same lift. Method 09 checks how the graph behaves when many sites share one whole path. Method 10 gives an alternative budget split. No extra payments are assigned to the alternatives.
+
+For the rank-zero replay the low maximization over eight sites fails at the root on **every** tested quintet label. The corresponding comparison succeeds with two splits near the leaves. The [root proof](../prefix_count.md#an-obstruction-at-the-root-on-all-186-bit-labels) identifies the missing information as simultaneous attainment by the same signs. This leaves the integrated remaining charge open.
+
+Run `python3 -I -B diagnostics/prefixes/replay.py` from original. It runs each numerical block independently. The function definitions in 02 and 08 additionally need actual replay data for their full rank checks as described there. [Discovery](discovery.tsv) records queries and identifiers for inspiration only. No claim depends on a search result.
