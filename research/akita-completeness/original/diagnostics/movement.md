@@ -4,6 +4,19 @@ Start at `6a00f00fb`. Fix the actual shared setup, points, earlier proposals thr
 
 For the [surviving count K](sign_score.md), positive charge requires the actual direct price U ≥ T+1, with T = 499200000000. Use any fixed order of the signs. A quote P is any real function of the prefix and fixed data with final value U. In the calculation below the quotes use the original response at all three digit planes. Other gates remain in K. Neither K nor its minimizing graph is recomputed after a test.
 
+## What remains to prove
+
+The target E[K] ≤ 4056/2¹⁵⁰ remains open. On the actual earlier good submeasure, retain a charged edge in M if none of the allocated tests below removes it. A sufficient remaining inequality is **E[M] ≤ 4054/2¹⁵⁰**. The budget applies to any fixed choice of tests with the stated measurability and size. It does not pay for choosing the best order after seeing the signs.
+
+| Deduction | What is removed from the required mean | What survives |
+|---|---|---|
+| [Stopped price](#a-test-with-an-optional-stopping-time) | Charges whose adapted price score crosses 129 at any depth | Large price with too much drift or accumulated fee |
+| [Stopped low cells](#keeping-the-earlier-comparisons-during-the-sign-exposure) | Tested positive-gap hits with insufficient movement after reserving donor signs | Large joint movements and all untested edges |
+| [Weighted residues](#pricing-nearly-maximal-lows-without-a-rank-assumption) | Near-maximal lows that violate the rank-dependent cap | The rest, including every edge where the bound is deterministic |
+| [Pair-law limitation](#even-a-sum-of-arbitrary-pair-functions-has-a-floor) | No charge removed | A necessary earlier-mass condition for using a sum of pair functions |
+
+The comparison uses three different levels of evidence. The [private Lean checks](sign_score.md#verification-scope) verify abstract fair-tree implications and arithmetic. The identification of the stock hypotheses is a written proof. The two fixed replays test the hypotheses and limitations of candidate methods. They are not samples from which the probability of an earlier history can be inferred.
+
 ## A test with an optional stopping time
 
 At a node let P₊ and P₋ be its two child quotes. Put
