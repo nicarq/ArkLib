@@ -2,6 +2,36 @@
 
 The target is E[K] ≤ 4056/2¹⁵⁰ after the [score tests](../sign_score.md) and [repeated deletions](../explorations/core.md). Baseline `39b579a35`. The [assignments](methods.tsv) separate contributions by method. All entries retain the original shared setup, fresh proposal measure with failed paths priced at zero, first-passing law and later-stage accounting. Numbers for different approaches are alternatives unless explicitly combined.
 
+## Decision and scope
+
+1. **Use the actual masks in the earlier comparisons.** The [single and paired grids](../survivor_mean.md) and [integrated support calculation](../survivor_load.md) pay for large starting excesses on eligible positions and retain deterministic caps elsewhere. Notes 27 and 33 contribute different refinements. The exact histogram supersedes the coarser support calculation in 33. Note 49 is a tighter alternative to the single whole-grid cutoff. Notes 40 and 48 are combined only at the rates in the [joint accounting](../survivor_load.md#combining-actual-earlier-comparisons). The other payments are separate options. In particular 19 and 35 would make different analysis choices before computing the survivors.
+2. **Keep the original common sign vector.** The [projection obstruction](../survivor_obstruction.md) demonstrates a budget-sized difference even with 155-column marginals fixed. The real letter test excludes both synthetic laws. This is a limitation of the relaxation. It does not set a minimum projection order for the actual folds.
+3. **Price the remaining sign movements on the original good submeasure.** The goal is E[K·1_good] ≤ 4054/2¹⁵⁰, including sparse inputs and every residual rank. Note 44 separates a mixed price difference from an additive price tail. Start with the latter at residual rank zero. Dropping the common signed sums there loses exactly the kind of information illustrated by the obstruction. No numerical bound for the residual expectation is claimed.
+
+Entries marked payment prove an upper bound on a specified part. A conditional or structural result supplies an implication, not a discharge of its premise. Counts and impossibility results refer to the models named in their notes. Each note records its own Denseon and Graphify discovery query or result. Search matches are not proof evidence.
+
+## Reproduction
+
+From the original directory with the existing Lean toolchain, mathlib packages and C++17 compiler, run the following. The first command runs code in the reviewed notes. Like the other checks, it requires a trusted checkout.
+
+```sh
+python3 -B diagnostics/survivors/replay.py
+python3 -B diagnostics/sign_center.py
+python3 -B diagnostics/survivor_mean.py
+python3 -B diagnostics/survivor_load.py
+python3 -B diagnostics/survivor_pairs.py
+python3 -B diagnostics/survivor_odd.py
+python3 -B diagnostics/survivor_obstruction.py
+```
+
+After the [original check](../../RESULTS.md#reproduce-the-checks) has populated its output directory, verify both standalone files. They contain private lemmas and nine axiom reports. The original comparator remains unchanged.
+
+```sh
+export LEAN_PATH="/tmp/akita-original-check/lean:$(printf '%s:' "$PWD"/../../../.lake/packages/*/.lake/build/lib/lean)"
+lean -j2 -DautoImplicit=false -DwarningAsError=true diagnostics/SurvivorMean.lean
+lean -j2 -DautoImplicit=false -DwarningAsError=true diagnostics/SurvivorAtom.lean
+```
+
 ## Research ledger
 
 | Batch | Note | Scope | Contribution and limit |

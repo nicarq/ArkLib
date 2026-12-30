@@ -10,6 +10,10 @@ in [the comparison manifest](comparator.json) fix the experiment.
 
 The [50-method ledger](diagnostics/explorations/README.md) identifies the remaining sufficient estimate. After the [score tests](diagnostics/sign_score.md) and [iterated exclusions](diagnostics/explorations/core.md), the expected number of surviving charged edges must be at most 4056/2¹⁵⁰ on the original prior. This estimate remains open. The projection and moment obstructions concern particular proof methods. Neither establishes an honest-prover failure.
 
+The [next 50 investigations](diagnostics/survivors/README.md) concern that same count K. The [earlier grid and support bounds](diagnostics/survivor_load.md) cost less than 2/2¹⁵⁰ in its expectation. They leave a sufficient target of 4054/2¹⁵⁰ on the original good submeasure. At every rank the remaining calculation must keep uncovered columns and sign movements that pass the new bounds. This last estimate is open.
+
+The [155-column example](diagnostics/survivor_obstruction.md) shows precisely which projected information can lose the joint price. The two constructed distributions violate a constraint of the actual signed sums. They supply no evidence of protocol failure. The next calculation should retain the common donor coefficients on each earlier leaf, especially the sign-only price when the remaining setup image has rank zero.
+
 ## What Lean proves
 
 * [`Seven.failure_eq`](SevenLaw.lean) adds the seven reached exhaustion masses
