@@ -17,6 +17,45 @@ private theorem credit_transfer (f : History → ℝ) (r : CreditBase → ℝ)
   rw [mean_scale] at h
   exact h.trans ((mul_le_mul_of_nonneg_left (cap _) (rn _)).trans_eq (mul_comm _ _))
 
+private theorem drift_credit {X Y : Type} [Fintype X] [Fintype Y]
+    [Nonempty X] [Nonempty Y] (a : X → ℝ) (b : X → Y → ℝ)
+    (pa : ∀ x, 0 ≤ a x) (pb : ∀ x y, 0 ≤ b x y)
+    (ca : mean a ≤ 1) (cb : ∀ x, mean (b x) ≤ 1)
+    (s : ℕ) (event : X → Y → Prop)
+    (hit : ∀ x y, event x y → 3 * 2^s ≤ max (max (a x) (b x y)) (a x * b x y)) :
+    (mean fun x => mean fun y => if event x y then (1:ℝ) else 0) ≤ 1 / 2^s := by
+  have one (x : X) (y : Y) :
+      (3:ℝ) * 2^s * (if event x y then (1:ℝ) else 0) ≤
+      a x + (1 + a x) * b x y := by
+    have h := pa x
+    have g := pb x y
+    have hg := mul_nonneg h g
+    split
+    · next he =>
+      rw [mul_one]
+      refine (hit x y he).trans ?_
+      rw [max_le_iff, max_le_iff]
+      constructor
+      · constructor <;> linarith only [h,g,hg]
+      linarith only [h,g]
+    rw [mul_zero]
+    positivity
+  have row (x : X) :
+      (3:ℝ)*2^s * (mean fun y => if event x y then (1:ℝ) else 0) ≤ 1 + 2*a x := by
+    have h := mean_mono (one x)
+    rw [mean_scale, mean_add, mean_const, mean_scale] at h
+    have v := mul_le_mul_of_nonneg_left (cb x) (add_nonneg zero_le_one (pa x))
+    linarith only [h,v]
+  have h := mean_mono row
+  rw [mean_scale, mean_add, mean_const, mean_scale] at h
+  apply (le_div_iff₀ (by positivity : (0:ℝ) < 2^s)).mpr
+  linarith only [h,ca]
+
+private theorem drift_recompose (lo mid hi z : ℝ) (raw : z = lo + 16 * mid + 256 * hi) :
+    lo + mid + hi = 255 / 256 * lo + 240 / 256 * mid + z / 256 := by
+  rw [raw]
+  ring
+
 private abbrev CreditSlot := Fin 9 × Fin 6
 
 private theorem credit_debit
@@ -27,7 +66,7 @@ private theorem credit_debit
     (last : ∀ i u a b c,
       (mean fun t : Attempt 2 => f i (u,a,b,c,t)) ≤ r i (u,a,b) * w i (u,a,b) c)
     (grid : ∀ i, p i * mean (r i) ≤ 1 / 2^169)
-    (earlier : mean bad ≤ 1 / 2^168 + 1 / 2^180)
+    (earlier : mean bad ≤ 1 / 2^167)
     (debit : ∀ d, m d ≤ rest d + 512 * 511 * (bad d + ∑ i, f i d)) :
     mean m ≤ mean rest + 1 / 2^145 := by
   have cost (i : CreditSlot) : mean (f i) ≤ 1 / 2^169 :=
@@ -53,6 +92,8 @@ private theorem credit_count {J : Type} [Fintype J] (gate : History → Prop)
   apply counted_rows gate edge R m cover
   exact lt_of_le_of_lt paid unpaid
 
+#print axioms drift_recompose
+#print axioms drift_credit
 #print axioms credit_transfer
 #print axioms credit_debit
 #print axioms credit_count
