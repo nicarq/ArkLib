@@ -28,3 +28,6 @@ Start at `6a00f00fb`. Each [assignment](methods.tsv) concerns the actual fresh s
 | 8 | [22](22.md) | Constraint | Opposed price quantiles reduce the compatible total on arbitrary sign subcubes. |
 | 8 | [23](23.md) | Payment | Disjoint sets of mask rows pay for simultaneous excursions. Shared rows remain. |
 | 8 | [24](24.md) | Conditional | Two separated crossings can be factored after fixing their common signs. Direct jumps remain. |
+| 9 | [25](25.md) | Structure | Low cell energy modulo 1024 carries a bounded binary degree. Populated residues need many survivors. |
+| 9 | [26](26.md) | Conditional | Conflicting preferences of two price sums yield a multiplicative penalty. Their integrals remain. |
+| 9 | [27](27.md) | Obstruction | Sparse random projections necessarily retain many possible edges even before measuring their charge. |
