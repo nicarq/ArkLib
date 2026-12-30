@@ -153,4 +153,92 @@ private theorem edge_limit (n : ℕ) (limit : (n : ℝ) * 11910 ≤ 511 * (9 * 8
 #print axioms edge_capacity
 #print axioms edge_limit
 
+private def halfMove (p : List Bool → ℝ) (w : List Bool) :=
+  (p (true :: w) - p (false :: w)) / 2
+
+private def accumulatedCost (p : List Bool → ℝ) : List Bool → ℝ
+  | [] => 0
+  | _ :: w => accumulatedCost p w + ((p (true :: w) + p (false :: w)) / 2 - p w) +
+      splitFee (halfMove p w)
+
+private def priceScore (p : List Bool → ℝ) (w : List Bool) :=
+  p w - p [] - accumulatedCost p w
+
+private theorem price_split (p : List Bool → ℝ) (w : List Bool) (b : Bool) :
+    priceScore p (b :: w) = priceScore p w +
+      (if b then halfMove p w else -halfMove p w) - splitFee (halfMove p w) := by
+  cases b <;> simp only [priceScore, accumulatedCost, halfMove, Bool.false_eq_true, ↓reduceIte] <;> ring
+
+private def stoppedPrice (p : List Bool → ℝ) : List Bool → ℝ
+  | [] => 0
+  | b :: w => if 129 ≤ stoppedPrice p w then stoppedPrice p w else priceScore p (b :: w)
+
+private theorem price_stays (p : List Bool → ℝ) (rest w : List Bool)
+    (h : 129 ≤ priceScore p w) : 129 ≤ stoppedPrice p (rest ++ w) := by
+  induction rest with
+  | nil =>
+    cases w with
+    | nil => simpa [priceScore, accumulatedCost, stoppedPrice] using h
+    | cons b w =>
+      simp only [List.nil_append, stoppedPrice]
+      split <;> assumption
+  | cons b rest ih =>
+    rw [List.cons_append, stoppedPrice, ite_eq_left ih]
+    exact ih
+
+private theorem stopped_split (p : List Bool → ℝ) (w : List Bool) :
+    129 ≤ stoppedPrice p w ∨ stoppedPrice p w = priceScore p w := by
+  cases w with
+  | nil => simp [priceScore, accumulatedCost, stoppedPrice]
+  | cons b w =>
+    rw [stoppedPrice]
+    split
+    · exact Or.inl (by assumption)
+    · exact Or.inr rfl
+
+private theorem moving_price_pay {I : Type} [Fintype I] (p : I → List Bool → ℝ)
+    (cost : List Bool → ℝ) (cap : ∀ w, w.length = 930 → cost w ≤ 512 * 511)
+    (hit : ∀ w, w.length = 930 → 0 < cost w →
+      ∃ i a b, w = a ++ b ∧ 129 + accumulatedCost (p i) b ≤ p i b - p i []) :
+    branchMean cost 930 [] ≤ (512 * 511 / 2^186) * Fintype.card I := by
+  let d (i : I) (w : List Bool) := if 129 ≤ stoppedPrice (p i) w then 0 else halfMove (p i) w
+  have step (i : I) (w : List Bool) (b : Bool) :
+      stoppedPrice (p i) (b :: w) = stoppedPrice (p i) w +
+        (if b then d i w else -d i w) - splitFee (d i w) := by
+    by_cases h : 129 ≤ stoppedPrice (p i) w
+    · simp [stoppedPrice, h, d, splitFee]
+    · rw [stoppedPrice, ite_eq_right h, price_split]
+      simp only [d, ite_eq_right h, (stopped_split (p i) w).resolve_left h]
+  have hp := tree_pay cost (512 * 511) (by norm_num) (fun i ↦ stoppedPrice (p i)) d
+    (fun i w ↦ by simpa using step i w true)
+    (fun i w ↦ by simpa [sub_eq_add_neg] using step i w false) 930 []
+    (fun w hw ↦ cap w hw) (by
+      intro w hw hc
+      obtain ⟨i,a,b,rfl,hb⟩ := hit w hw hc
+      exact ⟨i, price_stays (p i) a b (by unfold priceScore; linarith only [hb])⟩)
+  simpa [stoppedPrice] using hp
+
+#print axioms moving_price_pay
+
+private theorem price_budget (oldBad paid remaining total : ℝ)
+    (earlier : oldBad ≤ (512 * 511) * ((1/2^168 : ℝ) + (65 * 44)/2^40958 + 1/2^320 +
+      229/2^181 + 512/2^178 + 9/2^174 + 36/2^177 + 2^17/2^188))
+    (price : paid ≤ (512 * 511 / 2^186) * 32768)
+    (rest : remaining ≤ 4054 / 2^150)
+    (split : total ≤ oldBad + paid + remaining) : total ≤ 4056 / 2^150 := by
+  have h : (65 * 44 : ℝ) / 2^40958 ≤ 1 / 2^200 := by
+    have t : (2 : ℝ)^212 ≤ 2^40958 := pow_le_pow_right₀ (by norm_num) (by decide)
+    exact (div_le_div_of_nonneg_left (by norm_num : (0 : ℝ) ≤ 65 * 44) (by positivity) t).trans
+      (by norm_num)
+  have ht : (2 : ℝ)^200 ≤ 2^320 := pow_le_pow_right₀ (by norm_num) (by decide)
+  have hb : oldBad ≤ (512 * 511) * ((1/2^168 : ℝ) + 1/2^200 + 1/2^200 +
+      229/2^181 + 512/2^178 + 9/2^174 + 36/2^177 + 2^17/2^188) := by
+    refine earlier.trans ?_
+    refine mul_le_mul_of_nonneg_left ?_ (by norm_num)
+    iterate 5 refine add_le_add ?_ le_rfl
+    exact add_le_add (add_le_add le_rfl h) (one_div_le_one_div_of_le (by positivity) ht)
+  exact split.trans ((add_le_add (add_le_add hb price) rest).trans (by norm_num))
+
+#print axioms price_budget
+
 end AkitaOriginal.Stock.Overflow
