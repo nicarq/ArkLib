@@ -251,3 +251,42 @@ Private Lean checks now include the full directed count argument
 at 65556 and the upper excess test. The frozen incremental audit
 returned 99 permitted dependency reports. The remaining count
 still needs the shared law outside the eliminated tests.
+
+## Does integrating all the raw products suffice?
+
+I screened the first harmonic of the input before expanding the
+mask signs. On a rank-zero replay the largest squared singular
+value went from about 63.2 million to 7.8 million after centering
+each row across positions. This was a floating diagnostic. Such
+centering would remove an actual common component. I therefore
+kept the whole shift and tested the strongest possible raw grid
+assumption with other rows allowed to agree.
+
+The search used slot biases, the mean drift, and a penalty for
+the estimated cost of passing every coefficient. An initial
+choice using the minimum digit in all planes would have put the
+opening words outside the canonical field interval. I increased
+plane two, repeated that pattern in the response rows, and
+searched over eight signed block totals. A Gaussian tail used
+in the search is replaced by a tilted binomial bound, exact
+colex histograms, a generating function for the block prefixes
+and a variance calculation for the projected drift. The two
+kinds of randomness are integrated in order. Common masks
+are kept fixed before the field packets are combined.
+
+[The calculation](../research/akita-completeness/original/diagnostics/joint_drift.md)
+establishes a comparison cost above the combined allowance.
+It survives counting a price miss only once and is amplified
+further by at least 240 ordered hits. This pinpoints information
+lost on the earlier rows. It leaves the stock prior open.
+The construction's high plane has energy 56999936. This
+exceeds even hbound(110) = 56768605 on the earlier
+[high-plane test](../research/akita-completeness/original/universal/anyhigh.md).
+The calculation therefore points toward a joint earlier bound
+rather than evidence of low admission on a real input.
+
+The frozen incremental check and axiom sweep passed, including
+104 dependency reports with only permitted axioms. The Lean
+argument for (68) takes a positive unit parameter, instantiated
+at 2⁻¹³⁶. The finite product law and numerical lower bound
+remain external. No fields of the unrestricted theorem changed.

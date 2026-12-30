@@ -1,0 +1,107 @@
+namespace AkitaOriginal.Stock.Overflow
+
+private theorem high_sum_neighbors {J : Type} [Fintype J] (n : Fintype.card J = 512)
+    (r : J → ℕ) (excess : 512 * 29151 < ∑ j, r j)
+    (i : J) (largest : ∀ j, r j ≤ r i) :
+    257 ≤ ∑ j, if 58302 ≤ r i + r j then 1 else (0 : ℕ) := by
+  have bound := sum_le_sum (s := univ) fun j _ => largest j
+  simp only [sum_const, card_univ, n, smul_eq_mul] at bound
+  have lt : 29151 < r i := by omega
+  let h := r i - 29151
+  have term (j : J) :
+      r j + h ≤ 29151 + (if 58302 ≤ r i + r j then 1 else 0) * (2 * h) := by
+    have := largest j
+    unfold h
+    split <;> simp only [one_mul,zero_mul] <;> omega
+  have s := sum_le_sum (s := univ) fun j _ => term j
+  rw [sum_add_distrib, sum_add_distrib, ← sum_mul] at s
+  simp only [sum_const, card_univ, n, smul_eq_mul] at s
+  by_contra! few
+  have b := Nat.mul_le_mul_right (2*h) (show
+      (∑ j, if 58302 ≤ r i + r j then 1 else 0) ≤ 256 by omega)
+  omega
+
+private theorem high_sum_hits {J : Type} [Fintype J] [Nonempty J] (n : Fintype.card J = 512)
+    (r : J → ℕ) (excess : 512 * 29151 < ∑ j, r j)
+    (edge : J → J → Prop) (v : J → J → ℕ)
+    (budget : ∀ i, ∑ j, v i j ≤ 499200000000)
+    (miss : ∀ i j, ¬edge i j → 29054275721 ≤ v i j) :
+    240 ≤ ∑ i, ∑ j, if edge i j ∧ 58302 ≤ r i + r j then 1 else (0 : ℕ) := by
+  obtain ⟨i,_,big⟩ := exists_max_image univ r univ_nonempty
+  have cnt := high_sum_neighbors n r excess i (fun j => big j (mem_univ j))
+  have term (j : J) : 29054275721 * (if 58302 ≤ r i + r j then 1 else 0) ≤
+      29054275721 * (if edge i j ∧ 58302 ≤ r i + r j then 1 else 0) + v i j := by
+    by_cases he : edge i j
+    · simp [he]
+    have := miss i j he
+    by_cases h : 58302 ≤ r i + r j <;> simp [he,h]
+    omega
+  have s := sum_le_sum (s := univ) fun j _ => term j
+  rw [sum_add_distrib, ← mul_sum, ← mul_sum] at s
+  refine le_trans ?_ (single_le_sum (f := fun k =>
+    ∑ j, if edge k j ∧ 58302 ≤ r k + r j then 1 else (0:ℕ)) (fun _ _ => Nat.zero_le _)
+    (mem_univ i))
+  have := budget i
+  omega
+
+private theorem drift_tangent (v c : ℝ) (hc : |c| ≤ 49/8) (hv : |v| ≤ 57)
+    (good : Prop) (admitted : good → |v| ≤ 8) :
+    2*c*v-c^2 ≤ min (v^2) 64 + if good then (0:ℝ) else 2*(49/8)*57 := by
+  by_cases g : good
+  · have t := pow_le_pow_left₀ (abs_nonneg v) (admitted g) 2
+    rw [sq_abs] at t
+    rw [ite_eq_left g]
+    rw [min_eq_left (show v^2 ≤ 64 by linarith only [t])]
+    nlinarith only [sq_nonneg (c-v)]
+  rw [ite_eq_right g]
+  have b : c*v ≤ 49/8 * 57 := by
+    refine le_trans (le_abs_self _) ?_
+    rw [abs_mul]
+    exact mul_le_mul hc hv (abs_nonneg _) (by norm_num)
+  nlinarith only [b, sq_nonneg c, le_min (sq_nonneg v) (show (0:ℝ) ≤ 64 by norm_num)]
+
+private theorem drift_mean_tail {D : Type} [Fintype D] [Nonempty D] (r : D → ℝ)
+    (level : 29380 ≤ mean r)
+    (moment : (mean fun d => 1250 * Real.exp ((r d - mean r - 11500)/1250 - 1)) < 5) :
+    1/64 < mean fun d => if 29175 < r d then 1 else 0 := by
+  have one (d : D) : r d - mean r ≤ -205 +
+      11705 * (if 29175 < r d then 1 else 0) +
+       1250 * Real.exp ((r d - mean r - 11500)/1250 - 1) := by
+    split
+    · linarith only [Real.add_one_le_exp ((r d - mean r - 11500)/1250 - 1)]
+    next h =>
+      linarith only [level, not_lt.mp h, Real.exp_pos ((r d - mean r - 11500)/1250 - 1)]
+  have s := mean_mono one
+  rw [mean_sub, mean_const, mean_add, mean_add, mean_const, mean_scale] at s
+  linarith only [moment,s]
+
+private theorem drift_obstruction {D : Type} [Fintype D] (gate covered : D → Prop)
+    (q m : D → ℝ) (pos : ∀ d, 0 ≤ q d ∧ 0 ≤ m d)
+    (force : ∀ d, gate d → ¬ covered d → q d < 1 → 240 ≤ m d)
+    (e : ℝ) (ep : 0 < e) (mass : 3*e ≤ mean fun d => if gate d then 1 else 0)
+    (paid : mean q ≤ 245/100*e) (bill : mean m ≤ e/4) :
+    e/2 < mean fun d => if gate d ∧ covered d then 1 else 0 := by
+  have one (d : D) : 240 * (if gate d then 1 else 0) ≤
+      m d + 240 * ((if gate d ∧ covered d then 1 else 0) + q d) := by
+    have hp := pos d
+    by_cases g : gate d
+    · by_cases c : covered d
+      · simp only [g,c, and_self, ↓reduceIte]
+        linarith
+      simp only [g,c, and_false, ↓reduceIte]
+      rcases lt_or_ge (q d) 1 with h | h
+      · linarith [force d g c h]
+      · linarith
+    simp only [g, false_and, ↓reduceIte]
+    linarith
+  have s := mean_mono one
+  rw [mean_scale,mean_add,mean_scale,mean_add] at s
+  linarith only [s,mass,paid,bill,ep]
+
+#print axioms high_sum_neighbors
+#print axioms high_sum_hits
+#print axioms drift_tangent
+#print axioms drift_mean_tail
+#print axioms drift_obstruction
+
+end AkitaOriginal.Stock.Overflow
