@@ -19,3 +19,6 @@ Start at `6a00f00fb`. Each [assignment](methods.tsv) concerns the actual fresh s
 | 5 | [13](13.md) | Payment | A fixed-norm comparison with 930 equal coefficients saves 21 bits at order 200. Smaller highs remain. |
 | 5 | [14](14.md) | Cap | Match the suffix distribution against its reflected residues to reduce middle carry costs. |
 | 5 | [15](15.md) | Structure | Two pending residues preserve joint feasibility in cyclic column pricing. Reachable digit triples still matter. |
+| 6 | [16](16.md) | Structure | Negative cycles reduce the joint upper price from two-sign differences. Their presence is unpriced. |
+| 6 | [17](17.md) | Cap | Couple opposite tap increments across the endpoint letters before applying absolute values. |
+| 6 | [18](18.md) | Payment | Swap signs in different rows at shared physical taps. The remaining orientation classes still need bounds. |
