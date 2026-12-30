@@ -10,3 +10,6 @@ Baseline `a2d3d36bf`. Each note distinguishes a mathematical deduction from a fi
 | 2 | [04](04.md) | Unequal projections certify one simultaneous four-site tail. Milder movements remain. |
 | 2 | [05](05.md) | A fractional bound includes the exact entropy penalty in a five-tap example. Dense overlap can erase the gain. |
 | 2 | [06](06.md) | Exponential clocks count the first bad omission once. Joint probabilities of the stopped sets remain unknown. |
+| 3 | [07](07.md) | Shared carries remove a candidate edge in every one of 16384 completions. Other edges remain. |
+| 3 | [08](08.md) | Conditional Cauchy–Schwarz retains all residues. Factor enumeration can still be exponential. |
+| 3 | [09](09.md) | High digits certify 623819 more crossings for all other signs on an earlier excluded tape. No conclusion on surviving mass. |
