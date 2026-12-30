@@ -25,3 +25,6 @@ The last column records what the method eliminates or why it stops. Written dedu
 | 5 | [13](13.md) | Identity | Quadratic polarization computes the exact average bias after lifting low energies one bit. |
 | 5 | [14](14.md) | Payment | A cosine sum certifies small projected sets when five rows qualify per character. |
 | 5 | [15](15.md) | Complexity | Raw response tensors retain a large identity submatrix at a balanced letter cut. |
+| 6 | [16](16.md) | Payment | Predictable carry lists cost little when the low map loses enough signs. |
+| 6 | [17](17.md) | Structural | The 128-word comparison rules out three isolated letters under the specified restriction except for a paid tail. |
+| 6 | [18](18.md) | Payment | Quadratic elimination gives a finite projected drift test at any positive tilt. |
