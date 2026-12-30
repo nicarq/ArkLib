@@ -10,40 +10,39 @@ private theorem offset_signed {J : Type} [Fintype J]
     (mul_nonneg hu (sub_nonneg.mpr miss.le)))
 
 private theorem offset_tangent {J : Type} [Fintype J]
-    (s b : J → ℝ) (hs : 0 ≤ ∑ j, s j)
-    (hb : (∑ j, b j) ≤ ∑ _ : J, (-168:ℝ)) :
-    (∑ _ : J, (1:ℝ)) ≤ ∑ j, Real.exp ((s j - b j - 168) * Real.log 2) := by
-  have a : 0 ≤ ∑ j, (s j - b j - 168) := by
+    (k : ℕ) (s b : J → ℝ) (hs : 0 ≤ ∑ j, s j)
+    (hb : (∑ j, b j) ≤ ∑ _ : J, (-(k : ℝ))) :
+    (∑ _ : J, (1:ℝ)) ≤ ∑ j, Real.exp ((s j - b j - k) * Real.log 2) := by
+  have a : 0 ≤ ∑ j, (s j - b j - k) := by
     rw [sum_sub_distrib, sum_sub_distrib]
     rw [sum_neg_distrib] at hb
     linarith only [hs, hb]
   have h := sum_le_sum (s := univ) fun j _ =>
-    Real.add_one_le_exp ((s j - b j - 168) * Real.log 2)
+    Real.add_one_le_exp ((s j - b j - k) * Real.log 2)
   rw [sum_add_distrib, ← sum_mul] at h
   exact le_trans (le_add_of_nonneg_left
     (mul_nonneg a (Real.log_nonneg (by norm_num : (1:ℝ) ≤ 2)))) h
 
 private theorem offset_leaf {D J : Type} [Fintype D] [Fintype J] [Nonempty J]
-    (cost : D → ℝ) (s : D → J → ℝ) (b : J → ℝ)
+    (k : ℕ) (cost : D → ℝ) (s : D → J → ℝ) (b : J → ℝ)
     (hit : ∀ d, cost d ≤ 512 * 511)
     (positive : ∀ d, 0 < cost d → 0 ≤ ∑ j, s d j)
-    (rate : (∑ j, b j) ≤ ∑ _ : J, (-168:ℝ))
+    (rate : (∑ j, b j) ≤ ∑ _ : J, (-(k : ℝ)))
     (moment : ∀ j, (mean fun d => Real.exp ((s d j - b j) * Real.log 2)) ≤ 1001 / 1000) :
-    mean cost ≤ 1 / 2^150 := by
-  let z := fun (j : J) (d : D) => Real.exp ((s d j - b j - 168) * Real.log 2)
-  have moment' (j : J) : mean (z j) ≤ (1 / 2^168) * (1001/1000) := by
-    have eq : z j = fun d => (1 / 2^168) * Real.exp ((s d j - b j) * Real.log 2) := by
+    mean cost ≤ 512 * 511 * ((1 / 2^k) * (1001/1000)) := by
+  let z := fun (j : J) (d : D) => Real.exp ((s d j - b j - k) * Real.log 2)
+  have moment' (j : J) : mean (z j) ≤ (1 / 2^k) * (1001/1000) := by
+    have eq : z j = fun d => (1 / 2^k) * Real.exp ((s d j - b j) * Real.log 2) := by
       funext d
       dsimp [z]
-      rw [sub_mul, Real.exp_sub, show (168:ℝ) = (↑(168:ℕ) : ℝ) by norm_num,
-        Real.exp_nat_mul, Real.exp_log (by norm_num : (0:ℝ) < 2)]
+      rw [sub_mul, Real.exp_sub, Real.exp_nat_mul, Real.exp_log (by norm_num : (0:ℝ) < 2)]
       ring
     rw [eq, mean_scale]
-    exact mul_le_mul_of_nonneg_left (moment j) (by norm_num)
+    exact mul_le_mul_of_nonneg_left (moment j) (by positivity)
   have point (d : D) :
       (∑ _ : J, cost d) ≤ 512 * 511 * ∑ j, z j d := by
     by_cases pos : 0 < cost d
-    · have h := offset_tangent (s d) b (positive d pos) rate
+    · have h := offset_tangent k (s d) b (positive d pos) rate
       have upper := sum_le_sum (s := (univ : Finset J)) fun _ _ => hit d
       refine upper.trans ?_
       simpa only [mul_sum, mul_one, z] using
@@ -58,23 +57,22 @@ private theorem offset_leaf {D J : Type} [Fintype D] [Fintype J] [Nonempty J]
   rw [sum_const, card_univ, nsmul_eq_mul] at total
   refine le_of_mul_le_mul_left ?_ (by positivity : (0:ℝ) < Fintype.card J)
   exact h.trans ((mul_le_mul_of_nonneg_left total (by norm_num : (0:ℝ) ≤ 512 * 511)).trans
-    (by nlinarith only [show (0:ℝ) ≤ Fintype.card J from by positivity]))
+    (le_of_eq (by ring)))
 
-private theorem offset_partition {D I : Type} [Fintype D] [Nonempty D] [Fintype I]
-    (part : D → I) (f : D → ℝ) (bound : ℝ)
-    (localBound : ∀ i, (mean fun d : {d // part d = i} => f d.val) ≤ bound) :
-    mean f ≤ bound := by
-  have total : (∑ d, f d) ≤ ∑ _ : D, bound := by
-    rw [← Fintype.sum_fiberwise part f, ← Fintype.sum_fiberwise part (fun _ => bound)]
+private theorem offset_partition {D I : Type} [Fintype D] [Fintype I]
+    (part : D → I) (f bound : D → ℝ)
+    (localBound : ∀ i, (mean fun d : {d // part d = i} => f d.val) ≤
+      mean fun d : {d // part d = i} => bound d.val) :
+    mean f ≤ mean bound := by
+  have total : (∑ d, f d) ≤ ∑ d, bound d := by
+    rw [← Fintype.sum_fiberwise part f, ← Fintype.sum_fiberwise part bound]
     refine sum_le_sum fun i _ => ?_
     cases isEmpty_or_nonempty {d // part d = i} with
     | inl h => simp
     | inr h =>
-      have e := (localBound i).trans (mean_const (α := {d // part d = i}) bound).ge
+      have e := localBound i
       rw [mean, mean, ← mul_sum, ← mul_sum] at e
       exact le_of_mul_le_mul_left e (by positivity)
-  have eq := (mean_const (α := D) bound).le
-  refine le_trans ?_ eq
   rw [mean, mean, ← mul_sum, ← mul_sum]
   exact mul_le_mul_of_nonneg_left total (by positivity)
 
@@ -96,6 +94,36 @@ private theorem offset_debit {D : Type} [Fintype D] (charge paid bad rem : D →
   rw [mean_add, mean_add] at h
   exact offset_numbers h tiles bounds last
 
+private theorem offset_collision {D : Type} [Fintype D] [Nonempty D]
+    (p : D → ℝ) (d e : ℝ) (hd : 0 ≤ d) (he : 0 ≤ e)
+    (pairs : (mean fun x => p x ^ 2) ≤ d * mean p + e^2) :
+    mean p ≤ d + e := by
+  have h := mean_mono (fun x => show 2 * mean p * p x - (mean p)^2 ≤ p x ^ 2 by
+    nlinarith only [sq_nonneg (mean p - p x)])
+  rw [mean_sub, mean_scale, mean_const] at h
+  by_contra! gt
+  have a := mul_lt_mul_of_pos_left gt (show 0 < mean p by linarith only [gt, hd, he])
+  nlinarith only [h, pairs, a, mul_nonneg he (show 0 ≤ mean p - e by linarith only [gt, hd])]
+
+private theorem offset_single {D : Type} [Fintype D]
+    (cost gate : D → ℝ)
+    (cap : mean cost ≤ mean fun x => (512 * 511 * ((1 / 2^43) * (1001 / 1000))) * gate x)
+    (uniqueMask : mean gate ≤ 1 / 2^129) :
+    mean cost ≤ 512 * 511 * ((1 / 2^172) * (1001/1000)) := by
+  rw [mean_scale] at cap
+  exact cap.trans ((mul_le_mul_of_nonneg_left uniqueMask (by norm_num)).trans (by norm_num))
+
+set_option exponentiation.threshold 400 in
+private theorem offset_totals :
+    512 * 511 * ((1 / 2^168) * (1001/1000)) ≤ (1:ℝ) / 2^150 ∧
+    512 * 511 * (9 * (1 / 2^177 + 2^80 * (1 / 2^258 + 1 / 2^282)) +
+      9 * (1 / 2^242 + (1001/1000) * (1 / 2^172)) + 1 / 2^320 + 1 / 2^178) ≤
+        (1:ℝ) / 2^150 := by
+  norm_num
+
+#print axioms offset_totals
+#print axioms offset_collision
+#print axioms offset_single
 #print axioms offset_partition
 #print axioms offset_debit
 #print axioms offset_signed

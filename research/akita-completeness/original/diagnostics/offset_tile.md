@@ -164,5 +164,5 @@ and application to stock data are written arguments and external
 checks. The frozen comparator passed with the target open. The check
 reused matching prepared inputs, rebuilt OverflowLaw and EntropyLaw,
 and swept 2854 declarations in 125 original modules without sorry or
-nonstandard axioms. All five new dependency reports use only propext,
-Classical.choice and Quot.sound.
+nonstandard axioms. The [structural extension](offset_structure.md) records the updated
+dependency reports, the second allocation and the remaining bound.
