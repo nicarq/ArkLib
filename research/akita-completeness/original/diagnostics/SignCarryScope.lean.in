@@ -331,17 +331,24 @@ private theorem sign_ordered_count {D : Type} (S : Finset D)
 #print axioms sign_ordered_count
 
 set_option maxRecDepth 16384 in
-private theorem sign_core_budget {D : Type} [Fintype D]
-    (charge paid rest core : D → ℝ) (gate : Fin 9 → D → ℝ)
+private theorem sign_core_budget {D E : Type} [Fintype D] [Fintype E]
+    (edges : Fintype.card E = 512 * 511)
+    (charge paid rest : D → ℝ) (before after : E → D → ℝ) (gate : Fin 9 → D → ℝ)
     (upper : ∀ d, charge d ≤ paid d + (512 * 511) * (∑ i, gate i d) + rest d)
     (labels : mean paid ≤ 1 / 2^152)
     (groups : ∀ i, mean (gate i) ≤ 1 / 2^177 + (1 / 2^172 + 1 / 2^175))
-    (removed : (mean fun d => rest d - core d) ≤ 4938 / (1000 * 2^150))
-    (remaining : mean core ≤ 4056 / 2^150) :
+    (scored : mean rest ≤ (512 * 511) * (1 / 2^173 + 4096 / 2^186) +
+      ∑ e, mean (before e))
+    (removed : ∀ e, (mean fun d => before e d - after e d) ≤
+      4938 / (1000 * 2^150 * (512 * 511)))
+    (remaining : ∑ e, mean (after e) ≤ 4056 / 2^150) :
     mean charge < 2031 / 2^149 := by
   apply sign_debit charge paid rest gate upper labels groups
-  rw [mean_sub] at removed
-  linarith only [removed, remaining]
+  have total := sum_le_sum (s := univ) (fun e _ => removed e)
+  simp_rw [mean_sub] at total
+  rw [sum_sub_distrib, sum_const, card_univ, edges, nsmul_eq_mul] at total
+  norm_num only [Nat.cast_mul, Nat.cast_ofNat] at total
+  linarith only [scored, total, remaining]
 
 #print axioms sign_core_budget
 

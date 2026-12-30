@@ -6,6 +6,10 @@ setup. Each of seven stages gets up to 4,096 attempts and uses its first passing
 nonce. The bound concerns response exhaustion. The five source files and schedule
 in [the comparison manifest](comparator.json) fix the experiment.
 
+## Unrestricted L3 research
+
+The [50-method ledger](diagnostics/explorations/README.md) identifies the remaining sufficient estimate. After the [score tests](diagnostics/sign_score.md) and [iterated exclusions](diagnostics/explorations/core.md), the expected number of surviving charged edges must be at most 4056/2¹⁵⁰ on the original prior. This estimate remains open. The projection and moment obstructions concern particular proof methods. Neither establishes an honest-prover failure.
+
 ## What Lean proves
 
 * [`Seven.failure_eq`](SevenLaw.lean) adds the seven reached exhaustion masses
