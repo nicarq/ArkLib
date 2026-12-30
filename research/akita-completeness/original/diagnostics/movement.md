@@ -61,3 +61,62 @@ For this **fixed** support split the taps into 15 and 16 in spatial order. Write
     Pr(U > T | these earlier folds and supports) ≥ 89413744 / 2³¹ > 1/25.
 
 On the all-negative row example the existing row calculator gives 175668 ordered raw hits and exactly 164268 minimum hits under the ten graph constraints. These are prices and graph statistics before the other charge indicators. Neither number is a lower bound on K. The [earlier grid exception](sign_score.md#results-and-decision) already excludes this history and support independently of the signs. This disproves a uniform conditional small-tail argument on unrestricted fixed images if it drops the earlier good-event restriction. It leaves the actual required mean on the surviving submeasure open.
+
+## Keeping the earlier comparisons during the sign exposure
+
+At a low cell t, let R be any reserved subset of the actual taps. Put
+
+    W(t,R) = ∑ᵢ wᵢ ∑_{h=1}^7 bₕ ∏_{k∈R} |cos(πh cᵢₖ/8)|.
+
+Here c includes the tap's negacyclic wrap and [the seven coefficients](sign_center.md#low-means-using-one-earlier-product-at-a-time) b sum to 42. Write Dₜ(p) for the low cell's conditional mean after prefix p. Until the first sign in R is read, inclusive of the prefix just before that read,
+
+    Dₜ(p) ≤ 4928 + W(t,R).
+
+In fact the Euclidean length of the vector of Dₜ increments up to any such prefix is at most W(t,R), and the sum of their absolute values is at most 101 W(t,R)/20. These statements are pointwise on every path. For one site and one harmonic, exposing k multiplies the character by a phase in place of its mean cosine. The change has modulus |sin θₖ| times the product of the remaining cosine moduli, with θₖ = πh cᵢₖ/8. The squares telescope because sin²θ = 1−cos²θ. For absolute values use |sin θ| ≤ (101/20)(1−|cos θ|). A nonunit cosine here has modulus at most cos(π/8) < 924/1000, and 1924/76 < (101/20)². Telescope again, then use the triangle inequality for the sum of harmonics. The constant and parity terms never move and total at most 224·22. Remaining unrevealed signs outside R only decrease the bounds. This argument uses single sign reveals, without a change of coordinates.
+
+For a whole donor row W is exactly the [grid envelope](survivor_mean.md#keeping-the-fourth-harmonic) using B plus the fourth harmonic. Thus [the earlier payments](survivor_load.md) bound the same sums of W even at different stopping prefixes for different cells, provided the assigned donors are still unread. No union over prefixes or new comparison is needed. Use W = 9408 for an empty reserve. One can always stop at the root and use Dₜ([]) itself. This removes an assumption of small early low movements. It gives no automatic control over the last donor signs.
+
+For each ordered edge use its two columns with two cells per plane in each. Choose for each low cell a stopping time σₜ and a deterministic upper bound Bₜ on Dₜ(σₜ) from the fixed pre-sign data, for instance the bound above. A single sign order serves the edge. Take the sum of the following processes.
+
+* For each middle or high cell, take the change in its conditional mean from the root.
+* For each low cell, take Dₜ(p) minus its value at the earlier of p and σₜ.
+
+The sum Y starts at zero and is a martingale. Each low increment is either retained or dropped before reading the bit. At a charged leaf, [the two other means](survivor_mean.md) give
+
+    Y ≥ g = 58302 − 4(5444+721) − ∑ₜ Bₜ.
+
+For g > 0 apply the stopping test to 258 Y/g with cost at most one for this edge. For g ≤ 0 skip that test and keep its entire charge. The same argument works for every residual rank. For each schedule one test on each ordered edge together costs as much as one test at the full cap in the preceding budget. For example 30400 common tests and 2368 schedules per edge fit. Here M deletes individual detected edges as well as edges detected by a common test. On every remaining tested hit, the half-differences r of Y satisfy
+
+    ∑ min(|r|,129r²/g) > g/2,    258∑ r² > g².
+
+This removes the contribution of hits violating either necessary condition. It gives the actual earlier offsets and other gates their original mass. It does not bound the undetected count or allow us to rerun an earlier exclusion on M.
+
+## When a low statistic can first change
+
+Fix any set of m low letters. Collect their signed input coefficients in a matrix C with one column per sign. Conditional on an ordinary sign prefix, the residues of the unrounded letters modulo 16 have a fixed parity in each coordinate. Subtract these parities and divide by two to obtain an eight-valued letter in each coordinate. The conditional distribution of this vector is uniform on the product if and only if
+
+    for every nonzero h in (ℤ/8)^m there is an unread k with h·Cₖ = 4 modulo 8.
+
+Indeed up to a fixed complex phase each character mean is the product over unread k of cos(π h·Cₖ/8). A finite law is uniform exactly when all its nonconstant character means vanish, by summing the geometric series for every coordinate. This equivalence needs no independence between the letters. It tests the original shared signs. If it fails, retain the actual product, including its phase when needed.
+
+For m = 1 this requires taps divisible by precisely 1, 2 and 4 among the powers of two. The eight sign choices of three such taps already give all residues of the fixed parity. The first differing valuation distinguishes any two sums modulo 16. For m = 2 test the axes and 15 representatives with both entries nonzero after identifying odd multiples. Multiplication by an odd unit fixes the residue 4. In particular pairwise uniformity does not assert uniformity of the whole row.
+
+The [low checker](movement_low.py) runs within the price replay. It exhausts all 4096 coefficient triples modulo 16 and checks every translation for triples giving eight residues. In the following checks the natural order means row order then increasing support position without the eight-tap permutation of the price table.
+
+* On the [first rank-zero replay](residual.md#a-rank-zero-exposure-in-the-original-folds), the final 106 taps pass all singleton tests across 131072 letters. At 105, two letters fail. Greedy selection by most uncovered site and valuation pairs gives a sufficient set of 56 taps, checked by a second union. It need not be minimal. Reading these last keeps every individual low law fixed throughout the first 874 reveals on **all** paths.
+* The four low cells of columns 0 and 1 have indices 0, 512, 171 and 683. For their 512 letters all 130816 unordered pairs pass with the last 124 natural taps. Thus every function of their single and pair distributions is fixed through the first 806 reveals, including every conditional moment of degree at most two in the individual squared low digits.
+* On the dense replay even all 930 taps leave 129756 singleton tests failing, and 130753 of the same 130816 pairs fail. No independent-letter substitution is valid there. These counts concern the fixed folds and supports only.
+
+In the score used here each increase is at most 1/2, since ±x−min(|x|,x²/2) ≤ 1/2. This is [`score_capacity`](SignScore.lean), for an arbitrary real prefix function. While the two children have identical quotes the score does not change. So any quote depending only on the indicated single laws in the greedy order can reach at most 28, and one depending only on the indicated single and pair laws in the natural order at most 62. Both fall short of 129 even with optimal scaling. The statement requires identical quotes on equal summaries at the same depth. It leaves open different orders, earlier dependence on other planes and higher interactions. A late change to the true price as terminal quote cannot recover the lost steps.
+
+## An obstruction independent of sign order
+
+On any fiber with pairwise uniform eight-valued letters Xᵢ, take any additive function F = a + ∑ dᵢ(Xᵢ), centered so E dᵢ = 0. Assume F ≥ 0 only on the actual sign support. For any reachable z put cᵢ = 8·1{Xᵢ = Xᵢ(z)} − 1. Then E cᵢ = 0 and E cᵢ dⱼ is dᵢ(Xᵢ(z)) for i = j and zero otherwise. Hence
+
+    F(z) = E[(1+∑ cᵢ)F] ≤ (1+7m) E F.
+
+[Lean](SignScore.lean) proves `additive_floor` from these centering, cross-moment, pointwise and mass hypotheses. The implication from the actual tap test is the written argument above. The constant can be sharp. The checker constructs nine pairwise uniform letters on 64 equally likely outcomes from the two coordinates and the eight slopes over the field of eight elements. The additive function 1+∑ cᵢ at the origin is 64 there and zero elsewhere. Both the pair counts and all 64 function values are checked directly.
+
+Thus on the first replay an additive majorant using the 512 indicated letters would cost at least 1/3585 if it covered even one actual hit at value one. This exceeds the whole remaining bound 4054/2¹⁵⁰ by a factor greater than 2¹²⁶ **before** weighting the earlier fiber. This does not exhibit a hit, impose a separate bound on each fiber or exclude summing sufficiently rare fibers. It rules out buying such a local bound merely by restricting additive majorants to the true sign support.
+
+The next calculation should retain the dependence of the direct price on the middle and high digits at the same taps. For example test the conditional price changes after exposing the shared raw sums, with the low character factors above for unresolved taps. Include actual earlier grid weights and retain the charged edge and price on the same completion. The unresolved estimate is the expectation of M on that prior. The 50 [research notes](movements/README.md) explore alternatives. Their optional extra payments are not in the budget used here.

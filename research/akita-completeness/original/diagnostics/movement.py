@@ -10,6 +10,7 @@ import numpy as np
 from band_rows import _response, _bounds
 from joint_load import _raw
 from joint_gate import _layout
+from movement_low import _check_low
 from physical import later
 from residual_tape import _trace
 from shared import _read
@@ -127,6 +128,7 @@ def _experiment(work, dense, exe):
     g = [(224 * (80 <= j < 272) + sum(e[3072+j:5712:512]) + 49) // 50 for j in range(512)]
     rng = Random(69)
     words = [rng.getrandbits(129) for _ in range(30)]
+    _check_low(x, words, dense)
     rows, _ = _completions(x, words)
     price = _costs(g, rows[0])
     assert price == (409307275505 if dense else 75208853047)

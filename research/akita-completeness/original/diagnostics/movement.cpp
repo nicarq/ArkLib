@@ -1,4 +1,3 @@
-#include <algorithm>
 #include <array>
 #include <cassert>
 #include <cstdint>
@@ -48,8 +47,9 @@ struct State {
     }
 
     void add(int k, int side, int t, I w, int y) const {
-        int i = ((y % 256 + 256) % 256) / 2;
-        I q = ((y % 256 + 256) % 256 - y) / -256;
+        int residue = (y % 256 + 256) % 256;
+        int i = residue / 2;
+        I q = (y - residue) / 256;
         values[k][side][0][3*t % 512] += w * lo[i];
         values[k][side][1][(3*t+1) % 512] += w * mid[i];
         values[k][side][2][(3*t+2) % 512] += w * (square[i] + 2*q*high[i] + q*q*unit);

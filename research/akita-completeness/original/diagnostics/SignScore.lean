@@ -169,6 +169,23 @@ private theorem price_split (p : List Bool → ℝ) (w : List Bool) (b : Bool) :
       (if b then halfMove p w else -halfMove p w) - splitFee (halfMove p w) := by
   cases b <;> simp only [priceScore, accumulatedCost, halfMove, Bool.false_eq_true, ↓reduceIte] <;> ring
 
+private theorem score_capacity (p : List Bool → ℝ) (rest w : List Bool) :
+    priceScore p (rest ++ w) ≤ priceScore p w + (rest.length : ℝ) / 2 := by
+  induction rest with
+  | nil => simp
+  | cons b rest ih =>
+    have h (x : ℝ) : (if b then x else -x) - splitFee x ≤ 1 / 2 := by
+      rw [splitFee, sub_le_iff_le_add, add_min]
+      refine le_min ?_ ?_
+      · cases b <;> simp only [Bool.false_eq_true, ↓reduceIte] <;>
+          linarith only [le_abs_self x, neg_le_abs x]
+      · cases b <;> simp only [Bool.false_eq_true, ↓reduceIte] <;>
+          linarith only [sq_nonneg (x-1), sq_nonneg (x+1)]
+    rw [List.cons_append, price_split, List.length_cons, Nat.cast_add, Nat.cast_one]
+    linarith only [ih, h (halfMove p (rest ++ w))]
+
+#print axioms score_capacity
+
 private def stoppedPrice (p : List Bool → ℝ) : List Bool → ℝ
   | [] => 0
   | b :: w => if 129 ≤ stoppedPrice p w then stoppedPrice p w else priceScore p (b :: w)
@@ -197,10 +214,11 @@ private theorem stopped_split (p : List Bool → ℝ) (w : List Bool) :
     · exact Or.inr rfl
 
 private theorem moving_price_pay {I : Type} [Fintype I] (p : I → List Bool → ℝ)
-    (cost : List Bool → ℝ) (cap : ∀ w, w.length = 930 → cost w ≤ 512 * 511)
+    (cost : List Bool → ℝ) (limit : ℝ) (hlimit : 0 ≤ limit)
+    (cap : ∀ w, w.length = 930 → cost w ≤ limit)
     (hit : ∀ w, w.length = 930 → 0 < cost w →
       ∃ i a b, w = a ++ b ∧ 129 + accumulatedCost (p i) b ≤ p i b - p i []) :
-    branchMean cost 930 [] ≤ (512 * 511 / 2^186) * Fintype.card I := by
+    branchMean cost 930 [] ≤ (limit / 2^186) * Fintype.card I := by
   let d (i : I) (w : List Bool) := if 129 ≤ stoppedPrice (p i) w then 0 else halfMove (p i) w
   have step (i : I) (w : List Bool) (b : Bool) :
       stoppedPrice (p i) (b :: w) = stoppedPrice (p i) w +
@@ -209,7 +227,7 @@ private theorem moving_price_pay {I : Type} [Fintype I] (p : I → List Bool →
     · simp [stoppedPrice, h, d, splitFee]
     · rw [stoppedPrice, ite_eq_right h, price_split]
       simp only [d, ite_eq_right h, (stopped_split (p i) w).resolve_left h]
-  have hp := tree_pay cost (512 * 511) (by norm_num) (fun i ↦ stoppedPrice (p i)) d
+  have hp := tree_pay cost limit hlimit (fun i ↦ stoppedPrice (p i)) d
     (fun i w ↦ by simpa using step i w true)
     (fun i w ↦ by simpa [sub_eq_add_neg] using step i w false) 930 []
     (fun w hw ↦ cap w hw) (by
@@ -219,6 +237,38 @@ private theorem moving_price_pay {I : Type} [Fintype I] (p : I → List Bool →
   simpa [stoppedPrice] using hp
 
 #print axioms moving_price_pay
+
+private theorem additive_floor {I Ω : Type} [Fintype I] [Fintype Ω]
+    (w : Ω → ℝ) (f : Ω → ℝ) (a : ℝ) (d c : I → Ω → ℝ)
+    (hw : ∀ x, 0 ≤ w x) (mass : ∑ x, w x = 1)
+    (hf : ∀ x, 0 ≤ f x) (decomp : ∀ x, f x = a + ∑ i, d i x)
+    (center : ∀ i, ∑ x, w x * c i x = 0)
+    (limit : ∀ i x, c i x ≤ 7) (z : Ω)
+    (mean : ∀ i, ∑ x, w x * d i x = 0)
+    (cross : ∀ i j, ∑ x, w x * c i x * d j x = if i = j then d i z else 0) :
+    f z ≤ (1 + 7 * Fintype.card I) * ∑ x, w x * f x := by
+  have distribute (v : Ω → ℝ) :
+      ∑ x, v x * f x = (∑ x, v x) * a + ∑ j, ∑ x, v x * d j x := by
+    simp_rw [decomp, mul_add, Finset.mul_sum]
+    rw [Finset.sum_add_distrib, ← Finset.sum_mul, Finset.sum_comm]
+  have ha : ∑ x, w x * f x = a := by simp [distribute, mass, mean]
+  have bound (i : I) : d i z ≤ 7 * a := by
+    calc
+      d i z = ∑ x, w x * c i x * f x := by
+        have h := distribute (fun x ↦ w x * c i x)
+        simpa [center, cross] using h.symm
+      _ ≤ ∑ x, 7 * (w x * f x) := by
+        apply Finset.sum_le_sum
+        intro x _
+        rw [mul_left_comm 7, mul_assoc]
+        exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right (limit i x) (hf x)) (hw x)
+      _ = 7 * a := by rw [← Finset.mul_sum, ha]
+  rw [ha, decomp]
+  refine (add_le_add le_rfl (Finset.sum_le_sum (fun i _ ↦ bound i))).trans ?_
+  simp only [Finset.sum_const, card_univ, nsmul_eq_mul]
+  exact le_of_eq (by ring)
+
+#print axioms additive_floor
 
 private theorem price_budget (oldBad paid remaining total : ℝ)
     (earlier : oldBad ≤ (512 * 511) * ((1/2^168 : ℝ) + (65 * 44)/2^40958 + 1/2^320 +
