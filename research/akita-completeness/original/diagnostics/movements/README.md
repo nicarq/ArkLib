@@ -37,3 +37,6 @@ Start at `6a00f00fb`. Each [assignment](methods.tsv) concerns the actual fresh s
 | 11 | [31](31.md) | Payment | Simultaneous high excursions force costly oriented sums unless the coefficients align. |
 | 11 | [32](32.md) | Sharper threshold | Unequal donor counts improve the odd-tap threshold before selecting supports. Sparse cells remain. |
 | 11 | [33](33.md) | Payment | Disjoint binary bases bound prescribed joint digit atoms. Large and unlisted classes remain. |
+| 12 | [34](34.md) | Payment | Reversing exposure stakes pays sharp retracements with bounded small steps. Other trajectories remain. |
+| 12 | [35](35.md) | Conditional | Three interpolation levels optimize one quadratic price factor. Mixed moments remain. |
+| 12 | [36](36.md) | Payment | A visible-rank packing forces many nearby patterns per edge. Low ranks and larger pattern sets remain. |
