@@ -6,3 +6,6 @@ The target is E[K] ≤ 4056/2¹⁵⁰ after the [score tests](../sign_score.md) 
 
 | Batch | Note | Scope | Contribution and limit |
 |---|---|---|---|
+| 1 | [01](01.md) | Sharp count | At nine grids the large-mean pairs drop from 3243 to 3051. Sparse edges remain. |
+| 1 | [02](02.md) | Conditional | A second moment needs only pairs differing on at least 29 supports. Their gated intersection remains. |
+| 1 | [03](03.md) | Structure | A thin cell of survivors for one edge must be a flat. Bounding earlier cells admitting flats remains open. |
