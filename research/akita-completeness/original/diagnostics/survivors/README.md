@@ -33,3 +33,6 @@ The target is E[K] ≤ 4056/2¹⁵⁰ after the [score tests](../sign_score.md) 
 | 9 | [25](25.md) | Payment | Two opening variables give a sharp fiber count on spanning leaves. Other leaves and unlisted values remain. |
 | 9 | [26](26.md) | Payment | Bound prescribed transverse intersections of determinant tests. Rank-deficient tangencies remain. |
 | 9 | [27](27.md) | Sharper grid | Count parity pairs by shifts to reduce the single-grid caps. Sign deviations remain. |
+| 10 | [28](28.md) | Conditional | One quadratic statistic accounts jointly for all edge counts. Its earlier moments remain. |
+| 10 | [29](29.md) | Obstruction | Equal packed columns force zero donors. Poincaré differences miss constant fibers. |
+| 10 | [30](30.md) | Sharp count | Assign each high price slack once to a feasible column. The resulting mean still needs control. |
