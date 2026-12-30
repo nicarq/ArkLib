@@ -49,3 +49,6 @@ The last column records what the method eliminates or why it stops. Written dedu
 | 13 | [37](37.md) | Payment | Exchangeable flips allow overlapping sign neighborhoods by splitting incoming mass. |
 | 13 | [38](38.md) | Payment | Two dependent energy forecasts have a sharp joint small-ball bound from their intersection dimension. |
 | 13 | [39](39.md) | Conditional | A forest of intersections reduces repeated charges from overlapping illegal sets. |
+| 14 | [40](40.md) | Payment | Two independent opening restrictions can be priced after excluding common factors and identities. |
+| 14 | [41](41.md) | Structural | A common parity check annihilating arbitrary inputs across 22 rows is rare. Structured inputs can have extra checks. |
+| 14 | [42](42.md) | Identity | Passage weights give a sharp blockwise bound on tails of conditional fresh costs. |
