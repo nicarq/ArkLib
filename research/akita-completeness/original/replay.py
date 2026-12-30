@@ -173,6 +173,7 @@ SECTIONS = {
         "diagnostics/joint_raw",
         "diagnostics/joint_gate",
         "diagnostics/joint_parity",
+        "diagnostics/joint_load",
     ],
     "mask_moment": [
         "diagnostics/mask_moment",

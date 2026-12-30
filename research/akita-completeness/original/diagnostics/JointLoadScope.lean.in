@@ -1,0 +1,244 @@
+namespace AkitaOriginal.Stock.Overflow
+
+private theorem centered_form {X : Type} [Fintype X] [Nonempty X]
+    {K : X → X → ℝ} (h : Factored K) :
+    Factored (fun x y => K x y - mean (K x) - mean (K y) + mean (fun u => mean (K u))) := by
+  induction h with
+  | atom f =>
+    convert Factored.atom (fun x => f x - mean f) using 1
+    funext x y
+    have t (u : X) : (mean fun z => f u * f z) = mean f * f u := by rw [mean_scale, mul_comm]
+    simp only [t, mean_scale]
+    ring
+  | scale c hc _ ih =>
+    convert Factored.scale c hc ih using 1
+    funext x y
+    simp only [mean_scale]
+    ring
+  | add _ _ ih ig =>
+    convert Factored.add ih ig using 1
+    funext x y
+    simp only [mean_add]
+    ring
+
+private theorem centered_samples {X A B : Type} [Fintype X] [Nonempty X] [Fintype A] [Fintype B]
+    {K : X → X → ℝ} (h : Factored K) (mu : ℝ) (constant : ∀ x, mean (K x) = mu)
+    (k : ℕ) (x : A → X) (y : B → X) :
+    2 * (mean fun i => mean fun j => (K (x i) (y j) - mu) ^ k) ≤
+      (mean fun i => mean fun j => (K (x i) (x j) - mu) ^ k) +
+      (mean fun i => mean fun j => (K (y i) (y j) - mu) ^ k) := by
+  have f : Factored (fun a b => K a b - mu) := by
+    simpa only [constant, mean_const, sub_add_cancel] using centered_form h
+  exact two_samples (factor_pow f k) x y
+
+private theorem hit_capacity (h l x y : ℝ) (hp : 0 ≤ h) (lp : 0 ≤ l)
+    (total : h + l = 512) (hit : 1 ≤ x + y) :
+    (4*l-512)*h ≤ 2048*(h*(x^2-1/4)+l*y^2) := by
+  have t : 0 ≤ (h*x-l*y)^2 + h*l*((x+y)^2-1) :=
+    add_nonneg (sq_nonneg _) (mul_nonneg (mul_nonneg hp lp) (by nlinarith))
+  linarith only [t, congrArg (fun a => a * (h*x^2+l*y^2)) total]
+
+private def shareCost (h l a b x : ℝ) :=
+  (1-b)*h*a*(x^2-a/4) + b*l*(1-a)*(x^2-a/4)
+
+private theorem cross_price (h l a b x y t : ℝ) (hp : 0 ≤ h) (lp : 128 ≤ l)
+    (total : h + l = 512)
+    (left : (a = 0 ∧ x < 1/2) ∨ (a = 1 ∧ 1/2 ≤ x))
+    (right : (b = 0 ∧ y < 1/2) ∨ (b = 1 ∧ 1/2 ≤ y))
+    (test : t = 0 ∨ (t = 1 ∧ 1 ≤ x+y)) :
+    (4*l-512)*h*t ≤ (4*l-512)*h*a*b + 2048*(shareCost h l a b x + shareCost h l b a y) := by
+  have scale := mul_nonneg (show 0 ≤ 4*l-512 by linarith) hp
+  have hxx : 1/2 ≤ x → 0 ≤ h*(x^2-1/4) :=
+    fun e => mul_nonneg hp (by nlinarith)
+  have hyy : 1/2 ≤ y → 0 ≤ h*(y^2-1/4) :=
+    fun e => mul_nonneg hp (by nlinarith)
+  have lp' : 0 ≤ l := by linarith
+  rcases left with ⟨rfl,hx⟩ | ⟨rfl,hx⟩ <;>
+    rcases right with ⟨rfl,hy⟩ | ⟨rfl,hy⟩ <;>
+    rcases test with rfl | ⟨rfl,hh⟩ <;>
+    norm_num [shareCost]
+  · linarith
+  · linarith only [hyy hy, mul_nonneg lp' (sq_nonneg x)]
+  · linarith only [hit_capacity h l y x hp lp' total (by linarith)]
+  · linarith only [hxx hx, mul_nonneg lp' (sq_nonneg y)]
+  · linarith only [hit_capacity h l x y hp lp' total hh]
+  · exact scale
+
+private theorem load_threshold (h l w t : ℝ) (hp : 69 ≤ h) (hs : h ≤ 239)
+    (total : h + l = 512) (size : 65556 ≤ t)
+    (test : (4*l-512) * (t+h-h^2) ≤ 4096*l*(w-h/4)) :
+    5951/100 ≤ w := by
+  have sc : 0 ≤ 4*l-512 := by linarith
+  have pos : 0 < l := by linarith
+  have gap : 4096*l*(5951/100 - h/4) ≤ (4*l-512)*(65556+h-h^2) := by
+    rw [show l = 512 - h by linarith]
+    linarith only [mul_nonneg (sub_nonneg.mpr hp)
+      (show 0 ≤ 4*(h-286)^2 + 22256 by positivity), hp]
+  apply (mul_le_mul_iff_right₀ (show 0 < 4096*l by positivity)).mp
+  linarith only [gap, mul_le_mul_of_nonneg_left size sc, test]
+
+private theorem hit_load {I : Type} [Fintype I] (card : Fintype.card I = 512)
+    (x : I → ℝ) (t : I → I → ℝ)
+    (hits : ∀ i j, t i j = 0 ∨ (t i j = 1 ∧ 1 ≤ x i + x j))
+    (diag : ∀ i, t i i = 0) (size : 65556 ≤ ∑ i, ∑ j, t i j) :
+    5951/100 ≤ ∑ i, (x i)^2 := by
+  let a : I → ℝ := fun i => if 1/2 ≤ x i then 1 else 0
+  let T (i j : I) := t i j + if i = j then a i else 0
+  let n : ℕ := (univ.filter fun i => 1/2 ≤ x i).card
+  let h : ℝ := n
+  let l := 512 - h
+  have total : h+l = 512 := by unfold l; ring
+  have ha : ∑ i, a i = h := by
+    unfold a h n
+    rw [← sum_filter]
+    simp
+  have hb : (∑ i, (1-a i)) = l := by
+    rw [sum_sub_distrib, ha]
+    simp [card, l]
+  have flag (i : I) : (a i = 0 ∧ x i < 1/2) ∨ (a i = 1 ∧ 1/2 ≤ x i) := by
+    unfold a
+    split
+    · next h => exact Or.inr ⟨rfl,h⟩
+    · next h => exact Or.inl ⟨rfl,lt_of_not_ge h⟩
+  have perm (i j : I) : T i j = 0 ∨ (T i j = 1 ∧ 1 ≤ x i + x j) := by
+    by_cases e : i = j
+    · subst j
+      simp only [T,diag, ↓reduceIte,zero_add]
+      rcases flag i with ⟨e,_⟩|⟨e,u⟩
+      · exact Or.inl e
+      · exact Or.inr ⟨e,by linarith⟩
+    simpa only [T,e,↓reduceIte,add_zero] using hits i j
+  have sumT : (∑ i, ∑ j, T i j) = (∑ i, ∑ j, t i j) + h := by
+    simp only [T, sum_add_distrib, sum_ite_eq, mem_univ, ↓reduceIte,ha]
+  have hp : 69 ≤ h := by
+    have row (i : I) (j : I) : T i j ≤ a i + (1-a i)*a j := by
+      rcases flag i with ⟨e,u⟩|⟨e,u⟩ <;>
+        rcases flag j with ⟨f,v⟩|⟨f,v⟩ <;>
+        rcases perm i j with g|⟨g,w⟩ <;> rw [e,f,g] <;> norm_num
+      linarith
+    have cap := sum_le_sum (s := univ) fun i _ => sum_le_sum (s := univ) fun j _ => row i j
+    simp only [sumT, sum_add_distrib, ← mul_sum, ha, sum_const,card_univ, card, nsmul_eq_mul,
+      ← sum_mul,hb] at cap
+    have bound : 68 < h := by
+      unfold l at cap
+      push_cast at cap
+      by_contra! e
+      nlinarith only [cap, size, e, sq_nonneg (h-68)]
+    unfold h at bound ⊢
+    have u : 68 < n := by exact_mod_cast bound
+    have r : 69 ≤ n := u
+    exact_mod_cast r
+  have base : h/4 ≤ ∑ i, (x i)^2 := by
+    rw [← ha, sum_div]
+    refine sum_le_sum fun i _ => ?_
+    rcases flag i with ⟨e,_⟩|⟨e,u⟩ <;> rw [e] <;> nlinarith
+  by_cases big : 239 ≤ h
+  · linarith only [big,base]
+  have lp : 128 ≤ l := by linarith
+  have pos : 0 < h := by linarith only [hp]
+  let r (i j : I) := shareCost h l (a i) (a j) (x i)
+  have sr : (∑ i, ∑ j, r i j) = h*l*((∑ i, (x i)^2)-h/4) := by
+    have id (i : I) : (∑ j, r i j) = h*l*((x i)^2-a i/4) := by
+      simp only [r,shareCost, sum_add_distrib, ← sum_mul,hb,ha]
+      ring
+    simp only [id, ← mul_sum,sum_sub_distrib, ← sum_div, ha]
+  have rev : (∑ i, ∑ j, r j i) = h*l*((∑ i, (x i)^2)-h/4) := by rw [sum_comm,sr]
+  have t1 (i j : I) : (4*l-512)*h*T i j ≤
+      (4*l-512)*h*a i*a j + 2048*(r i j + r j i) :=
+    cross_price h l _ _ _ _ _ pos.le lp total (flag i) (flag j) (perm i j)
+  have sumBound := sum_le_sum (s := univ) fun i _ => sum_le_sum (s := univ) fun j _ => t1 i j
+  simp only [sum_add_distrib, ← mul_sum, sumT, ← sum_mul, ha, sr, rev] at sumBound
+  refine load_threshold h l _ _ hp (by linarith) total size ?_
+  apply (mul_le_mul_iff_right₀ pos).mp
+  linarith only [sumBound]
+
+private theorem split_load {I : Type} [Fintype I] (card : Fintype.card I = 512)
+    (L B : I → ℝ) (t : I → I → ℝ)
+    (hits : ∀ i j, t i j = 0 ∨ (t i j = 1 ∧ 58302 ≤ L i+B i+(L j+B j)))
+    (diag : ∀ i, t i i = 0) (size : 65556 ≤ ∑ i, ∑ j, t i j)
+    (a b : ℝ) (ha : 0 < a) (hb : 0 < b) (budget : a+b ≤ 6741)
+    (low : (∑ i, (max 0 (L i-9856))^2) ≤ 512 * a^2) :
+    512 * b^2 < ∑ i, (max 0 (B i-9408))^2 := by
+  let x (i : I) := max 0 (L i-9856)
+  let y (i : I) := max 0 (B i-9408)
+  have hit (i j : I) : t i j = 0 ∨
+      (t i j = 1 ∧ 1 ≤ (x i+y i)/19774 + (x j+y j)/19774) := by
+    rcases hits i j with h|⟨h,g⟩
+    · exact Or.inl h
+    right
+    refine ⟨h,?_⟩
+    unfold x y
+    linarith only [g, le_max_right (0:ℝ) (L i-9856),le_max_right (0:ℝ) (L j-9856),
+      le_max_right (0:ℝ) (B i-9408),le_max_right (0:ℝ) (B j-9408)]
+  have load := hit_load card (fun i => (x i+y i)/19774) t hit diag size
+  by_contra! hi
+  have price (i : I) : a*b*((x i+y i)/19774)^2 ≤
+      (a+b)/19774^2*(b*(x i)^2+a*(y i)^2) := by
+    linarith only [sq_nonneg (b*x i-a*y i)]
+  have sum := sum_le_sum (s := univ) fun i _ => price i
+  rw [← mul_sum,← mul_sum,sum_add_distrib,← mul_sum,← mul_sum] at sum
+  have u : b*(∑ i, (x i)^2) + a*(∑ i, (y i)^2) ≤ b*(512*a^2)+a*(512*b^2) :=
+    add_le_add (mul_le_mul_of_nonneg_left low hb.le) (mul_le_mul_of_nonneg_left hi ha.le)
+  have h : a*b*(5951/100) ≤ (a+b)/19774^2*(b*(512*a^2)+a*(512*b^2)) :=
+    (mul_le_mul_of_nonneg_left load (by positivity)).trans
+      (sum.trans (mul_le_mul_of_nonneg_left u (by positivity)))
+  have lim : (a+b)^2 ≤ 6741^2 := by gcongr
+  linarith only [h, mul_le_mul_of_nonneg_left lim (show 0 ≤ a*b by positivity),
+    show 0 < a*b by positivity]
+
+private theorem load_moment {D I : Type} [Fintype D] [Fintype I]
+    (x y : I → D → ℝ) (u v w p : I → ℝ) (f : D → ℝ)
+    (bound : mean f ≤ ∑ i, w i * mean (fun d => x i d * y i d))
+    (left : ∀ i, mean (fun d => x i d ^ 2) ≤ u i)
+    (right : ∀ i, mean (fun d => y i d ^ 2) ≤ v i)
+    (prices : ∀ i, 0 ≤ w i ∧ 0 ≤ p i ∧ u i * v i ≤ p i ^ 2) :
+    mean f ≤ ∑ i, w i * p i := by
+  refine bound.trans (sum_le_sum fun i _ => ?_)
+  obtain ⟨hw,hp,hu⟩ := prices i
+  apply mul_le_mul_of_nonneg_left _ hw
+  exact le_of_sq_le_sq
+    ((block_cauchy (x i) (y i) _ _ (left i) (right i)).trans hu) hp
+
+private theorem load_debit (m : History → ℝ) (free : History → Prop)
+    (small : History → Prop) (bad : History → ℝ) (test : Fin 9 → History → ℝ)
+    (cap : ∀ d, m d ≤ 512*511) (hn : ∀ d, 0 ≤ bad d) (ht : ∀ i d, 0 ≤ test i d)
+    (force : ∀ d, bad d + (∑ i, test i d) < 1 →
+      (free d → m d = 0) ∧ (small d → m d < 65556))
+    (earlier : mean bad ≤ 1/2^168)
+    (perGroup : ∀ i, mean (test i) ≤ 1/2^166) :
+    mean m ≤ (mean fun d =>
+      if free d ∨ (small d ∧ 65556 ≤ m d) then 0 else m d) + 1/2^144 := by
+  have one (d : History) : m d ≤
+      (if free d ∨ (small d ∧ 65556 ≤ m d) then 0 else m d) +
+      (512*511) * (bad d + ∑ i, test i d) := by
+    have pos := mul_nonneg (by norm_num : (0:ℝ) ≤ 512*511)
+      (add_nonneg (hn d) (sum_nonneg (s := univ) fun i _ => ht i d))
+    split
+    · next h =>
+      rw [zero_add]
+      by_cases t : bad d + (∑ i, test i d) < 1
+      · rcases h with h|⟨h,g⟩
+        · rw [(force d t).1 h]
+          exact pos
+        · exact False.elim ((force d t).2 h |>.not_ge g)
+      exact (cap d).trans (le_mul_of_one_le_right (by norm_num) (le_of_not_gt t))
+    exact le_add_of_nonneg_right pos
+  have h := mean_mono one
+  rw [mean_add, mean_scale, mean_add, ← sum_mean] at h
+  refine h.trans (add_le_add le_rfl ?_)
+  have bound := sum_le_sum (s := univ) fun i _ => perGroup i
+  rw [sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul] at bound
+  exact (mul_le_mul_of_nonneg_left (add_le_add earlier bound) (by norm_num :
+    (0:ℝ) ≤ 512*511)).trans (by norm_num)
+
+#print axioms load_moment
+#print axioms load_debit
+#print axioms split_load
+#print axioms hit_load
+#print axioms centered_form
+#print axioms centered_samples
+#print axioms hit_capacity
+#print axioms cross_price
+#print axioms load_threshold
+
+end AkitaOriginal.Stock.Overflow

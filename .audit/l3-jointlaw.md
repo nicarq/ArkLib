@@ -207,3 +207,47 @@ be used there either. Their actual hypotheses still matter.
 The updated scope has 90 allowed dependency reports and the
 stock comparator and sweep passed. All eleven band, three
 adjacent-product and six mask-moment replays passed.
+
+## How much energy must a payment with many hits carry?
+
+The [count bound and new price](../research/akita-completeness/original/diagnostics/joint_load.md)
+use the same threshold as (61). I compared two relaxations of
+the high-low incidence matrix. Summing one charge per possible
+high-low pair forces RMS above 6741. A floating optimization
+also using nested neighborhoods suggested only a small gain.
+An integer example with RMS below 6752 and 65688 possible hits
+limits any such gain from the count alone. I kept the simpler
+bound and the exact integer test for the original 512 columns.
+
+I prototyped angular majorants of the middle digit square using
+cosines at the first four frequencies about 127.5. A trial with
+coefficients 29,7,3,1 and a constant majorizing the remaining
+pointwise discrepancy used 26.69, above the observed 26.48. I tested
+products across 128 cells of positive quadratics in the centered
+score, with one shared sum of masks per auxiliary grid. Using
+separate bounds per pair of rotations and powers 6,2,2, even
+the comparison for a constant profile at linear and quadratic
+coefficients 3 and 6 allowed over 10000 per cell. This was a
+floating screen. It is neither a certified estimate nor evidence
+against a better joint calculation. At large powers, repeating
+the most expensive rotation difference is costly. The earlier
+[Fourier limit](../research/akita-completeness/original/universal/triple_obstruction.md)
+also warns against applying a marginal comparison at each
+mode without checking its quantitative strength.
+
+I used the list comparison on low digits first. The exact
+calculation supports centering the square, keeping odd list
+totals, and paying the common omission before testing the
+realized upper energy. The integer density check required
+increasing a provisional entry 10722 to 10723. I searched
+seeds 0 through 89 for one rank-zero replay distinguishing (57)
+from the new price test. For seed 69 the slope-independent
+lower bound on (57) and an explicit upper bound on (65) lie on
+opposite sides of the budget. I reproduced those inequalities
+using integer arithmetic and the decoded masks, with the original
+low and upper layout validated against the earlier replay.
+
+Private Lean checks now include the full directed count argument
+at 65556 and the upper excess test. The frozen incremental audit
+returned 99 permitted dependency reports. The remaining count
+still needs the shared law outside the eliminated tests.
