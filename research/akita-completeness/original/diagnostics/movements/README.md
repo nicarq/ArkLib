@@ -25,3 +25,6 @@ Start at `6a00f00fb`. Each [assignment](methods.tsv) concerns the actual fresh s
 | 7 | [19](19.md) | Conditional | Column variance and over-cap price tails yield separate tests. Their joint costs remain. |
 | 7 | [20](20.md) | Payment | Live raw rows limit short lists of possible outputs. Low-rank fibers still contribute. |
 | 7 | [21](21.md) | Payment | Large movement relative to remaining conditional variance has a separate charge. Large variance remains. |
+| 8 | [22](22.md) | Constraint | Opposed price quantiles reduce the compatible total on arbitrary sign subcubes. |
+| 8 | [23](23.md) | Payment | Disjoint sets of mask rows pay for simultaneous excursions. Shared rows remain. |
+| 8 | [24](24.md) | Conditional | Two separated crossings can be factored after fixing their common signs. Direct jumps remain. |
