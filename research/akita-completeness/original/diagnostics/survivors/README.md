@@ -45,3 +45,6 @@ The target is E[K] ≤ 4056/2¹⁵⁰ after the [score tests](../sign_score.md) 
 | 13 | [37](37.md) | Sharp count | Physical low positions restrict simultaneous high demands by group. Smaller demands remain. |
 | 13 | [38](38.md) | Structure | Combine support parity and sign rank to exclude boxes with too few possible energy labels. |
 | 13 | [39](39.md) | Structure | Real margins must allow one shared shattered set of sign positions. Its occurrence is unpriced. |
+| 14 | [40](40.md) | Payment | Odd coefficients across mask rows force large sign movement at fixed earlier data. Sparse cells remain. |
+| 14 | [41](41.md) | Structure | Count exact native packet overlap thresholds. Uncertified residues stay in the average. |
+| 14 | [42](42.md) | Obstruction | Sparse setup bets must pay for extreme completions on the same coins. Their incidence is unknown. |
