@@ -1,8 +1,40 @@
 # Unrestricted L3 research ledger
 
-The [assignments](methods.tsv) partition methods, not probability mass. Each linked note gives a deduction, its limitations, search terms and a reduced check. Read the Python block before running it with Python 3.12 from the parent directory. The research baseline is `154b85ee3`. Denseon and Graphify searches are leads only.
+**The unrestricted theorem remains open.** [The joint exclusion](core.md) pays for assignments that can be eliminated by sparse sign or support tests, including at rank zero. The new estimate covers every deletion round together. It still requires an upper bound on the mass of the surviving sets.
 
-The target is [(75)](../sign_carry.md), the residual sufficient for [(45)](../mask_bands.md). Keep the shared setup, the original fresh attempts, the passing indicators and the exact directed minimum on required histories. Preserve the separate [(33) payment](../band_fit.md), first-passing law and all downstream costs. Entries are alternative tests or obstructions. No budgets in this ledger may be added without a disjoint allocation. A reduced separation constrains the tested technique only. No experiment establishes an unrestricted tail bound.
+The [50 assignments](methods.tsv) start from `154b85ee3`. Each linked note includes an argument, its limitations, a reduced check and discovery queries. Denseon and Graphify results served as leads. The deductions use the original definitions and explicit calculations. Entries are alternative tests. Only the combined calculation below allocates their costs.
+
+## What remains to prove
+
+Start with the integer charge C of [(75)](../sign_carry.md), sufficient for [(45)](../mask_bands.md). All exclusions act on the unnormalized three-proposal law with one shared setup. Keep the actual passing indicators, coverage, q₀, both prices and the minimum ordered count. The separate [(33) payment](../band_fit.md), first-passing law and retained L4–L6 costs are unchanged.
+
+1. Use the [starting means](../sign_center.md) and [sign score tests](../sign_score.md) on the branch at `15e2bebf5`. Mark zero on the paid events. This costs less than 0.047 in units of 2⁻¹⁵⁰.
+2. For each ordered edge selected and counted by the actual minimizing graph, apply the [joint exclusion](core.md) to that edge's indicator after step one. This costs at most 4.938 in the same units. Apply this once. No further payment for 06, 12, 30 or 31 is used.
+3. Write K for the number of surviving charged edges. The sufficient remaining hypothesis is **E K ≤ 4056/2¹⁵⁰**. The coefficients add to less than 4061. This uses the edge version of the count in the score note. The two decompositions have the same removal bound.
+
+Every survivor requires costly continuations for **that edge**, with unchanged earlier observations. There must be many with common supports, many with common signs and many with arbitrarily specified observations of the original response digits. The [digit argument](core.md#requiring-common-digits-on-continuations-of-the-same-edge) specifies the limits. The alternatives themselves avoid the paid events.
+
+**Recommendation.** Bound the earlier probability of admitting these sets by using the actual offset and carry constraints together. For each candidate edge test the existence of many distinct continuations agreeing on selected low and middle digits, subject to the sign scores. The [packed array calculation](../affine_pressure.md) and the [survival comparison](core.md#what-the-result-cannot-do) rule out a shortcut through an unrestricted packed input with a uniform price bound. The true earlier law makes that entire constructed family rare. No lower bound on protocol failure follows.
+
+## Which ideas survive comparison
+
+* **Counting.** [06](06.md) covers local multiplicity. [12](12.md) controls distant alternatives. [30](30.md) introduces support variation under the original colex distribution. [31](31.md) supplies the triangular dimension argument. They form one iterative estimate. [Packing](packing.md) records the weaker one-round calculation.
+* **Moments.** [04](04.md), [05](05.md) and [22](22.md) study different moment relaxations. [Exact quadrature](quadrature.md) gives a common quantitative test for degree-limited polynomial majorants, with matching lower and upper bounds on a point. [36](36.md) instead works on moments of the integer price itself.
+* **Evaluation.** [03](03.md) and [15](15.md) study path width and tensor rank for raw convolution. [33](33.md) permits merging after fixing carry residues. [21](21.md) optimizes within-letter digit constraints. The [stock projection test](projection.md) limits even exact independent-letter supports. These results leave room for algorithms retaining correlations between letters.
+* **Aggregation.** [20](20.md) removes degree dependence after fixing a sorted price list. [34](34.md) rounds a row program. The forest discount in [39](39.md) and [46](46.md) is counted once as an argument about overlaps, with distinct applications to minimal violations and geometric faces.
+
+## Reproduction
+
+Run from the original challenge directory. The replay driver executes the reviewed Python blocks in the numbered notes in separate processes. Inspect these blocks as source code before running a modified checkout. The stock projection test rebuilds the original trace.
+
+```sh
+python3 -B diagnostics/explorations/replay.py
+python3 -B diagnostics/sign_core.py
+python3 -B diagnostics/sign_quadrature.py
+python3 -B diagnostics/sign_projection.py
+```
+
+[The audit record](../../../../../.audit/l3-fifty.md) distinguishes private Lean implications, exact finite checks and written stock arguments.
 
 ## Results
 
@@ -55,3 +87,6 @@ The last column records what the method eliminates or why it stops. Written dedu
 | 15 | [43](43.md) | Payment | Increasing functions of squared digits avoid a density penalty on independent field words. |
 | 15 | [44](44.md) | Limit | Coupling four origins by their sum alone still admits expensive middle completions on the rank-zero lift. |
 | 15 | [45](45.md) | Payment | Predictable tap scores can be stopped at any crossing for a single charge. |
+| 16 | [46](46.md) | Payment | Summing exposed faces bounds the zonotope boundary when each normal fixes enough signs. |
+| 16 | [47](47.md) | Pruning | Exact lookup curvature excludes large dispersion around the stated offset means. |
+| 16 | [48](48.md) | Payment | Integer projection rank and Hölder control near equality of rotated response cells on 22 qualifying rows. |
