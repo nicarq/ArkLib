@@ -43,3 +43,6 @@ Start at `6a00f00fb`. Each [assignment](methods.tsv) concerns the actual fresh s
 | 13 | [37](37.md) | Conditional | High digit spacing can separate identical low records given a norm bound |
 | 13 | [38](38.md) | Structure | Price both adjacent endpoints with the same carry before summing ranges |
 | 13 | [39](39.md) | Conditional | A dual bounds common flips using separate gate counts. Stock inputs remain open |
+| 14 | [40](40.md) | Structure | Bound simultaneous band prices by prefix sums. The ceiling still matters |
+| 14 | [41](41.md) | Alternative | One extra unit pays runs of 224 marked opportunities with at most eight changes |
+| 14 | [42](42.md) | Conditional | Capped price entropy needs the largest squared flip costs and a mean gap |
