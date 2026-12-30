@@ -51,3 +51,6 @@ The target is E[K] ≤ 4056/2¹⁵⁰ after the [score tests](../sign_score.md) 
 | 15 | [43](43.md) | Conditional | A large edge probability constrains word biases. The hit need not bias any one word. |
 | 15 | [44](44.md) | Conditional | Price shifts separate the mixed second moment from two marginal terms. Their costs remain. |
 | 15 | [45](45.md) | Structure | Overlapping label projections bound compatible sign counts. The earlier multiplicities remain. |
+| 16 | [46](46.md) | Conditional | Count high cells required by minimum graph rows. Their occurrence remains unbounded. |
+| 16 | [47](47.md) | Conditional | Reserve high energies for the charged endpoints before bounding the remaining price. |
+| 16 | [48](48.md) | Payment | Joint product comparisons cover two full groups at once. Large movements remain admissible. |
