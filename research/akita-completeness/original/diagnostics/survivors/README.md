@@ -15,3 +15,6 @@ The target is E[K] ≤ 4056/2¹⁵⁰ after the [score tests](../sign_score.md) 
 | 3 | [07](07.md) | Payment | Repeated projections on an earlier grid admit a uniform forest bound after adaptive coordinate choice. |
 | 3 | [08](08.md) | Structure | Counting absent donors before the L1 masks reduces high mean envelopes on sparse earlier data. |
 | 3 | [09](09.md) | Payment | For qualifying earlier pairs the true joint low and middle words have a separation certificate. Forecast coverage still matters. |
+| 4 | [10](10.md) | Payment | Adaptive ranks price unusually concentrated L1 choices. Corrected the initial 30-row count to all 110 actual words. |
+| 4 | [11](11.md) | Payment | A trigonometric condition on five donors plus parity information controls the low mean before supports. |
+| 4 | [12](12.md) | Payment | Simultaneous signed rotation coincidences within an earlier product are rare. Cross-product relations remain. |
