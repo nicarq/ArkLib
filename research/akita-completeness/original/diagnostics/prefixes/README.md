@@ -13,3 +13,4 @@ Baseline `a2d3d36bf`. Each note distinguishes a mathematical deduction from a fi
 | 3 | [07](07.md) | Shared carries remove a candidate edge in every one of 16384 completions. Other edges remain. |
 | 3 | [08](08.md) | Conditional Cauchy–Schwarz retains all residues. Factor enumeration can still be exponential. |
 | 3 | [09](09.md) | High digits certify 623819 more crossings for all other signs on an earlier excluded tape. No conclusion on surviving mass. |
+| 4 | [10](10.md) | Overlapping subcubes can share one budget. Finding a cheap cover on surviving histories remains open. |
