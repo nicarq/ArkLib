@@ -13,3 +13,6 @@ Start at `6a00f00fb`. Each [assignment](methods.tsv) concerns the actual fresh s
 | 3 | [07](07.md) | Constraint | A low residue recurrence bounds energy and movement jointly. Nonlow contributions remain. |
 | 3 | [08](08.md) | Cap | Two-letter residue hulls preserve a common prefix and reduce joint increments. Other pairs may conflict. |
 | 3 | [09](09.md) | Cap | Carry cut occupancies bound moves within a block of signs. The remaining paths need pricing. |
+| 4 | [10](10.md) | Conditional | A swap-boundary identity controls positive-gap plateaux on fixed row slices. |
+| 4 | [11](11.md) | Payment | Weighted overlaps force consistent sign orientations for selected extremes. Other digit movements remain. |
+| 4 | [12](12.md) | Structure | Opposite phases bound moments on Hamming spheres, leaving a joint Fourier sum. |
