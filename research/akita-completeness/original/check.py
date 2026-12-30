@@ -431,6 +431,7 @@ def _check_entropy_scope(lean, directory, env):
     analysis = (directory / source("EntropyLaw")).read_text()
     bridge = (HERE / "diagnostics/EntropyScope.lean.in").read_text()
     bridge += (HERE / "diagnostics/BandScope.lean.in").read_text()
+    bridge += (HERE / "diagnostics/JointBlockScope.lean.in").read_text()
     scope.write_text(stock + analysis.removeprefix("import OverflowLaw\n") + bridge)
     subprocess.run(
         [lean, "-j2", "-DautoImplicit=false", "-DwarningAsError=true", scope.name],

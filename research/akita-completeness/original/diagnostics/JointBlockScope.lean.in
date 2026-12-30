@@ -1,0 +1,131 @@
+namespace AkitaOriginal.Stock.Overflow
+
+private def blockFlip {ι : Type} (i : ι) (x : ι → Bool) : ι → Bool :=
+  fun j => if j = i then !(x j) else x j
+
+private theorem parity_hidden {ι : Type} [Fintype ι] (i : ι)
+    (F : (ι → Bool) → ℝ) (ignored : ∀ x, F (blockFlip i x) = F x) :
+    (mean fun x => if (∑ j, (x j : Bool).toNat) % 2 = 0 then F x else 0) =
+    (mean fun x => if (∑ j, (x j : Bool).toNat) % 2 = 1 then F x else 0) := by
+  have inv : Function.Involutive (blockFlip i) := by
+    intro x
+    funext j
+    by_cases h : j = i <;> simp [blockFlip, h]
+  unfold mean
+  refine Fintype.sum_equiv (Equiv.ofBijective _ inv.bijective) _ _ ?_
+  intro x
+  simp only [Equiv.ofBijective_apply, ignored]
+  have same : ∑ j ∈ univ.erase i, (blockFlip i x j).toNat =
+      ∑ j ∈ univ.erase i, (x j).toNat := by
+    apply sum_congr rfl
+    intro j hj
+    simp [blockFlip, (mem_erase.mp hj).1]
+  have parity : (∑ j, (x j).toNat) % 2 = 0 ↔ (∑ j, (blockFlip i x j).toNat) % 2 = 1 := by
+    rw [← add_sum_erase _ (fun j => (x j).toNat) (mem_univ i),
+      ← add_sum_erase _ (fun j => (blockFlip i x j).toNat) (mem_univ i), same]
+    cases h : x i <;> simp only [blockFlip, ite_true, h, Bool.not_false, Bool.not_true,
+      Bool.toNat_false, Bool.toNat_true] <;> omega
+  rw [if_congr parity rfl rfl]
+
+private theorem price_deficit {ι : Type} [Fintype ι] (price top loss : ι → ℕ)
+    (card : Fintype.card ι = 512) (cap : ∑ j, top j = 514676253616)
+    (chord : ∀ j, price j + 34952 * loss j ≤ top j + 34952 * 22)
+    (miss : 499200000000 < ∑ j, price j) : ∑ j, loss j ≤ 454049 := by
+  have h := sum_le_sum (s := univ) fun j _ => chord j
+  rw [sum_add_distrib, ← mul_sum, sum_add_distrib, cap, sum_const, card_univ, card,
+    smul_eq_mul] at h
+  omega
+
+private theorem swapped_half (a b : ℕ) (loss : 64 * 14336 ≤ 454049 + (a + b)) :
+    32 * 7241 < a ∨ 32 * 7241 < b := by omega
+
+private theorem even_charge :
+    let p : ℝ := 3767180783284001493376249463279822775 / 2^271
+    p < 1 / 2^149 ∧ 1 / 2^132 < p * 252416 ∧ pairAllowance < p * 252416 := by
+  rw [show 271 = 136 + 135 by decide, pow_add]
+  norm_num [pairAllowance]
+
+private theorem count_discount (x : ℝ) (a b : ℕ) (space : b + 20 ≤ a)
+    (small : x < 1 / 2^a) : 512 * 511 * 2 * 2 * x < 1 / 2^b := by
+  have h : (2:ℝ)^b * 2^20 ≤ 2^a := by
+    rw [← pow_add]
+    exact pow_le_pow_right₀ (by norm_num) space
+  have ch : (512 * 511 * 2 * 2 : ℝ) * 2^b ≤ 2^a := by
+    rw [mul_comm]
+    exact (mul_le_mul_of_nonneg_left (by norm_num : (512 * 511 * 2 * 2 : ℝ) ≤ 2^20)
+      (by positivity : 0 ≤ (2:ℝ)^b)).trans h
+  refine lt_of_lt_of_le (mul_lt_mul_of_pos_left small (by norm_num :
+    (0 : ℝ) < 512 * 511 * 2 * 2)) ?_
+  rw [← mul_div_assoc, mul_one, div_le_div_iff₀ (by positivity) (by positivity), one_mul]
+  exact ch
+
+private theorem odd_charge (x : ℝ) (a b : ℕ) (ha : 635 ≤ a) (hb : b ≤ 615)
+    (small : x < 1 / 2^a) :
+    512 * 511 * 2 * 2 * x < 1 / 2^b :=
+  count_discount x a b (by omega) small
+
+private theorem hinge_tail {D E : Type} [Fintype D] [Fintype E] (x : D → ℝ) (y : E → ℝ)
+    (t j : ℝ) (pos : 0 < j)
+    (order : (mean fun d => max 0 (x d - (t - j))) ≤ mean fun e => max 0 (y e - (t - j))) :
+    (mean fun d => if t ≤ x d then 1 else (0 : ℝ)) ≤
+      (mean fun e => max 0 (y e - (t - j))) / j := by
+  rw [le_div_iff₀ pos, mul_comm, ← mean_scale]
+  refine le_trans (mean_mono fun d => ?_) order
+  split_ifs with h
+  · rw [mul_one]
+    exact le_max_of_le_right (by linarith only [h])
+  rw [mul_zero]
+  exact le_max_left _ _
+
+private theorem rank_discount (p : ℝ) (bits digits : ℕ)
+    (grid : p ≤ 1 / 2^bits) (space : 4 * digits + 177 ≤ bits) :
+    2 * 16^digits * p ≤ 1 / 2^176 := by
+  have h : (2:ℝ)^((1 + 4 * digits) + 176) ≤ 2^bits :=
+    pow_le_pow_right₀ (by norm_num) (by omega)
+  rw [pow_add, pow_add, pow_mul, pow_one, show (2:ℝ)^4 = 16 by norm_num] at h
+  refine le_trans (mul_le_mul_of_nonneg_left grid (by positivity :
+    (0 : ℝ) ≤ 2 * 16^digits)) ?_
+  rw [← mul_div_assoc, mul_one, div_le_div_iff₀ (by positivity) (by positivity), one_mul]
+  exact h
+
+private theorem grid_debit {D I : Type} [Fintype D] [Fintype I] (use : D → Prop)
+    (m : D → ℝ) (event : I → D → Prop) (payment : D → Prop)
+    (cap : ∀ d, m d ≤ 2^18) (size : Fintype.card I ≤ 512)
+    (detect : ∀ d, payment d → use d → ∃ i, event i d)
+    (tails : ∀ i, (mean fun d => if event i d then (1:ℝ) else 0) ≤ 1 / 2^176) :
+    (mean fun d => if payment d then m d else 0) ≤
+      (mean fun d => if payment d ∧ ¬use d then m d else 0) + 1 / 2^149 := by
+  let w (i : I) (d : D) : ℝ := if event i d then 1 else 0
+  have nonneg (i d) : 0 ≤ w i d := by unfold w; split <;> norm_num
+  have bound (d : D) : (if payment d then m d else 0) ≤
+      (if payment d ∧ ¬use d then m d else 0) + 2^18 * ∑ i, w i d := by
+    by_cases h : payment d ∧ use d
+    · obtain ⟨i,hi⟩ := detect d h.1 h.2
+      have hsum := single_le_sum (s := univ) (fun j _ => nonneg j d) (mem_univ i)
+      have h1 : (1 : ℝ) ≤ ∑ j, w j d := by simpa only [w, hi, ↓reduceIte] using hsum
+      simp only [h.1, h.2, not_true_eq_false, and_false, ↓reduceIte, zero_add]
+      exact (cap d).trans (le_mul_of_one_le_right (by norm_num) h1)
+    have e : payment d ∧ ¬use d ↔ payment d := by tauto
+    simp only [e]
+    exact le_add_of_nonneg_right (mul_nonneg (by norm_num) (sum_nonneg fun i _ => nonneg i d))
+  have h := mean_mono bound
+  rw [mean_add, mean_scale, ← sum_mean] at h
+  refine h.trans (add_le_add le_rfl ?_)
+  have hsum : ∑ i, mean (w i) ≤ (512 : ℝ) * (1 / 2^176) := by
+    refine (sum_le_sum (s := univ) fun i _ => tails i).trans ?_
+    rw [sum_const, card_univ, nsmul_eq_mul]
+    exact mul_le_mul_of_nonneg_right (by exact_mod_cast size) (by positivity)
+  exact (mul_le_mul_of_nonneg_left hsum (by norm_num : (0 : ℝ) ≤ 2^18)).trans
+    (by norm_num)
+
+#print axioms hinge_tail
+#print axioms rank_discount
+#print axioms grid_debit
+
+#print axioms parity_hidden
+#print axioms price_deficit
+#print axioms swapped_half
+#print axioms even_charge
+#print axioms odd_charge
+
+end AkitaOriginal.Stock.Overflow

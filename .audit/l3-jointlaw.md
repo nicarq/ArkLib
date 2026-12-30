@@ -62,3 +62,16 @@ The even-model lower bound requires no tail inequality. The
 odd-model upper bound accounts for the largest possible count.
 The common law of two columns does not include the payment
 indicator. Neither model has been derived from a native request.
+
+## Applying the price test
+
+[The integer reference calculation](../research/akita-completeness/original/diagnostics/joint_grid.md)
+uses the lookup changes themselves. In the test from (52) a
+block with 512 field readings per half tolerates losses of
+14 words with the global chord, 111 using the selected
+addresses, and 218 using the table. A second calculation
+covers partitions of the 512 physical columns at different
+offsets and rank losses. The debit of at most 2⁻¹⁴⁹ in (54)
+applies only to the specified covered histories. Here
+"covered" refers to C of that calculation. The original
+coverage predicate has not been redefined.
