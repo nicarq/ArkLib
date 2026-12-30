@@ -234,15 +234,14 @@ reachability, coverage decision or prior mass is inferred. In
 particular a large window rank alone cannot be converted to a
 pointwise price pass from the displayed constraints.
 
-I would next bound **the mass of expensive sign and carry patterns
-on the high-rank remainder**. A comparison keeping only rank loses
-the energies' invariance under sign changes. The two-copy calculation
-above permits templates depending on earlier offsets, but a family
-of free coordinate signs is far larger than the current template
-allowance. A new estimate must bound how often the same two genuine
-mask words and earlier cells can realize those energy patterns,
-retaining the signed price and multiplicity. No estimate here bounds
-that full remainder, pays (33), or discharges a retained stage.
+The [joint sign and carry estimate](sign_carry.md) pays for the
+free-sign pattern above on eligible groups. The [energy equations](sign_energy.md)
+recover the compatible upper digits up to reversal at maximal binary
+rank and give the exact fiber size at every rank. The [two-proposal
+comparison](sign_difference.md) explains why retaining only their
+difference loses the common translation. The outstanding part of (73)
+is now (75) using the stated choice of payments. Neither (33) nor
+a retained stage follows from this result.
 
 ## Verification boundary
 

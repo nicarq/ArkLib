@@ -169,9 +169,8 @@ observing the remaining images. At image rank zero simply use
 the exact prices, retaining H when no saving is available.
 At b = 0 the label is empty and contributes no gain.
 
-Accept a tuple when C ≤ 2ᴮ⁻¹⁵² q(label), where the exponent is
-B−152. Its total contribution after averaging over labels and
-all earlier data is at most 2⁻¹⁵². Indeed for each label the
+Accept a tuple when C ≤ 2^(B−152) q(label). Its total contribution
+after averaging over labels and all earlier data is at most 2⁻¹⁵². Indeed for each label the
 conditional bound holds for every accepted tuple with that label,
 and its mass is at most 2⁻ᴮ. The same proof works when the leaf
 uses a mixture of forecasts with fixed weights of sum at most one.
@@ -194,6 +193,11 @@ one label exceeds the allowance with this cap.
 With b = 1 and one exact joint label, 41 bits from (71) suffice.
 The two tests together cost at most 235699/262144 of 2⁻¹⁵⁰.
 This proves (74) with no lower bound on any rank.
+
+One may instead use the [low energy equations](sign_energy.md) for
+the sign label. They permit a direct average over the orientations
+of a response with the true balanced carries, including at deficient
+rank. This uses the same label allowance once.
 
 ## Checks and limits
 

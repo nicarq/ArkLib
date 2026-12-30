@@ -33,7 +33,36 @@ def _linear(forms, x):
     return _encode((v & x).bit_count() for v in forms)
 
 
+def _representative(forms, label):
+    basis = {}
+    for i, form in enumerate(forms):
+        target = (label >> i) & 1
+        while form:
+            j = form.bit_length() - 1
+            if j not in basis:
+                basis[j] = form, target
+                break
+            a, b = basis[j]
+            form ^= a
+            target ^= b
+        else:
+            assert not target
+    result = 0
+    for j, (row, value) in sorted(basis.items()):
+        result |= (value ^ ((row & result).bit_count() % 2)) << j
+    assert _linear(forms, result) == label
+    return result
+
+
 def _small():
+    for y in range(-2184, 1912):
+        (l,), (m,), (h,) = _planes([y])
+        delta = int(l == -8)
+        eta = int(-m + delta >= 8)
+        u, v, w = -l - 16 * delta, -m + delta - 16 * eta, -h + eta
+        assert -y == u + 16 * v + 256 * w and -8 <= u <= 7 and -8 <= v <= 7
+        assert (-8 <= w <= 7) == (-2184 <= -y <= 1911)
+
     for taps in product(range(-2, 3), repeat=4):
         rows = [taps[i:] + taps[:i] for i in range(4)]
         forms = [
@@ -55,6 +84,7 @@ def _small():
             assert all(v in (0, 4) for v in delta)
             key = _encode(v // 4 for v in delta)
             assert key == _linear(forms, x)
+            assert 0 <= _representative(forms, key) < 16
             labels[key] += 1
         assert len(labels) == 1 << rank and set(labels.values()) == {1 << (4 - rank)}
     print("reduced sign assignments", 625 * 16)
@@ -115,6 +145,15 @@ def _test(work, dense):
 
     signs = sum((w & mask) << (31 * r) for r, w in enumerate(words))
     assert label(original) == _linear(forms, signs)
+    representative = _representative(forms, label(original))
+    if not dense:
+        assert representative in {signs, signs ^ ((1 << 930) - 1)}
+    else:
+        solved = [w | ((representative >> (31 * r)) & mask) for r, w in enumerate(ref)]
+        recovered, test = _energies(x, solved)
+        assert label(recovered) == label(original)
+        _bounds("one solution", g, test)
+
     assert _bounds("observed", g, columns)[0] == (
         409307275505 if dense else 75208853047
     )

@@ -94,7 +94,8 @@ not a claim that expensive histories have few such patterns.
 
 Run `python3 -B diagnostics/sign_energy.py` from original. It
 enumerates 10000 small signed instances, checking the congruence
-and all fiber sizes, then regenerates the two stock prefixes from
+and all fiber sizes, checks negation at all 4096 digit triples and
+then regenerates the two stock prefixes from
 [the sign and carry check](sign_carry.md). The following values
 use the supports from 30 successive Random(69) words.
 
@@ -102,6 +103,13 @@ use the supports from 30 successive Random(69) words.
 |---|---:|---:|---:|---:|
 | [Replay](residual.md) | 929 | 512 | 75208853047 | 75248076077 |
 | [Dense lift](joint_gate.md) | 80 | 68 | 409307275505 | 361447661344 |
+
+The solver uses the highest set bit as each pivot and sets free
+variables to zero. It reconstructs either the sampled signs or their
+global reversal on the first prefix. On the second prefix it gives
+U = 1017297938436 on the **same label** as the observed proposal.
+This explicitly checks how selecting one arbitrary solution can
+reverse the price decision.
 
 On the first prefix the observed energy label therefore pays zero
 for **both** possible continuations, with the stock offsets. This
@@ -176,9 +184,21 @@ many labels together without giving them independent middle digits.
 ## Verification boundary
 
 [SignCarryScope](SignCarryScope.lean.in) proves the integer square
-and weighted congruences and the uniformity of any surjective additive
-map on finite groups. Its conditional label and budget lemmas, with
-the partition lemma of [OffsetTileScope](OffsetTileScope.lean.in),
-justify the finite accounting. The sign matrix, concrete ranks,
+and weighted congruences, the balanced reversal formula and the
+uniformity of any surjective additive map on finite groups.
+`sign_fiber_payment` uses the partition lemma of
+[OffsetTileScope](OffsetTileScope.lean.in) and needs a bound on
+**mean** charge per label and label weights of sum at most one.
+It deduces the 2⁻¹⁵² charge without a pointwise hypothesis on
+each sign assignment. The sign matrix, concrete ranks,
 enumeration and numerical prices are external calculations. No
 instance of the unrestricted residual bound is asserted in Lean.
+
+The incremental check matched all prepared local module inputs against
+the audited cache, rebuilt OverflowLaw and EntropyLaw and passed the
+frozen comparator with the target open. The combined scope compiled
+with warnings as errors. All 140 dependency reports including the
+nine sign lemmas used only propext, Classical.choice and Quot.sound.
+The original-module audit found no sorry or nonstandard axioms in
+2854 declarations across 125 modules. The private scope checks are
+separate from that sweep.

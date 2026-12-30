@@ -92,6 +92,43 @@ private theorem sign_uniform {D Z : Type} [AddCommGroup D] [AddCommGroup Z]
   exact (eq_div_iff (by positivity : (Fintype.card Z : ℝ) ≠ 0)).mpr
     ((mul_comm _ _).trans total)
 
+private theorem sign_negation (y l m h δ η : ℤ)
+    (digits : y = l + 16*m + 256*h)
+    (lo : -8 ≤ l) (lo' : l ≤ 7) (mi : -8 ≤ m) (mi' : m ≤ 7)
+    (first : δ = if l = -8 then 1 else 0)
+    (second : η = if 8 ≤ -m + δ then 1 else 0) :
+    -y = (-l - 16*δ) + 16*(-m + δ - 16*η) + 256*(-h + η) ∧
+      -8 ≤ -l - 16*δ ∧ -l - 16*δ ≤ 7 ∧
+      -8 ≤ -m + δ - 16*η ∧ -m + δ - 16*η ≤ 7 := by
+  split at first <;> split at second <;> omega
+
+private theorem sign_fiber_payment {D Z : Type} [AddCommGroup D] [AddCommGroup Z]
+    [Fintype D] [Fintype Z] (f : D →+ Z) (onto : Function.Surjective f)
+    (cost : D → ℝ) (q : Z → ℝ) (hq : ∀ z, 0 ≤ q z) (total : ∑ z, q z ≤ 1)
+    (limit : ∀ z, (mean fun d : {d // f d = z} => cost d.val) ≤
+      (Fintype.card Z / 2^152 : ℝ) * q z) :
+    mean cost ≤ 1 / 2^152 := by
+  let c : ℝ := Fintype.card Z / 2^152
+  let bound := fun d => c * q (f d)
+  have h : mean cost ≤ mean bound := by
+    refine offset_partition f cost bound ?_
+    intro z
+    obtain ⟨d, hd⟩ := onto z
+    let : Nonempty {d // f d = z} := ⟨⟨d, hd⟩⟩
+    have e : (fun x : {d // f d = z} => bound x.val) = fun _ => c * q z := by
+      funext x
+      exact congrArg (fun u => c * q u) x.property
+    rw [e, mean_const]
+    exact limit z
+  refine h.trans (sign_label bound f q c (1 / Fintype.card Z)
+    (by unfold c; positivity) (by positivity) hq total
+    (fun z => (sign_uniform f onto z).le) (fun _ => le_rfl) ?_)
+  have hn : (Fintype.card Z : ℝ) ≠ 0 := by positivity
+  unfold c
+  exact le_of_eq (by field_simp)
+
+#print axioms sign_negation
+#print axioms sign_fiber_payment
 #print axioms sign_square
 #print axioms sign_energy
 #print axioms sign_uniform
