@@ -31,3 +31,6 @@ The last column records what the method eliminates or why it stops. Written dedu
 | 7 | [19](19.md) | Duality | Two label collisions give a sharp bound on low-rank mass if both moments are known. |
 | 7 | [20](20.md) | Identity | Sorted degree tails suffice within an ordered price list. The cost of summing the lists remains. |
 | 7 | [21](21.md) | Pruning | Joint digit hulls improve on separate digit maxima. The [stock lower bound](projection.md) still applies. |
+| 8 | [22](22.md) | Limit | Orthogonal arrays give a floor for quadratic majorants within a parity fiber. |
+| 8 | [23](23.md) | Payment | Occupancy moments limit the mass of short lists of grouped sign counts at fixed row activity. |
+| 8 | [24](24.md) | Conditional | Removing the sign diagonal gives an indefinite quadratic with a cubic Gaussian comparison. |

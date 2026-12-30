@@ -9,3 +9,4 @@ ts	phase	decision	why	evidence	result
 2026-12-30T17:11:28Z	test	Replay batch 6	Distinguish deductions from reduced evidence	research/akita-completeness/original/diagnostics/explorations/README.md	track hidden carries, isolated letters and drift
 2026-12-30T17:13:07Z	test	Replay batch 7	Distinguish deductions from reduced evidence	research/akita-completeness/original/diagnostics/explorations/README.md	disintegrate by rank and degree and test cyclic digit hulls
 2026-12-30T17:13:57Z	test	verify the price floor for stopping sign search early	Quantify the computation and budget tradeoff	research/akita-completeness/original/diagnostics/SignCarryScope.lean.in	144 axiom checks clean. Lean covers finite averaging given the scalar survival bound.
+2026-12-30T17:14:57Z	test	Replay batch 8	Distinguish deductions from reduced evidence	research/akita-completeness/original/diagnostics/explorations/README.md	price grouped signs and test quadratic majorants
