@@ -37,3 +37,6 @@ The last column records what the method eliminates or why it stops. Written dedu
 | 9 | [25](25.md) | Limit | Omitting any nonzero terminal frequency in a low-pass truncation costs over 100 units per column with uniform correction. |
 | 9 | [26](26.md) | Identity | A subspace ratio gives the sharp contraction for random row projections of a label. |
 | 9 | [27](27.md) | Payment | Two traces price high-digit hits with a determinant bound valid at singular covariance. |
+| 10 | [28](28.md) | Payment | Sequential ratios price hits when the product of shared-sign corrections is small. |
+| 10 | [29](29.md) | Limit | A single unconstrained translation for all draws can already exceed the budget at fixed offsets. |
+| 10 | [30](30.md) | Law | Pairing optional sites gives at least 1785 linear signs except for less than 2⁻¹⁵⁰ in charge. |
