@@ -110,3 +110,35 @@ estimate outside C₂. The 72 axiom reports and the separate
 frozen comparator and sweep passed after the three new private
 lemmas. The application to the original stochastic law is
 written and numerical.
+
+## Removing prefixes before the proposal
+
+[The raw calculation](../research/akita-completeness/original/diagnostics/joint_raw.md)
+uses the same 31 signed shifts at all 1024 positions of a row.
+It moves the high digits to their actual columns and charges
+the two upper digits against a single quadratic bound. It proves
+zero contribution to (51) on every prefix passing (60), even
+with no nonzero source available for the low test. At the
+shift prefix the ceiling for every mask is 130153358671.
+With absolute entries the probe in the note exceeds the limit
+at every rate. The 31-lag test also fails on the dense prefix,
+where the repeated inputs leave a large signed correlation.
+
+I tested the looser continuous bound 224 m² ≤ y² + 448 and a
+separate absolute cap for the high digits first. The integer
+line test accepts constant pre-mask offsets through 16200 on
+the shift input, up from 15700 in the first prototype. An
+initial floating transform enumerated one frequency and its
+conjugate twice. Reversing the half-step sign made all four
+diagnostic totals match exact integer convolution. The committed
+calculation uses integers, a direct rotation cross-check and
+all 6400 signed pairs in the small example. In a separate
+exploration with constant letters at 1 to 96 slots of one
+block the raw upper estimate was too large even with actual
+small prices. I kept the smaller test cases needed to replay
+the distinction between the two correlation bounds. The
+private scope has six more clean dependency reports, including
+the original digit inequality. The 78 reports, comparator and
+separate stock sweep passed. The nine band replays passed.
+The library validation at cece95722 also passed with 28354
+declarations from 1506 modules.

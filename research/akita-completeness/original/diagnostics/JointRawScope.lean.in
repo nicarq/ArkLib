@@ -1,0 +1,150 @@
+namespace AkitaOriginal.Stock.Overflow
+
+private def midCost (m : ℤ) := (max 0 (16 * |m| - 8)) ^ 2
+private def highCost (h : ℤ) := 42325 * max 0 (h ^ 2 - 1)
+
+private theorem raw_digit_estimate (y : ℤ) (left : -2184 ≤ y) (right : y ≤ 1911) :
+    midCost (digit 16 1 y) + highCost (digit 16 2 y) ≤ y^2 := by
+  let m := digit 16 1 y
+  let h := digit 16 2 y
+  have digits : |m| ≤ 8 ∧ 16 * |m| - 8 ≤ |y| ∧ 256 * |h| - 136 ≤ |y| := by
+    change |((y + 8) / 16 + 8) % 16 - 8| ≤ 8 ∧
+      16 * |((y + 8) / 16 + 8) % 16 - 8| - 8 ≤ |y| ∧
+      256 * |(((y + 8) / 16 + 8) / 16 + 8) % 16 - 8| - 136 ≤ |y|
+    simp only [abs_eq_max_neg]
+    omega
+  change midCost m + highCost h ≤ y^2
+  have hm : midCost m ≤ y^2 := by
+    unfold midCost
+    rw [← sq_abs y]
+    exact pow_le_pow_left₀ (le_max_left _ _) (max_le (abs_nonneg _) digits.2.1) 2
+  rcases le_or_gt |h| 1 with small | large
+  · have hs : h^2 ≤ 1 := by
+      rw [← sq_abs h]
+      simpa using pow_le_pow_left₀ (abs_nonneg h) small 2
+    simpa [highCost,max_eq_left (sub_nonpos.mpr hs)] using hm
+  have two : 2 ≤ |h| := by omega
+  have z : 0 ≤ 256 * |h| - 136 := by omega
+  have ym := pow_le_pow_left₀ z digits.2.2 2
+  have mm : midCost m ≤ 120^2 := by
+    exact pow_le_pow_left₀ (le_max_left _ _) (show max 0 (16 * |m| - 8) ≤ 120 by omega) 2
+  have pos : 0 ≤ h^2 - 1 := by
+    rw [← sq_abs h]
+    nlinarith only [two]
+  have quad := mul_nonneg (sub_nonneg.mpr two) (show 0 ≤ 23211 * |h| - 23210 by omega)
+  rw [sq_abs] at ym
+  unfold highCost
+  rw [max_eq_right pos, ← sq_abs h]
+  linarith only [mm, ym, quad]
+
+private theorem raw_correlation {I R : Type} [Fintype I] [Fintype R]
+    (x : R → Fin 31 → I → ℤ) (c : R → R → ℤ) (w : I → ℤ)
+    (hw : ∀ i, w i ≤ 2)
+    (bound : ∀ r s a, ∑ b, |∑ i, x r a i * x s b i| ≤ c r s) :
+    (∑ i, w i * (∑ r, ∑ a, x r a i)^2) ≤ 62 * ∑ r, ∑ s, c r s := by
+  let y (r : R) (i : I) := ∑ a, x r a i
+  have row (r s : R) : ∑ i, y r i * y s i ≤ 31 * c r s := by
+    unfold y
+    simp only [sum_mul]
+    simp only [mul_sum]
+    rw [sum_comm]
+    have h := sum_le_sum (s := univ) (fun (a : Fin 31) _ => show
+        ∑ i, ∑ b, x r a i * x s b i ≤ c r s by
+      rw [sum_comm]
+      exact (sum_le_sum fun b _ => le_abs_self _).trans (bound r s a))
+    simpa only [sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul, Nat.cast_ofNat] using h
+  have tot : ∑ i, (∑ r, y r i)^2 ≤ ∑ r, ∑ s, 31 * c r s := by
+    simp only [sq, sum_mul]
+    simp only [mul_sum]
+    rw [sum_comm]
+    exact sum_le_sum fun r _ => by rw [sum_comm]; exact sum_le_sum fun s _ => row r s
+  have wt := sum_le_sum (s := univ) (fun i _ =>
+    mul_le_mul_of_nonneg_right (hw i) (sq_nonneg (∑ r, y r i)))
+  rw [← mul_sum] at wt
+  simp only [← mul_sum] at tot
+  change (∑ i, w i * (∑ r, y r i)^2) ≤ _
+  linarith only [wt, tot]
+
+private def rawLines : List (ℤ × ℤ × ℤ) :=
+  [(0, 0, 1), (64, 0, 1), (512, 320, 3), (1024, 1216, 5), (1536, 2624, 7),
+   (2048, 4544, 9), (2560, 6976, 11), (3072, 9920, 13), (3584, 13376, 15),
+   (42325, 2694400, 1)]
+
+private theorem raw_line_valid : ∀ l ∈ rawLines,
+    0 ≤ l.1 ∧ 0 < l.2.2 ∧ l.1 ≤ 42325 * l.2.2 ∧
+    ∀ n : Fin 9, l.1 * (n.val : ℤ)^2 - l.2.1 ≤ l.2.2 * midCost n.val := by
+  decide +kernel
+
+private theorem raw_line_scalar (a b c m h : ℤ) (valid : (a,b,c) ∈ rawLines)
+    (lim : |m| ≤ 8) :
+    a*(m^2 + h^2) - (a + b) ≤ c * (midCost m + highCost h) := by
+  obtain ⟨ha, _, maxA, test⟩ := raw_line_valid _ valid
+  have mag : (m.natAbs : ℤ) = |m| := by simp
+  have sub := test ⟨m.natAbs, by omega⟩
+  change a * (m.natAbs : ℤ)^2 - b ≤ c * midCost m.natAbs at sub
+  rw [mag, sq_abs] at sub
+  simp only [midCost, abs_abs] at sub
+  have q : a * (h^2-1) ≤ c * highCost h := calc
+    a * (h^2-1) ≤ a * max 0 (h^2-1) := mul_le_mul_of_nonneg_left (le_max_right ..) ha
+    _ ≤ (42325*c) * max 0 (h^2-1) :=
+      mul_le_mul_of_nonneg_right maxA (le_max_left ..)
+    _ = _ := by unfold highCost; ring
+  unfold midCost
+  linarith only [q, sub]
+
+private theorem raw_line_sum {I : Type} [Fintype I]
+    (w m h : I → ℤ) (hw : ∀ i, 0 ≤ w i) (sum : ∑ i, w i = 448)
+    (a b c : ℤ) (valid : (a,b,c) ∈ rawLines) (lim : ∀ i, |m i| ≤ 8) :
+    a * (∑ i, w i * ((m i)^2 + (h i)^2)) - 448 * (a+b) ≤
+      c * ∑ i, w i * (midCost (m i) + highCost (h i)) := by
+  have step (i : I) : a * (w i * ((m i)^2 + (h i)^2)) - w i * (a+b) ≤
+      c * (w i * (midCost (m i) + highCost (h i))) := by
+    linarith only [mul_le_mul_of_nonneg_left
+      (raw_line_scalar a b c (m i) (h i) valid (lim i)) (hw i)]
+  have r := sum_le_sum (s := univ) fun i _ => step i
+  rw [sum_sub_distrib, ← mul_sum, ← sum_mul, sum, ← mul_sum] at r
+  exact r
+
+private theorem raw_price {I J : Type} [Fintype I] [Fintype J]
+    (w : I → ℤ) (hw : ∀ i, 0 ≤ w i) (total : ∑ i, w i = 448)
+    (e : J ≃ J) (y : J → I → ℤ) (pass : ∀ j i, -2184 ≤ y j i ∧ y j i ≤ 1911)
+    (v r a b c : J → ℤ) (u q T : ℤ) (hu : 0 ≤ u)
+    (bound : (∑ j, ∑ i, w i * (y j i)^2) ≤ q)
+    (line : ∀ j, (a j, b j, c j) ∈ rawLines)
+    (atColumn : ∀ j d, a j * (∑ i, w i * ((digit 16 1 (y j i))^2 +
+        (digit 16 2 (y (e j) i))^2)) - 448 * (a j + b j) ≤ c j * d →
+        v j ≤ r j + u * d)
+    (afford : (∑ j, r j) + u * q ≤ T) : (∑ j, v j) ≤ T := by
+  let M j := ∑ i, w i * midCost (digit 16 1 (y j i))
+  let H j := ∑ i, w i * highCost (digit 16 2 (y j i))
+  have lim (j : J) (i : I) : |digit 16 1 (y j i)| ≤ 8 := by
+    change |((y j i + 8) / 16 + 8) % 16 - 8| ≤ 8
+    rw [abs_eq_max_neg]
+    omega
+  have localCap (j : J) : v j ≤ r j + u * (M j + H (e j)) := by
+    apply atColumn
+    have h := raw_line_sum w (fun i => digit 16 1 (y j i)) (fun i => digit 16 2 (y (e j) i))
+      hw total (a j) (b j) (c j) (line j) (lim j)
+    simp only [mul_add (w _), sum_add_distrib] at h ⊢
+    exact h
+  have raw (j : J) : M j + H j ≤ ∑ i, w i * (y j i)^2 := by
+    unfold M H
+    rw [← sum_add_distrib]
+    exact sum_le_sum fun i _ => by
+      rw [← mul_add]
+      exact mul_le_mul_of_nonneg_left
+        (raw_digit_estimate _ (pass j i).1 (pass j i).2) (hw i)
+  have s := sum_le_sum (s := univ) fun j _ => localCap j
+  rw [sum_add_distrib, ← mul_sum, sum_add_distrib, Equiv.sum_comp e H,
+      ← sum_add_distrib] at s
+  exact s.trans ((add_le_add le_rfl (mul_le_mul_of_nonneg_left
+    ((sum_le_sum fun j _ => raw j).trans bound) hu)).trans afford)
+
+#print axioms raw_line_valid
+#print axioms raw_line_scalar
+#print axioms raw_line_sum
+#print axioms raw_price
+#print axioms raw_digit_estimate
+#print axioms raw_correlation
+
+end AkitaOriginal.Stock.Overflow
