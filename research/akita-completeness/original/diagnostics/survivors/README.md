@@ -39,3 +39,6 @@ The target is E[K] ≤ 4056/2¹⁵⁰ after the [score tests](../sign_score.md) 
 | 11 | [31](31.md) | Conditional | A nine-completion incidence bound preserves one edge across two blocks. Its mixed moment is unknown. |
 | 11 | [32](32.md) | Structure | Sixteen frequent triples are necessary in each distance class. Their joint probabilities remain. |
 | 11 | [33](33.md) | Sharper grid | Residue loads independently check the route used in survivor_load.py. Count this saving only once. |
+| 12 | [34](34.md) | Conditional | Compare two price factors under a common residual shift. The autocorrelations still need bounds. |
+| 12 | [35](35.md) | Alternative | Route interchangeable hits before score deletion. This depends on the chosen minimizer. |
+| 12 | [36](36.md) | Sharp obstruction | Conditional marginals alone give a sharp price comparison. Actual coupling can improve it. |
