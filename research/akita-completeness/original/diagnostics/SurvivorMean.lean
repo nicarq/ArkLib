@@ -59,8 +59,26 @@ private theorem edge_gap (x y a b u : ℚ) (hx : x ≤ 22186 + a) (hy : y ≤ 22
   linarith
 
 private theorem covered_gap (x y a b : ℚ) (hx : x ≤ 22186 + a) (hy : y ≤ 22186 + b)
-    (ha : a ≤ 6762) (hb : b ≤ 6762) : 406 ≤ 58302 - x - y := by
+    (ha : a ≤ 6400) (hb : b ≤ 6400) : 1130 ≤ 58302 - x - y := by
   linarith
+
+private theorem necessary_movement {ι : Type} [Fintype ι] (u : ι → ℚ) (g t : ℚ)
+    (ht : 0 < t) (hg : t ≤ g)
+    (hs : g < g / 2 + ∑ i, min |u i| (129 * (u i)^2 / g)) :
+    t / 2 < ∑ i, min |u i| (129 * (u i)^2 / t) ∧
+    t^2 < 258 * ∑ i, (u i)^2 := by
+  have hf : t / 2 < ∑ i, min |u i| (129 * (u i)^2 / t) := by
+    have h₁ : t / 2 < ∑ i, min |u i| (129 * (u i)^2 / g) := by linarith
+    refine lt_of_lt_of_le h₁ (sum_le_sum ?_)
+    intro i _
+    exact min_le_min le_rfl (div_le_div_of_nonneg_left (by positivity) ht hg)
+  refine ⟨hf, ?_⟩
+  have h₂ := lt_of_lt_of_le hf (Finset.sum_le_sum (s := univ)
+    (fun i _ ↦ min_le_right |u i| (129 * (u i)^2 / t)))
+  rw [← Finset.sum_div, ← Finset.mul_sum] at h₂
+  linarith only [(lt_div_iff₀ ht).mp h₂]
+
+#print axioms necessary_movement
 
 private theorem residual_charge (k bad good : ℚ) (h : k ≤ good + (512 * 511) * bad)
     (hb : bad ≤ 1 / 2^167) (hg : good ≤ 4054 / 2^150) :
