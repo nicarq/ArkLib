@@ -38,3 +38,97 @@ Four bases do not suffice for (A) in general. Fix the parity of four signs to be
 ## Formal scope
 
 [JointTilt.lean](JointTilt.lean) verifies `fifth_moment`, `five_blocks` and `tilted_atoms`. The last result takes a character expansion with coefficients bounded in absolute value by one, with each read map a permutation on the bit cube. Its conclusion is the normalized exponential sum bound. It covers exactly the five blocks. The identification of the label indicator and deletion of the remaining factors in the absolute sum are the written steps above. No premise giving the desired exponential bound is used. The development is private and independent of the stock comparison build.
+
+## Charging the actual three digits together
+
+Use the five-block label test to pay for large raw responses jointly with low digit classes. For nonnegative site weights W written as a diagonal matrix, take a scale S with
+
+    D = I − W^(1/2) CCᵀ W^(1/2)/S positive definite.
+
+Condition on any observed label. For Q = Yᵀ W Y,
+
+    E[exp(Q/(2S)) | Z=z] ≤ det(D)^(−1/2).                       (B)
+
+To verify this, average exp(⟨g,W^(1/2)Y⟩/√S) over an independent vector of standard real normals. Completing the square gives the left integrand. Average first over the signs and apply (A) with u = Cᵀ W^(1/2)g/√S. Integrating the resulting quadratic exponential in an orthonormal eigenbasis gives the determinant. Nothing requires C to have full rank. W can instead be any positive semidefinite matrix. In particular the full matrix bound keeps correlations between sites.
+
+Let d be the number of labels equal to one, and n = binom(r,d). Fixing d determines a set of exactly n labels. For each d we can choose S before reading any other information. If p/q is a positive lower bound on det(D), put
+
+    b = 372 − 2r + ceil(log₂(n²q/p)),    Qd = floor(694 S b / 1000).
+
+The integer b is nonnegative since r ≤ 186. By (B) and 0.694 > log 2, the probability of this d **and** Q > Qd is at most
+
+    (n/2ʳ) sqrt(q/p) exp(−0.694 b/2) ≤ 2⁻¹⁸⁶.
+
+One may minimize the bound over any certified scales, with no union over scales. The scale minimizing Qd depends only on d and the pre-sign data. Use at most 187 slots for d = 0,…,r. For example in the [existing budget](movement.md#pricing-nearly-maximal-lows-without-a-rank-assumption) keep 30400 common tests, 2180 stopped schedules per ordered edge, the previous weighted test and this new family per edge. Their total is 32768. Delete violations on the corresponding charged edges. Equivalently fix this allocation when forming M. No earlier core argument is applied to the deleted set. There is no assumption that an arbitrary formerly defined M has the same distribution after this choice.
+
+This discharges the contribution above these joint caps within the two earlier units. The remaining claim is still **E[M] ≤ 4054/2¹⁵⁰** on the earlier good submeasure with these tests selected. This is a sufficient condition for the original E[K] bound. All unreached or gated-out charges stay zero. No change is made to the shared setup, coverage, q₀, either price test, graph, first-passing weights, (33) or the later histories.
+
+## Integer check on two earlier folds
+
+Run `python3 -B diagnostics/joint_tilt.py` from original with NumPy and the C++ replay toolchain. [The driver](joint_tilt.py) regenerates the same earlier folds and fresh supports as [the preceding experiments](movement.md). Its 512 letters belong to positions 0, 512, 171 and 683 in that order. They send their low digits to columns 0 and 1, middle digits to 1 and 2, and high digits to 2 and 3.
+
+On the first replay choose the first 183 even letters of weight two. Record the bit distinguishing residue 2 from residue 0 modulo four. Group the 930 sign indices by index modulo five. All five ranks equal 183, so take any basis inside each group. At 184 one group has rank 183. At 186 three have rank 185. No optimality over other choices is claimed. On the dense replay the even rows have total rank 65. The experiment takes r = 0 there as a fallback.
+
+To certify the determinant with weights one and two, start with A = diag(S/wᵢ)−CCᵀ. The determinant of D is det(A) divided by the product of S/wᵢ. Multiply A by floor(2³¹/S) before elimination, including that factor in each denominator. At a positive pivot t, with next column v and remaining block B of size k, replace B by
+
+    B − floor(vvᵀ/t) − kI.
+
+The rounded block is below the Schur complement in positive semidefinite order. The entrywise fractional remainder is symmetric with absolute row sums at most k. Thus positive pivots to the end prove positive definiteness by backwards induction, and their product is a determinant lower bound by monotonicity on positive definite matrices. The checker rejects nonpositive pivots. All entries are checked within 2³¹ before each update, so signed 64-bit products and subtractions suffice. Large determinant products use arbitrary precision integers. Small exact two-by-two tests include singular and indefinite cases. The tests also enumerate all 1024 assignments for a two-label example with five bases.
+
+For a positive integer a and residue j modulo four, maximize
+
+    Fⱼ(a) = a (ℓ² + m² + h²) − Y²
+
+over passing integers of that residue. For unobserved bits take the larger maximum compatible with parity. On the 183 selected sites, d of the weights two pay F₂ and the rest pay F₀. Thus the total weighted three-digit energy is at most the floor of (Qd + ∑ wᵢFᵢ)/a, outside the paid set. Minimize this pointwise over the listed a. This sum spans **four** physical columns. It is not the energy of an ordered pair.
+
+| First replay test | Raw cap | Three-digit cap |
+|---|---:|---:|
+| Ignore labels | 82838616 | 110621 |
+| d = 0 | 28315200 | 109276 |
+| d = 4 | 39308160 | 109327 |
+| d = 45 | 72092720 | 107849 |
+| d = 91 | 81750424 | 105496 |
+| d = 183 | 28315200 | 99024 |
+
+The maximum three-digit cap over all 184 cases is 109336 at d = 2. The dense fallback gives 118657. These are upper certificates on the fixed earlier data, not estimates of their prior frequency. The reduction from 110621 to 109336 alone cannot prove the price or the graph bound.
+
+## Where the missing dependence matters
+
+On the same first replay, write Lⱼ for the actual two-cell low energy in column j. Consider two relaxations that keep **the joint distribution of all low letters** and the actual earlier offsets. They do not evaluate M. They ask whether site information is sufficient for a uniform conditional estimate of the direct-price miss and the minimum graph charge, before the other gates and prior weights.
+
+Both examples use the following deterministic calculation. Suppose every middle digit is −8 and every raw letter is in range. Then Rⱼ ≥ 28672 + Lⱼ since each column receives two middle cells of combined weight 448. If Lᵢ ≥ 4000, row i hits all 511 other columns since 32672+28672 > 58302. At x = 1167 the sum of the 22 smallest differences between full and zero argument prices exceeds the remaining room at zero argument on this tape. Thus at most 21 columns, including i, may be omitted. This forces at least 491 enabled hits in row i by [the exact row comparison](band_rows.md). Feasibility is determined by the offsets alone and is checked for all 1168 arguments.
+
+If at least 67 columns have Lⱼ ≥ 4000, the price with base 28672 everywhere plus the 67 smallest price jumps from adding 4000 is 499557200917 > 499200000000. The minimum ordered count is at least 67·491 = 32897. The checker verifies the inequalities with the original direct tables. On the true sign law before passage the singleton low residues are uniform on the parity classes by [the three-tap test](movement.md#when-a-low-statistic-can-first-change). Hence 0 ≤ Lⱼ ≤ 28672 and E Lⱼ ≥ 448·21 = 9408. For N the number of columns at or above 4000,
+
+    E N ≥ 512 (9408−3999)/(28672−3999),
+    Pr(N ≥ 67) ≥ (E N−66)/(512−66) > 1/10.
+
+These two bounds need no independence of the columns.
+
+### Diagonal raw costs
+
+Given the true lows, use Y′ = ℓ+128 at every site. This gives middle −8 and high 1. The smallest raw variance Vᵢ = ∑ₖ Cᵢₖ² across all 131072 sites is 21280. Every synthetic square is at most 135² < 21280. Hence for every nonnegative diagonal W, Q′ ≤ tr(WCCᵀ). This clears **every** raw upper cap above derived from (B) at the root with these raw coordinates and diagonal W, including caps depending on the selected labels. Indeed −S log det(D) ≥ tr(WCCᵀ) by −log(1−x) ≥ x, and 372−2r ≥ 0. Rounding down does not exclude an integer Q′ below the real cap. The example does not address nondiagonal costs or bounds conditional on a later sign prefix.
+
+At the one sign assignment in the replay the genuine price is 75208853047. Substitution gives 2096497245441 and a minimum count of 251462. These large values occur only in the relaxation.
+
+### Even exact one-site distributions leave a gap
+
+Now preserve the true law of the **whole signed triple at each site** as well as the entire low vector. The construction is different from the diagonal example. No simultaneous claim about its raw caps is needed.
+
+At one site let G mean that the middle digit is −8 and the raw integer lies in [−2184,1911]. Every possible low letter ℓ satisfies
+
+    Pr(G | ℓ) > 1/20.                                               (C)
+
+For proof, on the fixed parity class modulo 256 use the 128 cyclic characters. For h from 1 to 64 let Dₕ be the sum over signs of the squared distances of hCᵢₖ to 128ℤ. The modulus of the characteristic function is bounded by
+
+    ∏ₖ |cos(πhCᵢₖ/128)| ≤ exp(−π²Dₕ/(2·128²)).
+
+The scalar bound follows by integrating tan x ≥ x on [0,π/2), with zero at the endpoint. The exact tap histograms give D₁ ≥ 21280 and Dₕ ≥ 85120 for 2 ≤ h ≤ 64 at every site. The other frequencies are reflections. Thus the total modulus of nonconstant coefficients is below 2 exp(−5) + 126 exp(−20) < 3/100 using π > 3 and exp(5) > 100. By finite Fourier inversion the probability of the residue 128+ℓ modulo 256 is above 97/12800. This residue has low ℓ and middle −8. Since Vᵢ ≤ 32586, the fair-sign exponential bound on |Y| ≥ 1912 is at most 2 exp(−1912²/(2Vᵢ)) < 2/2⁵⁰. Subtract this and divide by the exact low probability 1/8 to prove (C).
+
+Draw the low vector with its actual joint law. Independently use one common Bernoulli variable with success probability 1/20. At site i let P be its true single-site raw law conditional on its own low and let H = P conditioned further on G. On success draw from H. Otherwise draw from (20P−H)/19. These are probability distributions by (C). Use independent draws across sites given the vector and the Bernoulli variable. Both laws preserve the specified low. Mixing gives exactly P, so the unconditional law of each complete signed triple is correct. On success all middle digits are −8 and all raw letters are in range. The simultaneous price and count event above therefore has probability **greater than 1/200** in this comparison.
+
+### Scope of the obstruction
+
+The two examples discard the equation Y = C ε across sites. That is a real restriction even before passage. On this tape [the signed low-energy equations](sign_energy.md) have rank 929 with the all-ones direction in their kernel, and an odd raw row supplies the missing bit via the low residue modulo four. Thus the full set of lows already fixes the sign assignment here. Even at the replayed sign assignment the first substitution differs from the true price, and the second construction admits different middle values for a fixed low vector. At lower ranks the fiber can be larger and must be retained with its actual weight.
+
+This proves a limitation of inferring the joint bill from those statistics. It gives no lower bound on the stock bill or exhaustion. In particular the earlier tape and supports are fixed, the rest of D has not been established, and the first proposal on the true replay is not assigned the synthetic price. A sufficient next estimate must either integrate away the expensive earlier data or use additional shared-sign constraints. A natural use of (A) is a projection chosen after the low labels, involving several positions simultaneously. A separate scalar upper cap at every site cannot replace that calculation.
