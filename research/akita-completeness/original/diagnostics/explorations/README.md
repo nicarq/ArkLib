@@ -22,3 +22,6 @@ The last column records what the method eliminates or why it stops. Written dedu
 | 4 | [10](10.md) | Limit | Free translation of paired middle digits gives a half-cost floor above the fixed-energy cutoff. |
 | 4 | [11](11.md) | Duality | Marginal divergences give the exact optimum of the specified Finner product test. |
 | 4 | [12](12.md) | Payment | Krawtchouk positivity prices two large distant lists, complementing the local lists in 06. |
+| 5 | [13](13.md) | Identity | Quadratic polarization computes the exact average bias after lifting low energies one bit. |
+| 5 | [14](14.md) | Payment | A cosine sum certifies small projected sets when five rows qualify per character. |
+| 5 | [15](15.md) | Complexity | Raw response tensors retain a large identity submatrix at a balanced letter cut. |
