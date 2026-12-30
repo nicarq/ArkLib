@@ -34,13 +34,14 @@ private def branchMean (f : List Bool → ℝ) : ℕ → List Bool → ℝ
   | n + 1, p => (branchMean f n (true :: p) + branchMean f n (false :: p)) / 2
 
 private theorem tree_pay {I : Type} [Fintype I] (gap : List Bool → ℝ)
+    (limit : ℝ) (hLimit : 0 ≤ limit)
     (score : I → List Bool → ℝ) (incr : I → List Bool → ℝ)
     (plus : ∀ i p, score i (true :: p) = score i p + incr i p - splitFee (incr i p))
     (minus : ∀ i p, score i (false :: p) = score i p - incr i p - splitFee (incr i p))
     (n : ℕ) (p : List Bool)
-    (cap : ∀ l, l.length = p.length + n → gap l ≤ 512 * 511)
+    (cap : ∀ l, l.length = p.length + n → gap l ≤ limit)
     (hit : ∀ l, l.length = p.length + n → 0 < gap l → ∃ i, 129 ≤ score i l) :
-    branchMean gap n p ≤ (512 * 511 / 2^186) * ∑ i, Real.exp (score i p) := by
+    branchMean gap n p ≤ (limit / 2^186) * ∑ i, Real.exp (score i p) := by
   induction n generalizing p with
   | zero =>
     rw [branchMean]
@@ -108,5 +109,48 @@ private theorem score_budget {cost remain early later peeled : ℝ}
 #print axioms score_center
 #print axioms score_detect
 #print axioms score_budget
+
+private theorem edge_detect {x μ a b fee q : ℝ} (hit : 58302 ≤ x)
+    (init : μ ≤ 46392 + a + b) (tilt : 0 < q)
+    (unpaid : q * (x - μ) - fee < 129) :
+    11910 - (129 + fee) / q < a + b := by
+  have h : x - μ < (129 + fee) / q := by
+    rw [lt_div_iff₀' tilt]
+    linarith only [unpaid]
+  linarith only [hit, init, h]
+
+private theorem edge_capacity {I : Type} [Fintype I]
+    (left right : I → Fin 512) (w demand : I → ℝ) (e : Fin 512 → ℝ) (L : ℝ)
+    (hw : ∀ i, 0 ≤ w i) (he : ∀ j, 0 ≤ e j) (total : ∑ j, e j ≤ L)
+    (load : ∀ j, ∑ i, ((if left i = j then w i else 0) +
+      (if right i = j then w i else 0)) ≤ 1)
+    (need : ∀ i, demand i ≤ e (left i) + e (right i)) :
+    ∑ i, w i * demand i ≤ L := by
+  let paid (i : I) (j : Fin 512) :=
+    ((if left i = j then w i else 0) + (if right i = j then w i else 0)) * e j
+  calc
+    _ ≤ ∑ i, ∑ j, paid i j := by
+      apply sum_le_sum
+      intro i _
+      simpa [paid, add_mul, ite_mul, sum_add_distrib, mul_add] using
+        mul_le_mul_of_nonneg_left (need i) (hw i)
+    _ = ∑ j, ∑ i, paid i j := sum_comm
+    _ ≤ ∑ j, e j := by
+      apply sum_le_sum
+      intro j _
+      unfold paid
+      rw [← sum_mul]
+      exact (mul_le_mul_of_nonneg_right (load j) (he j)).trans (one_mul _).le
+    _ ≤ L := total
+
+private theorem edge_limit (n : ℕ) (limit : (n : ℝ) * 11910 ≤ 511 * (9 * 8400)) :
+    n ≤ 3243 := by
+  by_contra! h
+  have hn : (3244 : ℝ) ≤ n := by exact_mod_cast (show 3244 ≤ n by omega)
+  linarith only [hn, limit]
+
+#print axioms edge_detect
+#print axioms edge_capacity
+#print axioms edge_limit
 
 end AkitaOriginal.Stock.Overflow

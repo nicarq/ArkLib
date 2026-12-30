@@ -72,12 +72,62 @@ The two families together use 3600 tests for one choice of order.
 The comparison uses alternatives in separate experiments. It never
 combines their results at the cost of a single order.
 
+## A common constraint on charged edges across sign completions
+
+Choose one minimizing graph deterministically on each required
+assignment. Decompose C into its counted ordered edge indicators.
+This is the [edge version of the exclusions](explorations/core.md).
+For **each** fixed ordered pair we may include another three tests
+alongside the 3600 common ones, still below 4096. Apply the tree
+bound with terminal cap one, then sum over 512·511 ordered pairs.
+This spends exactly the same upper allowance. No graph is replaced
+by a minimizer chosen on a filtered set of hits.
+
+For edge (i,j) take X = Rᵢ + Rⱼ. A charge requires X ≥ 58302.
+At each split use d for this sum, including both signs of the
+column increments. For h > 0 set q = 258/h. The sign allowance is
+
+    A(h) = h/2 + ∑ min(|d|,129 d²/h).
+
+Use h = 11910 and 5955, and the actual gap
+58302 − μᵢ − μⱼ when positive. These choices are fixed before
+the signs. When the actual gap is positive and A(gap) ≤ gap,
+the hit forces Z ≥ 129. More generally any surviving edge requires
+
+    eᵢ + eⱼ > 11910 − A(h)
+
+for each used h, since the two starting means sum to at most
+46392 + eᵢ + eⱼ. The same e works for **every** sign continuation
+at this earlier history and support. For each unordered pair
+maximize the positive part of the right side over all its surviving
+continuations and both orientations, with zero for an empty set.
+Call this demand Dᵢⱼ. For arbitrary nonnegative weights p on
+unordered pairs with total incident weight ≤ 1 at every column,
+
+    ∑_{i<j} pᵢⱼ Dᵢⱼ ≤ ∑ⱼ eⱼ ≤ Λ.
+
+This follows by summing the endpoint inequalities. In particular
+one may use a matching whose witnesses come from different masks
+on this same support. Do not combine witnesses across different
+supports under a common e.
+
+There is a separate deterministic check even before observing
+the path. For all pairs with μᵢ + μⱼ ≥ 58302 use demand 11910,
+including pairs not charged anywhere. Use the larger demand on
+each pair when combining checks. Taking weight 1/511 on every
+such unordered pair bounds their number by floor(511 Λ / 11910).
+With nine whole grids and no missing positions this is **3243**.
+Any matching of them has size at most six. With missing positions
+use the actual Λ or actual means. This limits the possible
+histories with large starting means independently of sign rank.
+A count of 3243 by itself would be much too large for (75).
+
 ## Combining charges
 
-Drop bad grids, then set C to zero on the score events just
-described. Apply the [iterated exclusions](explorations/core.md)
-to this smaller integer count, using their original pairing
-representation and all levels, and write K for the surviving count.
+Drop bad grids, then remove each charged edge on the score events
+for that edge. Apply the [iterated exclusions](explorations/core.md)
+to each remaining edge set with the original pairing representation.
+Write K for the number of surviving charged edges.
 This order ensures that every required alternative itself passed
 the grid checks and avoided the score events. The exclusion bound
 holds for every such starting count. Never condition the fair
@@ -178,6 +228,26 @@ a lower bound on failure or on E K. The original
 [constant-cell mechanism](joint_parity.md) has a separate earlier
 obstruction to occurring frequently.
 
+The full eight-last path gives 116544 ordered raw hits on this
+proposal. Of these, 104314 have μᵢ + μⱼ ≥ 58302. For the rest the
+actual-gap test detects zero. The fixed h tests give positive
+demands on zero and 546 ordered hits respectively. These statements
+are checks on raw hits before the graph and gates. The observed
+price already gives C = 0.
+
+More importantly, a greedy matching of **172 disjoint pairs**
+with starting mean sum at least 58302 forces total positive
+column excess of at least 2048520. The actual sum of
+(μⱼ − 23196)₊ rounded down is 2658917. The prototype finds
+3,2,1,1,6,2,2,2,3 nonzero whole products by interval on this
+lift. Nonzero products cannot come from structurally zero rows,
+so one may cover the positions with at most nine whole grids.
+Their budget is only 75600. **This earlier history and support
+therefore lie in the already charged grid exception.** This is an
+implication of the earlier bound and exact sign calculation, not
+a probability estimate from a replay. The check says nothing
+about all other supports at that tape.
+
 The next estimate needed is the original prior mass of *simultaneously*
 large nonlinear remainder or accumulated fees on the surviving
 costly masks. For example every surviving positive mask must have
@@ -206,7 +276,10 @@ At zero initial scores and at most 4096 tests it gives the stated
 payment. `score_center` proves the weighted implication from the
 mean bounds. `score_detect` verifies (*) and `score_budget` combines
 the conditional payments including the residual hypothesis.
-All four report only propext, Classical.choice and Quot.sound.
+`edge_detect` derives the mandatory endpoint excess on an unpaid
+hit. `edge_capacity` proves the fractional matching bound from the
+individual endpoint constraints. `edge_limit` checks the numerical
+cutoff. All seven report only propext, Classical.choice and Quot.sound.
 The original comparator controls passed using matching cached
 modules and the six frozen input digests. The target remains open.
 The grid analysis, identification of the stock sign tree and

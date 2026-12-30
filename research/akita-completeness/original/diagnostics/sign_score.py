@@ -1,5 +1,6 @@
 from fractions import Fraction as F
 from functools import lru_cache
+from itertools import combinations
 from math import ceil, floor
 from pathlib import Path
 from random import Random
@@ -10,6 +11,7 @@ import numpy as np
 import residual_tape
 from band_rows import _response
 from joint_load import _raw
+from joint_masks import _GROUPS, _PARTIAL, _rows
 from physical import later
 from shared import _read
 from sign_carry import _independent
@@ -128,7 +130,7 @@ def _scores(g, rows, basis):
         min(delta),
         max(delta),
     )
-    assert 512 * 7 + 2 * 8 <= 4096
+    assert 512 * 7 + 2 * 8 + 3 <= 4096
     for width in (2000, 6000):
         weights = _weights(g, width)
         ds = [
@@ -208,6 +210,63 @@ def _counts(x, words, order):
     return [moves[i] for i in order]
 
 
+def _pair_fee_below(moves, order, i, j, gap, limit):
+    total = 0
+    for t in order:
+        z = abs(moves[t][i] + moves[t][j])
+        total += min(2 * gap * z, 258 * z * z)
+        if total >= limit:
+            return False
+    return True
+
+
+def _edge_capacity(moves, cols, mu):
+    unit = 1 << 930
+    assert all((x * unit).denominator == 1 for x in mu)
+    means = [int(x * unit) for x in mu]
+    order = sorted(
+        range(930), key=lambda k: sum(abs(u) for u in moves[k]), reverse=True
+    )
+    edges = [
+        (i, j) for i, j in combinations(range(512), 2) if cols[i] + cols[j] >= 58302
+    ]
+    common = []
+    detected = 0
+    for i, j in edges:
+        gap = 58302 * unit - means[i] - means[j]
+        if gap <= 0:
+            common.append((i, j))
+        elif _pair_fee_below(moves, order, i, j, gap, gap * gap + 1):
+            detected += 1
+    matched = set()
+    for i, j in common:
+        if i not in matched and j not in matched:
+            matched.update((i, j))
+    lower = len(matched) // 2 * 11910
+    excess = sum(max(0, x - _MEAN * unit) for x in means)
+    assert (
+        9 * _CHARGE * unit < lower * unit <= excess
+        and 511 * 9 * _CHARGE // 11910 == 3243
+    )
+    print(
+        "hits, no positive mean gap, detected, matching size, required excess, actual excess rounded down",
+        2 * len(edges),
+        2 * len(common),
+        2 * detected,
+        len(matched) // 2,
+        lower,
+        excess // unit,
+    )
+    assert (len(edges), len(common), detected, len(matched)) == (58272, 52157, 0, 344)
+    for h in (11910, 5955):
+        positive = sum(
+            _pair_fee_below(moves, order, i, j, h * unit, (2 * 11910 - h) * h * unit**2)
+            for i, j in edges
+        )
+        print("h and positive edge demands", h, 2 * positive)
+        assert 2 * positive == (0 if h == 11910 else 546)
+
+
 def _full_path(x, words, rows, g):
     tail = list(range(_ROW * 31, _ROW * 31 + _SIZE))
     suffix = [i for i in range(930) if i not in tail] + tail
@@ -226,6 +285,8 @@ def _full_path(x, words, rows, g):
         if mu is None:
             mu = candidate
         assert candidate == mu
+        if order == suffix:
+            _edge_capacity(moves, rows[0], mu)
         delta = [
             _allowance([F(v, 1 << 930) for v in col if v], _columns())
             for col in zip(*moves, strict=True)
@@ -269,6 +330,15 @@ def _run(work, dense):
 
 
 def _replay(work, x, dense):
+    raw = np.asarray(x, dtype=np.int8).reshape(-1, 128)
+    products = raw[15808 : 15808 + 109 * 128].reshape(109, -1)
+    live = (products != 0).any(axis=1)
+    donors = [
+        sum(int(live[v]) for _, v in _rows(a, b) if v not in _PARTIAL)
+        for a, b in _GROUPS
+    ]
+    print("nonzero whole products by interval", donors)
+    assert min(donors) >= 1
     e = _response(work)
     g = [
         (224 * (80 <= j < 272) + sum(e[3072 + j : 5712 : 512]) + 49) // 50
