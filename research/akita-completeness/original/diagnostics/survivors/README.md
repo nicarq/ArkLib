@@ -12,3 +12,6 @@ The target is E[K] ≤ 4056/2¹⁵⁰ after the [score tests](../sign_score.md) 
 | 2 | [04](04.md) | Payment | Excessive low means can occur in at most ten cells per whole grid and seven per partial grid outside a paid event. |
 | 2 | [05](05.md) | Conditional | A permutation-chain bound uses the compulsory omission to limit compatible image readings. |
 | 2 | [06](06.md) | Sharp cost | A capped vertex cover rules out additional high-demand stars using one common support. |
+| 3 | [07](07.md) | Payment | Repeated projections on an earlier grid admit a uniform forest bound after adaptive coordinate choice. |
+| 3 | [08](08.md) | Structure | Counting absent donors before the L1 masks reduces high mean envelopes on sparse earlier data. |
+| 3 | [09](09.md) | Payment | For qualifying earlier pairs the true joint low and middle words have a separation certificate. Forecast coverage still matters. |
