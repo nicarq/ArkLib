@@ -40,3 +40,6 @@ Start at `6a00f00fb`. Each [assignment](methods.tsv) concerns the actual fresh s
 | 12 | [34](34.md) | Payment | Reversing exposure stakes pays sharp retracements with bounded small steps. Other trajectories remain. |
 | 12 | [35](35.md) | Conditional | Three interpolation levels optimize one quadratic price factor. Mixed moments remain. |
 | 12 | [36](36.md) | Payment | A visible-rank packing forces many nearby patterns per edge. Low ranks and larger pattern sets remain. |
+| 13 | [37](37.md) | Conditional | High digit spacing can separate identical low records given a norm bound |
+| 13 | [38](38.md) | Structure | Price both adjacent endpoints with the same carry before summing ranges |
+| 13 | [39](39.md) | Conditional | A dual bounds common flips using separate gate counts. Stock inputs remain open |
