@@ -10,3 +10,6 @@ Start at `6a00f00fb`. Each [assignment](methods.tsv) concerns the actual fresh s
 | 2 | [04](04.md) | Structure | Opposite signs must use consistent prices on adjacent columns. Single passing orientations remain. |
 | 2 | [05](05.md) | Structure | Paired taps at distance 64 have orthogonal velocities. Other signs and earlier masses remain. |
 | 2 | [06](06.md) | Payment | Extreme high digits with a certified scalar moment fit a separate unit. Lower excursions remain. |
+| 3 | [07](07.md) | Constraint | A low residue recurrence bounds energy and movement jointly. Nonlow contributions remain. |
+| 3 | [08](08.md) | Cap | Two-letter residue hulls preserve a common prefix and reduce joint increments. Other pairs may conflict. |
+| 3 | [09](09.md) | Cap | Carry cut occupancies bound moves within a block of signs. The remaining paths need pricing. |
