@@ -52,3 +52,5 @@ Start at `6a00f00fb`. Each [assignment](methods.tsv) concerns the actual fresh s
 | 16 | [46](46.md) | Structure | Large gaps allow a marked triple chosen with an explicit factor. Its joint mass remains |
 | 16 | [47](47.md) | Structure | Distant alternatives imply many row reversal orbits but do not bound their mass |
 | 16 | [48](48.md) | Structure | Two intervening bands constrain marginal large letters. A common gate bound remains |
+| 17 | [49](49.md) | Structure | A single bounded switch lowers many prices wherever both endpoints have mean bounds |
+| 17 | [50](50.md) | Alternative | Count and rejection caps alone require 653 retry triples for one additional unit |
