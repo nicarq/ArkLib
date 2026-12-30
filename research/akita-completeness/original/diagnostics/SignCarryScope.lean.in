@@ -138,4 +138,96 @@ private theorem sign_fiber_payment {D Z : Type} [AddCommGroup D] [AddCommGroup Z
 #print axioms sign_label
 #print axioms sign_debit
 
+set_option maxRecDepth 8192 in
+private theorem sign_list_excess {D Z : Type} [Fintype D] [Nonempty D] [Fintype Z]
+    (label : D → Z) (ball : D → Finset D) (cost near : D → ℝ) (volume : ℕ)
+    (size : ∀ s, (ball s).card = volume)
+    (upper : ∀ s, cost s ≤ 512 * 511) (lower : ∀ s, 0 ≤ near s)
+    (list : ∀ s, near s < cost s → ∀ u ∈ ball s,
+      #{t | u ∈ ball t ∧ label t = label s ∧ cost s ≤ cost t} ≤ 8)
+    (price : (Fintype.card Z : ℝ) * (8 * (512 * 511)) < volume / 2^150) :
+    mean cost < mean (fun s => min (cost s) (near s)) + 1 / 2^150 := by
+  let gap := fun s => cost s - min (cost s) (near s)
+  let active := fun u => univ.filter fun s => u ∈ ball s ∧ near s < cost s
+  have bound (u : D) (z : Z) :
+      ∑ s ∈ active u with label s = z, gap s ≤ 8 * (512 * 511) := by
+    let group := (active u).filter fun s => label s = z
+    have small : group.card ≤ 8 := by
+      rcases group.eq_empty_or_nonempty with h | h
+      · simp [h]
+      obtain ⟨s, hs, hmin⟩ := group.exists_min_image cost h
+      obtain ⟨hu, hz⟩ := mem_filter.mp hs
+      obtain ⟨hb, hn⟩ := (mem_filter.mp hu).2
+      refine (card_le_card ?_).trans (list s hn u hb)
+      intro t ht
+      obtain ⟨ha, he⟩ := mem_filter.mp ht
+      exact mem_filter.mpr ⟨mem_univ _, (mem_filter.mp ha).2.1, he.trans hz.symm, hmin t ht⟩
+    refine (sum_le_card_nsmul group gap (512 * 511) ?_).trans ?_
+    · intro s _
+      dsimp [gap]
+      rcases le_total (cost s) (near s) with h | h
+      · rw [min_eq_left h, sub_self]
+        norm_num
+      rw [min_eq_right h]
+      exact (sub_le_self _ (lower s)).trans (upper s)
+    rw [nsmul_eq_mul]
+    exact mul_le_mul_of_nonneg_right (by exact_mod_cast small) (by norm_num)
+  have each (u : D) : ∑ s, (if u ∈ ball s then gap s else 0) ≤
+      (Fintype.card Z : ℝ) * (8 * (512 * 511)) := by
+    have h := sum_le_sum (fun z (_ : z ∈ univ) => bound u z)
+    rw [sum_fiberwise (active u) label gap, sum_const, card_univ, nsmul_eq_mul] at h
+    refine le_trans (le_of_eq ?_) h
+    unfold active
+    rw [sum_filter]
+    apply sum_congr rfl
+    intro s _
+    by_cases hn : near s < cost s
+    · simp [hn]
+    simp [hn, gap, min_eq_left (le_of_not_gt hn)]
+  have total := sum_le_sum (fun u (_ : u ∈ univ) => each u)
+  rw [sum_comm, sum_const, card_univ, nsmul_eq_mul] at total
+  simp_rw [← sum_filter, filter_mem_eq_inter, univ_inter, sum_const, size, nsmul_eq_mul] at total
+  rw [← mul_sum] at total
+  have pos : 0 < (Fintype.card D : ℝ) := by positivity
+  have lim := total.trans_lt (mul_lt_mul_of_pos_left price pos)
+  have hv : (0 : ℝ) < volume := by
+    by_contra! h
+    exact (not_lt_of_ge (le_trans (div_nonpos_of_nonpos_of_nonneg h (by positivity))
+      (by positivity))) price
+  rw [← sub_lt_iff_lt_add', ← mean_sub]
+  change mean gap < _
+  rw [mean, ← mul_sum, inv_mul_lt_iff₀ pos]
+  apply lt_of_mul_lt_mul_left _ hv.le
+  convert lim using 1
+  ring
+
+#print axioms sign_list_excess
+
+set_option maxRecDepth 8192 in
+private theorem sign_list_budget {D : Type} [Fintype D] [Nonempty D]
+    (cost retained : D → ℝ)
+    (paid : ∀ d, cost d < retained d + 1 / 2^150)
+    (remaining : mean retained ≤ 4060 / 2^150) :
+    mean cost < 4061 / 2^150 := by
+  have h : mean cost < mean (fun d => retained d + 1 / 2^150) := by
+    unfold mean
+    exact sum_lt_sum_of_nonempty univ_nonempty
+      (fun d _ => mul_lt_mul_of_pos_left (paid d) (by positivity))
+  rw [mean_add, mean_const] at h
+  linarith only [h, remaining]
+
+#print axioms sign_list_budget
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 800000 in
+private theorem sign_list_price (r h : ℕ) (allowed :
+    (r = 0 ∧ h = 27) ∨ (r = 80 ∧ h = 44) ∨ (r = 512 ∧ h = 195)) :
+    (2:ℝ)^r * (8 * (512 * 511)) < (Nat.choose 930 h : ℝ) / 2^150 := by
+  rw [lt_div_iff₀ (by positivity)]
+  norm_cast
+  rcases allowed with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;>
+    rw [Nat.choose_eq_factorial_div_factorial (by decide)] <;> decide +kernel
+
+#print axioms sign_list_price
+
 end AkitaOriginal.Stock.Overflow
