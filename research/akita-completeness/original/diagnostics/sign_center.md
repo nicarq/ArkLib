@@ -13,7 +13,7 @@ The following bound removes the need to assume a small starting mean
 on positions covered by earlier raw products. **It bounds the mean of
 energy. It does not bound the mean of the price.**
 
-Outside an event of original mass below 2⁻¹⁶⁹, simultaneously
+Outside an event of original mass below 2⁻¹⁷³, simultaneously
 
     μⱼ ≤ 23196 + eⱼ,    0 ≤ eⱼ ≤ 17920,
     ∑ⱼ eⱼ ≤ Λ = 8400 N + 8960 M.
@@ -107,11 +107,11 @@ and with different supports in the same grid.
 Thus the probability on the good marginal leaves of excess sum over
 8400 is at most
 
-    1.001 (m^(224 n) 2^(−s·8400))^(1/62) < 2⁻¹⁷⁷.
+    1.001 (m^(224 n) 2^(−s·8400))^(1/62) < 2⁻¹⁸¹.
 
 The checker verifies this for n = 8 and 128 by integer powers. Rates
-5/4, 11/8, 7/5 and 3/2 give sufficient whole-grid cutoffs of 8790,
-8216, 8298 and 13470 by the same calculation. Union over the 229
+5/4, 11/8, 7/5 and 3/2 give sufficient whole-grid cutoffs of 8988,
+8397, 8475 and 13636 by the same calculation. Union over the 229
 comparisons and add the earlier exceptional mass. Summing any subset
 of positive parts costs at most the corresponding grid total, even
 when the assignment depends on the offsets. Unassigned lows use
@@ -159,7 +159,7 @@ Run `python3 -B diagnostics/sign_center.py` from original. The calculation
 checks constants, including the existing singleton certificate. The
 marginal argument and the Fourier and Hölder deductions are written
 proofs. The cost of dropping the bad grids in (75) is less than
-512·511·2⁻¹⁶⁹. Controlling fluctuations jointly with the earlier
+512·511·2⁻¹⁷³. Controlling fluctuations jointly with the earlier
 offsets on the remaining histories is still necessary. All original
 passage indicators, coverage, q₀, the minimum count, (33) and downstream
 first-passing accounting are unchanged.

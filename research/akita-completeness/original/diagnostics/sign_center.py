@@ -60,7 +60,7 @@ def _fourier():
         num = ceil(m * 10**7)
         bounds = []
         for n in (8, 128):
-            lhs = 1001**62 * num ** (224 * n) << (62 * 177)
+            lhs = 1001**62 * num ** (224 * n) << (62 * 181)
             rhs = 1000**62 * (10**7) ** (224 * n)
             exp = lhs.bit_length() - rhs.bit_length()
             exp += (rhs << exp) <= lhs
@@ -84,9 +84,9 @@ def _costs():
     assert _LIMIT == 499200000000
     assert {v for a, b in _GROUPS for _, v in _rows(a, b)} == set(range(109))
     grids = 109 + 15 * len(_PARTIAL)
-    assert grids == 229 and F(grids, 2**177) + F(1, 2**320) < F(1, 2**169)
-    assert sum(F(125**i, factorial(i)) for i in range(200)) > 2**180
-    assert (F(1, 2**169) + F(512 * 8, 2**180)) * 512 * 511 < F(3, 2**151)
+    assert grids == 229 and F(grids, 2**181) + F(1, 2**320) < F(1, 2**173)
+    assert sum(F(129**i, factorial(i)) for i in range(200)) > 2**186
+    assert (F(1, 2**173) + F(512 * 8, 2**186)) * 512 * 511 < F(47, 1000 * 2**150)
 
 
 def _price(small, g, r):
