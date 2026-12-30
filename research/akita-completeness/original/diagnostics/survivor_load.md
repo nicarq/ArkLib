@@ -49,3 +49,26 @@ At one eligible whole grid for each physical group, take B = 61875, P = 13750, n
 The 381 bound is sharp for the nine single-group caps alone. The [exact construction](survivor_pairs.py) assigns excess 13750 to two columns and 180 to 190 other columns. It splits each across its actual two low positions so all nine budgets hold. Put the hypothetical starting means at their caps. The two heavy columns match each other and every one of the 190 light columns. This is an extremizer of the inequalities only. A real X₂ and its setup are not supplied. In particular the construction ignores any additional pair comparisons, sign paths, graph and price restrictions. It supplies **no lower bound on K**.
 
 Run `python3 -B diagnostics/survivor_pairs.py` from original to check the endpoint calculation, all 1716 sorted six-column vectors in the reduced instance and the physical assignment.
+
+## Combining actual earlier comparisons
+
+Use also [the two-group test](survivors/48.md), picking at most one product pair for each of 36 pairs of distinct groups before setup. Each comparison costs less than 2⁻¹⁷⁷ on the common good measure. If two endpoints share such a pair of groups, eᵢ + eⱼ ≤ 6805. This gives the movement test at t = 7125.
+
+Apply [the support test](survivors/40.md) at a smaller cost. At position t let L count odd entries in the 30 packed input cells before the fresh supports. For each site let N count tapped odd coefficients. For an integer k from 2 through 16 use
+
+    Pr(N < b) ≤ k^(b−1) (binom(128,31)/2⁹⁸)^30 (1−(k−1)L/(3840 k))^930
+
+when b is positive. The proof of note 40 uses weights 1 and 1/k and works unchanged. Take the largest b up to 930 for which some k gives a bound at most 2⁻¹⁸⁸, with fallback zero. This choice depends only on the earlier cell, so no union over k or b is needed. Its low excess is at most 224 times
+
+    32·(924/1000)^b + 8·(708/1000)^b + 2·1{b=0}
+
+outside these events. Add the four actual cell bounds and subtract from 13930 to get another movement threshold. For example, if all four counts L are at least 1461 one can take t = 13928. Smaller counts incur no extra structural assumption. Use whichever of the valid bounds is strongest.
+
+The [trace checker](survivor_odd.py) verifies the combined exceptional budget
+
+    2⁻¹⁶⁸ + 65·44·2⁻⁴⁰⁹⁵⁸ + 2⁻³²⁰ + 229·2⁻¹⁸¹ + 512·2⁻¹⁷⁸
+    + 9·2⁻¹⁷⁴ + 36·2⁻¹⁷⁷ + 2¹⁷·2⁻¹⁸⁸ < 2⁻¹⁶⁷.
+
+Use these events once inside E K. On their complement retain K itself, with thresholds derived above at each sampled history. Thus **4054/2¹⁵⁰ for that remaining submeasure suffices** by the pointwise bound K ≤ 512·511. This charges no conditional normalization and makes no additional selection of passing attempts. None of the other optional pruning costs in the ledger is being added here.
+
+Run `python3 -B diagnostics/survivor_odd.py` from original with the existing C++ replay toolchain. For the [first replay](residual.md), the 1024 counts L range from 1461 through 1811. For the [dense lift](joint_gate.md) they range from zero through 67, so this particular test supplies zero positive tap guarantees there. These are observations on two earlier histories. Neither estimates their probability or the frequency of surviving movements. The [exact translation refinement](survivors/49.md) can separately replace 6875 by 6872 at the same cost. The 381 example above concerns the displayed 6875 relaxation only.
