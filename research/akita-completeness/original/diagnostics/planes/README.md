@@ -10,3 +10,6 @@ The ten [assignments](methods.tsv) start from `db1e4014f`. Each uses the actual 
 | 2 | [04](04.md) | A zero projection leaves three independent signs for low residues. This pays a particular large excursion at a separate cost. |
 | 2 | [05](05.md) | Clipping off passage reduces a movement bound. The backwards recursion has exponential size without compression. |
 | 2 | [06](06.md) | Pairing taps can certify dependence bounds through fractional matching. A cover of all charged edges is missing. |
+| 3 | [07](07.md) | A small step range makes lower digits determine high digits. Wide steps remain. |
+| 3 | [08](08.md) | Positive minimum row cost requires groups of responders. Their shared probability remains. |
+| 3 | [09](09.md) | Conditional covariance certifies one extreme joint threshold at extra cost. Smaller energies remain. |
