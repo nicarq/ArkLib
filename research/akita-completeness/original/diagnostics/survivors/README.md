@@ -54,3 +54,5 @@ The target is E[K] ≤ 4056/2¹⁵⁰ after the [score tests](../sign_score.md) 
 | 16 | [46](46.md) | Conditional | Count high cells required by minimum graph rows. Their occurrence remains unbounded. |
 | 16 | [47](47.md) | Conditional | Reserve high energies for the charged endpoints before bounding the remaining price. |
 | 16 | [48](48.md) | Payment | Joint product comparisons cover two full groups at once. Large movements remain admissible. |
+| 17 | [49](49.md) | Sharper grid | Exact translations reduce the whole-grid budget to 6872. The remaining paths are unpriced. |
+| 17 | [50](50.md) | Sharp count | Shift the graph within its actual energy threshold. Reweighting by inverse first-passing factors preserves the mean. |
