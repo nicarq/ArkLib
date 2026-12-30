@@ -129,6 +129,42 @@ private theorem equation_eighteen_of_joint_count {J S : Type} [Fintype J] [Nonem
   intro i j d e
   exact ⟨(exactPart i j d e).1, (exactPart i j d e).2.le⟩
 
+private theorem ten_tests {J : Type} [Fintype J] (v : J → ℕ → ℝ) (c T : ℝ)
+    (center : (∑ _ : J, c) = T)
+    (early : ∀ j x, x ≤ 583 → v j x ≤ v j 584)
+    (tests : ∀ x, (584 ≤ x ∧ x ≤ 588) ∨ (1163 ≤ x ∧ x ≤ 1167) → (∑ j, v j x) ≤ T)
+    (middle : ∀ x, 589 ≤ x → x ≤ 1162 → ∃ a b : ℝ, 0 ≤ a ∧ 0 ≤ b ∧
+      ∀ j, v j x - c ≤ a * (v j 584 - c) + b * (v j 1167 - c)) :
+    ∀ x, x ≤ 1167 → (∑ j, v j x) ≤ T := by
+  intro x hx
+  by_cases h : x ≤ 583
+  · exact (sum_le_sum fun j _ => early j x h).trans (tests 584 (by omega))
+  by_cases mid : 589 ≤ x ∧ x ≤ 1162
+  · obtain ⟨a,b,ha,hb,dom⟩ := middle x mid.1 mid.2
+    have bound := sum_le_sum (s := univ) fun j _ => dom j
+    rw [sum_add_distrib, ← mul_sum, ← mul_sum, sum_sub_distrib, sum_sub_distrib,
+      sum_sub_distrib, center] at bound
+    exact sub_nonpos.mp (bound.trans (add_nonpos
+      (mul_nonpos_of_nonneg_of_nonpos ha (sub_nonpos.mpr (tests 584 (by omega))))
+      (mul_nonpos_of_nonneg_of_nonpos hb (sub_nonpos.mpr (tests 1167 (by omega))))))
+  exact tests x (by omega)
+
+private theorem counted_rows {D J : Type} [Fintype D] [Fintype J]
+    (gate : D → Prop) (edge : D → J → J → Prop)
+    (R : D → J → ℕ) (m : D → ℝ)
+    (cover : ∀ d, gate d → (∑ i, ∑ j, if edge d i j ∧ 58302 ≤ R d i + R d j then (1:ℝ) else 0) ≤ m d)
+    (budget : (mean fun d => if gate d then m d else 0) < pairAllowance) :
+    pairCost (fun d i j => (gate d ∧ edge d i j) ∧ 58302 ≤ R d i + R d j) < pairAllowance := by
+  unfold pairCost
+  simp_rw [sum_mean]
+  refine lt_of_le_of_lt (mean_mono ?_) budget
+  intro d
+  by_cases h : gate d
+  · simpa only [h, true_and, ↓reduceIte] using cover d h
+  simp [h]
+
+#print axioms ten_tests
+#print axioms counted_rows
 #print axioms equation_eighteen_of_joint_count
 #print axioms strict_band_fit
 #print axioms raw_floor
