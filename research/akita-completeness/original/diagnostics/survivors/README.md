@@ -36,3 +36,6 @@ The target is E[K] ≤ 4056/2¹⁵⁰ after the [score tests](../sign_score.md) 
 | 10 | [28](28.md) | Conditional | One quadratic statistic accounts jointly for all edge counts. Its earlier moments remain. |
 | 10 | [29](29.md) | Obstruction | Equal packed columns force zero donors. Poincaré differences miss constant fibers. |
 | 10 | [30](30.md) | Sharp count | Assign each high price slack once to a feasible column. The resulting mean still needs control. |
+| 11 | [31](31.md) | Conditional | A nine-completion incidence bound preserves one edge across two blocks. Its mixed moment is unknown. |
+| 11 | [32](32.md) | Structure | Sixteen frequent triples are necessary in each distance class. Their joint probabilities remain. |
+| 11 | [33](33.md) | Sharper grid | Residue loads independently check the route used in survivor_load.py. Count this saving only once. |
