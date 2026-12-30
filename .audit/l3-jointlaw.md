@@ -40,3 +40,25 @@ suggest retaining any variable used twice until both uses have
 been accounted for. In particular, condition on the common mask
 before combining the cells of a comparison grid. None of the
 papers supplies the missing estimate for the stock experiment.
+
+## First experiments
+
+I first tried a centered moment for an entire raw product,
+averaging over a single sum of masks for all its cells. This
+overlaps the existing [block estimates](../research/akita-completeness/original/universal/blocklow.md)
+and [replica comparison](../research/akita-completeness/original/universal/mask.md).
+My exploratory optimization allowed larger low energies when
+there were few source rows. A second trial using just the first
+two conditional harmonic moments still allowed middle energies
+above 11000 for two comparison groups with powers eight and
+four. Neither floating estimate is used as a probability bound.
+I switched to testing which joint data those calculations lose.
+
+[The equal-pair construction](../research/akita-completeness/original/diagnostics/joint_blocks.md)
+uses the stock table but two constructed pre-mask laws. It
+separates a loss of dependence information, a factor of 252416
+from aggregation, and the one-sided slack in an upper bound.
+The even-model lower bound requires no tail inequality. The
+odd-model upper bound accounts for the largest possible count.
+The common law of two columns does not include the payment
+indicator. Neither model has been derived from a native request.

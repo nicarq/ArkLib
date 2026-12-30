@@ -166,6 +166,7 @@ SECTIONS = {
         "diagnostics/band_edges",
         "diagnostics/band_fit",
         "diagnostics/band_rows",
+        "diagnostics/joint_blocks",
     ],
     "mask_moment": [
         "diagnostics/mask_moment",
