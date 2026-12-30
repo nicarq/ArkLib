@@ -18,3 +18,6 @@ The target is E[K] ≤ 4056/2¹⁵⁰ after the [score tests](../sign_score.md) 
 | 4 | [10](10.md) | Payment | Adaptive ranks price unusually concentrated L1 choices. Corrected the initial 30-row count to all 110 actual words. |
 | 4 | [11](11.md) | Payment | A trigonometric condition on five donors plus parity information controls the low mean before supports. |
 | 4 | [12](12.md) | Payment | Simultaneous signed rotation coincidences within an earlier product are rare. Cross-product relations remain. |
+| 5 | [13](13.md) | Conditional | Cover expensive offset cells with different independent pivots. Projection costs remain. |
+| 5 | [14](14.md) | Demand | Sort letter multiplicities by sign prefix to bound the number of compatible hits. Joint alignment remains. |
+| 5 | [15](15.md) | Conditional | Use elementary symmetric prices on sparse affine projections. The projected moments still need bounds. |
