@@ -31,3 +31,6 @@ Start at `6a00f00fb`. Each [assignment](methods.tsv) concerns the actual fresh s
 | 9 | [25](25.md) | Structure | Low cell energy modulo 1024 carries a bounded binary degree. Populated residues need many survivors. |
 | 9 | [26](26.md) | Conditional | Conflicting preferences of two price sums yield a multiplicative penalty. Their integrals remain. |
 | 9 | [27](27.md) | Obstruction | Sparse random projections necessarily retain many possible edges even before measuring their charge. |
+| 10 | [28](28.md) | Structure | Condition on terminal sign counts using the full bridges. Counts alone lose path information. |
+| 10 | [29](29.md) | Conditional | Keep two Walsh levels and charge the remaining spectrum for both final rise and movement. |
+| 10 | [30](30.md) | Constraint | Simultaneous price increases along row orders must cover distinct directed steps. Their mass remains. |
