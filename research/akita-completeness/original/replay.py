@@ -161,7 +161,7 @@ SECTIONS = {
     "certificate_frequency": ["diagnostics/certificate_frequency"],
     "entropy_rank": ["diagnostics/entropy_rank"],
     "mask_relations": ["diagnostics/mask_relations", "diagnostics/affine_profile"],
-    "band_pair": ["diagnostics/band_pair"],
+    "band_pair": ["diagnostics/band_pair", "diagnostics/band_edges"],
     "mask_moment": [
         "diagnostics/mask_moment",
         "diagnostics/mask_blocks",

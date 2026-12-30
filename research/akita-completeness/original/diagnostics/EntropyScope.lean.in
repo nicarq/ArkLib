@@ -1351,6 +1351,44 @@ private theorem equation_eighteen_of_bands {J S : Type} [Fintype J] [Nonempty J]
       (l i j) (fun d => R d i) (fun d => R d j) (hw i j) (layout i j)
   exact h.trans cost
 
+private theorem enabled_floor {e z h p : ℝ}
+    (early : 1 / 2^91 ≤ e) (cert : 1/10 ≤ z) (pass : 1/24 ≤ h)
+    (mass : e * z * h ≤ p) : pairAllowance < p := by
+  have pe : 0 ≤ e := le_trans (by norm_num) early
+  have pz : 0 ≤ z := le_trans (by norm_num) cert
+  have first := mul_le_mul early cert (by norm_num) pe
+  have second := mul_le_mul first pass (by norm_num) (mul_nonneg pe pz)
+  exact lt_of_lt_of_le (by norm_num [pairAllowance]) (second.trans mass)
+
+private theorem band_obstruction {J S : Type} [Fintype J] [Fintype S]
+    (edge : History → J → J → Prop) (R : History → J → ℕ)
+    (part : J → J → History → S) (t : J → J → S → ℕ) (w : J → J → S → ℕ → ℝ)
+    (l : J → J → History → ℕ) (i j : J)
+    (hw : ∀ a b z, StrictMono (w a b z))
+    (layout : ∀ a b d, edge d a b → l a b d ≤ 57344 ∧
+      t a b (part a b d) ≤ 58302 + l a b d - (R d a + R d b))
+    (hit : pairAllowance < mean fun d =>
+      bandHit (edge d i j ∧ 1167 < (R d i + 49)/50 + (R d j + 49)/50)) :
+    pairAllowance < ∑ a, ∑ b, bandPrice (part a b) (t a b) (w a b)
+      (fun d => edge d a b) (l a b) := by
+  let price := fun a b => bandPrice (part a b) (t a b) (w a b)
+    (fun d => edge d a b) (l a b)
+  have bound (a b) := band_charge (part a b) (t a b) (w a b)
+    (fun d => edge d a b) (l a b) (fun d => R d a) (fun d => R d b)
+    (hw a b) (layout a b)
+  have pos (a b) : 0 ≤ price a b := by
+    refine le_trans ?_ (bound a b)
+    unfold mean
+    refine sum_nonneg fun _ _ => mul_nonneg (by positivity) ?_
+    simp only [bandHit]
+    split <;> norm_num
+  have one := single_le_sum (f := price i) (fun b _ => pos i b) (mem_univ j)
+  have all := single_le_sum (f := fun a => ∑ b, price a b)
+    (fun a _ => sum_nonneg fun b _ => pos a b) (mem_univ i)
+  exact hit.trans_le ((bound i j).trans (one.trans all))
+
+#print axioms enabled_floor
+#print axioms band_obstruction
 #print axioms equation_eighteen_of_bands
 #print axioms band_weight_bounds
 #print axioms band_charge
