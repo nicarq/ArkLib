@@ -24,3 +24,6 @@ The target is E[K] ≤ 4056/2¹⁵⁰ after the [score tests](../sign_score.md) 
 | 6 | [16](16.md) | Demand | Large stars force center excess after a matching charge. Low-demand edges remain. |
 | 6 | [17](17.md) | Payment | Prune sparse sign and support rectangles for a separate charge. Frequent rectangles remain. |
 | 6 | [18](18.md) | Demand | Missing groups reduce the high mean. Even the best relaxed maximum exceeds the threshold. |
+| 7 | [19](19.md) | Alternative | A geometric tilt grid controls interpolation except for very small deficits at ties. It changes the analysis score. |
+| 7 | [20](20.md) | Conditional | Predictable cap matching gives a convex bound. Overflow still needs a tail estimate. |
+| 7 | [21](21.md) | Payment | All row pairs need many support choices after a paid restriction. Their joint charge remains open. |

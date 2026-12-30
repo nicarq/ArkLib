@@ -7,3 +7,4 @@ ts	phase	decision	why	evidence	result
 2026-12-30T17:41:14Z	test	Replay batch 4	Distinguish deductions from reduced evidence	research/akita-completeness/original/diagnostics/survivors/README.md	test adaptive earlier word ranks and rotation constraints
 2026-12-30T17:44:03Z	test	Replay batch 5	Distinguish deductions from reduced evidence	research/akita-completeness/original/diagnostics/survivors/README.md	bound surviving counts using projections and prefix capacities
 2026-12-30T17:45:18Z	test	Replay batch 6	Distinguish deductions from reduced evidence	research/akita-completeness/original/diagnostics/survivors/README.md	separate costly stars and rectangles from sparse donor corrections
+2026-12-30T17:46:54Z	test	Replay batch 7	Distinguish deductions from reduced evidence	research/akita-completeness/original/diagnostics/survivors/README.md	compare sign tilt and colex entropy costs
