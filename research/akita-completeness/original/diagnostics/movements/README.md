@@ -34,3 +34,6 @@ Start at `6a00f00fb`. Each [assignment](methods.tsv) concerns the actual fresh s
 | 10 | [28](28.md) | Structure | Condition on terminal sign counts using the full bridges. Counts alone lose path information. |
 | 10 | [29](29.md) | Conditional | Keep two Walsh levels and charge the remaining spectrum for both final rise and movement. |
 | 10 | [30](30.md) | Constraint | Simultaneous price increases along row orders must cover distinct directed steps. Their mass remains. |
+| 11 | [31](31.md) | Payment | Simultaneous high excursions force costly oriented sums unless the coefficients align. |
+| 11 | [32](32.md) | Sharper threshold | Unequal donor counts improve the odd-tap threshold before selecting supports. Sparse cells remain. |
+| 11 | [33](33.md) | Payment | Disjoint binary bases bound prescribed joint digit atoms. Large and unlisted classes remain. |
