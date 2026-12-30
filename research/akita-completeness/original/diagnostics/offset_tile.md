@@ -149,3 +149,20 @@ The remaining work is to bound L on excluded-from-test histories under
 their actual prior. Keep the separate (33), the 2⁻¹⁴⁵ in (69), the
 challenge filter, first-passing law and downstream estimates unchanged.
 No part of Retained.Estimates follows from this calculation alone.
+
+## Formal check
+
+The [private Lean scope](OffsetTileScope.lean.in) proves the signed
+implication from the two price inequalities, the exponential averaging
+step by the tangent at zero, and the leaf charge under the stated moment,
+rate, support and count hypotheses. The leaf scores there are the sums
+over groups. `offset_partition` proves aggregation over arbitrary finite
+fibers, including empty fibers. `offset_debit` allows a second structural
+charge of at most 2⁻¹⁵⁰ inside (70), leaving the strict test
+2031 / 2¹⁴⁹ on the remainder. The affine domination, rate computation
+and application to stock data are written arguments and external
+checks. The frozen comparator passed with the target open. The check
+reused matching prepared inputs, rebuilt OverflowLaw and EntropyLaw,
+and swept 2854 declarations in 125 original modules without sorry or
+nonstandard axioms. All five new dependency reports use only propext,
+Classical.choice and Quot.sound.
