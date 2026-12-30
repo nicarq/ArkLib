@@ -46,3 +46,6 @@ The last column records what the method eliminates or why it stops. Written dedu
 | 12 | [34](34.md) | Algorithm | A separating mixture certifies row costs zero and one and bounds larger costs within nine. |
 | 12 | [35](35.md) | Payment | The tilted scalar cutoff matters on passing letters only when the maximum coefficient is at most four. |
 | 12 | [36](36.md) | Conditional | Adjacent integer roots improve a polynomial bound on the price lattice given suitable moments. |
+| 13 | [37](37.md) | Payment | Exchangeable flips allow overlapping sign neighborhoods by splitting incoming mass. |
+| 13 | [38](38.md) | Payment | Two dependent energy forecasts have a sharp joint small-ball bound from their intersection dimension. |
+| 13 | [39](39.md) | Conditional | A forest of intersections reduces repeated charges from overlapping illegal sets. |
