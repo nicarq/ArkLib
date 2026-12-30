@@ -49,3 +49,6 @@ Start at `6a00f00fb`. Each [assignment](methods.tsv) concerns the actual fresh s
 | 15 | [43](43.md) | Alternative | Joint flip counts can exclude edges using reference radii at an extra cost |
 | 15 | [44](44.md) | Alternative | Four large rises require coherent increments after another exception |
 | 15 | [45](45.md) | Conditional | Joint row projections at fixed sign counts restrict possible prices |
+| 16 | [46](46.md) | Structure | Large gaps allow a marked triple chosen with an explicit factor. Its joint mass remains |
+| 16 | [47](47.md) | Structure | Distant alternatives imply many row reversal orbits but do not bound their mass |
+| 16 | [48](48.md) | Structure | Two intervening bands constrain marginal large letters. A common gate bound remains |
