@@ -190,3 +190,25 @@ The [paper screen](carry_reading.md) motivated preserving shared carry
 variables. The successful test maximizes over them after forming the
 correlations. It leaves all setup probabilities intact. No field of
 Retained.Estimates has been discharged.
+
+## Formal boundary
+
+The [Lean scope](WindowScope.lean.in) checks the four-window difference
+and digit identities, reduction of both arguments modulo 256, and the
+integer high inequality. For arbitrary finite arrays, `window_gram`
+requires a single bin choice per letter and bounds on all pair inner
+products. `window_price` requires the local affine majorants and
+the two summed penalties. `window_debit` works on the actual History
+given the earlier, 54 low and four contrast expectation bounds and the
+pointwise debit. Its conclusion has the same allowance as
+`credit_count` in [the earlier scope](MaskCreditScope.lean.in).
+The stock instantiations, the subgaussian comparison and the finite
+tables remain external arguments. In particular Lean has no premise-free
+proof of (70).
+
+The incremental check compared every prepared local input with the
+previous audited build. It rebuilt OverflowLaw and EntropyLaw and
+passed the frozen comparator controls with the target open. The
+combined scope gave 121 dependency reports, with only propext,
+Classical.choice and Quot.sound. The separate original-module sweep
+found no sorry or nonstandard axioms on 2854 declarations in 125 modules.

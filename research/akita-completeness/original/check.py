@@ -439,6 +439,7 @@ def _check_entropy_scope(lean, directory, env):
     bridge += (HERE / "diagnostics/JointLoadScope.lean.in").read_text()
     bridge += (HERE / "diagnostics/MaskCreditScope.lean.in").read_text()
     bridge += (HERE / "diagnostics/MaskMiddleScope.lean.in").read_text()
+    bridge += (HERE / "diagnostics/WindowScope.lean.in").read_text()
     bridge += (HERE / "diagnostics/JointDriftScope.lean.in").read_text()
     scope.write_text(stock + analysis.removeprefix("import OverflowLaw\n") + bridge)
     subprocess.run(

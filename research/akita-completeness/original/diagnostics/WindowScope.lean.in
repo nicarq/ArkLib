@@ -1,0 +1,81 @@
+namespace AkitaOriginal.Stock.Overflow
+
+private theorem window_step (x y z w v a b : ℤ)
+    (left : a = x + y + z + w) (right : b = y + z + w + v) :
+    v - x = b - a := by omega
+
+private theorem window_digit (l m h y : ℤ)
+    (digits : y = l + 16*m + 256*h) (ll : -8 ≤ l ∧ l ≤ 7)
+    (mm : -8 ≤ m ∧ m ≤ 7) :
+    ((y+136) / 16) % 16 - 8 = m := by omega
+
+private theorem window_lift (y d s : ℤ) (shift : y = d + s) :
+    ((y+136) / 16) % 16 = ((d%256 + s%256 + 136) / 16) % 16 := by omega
+
+private theorem window_high (u h : ℤ) (bounds : -136 ≤ u ∧ u ≤ 119)
+    (digit : -8 ≤ h ∧ h ≤ 7) :
+    42325*h^2 ≤ (u+256*h)^2 + 27925 := by
+  obtain ⟨hl, hr⟩ := digit
+  interval_cases h <;> norm_num <;> nlinarith
+
+private theorem window_gram {T I B : Type} [Fintype T] [Fintype I]
+    (actual : T → ℝ) (v : I → B → T → ℝ) (choice : I → B)
+    (cap : I → I → ℝ)
+    (upper : ∀ t, actual t ≤ ∑ i, v i (choice i) t)
+    (pair : ∀ i j b c, (∑ t, v i b t * v j c t) ≤ cap i j) :
+    (∑ t, max (actual t) 0 ^ 2) ≤ ∑ i, ∑ j, cap i j := by
+  let f := fun i => v i (choice i)
+  calc
+    _ ≤ ∑ t, (∑ i, f i t) ^ 2 := by
+      refine sum_le_sum fun t _ => ?_
+      have ht : actual t ≤ ∑ i, f i t := upper t
+      rcases le_total (actual t) 0 with h|h
+      · rw [max_eq_right h, zero_pow (by decide : 2 ≠ 0)]
+        exact sq_nonneg _
+      rw [max_eq_left h]
+      exact pow_le_pow_left₀ h ht _
+    _ = ∑ i, ∑ j, ∑ t, f i t * f j t := by
+      simp only [sq, sum_mul]
+      simp only [mul_sum]
+      rw [sum_comm]
+      exact sum_congr rfl fun _ _ => sum_comm
+    _ ≤ _ := sum_le_sum fun i _ => sum_le_sum fun j _ => pair i j _ _
+
+private theorem window_price {J : Type} [Fintype J]
+    (fee low mid intercept : J → ℝ) (u v a g : ℝ)
+    (nu : 0 ≤ u) (nv : 0 ≤ v)
+    (one : ∀ j, fee j ≤ intercept j + u * low j + v * mid j)
+    (load : (∑ j, low j) ≤ a) (gram : (∑ j, mid j) ≤ g)
+    (paid : (∑ j, intercept j) + u*a + v*g ≤ 499200000000) :
+    (∑ j, fee j) ≤ 499200000000 := by
+  have h := sum_le_sum (s := univ) fun j _ => one j
+  rw [sum_add_distrib, sum_add_distrib, ← mul_sum, ← mul_sum] at h
+  exact h.trans ((add_le_add (add_le_add le_rfl (mul_le_mul_of_nonneg_left load nu))
+    (mul_le_mul_of_nonneg_left gram nv)).trans paid)
+
+private theorem window_debit (m rest earlier : History → ℝ)
+    (slots : Fin 54 → History → ℝ) (shifts : Fin 4 → History → ℝ)
+    (bad : mean earlier ≤ 1 / 2^167)
+    (low : ∀ i, mean (slots i) ≤ 1 / 2^169)
+    (contrast : ∀ a, mean (shifts a) ≤ 1 / 2^170)
+    (debit : ∀ d, m d ≤ rest d + 512 * 511 *
+      (earlier d + (∑ i, slots i d) + ∑ a, shifts a d)) :
+    mean m ≤ mean rest + 1 / 2^145 := by
+  have small := sum_le_sum (s := univ) fun i _ => low i
+  have drift := sum_le_sum (s := univ) fun a _ => contrast a
+  simp only [sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul] at small drift
+  have h := mean_mono debit
+  rw [mean_add, mean_scale, mean_add, mean_add, ← sum_mean, ← sum_mean] at h
+  refine h.trans (add_le_add le_rfl ?_)
+  exact (mul_le_mul_of_nonneg_left (add_le_add (add_le_add bad small) drift)
+    (by norm_num : (0:ℝ) ≤ 512 * 511)).trans (by norm_num)
+
+#print axioms window_step
+#print axioms window_digit
+#print axioms window_lift
+#print axioms window_high
+#print axioms window_gram
+#print axioms window_price
+#print axioms window_debit
+
+end AkitaOriginal.Stock.Overflow
