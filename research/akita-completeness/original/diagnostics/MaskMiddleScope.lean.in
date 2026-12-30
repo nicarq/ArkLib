@@ -1,0 +1,49 @@
+namespace AkitaOriginal.Stock.Overflow
+
+private theorem middle_shift (x y x' y' : ℤ) (sum : x+y = x'+y') :
+    y'-y = -(x'-x) := by omega
+
+private theorem middle_link (x y z w s t lo hi : ℤ)
+    (xs : x+y = s) (zt : z+w = t)
+    (hx : -8 ≤ x ∧ x ≤ 7) (hy : -8 ≤ y ∧ y ≤ 7)
+    (hz : -8 ≤ z ∧ z ≤ 7) (hw : -8 ≤ w ∧ w ≤ 7)
+    (bridge : lo ≤ y+z ∧ y+z ≤ hi) :
+    max (max (-8) (s-7)) (lo-min 7 (t+8)) ≤ y ∧
+    y ≤ min (min 7 (s+8)) (hi-max (-8) (t-7)) ∧
+    max (max (-8) (t-7)) (lo-min 7 (s+8)) ≤ z ∧
+    z ≤ min (min 7 (t+8)) (hi-max (-8) (s-7)) := by
+  omega
+
+private theorem middle_interval (l u x : ℤ) (lo : l ≤ x) (hi : x ≤ u) :
+    x^2 ≤ max (l^2) (u^2) := by
+  rcases le_total x 0 with h|h
+  · exact le_max_of_le_left (by nlinarith)
+  exact le_max_of_le_right (by nlinarith)
+
+private theorem middle_pair_interval (l u x s : ℤ) (lo : l ≤ x) (hi : x ≤ u) :
+    x^2+(s-x)^2 ≤ max (l^2+(s-l)^2) (u^2+(s-u)^2) := by
+  rcases le_total (2*x) s with h|h
+  · apply le_max_of_le_left
+    nlinarith only [mul_nonneg (sub_nonneg.mpr lo) (show 0 ≤ s-x-l by omega)]
+  apply le_max_of_le_right
+  nlinarith only [mul_nonneg (sub_nonneg.mpr hi) (show 0 ≤ u+x-s by omega)]
+
+private theorem middle_tariff {I : Type} [Fintype I]
+    (a b c x y : I → ℕ) (f g : I → ℕ → ℕ) (u : I → ℕ)
+    (left : ∀ i, x i ≤ a i) (right : ∀ i, y i ≤ b i)
+    (joint : ∀ i, x i + y i ≤ c i) (mono : ∀ i, Monotone (g i))
+    (table : ∀ i t, t ≤ a i → f i t + g i (min (b i) (c i - t)) ≤ u i)
+    (paid : (∑ i, u i) ≤ 499200000000) :
+    (∑ i, (f i (x i) + g i (y i))) ≤ 499200000000 := by
+  refine le_trans (sum_le_sum fun i _ => ?_) paid
+  have h := joint i
+  have le : y i ≤ min (b i) (c i - x i) := le_min (right i) (by omega)
+  exact (Nat.add_le_add_left (mono i le) _).trans (table i (x i) (left i))
+
+#print axioms middle_shift
+#print axioms middle_link
+#print axioms middle_interval
+#print axioms middle_pair_interval
+#print axioms middle_tariff
+
+end AkitaOriginal.Stock.Overflow
