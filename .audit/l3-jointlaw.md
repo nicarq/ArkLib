@@ -173,3 +173,37 @@ All 83 dependency reports passed and the original comparator
 controls and stock sweep passed again. The ten band checks and
 both uniform-image checks passed. The large count is necessary
 on the stated payable event. Its prior frequency is open.
+
+## A prior payment and disjoint parity coordinates
+
+[The parity estimate](../research/akita-completeness/original/diagnostics/joint_parity.md)
+uses the original packed raw law to bound a shifted low
+response. This pays for the conditional forcing mechanism in
+(62) across all eligible locations. At most 2⁻³⁰¹ goes to the
+minimum count from exact constant −8 raw cells, even with
+the maximum count on the whole earlier exception. The larger
+test (63) also covers structured contributions from the other
+rows, partial projections and lists of possible offsets.
+
+First I tried the size of the set of high-energy words times
+the maximum atom. The exponent near energy 12000 was about
+177 before density. The new method gives 213. It uses two
+disjoint determining sets in the space of parity checks.
+The first greedy orientation rule failed in small dimensions.
+The replacement proof picks a split between the direct
+summands before accounting for the contribution from the
+preceding layer. The corrected algorithm passed the full
+8- and 16-site checks. For the pair at upper energy 26000
+the decimal prototype gave 173.998 bits before the density
+cost. The exact comparison keeps 173. The 80-pivot control
+gives 159 at its separately chosen rate.
+
+I also tested the presence of a single nonconstant raw row with
+all other rows constant 0 or 8 modulo 16. The shift replay had
+630 such positions and the rank-zero replay had none. A single
+simple-offset argument therefore misses some important prefixes.
+The larger offset list and paired comparisons cannot automatically
+be used there either. Their actual hypotheses still matter.
+The updated scope has 90 allowed dependency reports and the
+stock comparator and sweep passed. All eleven band, three
+adjacent-product and six mask-moment replays passed.

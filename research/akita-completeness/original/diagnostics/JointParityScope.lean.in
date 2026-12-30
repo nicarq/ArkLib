@@ -1,0 +1,204 @@
+namespace AkitaOriginal.Stock.Overflow
+
+private def separates {I A : Type} (z : A) (f : I → A → Bool) : Prop :=
+  ∀ a, (∀ i, f i a = false) → a = z
+
+private def additiveBit {A : Type} (add : A → A → A) (f : A → Bool) : Prop :=
+  ∀ a b, f (add a b) = (f a ^^ f b)
+
+private theorem choose_bits {I A : Type} [Fintype I] (z : A) (add : A → A → A)
+    (cancel : ∀ x y, add x y = z → x = y) (b c : I → A → Bool)
+    (lb : ∀ i, additiveBit add (b i)) (lc : ∀ i, additiveBit add (c i))
+    (h : separates z (fun i a => b i a ^^ c i a)) :
+    ∃ r : I → Bool, separates z (fun i => if r i then b i else c i) := by
+  classical
+  let f (s : Finset I) (r : I → Bool) (i : I) (x : A) :=
+    if i ∈ s then (if r i then b i else c i) x else b i x ^^ c i x
+  have bits (s : Finset I) (r : I → Bool) (i : I) : additiveBit add (f s r i) := by
+    intro x y
+    unfold f
+    split
+    · split <;> simp [lb i x y, lc i x y]
+    · rw [lb i, lc i]
+      simp only [Bool.xor_left_comm, Bool.xor_comm]
+  have level (s : Finset I) : ∃ r, separates z (f s r) := by
+    induction s using Finset.induction with
+    | empty => exact ⟨fun _ => false, by simpa [f] using h⟩
+    | @insert j s hj ih =>
+      obtain ⟨r,hr⟩ := ih
+      let k (p : Bool) (i : I) := if i = j then p else r i
+      have keep (p : Bool) (i : I) (ne : i ≠ j) :
+          f (insert j s) (k p) i = f s r i := by
+        funext x
+        simp [f, k, ne]
+      by_cases first : separates z (f (insert j s) (k true))
+      · exact ⟨_,first⟩
+      refine ⟨k false, ?_⟩
+      unfold separates at first ⊢
+      push Not at first
+      obtain ⟨x,hx,hxz⟩ := first
+      intro y hy
+      by_contra hyz
+      have prior (p : Bool) (a : A) (ha : ∀ i, f (insert j s) (k p) i a = false)
+          (naz : a ≠ z) : f s r j a = true := by
+        cases eq : f s r j a with
+        | true => rfl
+        | false =>
+          exact False.elim (naz (hr a fun i => by
+            by_cases e : i = j
+            · exact e.symm ▸ eq
+            rw [← keep p i e]
+            exact ha i))
+      have xy : x = y := by
+        apply cancel
+        apply hr
+        intro i
+        rw [bits s r i]
+        by_cases e : i = j
+        · subst i
+          rw [prior true x hx hxz, prior false y hy hyz, Bool.xor_self]
+        rw [← keep true i e, hx, keep true i e, ← keep false i e, hy, Bool.xor_self]
+      subst y
+      have one := prior _ x hx hxz
+      have bx : b j x = false := by simpa [f,k] using hx j
+      have cx : c j x = false := by simpa [f,k] using hy j
+      simp [f,hj,bx,cx] at one
+  obtain ⟨r,hr⟩ := level univ
+  exact ⟨r,by simpa [f] using hr⟩
+
+private theorem adjacent_choice {I A : Type} [Fintype I] (z : A) (add : A → A → A)
+    (cancel : ∀ x y, add x y = z → x = y) (b c v : I → A → Bool)
+    (lb : ∀ i, additiveBit add (b i)) (lc : ∀ i, additiveBit add (c i))
+    (lv : ∀ i, additiveBit add (v i))
+    (direct : separates z (fun i x => b i x ^^ v i x))
+    (part : ∀ x, ∃ y, (∀ i, b i y = b i x) ∧ ∀ i, v i y = false)
+    (fiber : ∀ x, (∀ i, b i x = false) → ∀ i, c i x = v i x) :
+    ∃ r : I → Bool, separates z (fun i x => if r i then c i x else c i x ^^ b i x) := by
+  obtain ⟨s,hs⟩ := choose_bits z add cancel b v lb lv direct
+  let e (i : I) (x : A) := if s i then c i x ^^ b i x else false
+  have le (i : I) : additiveBit add (e i) := by
+    intro x y
+    unfold e
+    split
+    · rw [lb i, lc i]
+      simp only [Bool.xor_left_comm, Bool.xor_comm]
+    · rfl
+  have sep : separates z (fun i x => c i x ^^ e i x) := by
+    intro x hx
+    have bx (i : I) (si : s i = true) : b i x = false := by
+      have h := hx i
+      cases h' : c i x <;> simpa [e,si,h'] using h
+    obtain ⟨y,byx,vy⟩ := part x
+    have yz := hs y fun i => by
+      dsimp only
+      split
+      · next si => exact (byx i).trans (bx i si)
+      · exact vy i
+    have allb (i : I) : b i x = false := by
+      rw [← byx, yz]
+      have zz : add z z = z := direct _ fun j => by
+        dsimp only
+        rw [lb j, lv j, Bool.xor_self, Bool.xor_self, Bool.xor_self]
+      have l := lb i z z
+      rwa [zz, Bool.xor_self] at l
+    apply hs
+    intro i
+    dsimp only
+    split
+    · exact allb i
+    · next si => simpa [e,si,fiber x allb] using hx i
+  obtain ⟨r,hr⟩ := choose_bits z add cancel c e lc le sep
+  refine ⟨fun i => r i || !(s i), ?_⟩
+  intro x hx
+  apply hr
+  intro i
+  have hi := hx i
+  cases sr : s i <;> cases rr : r i <;> simp [e,sr,rr] at hi ⊢ <;> exact hi
+
+private def bitCost {I D : Type} [Fintype I] (a : I → ℝ)
+    (e : D ≃ (I → Bool)) (d : D) : ℝ := ∏ i, if e d i then a i else 1
+
+private theorem bit_square_sum {I D : Type} [Fintype I] [Fintype D]
+    (a : I → ℝ) (e : D ≃ (I → Bool)) :
+    ∑ d, bitCost a e d ^ 2 = ∏ i, (1 + a i ^ 2) := by
+  let f (i : I) (x : Bool) := (if x then a i else 1) ^ 2
+  have total (i : I) : 1 + a i ^ 2 = ∑ x, f i x := by
+    simp [f, add_comm]
+  simp_rw [total]
+  rw [Fintype.prod_sum]
+  exact Fintype.sum_equiv e _ _ (fun _ => by simp only [bitCost, f, prod_pow])
+
+private theorem parity_projection {I D : Type} [Fintype I] [Fintype D]
+    (a b : I → ℝ) (e g : D ≃ (I → Bool)) (weight : D → ℝ) (k : ℝ)
+    (first : ∏ i, (1 + a i ^ 2) ≤ k) (second : ∏ i, (1 + b i ^ 2) ≤ k)
+    (comparison : ∀ d, weight d ≤ bitCost a e d * bitCost b g d) :
+    ∑ d, weight d ≤ k := by
+  have each (d : D) : 2 * weight d ≤ bitCost a e d ^ 2 + bitCost b g d ^ 2 := by
+    linarith only [comparison d, sq_nonneg (bitCost a e d - bitCost b g d)]
+  have h := sum_le_sum (s := univ) fun i _ => each i
+  rw [← mul_sum, sum_add_distrib, bit_square_sum, bit_square_sum] at h
+  linarith only [h,first,second]
+
+private theorem bit_pair (e o u a : ℝ) (h : e + o = 2*u) (g : e - o = 2*u*a) :
+    u^2 * (1 + a^2) = (e^2 + o^2)/2 := by
+  have eq := congrArg (fun x : ℝ => x^2) h
+  have eq' := congrArg (fun x : ℝ => x^2) g
+  linarith only [eq,eq']
+
+private theorem covered_pair {D S : Type} [Fintype D] [Fintype S]
+    (hit : D → Prop) (agrees : S → D → Prop) (L : S → D → ℕ)
+    (credit : S → ℝ) (β : ℝ) (t : ℕ) (hβ : 1 ≤ β)
+    (force : ∀ d, hit d → ∃ s, agrees s d ∧ t ≤ L s d)
+    (charge : ∀ s, (mean fun d => if agrees s d then β^(L s d) else 0) ≤ credit s) :
+    β^t * (mean fun d => if hit d then 1 else 0) ≤ ∑ s, credit s := by
+  have h0 : 0 ≤ β := zero_le_one.trans hβ
+  have each (d : D) :
+      β^t * (if hit d then 1 else (0 : ℝ)) ≤
+        ∑ s, if agrees s d then β^(L s d) else (0 : ℝ) := by
+    have hn (s : S) (_ : s ∈ univ) :
+        0 ≤ if agrees s d then β^(L s d) else (0 : ℝ) := by split <;> positivity
+    split
+    · next h =>
+      obtain ⟨s,hs,ht⟩ := force d h
+      rw [mul_one]
+      exact (pow_le_pow_right₀ hβ ht).trans ((le_of_eq (ite_eq_left hs).symm).trans
+        (single_le_sum hn (mem_univ s)))
+    rw [mul_zero]
+    exact sum_nonneg hn
+  have h := mean_mono each
+  rw [mean_scale, ← sum_mean] at h
+  exact h.trans (sum_le_sum fun s _ => charge s)
+
+private theorem pair_after_parity {A I : Type} [Fintype A] [Fintype I]
+    (q remainder : I → A → ℝ) (prior : A → Prop)
+    (size : Fintype.card I ≤ 512^2)
+    (tails : ∀ i, (mean fun d => if prior d then 0 else q i d - remainder i d)
+      ≤ 19 / 2^170)
+    (cap : ∀ i d, q i d - remainder i d ≤ 1)
+    (early : (mean fun d => if prior d then 1 else 0) ≤ 1 / 2^172) :
+    (mean fun d => ∑ i, q i d) ≤
+      (mean fun d => ∑ i, remainder i d) + 1 / 2^147 := by
+  have one (i : I) : mean (q i) - mean (remainder i) ≤ (19 / 2^170 + 1 / 2^172) := by
+    rw [← mean_sub]
+    apply le_trans _ (add_le_add (tails i) early)
+    rw [← mean_add]
+    apply mean_mono
+    intro d
+    by_cases h : prior d
+    · simpa [h] using cap i d
+    simp [h]
+  rw [← sum_mean, ← sum_mean, ← sub_le_iff_le_add', ← sum_sub_distrib]
+  refine (sum_le_sum (s := univ) fun i _ => one i).trans ?_
+  rw [sum_const, card_univ, nsmul_eq_mul]
+  have n : (Fintype.card I : ℝ) ≤ 512^2 := by exact_mod_cast size
+  exact (mul_le_mul_of_nonneg_right n (by positivity)).trans (by norm_num)
+
+#print axioms choose_bits
+#print axioms adjacent_choice
+#print axioms bit_square_sum
+#print axioms parity_projection
+#print axioms bit_pair
+#print axioms covered_pair
+#print axioms pair_after_parity
+
+end AkitaOriginal.Stock.Overflow

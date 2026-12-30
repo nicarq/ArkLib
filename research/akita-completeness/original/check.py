@@ -435,6 +435,7 @@ def _check_entropy_scope(lean, directory, env):
     bridge += (HERE / "diagnostics/JointMaskScope.lean.in").read_text()
     bridge += (HERE / "diagnostics/JointRawScope.lean.in").read_text()
     bridge += (HERE / "diagnostics/JointGateScope.lean.in").read_text()
+    bridge += (HERE / "diagnostics/JointParityScope.lean.in").read_text()
     scope.write_text(stock + analysis.removeprefix("import OverflowLaw\n") + bridge)
     subprocess.run(
         [lean, "-j2", "-DautoImplicit=false", "-DwarningAsError=true", scope.name],
