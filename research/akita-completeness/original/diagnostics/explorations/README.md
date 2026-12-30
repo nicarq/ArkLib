@@ -40,3 +40,6 @@ The last column records what the method eliminates or why it stops. Written dedu
 | 10 | [28](28.md) | Payment | Sequential ratios price hits when the product of shared-sign corrections is small. |
 | 10 | [29](29.md) | Limit | A single unconstrained translation for all draws can already exceed the budget at fixed offsets. |
 | 10 | [30](30.md) | Law | Pairing optional sites gives at least 1785 linear signs except for less than 2⁻¹⁵⁰ in charge. |
+| 11 | [31](31.md) | Payment | Triangular independence pays sparse charges across adaptive affine subspaces. |
+| 11 | [32](32.md) | Identity | Seventeen thresholds give the sharp factor two for the integer count using tails alone. |
+| 11 | [33](33.md) | Algorithm | Affine suffix spans characterize minimal carry states at a fixed residue and row order. |
