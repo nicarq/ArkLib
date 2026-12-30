@@ -22,6 +22,12 @@ The [ten joint-digit investigations](diagnostics/planes/README.md) led to [a con
 
 On the first replay, [a comparison law](diagnostics/joint_tilt.md#where-the-missing-dependence-matters) preserves the entire low vector in distribution and every individual signed digit triple, yet can make many columns expensive at once. A projection over 43875 sites rules out two synchronized branches of that law using the actual shared signs. This is a limitation of the available statistics. It gives no lower bound on honest-prover exhaustion.
 
+The [ten conditional counting investigations](diagnostics/prefixes/README.md) give [a rule for charging at any sign depth](diagnostics/prefix_count.md). It combines five-basis projections and residual counts on each label within one existing stopped schedule. It discharges the selected prefixes. The original remaining estimate E[M] ≤ 4054/2¹⁵⁰ is still open, including deficient histories.
+
+On the first rank-zero replay, two splits of each 16-site window plus two label bits exclude a price miss for all 1024 completions after 920 fixed signs. [At the root](diagnostics/prefix_count.md#an-obstruction-at-the-root-on-all-186-bit-labels), all 65536 tested low blocks can separately attain their maxima on every one of the 2¹⁸⁶ consecutive-quintet labels. Even keeping the true joint middle and high digits, this relaxation gives probability above 1/30 for the price miss with at least 22 minimum enabled hits. The separate witnesses can disagree on signs. This establishes a limitation of the relaxation, with no lower bound on honest failure.
+
+On the [dense replay](diagnostics/prefix_count.md#an-exact-price-count-for-31-shared-signs), 358375861 of 2³¹ sign paths cross the direct price with the other signs fixed. The earlier grid already excludes this tape. The next estimate needs the simultaneous frequency of high low blocks and their carries under the earlier good measure. The private Lean checks, integer calculations and written deductions are distinguished in the [report](diagnostics/prefix_count.md).
+
 ## What Lean proves
 
 * [`Seven.failure_eq`](SevenLaw.lean) adds the seven reached exhaustion masses

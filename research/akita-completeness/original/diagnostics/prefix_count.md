@@ -48,7 +48,7 @@ Keep the first replay's actual earlier folds and fresh supports. At the root, in
 
 ### Why all low lifts are possible
 
-Within each quintet pair two disjoint pairs, leaving one sign alone. Toggling both signs of any pair preserves the label. Partition each label into orbits of these 372 toggles and work on an arbitrary orbit. After absorbing starting signs, the raw vector on the eight sites is a constant plus a sum of 372 independent signs with coefficients equal to signed pair sums. Modulo two the coefficient columns are simply the XORs of the two tap columns, independent of orbit. Each block admits a pairing with **40 disjoint binary bases**. The [integer checker](prefix_blocks.cpp) greedily extracts the bases. Of 16384 blocks per split, in bit order 0, 1, 2, 3 respectively, 5, 8, 5 and 61 required rotating the pair choices. The chosen pairing may vary by block.
+Form two disjoint pairs in each quintet, leaving one sign alone. Toggling both signs of any pair preserves the label. Partition each label into orbits of these 372 toggles and work on an arbitrary orbit. After absorbing starting signs, the raw vector on the eight sites is a constant plus a sum of 372 independent signs with coefficients equal to signed pair sums. Modulo two the coefficient columns are simply the XORs of the two tap columns, independent of orbit. Each block admits a pairing with **40 disjoint binary bases**. The [integer checker](prefix_blocks.cpp) greedily extracts the bases. Of 16384 blocks per split, in bit order 0, 1, 2, 3 respectively, 5, 8, 5 and 61 required rotating the pair choices. The chosen pairing may vary by block.
 
 On each site's parity class, subtract a fixed representative and divide by two to get residues in ℤ/8. A frequency y in (ℤ/8)⁸ has absolute character mean
 
@@ -89,7 +89,15 @@ At least 22 columns have middle energy at least 4439 since 21·28672+491·4438 <
 
 This isolates a loss of shared information. Even perfect counts for the other two planes cannot repair independent maximization inside those low blocks at the root. The relaxed combinations need not come from a common sign vector. The bound concerns price and minimum rows before the other gates. It implies **no lower bound on M or exhaustion**, and does not exclude other label choices, larger groups, or estimates that integrate the earlier mass.
 
-[PrefixBlocks.lean](PrefixBlocks.lean) checks `forty_blocks` for 40 permutations on the eight-coordinate residue cube, `atom_survives` given the inversion inequality and discarded mass, and `middle_forces_mass` given the normalized weights, conditional mean and cap. Binary invertibility, Fourier inversion, the trigonometric estimates, the original tap calculation and the price and graph applications are written or computational steps. The split into groups of five is a choice of test. The obstruction does not cover every possible five-basis matrix.
+[PrefixBlocks.lean](PrefixBlocks.lean) checks `forty_blocks` for 40 permutations on the eight-coordinate residue cube, `atom_survives` given the inversion inequality and discarded mass, and `middle_forces_mass` given the normalized weights, conditional mean and cap. The same file checks `forced_rows` from the linear price bound, low minimum and sum, and middle average and cap. It checks `counted_columns` when the 1167 row inequality holds and the 22-column weight exceeds the room. Each row omits itself, so the enabled column this gives in the set is a different endpoint. Binary invertibility, Fourier inversion, the trigonometric estimates, the original tap calculation and the price and graph applications are written or computational steps. The split into groups of five is a choice of test. The obstruction does not cover every possible five-basis matrix.
+
+### A necessary mass bound for this relaxation
+
+Suppose a proposed upper bound pays the relaxed price and minimum row count above on a set of earlier data and supports of original submass q. Require the same lower estimates there, including the same label coverage, and no further discount for the other gates. Integrating the conditional lower bound gives cost at least q·22/30. Therefore fitting that upper bound into 4054/2¹⁵⁰ requires
+
+    q ≤ (4054·30/22) / 2¹⁵⁰ < 2⁻¹³⁷.
+
+`retained_mass` checks the strict comparison from those cost hypotheses. This is a necessary condition on a specific upper-bound method. The calculation supplies neither a lower bound on q nor a restriction on histories costed using the actual joint signs and all the gates.
 
 ## An exact price count for 31 shared signs
 

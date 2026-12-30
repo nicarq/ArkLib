@@ -59,8 +59,57 @@ private theorem middle_forces_mass {Ω : Type} [Fintype Ω] (w m : Ω → ℝ)
   rw [mass] at h
   linarith only [h, mean, small]
 
+private theorem forced_rows (l m v : Fin 512 → ℤ)
+    (small : ∀ j, 24712 ≤ l j) (total : ∑ j, l j ≥ 12957149)
+    (cap : ∀ j, m j ≤ 28672) (large : 512*5500 < ∑ j, m j)
+    (line : 150000 * (∑ j, (l j + m j)) - 1768803794624 ≤ ∑ j, v j) :
+    597168555376 < ∑ j, v j ∧
+    ∃ s : Finset (Fin 512), 22 ≤ s.card ∧
+      ∀ i ∈ s, ∀ j ∈ s, 58302 ≤ (l i + m i) + (l j + m j) := by
+  rw [sum_add_distrib] at line
+  refine ⟨by linarith only [line, total, large], ?_⟩
+  let s := univ.filter (fun j ↦ 4439 ≤ m j)
+  refine ⟨s, ?_, ?_⟩
+  · have h : ∑ j, m j ≤ ∑ j : Fin 512, (4438 + if j ∈ s then 24234 else 0 : ℤ) := by
+      apply sum_le_sum
+      intro j _
+      split
+      · linarith only [cap j]
+      · next h =>
+          have hn : ¬ 4439 ≤ m j := by simpa [s] using h
+          omega
+    rw [sum_add_distrib, ← sum_filter, sum_const, sum_const] at h
+    have fs : univ.filter (fun j ↦ j ∈ s) = s := by ext; simp
+    rw [fs, card_univ, Fintype.card_fin, nsmul_eq_mul, nsmul_eq_mul] at h
+    omega
+  · intro i hi j hj
+    have mi := (mem_filter.mp hi).2
+    have mj := (mem_filter.mp hj).2
+    linarith only [small i, small j, mi, mj]
+
+private theorem counted_columns {I : Type} [Fintype I] (s : Finset I)
+    (delta : I → ℤ) (room : ℤ) (nonneg : ∀ i, 0 ≤ delta i)
+    (full : room < ∑ j ∈ s, delta j) (omitted : I → Finset I)
+    (fits : ∀ i ∈ s, ∑ j ∈ omitted i, delta j ≤ room) :
+    ∀ i ∈ s, ∃ j ∈ s, j ∉ omitted i := by
+  intro i hi
+  by_contra! h
+  have sub : s ⊆ omitted i := fun j hj ↦ h j hj
+  have le := sum_le_sum_of_subset_of_nonneg sub (fun j _ _ ↦ nonneg j)
+  exact (not_le_of_gt full) (le.trans (fits i hi))
+
+set_option maxRecDepth 4096 in
+private theorem retained_mass {cost mass : ℝ}
+    (local_cost : mass * (22 / 30) ≤ cost)
+    (budget : cost ≤ 4054 / 2 ^ 150) :
+    mass < 1 / 2 ^ 137 := by
+  linarith only [local_cost, budget]
+
 #print axioms forty_blocks
 #print axioms atom_survives
 #print axioms middle_forces_mass
+#print axioms forced_rows
+#print axioms counted_columns
+#print axioms retained_mass
 
 end AkitaOriginal.Stock.Overflow
