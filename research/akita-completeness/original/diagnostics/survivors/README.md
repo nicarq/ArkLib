@@ -42,3 +42,6 @@ The target is E[K] ≤ 4056/2¹⁵⁰ after the [score tests](../sign_score.md) 
 | 12 | [34](34.md) | Conditional | Compare two price factors under a common residual shift. The autocorrelations still need bounds. |
 | 12 | [35](35.md) | Alternative | Route interchangeable hits before score deletion. This depends on the chosen minimizer. |
 | 12 | [36](36.md) | Sharp obstruction | Conditional marginals alone give a sharp price comparison. Actual coupling can improve it. |
+| 13 | [37](37.md) | Sharp count | Physical low positions restrict simultaneous high demands by group. Smaller demands remain. |
+| 13 | [38](38.md) | Structure | Combine support parity and sign rank to exclude boxes with too few possible energy labels. |
+| 13 | [39](39.md) | Structure | Real margins must allow one shared shattered set of sign positions. Its occurrence is unpriced. |
