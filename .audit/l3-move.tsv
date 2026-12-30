@@ -16,3 +16,4 @@ ts	phase	decision	why	evidence	result
 2026-12-30T18:39:14Z	test	measure movement of the nonlinear price on actual fold replays	Test conditional uniformity under the original earlier data	research/akita-completeness/original/diagnostics/movement.cpp	Dense fixed support price crosses with probability at least 89413744 over 2^31 inside an excluded grid
 2026-12-30T18:39:18Z	test	Replay batch 13	Distinguish deductions from reduced evidence	research/akita-completeness/original/diagnostics/movements/README.md	couple digit records and shared gate movements
 2026-12-30T18:40:35Z	test	Replay batch 14	Distinguish deductions from reduced evidence	research/akita-completeness/original/diagnostics/movements/README.md	separate ceiling effects from conditional flip concentration
+2026-12-30T18:41:30Z	test	Replay batch 15	Distinguish deductions from reduced evidence	research/akita-completeness/original/diagnostics/movements/README.md	bound joint rises and simultaneous donor shifts

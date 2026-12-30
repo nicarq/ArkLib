@@ -46,3 +46,6 @@ Start at `6a00f00fb`. Each [assignment](methods.tsv) concerns the actual fresh s
 | 14 | [40](40.md) | Structure | Bound simultaneous band prices by prefix sums. The ceiling still matters |
 | 14 | [41](41.md) | Alternative | One extra unit pays runs of 224 marked opportunities with at most eight changes |
 | 14 | [42](42.md) | Conditional | Capped price entropy needs the largest squared flip costs and a mean gap |
+| 15 | [43](43.md) | Alternative | Joint flip counts can exclude edges using reference radii at an extra cost |
+| 15 | [44](44.md) | Alternative | Four large rises require coherent increments after another exception |
+| 15 | [45](45.md) | Conditional | Joint row projections at fixed sign counts restrict possible prices |
