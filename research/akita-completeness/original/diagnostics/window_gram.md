@@ -209,6 +209,7 @@ proof of (70).
 The incremental check compared every prepared local input with the
 previous audited build. It rebuilt OverflowLaw and EntropyLaw and
 passed the frozen comparator controls with the target open. The
-combined scope gave 121 dependency reports, with only propext,
+combined scope including the [support checks](window_support.md)
+gave 123 dependency reports, with only propext,
 Classical.choice and Quot.sound. The separate original-module sweep
 found no sorry or nonstandard axioms on 2854 declarations in 125 modules.

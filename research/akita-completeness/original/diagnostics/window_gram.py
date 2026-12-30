@@ -140,6 +140,43 @@ def _price(g, upper, caps, gram, rate, cost, load):
     return _ceil(2000 * total + rate * load * _DEN, 2000 * _DEN)
 
 
+def _window_minor(x):
+    p = 257
+    powers = [pow(3, i, p) for i in range(128)]
+    assert pow(3, 128, p) == p - 1
+
+    def score(r, k):
+        return (
+            sum(
+                a * b
+                for t in range(32 * k, 32 * k + 4)
+                for a, b in zip(
+                    powers,
+                    x[(r * 1024 + t) * 128 : (r * 1024 + t + 1) * 128],
+                    strict=True,
+                )
+            )
+            % p
+        )
+
+    rows = [[score(r, k) for r in range(30)] for k in range(30)]
+    det = 1
+    for k in range(30):
+        i = next(i for i in range(k, 30) if rows[i][k])
+        if i != k:
+            rows[k], rows[i] = rows[i], rows[k]
+            det = -det
+        pivot = rows[k][k]
+        det = det * pivot % p
+        for j in range(k + 1, 30):
+            scale = rows[j][k] * pow(pivot, -1, p) % p
+            rows[j] = [
+                (a - scale * b) % p for a, b in zip(rows[j], rows[k], strict=True)
+            ]
+    assert det == 218
+    print("window determinant", det)
+
+
 def _replay(work):
     x = _read(work / "prefix.i8", "b")
     rng = Random(69)
@@ -149,11 +186,23 @@ def _replay(work):
         (224 * int(80 <= j < 272) + sum(e[j + 3072 : 5712 : 512]) + 49) // 50
         for j in range(512)
     ]
+    _window_minor(x)
     mu = _contrast(x)
     w = _observe(raw)
     d = _recover(w)
     h = _high(w, d, mu)
     caps, grams = _compute(work, d)
+    assert max(h) <= 1500 and max(caps) <= 22000 and grams[0] <= 5 * 10**9
+
+    def coarse(offsets):
+        return _price(
+            offsets, [1500] * 512, [22000] * 512, 5 * 10**9, 21 * 10**9, 30, 17590
+        )
+
+    assert coarse(g) == 475744838367 < _T
+    assert (
+        coarse([533] * 512) == 497518740781 < _T < coarse([534] * 512) == 499627915437
+    )
     assert mu == [93828, 96118, 93968, 82912]
     assert sum(h) == 349625 and sum(caps) == 10250802
     for a, b in _GROUPS:

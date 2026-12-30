@@ -70,6 +70,37 @@ private theorem window_debit (m rest earlier : History → ℝ)
   exact (mul_le_mul_of_nonneg_left (add_le_add (add_le_add bad small) drift)
     (by norm_num : (0:ℝ) ≤ 512 * 511)).trans (by norm_num)
 
+private theorem window_anchors {T : Type}
+    (d y : Fin 4 → T → ℤ) (s : Fin 4 → ℤ) (total : ℤ)
+    (anchor : Fin 4 → T) (last : Fin 4)
+    (diff : ∀ a t, y a t = d a t + s a)
+    (fixed : ∀ a, a ≠ last → y a (anchor a) = 0)
+    (first : ∑ a, s a = total) :
+    ∀ a t, y a t = d a t +
+      if a = last then total + ∑ b ∈ univ.erase last, d b (anchor b)
+      else -d a (anchor a) := by
+  have neg (b : Fin 4) (ne : b ≠ last) : s b = -d b (anchor b) := by
+    have h := fixed b ne
+    rw [diff] at h
+    omega
+  have h := sum_erase_add _ s (mem_univ last)
+  rw [first, sum_congr (s₂ := univ.erase last) rfl
+    (fun b hb => neg b (mem_erase.mp hb).1), sum_neg_distrib] at h
+  intro a t
+  rw [diff]
+  split
+  · next e => subst a; omega
+  · next e => rw [neg a e]
+
+private theorem window_flat (y anchor : ℤ) :
+    (((y - anchor + (anchor - y - 128) + 136) / 16) % 16 - 8)^2 = 64 := by
+  have h : y - anchor + (anchor - y - 128) + 136 = 8 := by omega
+  rw [h]
+  norm_num
+
+#print axioms window_anchors
+#print axioms window_flat
+
 #print axioms window_step
 #print axioms window_digit
 #print axioms window_lift
