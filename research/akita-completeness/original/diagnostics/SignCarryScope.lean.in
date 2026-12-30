@@ -296,4 +296,53 @@ private theorem sign_moment_floor {I D : Type} [Fintype I] [Fintype D]
 
 #print axioms sign_moment_floor
 
+private theorem sign_ordered_count {D : Type} (S : Finset D)
+    (order : D → ℕ) (unique : Set.InjOn order S) (edge : D → D → ℝ)
+    (symm : ∀ s t, edge s t = edge t s) (loop : ∀ s, edge s s = 0)
+    (b k : ℝ) (hb : 0 ≤ b) (hk : 0 ≤ k)
+    (sparse : ∀ s ∈ S, ∑ t ∈ S, (if order s < order t then edge s t else 0) ≤ k)
+    (density : (S.card : ℝ)^2 / 4 ≤ b * S.card + ∑ s ∈ S, ∑ t ∈ S, edge s t) :
+    (S.card : ℝ) ≤ 4 * (b + 2*k) := by
+  let f := fun s t => if order s < order t then edge s t else 0
+  have split (s) (hs : s ∈ S) (t) (ht : t ∈ S) : edge s t = f s t + f t s := by
+    rcases lt_trichotomy (order s) (order t) with h | h | h
+    · simp [f, h, not_lt.mpr h.le]
+    · have : s = t := unique hs ht h
+      simp [this, f, loop]
+    simp [f, h, not_lt.mpr h.le, symm s t]
+  have forward : ∑ s ∈ S, ∑ t ∈ S, f s t ≤ S.card * k := by
+    simpa only [sum_const, nsmul_eq_mul] using sum_le_sum sparse
+  have both : ∑ s ∈ S, ∑ t ∈ S, edge s t ≤ S.card * k + S.card * k := by
+    calc
+      _ = ∑ s ∈ S, ∑ t ∈ S, (f s t + f t s) :=
+        sum_congr rfl fun s hs => sum_congr rfl fun t ht => split s hs t ht
+      _ ≤ _ := by
+        simp_rw [sum_add_distrib]
+        refine add_le_add forward ?_
+        rw [sum_comm]
+        exact forward
+  by_cases h : S.card = 0
+  · rw [h, Nat.cast_zero]
+    positivity
+  have pos : (0:ℝ) < S.card := by exact_mod_cast Nat.pos_of_ne_zero h
+  apply le_of_mul_le_mul_left _ pos
+  linarith only [density, both]
+
+#print axioms sign_ordered_count
+
+set_option maxRecDepth 16384 in
+private theorem sign_core_budget {D : Type} [Fintype D]
+    (charge paid rest core : D → ℝ) (gate : Fin 9 → D → ℝ)
+    (upper : ∀ d, charge d ≤ paid d + (512 * 511) * (∑ i, gate i d) + rest d)
+    (labels : mean paid ≤ 1 / 2^152)
+    (groups : ∀ i, mean (gate i) ≤ 1 / 2^177 + (1 / 2^172 + 1 / 2^175))
+    (removed : (mean fun d => rest d - core d) ≤ 4938 / (1000 * 2^150))
+    (remaining : mean core ≤ 4056 / 2^150) :
+    mean charge < 2031 / 2^149 := by
+  apply sign_debit charge paid rest gate upper labels groups
+  rw [mean_sub] at removed
+  linarith only [removed, remaining]
+
+#print axioms sign_core_budget
+
 end AkitaOriginal.Stock.Overflow
