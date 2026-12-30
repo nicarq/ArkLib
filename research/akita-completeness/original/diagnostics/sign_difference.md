@@ -56,7 +56,7 @@ the two failures cover at most two thirds of the choices. This
 extends both bases simultaneously. Restart in each of the nine
 groups for all windows internal to that group. Extend the 125
 windows starting at 64 by three crossing windows before restarting
-at 192. Those use only the first three letters in position order
+at 192. Those use only the first three positions
 of the next group as new cells. This proves full rank in every
 group and rank 128 globally, also over the rationals.
 
