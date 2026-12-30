@@ -90,3 +90,5 @@ The last column records what the method eliminates or why it stops. Written dedu
 | 16 | [46](46.md) | Payment | Summing exposed faces bounds the zonotope boundary when each normal fixes enough signs. |
 | 16 | [47](47.md) | Pruning | Exact lookup curvature excludes large dispersion around the stated offset means. |
 | 16 | [48](48.md) | Payment | Integer projection rank and Hölder control near equality of rotated response cells on 22 qualifying rows. |
+| 17 | [49](49.md) | Pruning | Discrete transport gives a joint bound on high digits given the low and middle histograms and allowed carries. |
+| 17 | [50](50.md) | Identity | Additive subcube covers with a free bit cost twice the maximum independent-set weight. |
