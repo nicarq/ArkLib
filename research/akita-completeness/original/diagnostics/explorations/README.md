@@ -52,3 +52,6 @@ The last column records what the method eliminates or why it stops. Written dedu
 | 14 | [40](40.md) | Payment | Two independent opening restrictions can be priced after excluding common factors and identities. |
 | 14 | [41](41.md) | Structural | A common parity check annihilating arbitrary inputs across 22 rows is rare. Structured inputs can have extra checks. |
 | 14 | [42](42.md) | Identity | Passage weights give a sharp blockwise bound on tails of conditional fresh costs. |
+| 15 | [43](43.md) | Payment | Increasing functions of squared digits avoid a density penalty on independent field words. |
+| 15 | [44](44.md) | Limit | Coupling four origins by their sum alone still admits expensive middle completions on the rank-zero lift. |
+| 15 | [45](45.md) | Payment | Predictable tap scores can be stopped at any crossing for a single charge. |
