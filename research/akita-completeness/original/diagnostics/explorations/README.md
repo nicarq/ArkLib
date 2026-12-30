@@ -13,3 +13,6 @@ The last column records what the method eliminates or why it stops. Written dedu
 | 1 | [01](01.md) | Conditional | Reversal pairs isolate the asymmetric correction. The enlarged event still needs pricing. |
 | 1 | [02](02.md) | Relaxation | Dual weights and low values lose carry alignment for unconstrained coefficient rows. |
 | 1 | [03](03.md) | Complexity | Direct carry incidence has width 31a on the stated setup event. Compression remains open. |
+| 2 | [04](04.md) | Limit | Even optimal single linear Cantelli pays at least 1/1025 on nonempty events. |
+| 2 | [05](05.md) | Conditional | Walsh levels plus total variance control a price miss with a rigorous remainder. |
+| 2 | [06](06.md) | Payment | List packing prices excess over the eighth nearby charge at less than 2⁻¹⁵⁰. The nearby charge remains. |
