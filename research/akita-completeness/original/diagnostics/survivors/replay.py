@@ -7,10 +7,10 @@ assert __debug__
 _HERE = Path(__file__).resolve().parent
 
 
-def _replay(directory=_HERE, baseline="39b579a35"):
+def _replay(directory=_HERE, baseline="39b579a35", count=50):
     methods = (directory / "methods.tsv").read_text().splitlines()
     ledger = (directory / "README.md").read_text()
-    assert len(methods) == len({line.split("\t")[1] for line in methods}) == 50
+    assert len(methods) == len({line.split("\t")[1] for line in methods}) == count
     reports = set()
     for n, line in enumerate(methods, 1):
         tag = f"{n:02d}"
