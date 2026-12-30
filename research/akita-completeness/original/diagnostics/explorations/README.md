@@ -19,3 +19,6 @@ The last column records what the method eliminates or why it stops. Written dedu
 | 3 | [07](07.md) | Relaxation | Closing a cycle changes the price despite identical 155-column marginals for unconstrained coefficients. |
 | 3 | [08](08.md) | Payment | Matched conditional increments cost at most 2044/2¹⁵⁰. Unmatched hits need a prior bound. |
 | 3 | [09](09.md) | Payment | Vanishing minors pay for small rank with large local image dimensions, leaving the other ranks. |
+| 4 | [10](10.md) | Limit | Free translation of paired middle digits gives a half-cost floor above the fixed-energy cutoff. |
+| 4 | [11](11.md) | Duality | Marginal divergences give the exact optimum of the specified Finner product test. |
+| 4 | [12](12.md) | Payment | Krawtchouk positivity prices two large distant lists, complementing the local lists in 06. |

@@ -3,3 +3,4 @@ ts	phase	decision	why	evidence	result
 2026-12-30T17:04:12Z	test	Replay batch 2	Distinguish deductions from reduced evidence	research/akita-completeness/original/diagnostics/explorations/README.md	price isolated list excess and test two moment bounds
 2026-12-30T17:06:40Z	test	Replay batch 3	Distinguish deductions from reduced evidence	research/akita-completeness/original/diagnostics/explorations/README.md	test cyclic dependence, sign martingales and vanishing minors
 2026-12-30T17:07:25Z	test	prove a uniform list excess budget for finite sign laws	Avoid a rank assumption or conditional renormalization	research/akita-completeness/original/diagnostics/SignCarryScope.lean.in	143 axiom checks and 2854 declarations clean. Concentrated clusters remain.
+2026-12-30T17:08:11Z	test	Replay batch 4	Distinguish deductions from reduced evidence	research/akita-completeness/original/diagnostics/explorations/README.md	compare paired translates and fractional covers with distant lists
