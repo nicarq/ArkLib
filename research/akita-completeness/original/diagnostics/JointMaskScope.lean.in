@@ -1,0 +1,339 @@
+namespace AkitaOriginal.Stock.Overflow
+
+private inductive Factored {X : Type} : (X → X → ℝ) → Prop where
+  | atom (f : X → ℝ) : Factored fun x y => f x * f y
+  | scale (a : ℝ) (ha : 0 ≤ a) {K : X → X → ℝ} (h : Factored K) :
+      Factored fun x y => a * K x y
+  | add {K L : X → X → ℝ} (h : Factored K) (g : Factored L) :
+      Factored fun x y => K x y + L x y
+
+private theorem factor_atom_mul {X : Type} {K : X → X → ℝ} (h : Factored K) (g : X → ℝ) :
+    Factored (fun x y => K x y * (g x * g y)) := by
+  induction h with
+  | atom f =>
+    convert Factored.atom (fun x => f x * g x) using 1
+    funext x y
+    ring
+  | scale a ha _ ih =>
+    simp only [mul_assoc]
+    exact Factored.scale a ha ih
+  | add _ _ ih ig =>
+    simp only [add_mul]
+    exact Factored.add ih ig
+
+private theorem factor_mul {X : Type} {K L : X → X → ℝ} (h : Factored K) (g : Factored L) :
+    Factored (fun x y => K x y * L x y) := by
+  induction g with
+  | atom f => exact factor_atom_mul h f
+  | scale a ha _ ih =>
+    simp only [mul_left_comm _ a]
+    exact Factored.scale a ha ih
+  | add _ _ ih ig =>
+    simp only [mul_add]
+    exact Factored.add ih ig
+
+private theorem factor_pow {X : Type} {K : X → X → ℝ} (h : Factored K) (n : ℕ) :
+    Factored (fun x y => K x y ^ n) := by
+  induction n with
+  | zero => simpa using Factored.atom (fun _ : X => (1:ℝ))
+  | succ n ih =>
+    simp only [pow_succ]
+    exact factor_mul ih h
+
+private theorem factor_sum {X I : Type} (s : Finset I) (K : I → X → X → ℝ)
+    (h : ∀ i, Factored (K i)) : Factored (fun x y => ∑ i ∈ s, K i x y) := by
+  induction s using Finset.induction_on with
+  | empty => simpa using Factored.atom (fun _ : X => (0:ℝ))
+  | @insert i s hi ih =>
+    simp only [sum_insert hi]
+    exact Factored.add (h i) ih
+
+private def steps16 (i : ℕ) : ℤ := 2 * ((i % 16 / 2 : ℕ) : ℤ) - 7
+
+private def square16 (i : ℕ) : ℤ :=
+  ((i % 16 : ℕ) - (8:ℤ)) ^ 2 - if i % 2 = 0 then 22 else 21
+
+private theorem cyclic16 :
+    ∀ i : Fin 16, (∑ j ∈ range 16, steps16 j * steps16 (j + i.val)) =
+      8 * square16 i.val := by decide
+
+private theorem shifted16 (a b : Fin 16) :
+    (∑ j ∈ range 16, steps16 (j + a.val) * steps16 (j + b.val)) =
+      8 * square16 (b.val + 16 - a.val) := by
+  let f : ℕ → ℤ := fun i => steps16 i * steps16 (i + (b.val + 16 - a.val))
+  have eq : ∀ k, steps16 (k + 16) = steps16 k := by
+    intro k
+    simp [steps16]
+  have cyc (k : ℕ) : f (k + 16) = f k := by
+    unfold f
+    rw [show k + 16 + (b.val + 16 - a.val) = k + (b.val + 16 - a.val) + 16 by omega,
+      eq, eq]
+  have shift (k : ℕ) : ∑ j ∈ range 16, f (j+k) = ∑ j ∈ range 16, f j := by
+    induction k with
+    | zero => simp
+    | succ k ih =>
+      have a₁ := sum_range_succ (fun j => f (j+k)) 16
+      have a₂ := sum_range_succ' (fun j => f (j+k)) 16
+      rw [Nat.add_comm 16 k, cyc, ih] at a₁
+      rw [a₁, zero_add] at a₂
+      simpa only [Nat.add_assoc, Nat.add_comm 1 k] using (add_right_cancel a₂).symm
+  have period (k : ℕ) : steps16 (k + (b.val + 16 - a.val)) =
+      steps16 (k + (b.val + 16 - a.val) % 16) := by
+    simp only [steps16, Nat.add_mod_mod]
+  calc
+    _ = ∑ j ∈ range 16, f (j + a.val) := by
+      apply sum_congr rfl
+      intro j _
+      unfold f
+      rw [show j + a.val + (b.val + 16 - a.val) = j + b.val + 16 by omega, eq]
+    _ = ∑ j ∈ range 16, f j := shift _
+    _ = 8 * square16 (b.val + 16 - a.val) := by
+      unfold f
+      simp only [period]
+      have c := cyclic16 ⟨(b.val + 16 - a.val) % 16, by omega⟩
+      simp only [square16, Nat.mod_mod] at c ⊢
+      rwa [Nat.mod_mod_of_dvd _ (show 2 ∣ 16 by decide)] at c
+
+private theorem factor16 {X : Type} (f : X → Fin 16) :
+    Factored (fun x y => (square16 ((f y).val + 16 - (f x).val) : ℝ)) := by
+  have h := factor_sum (X := X) (range 16)
+    (fun j x y => (steps16 (j + (f x).val) : ℝ) * (steps16 (j + (f y).val) : ℝ))
+    (fun j => Factored.atom _)
+  convert Factored.scale (1/8) (by norm_num) h using 1
+  funext x y
+  have e := congrArg (fun a : ℤ => (a:ℝ)) (shifted16 (f x) (f y))
+  simp only [Int.cast_sum, Int.cast_mul, Int.cast_ofNat] at e
+  rw [e]
+  ring
+
+private theorem factor_form {X : Type} {K : X → X → ℝ} (h : Factored K)
+    (p : (X → ℝ) → ℝ) (add : ∀ f g, p (fun x => f x + g x) = p f + p g)
+    (scale : ∀ c f, p (fun x => c * f x) = c * p f) :
+    0 ≤ p (fun x => p (K x)) := by
+  induction h with
+  | atom f =>
+    have h₁ (x : X) : p (fun y => f x * f y) = p f * f x := by rw [scale, mul_comm]
+    simp only [h₁]
+    rw [scale]
+    exact mul_self_nonneg _
+  | scale c hc _ ih =>
+    simp only [scale]
+    exact mul_nonneg hc ih
+  | add _ _ ih ig =>
+    simp only [add]
+    exact add_nonneg ih ig
+
+private theorem factor_symm {X : Type} {K : X → X → ℝ} (h : Factored K) (x y : X) :
+    K x y = K y x := by
+  induction h with
+  | atom _ => exact mul_comm _ _
+  | scale c _ _ ih => simp only [ih]
+  | add _ _ ih ig => simp only [ih, ig]
+
+private theorem conditional_gram {X A : Type} [Fintype A] {K : X → X → ℝ} (h : Factored K)
+    (o : X) (x : A → X) (w : A → ℝ) (unit : K o o = 1) :
+    (mean fun i => w i * K (x i) o)^2 ≤
+      mean fun i => w i * mean fun j => w j * K (x i) (x j) := by
+  let t := mean fun i => w i * K (x i) o
+  let p := fun f : X → ℝ => (mean fun i => w i * f (x i)) - t * f o
+  have add (f g) : p (fun x => f x + g x) = p f + p g := by
+    simp only [p, mul_add, mean_add]
+    ring
+  have scale (c f) : p (fun x => c * f x) = c * p f := by
+    have wmul (i : A) : w i * (c * f (x i)) = c * (w i * f (x i)) := mul_left_comm _ _ _
+    simp only [p, wmul, mean_scale]
+    ring
+  have pos := factor_form h p add scale
+  have eq : p (K o) = 0 := by
+    have sym (i : A) : K o (x i) = K (x i) o := factor_symm h _ _
+    simp only [p, sym, unit, mul_one, t, sub_self]
+  change 0 ≤ (mean fun i => w i * p (K (x i))) - t * p (K o) at pos
+  rw [eq, mul_zero, sub_zero] at pos
+  have expand (i : A) : w i * p (K (x i)) =
+      w i * (mean fun j => w j * K (x i) (x j)) - t * (w i * K (x i) o) := by
+    unfold p
+    ring
+  simp only [expand, mean_sub, mean_scale] at pos
+  rw [pow_two]
+  exact sub_nonneg.mp pos
+
+private theorem two_samples {X A B : Type} [Fintype A] [Fintype B]
+    {K : X → X → ℝ} (h : Factored K) (x : A → X) (y : B → X) :
+    2 * (mean fun i => mean fun j => K (x i) (y j)) ≤
+      (mean fun i => mean fun j => K (x i) (x j)) +
+      (mean fun i => mean fun j => K (y i) (y j)) := by
+  let p := fun f : X → ℝ => (mean fun i => f (x i)) - mean fun i => f (y i)
+  have add (f g) : p (fun x => f x + g x) = p f + p g := by
+    simp only [p, mean_add]
+    ring
+  have scale (c f) : p (fun x => c * f x) = c * p f := by
+    simp only [p, mean_scale, mul_sub]
+  have sym : (mean fun i => mean fun j => K (y i) (x j)) =
+      mean fun j => mean fun i => K (x j) (y i) := by
+    have comm (i j) : K (y i) (x j) = K (x j) (y i) := factor_symm h _ _
+    simp only [comm, mean, mul_sum]
+    rw [sum_comm]
+    exact sum_congr rfl fun i _ => sum_congr rfl fun j _ => mul_left_comm _ _ _
+  have pos := factor_form h p add scale
+  simp only [p, mean_sub, sym] at pos
+  linarith only [pos]
+
+private theorem power_support (a t : ℝ) (ha : 0 ≤ a) (ht : 0 ≤ t) (n : ℕ) :
+    (n + 1 : ℝ) * a^n * t ≤ t^(n+1) + n * a^(n+1) := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    have v := mul_le_mul_of_nonneg_right ih ht
+    have w := mul_nonneg (show 0 ≤ (n+1 : ℝ) * a^n by positivity) (sq_nonneg (t - a))
+    push_cast
+    simp only [pow_succ] at v ⊢
+    linarith only [v, w]
+
+private theorem gram_second {D : Type} [Fintype D] [Nonempty D]
+    (n : ℕ) (q e H : D → ℝ) (a k p g : ℝ) (hp : 0 < p) (hk : 0 ≤ k)
+    (hg : 0 < g) (gap : g + k / p = a^2)
+    (mass : ∀ d, a^2 * (q d)^2 ≤ k * q d + e d)
+    (tangent : ∀ d, (n+1:ℝ) * g^n * e d ≤ H d + (n:ℝ) * g^(n+1) * (q d)^2)
+    (small : mean H < p^2 * g^(n+1)) : (mean fun d => (q d)^2) < p^2 := by
+  by_contra! big
+  let r := mean fun d => (q d)^2
+  have cs (d : D) : (2*p) * q d ≤ (q d)^2 + p^2 := by nlinarith [sq_nonneg (q d - p)]
+  have u := mean_mono cs
+  rw [mean_scale, mean_add, mean_const] at u
+  have upper : mean q ≤ r / p := by
+    rw [le_div_iff₀ hp]
+    unfold r
+    linarith only [big,u]
+  have v := mean_mono mass
+  rw [mean_scale, mean_add, mean_scale] at v
+  have w := mean_mono tangent
+  rw [mean_scale, mean_add, mean_scale] at w
+  have e₀ : g * r ≤ mean e := by
+    rw [← gap] at v
+    have z := mul_le_mul_of_nonneg_left upper hk
+    rw [show k * (r/p) = k/p * r by ring] at z
+    change (g + k / p) * r ≤ _ at v
+    linarith only [v,z]
+  have l := mul_le_mul_of_nonneg_left e₀ (by positivity : 0 ≤ (n+1:ℝ) * g^n)
+  have p₀ := mul_le_mul_of_nonneg_right big (by positivity : 0 ≤ g^(n+1))
+  change (n+1:ℝ) * g^n * mean e ≤ mean H + (n:ℝ) * g^(n+1) * r at w
+  change p^2 * g^(n+1) ≤ r * g^(n+1) at p₀
+  have joint := l.trans w
+  have eq : (n+1:ℝ) * g^n * (g * r) = r * g^(n+1) + (n:ℝ) * g^(n+1) * r := by ring
+  rw [eq] at joint
+  exact small.not_ge (p₀.trans (le_of_add_le_add_right joint))
+
+private theorem ordered_masks {A B : Type} [Fintype A] [Fintype B] (f : A → ℝ)
+    (g : A → B → ℝ) (q p : ℝ) (hf : ∀ i, 0 ≤ f i) (pos : 0 ≤ p)
+    (first : mean f ≤ q) (second : ∀ i, mean (g i) ≤ p) :
+    (mean fun i => mean fun j => f i * g i j) ≤ (q^2+p^2)/2 := by
+  have h := mean_mono fun i => mul_le_mul_of_nonneg_left (second i) (hf i)
+  have swap (i) : f i * p = p * f i := mul_comm _ _
+  simp only [swap, mean_scale] at h
+  simp only [mean_scale]
+  exact h.trans ((mul_le_mul_of_nonneg_left first pos).trans (by nlinarith [sq_nonneg (q-p)]))
+
+private theorem support_mass {X A : Type} [Fintype A] [Nonempty A]
+    {K : X → X → ℝ} (h : Factored K) (o : X) (x : A → X)
+    (w : A → ℝ) (c : A → A → ℝ) (a k : ℝ) (ha : 0 ≤ a)
+    (hw : ∀ i, 0 ≤ w i ∧ w i ≤ 1)
+    (unit : K o o = 1) (high : ∀ i, a * w i ≤ w i * K (x i) o)
+    (sub : ∀ i j, c i j ≤ K (x i) (x j))
+    (diag : ∀ i, (mean fun j => K (x i) (x j) - c i j) ≤ k) :
+    a^2 * (mean w)^2 ≤ k * mean w + mean fun i => w i * mean fun j => w j * c i j := by
+  have score := mean_mono high
+  rw [mean_scale] at score
+  have pos := (mean_const (α := A) 0).ge.trans (mean_mono fun i => (hw i).1)
+  have gram := (pow_le_pow_left₀ (mul_nonneg ha pos) score 2).trans
+    (conditional_gram h o x w unit)
+  rw [mul_pow] at gram
+  refine gram.trans ?_
+  rw [← mean_scale, ← mean_add]
+  apply mean_mono
+  intro i
+  rw [mul_comm k, ← mul_add]
+  apply mul_le_mul_of_nonneg_left _ (hw i).1
+  have row (j : A) : w j * K (x i) (x j) ≤
+      K (x i) (x j) - c i j + w j * c i j := by
+    linarith only [mul_le_of_le_one_left (sub_nonneg.mpr (sub i j)) (hw j).2]
+  have e := mean_mono row
+  rw [mean_add] at e
+  exact e.trans (add_le_add (diag i) le_rfl)
+
+private theorem support_power {A : Type} [Fintype A] (n : ℕ)
+    (w : A → ℝ) (c : A → A → ℝ) (g : ℝ) (hg : 0 ≤ g)
+    (hw : ∀ i, 0 ≤ w i ∧ w i ≤ 1) (hc : ∀ i j, 0 ≤ c i j) :
+    (n+1:ℝ) * g^n * (mean fun i => w i * mean fun j => w j * c i j) ≤
+      (mean fun i => mean fun j => c i j ^ (n+1)) + n * g^(n+1) * (mean w)^2 := by
+  have row (i j : A) : (n+1:ℝ) * g^n * (w i * (w j * c i j)) ≤
+      c i j ^ (n+1) + n * g^(n+1) * (w i * w j) := by
+    have w₀ := mul_nonneg (hw i).1 (hw j).1
+    have w₁ := (mul_le_of_le_one_left (hw j).1 (hw i).2).trans (hw j).2
+    have h := mul_le_mul_of_nonneg_left (power_support g (c i j) hg (hc i j) n) w₀
+    have b := mul_le_of_le_one_left (pow_nonneg (hc i j) (n+1)) w₁
+    linarith only [h,b]
+  have av := mean_mono fun i => mean_mono fun j => row i j
+  simp only [mean_scale, mean_add] at av
+  have flip (i) : w i * mean w = mean w * w i := mul_comm _ _
+  simp only [flip, mean_scale, ← pow_two] at av
+  exact av
+
+private theorem conditional_square_estimate {X D A : Type}
+    [Fintype D] [Nonempty D] [Fintype A] [Nonempty A]
+    {K : X → X → ℝ} (h : Factored K) (x : D → A → X) (o : D → X)
+    (w : D → A → ℝ) (c : D → A → A → ℝ) (n : ℕ) (a k p g : ℝ)
+    (ha : 0 ≤ a) (hp : 0 < p) (hk : 0 ≤ k) (hg : 0 < g) (gap : g + k / p = a^2)
+    (b : ∀ d i, 0 ≤ w d i ∧ w d i ≤ 1) (hc : ∀ d i j, 0 ≤ c d i j)
+    (inside : ∀ d, (∀ i, w d i = 0) ∨ (K (o d) (o d) = 1 ∧
+      (∀ i, a * w d i ≤ w d i * K (x d i) (o d)) ∧
+      (∀ i j, c d i j ≤ K (x d i) (x d j)) ∧
+      (∀ i, (mean fun j => K (x d i) (x d j) - c d i j) ≤ k)))
+    (grid : (mean fun d => mean fun i => mean fun j => c d i j ^ (n+1)) < p^2 * g^(n+1)) :
+    (mean fun d => (mean (w d))^2) < p^2 := by
+  let e (d : D) := mean fun i => w d i * mean fun j => w d j * c d i j
+  refine gram_second n _ e _ _ _ _ _ hp hk hg gap ?_
+    (fun d => support_power n (w d) (c d) g hg.le (b d) (hc d)) grid
+  intro d
+  rcases inside d with zero | ⟨u,heavy,sub,diag⟩
+  · have z : w d = fun _ => 0 := funext zero
+    simp [e, z, mean_const]
+  exact support_mass h (o d) (x d) (w d) (c d) a k ha (b d) u heavy sub diag
+
+private theorem full_price {J : Type} [Fintype J] (v c l r : J → ℝ) (u z T : ℝ)
+    (pos : 0 ≤ u)
+    (single : ∀ j, v j ≤ c j + u * ((l j + r j)/2)^2)
+    (bound : ∑ j, (l j ^ 2 + r j ^ 2) ≤ z)
+    (cap : (∑ j, c j) + u/2 * z ≤ T) : (∑ j, v j) ≤ T := by
+  have one (j : J) : v j ≤ c j + u/2 * (l j^2 + r j^2) := by
+    refine (single j).trans (add_le_add le_rfl ?_)
+    linarith only [mul_nonneg pos (sq_nonneg (l j - r j))]
+  have h := sum_le_sum (s := univ) fun j _ => one j
+  rw [sum_add_distrib, ← mul_sum] at h
+  exact h.trans ((add_le_add le_rfl (mul_le_mul_of_nonneg_left bound (by positivity))).trans cap)
+
+private theorem factor_energy {I J X : Type} [Fintype I] [Fintype J]
+    (v : I → ℝ) (w : J → ℝ) (hv : ∀ i, 0 ≤ v i) (hw : ∀ j, 0 ≤ w j)
+    (digit : I → J → X → Fin 16) (n : ℕ) :
+    Factored (fun x y => (∑ i, v i * (∑ j, w j *
+      (square16 ((digit i j y).val + 16 - (digit i j x).val) : ℝ))^2)^n) := by
+  refine factor_pow (factor_sum univ (fun i x y => v i * (∑ j, w j *
+    (square16 ((digit i j y).val + 16 - (digit i j x).val) : ℝ))^2) ?_) n
+  intro i
+  exact Factored.scale (v i) (hv i) (factor_pow (factor_sum univ
+    (fun j x y => w j * (square16 ((digit i j y).val + 16 - (digit i j x).val) : ℝ))
+    (fun j => Factored.scale (w j) (hw j) (factor16 (digit i j)))) 2)
+
+#print axioms factor_energy
+#print axioms conditional_square_estimate
+#print axioms full_price
+#print axioms support_mass
+#print axioms support_power
+#print axioms conditional_gram
+#print axioms two_samples
+#print axioms power_support
+#print axioms gram_second
+#print axioms ordered_masks
+#print axioms factor16
+#print axioms factor_pow
+
+end AkitaOriginal.Stock.Overflow

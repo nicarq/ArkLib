@@ -75,3 +75,18 @@ offsets and rank losses. The debit of at most 2⁻¹⁴⁹ in (54)
 applies only to the specified covered histories. Here
 "covered" refers to C of that calculation. The original
 coverage predicate has not been redefined.
+
+## Removing the cost of low digits on tested histories
+
+[The next comparison](../research/akita-completeness/original/diagnostics/joint_masks.md)
+uses earlier marginal or two-product comparisons. The mask
+integrals use these comparisons before imposing later conditions
+on the setup. In the reduced enumeration 17040 ordered cases pass.
+Without an invariant row the joint count can be four when the
+product charge is one. The stock replay at residual rank zero
+needs the stronger cap among the two tested, with a price
+ceiling of 372989004169. This confirms the need to keep estimates
+of earlier mass available even when the final conditional law is
+fixed. The charge in (55) uses the maximum count on exceptions.
+It says nothing about how often the actual offsets and upper
+energies violate (56).

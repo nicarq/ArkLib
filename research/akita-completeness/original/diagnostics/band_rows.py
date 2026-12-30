@@ -3,6 +3,7 @@ from tempfile import TemporaryDirectory
 
 import band_pair
 import dense
+import joint_masks
 import physical
 import residual_tape
 import shift_budget
@@ -55,7 +56,8 @@ def _response(work):
     return [sum(v * v for v in y[k : k + 128]) for k in range(0, len(y), 128)]
 
 
-def _measured(name, e):
+def _measured(work, name, e):
+    joint_masks._trace(name, _read(work / "prefix.i8", "b"), e)
     js = range(512)
     base = [
         (224 * (80 <= j < 272) + sum(e[3072 + j : 5712 : 512]) + 49) // 50 for j in js
@@ -116,14 +118,19 @@ def _bounds(name, base, r):
 
 
 def _replay(work):
-    assert _measured("pair", band_pair._replay(work)) == (2442494287, 2, 0, 0)
+    assert _measured(work, "pair", band_pair._replay(work)) == (2442494287, 2, 0, 0)
     residual_tape._trace(work)
-    assert _measured("zero", _response(work)) == (74456903317, 0, 0, 0)
+    assert _measured(work, "zero", _response(work)) == (74456903317, 0, 0, 0)
     physical.build(physical.HERE.parent, work, Path(dense.__file__).with_suffix(".cpp"))
     dense.replay(work, *dense.fixture())
-    assert _measured("dense", _response(work)) == (290099463690, 245708, 108335, 108335)
+    assert _measured(work, "dense", _response(work)) == (
+        290099463690,
+        245708,
+        108335,
+        108335,
+    )
     shift_replay._trace(work, *shift_replay._fixture())
-    assert _measured("shift", _response(work)) == (170127810, 0, 0, 0)
+    assert _measured(work, "shift", _response(work)) == (170127810, 0, 0, 0)
 
 
 def _early_constraint():
