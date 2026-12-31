@@ -45,6 +45,11 @@ def _guide(count, offset):
     for i in range(2, 257):
         guide[i] = max(guide[i], 2 * guide[i - 1] - guide[i - 2])
     assert guide[0] <= guide[1]
+    lift = 0
+    for x in range(57344):
+        i, r = divmod(x, 224)
+        lift = max(lift, cost(x) - ((224 - r) * guide[i] + r * guide[i + 1]) // 224)
+    guide = [v + lift for v in guide]
     for x in range(57344):
         i, r = divmod(x, 224)
         assert (224 - r) * guide[i] + r * guide[i + 1] >= 224 * cost(x)
@@ -52,10 +57,10 @@ def _guide(count, offset):
     return guide
 
 
-def _high(tilt):
+def _high(tilt, active=30):
     t = Q(tilt, 10000)
     excess = Q(exp_up(16 * t) + exp_up(-16 * t), 2 * P) - 1
-    bound = exp_up(30 * 56 * _RHO * excess) - P
+    bound = exp_up(active * 56 * _RHO * excess) - P
     for h in range(9):
         x = max(0, 256 * h - 136) * t
         lower = (P * P // exp_up(-x) + P * P // exp_up(x)) // 2
@@ -66,12 +71,12 @@ def _middle(y):
     return ((y + 136) // 16 % 16 - 8) ** 2
 
 
-def _intercept(guide, tilt, weights):
+def _intercept(guide, tilt, weights, active=30):
     a, b, c, d, e, f, g, j = weights
     assert min(weights) >= 0
     lower = [cos_range(i, 256)[0] for i in range(256)]
     upper = [cos_range(i, 256)[1] for i in range(256)]
-    high = list(_high(tilt))
+    high = list(_high(tilt, active))
     intercept = 0
     for y in range(256):
         for z in range(y, 256):
