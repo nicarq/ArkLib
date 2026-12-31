@@ -190,6 +190,19 @@ private theorem pair_budget (f : Coefficients) (r : Query) (A : OutputInvariant)
   rw [bill_eq]
   exact le_max_left _ _
 
+private theorem paired_mass {α : Type} [Fintype α] [Nonempty α]
+    (massAt pairCost : α → ℝ) (g d r : ℝ) (hg : 0 < g) (hd : 0 ≤ d) (hr : 0 < r)
+    (h : ∀ x, g * (massAt x)^2 ≤ g * d * massAt x + pairCost x)
+    (tail : mean pairCost ≤ g * r^2) :
+    mean massAt ≤ d + r := by
+  have step : g * (d + 2*r) * mean massAt ≤ mean pairCost + g * (d + r)^2 := by
+    rw [← mean_scale, ← mean_const (α := α) (g * (d + r)^2), ← mean_add]
+    refine mean_mono fun x => ?_
+    nlinarith only [h x, mul_nonneg hg.le (sq_nonneg (massAt x - (d + r)))]
+  apply le_of_mul_le_mul_left _ (show 0 < g * (d + 2*r) by positivity)
+  nlinarith only [step, tail, mul_nonneg (mul_nonneg hg.le hd) hr.le]
+
+#print axioms paired_mass
 #print axioms single_site
 #print axioms orientations
 #print axioms pair_budget
