@@ -1,0 +1,137 @@
+import RetainedBudget
+import Mathlib.Order.Interval.Finset.Fin
+
+open Finset
+open scoped Classical
+noncomputable section
+namespace AkitaOriginal.Stock.Retained
+
+private def mass {α : Type} [Fintype α] (p : α → Prop) : ℝ :=
+  mean fun x => if p x then 1 else 0
+
+private theorem window {α : Type} [Fintype α] [Nonempty α] {n : ℕ}
+    (s : Finset (Fin n)) (p : α → Prop) :
+    mass (fun x : Fin n → α => ∀ i ∈ s, p (x i)) = mass p ^ s.card := by
+  let F (i : Fin n) (x : α) : ℝ := if i ∈ s then (if p x then 1 else 0) else 1
+  have e : (mean fun x : Fin n → α => ∏ i, F i (x i)) = ∏ i, mean (F i) := by
+    have h := Fintype.prod_sum (κ := fun _ : Fin n => α)
+      (fun i x => (Fintype.card α : ℝ)⁻¹ * F i x)
+    simpa only [mean, Fintype.card_fun, Fintype.card_fin, Nat.cast_pow, ← inv_pow,
+      Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ] using h.symm
+  have u (x : Fin n → α) : (∏ i, F i (x i)) = if ∀ i ∈ s, p (x i) then 1 else 0 := by
+    simp only [F, ← prod_filter, filter_mem_eq_inter, univ_inter, prod_boole]
+    split_ifs <;> rfl
+  have v (i : Fin n) : mean (F i) = if i ∈ s then mass p else 1 := by
+    by_cases h : i ∈ s <;> simp [F,h,mass,mean_const]
+  simp_rw [u, v] at e
+  rw [← show (∏ _i ∈ s, mass p) = mass p ^ s.card from prod_const _,
+    ← univ_inter s, ← filter_mem_eq_inter, prod_filter, ← e]
+  unfold mass
+  refine congrArg (@mean (Fin n → α) _) ?_
+  funext x
+  simp only [filter_mem_eq_inter, univ_inter]
+
+private theorem independent {α β γ : Type} [Fintype α] [Fintype β] [Fintype γ]
+    [Nonempty γ] (p : α → Prop) (q : β → Prop) :
+    mass (fun x : α × β × γ => p x.1 ∧ q x.2.1) = mass p * mass q := by
+  unfold mass
+  rw [mean_prod_left, mul_comm, ← mean_scale]
+  refine congrArg (@mean α _) ?_
+  funext u
+  rw [mean_prod_left, mul_comm, ← mean_scale]
+  refine congrArg (@mean β _) ?_
+  funext v
+  split_ifs <;> simp_all [mean_const]
+
+private def zeroWord (x : Word) : Prop := x.val = 0
+
+private def zeroPrefix (u : Tape) : Prop := ∀ i ∈ Iio (⟨1310720, by decide⟩ : Fin 5242880), zeroWord (u i)
+
+private def select (p : Points) : Prop :=
+  ∀ i ∈ ({1} : Finset (Fin 5)), ∀ j ∈ Ico (5 : Fin 26) 15, ∀ k ∈ univ, zeroWord (p i j k)
+
+private def good (ω : Coins) : Prop := zeroPrefix ω.1 ∧ select ω.2.1
+
+private theorem setup_mass : mass good = ((modulus : ℝ)⁻¹)^1310760 := by
+  let : Nonempty Word := ⟨⟨0, by decide⟩⟩
+  have atom : mass zeroWord = (modulus : ℝ)⁻¹ := by
+    have hz (x : Word) : zeroWord x ↔ x = ⟨0, by decide⟩ := by
+      rw [Fin.ext_iff]
+      rfl
+    simp [mass, mean, hz, mul_ite]
+  have h : mass good = mass zeroPrefix * mass select :=
+    independent (γ := Proposals) zeroPrefix select
+  let ext (x : Fin 4 → Word) : Prop := ∀ k ∈ univ, zeroWord (x k)
+  let slotZero (x : Fin 26 → Fin 4 → Word) : Prop := ∀ j ∈ Ico (5 : Fin 26) 15, ext (x j)
+  rw [h]
+  unfold zeroPrefix
+  change _ * mass (fun p : Points => ∀ i ∈ ({1} : Finset (Fin 5)), slotZero (p i)) = _
+  rw [window,window _ slotZero,card_singleton,pow_one]
+  unfold slotZero
+  rw [window _ ext]
+  unfold ext
+  rw [window _ zeroWord,atom,Fin.card_Iio,Fin.card_Ico,
+    card_univ,Fintype.card_fin,← pow_mul,← pow_add]
+  rfl
+
+private def reject : OutputTest := fun _ _ x => 1 - admission 3 x
+
+private theorem transfer (f : Coefficients) (r : Query)
+    (G : OutputTest) (hu : UnitCost G) (hle : ∀ u p x, G u p x ≤ reject u p x)
+    (price : ∀ u p y, zeroPrefix u → select p → DigitSource 8 y →
+      freshStep r 2 reject u p (pack y) ≤ 97/100) :
+    outputMean f r 3 G ≤ 1 - (1/40) * ((modulus : ℝ)⁻¹)^1310760 := by
+  have step : outputMean f r 3 G = outputMean f r 2 (full r 2 G) :=
+    outputMean_step f r 2 (by decide) G
+  rw [← setup_mass, step]
+  unfold outputMean mass
+  rw [← mean_scale, ← mean_const (α := Coins) 1, ← mean_sub]
+  refine mean_mono fun ω => ?_
+  simp only [mean_const]
+  cases he : reached f r ω 2 with
+  | none => simp only [paid]; split <;> norm_num
+  | some x =>
+    simp only [paid]
+    split
+    · rename_i h
+      obtain ⟨z,m,_,hx⟩ := reached_step (n := 1) he
+      obtain ⟨y,hy,ey⟩ := second_digits ω.1 (point r ω.2.1 1) z m
+      have eq : x = pack y := hx.trans ey
+      rw [eq]
+      have hp : (1:ℝ) - 47198061 / 10^10 ≤ admission 2 (pack y) := second_admission hy
+      have hc := price ω.1 ω.2.1 y h.1 h.2 hy
+      have hf : freshStep r 2 G ω.1 ω.2.1 (pack y) ≤ 97/100 := by
+        refine le_trans ?_ hc
+        refine mean_mono fun a => ?_
+        cases trial (pack y) a with
+        | none => simp only [paid, le_refl]
+        | some m => exact hle ω.1 ω.2.1 (next ω.1 (level 2) (point r ω.2.1 2) (pack y) m)
+      have hw := retryWeight_floor 4096 (admission_bounds 2 (pack y)).2 hp
+      have hn := retryWeight_nonneg 4096 (admission_bounds 2 (pack y)).2
+      exact (mul_le_mul_of_nonneg_left hf hn).trans (by linarith only [hw,hn])
+    · rw [mul_zero, sub_zero]
+      exact (hu.step r 2 _ _ _).2
+
+private theorem baseline (f : Coefficients) (r : Query) (A : OutputInvariant)
+    (price : ∀ u p y, zeroPrefix u → select p → DigitSource 8 y →
+      freshStep r 2 reject u p (pack y) ≤ 97/100) :
+    exhaustion f r 3 ≤ 1 - (1/40) * ((modulus : ℝ)⁻¹)^1310760 ∧
+    law (standard A) f r 3 (bill (standard A) 3) ≤ 1 - (1/40) * ((modulus : ℝ)⁻¹)^1310760 := by
+  have h (u p x) : failure 3 u p x ≤ reject u p x := by
+    obtain ⟨hn,hu⟩ := admission_bounds 3 x
+    exact pow_le_of_le_one (sub_nonneg.mpr hu) (sub_le_self 1 hn) (by decide : 4096 ≠ 0)
+  rw [mass_of_failure,first_passes f r A (by decide) (bill_bound _ _)]
+  refine ⟨transfer f r _ (unit_failure 3) h price, transfer f r _ (bill_bound _ _) ?_ price⟩
+  intro u p x
+  rw [bill_eq]
+  refine max_le (h _ _ _) ?_
+  change 1 - 40 * admission 3 x ≤ 1 - admission 3 x
+  linarith only [(admission_bounds 3 x).1]
+
+#print axioms window
+#print axioms independent
+#print axioms setup_mass
+#print axioms transfer
+#print axioms baseline
+
+end AkitaOriginal.Stock.Retained
