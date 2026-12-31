@@ -1,0 +1,221 @@
+id	method	information	screen	result	remaining
+a01	Free coordinate faces	worst unilateral increments	bound	256/256,112/169,48/132,24/84,82/157,0/0,4/4,12/12	one face can fix at most five stock signs to clear 1/40
+a02	Hamming balls	ordered positive increments	bound	256/256,36/169,108/132,15/84,36/157,0/0,4/4,12/12	small radii lose exponential mass
+a03	Weighted flip budget	largest normalized hit per sign	bound	256/256,96/169,108/132,53/84,81/157,0/0,4/4,12/12	different sites pay for each sign
+a04	Johnson shells	paired positive and negative order statistics	bound	72/256,48/169,12/132,18/84,16/157,0/0,4/4,12/12	many slices or anchors needed
+a05	Locked sign groups	greedy mergers of signed columns	bound	256/256,112/169,56/132,80/84,62/157,0/0,2/4,12/12	each merger halves the family size
+a06	Signed column orbits	exact proportionalities of unit magnitude	bound	256/256,20/169,36/132,28/84,13/157,0/0,4/4,12/12	distinct columns yield singleton orbits
+a07	Disjoint zero sums	cancelling sets of up to five signed columns	bound	256/256,20/169,28/132,25/84,13/157,0/0,4/4,12/12	many independent cancellations needed
+a08	Conflict graph packing	one harmful flip per oriented site	bound	256/256,169/169,132/132,53/84,81/157,0/0,4/4,12/12	dense sites make large cliques
+a09	Monotone antipodal walks	greedy unused-coordinate steps	bound	96/256,63/169,76/132,54/84,58/157,0/0,4/4,12/12	at most dimension plus one per walk
+a10	Reciprocal block swaps	two anchors and both cross residuals	bound	64/256,43/169,20/132,22/84,61/157,0/0,4/4,12/12	at most quadratically many outputs
+a11	Block parity codes	parity loss at extremal vertices	bound	64/256,0/169,0/132,0/84,0/157,0/0,0/4,0/12	one penalty per odd block
+a12	Component products	interaction graph of active rows	bound	256/256,169/169,0/132,0/84,0/157,0/0,0/4,0/12	large connected components
+a13	Half image rectangles	extrema in projection bins	bound	256/256,0/169,18/132,2/84,24/157,0/0,0/4,0/12	two exponential half tables
+a14	Abel prefix bands	column variation and parity of prefix sums	bound	256/256,36/169,32/132,0/84,0/157,0/0,0/4,0/12	even narrow bands can exhaust variation budget
+a15	Row dictionary	three prototypes and l1 errors	bound	256/256,169/169,132/132,24/84,0/157,0/0,0/4,0/12	far rows consume the entire margin
+a16	Modular inner sets	row gcd and feasible lifts	bound	256/256,0/169,36/132,0/84,0/157,0/0,0/4,12/12	wide rows admit unsafe lifts
+a17	Energy ellipsoid	Gram matrix and parity floor	bound	256/256,89/169,132/132,76/84,0/157,0/0,0/4,0/12	one site can consume nearly all excess energy
+a18	Walsh envelope	absolute transformed coefficients	bound	256/256,36/169,132/132,8/84,8/157,0/0,2/4,0/12	lost phase cancellations
+a19	Online completion	greedy extension of half signs	bound	16/256,16/169,16/132,16/84,16/157,0/0,4/4,6/12	one completion per prefix
+a20	LP threshold sweep	fractional optima rounded at shared thresholds	bound	16/256,16/169,14/132,14/84,16/157,0/0,2/4,4/12	at most linear yield per direction
+a21	Median closure step	triples of anchors	bound	128/256,85/169,36/132,62/84,67/157,0/0,2/4,12/12	majorities need fresh range checks
+a22	Half image assignment	minimum total squared response pairing	bound	16/256,16/169,16/132,16/84,12/157,0/0,3/4,10/12	one-to-one pairing loses half the exponent
+b01	Boole	site counts	bound	256,160,0,0,148,0,0,0 vs 256,169,132,84,157,0,4,12	high simultaneous occupancy
+b02	Maximum overlap forest	pair counts	bound	256,169,132,56,157,0,0,0 vs 256,169,132,84,157,0,4,12	needs certified pair lower bounds
+b03	Optimal two predecessors	marginals, pairs and triples	bound	256,169,132,82,157,0,0,8 vs 256,169,132,84,157,0,4,12	order DP uses m times 2^m entries
+b04	Third Bonferroni sum	all triples and lower orders	bound	256,169,0,0,157,0,0,0 vs 256,169,132,84,157,0,4,12	error grows cubically in occupancy
+b05	Implied triple cancellation	triple and fourth-order containments	bound	256,169,0,0,157,0,0,0 vs 256,169,132,84,157,0,4,12	needs exact implication
+b06	Common neighbor discount	pair counts and overlap graph	bound	256,169,0,0,157,0,0,0 vs 256,169,132,84,157,0,4,12	loose when graph is dense
+b07	Disjoint predecessor intersections	ordered pairs and triple zeros	bound	256,169,132,56,157,0,0,0 vs 256,169,132,84,157,0,4,12	few disjoint overlaps
+b08	Binary cut packing	pair counts and four-site disjointness	bound	256,169,0,0,157,0,0,0 vs 256,169,132,84,157,0,4,12	dense cuts have few disjoint witnesses
+b09	Random local minima	four nearest neighbors and local hit histogram	bound	256,169,20,0,157,0,0,0 vs 256,169,132,84,157,0,4,12	many local minima on large graphs
+b10	Shearer recurrence	sign supports and site counts	bound	256,169,0,0,148,0,0,0 vs 256,169,132,84,157,0,4,12	exponential and needs positive subset polynomials
+b11	Harris sign classes	one-sided counts and coefficient signs	bound	256,165,0,0,149,0,0,0 vs 256,169,132,84,157,0,4,12	many incompatible directions
+b12	Marginal pass product	site counts	refuted	256,169,2,2,166,2,1,1 vs 256,169,132,84,157,0,4,12	shared signs invalidate product
+b13	Lopsided local lemma	opposing sign graph and one-sided counts	bound	256,111,0,0,0,0,0,0 vs 256,169,132,84,157,0,4,12	doubling charges fails on dense conflicts
+b14	Merged inclusion exclusion	distinct intersections with equality oracle	exact	256,169,132,84,157,0,4,12 vs 256,169,132,84,157,0,4,12	full incidence and exponential terms
+b15	Minimum companion counts	least occupancy during each hit	bound	256,160,108,0,149,0,0,0 vs 256,169,132,84,157,0,4,12	singletons force full charges
+b16	Weighted event cover	frequencies of nonempty hit patterns	bound	256,160,108,0,149,0,0,0 vs 256,169,132,84,157,0,4,12	requires support oracle
+b17	Parity compression	support and parity check distribution	exact	256,169,132,84,157,0,4,12 vs 256,169,132,84,157,0,4,12	zero separation needs all possible patterns
+b18	Signed pair prices	support and pair counts	bound	256,169,132,68,157,0,0,0 vs 256,169,132,84,157,0,4,12	unseen patterns invalidate constraints
+b19	Circular runs	adjacent pairs and all-hit count	bound	256,169,0,0,148,0,0,0 vs 256,169,132,84,157,0,4,12	separated runs overcount
+b20	Independent predecessor products	supports and site counts	bound	256,169,0,0,148,0,0,0 vs 256,169,132,84,157,0,4,12	needs disjoint signs
+b21	Projected violation cylinders	prefix values and residual row norms	bound	256,64,0,0,0,0,0,0 vs 256,169,132,84,157,0,4,12	existential projection loses dense rows
+b22	Harris predecessor discount	one-sided marginals and signs	bound	256,168,0,0,149,0,0,0 vs 256,169,132,84,157,0,4,12	few compatible predecessors
+c01	Even moment minimum	moments through order 16	bound	pass 256,0,0,0,16,0,0,0 gap 542 excess 4728	power tails discard atom spacing
+c02	Squared response Cantelli	second and fourth moments	bound	pass 256,0,0,0,0,0,0,0 gap 558 excess 6079	vacuous near one standard deviation
+c03	Christoffel atom sum	quadratic kernel in squared response	bound	pass 256,0,20,0,0,0,0,0 gap 538 excess 6676	separate atom optima need not coexist
+c04	Discrete polynomial dual	degree six in squared response	bound	pass 256,160,108,0,123,0,0,0 gap 167 excess 1174	one LP per lattice and moment profile
+c05	Subgaussian comparison	variance and rational exponential envelope	bound	pass 256,0,0,0,0,0,0,0 gap 558 excess 7146	forgets finite support shape
+c06	Symmetric exponential	product cosh transform	bound	pass 256,0,0,0,0,0,0,0 gap 558 excess 6545	large overshoot price at extreme atoms
+c07	Tilted modal bound	modal caps of equal weight subgroups	bound	pass 256,0,76,0,0,0,0,0 gap 482 excess 6601	many small subgroups weaken the cap
+c08	Tilted Cantelli	first two tilted cumulants	bound	pass 256,0,0,0,0,0,0,0 gap 558 excess 6478	tilted variance can obscure overshoot
+c09	One cosine barrier	product characteristic function	bound	pass 256,0,16,0,0,0,0,0 gap 542 excess 4562	frequency limited by full support width
+c10	Tilted cyclic sieve	seven weighted residue classes	bound	pass 256,160,32,0,100,0,0,0 gap 266 excess 4244	low scores alias into the upper tail
+c11	Majorized hinge	total and peak weight	bound	pass 256,0,68,0,0,0,0,0 gap 490 excess 4163	extreme weight list increases convex costs
+c12	Third power comparison	variance matched lazy jumps	bound	pass 256,0,0,0,23,0,0,0 gap 535 excess 5736	large peak weight creates rare large jumps
+c13	Two weight classes	ordered weights and binomial CDF	bound	pass 256,160,108,0,145,0,0,0 gap 145 excess 1383	coarsening cheap flips overcounts
+c14	Hamming layer moments	finite population variance	bound	pass 256,160,108,0,0,0,0,0 gap 290 excess 2492	within layer skew is free
+c15	Distinct unit draws	factorial moments of matched weight	bound	pass 256,0,0,0,0,0,0,0 gap 558 excess 5683	long rows need high order draws
+c16	Repeated unit vote	ten conditional Bernoulli trials	bound	pass 256,0,0,0,0,0,0,0 gap 558 excess 4662	vote noise smooths the cut
+c17	Equal block smoothing	one binomial group and residual variance	bound	pass 256,0,108,0,0,0,0,0 gap 450 excess 4574	small modes leave large residuals
+c18	Common weight perturbation	binomial center and residual second moment	bound	pass 256,64,108,0,0,0,0,0 gap 386 excess 4221	centering and error can be dependent
+c19	Independent copy gap	difference moments and reverse squared Cantelli	bound	pass 256,0,0,0,0,0,0,0 gap 558 excess 10969	lower tail divisor small
+c20	Central power deficit	bounded support and even moments	bound	pass 256,0,20,0,0,0,0,0 gap 538 excess 3604	full width dilutes central concentration
+c21	Total energy polynomial	Gram matrix and four energy moments	bound	pass 256,4,77,26,0,0,0,0 gap 451	small total energy is too restrictive
+c22	Common shift envelope	equal columns shared by every row	bound	pass 256,0,120,48,0,0,0,0 gap 390	may lack any common column
+d01	Joint response distribution	all column increments	exact	passes=256,169,132,84,157,0,4,12 peak images=1,144,25,60,256,256,256,120	injective images need a state per prefix
+d02	Binomial orbit sums	equal columns up to sign	exact	passes=256,169,132,84,157,0,4,12 orbit nodes=1,157,31,79,337,189,205,67	distinct directions leave only singleton orbits
+d03	Suffix spectrum automaton	reachable sums per remaining row	exact	passes=256,169,132,84,157,0,4,12 memo entries=9,43,65,111,163,143,188,106	distinct tuples of accepted suffix spectra can double per step
+d04	Interval branching	remaining absolute sums	exact	passes=256,169,132,84,157,0,4,12 calls=1,139,367,375,353,143,195,167	mixed boxes may reach singletons
+d05	Cardinality layers	ordered extremes at fixed weight	exact	passes=256,169,132,84,157,0,4,12 calls=9,271,367,327,413,251,267,239	mixed layers split to leaves
+d06	Relative sign partition	two column sum or difference	exact	passes=256,169,132,84,157,0,4,12 calls=1,243,343,415,349,511,509,499	relative signs can stay unresolved
+d07	Dynamic component product	incidence after retiring safe rows	exact	passes=256,169,132,84,157,0,4,12 calls=1,27,367,375,349,143,195,167	dense active rows keep signs coupled
+d08	Threshold bitmap join	sorted right half projections	exact	passes=256,169,132,84,157,0,4,12 mask intersections=256,256,256,256,256,179,214,224	each bitmap has one bit per right half assignment
+d09	Product of two spatial trees	extrema of paired half clouds	exact	passes=256,169,132,84,157,0,4,12 rectangle checks=1,217,231,307,315,199,197,207	thin diagonal pass sets may force singleton rectangles
+d10	Rank compression over F257	outer products of half value classes	exact	passes=256,169,132,84,157,0,4,12 peak product width=1,12,45,55,108,225,180,60	rank can saturate the half cube and stock counts need more moduli
+d11	Disjoint cube subtraction	minimal forbidden literal sets	exact	passes=256,169,132,84,157,0,4,12 peak live cubes=1,25,96,76,83,37,25,12	success set can fragment into exponentially many cubes
+d12	Signed intersection table	coalesced literal conjunctions	exact	passes=256,169,132,84,157,0,4,12 peak nonzero coefficients=1,9,173,329,66,1133,1095,183	up to three states per sign even before integer weights
+d13	Residual clause cache	forbidden literals and unit propagation	exact	passes=256,169,132,84,157,0,4,12 cached formulas=1,29,68,93,101,67,72,25	even one row can have exponentially many minimal clauses
+d14	Reduced binary decision diagrams	shared Boolean cofactors	exact	passes=256,169,132,84,157,0,4,12 interned nodes=0,30,74,159,285,495,606,162	intermediate conjunction diagrams can dominate final size
+d15	Bit sliced ripple carry	nonnegative increments and sign planes	exact	passes=256,169,132,84,157,0,4,12 plane additions=0,160,896,896,712,824,848,880	each plane still contains two to the sign count bits
+d16	Walsh character convolution	sign products with XOR multiplication	exact	passes=256,169,132,84,157,0,4,12 term pairs=16,3856,139392,237696,467470,526049,702860,28096	dense spectra need four to the sign count products per site
+d17	Idempotent monomial product	zero one monomials with union multiplication	exact	passes=256,169,132,84,157,0,4,12 term pairs=16,2954,831720,782347,63283,210380,241763,82174	large signed coefficients survive despite a small final count
+d18	Lexicographic interval merge	ordered runs of passing signs per row	exact	passes=256,169,132,84,157,0,4,12 peak runs=1,27,67,65,57,77,63,86	a constraint on the last sign alternates across the whole cube
+d19	Bucket elimination	local factors for forbidden literals	exact	passes=256,169,132,84,157,0,4,12 peak output table=1,8,128,128,128,128,128,128	eliminating a sign can couple all its neighbors
+d20	Quadratic Boolean character sum	algebraic normal form of admission	exact	passes=256,169,132,84,157,0,4,12 character calls=1,46,67,117,111,1,41,64	expansion and high degree branching can both be exponential
+d21	Residual symmetry quotient	oriented constraints up to row and sign permutations	exact	passes=256,169,132,84,157,0,4,12 orbit keys=1,30,34,46,116,60,71,70	generic active systems lack nontrivial symmetries
+d22	Parity consequences of narrow rows	modulo four after dividing row gcd	exact	passes=256,169,132,84,157,0,4,12 branch calls=1,83,247,231,229,135,163,103	multiple residues usually persist until late
+e01	Walsh residual norm	quadratic coefficients and block sizes	bound	256/256,164/169,108/132,55/84,136/157,0/0,0/4,0/12	two group spectra through degree two
+e02	Walsh tail rearrangement	unlabelled high coefficients and labelled low ones	bound	256/256,167/169,113/132,65/84,136/157,0/0,0/4,0/12	full tail histograms
+e03	Positive Gram pivots	degree four sign moments	bound	37/256,29/169,22/132,5/84,35/157,0/0,0/4,0/12	few dimensions yield few certified atoms
+e04	Quadratic Walsh minorant	G constraints and degree two F moments	bound	256/256,156/169,82/132,68/84,25/157,0/0,2/4,12/12	separate a quadratic over every failed G sign
+e05	Half sign transport	F and both half margins of G	bound	256/256,162/169,108/132,44/84,150/157,0/0,0/4,0/12	exponential half tables
+e06	Greedy parity conditioning	three sequential binary parity cuts	bound	256/256,160/169,108/132,56/84,150/157,0/0,0/4,0/12	conditional counts for many parities
+e07	Exposure martingale	signed child differentials by depth	bound	256/256,169/169,19/132,0/84,106/157,0/0,0/4,0/12	prefix count variation at each depth
+e08	Cyclic orbit mixing	orbit counts and rotation defects	bound	256/256,105/169,57/132,84/84,100/157,0/0,0/4,0/12	rotation invariance rarely exact
+e09	Antipodal transfer	reflected overlap and doubly split pairs	bound	256/256,167/169,132/132,84/84,155/157,0/0,2/4,12/12	reflected overlap may equal original problem
+e10	Cube edge identity	one flip cross counts and directional changes	bound	256/256,169/169,78/132,25/84,137/157,0/0,0/4,0/12	off diagonal overlaps
+e11	Boolean polynomial distance	two algebraic normal forms	bound	256/256,1/169,4/132,8/84,1/157,0/0,2/4,4/12	union convolution and high degree
+e12	Modular spectral contraction	Walsh coefficients modulo seven	bound	4/256,1/169,6/132,0/84,3/157,0/0,4/4,5/12	at most six certified atoms
+e13	Sorted density inversion	energy weight histogram and weighted margins	bound	256/256,163/169,128/132,78/84,145/157,0/0,0/4,0/12	weighted group counts
+e14	Density second moment	squared weights and weighted margins	bound	256/256,124/169,105/132,64/84,100/157,0/0,0/4,0/12	concentrated density loses mass
+e15	Binary divergence inversion	weight entropy and weighted margins	bound	256/256,158/169,113/132,60/84,141/157,0/0,0/4,0/12	large entropy cost for rare favorable signs
+e16	Hamming collision minorant	six cross levels of nonconstant signs	bound	0/256,0/169,0/132,0/84,0/157,0/0,0/4,7/12	degree six still lacks fine distance resolution
+e17	Even parity quadrature	half cube joint pass and individual influences	bound	256/256,154/169,0/132,0/84,98/157,0/0,0/4,0/12	half cube still exponential
+e18	Exchangeable profile assignment	F and G row profiles grouped by size	bound	256/256,169/169,132/132,68/84,156/157,0/0,1/4,2/12	full rows and exponential assignment
+e19	Monotone linear correction	negative edge existence and linear coefficients	bound	256/256,169/169,0/132,0/84,0/157,0/0,0/4,0/12	large price for any negative edge
+e20	Quadratic threshold selector	block Walsh predictor and its two cross counts	bound	256/256,169/169,132/132,84/84,154/157,0/0,0/4,0/12	need actual predictor errors
+e21	Positive block association	two block means	refuted	256/256,169/169,130/132,73/84,160/157,2/0,3/4,3/12	counterexample to positive correlation
+e22	Gram preserving rotation	same response Gram matrix under two Hadamard blocks	refuted	256/256,172/169,64/132,50/84,179/157,0/0,1/4,10/12	covariance fails to identify the law
+f01	L2 tap multiplicity orbits	whole signed raw tap classes	exact	states of 256 1,60,144,256,256,256,256,256	Generic columns leave all sign combinations
+f02	Affine L2 residue rank	tap halves mod two	exact	rank mod 8 0,0,5,7,8,8,7,8	Divisibility changes with input and support
+f03	Quadratic carry lift	binary cross terms of L2 taps	exact	low words 1,1,120,256,256,256,256,256	Many quadratic constraints remain
+f04	Range and stride lift	L2 pass interval and grid stride	exact	nonzero highs recovered 0,112,14,0,20,18,13,25	Stock range permits multiple lifts
+f05	Antipodal digit transport	half of raw outcomes and two carries	exact	corrections of 128 0,0,45,90,124,118,122,126	Recheck the asymmetric pass interval
+f06	Packing carry correction	odd pairs in three planes	exact	noncommuting histories 0,31,147,244,241,230,246,32	Packed raw alone loses carries
+f07	Condition on common taps	two odd sites of a raw source	exact	max shared bits 0,8,3,6,7,8,8,8	Dense pairs can share every sign
+f08	Independent middle digit	low and middle law after passage	refuted	dependent sites of 16 0,0,16,16,16,16,16,16	Same raw scalar supplies both planes
+f09	Product odd pair energy	two packed square means	refuted	biased pairs of 12 0,8,7,5,8,8,10,10	Cross term vanishes only in total energy
+f10	Drop the high contribution	unclipped sum of site prices	refuted	undercharges 0,17,3,0,10,9,7,8	Rare carries can increase the price
+f11	Discard earlier letters	clipped site sum with zero offset	refuted	undercharges 0,44,8,38,6,8,0,0	Offsets share the setup
+f12	Folded site histograms	unordered packed magnitudes per site	bound	bill 0,17152,36864,64000,62720,60928,64000,8192 total 313856 vs 60952	Overlapping failures pay repeatedly
+f13	Exceptional carry set	high digit indicator and remaining planes	bound	bill 0,17152,36864,64000,62720,60928,64000,8192 total 313856 vs 60952	Pays one on any nonzero high
+f14	Reserve carry margin	packed high displacement and lower digits	bound	bill 0,17152,36864,64000,62720,60928,64000,8192 total 313856 vs 60952	Local worst shifts omit cancellation
+f15	Unsigned packing envelope	absolute odd pair sums and other letters	bound	bill 0,50944,65536,65536,62720,60928,64000,8192 total 377856 vs 60952	One large site voids the certificate
+f16	Unknown offset assignment	multiset of setup columns	bound	bill 0,31488,36864,64000,62720,60928,64000,8192 total 328192 vs 60952	Requires every column pairing cost
+f17	Odd orientation elimination	unordered odd packed pairs by source	bound	bill 0,24320,38912,65536,62720,60928,64000,8192 total 324608 vs 60952	Independent site maxima lose orientation consistency
+f18	Coincident packed inequalities	folded signed row classes	bound	bill 0,17152,36864,64000,62720,60928,64000,8192 total 313856 vs 60952	Distinct large rows rarely coincide
+f19	Weighted source energy	raw digit squares with packing weights	bound	bill 0,57088,65536,65536,62720,60928,64000,8192 total 384000 vs 60952	Column energy overstates each site
+f20	Low sufficiency test	low words and enumerated deficits	refuted	ambiguous words 0,1,0,0,0,0,0,0	Passing prefixes with equal residues can differ
+f21	Total extension past L2	digit law on all L2 proposals	bound	bill 0,25600,36864,64000,65536,65536,65536,65536 total 388608 vs 60952	Pays for proposals with zero fresh mass
+f22	Optimal integer column budgets	separate physical column histograms	bound	bill 0,55296,65536,65536,62720,60928,64000,8192 total 382208 vs 60952	No slack transfer between columns
+g01	Independent block miss	40 joint misses	bound	fresh 0.17280426/0.11625671 selected 0.25749120/0.18866018	must integrate 40 fresh trials on one output
+g02	Distinct coupon avoidance	40 distinct attempts	bound	fresh 0.16414814/0.11625671 selected 0.24677147/0.18866018	correction shrinks as the attempt set grows
+g03	Bernstein stop loss	0 through 3 hits among 128	bound	fresh 0.13754030/0.11625671 selected 0.21505737/0.18866018	needs low counts across 128 probes sharing one output
+g04	Isolated pair rebate	40 misses and a specific pair with 62 misses	bound	fresh 0.14650286/0.11625671 selected 0.22591321/0.18866018	needs a lower bound on a mixed event
+g05	Squared affine filter	miss moments 24 through 26	bound	fresh 0.16655163/0.11625671 selected 0.25041671/0.18866018	signed cancellation between moments
+g06	Chebyshev interval filter	moments through 10	bound	fresh 0.16567896/0.11625671 selected 0.24875939/0.18866018	oscillations persist at high admission
+g07	Fejer kernel	ten cosine moments	bound	fresh 0.16301893/0.11625671 selected 0.24557400/0.18866018	side lobes leak at ordinary p
+g08	Uniform jitter	truncated second moments at two cutoffs	bound	fresh 0.11651993/0.11625671 selected 0.18899837/0.18866018	needs local history mass near the kink
+g09	Finite geometric reciprocal	reciprocal of 13 powers	bound	fresh 0.11913562/0.11625671 selected 0.19227379/0.18866018	requires a nonlinear expectation near zero
+g10	Rational sign filter	rational function of signed deficit	bound	fresh 5.73480007/0.11625671 selected 5.90879216/0.18866018	leakage grows at large negative deficits
+g11	Layer sum	16 strict threshold masses	bound	fresh 0.11868286/0.11625671 selected 0.19224323/0.18866018	coarse tests overcharge low admissions
+g12	Tangent to a high moment	96 joint misses	bound	fresh 0.16863550/0.11625671 selected 0.27563307/0.18866018	pays more than one on zero admissions
+g13	Variance relaxation	conditional binomial variance	bound	fresh 0.15291154/0.11625671 selected 0.23124418/0.18866018	square root retains a positive floor
+g14	Grid majorant	18 Chebyshev moments	bound	fresh 0.14141480/0.11625671 selected 0.22545429/0.18866018	grid certificate requires new nodes or interval proof
+g15	Newton inversion	all factorial moments of the pass count	exact	fresh 0.11625671/0.11625671 selected 0.18866018/0.18866018	degree grows with the attempt space
+g16	Retry exhaustion alone	4096 joint misses	refuted	fresh 0.03613282/0.11625671 selected 0.06830292/0.18866018 under 333/1756	omits the cap loss on small positive admissions
+g17	Antipodal stratification	full and split sign pairs	bound	fresh 0.12285911/0.11625671 selected 0.19629907/0.18866018	needs the joint pair-count distribution
+g18	Cyclic probe avoidance	length 40 empty runs	bound	fresh 0.22669983/0.11625671 selected 0.31976257/0.18866018	clustering hurts the cyclic order
+g19	Adaptive expansion	32 exact signs then a scaled subsample	bound	fresh 0.18918610/0.11625671 selected 0.27859135/0.18866018	needs a conditional unbiased second stage
+g20	Seventh witness stopping	ordered passes through the cutoff	exact	fresh 0.11625671/0.11625671 selected 0.18866018/0.18866018 probes 193056/449536	worst case inspects every attempt
+g21	Occupied bins	nonempty groups of 16	bound	fresh 0.17201233/0.11625671 selected 0.25907252/0.18866018	needs enough distinct occupied bins
+g22	Residue certificate	parities of singles, pairs and quartets	bound	fresh 0.53996277/0.11625671 selected 0.63724962/0.18866018	aliases large counts into the charged region
+h01	Pooled acceptance	global fresh charge and mean admission	refuted	selected 0.13558870 vs 0.18866018	retries keep the same setup
+h02	Conditional sign independence	setup means of admission and extended cost	diagnostic	selected 0.18930054 vs 0.18866018	undercharges setups 7
+h03	Uniform density ceiling	minimum positive admission and fresh charge	bound	selected 0.93005371 vs 0.18866018	one rare low admission dominates
+h04	Excess above density cutoff	fresh charge and setup admission distribution	bound	selected 0.24052340 vs 0.18866018 cutoff 256/223	requires small excess on all low admission histories
+h05	Cubic likelihood moment	third density moment under fresh passes	bound	selected 0.49459589 vs 0.18866018	inverse square admission tail
+h06	Centered density covariance	second density and cost moments on passes	bound	selected 0.36774853 vs 0.18866018	needs a fresh second cost moment
+h07	Square root density distance	fresh charge and Hellinger radius	bound	selected 0.32632016 vs 0.18866018	additive distance overwhelms rare events
+h08	Complement via reciprocal density	mixed admission and fresh clean mass	bound	selected 0.22624315 vs 0.18866018	near equality required on the complement
+h09	Two proposals then unit debt	one shared setup and two fresh attempts	bound	selected 0.22761595 vs 0.18866018	residual second rejection moment
+h10	Reciprocal chord	admission floor and one mixed charge moment	bound	selected 0.21754932 vs 0.18866018	needs a positive floor or a separate exception cost
+h11	Feasible setup matching	unordered admissions and fresh charges with cost at most admission	bound	selected 0.19163628 vs 0.18866018	permutation uncertainty loses actual dependence
+h12	Finite spectrum interpolation	mixed rejection moments through degree 5	exact	selected 0.18866018 vs 0.18866018	degree grows with admission support
+h13	Signed sum convolution	raw L2 output counts and one cost per distinct output	exact	fresh 0.11625671 vs 0.11625671 states 1,60,120,256,256,256,256,256	raw outputs may all differ
+h14	Certified sign prefixes	fresh charge and universally passing cylinders	bound	selected 0.26819513 vs 0.18866018	remaining signs can erase the admission floor
+h15	L2 block rejection cover	four block marginals and fresh charge per setup	bound	selected 0.24125202 vs 0.18866018	many blocks make the cover vacuous
+h16	Additive setup and sign projection	row and column means plus interaction norms	bound	fresh 0.17756026 vs 0.11625671	interaction norms need joint second moments
+h17	Sign flip covariance	per-bit flip energies of admission and cost	bound	fresh 0.30717488 vs 0.11625671	many influential signs
+h18	Worst accepted ranks	cost histogram and passing count by setup	bound	fresh 0.13633728 vs 0.11625671	requires cost quantiles including rejects
+h19	Antipodal midpoint	even admission part and maximal odd cost	bound	fresh 0.12757874 vs 0.11625671	asymmetric cutoffs create unmatched signs
+h20	Two-site inclusion exclusion	cost-weighted single and paired L2 rejections	bound	fresh 0.24969482 vs 0.11625671	higher intersections can be large
+h21	Weighted rejection second moment	two moments of L2 rejection multiplicity under cost	bound	fresh 0.13168848 vs 0.11625671	weak for variable multiplicity
+h22	Independent block normalization	four marginal L2 block pass probabilities	diagnostic	selected 0.20082364 vs 0.18866018 wrong admissions 4/8	shared signs violate the product identity
+i01	Fresh cost independence	m and fresh cost mean	refuted	joint 0.472129378 vs 0.474522974, 699 histories under	passing masks select specific residues
+i02	Residue progression	m and gcd of signed coefficients	bound	joint 0.875000000 vs 0.474522974	wide slabs cover all residues
+i03	Unconditional residue capacities	m and cyclic residue convolution	bound	joint 0.817358900 vs 0.474522974	small pass sets may take all expensive atoms
+i04	Admission covariance	m and fresh cost variance	bound	joint 0.835269034 vs 0.474522974	uncontrolled correlation when p is small
+i05	Geometric mean of powers	m and fresh exponential cost sum	bound	joint 0.846754515 vs 0.474522974	high residues dominate before filtering
+i06	Cyclic prefix discrepancy	m and pass boundary in sign order	bound	joint 0.860318345 vs 0.474522974	many disjoint runs and long prefix table
+i07	Affine sign majorant	accepted sign means and uniform residual cap	bound	joint 0.835803712 vs 0.474522974	sawtooth jumps give large residuals
+i08	Opposite continuation pairs	double admissions under negation	bound	joint 0.840863479 vs 0.474522974	asymmetric slabs leave singles
+i09	Conditional residue collisions	m and equal-cost pair count	bound	joint 0.900514172 vs 0.474522974	pair law of accepted masks required
+i10	Marginal overflow cuts	two accepted site histograms	bound	joint 0.647780516 vs 0.474522974	needs joint information with every gate
+i11	Product witness for overflow	accepted site means and product	bound	joint 0.785335597 vs 0.474522974	values near the cut expose little overflow
+i12	Residue sum congruence	accepted sign sums	bound	joint 0.928149312 vs 0.474522974	discount at most 16 per history
+i13	Quadratic residue majorant	accepted first two raw sum moments	bound	joint 0.958012778 vs 0.474522974	low degree misses wrap discontinuities
+i14	Signed threshold integration	accepted raw sum and crossing counts	exact	joint 0.474522974 vs 0.474522974	several extra cuts per gate system
+i15	Boolean moment inversion	accepted subset moments and cost coefficients	exact	joint 0.474522974 vs 0.474522974	exponential subset table
+i16	Split sign continuation rectangles	suffix acceptance classes and half sums	exact	joint 0.474522974 vs 0.474522974	exponentially many possible classes
+i17	Independent accepted sites	accepted site marginal product	refuted	joint 0.462277635 vs 0.474522974, 656 histories under	shared signs persist after filtering
+i18	Zero-cost leak refund	retained total and leaking zero-cost counts	bound	joint 0.528318132 vs 0.474522974	requires a certified cheap event on leaked mass
+i19	Credit-weighted convexity	retained total and two leak credit sums per setup	bound	joint 0.500060315 vs 0.474522974	mixed admission and credit still required
+i20	Two-gate denominator	accepted credit and two-site pass count	bound	joint 0.792437179 vs 0.474522974	two gates overstate full acceptance
+i21	Credit-weighted union	fresh credit against each gate failure	bound	joint 0.828400511 vs 0.474522974	overlap erases guaranteed credit
+i22	Capacity-corrected secants	retained total, two credit sums and leak sizes	bound	joint 0.494481557 vs 0.474522974	needs leakage size distribution
+j01	Independent group convolution	four clipped histograms	refuted	fresh 0.01134310 vs 0.11625671	shared histories induce dependence
+j02	Comonotone rearrangement	four clipped histograms	bound	fresh 0.19602966 vs 0.11625671	small counts can coincide
+j03	Cauchy on signed loss	clipped means and cross moments	bound	fresh 0.28037284 vs 0.11625671	large negative losses dominate variance
+j04	Multilinear corner envelope	mixed deficit product	bound	fresh 0.15028650 vs 0.11625671	interior mixed deficits still cost mass
+j05	Largest count and occupancy	maximum by occupied group count	bound	fresh 0.12869263 vs 0.11625671	loses multiplicity outside the largest group
+j06	Integer energy inversion	histogram of within-group squared counts	bound	fresh 0.12092590 vs 0.11625671	energy collisions obscure the sum
+j07	Coarse box chords	cell masses and first moments after dropping low bits	bound	fresh 0.12081909 vs 0.11625671	needs moments of jointly rounded sums
+j08	Capacitated path packing	three adjacent pair tables	bound	fresh 0.12759399 vs 0.11625671	needs exact consistent edge capacities for sharpness
+j09	Pairwise transport dual	six clipped pair tables	bound	fresh 0.12759399 vs 0.11625671	states grow exponentially in group count
+j10	Density ratio domination	two marginals and maximum likelihood ratio	bound	fresh 0.19851482 vs 0.11625671	rare concentrated atoms inflate the multiplier
+j11	Pearson interaction projection	two marginals and chi-square divergence	bound	fresh 0.13332503 vs 0.11625671	needs a uniform dependence estimate
+j12	Total variation correction	two marginals and absolute cell errors	bound	fresh 0.16588031 vs 0.11625671	cancellation requires both exact marginals
+j13	Conditional transport distance	sum of conditional CDF distances	bound	fresh 0.14679748 vs 0.11625671	charges displacements away from cutoff
+j14	Quadrant mixing	two marginals and maximum quadrant excess	bound	fresh 0.16330557 vs 0.11625671	worst discrepancy can lie off the cutoff
+j15	Diagonal extension	marginals and same-threshold coincidences	bound	fresh 0.18244934 vs 0.11625671	off-diagonal tails need tighter control
+j16	Covariance constrained coupling	two marginals and one mixed moment	bound	fresh 0.13203235 vs 0.11625671	the mixed moment needs both groups
+j17	Reciprocal overlap credit	first deficit and two mixed products	bound	fresh 0.16734094 vs 0.11625671	third order products can overprice overlap
+j18	Binary carry separation	coarse sums and two conditional bit totals	exact	fresh 0.11625671 vs 0.11625671	low bits still matter on the boundary
+j19	Opposite sign cancellation	half-loss means and four opposite tail counts	bound	fresh 0.12567139 vs 0.11625671	needs lower bounds on cancellations
+j20	Conditional mean deviation	row means and absolute deviations	bound	fresh 0.16466710 vs 0.11625671	spends deviations even without a cutoff crossing
+j21	Separate positive deficits	joint product of positive part losses	bound	fresh 0.12420845 vs 0.11625671	positive deficits can cancel
+j22	Mixed differences on the cutoff	thirteen cross-threshold counts	exact	fresh 0.11625671 vs 0.11625671	needs joint small-count tails on one history
