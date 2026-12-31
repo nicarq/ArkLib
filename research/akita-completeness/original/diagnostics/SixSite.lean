@@ -62,6 +62,41 @@ private theorem both (f : Coefficients) (r : Query) (A : OutputInvariant) (B : O
   change 1 - 40 * admission 3 x ≤ 1 - admission 3 x
   linarith only [(admission_bounds 3 x).1]
 
+private theorem clipped_lower {α : Type} [Fintype α] [Nonempty α]
+    (price energy miss : α → ℝ) (s : ℝ) (hs : 0 ≤ s)
+    (hE : 448 * (21.5 - 0.02 - 0.0084) ≤ mean energy)
+    (hm : mean miss ≤ 0.0047198061)
+    (h : ∀ a, s * (energy a - 28672 * miss a - 650) ≤ price a) :
+    s * (448 * (21.5 - 0.02 - 0.0084 - 64 * 0.0047198061) - 650) ≤ mean price := by
+  have u := mean_mono h
+  rw [mean_scale, mean_sub, mean_sub, mean_scale, mean_const] at u
+  exact le_trans (mul_le_mul_of_nonneg_left (by linarith only [hE,hm]) hs) u
+
+private theorem price_floor {α : Type} [Fintype α] [Nonempty α]
+    (good : α → Prop) (cost : α → ℝ) (b : ℝ) (hb : 0 ≤ b)
+    (hgood : (0.9999 : ℝ) ≤ mean (fun x => if good x then 1 else 0))
+    (hn : ∀ x, 0 ≤ cost x) (h : ∀ x, good x →
+      (488 / 512 * b / 10^9) *
+        (448 * (21.5 - 0.02 - 0.0084 - 64 * 0.0047198061) - 650) ≤ cost x) :
+    (29.6 ≤ b → 1 / 4096 < mean cost) ∧ (1054 ≤ b → 1 / 128 < mean cost) := by
+  let L := (488 / 512 * b / 10^9) * (448 * (21.5 - 0.02 - 0.0084 - 64 * 0.0047198061) - 650)
+  have hL : 0 ≤ L := mul_nonneg (by positivity) (by norm_num)
+  have u := mul_le_mul_of_nonneg_left hgood hL
+  have v : L * 0.9999 ≤ mean cost := by
+    refine le_trans u ?_
+    rw [← mean_scale]
+    refine mean_mono fun x => ?_
+    split
+    · rw [mul_one]
+      apply h x
+      assumption
+    · rw [mul_zero]
+      exact hn x
+  dsimp [L] at v
+  constructor <;> intro hmin <;> linarith only [v,hmin]
+
+#print axioms clipped_lower
+#print axioms price_floor
 #print axioms grouped
 #print axioms transfer
 #print axioms both
