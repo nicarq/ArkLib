@@ -45,7 +45,7 @@ less than 2⁻¹⁴⁹ and H=0.
 
 Even if the rule need only cover the entire grid of probabilities
 with denominator 2^(12·129), use u=51929/2097152 on that grid.
-For any t≥1/40 and any grid p≤t, the lower bound is at least
+For any 1/40≤t<1 and any grid p≤t, the lower bound is at least
 
     L(t) = (1−40u) ((1−t)/(1−u))^4096.
 

@@ -1,0 +1,48 @@
+team	catalog	mode	query	paper_ids_ranked	graph_snapshot
+start	arXiv	hybrid	sharp small ball probability Rademacher sums discrepancy convex sets	2611.17071,2608.29703,2611.13106,2104.10005,1206.4853	-
+start	IACR	denseon	honest prover completeness rejection sampling abort probabilities	2024/411,2022/1249,2024/815	-
+start	IACR	Graphify	Which proof systems analyze honest abort probability over many trials?	2024/265,2022/315,2022/1048	eb35bcb9a32a60e63f04334d13165b98e56f0b1ccc560a5e6c7896dcb0132ab2
+main	arXiv	hybrid	probability bounds random signs discrepancy number of good colorings	2104.07009,2308.01406,2610.08130,1401.3251	-
+main	arXiv	bm25	probability bounds random signs discrepancy number of good colorings	2104.07009,1401.3251,2608.00140,2610.08130	-
+main	IACR	denseon	Honest completeness in proof systems with rejection sampling and correlated challenge vectors	2026/2681,2026/3261,2025/2239	-
+main	IACR	Graphify	Honest completeness in proof systems with rejection sampling and correlated challenge vectors	2023/1932,2017/759,2019/642	eb35bcb9a32a60e63f04334d13165b98e56f0b1ccc560a5e6c7896dcb0132ab2
+a	arXiv	hybrid	counting low discrepancy signings partial coloring convex bodies	1909.03439,1206.4853,1203.5453,1409.2913	-
+a	arXiv	bm25	counting low discrepancy signings partial coloring convex bodies	1909.03439,1206.4853,1907.02145,math/0205127	-
+a	IACR	denseon	Which combinatorial covering methods estimate the size of a subset of a Boolean cube?	2020/1605,2026/2796,2026/3011	-
+a	IACR	Graphify	Which combinatorial covering methods estimate the size of a subset of a Boolean cube?	2026/3117,2025/2289,2026/3011	eb35bcb9a32a60e63f04334d13165b98e56f0b1ccc560a5e6c7896dcb0132ab2
+b	arXiv	hybrid	upper bounds union events spanning trees inclusion exclusion Bonferroni	2505.12243,1004.3416,1807.01762,1701.06208	-
+b	arXiv	bm25	upper bounds union events spanning trees inclusion exclusion Bonferroni	2505.12243,1004.3416,1807.01762,1712.06587	-
+b	IACR	denseon	How can partial event intersections certify a lower bound on the chance of no overflow in a family of dependent random variables?	2026/2820,2026/1771,2026/3423	-
+b	IACR	Graphify	How can partial event intersections certify a lower bound on the chance of no overflow in a family of dependent random variables?	2026/2007,2025/1884,2026/2190	eb35bcb9a32a60e63f04334d13165b98e56f0b1ccc560a5e6c7896dcb0132ab2
+c	arXiv	hybrid	Rademacher tail probabilities convex comparison	2106.02421,1602.07995,math/0605340,1007.2137	-
+c	arXiv	bm25	Rademacher tail probabilities convex comparison	2106.02421,1602.07995,1007.2137,math/0605340	-
+c	IACR	denseon	How to bound rejection probability for bounded sums of independent symmetric signs?	2026/2123,2022/1249,2008/365	-
+c	IACR	Graphify	How to bound rejection probability for bounded sums of independent symmetric signs?	2026/2123,2024/2052,2019/445	eb35bcb9a32a60e63f04334d13165b98e56f0b1ccc560a5e6c7896dcb0132ab2
+d	arXiv	hybrid	exact model counting decision diagrams pseudo boolean	2312.12341,1907.05000,2506.05232,2412.14485	-
+d	arXiv	bm25	exact model counting decision diagrams pseudo boolean	2312.12341,1907.05000,2506.05232,2211.04938	-
+d	IACR	denseon	Can exact weighted model counting use decision diagrams to compute probabilities of correlated events?	2026/3162,2017/244,2012/659	-
+d	IACR	Graphify	Can exact weighted model counting use decision diagrams to compute probabilities of correlated events?	2026/2125,2026/2217,2026/2552	eb35bcb9a32a60e63f04334d13165b98e56f0b1ccc560a5e6c7896dcb0132ab2
+e	arXiv	hybrid	Fourier concentration Boolean functions intersections halfspaces	1202.6680,0910.1862,1704.04855,0910.4224	-
+e	arXiv	bm25	Fourier concentration Boolean functions intersections halfspaces	2603.08700,1704.04855,1202.6680,2311.08575	-
+e	IACR	denseon	Which probability bounds use Fourier coefficients on the Boolean cube and bounded independence?	2026/2032,2002/021,2024/338	-
+e	IACR	Graphify	Which probability bounds use Fourier coefficients on the Boolean cube and bounded independence?	2026/3073,2025/2289,2024/338	eb35bcb9a32a60e63f04334d13165b98e56f0b1ccc560a5e6c7896dcb0132ab2
+f	arXiv	hybrid	dependence of carries balanced digits joint distribution	1503.08816,1710.09873,1309.5116,1209.1131	-
+f	arXiv	bm25	dependence of carries balanced digits joint distribution	1309.5116,1803.02178,1209.1131,2603.03110	-
+f	IACR	denseon	How do correlated carries affect a balanced digit decomposition of a random integer sum?	2011/245,2021/1161,2009/047	-
+f	IACR	Graphify	How do correlated carries affect a balanced digit decomposition of a random integer sum?	2021/1161,2026/2368,2026/1983	eb35bcb9a32a60e63f04334d13165b98e56f0b1ccc560a5e6c7896dcb0132ab2
+g	arXiv	hybrid	Bernstein polynomial approximation convex stop loss expectations binomial	2203.12895,1508.06933,2610.31546,1801.02247	-
+g	arXiv	bm25	Bernstein polynomial approximation convex stop loss expectations binomial	1701.05613,2306.02486,2203.12895,1902.10215	-
+g	IACR	denseon	How can polynomial approximations bound success probabilities for repeated independent Bernoulli draws?	2003/137,2026/2621,2009/047	-
+g	IACR	Graphify	How can polynomial approximations bound success probabilities for repeated independent Bernoulli draws?	2026/3051,2026/1983,2026/2621	eb35bcb9a32a60e63f04334d13165b98e56f0b1ccc560a5e6c7896dcb0132ab2
+h	arXiv	hybrid	distribution comparison rejection sampling statistical distance	2509.10325,2510.24537,2401.09696,1810.06758	-
+h	arXiv	bm25	distribution comparison rejection sampling statistical distance	2510.24537,2402.17096,2509.10325,1810.06758	-
+h	IACR	denseon	How can we bound the statistical distance of a distribution after rejection sampling?	2022/1249,2019/728,2017/480	-
+h	IACR	Graphify	How can we bound the statistical distance of a distribution after rejection sampling?	2022/1249,2021/1274,2011/537	eb35bcb9a32a60e63f04334d13165b98e56f0b1ccc560a5e6c7896dcb0132ab2
+i	arXiv	hybrid	conditional expectation sharp bounds partial information selection probability	1702.00014,2401.00090,2610.33278,2601.17160	-
+i	arXiv	bm25	conditional expectation sharp bounds partial information selection probability	1702.00014,2105.07167,1602.04577,2611.11307	-
+i	IACR	denseon	What probability bounds control the expected cost of rejection sampling conditional on acceptance?	2022/1249,2024/411,2026/979	-
+i	IACR	Graphify	What probability bounds control the expected cost of rejection sampling conditional on acceptance?	2024/1482,2026/2243,2020/1526	eb35bcb9a32a60e63f04334d13165b98e56f0b1ccc560a5e6c7896dcb0132ab2
+j	arXiv	hybrid	sharp bounds worst case expected shortfall dependence uncertainty marginal distributions moment constraints	2504.19953,1701.04167,2406.10648,2611.39372	-
+j	arXiv	bm25	sharp bounds worst case expected shortfall dependence uncertainty marginal distributions moment constraints	2504.19953,2504.19725,2607.00261,2010.14673	-
+j	IACR	denseon	Which probability bounds on joint events use marginal information without assuming independence?	2025/876,2008/365,2025/1236	-
+j	IACR	Graphify	Which probability bounds on joint events use marginal information without assuming independence?	2026/1071,2023/1478,2026/2616	eb35bcb9a32a60e63f04334d13165b98e56f0b1ccc560a5e6c7896dcb0132ab2

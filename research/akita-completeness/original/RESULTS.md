@@ -8,6 +8,17 @@ in [the comparison manifest](comparator.json) fix the experiment.
 
 ## Unrestricted L3 research
 
+The [broad comparison](diagnostics/breadth/README.md) tests 220
+candidates and controls in ten families. The [pass-only limit](diagnostics/breadth/probes.md)
+shows that a nonnegative price using at most 4096 independent binary
+observations and covering shortfall on the full attempt grid would
+require fresh history mass below 2⁻⁹⁶ through 3% admission. This
+is a restriction on that method. The [sign geometry](diagnostics/breadth/transfer.md)
+rules out short explicit lists of certain accepting sets on two
+actual outputs. [Joint-law comparisons](diagnostics/breadth/pairs.md)
+are exact on a reduced experiment only. No unrestricted bound below
+the existing ceiling or additional field of Retained.Estimates follows.
+
 A [written direct bound](diagnostics/direct_baseline.md) gives
 `exhaustion f r 3 ≤ 1 − (4294967197)^(−1310760)/40` for every f and r.
 It also bounds the reached cap-40 bill. The saving is **negligible**.

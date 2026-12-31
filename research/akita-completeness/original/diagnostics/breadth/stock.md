@@ -133,3 +133,51 @@ certify admission or the rare history probability.
 With the [environment](README.md) active, run `python3 -I -B stock.py` to rebuild both witnesses.
 Supplying a directory containing the two hashed fixtures at
 `0/third.i8` and `1/third.i8` skips fixture generation.
+
+## Additional split controls
+
+I also tried three deterministic split heuristics in a scratch build.
+They change only the partition, at every internal node on the dense
+fixture. Here is the complete substitution for the loop filling
+`buckets` in [overlap.cpp](overlap.cpp) for reproduction. In three
+separate builds replace `DISTANCE` by the indicated expression.
+Compile through [stock.py](stock.py) in a temporary copy of this
+directory, using only the dense case and reading the last output
+integer before the fixed-output assertion. No row in the 220 ledger
+counts these tuning runs.
+
+```cpp
+auto distance = [&](const Form* a, const Form* b) {
+    int value = 0;
+    for (int j : next) {
+        int x = (*a)[j], y = (*b)[j];
+        if (x != y) value += DISTANCE;
+    }
+    return value;
+};
+auto farthest = [&](const Form* a) {
+    int top = 0;
+    auto result = a;
+    for (auto row : rows) {
+        int d = distance(row,a);
+        if (d > top) {
+            result = row;
+            top = d;
+        }
+    }
+    return result;
+};
+auto a = farthest(rows.front());
+auto b = farthest(a);
+for (auto row : rows) buckets[distance(row,a)<distance(row,b)].push_back(row);
+```
+
+| Distance term when coefficients differ | Rotation sum |
+| --- | ---: |
+| `x*x+y*y` | 2.448821069 |
+| `(x-y)*(x-y)` | 2.525606835 |
+| `std::abs(x-y)` | 2.556255349 |
+
+With two unequal rows either rule gives the same two singletons.
+These sums remain vacuous and do not establish a floor for all
+possible partitions.

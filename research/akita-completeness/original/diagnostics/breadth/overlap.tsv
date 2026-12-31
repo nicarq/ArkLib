@@ -1,0 +1,25 @@
+mechanism	related_rows	earlier_examples	distinction
+Free subcubes	a01 d04 h14	survivors/14	Subset construction or upper pruning at L3 versus earlier prefix coverage
+Hamming geometry	a02 a04 e16	explorations/06 survivors/23	Inscribed neighborhoods versus bounding collisions at fixed distances
+Matched sign columns	a06 d02 f01	explorations/23 six/01	Exact multiplicity compressed at two different folds or one guaranteed orbit
+Component splitting	a12 d07	survivors/25	Local product or recursive independence after dropping safe rows
+Half-image rectangles	a13 d09 i16	explorations/15	Restricted union or recursive exact count on two different events
+Parity and signed transforms	a11 a18 d16 e17	explorations/01 explorations/02	Block parity maxima, absolute transforms, exact Fourier count and quadrature
+Intersection cancellation	b14 d12	explorations/39	Same inclusion-exclusion algebra on event sets and forbidden cubes
+Truncated intersections	b03 b04 b05 b06 b07 b08 h20	explorations/39	Pricing first hits, implication, disjointness and local cuts at different stages
+Association	b11 b22 e19	-	Different ways to obtain monotone bounds
+Product premise	b12 e21 f08 f09 h01 i01 i17 j01	survivors/25	Failures of independence or averaging across different variables are controls
+Even moments	c01 c02 c08 c14	explorations/04 survivors/28	Ordinary, tilted, squared and Hamming-conditioned
+Polynomial dual	c04 c21 e04 e16 g14	explorations/12 explorations/36 movements/39	Different observable and domain, same pointwise dual logic
+Tilting	c06 c07 c08 c10	explorations/18 explorations/35 six/07	Modal, cyclic or moment correction to exponential weighting
+Shared shifts	c22 f07	prefixes/03 six/04	Common sign conditioning in L3 and L2
+Sign reversal	e09 f05 g17 h19 i08	explorations/01 movements/04 planes/02	Paired incidence, carries, sampling, selection or continuation
+Density changes	e13 e14 e15 h03 h05 h06 h07 j10 j11	explorations/16 movements/42	Different distances or moments controlling different costs
+Martingale	e07 h17	explorations/08 survivors/20	Revealing or flipping earlier signs
+Carries	f03 f05 f06 f13 f14	explorations/03 explorations/33 movements/25 planes/02	Algebra, exact tie correction or a charge for exceptional carries
+Miss powers	g01 g12	-	Identical all-miss statistic with optimized multiplier
+Finite inversion	g15 h12 i15	-	Exact interpolation or inversion with different inputs
+Selection cuts	h03 h04 h09 h10	movements/50	Upper costs of truncated density or retries
+Continuation credit	i19 i22	-	One convex lower model with or without leakage capacities
+Joint coupling	j08 j09 j16	explorations/49	Edge flow, full pair dual and mixed moment constraints
+Tail integration	g11 i14 j22	explorations/32 survivors/22	One-variable layers, continuation and mixed differences
