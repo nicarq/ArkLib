@@ -1,2 +1,3 @@
 ts	phase	decision	why	evidence	result
 2026-12-31T05:04:15Z	plan	Ten distinct six-site methods in four research batches	The preceding note had only 256 samples for each fixed support	research/akita-completeness/original/diagnostics/six/methods.tsv	Target exact sign averages or certified ceilings, separately from averaging over setups.
+2026-12-31T05:09:56Z	test	integrate shared signs on the first and dense histories	All 930 signs must be counted together even when the middle cells share a row	research/akita-completeness/original/diagnostics/six/01.md	Batch 1 passed. First below .667235 over supports and signs including retries. Dense below .889 over signs only. Earlier averaging remains open.
