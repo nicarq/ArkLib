@@ -1,0 +1,11 @@
+id	method
+01	Dense exact counting by column types and grouped ±8 signs. Estimate and reduce state size for six actual sites. Give useful recipe and cost for full dense calculation.
+02	Regular trace low and middle Fourier decoupling. Seek uniform per-frequency or aggregate small bias bound for four periodic forms in each shifted group, using rows and rotations.
+03	Two high digits by raw second and fourth moments and cost curvature. Price their correction without conditioning on lows. Test using actual first trace norms.
+04	Pair low sites on the actual 930 signs. Bound middle pair dependence by small Fourier box with checked remainder. Contrast actual Gram and marginal estimates.
+05	Negative dependence and pairing within columns. Optimize fixed weight-preserving shifts for general and degenerate arrays via early-data-only criterion.
+06	Affine degeneracy. Exploit exact duplicates and signed rotations to reduce dimension without discarding tied columns. Seek rigorous universal handling of deficient channels.
+07	Conditional high moments using exponential tilting jointly with periodic low and middle tests in the same six-site tuple. Bound cost of large coefficients.
+08	Computational obstruction. Give a rigorous lower certificate or gap for six-site averaged prices on a reachable high-charge earlier history without assuming sign independence across outputs.
+09	Use a different convex cost majorant or subpartition to improve downstream shortfall sensitivity. Quantify against the unrestricted total budget and prior, no policy changes.
+10	Average a six-site comparison under actual earlier folds by convex bounds on Gram and residue profile counts. Identify a provable rank-free step across setups.
