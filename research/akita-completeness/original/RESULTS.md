@@ -8,7 +8,21 @@ in [the comparison manifest](comparator.json) fix the experiment.
 
 ## Unrestricted L3 research
 
-The [50-method ledger](diagnostics/explorations/README.md) identifies the remaining sufficient estimate. After the [score tests](diagnostics/sign_score.md) and [iterated exclusions](diagnostics/explorations/core.md), the expected number of surviving charged edges must be at most 4056/2¹⁵⁰ on the original prior. This estimate remains open. The projection and moment obstructions concern particular proof methods. Neither establishes an honest-prover failure.
+The graph argument has **two open L3 estimates**. Its [accounting](diagnostics/band_fit.md)
+retains [equation (33)](diagnostics/mask_bands.md) throughout, even when (45)
+is replaced by a count of surviving edges. Both bounds must hold for every
+fixed input and query on the original measure.
+
+| Quantity | Required estimate |
+| --- | --- |
+| Charged edges after the current exclusions | E[M] ≤ 4054/2¹⁵⁰ |
+| Residual cost, including histories without a certificate | E[q₀] < 2.45/2¹³⁶ − 1/2¹⁶⁰ − 1/2¹³⁸ |
+
+The counts K and M below concern the first row only. The second row cannot
+be dropped when restricting which edges to charge. Neither row is an
+estimate of the probability of exhausting the original L3 proposals.
+
+The [50-method ledger](diagnostics/explorations/README.md) tracks the edge estimate. After the [score tests](diagnostics/sign_score.md) and [iterated exclusions](diagnostics/explorations/core.md), the expected number of surviving charged edges must be at most 4056/2¹⁵⁰ on the original prior. This estimate remains open. The projection and moment obstructions concern particular proof methods. Neither establishes an honest-prover failure.
 
 The [next 50 investigations](diagnostics/survivors/README.md) concern that same count K. The [earlier grid and support bounds](diagnostics/survivor_load.md) cost less than 2/2¹⁵⁰ in its expectation. They leave a sufficient target of 4054/2¹⁵⁰ on the original good submeasure. At every rank the remaining calculation must keep uncovered columns and sign movements that pass the new bounds. This last estimate is open.
 
