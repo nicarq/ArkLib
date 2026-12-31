@@ -95,6 +95,35 @@ private theorem price_floor {α : Type} [Fintype α] [Nonempty α]
   dsimp [L] at v
   constructor <;> intro hmin <;> linarith only [v,hmin]
 
+private def charge (U : OutputTest) : OutputTest :=
+  fun u p x => min 1 (max 0 (40 * U u p x - 39))
+
+private theorem fresh_mono {g j : OutputTest} (r : Query) (n : ℕ)
+    (h : ∀ u p x, g u p x ≤ j u p x) (u : Tape) (p : Points) (x : Vector) :
+    freshStep r n g u p x ≤ freshStep r n j u p x := by
+  refine mean_mono fun a => ?_
+  cases trial x a with
+  | none => simp only [paid,le_refl]
+  | some m => exact h _ _ _
+
+private theorem at_output (f : Coefficients) (r : Query) (A : OutputInvariant)
+    (U : OutputTest) (cert : ∀ u p x, 1 - admission 3 x ≤ U u p x)
+    (cost : firstThree f r (charge U) ≤ 2.5792 / 2^136) :
+    firstThree f r shortfall ≤ 2.5792 / 2^136 ∧
+    law (standard A) f r 3 (bill (standard A) 3) ≤ 2.6 / 2^136 + 1 / 2^149 := by
+  have h (u p x) : shortfall u p x ≤ charge U u p x := by
+    unfold shortfall deficit charge
+    refine le_min (max_le zero_le_one ?_) (max_le_max le_rfl ?_)
+    · linarith only [(admission_bounds 3 x).1]
+    · linarith only [cert u p x]
+  have hs : firstThree f r shortfall ≤ 2.5792 / 2^136 := by
+    refine le_trans ?_ cost
+    rw [fresh_integral, fresh_integral]
+    exact mean_mono fun u => mean_mono fun p =>
+      fresh_mono r 0 (fresh_mono r 1 (fresh_mono r 2 h)) u p (native f)
+  exact ⟨hs, third_bound f r A hs⟩
+
+#print axioms at_output
 #print axioms clipped_lower
 #print axioms price_floor
 #print axioms grouped

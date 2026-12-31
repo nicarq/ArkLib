@@ -21,9 +21,20 @@ has been proved by this route.
 On one [fixed earlier history](diagnostics/direct_baseline.md#why-the-maximum-low-charge-stops-working),
 replacing both low cells by their maxima gives a price of at least one
 on more than .992 of fresh L2 trials that also pass. This is a limitation
-of the estimate. A diagnostic keeping one site in each of the six
-response cells gives lower sampled costs. Its unrestricted expectation
-under the shared setup is unknown.
+of the estimate. The [six-site calculation](diagnostics/six/README.md)
+now averages all L2 supports and shared signs on two earlier histories.
+For arbitrary requests [the donor count](diagnostics/six/donors.md)
+bounds low energy fluctuations and middle frequencies on covered
+sources outside earlier mass below 2⁻¹⁵⁵. Coverage remains incomplete.
+
+A [rank-one request](diagnostics/six/floor.md) gives a lower bound above
+2⁻¹² on the expectation of the clipped one-trial direct price and above
+2⁻⁷ on that of the convex six-site price. These are costs of charging
+the entire price. Neither provides a lower bound on actual failure. The open
+[per-output calculation](diagnostics/six/README.md#which-expectation-to-prove-next)
+applies the cap-40 shortfall to each realized price before averaging.
+The [Lean implication](diagnostics/SixSite.lean) to the unchanged
+third field is conditional. No field has been discharged.
 
 The graph argument has **two open L3 estimates**. Its [accounting](diagnostics/band_fit.md)
 retains [equation (33)](diagnostics/mask_bands.md) throughout, even when (45)
