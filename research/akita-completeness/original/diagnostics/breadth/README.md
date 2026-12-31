@@ -1,6 +1,6 @@
 # Broad comparison of L3 completeness arguments
 
-**Unrestricted L3 remains open.** Ten researchers tested 220 candidate
+**Unrestricted L3 remains open.** Ten research agents tested 220 candidate
 arguments, algorithms and controls in four batches of 3, 3, 3 and 1.
 [The ledger](ledger.tsv) records the statistic, result and outstanding
 obligation. The [experiment design](design.md) fixes the two reduced
