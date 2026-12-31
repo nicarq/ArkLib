@@ -86,16 +86,17 @@ private theorem setup_mass : mass good = ((modulus : ℝ)⁻¹)^1179688 := by
 
 private def reject : OutputTest := fun _ _ x => 1 - admission 3 x
 
-private theorem transfer_at (f : Coefficients) (r : Query) (cost save : ℝ)
+private theorem transfer_at (f : Coefficients) (r : Query) (region : Coins → Prop)
+    (m : ℝ) (hm : mass region = m) (cost save : ℝ)
     (budget : ∀ w : ℝ, w * (1 - 47198061 / 10^10) ≤ 1 → 0 ≤ w → w * cost ≤ 1 - save)
     (hs : save ≤ 1)
     (G : OutputTest) (hu : UnitCost G) (hle : ∀ u p x, G u p x ≤ reject u p x)
-    (price : ∀ ω x, reached f r ω 2 = some x → good ω →
+    (price : ∀ ω x, reached f r ω 2 = some x → region ω →
       freshStep r 2 reject ω.1 ω.2.1 x ≤ cost) :
-    outputMean f r 3 G ≤ 1 - save * ((modulus : ℝ)⁻¹)^1179688 := by
+    outputMean f r 3 G ≤ 1 - save * m := by
   have step : outputMean f r 3 G = outputMean f r 2 (full r 2 G) :=
     outputMean_step f r 2 (by decide) G
-  rw [← setup_mass, step]
+  rw [← hm, step]
   unfold outputMean mass
   rw [← mean_scale, ← mean_const (α := Coins) 1, ← mean_sub]
   refine mean_mono fun ω => ?_
@@ -125,18 +126,20 @@ private theorem transfer_at (f : Coefficients) (r : Query) (cost save : ℝ)
     · rw [mul_zero, sub_zero]
       exact (hu.step r 2 _ _ _).2
 
-private theorem baseline_at (f : Coefficients) (r : Query) (cost save : ℝ)
+private theorem baseline_at (f : Coefficients) (r : Query) (region : Coins → Prop)
+    (m : ℝ) (hm : mass region = m) (cost save : ℝ)
     (budget : ∀ w : ℝ, w * (1 - 47198061 / 10^10) ≤ 1 → 0 ≤ w → w * cost ≤ 1 - save)
     (hs : save ≤ 1) (A : OutputInvariant)
-    (price : ∀ ω x, reached f r ω 2 = some x → good ω →
+    (price : ∀ ω x, reached f r ω 2 = some x → region ω →
       freshStep r 2 reject ω.1 ω.2.1 x ≤ cost) :
-    exhaustion f r 3 ≤ 1 - save * ((modulus : ℝ)⁻¹)^1179688 ∧
-    law (standard A) f r 3 (bill (standard A) 3) ≤ 1 - save * ((modulus : ℝ)⁻¹)^1179688 := by
+    exhaustion f r 3 ≤ 1 - save * m ∧
+    law (standard A) f r 3 (bill (standard A) 3) ≤ 1 - save * m := by
   have h (u p x) : failure 3 u p x ≤ reject u p x := by
     obtain ⟨hn,hu⟩ := admission_bounds 3 x
     exact pow_le_of_le_one (sub_nonneg.mpr hu) (sub_le_self 1 hn) (by decide : 4096 ≠ 0)
   rw [mass_of_failure,first_passes f r A (by decide) (bill_bound _ _)]
-  refine ⟨transfer_at f r cost save budget hs _ (unit_failure 3) h price, transfer_at f r cost save budget hs _ (bill_bound _ _) ?_ price⟩
+  refine ⟨transfer_at f r region m hm cost save budget hs _ (unit_failure 3) h price,
+    transfer_at f r region m hm cost save budget hs _ (bill_bound _ _) ?_ price⟩
   intro u p x
   rw [bill_eq]
   refine max_le (h _ _ _) ?_
@@ -148,7 +151,7 @@ private theorem baseline (f : Coefficients) (r : Query) (A : OutputInvariant)
       freshStep r 2 reject ω.1 ω.2.1 x ≤ 988/1000) :
     exhaustion f r 3 ≤ 1 - (1/140) * ((modulus : ℝ)⁻¹)^1179688 ∧
     law (standard A) f r 3 (bill (standard A) 3) ≤ 1 - (1/140) * ((modulus : ℝ)⁻¹)^1179688 :=
-  baseline_at f r (988/1000) (1/140) (by intro w hw hn; linarith)
+  baseline_at f r good _ setup_mass (988/1000) (1/140) (by intro w hw hn; linarith)
     (by norm_num) A price
 
 private theorem carry_baseline (f : Coefficients) (r : Query) (A : OutputInvariant)
@@ -156,8 +159,20 @@ private theorem carry_baseline (f : Coefficients) (r : Query) (A : OutputInvaria
       freshStep r 2 reject ω.1 ω.2.1 x ≤ 1206700671/1280000000) :
     exhaustion f r 3 ≤ 1 - (1/19) * ((modulus : ℝ)⁻¹)^1179688 ∧
     law (standard A) f r 3 (bill (standard A) 3) ≤ 1 - (1/19) * ((modulus : ℝ)⁻¹)^1179688 :=
-  baseline_at f r (1206700671/1280000000) (1/19) (by intro w hw hn; linarith)
+  baseline_at f r good _ setup_mass (1206700671/1280000000) (1/19) (by intro w hw hn; linarith)
     (by norm_num) A price
+
+private theorem second_band (f : Coefficients) (r : Query) (A : OutputInvariant)
+    (region : Coins → Prop)
+    (hm : 10000 * ((modulus : ℝ)⁻¹)^1179642 ≤ mass region)
+    (price : ∀ ω x, reached f r ω 2 = some x → region ω →
+      freshStep r 2 reject ω.1 ω.2.1 x ≤ 254744144603/256000000000) :
+    exhaustion f r 3 ≤ 1 - ((modulus : ℝ)⁻¹)^1179642 ∧
+    law (standard A) f r 3 (bill (standard A) 3) ≤ 1 - ((modulus : ℝ)⁻¹)^1179642 := by
+  have h := baseline_at f r region _ rfl (254744144603/256000000000) (1/10000)
+    (by intro w hw hn; linarith) (by norm_num) A price
+  have e (x y : ℝ) (a : 10000 * y ≤ x) : 1 - (1/10000) * x ≤ 1 - y := by linarith
+  exact ⟨h.1.trans (e _ _ hm), h.2.trans (e _ _ hm)⟩
 
 private theorem single_site (b r : ℤ) (hb : -528 ≤ b ∧ b ≤ 495) (hr : -512 ≤ r ∧ r ≤ 512) :
     (-528 ≤ b + r ∧ b + r ≤ 495) ∨ (-528 ≤ b - r ∧ b - r ≤ 495) := by
@@ -222,10 +237,10 @@ private theorem pair_budget (f : Coefficients) (r : Query) (A : OutputInvariant)
 private theorem carry_pair_budget (f : Coefficients) (r : Query) (A : OutputInvariant)
     (G D : OutputTest) (hG : UnitCost G) (hD : UnitCost D)
     (hp : ∀ u p x, G u p x - D u p x ≤ 2 * admission 3 x)
-    (hm : 0.30144 ≤ outputMean f r 3 G) :
-    exhaustion f r 3 ≤ 0.69857 + outputMean f r 3 D ∧
-    law (standard A) f r 3 (bill (standard A) 3) ≤ 0.69857 + outputMean f r 3 D :=
-  orientation_at f r 0.30144 0.69857 (by norm_num) A G D hG hD hp hm
+    (hm : 0.33167 ≤ outputMean f r 3 G) :
+    exhaustion f r 3 ≤ 0.66834 + outputMean f r 3 D ∧
+    law (standard A) f r 3 (bill (standard A) 3) ≤ 0.66834 + outputMean f r 3 D :=
+  orientation_at f r 0.33167 0.66834 (by norm_num) A G D hG hD hp hm
 
 private theorem paired_mass {α : Type} [Fintype α] [Nonempty α]
     (massAt pairCost : α → ℝ) (g d r : ℝ) (hg : 0 < g) (hd : 0 ≤ d) (hr : 0 < r)
@@ -261,6 +276,7 @@ private theorem high_thresholds (x j : ℤ) (hx : 0 ≤ x) (_hj : 1 ≤ j) :
 #print axioms high_thresholds
 #print axioms carry_baseline
 #print axioms carry_pair_budget
+#print axioms second_band
 #print axioms paired_mass
 #print axioms single_site
 #print axioms orientations
