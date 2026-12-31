@@ -8,6 +8,23 @@ in [the comparison manifest](comparator.json) fix the experiment.
 
 ## Unrestricted L3 research
 
+The [three parallel investigations](diagnostics/routes/README.md)
+give a stronger [written bound](diagnostics/routes/sparse.md) for
+every request, `exhaustion f r 3 ≤ 1 − 4294967197^(−1179688)/140`.
+The same ceiling holds for the reached cap-40 bill. Its saving is
+still negligible. [Lean](diagnostics/routes/Routes.lean) checks the
+setup mass and transfer given the local fresh estimate.
+
+The reached probability that the two halves separately meet the
+[orientation test](diagnostics/routes/interface.md) is at least .27401.
+Exhaustion and the bill are at most .726 plus the reached probability
+of failing both orientations within this event. That probability is
+open. [Comparing L2 masks](diagnostics/routes/paired.md) bounds all
+eight groups simultaneously having mean low-digit square at least
+38 by 2⁻⁸⁸. The low digits alone do not control joint admission.
+[The audit](../../../.audit/l3-routes.md) records the scope of
+the conditional checks. No Retained.Estimates field is discharged.
+
 The [broad comparison](diagnostics/breadth/README.md) tests 220
 candidates and controls in ten families. The [pass-only limit](diagnostics/breadth/probes.md)
 shows that a nonnegative price using at most 4096 independent binary
@@ -17,9 +34,9 @@ is a restriction on that method. The [sign geometry](diagnostics/breadth/transfe
 rules out short explicit lists of certain accepting sets on two
 actual outputs. [Joint-law comparisons](diagnostics/breadth/pairs.md)
 are exact on a reduced experiment only. No unrestricted bound below
-the existing ceiling or additional field of Retained.Estimates follows.
+the previous ceiling or additional field of Retained.Estimates follows.
 
-A [written direct bound](diagnostics/direct_baseline.md) gives
+An earlier [written direct bound](diagnostics/direct_baseline.md) gives
 `exhaustion f r 3 ≤ 1 − (4294967197)^(−1310760)/40` for every f and r.
 It also bounds the reached cap-40 bill. The saving is **negligible**.
 The proof obtains a .975 ceiling on a guaranteed set of setup tapes
