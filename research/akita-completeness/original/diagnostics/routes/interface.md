@@ -104,3 +104,39 @@ At that fixed array, G ≥ (1−.961·.329705905)(1−.126574931) and
 D ≥ G−.00000030. Thus the seven separate ceiling values and local
 packing do not imply the required D bound. Further progress needs
 information about the earlier distribution.
+
+## Why the new low-digit tail is still insufficient
+
+[The eight means](paired.md) on the trace range from 613917/28672
+to 624440/28672. On the dense replay they range from 1333030/28672
+to 1551374/28672. The dense history therefore belongs to the rare
+event with threshold 38, yet [its admission exceeds .065](a.md).
+The new tail estimate alone would spend probability mass on this
+history unnecessarily.
+
+Conversely, there is a locally packed example meeting every separate
+price ceiling with all eight means at most 25.375 and L3 admission
+below .00000015. Modify [the shared-sign construction](g.md) by
+using the first 28 positions of the 48 available pairs in each low
+cell of raw index below 512, and 29 in each other low cell. Use all
+48 pairs in every middle and high cell. Keep B unchanged. By
+[the addresses](../../columns.md), every physical column still has
+28+29+4·48 = 249 active response entries. Each low cell costs
+at most 29·196/224 = 25.375 in mean-square units. The checker
+verifies the placement. All original local digit constraints hold.
+
+The support-uniform proof in g uses only the count per column and
+the 48-position window per cell up to its final product over columns.
+The active locations now vary by column. At fixed masks write pⱼ
+for the probability that column j passes over its independent array
+bits. Apply the arithmetic-geometric mean inequality to the pⱼ⁵¹²,
+
+    ∏ⱼ pⱼ ≤ (1/512) Σⱼ pⱼ⁵¹².
+
+For each term the ninth-moment proof gives E pⱼ⁵¹² < 85/10⁹.
+This proves the same existence claim, including the two shift bounds.
+The two large high digits in cell 2 are unchanged, so [the small
+reached-mass bound](g.md#honest-mass-of-this-family) also applies.
+This is a limitation of using low-digit summaries to combine the
+two halves. It does not show that any fixed request has high
+exhaustion.

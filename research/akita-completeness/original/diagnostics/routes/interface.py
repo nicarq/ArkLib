@@ -73,8 +73,20 @@ def _sample(x):
     return totals
 
 
+def _cohorts(energies):
+    return np.roll(energies[:3072:3], -448).reshape(8, 128).sum(axis=1)
+
+
+def _alternative():
+    sizes = np.full((6, 512), 48, dtype=np.int64)
+    sizes.ravel()[::3] = np.repeat([28, 29], 512)
+    assert np.all(sizes.sum(axis=0) == 249)
+    assert _cohorts(sizes.ravel() * 196).max() == 128 * 196 * 29
+
+
 def _run():
     from tempfile import TemporaryDirectory
+    _alternative()
     r = _partial()
     early = Q(47198061, 10**10)
     suffix = Q(4925614, 10**7)
@@ -91,6 +103,10 @@ def _run():
             with TemporaryDirectory() as folder:
                 build_witness(Path(folder))
                 x = _witness(Path(folder),h)
+        energies = (x.astype(np.int64)**2).sum(axis=2).ravel()
+        groups = _cohorts(energies)
+        assert (int(groups.min()), int(groups.max())) == [(613917, 624440), (1333030, 1551374)][h]
+        print("low squares", h, *groups)
         totals = _sample(x)
         print(h, *totals, flush=True)
         assert list(totals) == [[256, 256, 256, 237, 232, 2, 39, 215],
