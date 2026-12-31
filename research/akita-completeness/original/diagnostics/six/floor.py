@@ -29,7 +29,7 @@ def _check():
         assert np.all(np.minimum(SCALE,rounded) - 1 >= 1054*(energy-650))
     low = Q(43,2) - Q(1,50) - Q(42,5000)
     after = 448*(low-64*Q(47198061,10**10))
-    common = Q(488,512) * (after-650) * (1-Q(2,2**149)-Q(1,2**155)) / SCALE
+    common = Q(488,512) * (after-650) * Q(9999,10000) / SCALE
     assert Q(296,10)*common > Q(1,4096)
     assert 1054*common > Q(1,128)
     print("raw and convex first-moment floors in billionths",
