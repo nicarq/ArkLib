@@ -138,6 +138,61 @@ private theorem baseline (f : Coefficients) (r : Query) (A : OutputInvariant)
   change 1 - 40 * admission 3 x ≤ 1 - admission 3 x
   linarith only [(admission_bounds 3 x).1]
 
+private theorem single_site (b r : ℤ) (hb : -528 ≤ b ∧ b ≤ 495) (hr : -512 ≤ r ∧ r ≤ 512) :
+    (-528 ≤ b + r ∧ b + r ≤ 495) ∨ (-528 ≤ b - r ∧ b - r ≤ 495) := by
+  omega
+
+private theorem orientations (p t : ℝ) (hp : 0 ≤ p) (hu : p ≤ 1)
+    (ht : t ≤ 1) (hv : t ≤ 2 * p) :
+    max (miss p) (1 - 40 * p) ≤ 1.00001 - t := by
+  refine max_le ?_ (by linarith)
+  have base : 0 ≤ 1 - p := sub_nonneg.mpr hu
+  have h : miss p ≤ (1 - p)^17 :=
+    pow_le_pow_of_le_one base (sub_le_self 1 hp) (by decide : 17 ≤ 4096)
+  refine h.trans ?_
+  rcases le_total p (1/2) with hs | hs
+  · have aux (n : ℕ) : (1 - p)^n ≤ 1 - 2*p + 2*p*(1/2)^n := by
+      induction n with
+      | zero => norm_num
+      | succ n ih =>
+        rw [pow_succ, pow_succ]
+        have ht' : 0 ≤ p * (1 - 2*p) * (1 - (1/2 : ℝ)^n) :=
+          mul_nonneg (mul_nonneg hp (by linarith)) (sub_nonneg.mpr
+            (pow_le_one₀ (by norm_num) (by norm_num)))
+        linarith only [mul_le_mul_of_nonneg_right ih base, ht']
+    linarith only [aux 17, hv, hs]
+  · have m := pow_le_pow_left₀ base (show 1 - p ≤ 1/2 by linarith) 17
+    linarith only [m, ht]
+
+private theorem pair_budget (f : Coefficients) (r : Query) (A : OutputInvariant)
+    (G D : OutputTest) (hG : UnitCost G) (hD : UnitCost D)
+    (hp : ∀ u p x, G u p x - D u p x ≤ 2 * admission 3 x)
+    (hm : 0.27401 ≤ outputMean f r 3 G) :
+    exhaustion f r 3 ≤ 0.726 + outputMean f r 3 D ∧
+    law (standard A) f r 3 (bill (standard A) 3) ≤ 0.726 + outputMean f r 3 D := by
+  have upper (F : OutputTest) (h : ∀ u p x, F u p x ≤ bill (standard A) 3 u p x) :
+      outputMean f r 3 F ≤ 0.726 + outputMean f r 3 D := by
+    refine le_trans (b := 1.00001 - outputMean f r 3 G + outputMean f r 3 D) ?_ (by linarith)
+    unfold outputMean
+    rw [← mean_const (α := Coins) 1.00001, ← mean_sub, ← mean_add]
+    refine mean_mono fun ω => ?_
+    cases he : reached f r ω 3 with
+    | none => norm_num [paid]
+    | some x =>
+      simp only [paid]
+      refine (h _ _ _).trans ?_
+      rw [bill_eq, show ∀ a b : ℝ, 1.00001 - a + b = 1.00001 - (a - b) from fun a b => by ring]
+      exact orientations _ _ (admission_bounds 3 x).1 (admission_bounds 3 x).2
+        (sub_le_self _ (hD _ _ _).1 |>.trans (hG _ _ _).2) (hp _ _ _)
+  rw [mass_of_failure, first_passes f r A (by decide) (bill_bound _ _)]
+  refine ⟨upper _ ?_, upper _ fun _ _ _ => le_rfl⟩
+  intro u p x
+  rw [bill_eq]
+  exact le_max_left _ _
+
+#print axioms single_site
+#print axioms orientations
+#print axioms pair_budget
 #print axioms pinned_card
 #print axioms setup_mass
 #print axioms transfer
