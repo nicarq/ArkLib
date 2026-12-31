@@ -162,7 +162,8 @@ high, rank, or selection independence was assumed.
 ## What this settles
 
 [DirectBaseline.lean](DirectBaseline.lean) proves the exact mass
-`setup_mass` under Stock.Coins. Its private `baseline` uses
+`setup_mass` under Stock.Coins. Its `images_zero` proves that the prefix zeros suffice for
+vanishing stock images. Its private `baseline` uses
 `second_digits`, `second_admission`, `outputMean_step`, `mass_of_failure`,
 `first_passes` and `bill_eq` to derive both displayed bounds from
 one explicit fresh rejection hypothesis on the zero prefix and
@@ -183,3 +184,164 @@ discharge a field of Retained.Estimates, the surviving charge, or
 still 1. For a useful bound the central problem is the contribution
 of the ordinary nonzero images together with the response and
 openings under the same setup.
+
+## Why the maximum low charge stops working
+
+There is a quantitative obstruction to extending this proof by
+retaining the 28672 charge on general earlier folds. Fix only the
+earlier tape, points and reached X₂ of the [first rank-zero
+replay](residual_tape.py). The rank here refers to the remaining
+setup variation on the chosen earlier observation. Reopen **all**
+L2 proposal words, including their supports. Write dⱼ for the actual
+opening, image and bit energy. This is already fixed because the L2
+suffix uses no mask-dependent quotient. Let U be the mean of the
+direct prices at dⱼ + 28672 + Mⱼ + Hⱼ where Mⱼ and Hⱼ are the actual contributions
+to **physical** column j from middle and high digits. One may use the smaller direct11 price where valid.
+
+    Pr[pass₂ and U ≥ 1 | these earlier data] > .992.
+
+This is a **lower bound on saturation of an upper bound**. The
+history may have extremely small mass. The statement gives no lower
+bound on rejection, exhaustion, the graph cost, or their global means.
+
+### Proof over the whole fresh L2 table entry
+
+At each raw site k write Yⱼₖ for the single L2 letter at input
+column j < 1024 and let θ = π/128. Put
+
+    Zₖ = (1/1024) ∑ⱼ cos(θYⱼₖ),     Z = ∑ₖ (wₖ/224) Zₖ.
+
+For j ≠ l the expectation of each cosine product is the average
+of the characteristic functions of Yⱼₖ ± Yₗₖ at θ. At fixed k
+the tap vector for such a sum is the signed permutation in each
+row of xⱼ ± xₗ, where xⱼ stacks the 30 original packed cells of
+column j. The same permutation acts on both columns. All magnitudes
+are at most 32. The sign expectation is a product of nonnegative
+cosines. [low_ceiling.py](low_ceiling.py) checks
+1 − cos(θv) ≥ v²/3500 at each such magnitude.
+
+For each row the prefix includes all 31-subsets of 0,…,125,
+of mass at least 22/25. On this part the expected product
+is at most the 31st power of the average of the 126 cosines.
+Indeed, at fixed sum averaging two entries increases the elementary
+symmetric sum by their squared half-difference times the nonnegative
+degree-29 symmetric sum on the rest. Among maximizers take one
+minimizing the sum of squares. Its entries must all be equal.
+
+Let B be the sum of the squares of the 126 available coefficients
+in that row, and b = 31 B / (126 · 3500). The expected product
+on the complete piece is at most exp(−b). Bound every other piece
+by 1. Since every packed cell on this trace has energy at most 6638,
+B ≤ 4 · 6638 and 0 ≤ b ≤ 2. The resulting bound
+
+    3/25 + (22/25) exp(−b) ≤ exp(−.7 b)
+
+follows from convexity of the logarithm of the left side as a
+function of b and the two endpoint checks. Its second derivative
+is the product of the two positive summands divided by their
+squared sum. Multiply across independent rows.
+
+For a column j let Rⱼ sum its two largest squared entries per row
+over the 30 rows. Whatever the rotation, the two deleted entries
+of each combination cost at most twice the sum of the corresponding
+squares from both columns. Thus the total remaining B is at least
+
+    ‖xⱼ‖² − 2 Rⱼ + ‖xₗ‖² − 2 Rₗ − 2 |⟨xⱼ,xₗ⟩|.
+
+Checking all 523776 unordered pairs gives minimum 153517. This
+requires one integral Gram matrix of order 1024. All dot products
+fit in signed 32 bits even under the bound 3840 · 16² on absolute
+partial sums. Jensen across k and the diagonal bound 1 give
+
+    E Z² ≤ 1/1024 + (1023/1024) exp(−.7 · 31 · 153517/(126 · 3500))
+         < .001501.
+
+On passage let E be the mean of the 512 augmented energies in U.
+The fixed dⱼ have mean at least 24931. By the address identity,
+the weighted mean of the 1024 · 128 middle squares is at most
+(E−24931−28672)/448. The high digit contributes a full period to
+the cosine. For each middle digit m and low digit ℓ,
+
+    (16m+ℓ)² ≤ (16|m|+8)² ≤ 342m²+234.
+
+Using 1−cos x ≤ x²/2 and π² < 10 gives
+
+    1−Z ≤ (10/32768) (342 (E−24931−28672)/448 + 234).
+
+Both price tables, including their caps, dominate
+.977 + .00017 (e−54500) for every possible energy e ≤ 172032
+by an integer row check. Consequently Z ≤ 17/25 implies U ≥ 1
+on passage. Subtract .0047198061 for failed L2 trials and
+.001501 · (25/17)² for the exceptional Z by Markov. This proves
+the saturation claim. The argument needs neither passage-conditioned
+moments nor independence across columns. The private Lean theorem
+`saturates` checks the last implication given the admission, moment,
+energy and price inequalities. The Gram calculation, colex comparison
+and application to the replay are written with integer checks.
+
+### A direct test that keeps both low cells
+
+The following **diagnostic** uses one passing raw L2 proposal on
+each of two existing earlier histories. It compares actual fixed
+offsets, including the actual bits, and uses only direct12.
+A preliminary replay charged all bits at 224 and read the low cells
+from fixed rows. That row choice was wrong for two thirds of columns.
+For physical column j, rows j mod 3 and (j mod 3)+3 contain the lows.
+The checker now verifies these against both original sources at
+171j mod 512 and that value plus 512. This correction affects the
+maximum-low replay comparison. The proof above only sums middle
+energy across all columns. Values are rounded to six places.
+
+| Rejection upper price before clipping | First | Dense |
+| --- | ---: | ---: |
+| Actual column totals | .146091 | .798736 |
+| Maximum low, actual middle and high | 3.972376 | 1.221371 |
+| One site per cell, aligned | .533997 | 1.026862 |
+| One site per cell, shift by 20 | .539579 | .871789 |
+| Two sites per cell, shift by 20 | .310418 | .851556 |
+| Four sites per cell, shift by 20 | .218524 | .832406 |
+| Convex majorant on the full column | .148116 | .809554 |
+
+Number the six response cells in physical row order from 0 to 5.
+Within cell r rotate the digit squares by 20r positions, or leave
+them aligned. Both permutations preserve w. Split each cell into
+groups by the index modulo 128/s for s sites per group. Add across
+the six cells on a common group, with weights w. Divide the result
+by the group's single-cell weight and multiply by 224. With group
+probabilities proportional to that weight the mean is the true
+response energy. Apply Jensen to the total after including dⱼ.
+The script checks a convex majorant on every possible integer energy
+by lifting both endpoints of each 224-wide interval by its maximum
+chord deficit and then propagating nondecreasing slopes. The
+final evaluation rounds energy and interpolation upward.
+
+Reproduce both witnesses and all arithmetic from the original
+directory with NumPy and a C++20 compiler.
+
+    python3 -I -B diagnostics/low_ceiling.py
+
+As a sensitivity check, keep the 30 support ranks of each replay fixed.
+In addition to its original sign vector from Random(69), generate 255
+more full vectors of 930 sign bits from the same generator. The
+script evaluates each vector with the same negacyclic linear map,
+checking the first against the integer decoder. These are **sample
+means**, with the price left unclipped and zero on a failed L2 trial.
+They do not certify expectations over signs or supports.
+
+| Price | First mean | Dense mean | Dense count ≥ 1 out of 256 |
+| --- | ---: | ---: | ---: |
+| Actual column totals | .142778 | .756106 | 44 |
+| One site per cell, aligned | .528146 | .981593 | 72 |
+| One site per cell, shift by 20 | .528173 | .835495 | 57 |
+
+The shift illustrates the cost of aligning individual sites. It
+has no general optimality guarantee. The one-site rule needs only
+six raw letters at once. All six are signed sums with common taps,
+so even a singular conditional distribution is well defined.
+The next useful calculation is to integrate that six-letter cost
+over fresh signs **before** averaging earlier data. A tractability
+test is whether a certified price below one survives on both
+replays after all 930 signs are restored. No frequency of either
+history follows from this experiment. A proof for every input
+would still have to average the resulting costs with the offsets
+and shared setup, using the actual mass of the remaining histories.

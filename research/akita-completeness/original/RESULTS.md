@@ -8,6 +8,23 @@ in [the comparison manifest](comparator.json) fix the experiment.
 
 ## Unrestricted L3 research
 
+A [written direct bound](diagnostics/direct_baseline.md) gives
+`exhaustion f r 3 ≤ 1 − (4294967197)^(−1310760)/40` for every f and r.
+It also bounds the reached cap-40 bill. The saving is **negligible**.
+The proof obtains a .975 ceiling on a guaranteed set of setup tapes
+and points, leaving the complement at 1. [Lean](diagnostics/DirectBaseline.lean)
+checks its mass, zero images and the first-passing transfer conditional
+on a fresh rejection estimate. That estimate uses the written rotation
+bound and an exact numerical certificate. No field of Retained.Estimates
+has been proved by this route.
+
+On one [fixed earlier history](diagnostics/direct_baseline.md#why-the-maximum-low-charge-stops-working),
+replacing both low cells by their maxima gives a price of at least one
+on more than .992 of fresh L2 trials that also pass. This is a limitation
+of the estimate. A diagnostic keeping one site in each of the six
+response cells gives lower sampled costs. Its unrestricted expectation
+under the shared setup is unknown.
+
 The graph argument has **two open L3 estimates**. Its [accounting](diagnostics/band_fit.md)
 retains [equation (33)](diagnostics/mask_bands.md) throughout, even when (45)
 is replaced by a count of surviving edges. Both bounds must hold for every

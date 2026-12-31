@@ -128,6 +128,48 @@ private theorem baseline (f : Coefficients) (r : Query) (A : OutputInvariant)
   change 1 - 40 * admission 3 x ≤ 1 - admission 3 x
   linarith only [(admission_bounds 3 x).1]
 
+private theorem images_zero (u : Tape) (hu : zeroPrefix u) (x : Vector) :
+    images u two x = fun _ => 0 := by
+  have row (r : ℕ) (hr : r < 10) (v : Vector) (k : ℕ) :
+      productRows u 128 1024 r v k = 0 := by
+    refine sum_eq_zero fun j hj => sum_eq_zero fun i hi => ?_
+    have h : (r * 1024 + j) * 128 + i < 1310720 := by
+      have := mem_range.mp hj
+      have := mem_range.mp hi
+      omega
+    have hz := hu ⟨_,show (r * 1024 + j) * 128 + i < 5242880 by omega⟩ (mem_Iio.mpr h)
+    unfold zeroWord at hz
+    simp [segment, words, show (r * 1024 + j) * 128 + i < 5242880 by omega, hz]
+  funext t
+  have ht : (t % (10 * 128)) / 128 < 10 := by omega
+  simp only [images, two, matrix, reduced, row _ ht, sub_self]
+
+private theorem saturates {α : Type} [Fintype α] [Nonempty α]
+    (Z E U : α → ℝ) (pass : α → Prop)
+    (hp : 1 - 47198061 / 10^10 ≤ mass pass)
+    (hm : mean (fun a => Z a ^ 2) ≤ 1501/10^6)
+    (he : ∀ a, pass a → 1 - Z a ≤ 10 / 32768 * (342 * ((E a - 24931 - 28672) / 448) + 234))
+    (hc : ∀ a, pass a → 0.977 + 0.00017 * (E a - 54500) ≤ U a) :
+    0.992 < mass (fun a => pass a ∧ 1 ≤ U a) := by
+  have h : mass pass - mass (fun a => pass a ∧ 1 ≤ U a) ≤
+      (25/17)^2 * mean (fun a => Z a ^ 2) := by
+    unfold mass
+    rw [← mean_sub, ← mean_scale]
+    refine mean_mono fun a => ?_
+    by_cases ha : pass a
+    · by_cases hb : 1 ≤ U a
+      · simp only [ha, hb, and_self, ↓reduceIte, sub_self]
+        positivity
+      · have hz : 17/25 < Z a := by linarith only [he a ha,hc a ha,hb]
+        simp only [ha, hb, and_false, ↓reduceIte, sub_zero]
+        nlinarith only [hz]
+    · simp only [ha,false_and, ↓reduceIte, sub_self]
+      positivity
+  linarith only [h,hp,hm]
+
+#print axioms images_zero
+#print axioms saturates
+
 #print axioms window
 #print axioms independent
 #print axioms setup_mass
