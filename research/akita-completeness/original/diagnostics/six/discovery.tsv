@@ -1,0 +1,11 @@
+id	query	Denseon	Graphify
+01	Exact counting of sums of shared Rademacher signs with repeated integer vectors for honest completeness	2026/3335,2025/2201	2026/3289,2026/3216
+02	Characteristic function bounds for signed sums of integer vectors, Fourier inversion and joint digit bias in honest prover completeness	2020/002,2026/3335	2026/3532,2020/1363
+03	Rademacher fourth moments and rounded sums for honest prover completeness	2026/3335,2025/565	2021/060,2020/1363
+04	Fourier approximation of joint digit moments of correlated sums of random signs in honest completeness estimates	2026/3505,2020/002	2026/2313,2026/269
+05	Convex order weighted permutations and dependence of digit energies for shared Rademacher sums in honest completeness	2022/1632,2026/3156	2025/987,2025/836
+06	probability bounds for folded signed sums with identical columns and tied rounding digits in honest completeness	2026/2632,2026/3335	2016/589,2024/1964
+07	Honest prover completeness probability upper bounds by exponential tilting, periodic digit moments and signed sums	2026/3509,2026/2632	2021/060,2019/642
+08	Jensen conditional loss bounds for honest prover completeness over shared random signs	2021/1037,2026/2632	2025/1158,2026/3532
+09	Convex upper envelopes of bounded rejection probabilities under first-passing sampling in honest completeness proofs	2025/2239,2024/411	2017/759,2023/1932
+10	honest proof completeness averaging dependent folded random signs residue counts convex concentration	2026/721,2025/753	2024/1964,2026/2898
