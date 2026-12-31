@@ -13,7 +13,7 @@ A [written direct bound](diagnostics/direct_baseline.md) gives
 It also bounds the reached cap-40 bill. The saving is **negligible**.
 The proof obtains a .975 ceiling on a guaranteed set of setup tapes
 and points, leaving the complement at 1. [Lean](diagnostics/DirectBaseline.lean)
-checks its mass, zero images and the first-passing transfer conditional
+checks its mass, zero images, opening and the first-passing transfer conditional
 on a fresh rejection estimate. That estimate uses the written rotation
 bound and an exact numerical certificate. No field of Retained.Estimates
 has been proved by this route.

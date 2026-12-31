@@ -162,12 +162,17 @@ high, rank, or selection independence was assumed.
 ## What this settles
 
 [DirectBaseline.lean](DirectBaseline.lean) proves the exact mass
-`setup_mass` under Stock.Coins. Its `images_zero` proves that the prefix zeros suffice for
-vanishing stock images. Its private `baseline` uses
+`setup_mass` under Stock.Coins. Its `images_zero` proves that the
+zero prefix makes every stock image zero. Its `selector` and
+`opening_select` prove the effect of the chosen point coordinates
+on the actual opening at every index. Its private `baseline` uses
 `second_digits`, `second_admission`, `outputMean_step`, `mass_of_failure`,
 `first_passes` and `bill_eq` to derive both displayed bounds from
-one explicit fresh rejection hypothesis on the zero prefix and
-point event. The argument for (*) above, including its application
+one fresh rejection hypothesis for packed inputs with zero images
+and opening equal to the first cell of each block. The Lean
+premise uses exact integer zeros. The written argument for (*)
+also allows images that vanish after field reduction. The proof
+of (*), including its application
 to the stock array and the Fourier table, is written mathematics
 with exact numerical checks. The Lean result is conditional on (*).
 The private declarations can be checked after the original build
@@ -184,6 +189,27 @@ discharge a field of Retained.Estimates, the surviving charge, or
 still 1. For a useful bound the central problem is the contribution
 of the ordinary nonzero images together with the response and
 openings under the same setup.
+
+## Check on the downstream allocation
+
+I kept the cap at 40. To check the suggested sensitivity calculation,
+write e = 1/8192 in units of 2⁻¹³⁶. For a hypothetical cap k ≥ 40
+with all other tests unchanged, the retained weight at L3 grows
+by at most k/40 since min(k,W) ≤ (k/40) min(40,W). The downstream
+integrands are nonnegative, so their previous **assumed** bounds
+can be scaled by the same factor. [The uniform budget](../RetainedBudget.lean)
+charges L3 four times and L4 three times. With
+[above](../PolicyLaw.lean) at a = 1/k and the .992 firstThree
+comparison, the fresh shortfall room is
+
+    .992 · ((256 − 3e − (k/40)(3(72.5+e) + 8 + 20 + e))/4
+            − 2¹³⁶ (1−1/k)⁴⁰⁹⁶).
+
+The checker computes 2.603708, 1.080657, .061664 and −.452172
+rounded down to millionths at 40, 41, 125/3 and 42 respectively.
+This includes unused slack. The unchanged third field asks for
+2.5792. A negative result rules out this conservative allocation,
+with no implication for the actual continuation costs or exhaustion.
 
 ## Why the maximum low charge stops working
 

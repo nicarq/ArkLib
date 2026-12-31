@@ -112,22 +112,6 @@ private theorem transfer (f : Coefficients) (r : Query)
     · rw [mul_zero, sub_zero]
       exact (hu.step r 2 _ _ _).2
 
-private theorem baseline (f : Coefficients) (r : Query) (A : OutputInvariant)
-    (price : ∀ u p y, zeroPrefix u → select p → DigitSource 8 y →
-      freshStep r 2 reject u p (pack y) ≤ 97/100) :
-    exhaustion f r 3 ≤ 1 - (1/40) * ((modulus : ℝ)⁻¹)^1310760 ∧
-    law (standard A) f r 3 (bill (standard A) 3) ≤ 1 - (1/40) * ((modulus : ℝ)⁻¹)^1310760 := by
-  have h (u p x) : failure 3 u p x ≤ reject u p x := by
-    obtain ⟨hn,hu⟩ := admission_bounds 3 x
-    exact pow_le_of_le_one (sub_nonneg.mpr hu) (sub_le_self 1 hn) (by decide : 4096 ≠ 0)
-  rw [mass_of_failure,first_passes f r A (by decide) (bill_bound _ _)]
-  refine ⟨transfer f r _ (unit_failure 3) h price, transfer f r _ (bill_bound _ _) ?_ price⟩
-  intro u p x
-  rw [bill_eq]
-  refine max_le (h _ _ _) ?_
-  change 1 - 40 * admission 3 x ≤ 1 - admission 3 x
-  linarith only [(admission_bounds 3 x).1]
-
 private theorem images_zero (u : Tape) (hu : zeroPrefix u) (x : Vector) :
     images u two x = fun _ => 0 := by
   have row (r : ℕ) (hr : r < 10) (v : Vector) (k : ℕ) :
@@ -143,6 +127,104 @@ private theorem images_zero (u : Tape) (hu : zeroPrefix u) (x : Vector) :
   funext t
   have ht : (t % (10 * 128)) / 128 < 10 := by omega
   simp only [images, two, matrix, reduced, row _ ht, sub_self]
+
+private theorem selector (r : Query) (p : Points) (hp : select p) (j : ℕ) (hj : j < 1024) :
+    eqWeight (point r p 2) 5 j 10 = if j = 0 then scalar 1 else scalar 0 := by
+  have hz (n : ℕ) (hn : n < 10) : point r p 2 (5+n) = scalar 0 := by
+    change extend (p 1) (5+n) = scalar 0
+    funext k
+    rw [extend, dite_eq_left (show 5 + n < 26 by omega), words]
+    split
+    · rename_i hk
+      have h := hp 1 (by simp) ⟨5+n, by omega⟩ (by
+        rw [mem_Ico]
+        change 5 ≤ 5+n ∧ 5+n < 15
+        omega) ⟨k,hk⟩ (mem_univ _)
+      unfold zeroWord at h
+      simp [h,scalar]
+    · simp [scalar]
+  have mul_one (a : ℤ) (ha : a = 0 ∨ a = 1) :
+      mul (scalar a) (scalar 1) = scalar a := by
+    funext k
+    rcases ha with rfl | rfl <;>
+      simp [mul, scalar, basis, field, modulus, sum_range_succ]
+    split_ifs <;> norm_num
+    omega
+  have aux (n : ℕ) (hn : n ≤ 10) :
+      eqWeight (point r p 2) 5 j n =
+        if ∀ k < n, j.testBit k = false then scalar 1 else scalar 0 := by
+    induction n with
+    | zero => simp [eqWeight]
+    | succ n ih =>
+      rw [eqWeight, hz n hn, ih (by omega)]
+      simp only [Nat.forall_lt_succ_right]
+      have e : scalar 0 = 0 := by funext k; simp [scalar]
+      have sub : scalar 1 - scalar 0 = scalar 1 := by rw [e,sub_zero]
+      cases j.testBit n
+      · simp only [Bool.false_eq_true, ↓reduceIte, sub, and_true]
+        split_ifs <;> first | exact mul_one 1 (Or.inr rfl) | exact mul_one 0 (Or.inl rfl)
+      · simp only [↓reduceIte, Bool.true_eq_false, and_false, e]
+        funext k
+        simp [mul,field]
+  have he : (∀ k < 10, j.testBit k = false) ↔ j = 0 := by
+    constructor
+    · intro h
+      apply Nat.eq_of_testBit_eq
+      intro k
+      rw [Nat.zero_testBit]
+      by_cases hk : k < 10
+      · exact h k hk
+      · exact Nat.testBit_lt_two_pow (lt_of_lt_of_le (show j < 2^10 from hj)
+          (Nat.pow_le_pow_right (by decide) (by omega)))
+    · simp +contextual
+  rw [aux 10 le_rfl]
+  simp only [he]
+
+private theorem opening_select (r : Query) (p : Points) (hp : select p) (x : Vector) (i : ℕ) :
+    openingTrace two (point r p 2) x i =
+      block two x (i / 128) (i % 128) := by
+  have emb (a : ℤ) (k : ℕ) (hk : k < 128) :
+      embedded (scalar a) k = if k = 0 then a else 0 := by
+    unfold embedded scalar
+    split_ifs <;> first | rfl | omega
+  have unit (v : Vector) (n : ℕ) :
+      formal 128 (embedded (scalar 1)) v n = if n < 128 then v n else 0 := by
+    unfold formal
+    rw [sum_eq_single_of_mem 0 (mem_range.mpr (by decide : 0 < 128))]
+    · simp [emb 1 0 (by decide)]
+    · intro k hk he
+      simp [emb 1 k (mem_range.mp hk), he]
+  unfold openingTrace
+  dsimp only
+  rw [sum_eq_single_of_mem 0 (mem_range.mpr (show 0 < two.columns by decide))]
+  · simp only [show two.slotsLog = 10 by rfl, selector r p hp 0 (by decide),
+      ↓reduceIte,reduced,unit]
+    simp [segment,Nat.mod_lt i (by decide : 0 < 128)]
+  · intro j hj h
+    rw [show two.slotsLog = 10 by rfl,selector r p hp j (mem_range.mp hj),ite_eq_right h]
+    simp [embedded,scalar,formal,reduced]
+
+private theorem baseline (f : Coefficients) (r : Query) (A : OutputInvariant)
+    (bound : ∀ u p y, DigitSource 8 y →
+      images u two (pack y) = (fun _ => 0) →
+      (∀ i, openingTrace two (point r p 2) (pack y) i =
+        block two (pack y) (i / 128) (i % 128)) →
+      freshStep r 2 reject u p (pack y) ≤ 97/100) :
+    exhaustion f r 3 ≤ 1 - (1/40) * ((modulus : ℝ)⁻¹)^1310760 ∧
+    law (standard A) f r 3 (bill (standard A) 3) ≤ 1 - (1/40) * ((modulus : ℝ)⁻¹)^1310760 := by
+  have price : ∀ u p y, zeroPrefix u → select p → DigitSource 8 y →
+      freshStep r 2 reject u p (pack y) ≤ 97/100 :=
+    fun u p y hu hp hy => bound u p y hy (images_zero u hu _) (opening_select r p hp _)
+  have h (u p x) : failure 3 u p x ≤ reject u p x := by
+    obtain ⟨hn,hu⟩ := admission_bounds 3 x
+    exact pow_le_of_le_one (sub_nonneg.mpr hu) (sub_le_self 1 hn) (by decide : 4096 ≠ 0)
+  rw [mass_of_failure,first_passes f r A (by decide) (bill_bound _ _)]
+  refine ⟨transfer f r _ (unit_failure 3) h price, transfer f r _ (bill_bound _ _) ?_ price⟩
+  intro u p x
+  rw [bill_eq]
+  refine max_le (h _ _ _) ?_
+  change 1 - 40 * admission 3 x ≤ 1 - admission 3 x
+  linarith only [(admission_bounds 3 x).1]
 
 private theorem saturates {α : Type} [Fintype α] [Nonempty α]
     (Z E U : α → ℝ) (pass : α → Prop)
@@ -167,6 +249,8 @@ private theorem saturates {α : Type} [Fintype α] [Nonempty α]
       positivity
   linarith only [h,hp,hm]
 
+#print axioms selector
+#print axioms opening_select
 #print axioms images_zero
 #print axioms saturates
 

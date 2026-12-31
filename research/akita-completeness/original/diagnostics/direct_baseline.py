@@ -94,7 +94,18 @@ def _price(knots, tails, b, c):
     return intercept, ceil(intercept + sum(w * p for w, p in zip(c, tails, strict=True)))
 
 
+def _shortfall_room():
+    early = Q(1, 8192)
+    later = 3 * (Q(145, 2) + early) + 8 + 20 + early
+    for cap, floor in [(Q(40), 2603708), (Q(41), 1080657), (Q(125, 3), 61664), (Q(42), -452172)]:
+        bill = (256 - 3 * early - later * cap / 40) / 4
+        room = Q(992, 1000) * (bill - 2**136 * (1 - 1 / cap)**4096)
+        assert room * 10**6 // 1 == floor
+        print("cap, fresh shortfall room in millionths of 2^-136", cap, floor)
+
+
 def _main():
+    _shortfall_room()
     _check_digits()
     prices = _read_prices()
     tails = _high_tails()
