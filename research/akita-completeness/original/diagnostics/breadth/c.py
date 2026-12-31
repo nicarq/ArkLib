@@ -41,6 +41,8 @@ def _dual(m, grid, threshold):
     rows = [[_Q(z**j, scale**j) for j in range(len(m))] for z in grid]
     goal = [int(z >= threshold) for z in grid]
     fit = linprog(np.array(moments,float), -np.array(rows,float), -np.array(goal), bounds=(None,None))
+    if not fit.success:
+        fit = linprog(np.array(moments,float), -np.array(rows,float), -np.array(goal), bounds=(-1000,1000))
     assert fit.success
     c = [_Q(float(x)).limit_denominator(10**6) for x in fit.x]
     deficit = max(g-sum(u*v for u,v in zip(row,c)) for g,row in zip(goal,rows))

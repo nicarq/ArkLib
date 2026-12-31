@@ -1,5 +1,6 @@
 import hashlib
 import sys
+from fractions import Fraction
 from math import comb
 from subprocess import run
 from pathlib import Path
@@ -45,6 +46,27 @@ def _faces(x,h):
         out.append(372-used)
     assert out == ([235,113],[245,124])[h]
     print('fixed positions, dependent positions', *out)
+
+
+def _anchors(x,h):
+    counts = (x!=0).sum(axis=2)
+    w = ({34:1232,44:1255,51:3022,73:656,94:1140,110:2007,182:49},
+         {0:7850,33:685,42:39,57:46,492:8079})[h]
+    mass = sorted(int(z) for z in sum(v*counts[:,j] for j,v in w.items()) for _ in range(31))
+    cap = 256*sum(w.values())
+    k = (2,4)[h]
+    assert sum(mass[:k]) <= cap < sum(mass[:k+1])
+    size = sum(comb(372,r) for r in range(k+1))
+    assert size*2**(355,342)[h] < 2**372
+    t = np.abs(x).sum(axis=2)
+    w = _DUAL[h][0]
+    c = 32*sum(v*t[:,j] for j,v in w.items())//(128*sum(w.values()))
+    r = Fraction((995,994)[h],1000)
+    bound = r**(-511*32)
+    for a in c:
+        bound *= ((1+r**int(a))/2)**31
+    assert bound*2**(32,48)[h] < 1
+    print('conflict flips, count per anchor, down-set bits',k,size,(32,48)[h])
 
 
 def _rotate(row,k):
@@ -124,6 +146,7 @@ def _bounds(x,h):
 def _check(root,h):
     x = _witness(root,h)
     _faces(x,h)
+    _anchors(x,h)
     _inference(x)
     _draws(x)
     _bounds(x,h)

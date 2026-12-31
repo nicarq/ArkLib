@@ -5,8 +5,13 @@ These checks use the original [L3 response](../../StockSource.lean) and
 [the six-site calculation](../six/integration.md). The benchmark's
 coordinates and cutoffs are not used here. The two saved X₃ arrays
 are reached examples, with no claim about their mass. Fixing just the
-support ranks leaves 372 independent signs, with one sign used at all
+support ranks leaves 372 independent signs, each used at all
 65,536 physical sites. The actual passing interval is [−528,495].
+At h=3, [bits, laterMask and masks](../../StockSampler.lean) use
+12 independent 129-bit words with no filtering. Each rank is uniform
+on [0,2⁹⁸), a strict subset of the C(128,31) support ranks. The
+remaining 31 independent sign bits are independent of the rank.
+Filtering from h=4 onward is unchanged.
 
 ## Every support, including degenerate cases
 
@@ -125,6 +130,6 @@ draw had 119 violations. This sample averages supports as well as signs.
 It has a different scope from the conditional table above. It cannot
 certify admission or the rare history probability.
 
-From this directory run `python3 -I -B stock.py` to rebuild both witnesses.
+With the [environment](README.md) active, run `python3 -I -B stock.py` to rebuild both witnesses.
 Supplying a directory containing the two hashed fixtures at
 `0/third.i8` and `1/third.i8` skips fixture generation.
