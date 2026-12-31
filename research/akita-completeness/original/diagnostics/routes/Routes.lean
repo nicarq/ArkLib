@@ -86,11 +86,13 @@ private theorem setup_mass : mass good = ((modulus : ℝ)⁻¹)^1179688 := by
 
 private def reject : OutputTest := fun _ _ x => 1 - admission 3 x
 
-private theorem transfer (f : Coefficients) (r : Query)
+private theorem transfer_at (f : Coefficients) (r : Query) (cost save : ℝ)
+    (budget : ∀ w : ℝ, w * (1 - 47198061 / 10^10) ≤ 1 → 0 ≤ w → w * cost ≤ 1 - save)
+    (hs : save ≤ 1)
     (G : OutputTest) (hu : UnitCost G) (hle : ∀ u p x, G u p x ≤ reject u p x)
     (price : ∀ ω x, reached f r ω 2 = some x → good ω →
-      freshStep r 2 reject ω.1 ω.2.1 x ≤ 988/1000) :
-    outputMean f r 3 G ≤ 1 - (1/140) * ((modulus : ℝ)⁻¹)^1179688 := by
+      freshStep r 2 reject ω.1 ω.2.1 x ≤ cost) :
+    outputMean f r 3 G ≤ 1 - save * ((modulus : ℝ)⁻¹)^1179688 := by
   have step : outputMean f r 3 G = outputMean f r 2 (full r 2 G) :=
     outputMean_step f r 2 (by decide) G
   rw [← setup_mass, step]
@@ -99,7 +101,7 @@ private theorem transfer (f : Coefficients) (r : Query)
   refine mean_mono fun ω => ?_
   simp only [mean_const]
   cases he : reached f r ω 2 with
-  | none => simp only [paid]; split <;> norm_num
+  | none => simp only [paid]; split <;> norm_num; linarith
   | some x =>
     simp only [paid]
     split
@@ -110,7 +112,7 @@ private theorem transfer (f : Coefficients) (r : Query)
       have hc := price ω x he h
       rw [eq] at hc ⊢
       have hp : (1:ℝ) - 47198061 / 10^10 ≤ admission 2 (pack y) := second_admission hy
-      have hf : freshStep r 2 G ω.1 ω.2.1 (pack y) ≤ 988/1000 := by
+      have hf : freshStep r 2 G ω.1 ω.2.1 (pack y) ≤ cost := by
         refine le_trans ?_ hc
         refine mean_mono fun a => ?_
         cases trial (pack y) a with
@@ -118,25 +120,44 @@ private theorem transfer (f : Coefficients) (r : Query)
         | some m => exact hle ω.1 ω.2.1 (next ω.1 (level 2) (point r ω.2.1 2) (pack y) m)
       have hw := retryWeight_floor 4096 (admission_bounds 2 (pack y)).2 hp
       have hn := retryWeight_nonneg 4096 (admission_bounds 2 (pack y)).2
-      exact (mul_le_mul_of_nonneg_left hf hn).trans (by linarith only [hw,hn])
+      have hcost := budget (retryWeight 4096 (admission 2 (pack y))) hw hn
+      exact (mul_le_mul_of_nonneg_left hf hn).trans (by linarith only [hcost])
     · rw [mul_zero, sub_zero]
       exact (hu.step r 2 _ _ _).2
 
-private theorem baseline (f : Coefficients) (r : Query) (A : OutputInvariant)
+private theorem baseline_at (f : Coefficients) (r : Query) (cost save : ℝ)
+    (budget : ∀ w : ℝ, w * (1 - 47198061 / 10^10) ≤ 1 → 0 ≤ w → w * cost ≤ 1 - save)
+    (hs : save ≤ 1) (A : OutputInvariant)
     (price : ∀ ω x, reached f r ω 2 = some x → good ω →
-      freshStep r 2 reject ω.1 ω.2.1 x ≤ 988/1000) :
-    exhaustion f r 3 ≤ 1 - (1/140) * ((modulus : ℝ)⁻¹)^1179688 ∧
-    law (standard A) f r 3 (bill (standard A) 3) ≤ 1 - (1/140) * ((modulus : ℝ)⁻¹)^1179688 := by
+      freshStep r 2 reject ω.1 ω.2.1 x ≤ cost) :
+    exhaustion f r 3 ≤ 1 - save * ((modulus : ℝ)⁻¹)^1179688 ∧
+    law (standard A) f r 3 (bill (standard A) 3) ≤ 1 - save * ((modulus : ℝ)⁻¹)^1179688 := by
   have h (u p x) : failure 3 u p x ≤ reject u p x := by
     obtain ⟨hn,hu⟩ := admission_bounds 3 x
     exact pow_le_of_le_one (sub_nonneg.mpr hu) (sub_le_self 1 hn) (by decide : 4096 ≠ 0)
   rw [mass_of_failure,first_passes f r A (by decide) (bill_bound _ _)]
-  refine ⟨transfer f r _ (unit_failure 3) h price, transfer f r _ (bill_bound _ _) ?_ price⟩
+  refine ⟨transfer_at f r cost save budget hs _ (unit_failure 3) h price, transfer_at f r cost save budget hs _ (bill_bound _ _) ?_ price⟩
   intro u p x
   rw [bill_eq]
   refine max_le (h _ _ _) ?_
   change 1 - 40 * admission 3 x ≤ 1 - admission 3 x
   linarith only [(admission_bounds 3 x).1]
+
+private theorem baseline (f : Coefficients) (r : Query) (A : OutputInvariant)
+    (price : ∀ ω x, reached f r ω 2 = some x → good ω →
+      freshStep r 2 reject ω.1 ω.2.1 x ≤ 988/1000) :
+    exhaustion f r 3 ≤ 1 - (1/140) * ((modulus : ℝ)⁻¹)^1179688 ∧
+    law (standard A) f r 3 (bill (standard A) 3) ≤ 1 - (1/140) * ((modulus : ℝ)⁻¹)^1179688 :=
+  baseline_at f r (988/1000) (1/140) (by intro w hw hn; linarith)
+    (by norm_num) A price
+
+private theorem carry_baseline (f : Coefficients) (r : Query) (A : OutputInvariant)
+    (price : ∀ ω x, reached f r ω 2 = some x → good ω →
+      freshStep r 2 reject ω.1 ω.2.1 x ≤ 1206700671/1280000000) :
+    exhaustion f r 3 ≤ 1 - (1/19) * ((modulus : ℝ)⁻¹)^1179688 ∧
+    law (standard A) f r 3 (bill (standard A) 3) ≤ 1 - (1/19) * ((modulus : ℝ)⁻¹)^1179688 :=
+  baseline_at f r (1206700671/1280000000) (1/19) (by intro w hw hn; linarith)
+    (by norm_num) A price
 
 private theorem single_site (b r : ℤ) (hb : -528 ≤ b ∧ b ≤ 495) (hr : -512 ≤ r ∧ r ≤ 512) :
     (-528 ≤ b + r ∧ b + r ≤ 495) ∨ (-528 ≤ b - r ∧ b - r ≤ 495) := by
@@ -164,14 +185,14 @@ private theorem orientations (p t : ℝ) (hp : 0 ≤ p) (hu : p ≤ 1)
   · have m := pow_le_pow_left₀ base (show 1 - p ≤ 1/2 by linarith) 17
     linarith only [m, ht]
 
-private theorem pair_budget (f : Coefficients) (r : Query) (A : OutputInvariant)
+private theorem orientation_at (f : Coefficients) (r : Query) (g cost : ℝ) (bound : 1.00001 - g ≤ cost) (A : OutputInvariant)
     (G D : OutputTest) (hG : UnitCost G) (hD : UnitCost D)
     (hp : ∀ u p x, G u p x - D u p x ≤ 2 * admission 3 x)
-    (hm : 0.27401 ≤ outputMean f r 3 G) :
-    exhaustion f r 3 ≤ 0.726 + outputMean f r 3 D ∧
-    law (standard A) f r 3 (bill (standard A) 3) ≤ 0.726 + outputMean f r 3 D := by
+    (hm : g ≤ outputMean f r 3 G) :
+    exhaustion f r 3 ≤ cost + outputMean f r 3 D ∧
+    law (standard A) f r 3 (bill (standard A) 3) ≤ cost + outputMean f r 3 D := by
   have upper (F : OutputTest) (h : ∀ u p x, F u p x ≤ bill (standard A) 3 u p x) :
-      outputMean f r 3 F ≤ 0.726 + outputMean f r 3 D := by
+      outputMean f r 3 F ≤ cost + outputMean f r 3 D := by
     refine le_trans (b := 1.00001 - outputMean f r 3 G + outputMean f r 3 D) ?_ (by linarith)
     unfold outputMean
     rw [← mean_const (α := Coins) 1.00001, ← mean_sub, ← mean_add]
@@ -190,6 +211,22 @@ private theorem pair_budget (f : Coefficients) (r : Query) (A : OutputInvariant)
   rw [bill_eq]
   exact le_max_left _ _
 
+private theorem pair_budget (f : Coefficients) (r : Query) (A : OutputInvariant)
+    (G D : OutputTest) (hG : UnitCost G) (hD : UnitCost D)
+    (hp : ∀ u p x, G u p x - D u p x ≤ 2 * admission 3 x)
+    (hm : 0.27401 ≤ outputMean f r 3 G) :
+    exhaustion f r 3 ≤ 0.726 + outputMean f r 3 D ∧
+    law (standard A) f r 3 (bill (standard A) 3) ≤ 0.726 + outputMean f r 3 D :=
+  orientation_at f r 0.27401 0.726 (by norm_num) A G D hG hD hp hm
+
+private theorem carry_pair_budget (f : Coefficients) (r : Query) (A : OutputInvariant)
+    (G D : OutputTest) (hG : UnitCost G) (hD : UnitCost D)
+    (hp : ∀ u p x, G u p x - D u p x ≤ 2 * admission 3 x)
+    (hm : 0.30144 ≤ outputMean f r 3 G) :
+    exhaustion f r 3 ≤ 0.69857 + outputMean f r 3 D ∧
+    law (standard A) f r 3 (bill (standard A) 3) ≤ 0.69857 + outputMean f r 3 D :=
+  orientation_at f r 0.30144 0.69857 (by norm_num) A G D hG hD hp hm
+
 private theorem paired_mass {α : Type} [Fintype α] [Nonempty α]
     (massAt pairCost : α → ℝ) (g d r : ℝ) (hg : 0 < g) (hd : 0 ≤ d) (hr : 0 < r)
     (h : ∀ x, g * (massAt x)^2 ≤ g * d * massAt x + pairCost x)
@@ -202,13 +239,35 @@ private theorem paired_mass {α : Type} [Fintype α] [Nonempty α]
   apply le_of_mul_le_mul_left _ (show 0 < g * (d + 2*r) by positivity)
   nlinarith only [step, tail, mul_nonneg (mul_nonneg hg.le hd) hr.le]
 
+private theorem middle_carry (x : ℤ) :
+    digit 16 1 x = (x + 136) / 16 % 16 - 8 := by
+  change ((x + 8) / 16 + 8) % 16 - 8 = _
+  omega
+
+private theorem high_carry (x : ℤ) (hx : -2184 ≤ x ∧ x ≤ 1911) :
+    digit 16 2 x = (x + 136) / 256 := by
+  change (((x + 8) / 16 + 8) / 16 + 8) % 16 - 8 = _
+  omega
+
+private theorem high_thresholds (x j : ℤ) (hx : 0 ≤ x) (_hj : 1 ≤ j) :
+    (j ≤ |(x + 136) / 256| ↔ 256*j - 136 ≤ x) ∧
+    (j ≤ |(-x + 136) / 256| ↔ 256*j - 119 ≤ x) := by
+  rw [abs_of_nonneg (show 0 ≤ (x + 136) / 256 by omega),
+    abs_of_nonpos (show (-x + 136) / 256 ≤ 0 by omega)]
+  omega
+
+#print axioms middle_carry
+#print axioms high_carry
+#print axioms high_thresholds
+#print axioms carry_baseline
+#print axioms carry_pair_budget
 #print axioms paired_mass
 #print axioms single_site
 #print axioms orientations
 #print axioms pair_budget
 #print axioms pinned_card
 #print axioms setup_mass
-#print axioms transfer
+#print axioms transfer_at
 #print axioms baseline
 
 end AkitaOriginal.Stock.Retained
