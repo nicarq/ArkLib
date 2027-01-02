@@ -8,9 +8,11 @@ canonical_url: https://eprint.iacr.org/2026/1983
 source_metadata: ../sources/DBKVBGLZT26/metadata.yml
 status: seeded
 related_modules:
+  - ArkLib/Commitments/Functional/Akita/PackedTrace.lean
   - ArkLib/Commitments/Functional/Akita/Slicing.lean
   - ArkLib/Commitments/Functional/Akita/SourceBinding.lean
   - ArkLib/Commitments/Functional/Akita/WeakBinding.lean
+  - ArkLib/Commitments/Functional/Akita/TraceEvaluation.lean
   - ArkLib/Data/Probability/SharedPool.lean
   - ArkLib/Security/CoordinateWise/Layout.lean
   - ArkLib/Data/Lattices/CyclotomicRing/SetupView.lean
@@ -75,6 +77,21 @@ layer is milestone M0 ([#1472](https://github.com/Verified-zkEVM/ArkLib/issues/1
   with the specified views. For A, the test uses the upper bound κ′β + κβ′ from
   the profiles in (174). For B and D, it uses the certified alphabet diameter.
   A change of certificate factors alone does not count.
+- **Evaluation trace for one opening group (65)–(66) and (95)–(98).**
+  [PackedTrace](../../../ArkLib/Commitments/Functional/Akita/PackedTrace.lean)
+  derives the weights and observation from the packed opening point. CompPoly puts
+  the low bits first, so the vector lists packing, position and block coordinates.
+  Each block has exactly 2^posBits positions. Only the block axis admits padding.
+  `PackedPoint.traceDot_eq` identifies the normalized trace with a dot product
+  against the inverse of ψ. Pairing against unit vectors decodes each stored
+  coordinate. Absent blocks contribute zeros. `PackedPoint.trace_eq_iff` clears
+  the invertible denominator d_A/k in (97). `PackedPoint.row_eq_eval` identifies
+  the left side of (98), computed on full-ring partials, with the multilinear
+  evaluation of the decoded table. These identities require no commitments.
+  [TraceEvaluation](../../../ArkLib/Commitments/Functional/Akita/TraceEvaluation.lean)
+  specializes the result to a fold. The theorem `Opening.weak_iff_trace` characterizes a weak
+  opening by authentication, correct partials and a single weighted evaluation of
+  the decoded messages.
 - **Lemma 3.1 (19) (Euclidean product bounds) and the multiplication norm.** Over `ZMod q`
   for a prime `q`, `Rq.negacyclicMatrix a` is the matrix `rot(a)` of Section 3.1, built from the
   centered coefficients of `a`, and `vecNegacyclicMatrix v` is the stacked `rot(v)`.
@@ -372,12 +389,17 @@ layer is milestone M0 ([#1472](https://github.com/Verified-zkEVM/ArkLib/issues/1
 
 ## Known Divergences From ArkLib
 
-- Weak binding covers a single uncompressed group with coefficient bounds. It permits
-  arbitrary position weights and scalar observations. The claim weights incorporate
-  the tensor factor θ in (101). The caller supplies these maps, the two weak openings
-  and their factors in the inner ring. The result does not derive the maps from an
-  opening point, construct a transcript tree, or bound the probability of finding
-  a collision.
+- Weak binding covers a single uncompressed group with coefficient bounds. The
+  collision theorem allows arbitrary position weights and scalar observations.
+  It takes two weak openings and their factors in the inner ring. Constructing a
+  transcript tree and bounding the probability of a collision remain open.
+- The trace specialization starts at a common packed point after tensor reduction.
+  It uses the fixed subring for an odd prime q and 2k dividing d_A, without needing
+  a field structure on this subring. For (101), the caller supplies weights ϑθ
+  and target ∑ ϑ · ṽ, where ṽ already includes the tensor factor θ. For arbitrary
+  weights the resulting equation alone cannot determine each claim's value.
+  This leaves the tensor protocol and its nonzero check, the digit weights (99)
+  and the probability bound for public batching outside the result.
 - Source binding takes the two matrices as inputs and uses the uncompressed rows.
   It permits any positive slice count, including empty slices. It derives the message
   on stored blocks and leaves unpacking and grid extension to the fixed decoder.
