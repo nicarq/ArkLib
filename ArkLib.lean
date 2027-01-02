@@ -5,6 +5,7 @@ public import ArkLib.Commitments.Functional.Akita.TraceBinding
 public import ArkLib.Commitments.Functional.Akita.TraceDigits
 public import ArkLib.Commitments.Functional.Akita.TraceFold
 public import ArkLib.Commitments.Functional.Akita.TraceLift
+public import ArkLib.Commitments.Functional.Akita.TraceSuccessor
 public import ArkLib.Commitments.Functional.Akita.TraceTrees
 public import ArkLib.Commitments.Functional.Akita.TraceUniqueness
 public import ArkLib.Commitments.Functional.Akita.TraceWitness
