@@ -1,7 +1,9 @@
 module
 
+public import ArkLib.Commitments.Functional.Akita.PackedTrace
 public import ArkLib.Commitments.Functional.Akita.Slicing
 public import ArkLib.Commitments.Functional.Akita.SourceBinding
+public import ArkLib.Commitments.Functional.Akita.TraceEvaluation
 public import ArkLib.Commitments.Functional.Akita.WeakBinding
 public import ArkLib.Commitments.Functional.Basic
 public import ArkLib.Commitments.Functional.BitZ.Bitification
