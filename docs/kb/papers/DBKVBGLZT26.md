@@ -16,6 +16,7 @@ related_modules:
   - ArkLib/Commitments/Functional/Akita/TraceBackward.lean
   - ArkLib/Commitments/Functional/Akita/TraceTrees.lean
   - ArkLib/Commitments/Functional/Akita/TraceBinding.lean
+  - ArkLib/Commitments/Functional/Akita/TraceUniqueness.lean
   - ArkLib/Security/CoordinateWise/Layout.lean
   - ArkLib/Data/Lattices/CyclotomicRing/SetupView.lean
   - ArkLib/Data/Lattices/CyclotomicRing/SharedSetup.lean
@@ -248,6 +249,17 @@ layer is milestone M0 ([#1472](https://github.com/Verified-zkEVM/ArkLib/issues/1
   coefficient bound is the common alphabet size minus one.
   `Fork.pr_disagreement_le` applies Lemma 10.20(i) to these two matrix roles.
   All slices share one B term in the sum of ordinary game advantages.
+- [Source uniqueness](../../../ArkLib/Commitments/Functional/Akita/TraceUniqueness.lean)
+  compares two openings of a common source commitment as in Corollary 10.25.
+  At depth zero, `WeakOpening.projection` retains the source blocks and the
+  raw inner digits in their padded slices. The unit factors and partials can differ.
+  `WeakOpening.Valid.certified` keeps only the source clauses of Definition 10.22.
+  `WeakOpening.Certified.compare` checks the first differing slice of B, then
+  the first differing block of A if all slices agree. It accepts class radii
+  covering the mixed bound in (164) and the two balanced alphabets in (167).
+  `Fork.backward_source_eq_iff` covers the final clause of Theorem 10.31 for
+  two successful backward steps. The projections agree exactly when neither
+  matrix check reports a conflict on this pair.
 - [`ArkLib/Security/CoordinateWise/Layout.lean`](../../../ArkLib/Security/CoordinateWise/Layout.lean)
   defines blocks and layouts, with the special layouts and their arities.
 - [`SetupView.split`](../../../ArkLib/Data/Lattices/CyclotomicRing/SetupView.lean) implements
@@ -437,6 +449,16 @@ layer is milestone M0 ([#1472](https://github.com/Verified-zkEVM/ArkLib/issues/1
 
 ## Known Divergences From ArkLib
 
+- We specialize Corollary 10.25 to one evaluation-trace group and one claim.
+  The common uncompressed shape fixes the response encoding and the dimensions
+  of D. The table sizes, alphabets, factors, evaluation points, claimed values,
+  D matrices and opening payloads can differ. Equality of source commitments
+  includes both matrix views and the ordered outer images.
+  We prove both directions for the specific pair. For balanced alphabets of
+  sizes `b` and `b′`, the mixed digit bound is `b / 2 + b′ / 2 - 1`. It bounds
+  centered residues even when reduction identifies distinct integers.
+  The bound may be vacuous at half the modulus. The scheduled maximum over
+  profiles and the canonical setup reference are outside the result.
 - `Akita.TraceFold` takes one group and one claim with batching weight one,
   evaluation trace, no compression and no offloading. It takes the matrices,
   payloads, challenges, position and block weights, trace basis values, scale
@@ -504,9 +526,11 @@ layer is milestone M0 ([#1472](https://github.com/Verified-zkEVM/ArkLib/issues/1
   initial range point `τ₀`. Equation (189) charges `k / |F|` for `τ₀` separately.
   `Reduction.numerator` already includes the `k` for this draw.
 - Theorem 10.31 still needs an extractor from accepting protocol subtrees,
-  recursive authentication of the outgoing claims, uniqueness across invocations
-  and a polynomial running time bound. Other open cases include mixed digit
-  alphabets and Euclidean response bounds.
+  recursive authentication of the outgoing claims and a polynomial running
+  time bound. Source uniqueness still needs compressed paths, different
+  shapes within a comparison class and registered reference occurrences.
+  Other open cases include different digit alphabets within a single fold
+  and Euclidean response bounds.
 - The knowledge error and expected tree size of Corollary 10.11 and Lemma 10.14 (i) as statements
   about an extractor. The tree finder of a layout exists (`Layout.isTreeFinder_treeFinder`, with
   error `Layout.error` and cost `Layout.arity`). Three pieces remain: a finder over every block of
