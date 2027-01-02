@@ -12,6 +12,9 @@ related_modules:
   - ArkLib/Commitments/Functional/Akita/TraceFold.lean
   - ArkLib/Commitments/Functional/Akita/TraceLift.lean
   - ArkLib/Commitments/Functional/Akita/TraceWitness.lean
+  - ArkLib/Commitments/Functional/Akita/TraceDigits.lean
+  - ArkLib/Commitments/Functional/Akita/TraceBackward.lean
+  - ArkLib/Commitments/Functional/Akita/TraceTrees.lean
   - ArkLib/Security/CoordinateWise/Layout.lean
   - ArkLib/Data/Lattices/CyclotomicRing/SetupView.lean
   - ArkLib/Data/Lattices/CyclotomicRing/SharedSetup.lean
@@ -221,6 +224,21 @@ layer is milestone M0 ([#1472](https://github.com/Verified-zkEVM/ArkLib/issues/1
   proves that changing the suffix preserves the native equations and scalar row.
   `Plan.exists_complete` extends a true prefix to a field table with honest quotients
   that passes every row challenge.
+- [The sibling digit bound](../../../ArkLib/Commitments/Functional/Akita/TraceDigits.lean)
+  in (78) applies to centered coefficients. The alphabet sets the digit bound and
+  the response radix sets the place values. Equality of the raw inputs to the
+  outer and opening matrices implies equality of the recomposed ring values.
+- [One-fold extraction](../../../ArkLib/Commitments/Functional/Akita/TraceBackward.lean)
+  implements the exact-branch step of Corollary 10.32. Each block has a pair of
+  children whose challenges agree on all other blocks. Their difference at that block
+  must be a unit of bounded coefficient mass. Each child supplies exact equations
+  and digit bounds. Then `Fork.backward_spec` gives a weak opening or identifies
+  two different inputs to the same outer or opening commitment. `PathConflict.distance_le`
+  bounds their coefficient distance by the alphabet size minus one.
+- [The batching tree theorem](../../../ArkLib/Commitments/Functional/Akita/TraceTrees.lean)
+  allows different evaluation points and trees across children. Within a child,
+  `Plan.Certified` requires true combined inputs on one fixed table at every leaf.
+  `Fork.backward_of_trees` uses interpolation to supply the exact equations.
 - [`ArkLib/Security/CoordinateWise/Layout.lean`](../../../ArkLib/Security/CoordinateWise/Layout.lean)
   defines blocks and layouts, with the special layouts and their arities.
 - [`SetupView.split`](../../../ArkLib/Data/Lattices/CyclotomicRing/SetupView.lean) implements
@@ -419,6 +437,13 @@ layer is milestone M0 ([#1472](https://github.com/Verified-zkEVM/ArkLib/issues/1
   cells. The rows ignore unused table cells.
   The extension in `Plan.exists_honest` places each field coefficient in digit zero.
   This witnesses the layout over the field, with no guarantee of balanced digits.
+- The backward step takes one common alphabet for the entire table, including
+  quotient entries, with no binary segment. It covers the coefficient route.
+  Bounds use centered residues. An integer interpretation without wraparound
+  needs separate schedule bounds. The caller supplies the sibling pairs, checks
+  admissibility and provides the exact branches or the certified trees.
+  On disagreement, the result identifies the two bounded openings of the same
+  payload. The reduction to the matrix problem in Theorem 10.31 is separate.
 - The lift accepts a public linear layout on any finite index type. Figure 6 uses
   a Boolean table with quotient slices appended before the challenges. The caller
   supplies the layout, any scalar rows and padding. Overlapping reads need not admit
@@ -460,11 +485,14 @@ layer is milestone M0 ([#1472](https://github.com/Verified-zkEVM/ArkLib/issues/1
   committed witness. Figure 5 still needs multiple claims and groups, coefficient
   packing and compression. Other open work includes proving scheduled bounds on
   quotient digits, deriving (124), evaluating weights succinctly, fusing norm checks,
-  backward extraction and the knowledge bound of Lemma 10.37.
-  Equation (187) adds one per coordinate of each
-  Sum-check to that stage’s ordinary soundness numerator. It excludes the
+  and proving the knowledge bound of Lemma 10.37. Equation (187) adds one per
+  coordinate of each Sum-check to that stage’s ordinary soundness numerator. It excludes the
   initial range point `τ₀`. Equation (189) charges `k / |F|` for `τ₀` separately.
   `Reduction.numerator` already includes the `k` for this draw.
+- Theorem 10.31 still needs an extractor from accepting protocol subtrees,
+  recursive authentication of the outgoing claims, uniqueness across invocations
+  and a polynomial running time bound. Other open cases include mixed digit
+  alphabets and Euclidean response bounds.
 - The knowledge error and expected tree size of Corollary 10.11 and Lemma 10.14 (i) as statements
   about an extractor. The tree finder of a layout exists (`Layout.isTreeFinder_treeFinder`, with
   error `Layout.error` and cost `Layout.arity`). Three pieces remain: a finder over every block of

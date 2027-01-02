@@ -1,7 +1,10 @@
 module
 
+public import ArkLib.Commitments.Functional.Akita.TraceBackward
+public import ArkLib.Commitments.Functional.Akita.TraceDigits
 public import ArkLib.Commitments.Functional.Akita.TraceFold
 public import ArkLib.Commitments.Functional.Akita.TraceLift
+public import ArkLib.Commitments.Functional.Akita.TraceTrees
 public import ArkLib.Commitments.Functional.Akita.TraceWitness
 public import ArkLib.Commitments.Functional.Basic
 public import ArkLib.Commitments.Functional.BitZ.Bitification
