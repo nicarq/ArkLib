@@ -48,13 +48,18 @@ private theorem representative {x : ZMod q} (h : Balanced b x) :
   · exact ⟨j, by simp, by omega, by omega⟩
   · exact ⟨-((j : ℤ) + 1), by simp, by omega, by omega⟩
 
+private theorem mixed_difference {b' : Base} {x y : ZMod q}
+    (hx : Balanced b x) (hy : Balanced b' y) :
+    (x - y).valMinAbs.natAbs ≤ b.size / 2 + b'.size / 2 - 1 := by
+  obtain ⟨u, hu, lu, ru⟩ := representative hx
+  obtain ⟨v, hv, lv, rv⟩ := representative hy
+  exact (valMinAbs_natAbs_le (u - v) (by rw [Int.cast_sub, hu, hv])).trans (by omega)
+
 /-- The two endpoints of the balanced alphabet differ by `b.size - 1`.
 This bound also holds after reduction modulo the prime. -/
 theorem digit_sub_le {x y : ZMod q} (hx : Balanced b x) (hy : Balanced b y) :
     (x - y).valMinAbs.natAbs ≤ b.size - 1 := by
-  obtain ⟨u, hu, lu, ru⟩ := representative hx
-  obtain ⟨v, hv, lv, rv⟩ := representative hy
-  exact (valMinAbs_natAbs_le (u - v) (by rw [Int.cast_sub, hu, hv])).trans (by omega)
+  exact (mixed_difference hx hy).trans (by omega)
 
 private theorem balanced_cell [Fact (Nat.Prime q)] (hw : ∀ t, Balanced b (w t)) (n : ℕ) :
     Balanced b (dotProduct w (cell q k n)) := by
@@ -135,15 +140,22 @@ def InAlphabet (b : Base) {n e : ℕ} (z : Fin n → Native q e) : Prop :=
   ∀ i j, j < (powTwoCyclotomic (R := ZMod q) e).φ.natDegree →
     Balanced b ((z i).val.coeff j)
 
+/-- For two balanced alphabets each endpoint contributes half its size.
+The positive endpoints are excluded, so the diameter loses one. -/
+theorem InAlphabet.sub_le_mixed {b' : Base} {n e : ℕ} {z z' : Fin n → Native q e}
+    (hz : InAlphabet b z) (hz' : InAlphabet b' z') :
+    vecLInftyNorm (powTwoCyclotomic e) (z - z') ≤ b.size / 2 + b'.size / 2 - 1 := by
+  refine Finset.sup_le fun i _ ↦ Finset.sup_le fun j hj ↦ ?_
+  change ((Rq.coeffHom (powTwoCyclotomic e) j) (z i - z' i)).valMinAbs.natAbs ≤ _
+  rw [map_sub]
+  exact mixed_difference (hz i j (Finset.mem_range.mp hj)) (hz' i j (Finset.mem_range.mp hj))
+
 /-- A common alphabet bounds even a disagreement of two raw inputs, with no
 radix powers since the matrix reads the digits directly. -/
 theorem InAlphabet.sub_le {n e : ℕ} {z z' : Fin n → Native q e}
     (hz : InAlphabet b z) (hz' : InAlphabet b z') :
     vecLInftyNorm (powTwoCyclotomic e) (z - z') ≤ b.size - 1 := by
-  refine Finset.sup_le fun i _ ↦ Finset.sup_le fun j hj ↦ ?_
-  change ((Rq.coeffHom (powTwoCyclotomic e) j) (z i - z' i)).valMinAbs.natAbs ≤ _
-  rw [map_sub]
-  exact digit_sub_le (hz i j (Finset.mem_range.mp hj)) (hz' i j (Finset.mem_range.mp hj))
+  exact (hz.sub_le_mixed hz').trans (by omega)
 
 /-- The opening matrix reads only certified digits. -/
 theorem partialDigits_mem (p : Shape) (hw : ∀ t, Balanced b (w t)) :
@@ -174,8 +186,9 @@ private theorem parts_lt {a d l : ℕ} (hd : d ≤ a) (hl : l < 2 ^ a) :
   rw [Nat.div_lt_iff_lt_mul (by positivity), ← pow_add, Nat.sub_add_cancel hd]
   exact hl
 
-private theorem of_coefficients {e : ℕ} {C : Column q k e}
-    (h : ∀ l, dotProduct w (C l) = dotProduct v (C l)) : read C w = read C v := by
+private theorem of_coefficients {e k' : ℕ} {v : Cube k' → ZMod q}
+    {C : Column q k e} {C' : Column q k' e}
+    (h : ∀ l, dotProduct w (C l) = dotProduct v (C' l)) : read C w = read C' v := by
   simp only [read, RingSwitching.Lift.Batching.readRq, h]
 
 /-- Agreement on the raw opening path gives agreement on every full-ring partial. -/
@@ -196,30 +209,40 @@ theorem partial_eq (h : partialDigits p w = partialDigits p v) (i : Fin p.blocks
   simp only [partialDigits, coeff_read] at he
   exact congrArg (_ * ·) he
 
-/-- Agreement on all raw outer slices gives agreement on every full-ring inner
-image. The selected column belongs to the unique slice containing the block. -/
-theorem inner_eq (h : innerDigits p w = innerDigits p v) (r : Fin p.nA.val)
+/-- The native columns determine the inner image even when the two tables
+use different numbers of variables. The local index depends only on the slice. -/
+theorem inner_eq_of_slices {k' : ℕ} {v : Cube k' → ZMod q}
+    (h : innerDigits p w = innerDigits p v) (r : Fin p.nA.val)
     (i : Fin p.blocks.val) : read (innerRead p r i) w = read (innerRead p r i) v := by
   obtain ⟨s, ⟨hlo, hhi⟩, _⟩ := unique_slice p i
   apply of_coefficients
   intro l
-  rw [innerRead, dot_recompose, dot_recompose]
+  simp only [innerRead, dot_recompose]
   apply Finset.sum_congr rfl
   intro u _
   have hl := l.isLt.trans_eq (powTwoCyclotomic_natDegree (R := ZMod q) p.a)
   let c : Fin p.perBlock := ⟨_, packed_lt (packed_lt r.isLt (parts_lt p.outer_le hl)) u.isLt⟩
-  obtain ⟨j, _, hj⟩ := outerRead_block (q := q) (k := k) p s i hlo hhi c
+  obtain ⟨j, hj, hcol⟩ := outerRead_block (q := q) (k := k) p s i hlo hhi c
+  obtain ⟨j', hj', hcol'⟩ := outerRead_block (q := q) (k := k') p s i hlo hhi c
+  have heq : j' = j := Fin.ext (hj'.trans hj.symm)
+  subst j'
   let t : Fin (powTwoCyclotomic (R := ZMod q) p.b).φ.natDegree :=
     ⟨l.val % 2 ^ p.b, by
       rw [powTwoCyclotomic_natDegree (R := ZMod q) p.b]
       exact Nat.mod_lt _ (by positivity)⟩
   have he := congrArg (fun z : Native q p.b ↦ z.val.coeff t.val) (congrFun (congrFun h s) j)
-  simp only [innerDigits, coeff_read, hj] at he
+  simp only [innerDigits, coeff_read, hcol, hcol'] at he
   have ha : i.val * p.perBlock + c.val =
       ((i.val * p.nA.val + r.val) * 2 ^ (p.a - p.b) + l.val / 2 ^ p.b) *
         p.opening.depth.val + u.val := by
     simp only [c, Shape.perBlock, Nat.add_mul, Nat.mul_assoc, Nat.add_assoc]
   rw [ha] at he
   exact congrArg (_ * ·) he
+
+/-- Agreement on all raw outer slices gives agreement on every full-ring inner
+image. The selected column belongs to the unique slice containing the block. -/
+theorem inner_eq (h : innerDigits p w = innerDigits p v) (r : Fin p.nA.val)
+    (i : Fin p.blocks.val) : read (innerRead p r i) w = read (innerRead p r i) v :=
+  inner_eq_of_slices h r i
 
 end Akita.TraceFold
