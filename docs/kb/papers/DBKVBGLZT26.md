@@ -17,6 +17,7 @@ related_modules:
   - ArkLib/Commitments/Functional/Akita/TraceTrees.lean
   - ArkLib/Commitments/Functional/Akita/TraceBinding.lean
   - ArkLib/Commitments/Functional/Akita/TraceUniqueness.lean
+  - ArkLib/Commitments/Functional/Akita/TraceSuccessor.lean
   - ArkLib/Security/CoordinateWise/Layout.lean
   - ArkLib/Data/Lattices/CyclotomicRing/SetupView.lean
   - ArkLib/Data/Lattices/CyclotomicRing/SharedSetup.lean
@@ -260,6 +261,19 @@ layer is milestone M0 ([#1472](https://github.com/Verified-zkEVM/ArkLib/issues/1
   `Fork.backward_source_eq_iff` covers the final clause of Theorem 10.31 for
   two successful backward steps. The projections agree exactly when neither
   matrix check reports a conflict on this pair.
+- [Successor consistency](../../../ArkLib/Commitments/Functional/Akita/TraceSuccessor.lean)
+  covers the common-source condition in Definition 10.30 for the evaluation
+  points and binary batching paths of one fold. Each leaf supplies a source
+  certificate against a commitment specified for the child.
+  The combined input must hold on that leaf's own decoded table.
+  The comparison includes the raw inner digits.
+  If every projection agrees with the first in that child, `SuccessorTree.certified`
+  recovers the single table needed by `Plan.Certified`. Other children may use
+  different commitments, tables, points and trees. `Descendants.backward_binding`
+  applies the exact-branch step of Theorem 10.31 in the backward induction
+  of Theorem 10.40.
+  It gives a valid parent opening or identifies a matrix conflict in the
+  successor or the parent.
 - [`ArkLib/Security/CoordinateWise/Layout.lean`](../../../ArkLib/Security/CoordinateWise/Layout.lean)
   defines blocks and layouts, with the special layouts and their arities.
 - [`SetupView.split`](../../../ArkLib/Data/Lattices/CyclotomicRing/SetupView.lean) implements
@@ -472,7 +486,17 @@ layer is milestone M0 ([#1472](https://github.com/Verified-zkEVM/ArkLib/issues/1
   quotient entries, with no binary segment. It covers the coefficient route.
   Bounds use centered residues. An integer interpretation without wraparound
   needs separate schedule bounds. The caller supplies the sibling pairs, checks
-  admissibility and provides the exact branches or the certified trees.
+  admissibility and provides exact branches, certified trees or successor evidence.
+- The successor comparison uses exactly `2d_A` distinct evaluation points and
+  binary batching trees. The caller must bind each child's supplied commitment
+  to its outgoing transcript and the scheduled setup views.
+  The successor shape and table size are common across the fold, but can differ
+  from the parent's. The caller supplies a fixed decoder on the recomposed grid.
+  The proof needs no injectivity assumption on this decoder. The source
+  certificates must cover comparisons with the first leaf at the supplied
+  radii. Different leaves may use different certified alphabets and bounds.
+  The result assumes truthful combined inputs for the uncompressed
+  single-group, single-claim coefficient route.
 - The probability bound for the two paths fixes the shape, table size,
   field map and radii before sampling the setup. It covers disagreement
   whenever some public instance, opening and common alphabet satisfy the
@@ -527,7 +551,9 @@ layer is milestone M0 ([#1472](https://github.com/Verified-zkEVM/ArkLib/issues/1
   `Reduction.numerator` already includes the `k` for this draw.
 - Theorem 10.31 still needs an extractor from accepting protocol subtrees,
   recursive authentication of the outgoing claims and a polynomial running
-  time bound. Source uniqueness still needs compressed paths, different
+  time bound. Theorem 10.40 also needs a concrete decoder and a proof that
+  the recursive suffix establishes the combined inputs used here.
+  Source uniqueness still needs compressed paths, different
   shapes within a comparison class and registered reference occurrences.
   Other open cases include different digit alphabets within a single fold
   and Euclidean response bounds.
