@@ -220,7 +220,15 @@ layer is milestone M0 ([#1472](https://github.com/Verified-zkEVM/ArkLib/issues/1
 - [Quotient extension](../../../ArkLib/Commitments/Functional/Akita/TraceWitness.lean)
   proves that changing the suffix preserves the native equations and scalar row.
   `Plan.exists_complete` extends a true prefix to a field table with honest quotients
-  that passes every row challenge.
+  that passes every row challenge. For a balanced prefix, `Plan.exists_balanced_complete`
+  fills each quotient segment with balanced digits and zeros the trailing padding.
+  Each radix must fit the common alphabet and each digit count must cover the field.
+  `Plan.exists_mem_combinedInput` puts the same completed table in the input of the
+  fused protocol for every pair of public challenges. The selected binary positions
+  must lie in the prefix and already contain −1 or 0.
+  This gives `Fusion.liftedInput` before the verifier draws either challenge.
+  `Fusion.lifted_perfectlyComplete` proves that the honest run accepts and leaves
+  a true evaluation claim on that table.
 - [`ArkLib/Security/CoordinateWise/Layout.lean`](../../../ArkLib/Security/CoordinateWise/Layout.lean)
   defines blocks and layouts, with the special layouts and their arities.
 - [`SetupView.split`](../../../ArkLib/Data/Lattices/CyclotomicRing/SetupView.lean) implements
@@ -417,8 +425,13 @@ layer is milestone M0 ([#1472](https://github.com/Verified-zkEVM/ArkLib/issues/1
   The algebra allows more general weights and dimensions than an admitted schedule.
   A radix can vanish modulo the prime. The table and row cubes may have spare
   cells. The rows ignore unused table cells.
-  The extension in `Plan.exists_honest` places each field coefficient in digit zero.
-  This witnesses the layout over the field, with no guarantee of balanced digits.
+  `Plan.exists_honest` witnesses the layout by placing each coefficient in digit zero.
+  For the balanced extension, `Encoding.decomposition` chooses the integer lift
+  before the shift and digit split, following Section 3.3. The paper uses powers
+  of two at ceiling-log depth. The proof works for any radix above one and any
+  depth whose radix power covers the modulus. It rounds half the radix down
+  for odd radices. The result gives a table for the range and row checks under
+  these hypotheses. It does not establish them for a particular schedule.
 - The lift accepts a public linear layout on any finite index type. Figure 6 uses
   a Boolean table with quotient slices appended before the challenges. The caller
   supplies the layout, any scalar rows and padding. Overlapping reads need not admit
@@ -458,9 +471,9 @@ layer is milestone M0 ([#1472](https://github.com/Verified-zkEVM/ArkLib/issues/1
 
 - The fused Sum-check leaves one evaluation claim to check against the
   committed witness. Figure 5 still needs multiple claims and groups, coefficient
-  packing and compression. Other open work includes proving scheduled bounds on
-  quotient digits, deriving (124), evaluating weights succinctly, fusing norm checks,
-  backward extraction and the knowledge bound of Lemma 10.37.
+  packing and compression. It remains to verify quotient capacity for concrete
+  schedules, derive (124), evaluate weights succinctly, fuse norm checks and
+  prove backward extraction and the knowledge bound of Lemma 10.37.
   Equation (187) adds one per coordinate of each
   Sum-check to that stage’s ordinary soundness numerator. It excludes the
   initial range point `τ₀`. Equation (189) charges `k / |F|` for `τ₀` separately.
