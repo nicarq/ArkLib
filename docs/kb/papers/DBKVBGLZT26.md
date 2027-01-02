@@ -8,6 +8,7 @@ canonical_url: https://eprint.iacr.org/2026/1983
 source_metadata: ../sources/DBKVBGLZT26/metadata.yml
 status: seeded
 related_modules:
+  - ArkLib/Commitments/Functional/Akita/PartialBinding.lean
   - ArkLib/Data/Probability/SharedPool.lean
   - ArkLib/Security/CoordinateWise/Layout.lean
   - ArkLib/Data/Lattices/CyclotomicRing/SetupView.lean
@@ -49,6 +50,14 @@ layer is milestone M0 ([#1472](https://github.com/Verified-zkEVM/ArkLib/issues/1
 
 ## What ArkLib Uses From This Paper
 
+- **Equation (70) and Table 3 (uncompressed partial evaluations).**
+  [`successTag_of_partial_collision`](../../../ArkLib/Commitments/Functional/Akita/PartialBinding.lean)
+  takes two distinct digit vectors for the same payload and matrix view. For each opening,
+  a fixed quotient passes the row checks at twice the common degree bound in distinct
+  points. A range sum vanishes on a tree with distinct siblings. These checks imply
+  that the difference is a nonzero kernel vector of coefficient norm at most `b − 1`.
+  This gives the success event of Lemma 10.20 for the selected tag. The caller supplies
+  the openings, the coefficient locations and a common balanced alphabet of size `b`.
 - **Lemma 3.1 (19) (Euclidean product bounds) and the multiplication norm.** Over `ZMod q`
   for a prime `q`, `Rq.negacyclicMatrix a` is the matrix `rot(a)` of Section 3.1, built from the
   centered coefficients of `a`, and `vecNegacyclicMatrix v` is the stacked `rot(v)`.
