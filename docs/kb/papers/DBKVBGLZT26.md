@@ -15,6 +15,7 @@ related_modules:
   - ArkLib/Commitments/Functional/Akita/TraceDigits.lean
   - ArkLib/Commitments/Functional/Akita/TraceBackward.lean
   - ArkLib/Commitments/Functional/Akita/TraceTrees.lean
+  - ArkLib/Commitments/Functional/Akita/TraceBinding.lean
   - ArkLib/Security/CoordinateWise/Layout.lean
   - ArkLib/Data/Lattices/CyclotomicRing/SetupView.lean
   - ArkLib/Data/Lattices/CyclotomicRing/SharedSetup.lean
@@ -239,6 +240,14 @@ layer is milestone M0 ([#1472](https://github.com/Verified-zkEVM/ArkLib/issues/1
   allows different evaluation points and trees across children. Within a child,
   `Plan.Certified` requires true combined inputs on one fixed table at every leaf.
   `Fork.backward_of_trees` uses interpolation to supply the exact equations.
+- [Binding of the carried paths](../../../ArkLib/Commitments/Functional/Akita/TraceBinding.lean)
+  connects the disagreement in Corollary 10.32 to `ModuleSIS.relation`.
+  `Fork.backward_binding` and `Fork.backward_binding_of_trees` cover the digit
+  paths of Theorem 10.31 at depth zero of Lemma 4.3. The difference uses
+  the padded width of one B slice or the full width of D. Its centered
+  coefficient bound is the common alphabet size minus one.
+  `Fork.pr_disagreement_le` applies Lemma 10.20(i) to these two matrix roles.
+  All slices share one B term in the sum of ordinary game advantages.
 - [`ArkLib/Security/CoordinateWise/Layout.lean`](../../../ArkLib/Security/CoordinateWise/Layout.lean)
   defines blocks and layouts, with the special layouts and their arities.
 - [`SetupView.split`](../../../ArkLib/Data/Lattices/CyclotomicRing/SetupView.lean) implements
@@ -442,8 +451,13 @@ layer is milestone M0 ([#1472](https://github.com/Verified-zkEVM/ArkLib/issues/1
   Bounds use centered residues. An integer interpretation without wraparound
   needs separate schedule bounds. The caller supplies the sibling pairs, checks
   admissibility and provides the exact branches or the certified trees.
-  On disagreement, the result identifies the two bounded openings of the same
-  payload. The reduction to the matrix problem in Theorem 10.31 is separate.
+- The probability bound for the two paths fixes the shape, table size,
+  field map and radii before sampling the setup. It covers disagreement
+  whenever some public instance, opening and common alphabet satisfy the
+  exact branches, both prefix equations and both radius bounds. This event
+  allows forks without admissible sibling pairs. It does not compare two
+  alphabets or derive radii for a class of schedules. Large radii may give
+  a vacuous shortness test. The bound concerns probability only.
 - The lift accepts a public linear layout on any finite index type. Figure 6 uses
   a Boolean table with quotient slices appended before the challenges. The caller
   supplies the layout, any scalar rows and padding. Overlapping reads need not admit
