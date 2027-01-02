@@ -15,6 +15,15 @@ The fold quotient in (115) is 1. The inner row in (114) subtracts the challenge
 sum from A·z, so its quotient is −1. The first outer slice reads a zero after block zero.
 The second slice reads both remaining blocks. The opening matrix sees all three.
 
+The mixed-radix example uses two base-16 digits per degree-four coefficient
+and three base-eight digits per degree-two coefficient. The main prefix
+ends at offset 28. Quotients end at offset 62, leaving two padding cells.
+
+A second example works modulo five. Its partial is −X and its opening
+matrix is −2X. Their product has quotient 2 modulo X² + 1. A single digit
+2 is outside the base-four range, but −2 + 4 · 1 represents it. The selected
+binary digit is −1 in the main prefix.
+
 Parts of this file were produced with OpenAI Codex.
 -/
 
@@ -58,6 +67,34 @@ info: 'Akita.TraceFold.Plan.exists_complete' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms Akita.TraceFold.Plan.exists_complete
+
+/--
+info: 'Akita.TraceFold.Plan.exists_balanced_complete' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms Akita.TraceFold.Plan.exists_balanced_complete
+
+/--
+info: 'Akita.TraceFold.Encoding.digit_balanced' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms Akita.TraceFold.Encoding.digit_balanced
+
+/--
+info: 'Akita.TraceFold.Plan.exists_mem_combinedInput' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms Akita.TraceFold.Plan.exists_mem_combinedInput
+
+/--
+info: 'VanishingCheck.DigitRange.Fusion.lifted_perfectlyComplete' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms VanishingCheck.DigitRange.Fusion.lifted_perfectlyComplete
 
 private instance : Fact (Nat.Prime 97) := ⟨by decide⟩
 private abbrev F := ZMod 97
@@ -342,4 +379,139 @@ private theorem badOuter : ¬ wrongOuter.Holds (RingHom.id F) 0 := by
 example := batch_bound wrongOuter badOuter
 example := @verifier_bound wrongOuter badOuter
 
+/-- Use different radices for the two ring degrees and leave two cells for padding. -/
+private def mixedPlan : Plan 97 shape F 6 3 :=
+  { zeroPlan with
+    quotient := fun i ↦ if i.val < 2 then ⟨16, 2, by decide⟩ else ⟨8, 3, by decide⟩
+    space := by decide }
+
+example {v : Cube 6 → F} (hv : SamePrefix shape 0 v) :
+    ∃ w, SamePrefix shape v w ∧ mixedPlan.Honest w ∧ (∀ t, Balanced .b16 (w t)) ∧
+      (∀ t, 62 ≤ (finFunctionFinEquiv t).val → w t = 0) ∧
+      ∀ a τ,
+        let z := batch (mixedPlan.rows (RingHom.id F) a) τ
+        ((), w) ∈ combinedInput z.weight ∅ z.target .b16 := by
+  have h : mixedPlan.Holds (RingHom.id F) v :=
+    (mixedPlan.holds_iff_of_samePrefix _ hv).mp good
+  have hw (t) (ht : (finFunctionFinEquiv t).val < shape.quotientStart) : Balanced .b16 (v t) := by
+    rw [← hv t ht]
+    exact ⟨0, by decide, Or.inl rfl⟩
+  obtain ⟨w, hp, hh, hb, hz, hr⟩ := mixedPlan.exists_balanced_complete
+    (RingHom.id F) .b16 h hw (by decide) (by decide)
+  exact ⟨w, hp, hh, hb, hz, fun a τ ↦ ⟨hb, sub_eq_zero.mp (hr a τ), by simp⟩⟩
+
+namespace Small
+
+private instance : Fact (Nat.Prime 5) := ⟨by decide⟩
+/-- The test field distinguishes the residues of 2 and −2. -/
+private abbrev B := ZMod 5
+/-- Two base-four digits suffice for every residue in the test field. -/
+private def enc : Encoding := ⟨4, 2, by decide⟩
+
+/-- info: [[0, 0], [1, 0], [3, 1], [3, 0], [4, 0]] -/
+#guard_msgs in
+#eval (List.range 5).map fun i ↦ (List.finRange enc.depth.val).map fun u ↦
+  ((enc.decomposition (q := 5) (by decide)).digit i u).val
+
+example : ∀ u, Balanced .b4 ((enc.decomposition (q := 5) (by decide)).digit 2 u) :=
+  enc.digit_balanced (by decide) (by decide) 2
+
+/-- The main prefix uses one digit per coefficient, unlike the quotient suffix. -/
+private def single : Encoding := ⟨4, 1, by decide⟩
+
+/-- One block and one position in each of the three degree-two rings. -/
+private def small : Shape where
+  a := 1
+  b := 1
+  d := 1
+  outer_le := by decide
+  opening_le := by decide
+  blocks := 1
+  positions := 1
+  sliceBits := 0
+  slices_le := by decide
+  nA := 1
+  nB := 1
+  nD := 1
+  source := single
+  response := single
+  opening := single
+
+/-- The class of `X` in the quadratic ring with `X² = −1`. -/
+private def gen : Native 5 1 := Rq.mk (powTwoCyclotomic 1) CPolynomial.X
+
+/-- The opening matrix and partial multiply to `2X²`, so the honest quotient is 2. -/
+private def examplePlan : Plan 5 small B 5 3 where
+  inst := {
+    challenge := fun _ ↦ 0
+    position := fun _ ↦ 1
+    A := fun _ _ ↦ 1
+    B := fun _ _ ↦ 1
+    D := fun _ _ ↦ -(gen + gen)
+    outer := fun _ _ ↦ gen
+    opening := fun _ ↦ -2
+  }
+  opening := ⟨fun _ ↦ 1, fun _ ↦ 1, 1, one_ne_zero, -1⟩
+  quotient _ := enc
+  space := by decide
+  slots := by decide
+
+/-- A valid main prefix followed by out-of-range digits, including in the padding. -/
+private def inputTable (x : Cube 5) : B :=
+  match (finFunctionFinEquiv x).val with
+  | 3 => -1
+  | 5 => 1
+  | n => if n < small.quotientStart then 0 else 2
+
+/-- The binary check selects the negative digit of the main prefix. -/
+private def support : Finset (Cube 5) := {finFunctionFinEquiv.symm 3}
+
+private theorem holds : examplePlan.Holds (RingHom.id B) inputTable := by
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ?_⟩
+  · decide +kernel
+  · decide +kernel
+  · intro s
+    funext j
+    revert s j
+    decide +kernel
+  · funext j
+    revert j
+    decide +kernel
+  · unfold Opening.Holds
+    decide +kernel
+
+example (m : Cube 5 → B) (v : B) : ((), inputTable) ∉ combinedInput m support v .b4 := by
+  intro h
+  have hb := h.1 (finFunctionFinEquiv.symm 31)
+  rw [← VanishingCheck.DigitRange.residual_eq_zero_iff] at hb
+  exact (by decide +kernel : VanishingCheck.DigitRange.residual .b4
+    (inputTable (finFunctionFinEquiv.symm 31)) ≠ 0) hb
+
+private theorem completed : ∃ w, SamePrefix small inputTable w ∧ examplePlan.Honest w ∧
+    w (finFunctionFinEquiv.symm 31) = 0 ∧
+    ∀ a τ, let z := batch (examplePlan.rows (RingHom.id B) a) τ
+           ((), w) ∈ combinedInput z.weight support z.target .b4 := by
+  have hw (t) (ht : (finFunctionFinEquiv t).val < small.quotientStart) :
+      Balanced .b4 (inputTable t) := by
+    rw [← VanishingCheck.DigitRange.residual_eq_zero_iff]
+    revert t
+    decide +kernel
+  obtain ⟨w, hp, hh, hz, hc⟩ := examplePlan.exists_mem_combinedInput (RingHom.id B)
+    .b4 support holds hw (by decide) (by decide)
+    (by decide +kernel)
+    (by decide +kernel)
+  exact ⟨w, hp, hh, hz _ (by rw [Equiv.apply_symm_apply]; decide), hc⟩
+
+example : ∃ w, SamePrefix small inputTable w ∧ examplePlan.Honest w ∧
+    Interactive.Choreo.PerfectlyComplete
+      (lifted (examplePlan.rows (RingHom.id B)) support .b4)
+      ({((), w)} : Set (Unit × (Cube 5 → B))).unitRelation (output B 5).unitRelation := by
+  obtain ⟨w, hp, hh, _, hc⟩ := completed
+  refine ⟨w, hp, hh, ?_⟩
+  intro x u hx
+  have hx' : x = ((), w) := hx
+  subst x
+  exact lifted_perfectlyComplete _ _ _ _ u hc
+
+end Small
 end TraceFoldTest

@@ -78,6 +78,26 @@ def lifted (rows : F → Cube s → Row F (Cube k)) (I : Finset (Cube k)) (b : B
     verifier sends challenge c : F × (Fin s → F)
     run combined (batch (rows c.1) c.2).weight I (batch (rows c.1) c.2).target b
 
+/-- The table satisfies the digit constraints and the batched row for every challenge pair. -/
+def liftedInput (rows : F → Cube s → Row F (Cube k)) (I : Finset (Cube k)) (b : Base) :
+    Set (Unit × (Reduction.table F k).Data) :=
+  {p | ∀ a τ,
+    let z := batch (rows a) τ
+    p ∈ combinedInput z.weight I z.target b}
+
+/-- On every table in `liftedInput`, the honest prover passes all checks and leaves a true
+evaluation claim. -/
+theorem lifted_perfectlyComplete (rows : F → Cube s → Row F (Cube k))
+    (I : Finset (Cube k)) (b : Base) :
+    Choreo.PerfectlyComplete (lifted rows I b) (liftedInput rows I b).unitRelation
+      (output F k).unitRelation := by
+  rintro ⟨⟨⟩, v⟩ ⟨⟩ h obs ho
+  simp only [Choreo.jointRun, lifted, Choreo.jointRunAux_challenge, mem_support_bind_iff,
+    Choreo.support_simulateQ_liftChalChallenge, mem_support_pure_iff] at ho
+  obtain ⟨⟨a, τ⟩, _, res, hr, rfl⟩ := ho
+  let z := batch (rows a) τ
+  exact combined_perfectlyComplete z.weight I z.target b ((), v) () (h a τ) res hr
+
 section Challenge
 
 variable {B : OracleBundle} {Y : Type} {p : OracleProtocolSpec} [Choreo.HasUniformChallenges p]
