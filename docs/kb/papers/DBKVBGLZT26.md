@@ -8,6 +8,8 @@ canonical_url: https://eprint.iacr.org/2026/1983
 source_metadata: ../sources/DBKVBGLZT26/metadata.yml
 status: seeded
 related_modules:
+  - ArkLib/Commitments/Functional/Akita/Slicing.lean
+  - ArkLib/Commitments/Functional/Akita/SourceBinding.lean
   - ArkLib/Data/Probability/SharedPool.lean
   - ArkLib/Security/CoordinateWise/Layout.lean
   - ArkLib/Data/Lattices/CyclotomicRing/SetupView.lean
@@ -49,6 +51,17 @@ layer is milestone M0 ([#1472](https://github.com/Verified-zkEVM/ArkLib/issues/1
 
 ## What ArkLib Uses From This Paper
 
+- **Sliced source commitment (§4.5, Definition 10.21 and Corollary 10.25).**
+  [The layout](../../../ArkLib/Commitments/Functional/Akita/Slicing.lean) implements
+  (43) and (44), including padding within each polynomial and the change of ring degree.
+  Every input coefficient is zero or reads one fixed inner coefficient. The full family
+  of inputs determines all the digits.
+  [Source binding](../../../ArkLib/Commitments/Functional/Akita/SourceBinding.lean)
+  compares two certified openings of the same stack (45). If the source projections
+  differ, `SourceShape.accepts_collision` verifies a nonzero kernel vector for one of
+  the two matrices. The outer radius is the certified alphabet diameter. The inner
+  radius uses both coefficient profiles as in (174). Different decoded tables suffice
+  for any fixed decoder of the recomposed blocks.
 - **Lemma 3.1 (19) (Euclidean product bounds) and the multiplication norm.** Over `ZMod q`
   for a prime `q`, `Rq.negacyclicMatrix a` is the matrix `rot(a)` of Section 3.1, built from the
   centered coefficients of `a`, and `vecNegacyclicMatrix v` is the stacked `rot(v)`.
@@ -346,6 +359,12 @@ layer is milestone M0 ([#1472](https://github.com/Verified-zkEVM/ArkLib/issues/1
 
 ## Known Divergences From ArkLib
 
+- Source binding takes the two matrices as inputs and uses the uncompressed rows.
+  It permits any positive slice count, including empty slices. It derives the message
+  on stored blocks and leaves unpacking and grid extension to the fixed decoder.
+  It compares two coefficient certificates on a common layout and alphabet from the
+  range check. It does not compare arbitrary schedules, use Euclidean certificates
+  or extract these certificates from transcripts.
 - Lemma 10.1 gives each coordinate its own draw limit. The implementation's
   [sparse challenge stream](https://github.com/LayerZero-Labs/akita/blob/b5cd0fb1736bcbfc7ce39d4f96d4a19095471f96/specs/sparse-challenge-stream.md#L181-L251)
   uses one pool per fold group when filtering by operator norm. `Probability.SharedPool`
