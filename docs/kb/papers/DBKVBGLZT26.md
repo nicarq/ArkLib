@@ -38,6 +38,7 @@ related_modules:
   - ArkLib/Data/MvPolynomial/NestedEvaluationTree.lean
   - ArkLib/Data/Lattices/CyclotomicRing/SubringEmbedding.lean
   - ArkLib/Commitments/Functional/Akita/PackedTrace.lean
+  - ArkLib/Commitments/Functional/Akita/PackedOpening.lean
   - ArkLib/Data/MvPolynomial/VecTreeInterpolation.lean
   - ArkLib/ProofSystem/RingSwitching/Lift/MixedDegree.lean
   - ArkLib/Data/MvPolynomial/PowerLadder.lean
@@ -92,6 +93,13 @@ layer is milestone M0 ([#1472](https://github.com/Verified-zkEVM/ArkLib/issues/1
   of (98) on the partials equals the multilinear evaluation of the decoded table.
   `PackedPoint.evalRow` computes that value directly on the packed grid.
   `evalRow_eq_eval` proves agreement with the decoded evaluation.
+- **Opening digits (99) and the single-claim row (101).**
+  [PackedOpening](../../../ArkLib/Commitments/Functional/Akita/PackedOpening.lean)
+  maps block weights and monomial observations into the verifier field.
+  `Opening.weight_ofPacked` gives θ times the product of the block weight,
+  radix power and monomial observation at each partial digit.
+  `Shape.partialIndex_mem` puts every address in the partial segment.
+  `Opening.weight_eq_zero_of_outside` gives zero elsewhere, as in Appendix C.2.
 - **Corollary 10.11 (heterogeneous-coordinate CWSS accounting).** A round samples a tuple over
   sets `X_{i,u}` and needs `k_{i,u}` distinct values at coordinate `u`. ArkLib renders the star
   condition as `CoordinateWise.IsBlockSpecialSoundFamily`, one star with an alphabet and a
@@ -214,6 +222,16 @@ layer is milestone M0 ([#1472](https://github.com/Verified-zkEVM/ArkLib/issues/1
   Each block belongs to exactly one outer slice. Every native column fits within
   the ceiling width, and shorter slices end with zero columns as in (43)–(44).
   With a nonzero scale and the matching scaled target, the scalar row gives (98).
+- `Opening.ofPackedFused` takes the scaled tensor-reduction value directly,
+  without dividing by θ. When the partial digits recompose to the
+  position-weighted block sums (66), `Opening.scalar_ofPackedFused_iff`
+  proves that the residual vanishes exactly when the supplied value equals
+  θ times the mapped evaluation. `Plan.holds_ofPacked_iff` combines this
+  condition with the ring equations.
+  For an unscaled claim, `Opening.ofPacked` multiplies the target by θ once.
+  `Opening.scalar_ofPacked_iff` cancels θ to recover the evaluation equality.
+  `Plan.mem_foldInput_ofPacked_iff` characterizes the fold input language
+  on embedded tables with these partials and matching position weights.
 - [Lifted fold](../../../ArkLib/Commitments/Functional/Akita/TraceLift.lean)
   assigns the quotient segments in row order and appends the scalar check without
   a quotient. The inner discrepancy in (114) subtracts the challenge sum from A·z.
@@ -423,7 +441,7 @@ layer is milestone M0 ([#1472](https://github.com/Verified-zkEVM/ArkLib/issues/1
 ## Known Divergences From ArkLib
 
 - `Akita.TraceFold` takes one group and one claim with batching weight one,
-  evaluation trace, no compression and no offloading. It takes the matrices,
+  evaluation trace, no compression and no offloading. The general fold takes the matrices,
   payloads, challenges, position and block weights, trace basis values, scale
   and fused target as inputs. It does not derive them from the preceding protocol.
   The algebra allows more general weights and dimensions than an admitted schedule.
@@ -455,8 +473,14 @@ layer is milestone M0 ([#1472](https://github.com/Verified-zkEVM/ArkLib/issues/1
   The trace identity works for any odd prime q with 2k dividing d_A. It does
   not require the paper's identification of the fixed subring with an extension
   field in the case q ≡ 5 mod 8.
-  The single row (98) has no tensor accumulator or claim padding factor. The
-  result does not authenticate the grid, expand (99) or batch claims as in (101).
+  The standalone row (98) has no tensor accumulator or claim padding factor.
+- The packed opening covers one group and one claim with batching weight one.
+  The caller supplies the point, the nonzero scale and a ring map from the
+  fixed subring to the verifier field. The equality is in that field. We do
+  not assume this map is injective. The caller also supplies the grid and
+  proves that the digit table encodes its partials. Fold membership alone
+  does not establish this link. The result does not authenticate the grid,
+  verify tensor reduction or prove soundness for an evaluation claim.
 - A threshold `k u` of `0` or `1` asks for no sibling at that coordinate. The paper requires
   `k ≥ 2`. `Block.Admissible` states `1 ≤ k u ≤ |X u|`, the range in which a star can exist.
 - `Block.error` and `BlockCWSSStructure.knowledgeError` are sums. They are the failure probability
