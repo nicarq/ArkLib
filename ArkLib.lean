@@ -1,5 +1,6 @@
 module
 
+public import ArkLib.Commitments.Functional.Akita.PackedTrace
 public import ArkLib.Commitments.Functional.Akita.TraceFold
 public import ArkLib.Commitments.Functional.Akita.TraceLift
 public import ArkLib.Commitments.Functional.Akita.TraceWitness
